@@ -1,4 +1,28 @@
-# vinext-starter
+# Aire · B7.45
+
+Aplicación privada para estudiar trompeta. Consultar [el punto de partida](INICIO_AIRE.md) y [las reglas comunes](AGENTS.md). La guía original de Vinext se conserva debajo como referencia técnica. El procedimiento de publicación requiere autorización independiente.
+
+## Validación local
+
+En Codex, después de integrar AIRE-001, editar la configuración del entorno de Aire. Sustituir en preparación, mantenimiento y pruebas cualquier entrada en `Aire_B745_Importacion_GitHub` por la raíz de la copia Git. En este entorno es `/workspace/Aire`. Retirar rutas absolutas antiguas de las cachés y de los registros. Guardar la configuración e iniciar una tarea nueva desde la rama actualizada, sin reutilizar `node_modules` ni resultados de compilación. Verificar que `package.json`, `package-lock.json` y `scripts/` están en el directorio de trabajo.
+
+Ejecutar en Bash desde la copia Git con Node ≥22.13 y acceso al registro npm. La caché local evita depender de permisos de escritura en el directorio de usuario. El instalador ejecuta `npm ci` con el bloqueo existente. Un clon limpio usa el perfil portable.
+
+```bash
+set -e
+cd "$(git rev-parse --show-toplevel)"
+export npm_config_cache="$PWD/.sites-runtime/npm-cache"
+npm run install:ci
+npm run build
+for caso in b745 b744 b717 b725 b725-ui b743-ui b741-render b719 b62-validation
+do
+  node "scripts/check-${caso}.mjs"
+done
+```
+
+Se esperan nueve salidas correctas y 31 líneas OK según [el informe original](pruebas-b745.txt). Usar solo datos sintéticos. Estas comprobaciones no requieren servidor, credenciales, migraciones ni servicios de producción. Mientras siga pendiente AIRE-002, limitar cualquier ejecución de desarrollo a `127.0.0.1` dentro del entorno aislado, sin túneles ni vistas previas externas.
+
+## Referencia técnica de vinext-starter
 
 A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
 
@@ -27,8 +51,6 @@ Publish archives outside the source checkout or under its ignored `outputs/` dir
 `scripts/sites-env.mjs` preserves the caller's HOME, npm cache, proxy, XDG, and temporary-directory configuration while defaulting Wrangler and Miniflare state to the checkout. If npm reports an unwritable cache, select a writable path with `npm_config_cache` for that install. The `dev` and `start` scripts also keep Wrangler logs inside the checkout. Generated `.sites-runtime/` and `.wrangler/` directories are disposable and ignored by Git.
 
 On portable, `npm run dev` uses `vinext dev` with HMR, starting at port 5173. Vinext records the running server in ignored `.vinext/` state, rejects an ordinary duplicate launch, and recovers stale state after a stopped process; exactly simultaneous starts can race. Pass `--port <port>` or `--hostname <host>` after `npm run dev --` when needed; keep portable previews on loopback.
-
-For managed Linux browser QA, follow the Sites skill's managed preview reference. The daemon runs the project's Vite dev script with `--host 0.0.0.0 --port 4173 --strictPort`; use the CLI's returned URL. The ignored local profile survives the daemon's cleared environment.
 
 The portable profile simulates ChatGPT sign-in only for loopback development requests. Visit `/signin-with-chatgpt?return_to=/` to sign in as `local_seedy` (`seedy@sites.test`, display name `Seedy`) and `/signout-with-chatgpt?return_to=/` to sign out. The development cookie preserves that identity across server restarts. Mock auth is disabled in the managed-linux profile and is not included in production builds; hosted authentication remains dispatch-owned.
 
