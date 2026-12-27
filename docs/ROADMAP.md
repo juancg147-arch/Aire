@@ -5,7 +5,10 @@
 Conservar Aire como aplicación privada de trompeta y seguir las decisiones de los diez cuestionarios. Primero trasladar el contexto y el proceso de desarrollo a un repositorio privado; mantener separados el alojamiento actual, los datos de estudio y los permisos de ChatGPT. El objetivo es que Juan pueda expresar una idea y recibir una mejora completa y probada, sin supervisar cada cambio técnico.
 
 ## Organización
-ChatGPT coordina especificaciones, investigación y decisiones. GitHub guarda el código, la cola única de tareas (Issues), cambios (pull requests), versiones y decisiones. Codex programa y prueba. Claude Code puede programar bloques distintos o revisar de forma independiente cuando aporte valor. La elección se comparará sobre tareas reales. GitHub Actions ejecutará comprobaciones reproducibles y Playwright recorridos de interfaz. Las herramientas de programación no reciben credenciales de producción. Cada rama parte de una revisión identificada. Una sola tarea es propietaria de una misma zona de escritura; se revisan dependencias antes de integrar. Los cambios de reglas pedagógicas o arquitectura requieren decisión explícita.
+ChatGPT dirige y coordina. Codex y Claude Code comparten el desarrollo en igualdad de condiciones y se revisan mutuamente según [AGENTS.md](../AGENTS.md#coordinación-en-github). GitHub centraliza tareas, código, revisiones y decisiones. La comparación de resultados del piloto se mantiene. GitHub Actions y Playwright siguen previstos para automatizar las comprobaciones y los recorridos de interfaz. Los cambios pedagógicos o de arquitectura requieren decisión explícita.
+
+## Situación de la fase 1
+AIRE-001 organiza la raíz del repositorio y valida B7.45 en local. Tras la revisión cruzada y la integración, actualizar Codex según el [README](../README.md#validación-local). Claude Code investiga las dependencias en paralelo en AIRE-002 y aplicará las correcciones de seguridad sobre la nueva raíz después de integrar AIRE-001. Quedan pendientes el piloto de automatización y la revisión de lint en tareas separadas.
 
 ## Fases y criterios de salida
 
@@ -42,5 +45,5 @@ Fuentes:
 - https://help.openai.com/es-es/articles/11145903-connecting-github-to-chatgpt
 - https://code.claude.com/docs/en/claude-code-on-the-web
 
-## Empezar
+## Plan inicial de arranque (referencia histórica)
 Juan solo necesita una cuenta propia de GitHub con autenticación en dos pasos. Crear repositorio personal privado vacío llamado Aire (sin README generado si importaremos el código). Confirmar URL del repositorio y conectar GitHub a ChatGPT con acceso exclusivo a Aire. No subir todavía el ZIP de código hasta completar la revisión de exportación. La conexión de lectura en ChatGPT y la autorización de escritura de Codex/Claude deben verificarse por separado. Tras la copia revisada, ejecutar las tareas AIRE-001 a AIRE-003. Mantener la app publicada intacta.

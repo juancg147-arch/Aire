@@ -3,6 +3,14 @@
 ## Objetivo y fuentes
 Aire es la herramienta personal de Juan para estudiar trompeta, planificar, registrar y progresar. Mantener el rumbo definido en docs/CRITERIOS.md. Para el trabajo actual consultar docs/ROADMAP.md, docs/ESTADO_INICIAL.md y el issue asignado. El código y las pruebas describen el funcionamiento existente. Las decisiones aprobadas por Juan prevalecen sobre propuestas de agentes e informes antiguos; si chocan, registrar el conflicto y escalar únicamente la decisión afectada.
 
+## Coordinación en GitHub
+ChatGPT dirige el proyecto, concreta criterios de aceptación y coordina las dependencias. Codex y Claude Code tienen el mismo peso inicial como desarrolladores. Pueden alternar implementación y revisión según la tarea. Juan conserva las decisiones reservadas indicadas abajo.
+
+1. Usar un issue por tarea. Registrar alcance, responsable, revisor, zonas de escritura, dependencias y SHA de partida de `main`. Si dos tareas tocan los mismos archivos, acordar el orden antes de editar.
+2. Crear una rama independiente desde la base acordada, por ejemplo `codex/aire-001-raiz`. Tras integrar un requisito previo, actualizar la rama con `main`, revisar rutas y repetir las pruebas afectadas.
+3. Abrir un PR hacia `main` enlazado al issue con la evidencia indicada en Calidad transversal. Actualizar el issue con enlace, resultados y pendientes. Para B7.45 seguir [las comprobaciones](README.md#validación-local).
+4. El otro desarrollador revisa el diff y contrasta los criterios con pruebas independientes. Registrar hallazgos y resolución en el PR. Repetir la revisión si cambia el alcance. ChatGPT coordina la integración tras la revisión y las aprobaciones aplicables. El autor no se autofusiona ni publica. Registrar en el issue el SHA integrado antes de cerrarlo.
+
 ## Autonomía
 - Trabajar sobre una rama por tarea, con una base identificada y datos sintéticos. Proteger estable y producción; no hacer push directo a la rama estable ni auto-publicar.
 - Se permite proponer, implementar y probar correcciones y funcionalidades previamente aprobadas dentro de su alcance. Conservar la conducta existente salvo mejora justificada e incluida en la tarea.
