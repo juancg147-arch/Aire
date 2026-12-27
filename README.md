@@ -20,7 +20,16 @@ do
 done
 ```
 
-Se esperan nueve salidas correctas y 31 líneas OK según [el informe original](pruebas-b745.txt). Usar solo datos sintéticos. Estas comprobaciones no requieren servidor, credenciales, migraciones ni servicios de producción. Mientras siga pendiente AIRE-002, limitar cualquier ejecución de desarrollo a `127.0.0.1` dentro del entorno aislado, sin túneles ni vistas previas externas.
+Se esperan nueve salidas correctas y 31 líneas OK según [el informe original](pruebas-b745.txt). Usar solo datos sintéticos. Estas comprobaciones no requieren servidor, credenciales, migraciones ni servicios de producción.
+
+### Aviso: servidor de desarrollo hasta resolver AIRE-002
+
+En el perfil `managed-linux`, `vite.config.ts` hace que Vite escuche en `0.0.0.0`, es decir, en todas las interfaces de red. Hasta resolver AIRE-002, cualquier ejecución de desarrollo debe limitarse a `127.0.0.1` dentro del entorno aislado, sin túneles ni vistas previas externas. No usar la vista previa gestionada que arranca Vite con `--host 0.0.0.0`.
+
+```bash
+npm run dev -- --hostname 127.0.0.1   # perfil portable
+npm run dev -- --host 127.0.0.1       # perfil managed-linux
+```
 
 ## Referencia técnica de vinext-starter
 
