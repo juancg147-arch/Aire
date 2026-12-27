@@ -1,0 +1,89 @@
+--- check-aire ---
+OK · 56 fichas, 6 sesiones, 90 adaptaciones, ciclos, navegación, copia, cargas e historial
+--- check-v5 ---
+OK · migración, 3666 comprobaciones de reloj, pausas, marcas, cierre parcial, orden, propuestas y copias
+--- check-v6 ---
+OK · migración v5, 170 duraciones, pausas, plantillas, navegación y 24 variantes
+--- check-v7 ---
+OK · 23 dossiers, 49 capítulos, 10 ejemplos con duración comprobada, 126 adaptaciones, condiciones de comparación y revisión de calidad
+--- check-v8 ---
+OK · v8: rutas y marcas, duración por nota, 30 combinaciones de reloj, cambios de sesión, preservación del plan, copia y validación
+--- check-v81 ---
+OK · v8.1: tiempo extra de ejercicio y tanda, descanso absoluto, edición y registro por nota, perfil dinámico, copia compatible
+--- check-v82 ---
+OK · v8.2: nomenclatura, referencias, pasos Clarke, duración real de ruta vs. plantilla, identidad persistente y backup compatible
+--- check-b1 ---
+OK B1.01 Referencia, variante, corrección y tipo
+OK B1.02 Original, adaptación, ejecución y copia
+OK B1.03 Cambios futuros selectivos tras reordenar y deshacer conjunto
+OK B1.04 Duplicación, sustitución y protección de revisión
+OK B1.05 Nota medida, pausa, repetición y registro descartado
+OK B1.06 Corrección histórica conserva registro previo
+OK B1.07 Copias inválidas, huérfanos y archivos antiguos
+OK B1.08 Valoración y tempo opcionales, marcas antiguas y actuales
+OK B1.09 API simulada, validación y conflicto de revisión
+OK B1.10 Propagación desde una adaptación sin sobrescribir parámetros no editados
+OK B1.11 Repetición conserva valoración sin tiempo y no la traspasa al nuevo intento
+--- check-b2 ---
+OK B2.01 Fechas locales, año bisiesto y semana lunes-domingo
+OK B2.02 Migración de esquema 7 sin fechas inventadas ni modificación de históricos
+OK B2.03 Varias sesiones por día, horario opcional, orden estable e Inicio
+OK B2.04 Reprogramar, cancelar, no realizada, reactivar: mismo ID y cronología
+OK B2.05 Sesión independiente, incorporación a ciclo sin perder programación
+OK B2.06 Plan, ocurrencia y ejecución separados al realizar otro día
+OK B2.07 Incompleta no reaparece como pendiente y se puede duplicar
+OK B2.08 Rutina desde original y configuración final sin datos reales
+OK B2.09 Día de descarga, objetivo cero y ciclos de duración configurable
+OK B2.10 Validación de vínculos inválidos, fechas y sesión huérfana
+OK B2.11 Deshacer cruza sesiones autónomas; futuras canceladas no reciben cambios
+--- check-b2-mcp ---
+OK B2.12 Consulta MCP simulada · permisos, solo lectura, fechas, datos sin ciclo, sesión sin fecha y separación plan/ejecución
+--- check-b2-validation ---
+OK B2V.01 Fecha prevista y real diferenciadas, enlace estable y marcador activo/registrado.
+OK B2V.02 Cancelación, no realizada, reactivación y etiqueta sin pérdida de identidad.
+OK B2V.03 Sesión libre activa, identificadores erróneos rechazados y persistencia idempotente.
+--- check-b3 ---
+OK B3.01 Cuenta atrás no consume tiempo de ejercicio ni tanda; pausa/reanudación
+OK B3.02 Ejecución continua, otros tiempos y descanso absoluto diferenciados
+OK B3.03 Confirmación manual de descanso y siguiente vuelta, sin contar espera
+OK B3.04 Descanso breve prolongado y terminado manualmente sin alterar prescripción
+OK B3.05 Intentos repetidos y descartados permanecen con tiempos propios
+OK B3.06 Checkpoint persistente conserva fracciones y no duplica segundos
+OK B3.07 Materialización automática y corrección manual no duplican ni inventan tiempos
+OK B3.08 Descanso entre tandas prolongado no consume ejecución ni afecta al plan
+OK B3.09 Notas largas, cuenta atrás y regulador comparten fase medida
+OK B3.10 Migración v8 → v9 conserva agenda, historial y plan; copias válidas
+OK B3.11 Configuración final reutilizada sin tiempos reales ni intentos
+OK B3.12 Totales compartidos y validación de registros estructurados inválidos
+--- check-b3-validation ---
+OK B3V.01 Ajustes sin cambios y avance manual conservan fase, extensión e identidad del intento
+OK B3V.02 Cambiar duración abre fase nueva sin destruir el intento anterior; configurar tras finalizar no repite
+OK B3V.03 Cuenta atrás suspendida no se muestra ni se consume durante el descanso entre tandas
+OK B3V.04 Editar recorrido durante descanso extendido conserva fase y segundos por nota
+OK B3V.05 Restauración en pausa y reutilización no arrastran estado temporal
+OK B3V.06 Checkpoints y cierre directo coinciden en 240 escenarios de reloj
+OK B3V.07 Rechaza fase imposible y segundos negativos, sin modificar copia válida
+--- check-b4 ---
+OK B4.01 Fechas inclusivas, semanas de lunes a domingo, mes y rango inválido
+OK B4.02 Tiempos medidos y no clasificados; no se imputan descansos generales a ejercicios
+OK B4.03 Ceros explícitos no se confunden con ausencia; fases genéricas B2 no se inventan
+OK B4.04 Agenda usa fecha prevista, sesión usa fecha real; canceladas y futuras no penalizan
+OK B4.05 Ejercicios sustituidos o añadidos no cuentan como originales; sin plan se indica desconocido
+OK B4.06 Identidad estable con nombre cambiado, filtros por categoría/método/ciclo y sin ciclo
+OK B4.07 Los registros parciales de reloj también aparecen en históriales y evolución
+OK B4.08 Condiciones y tempo comparable: no mezclar referencias y no sustituir dato ausente
+OK B4.09 Notas largas: intentos repetidos y marcas omitidas sin inferir sonido ni tiempo
+OK B4.10 Corrección actualiza proyección, conserva original y vincula origen exportado
+OK B4.11 Sumas de distribución y días coinciden sin duplicar tiempos de sesión; externos separados
+OK B4.12 Proyección no modifica datos; entradas legacy sin fecha no entran en estadística fechada
+OK B4.13 Calendario mantiene fecha real y programada, y aplica filtros sin cambiar agenda
+--- check-b4-validation ---
+OK B4V.01 Sustituido el mismo día: origen previsto y ejecución real no se confunden
+OK B4V.02 Sustitución estudiada otro día: no aparece en su fecha programada
+OK B4V.03 Ejercicio previsto sin resultado no produce un día de ejecución, incluidas sesiones libres
+OK B4V.04 Selector incluye origen histórico retirado y alias sin dividir identidad
+OK B4V.05 Vacíos, booleanos, valores fuera de escala y cero válido no se mezclan
+OK B4V.06 Actividad externa sin duración se distingue de duración cero; fatiga no implica ejecución
+OK B4V.07 Exportación histórica usa claves coherentes y correcciones limitadas al ejercicio seleccionado
+OK B4V.08 Comparación de totales y cobertura en 100 combinaciones, sin mutar el historial
+OK B4V.09 No comparar una serie desactivada con una temporizada, ni colisionar separadores de texto

@@ -1,0 +1,22 @@
+OK ejercicio, tempo, registro, días distintos, precisión, alertas, datos ausentes, subida, consolidación y descarga sin escritura
+OK vista previa, borrador, deshacer y guardado independiente del calendario
+OK comparación, días distintos, parciales, precisión ponderada, datos ausentes, controles, acceso a fuentes e integridad
+OK tiempos, metas, agrupación, filtros, apertura de fuentes, cambio de semana, datos incompletos y lectura sin cambios
+OK personalización, progresión, cambio de ejercicio, objetivos archivados y antiguos, agenda sin huecos, restauración y reconstrucción por entidades
+OK vista previa, borrador, deshacer y guardado independiente del calendario
+OK cuatro semanas, progresión, descarga, mantenimiento, sesiones abiertas y parciales, disponibilidad, ciclos de duración distinta y restauración
+OK comparar, probar y deshacer sin escribir objetivos ni sesiones
+OK Comparación, prioridades, carga, fatiga, registros parciales o ausentes, borrador aislado y apertura de prueba
+OK 1 Dos días distintos de notas largas, registro declarado e intentos correctos
+OK 2 Dinámica solo con la misma secuencia y sin usar repeticiones descartadas
+OK 3 Sin aumento por datos insuficientes, intentos descartados, registros distintos o aviso de fatiga
+OK 4 Identidad y perfil individual conservados, sin importar resultados como prescripción
+OK 5 Reloj de tres notas, perfil al 60 %, historial, copia y continuidad entre semanas
+OK 6 Cuatro repeticiones cronometradas, tiempos mínimos y condiciones diferenciadas en Evolución
+OK 1 Compatibilidad B7.2 y validación de tempos semanales
+OK 2 Dos días comparables y mismo criterio de progresión que los microciclos
+OK 3 Un solo día, variante de subdivisión, registro parcial, valoración baja o inválida y semana abierta
+OK 4 Aviso de fatiga bloquea incrementos sugeridos, conserva la revisión a la baja
+OK 5 Traslado voluntario y ajuste de objetivos sin ocupar descansos, sin cambiar la agenda
+OK 6 Tempo confirmado solo en las sesiones nuevas, datos y copia de respaldo intactos al deshacer
+HTML autónomo verificado

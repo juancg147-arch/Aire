@@ -1,0 +1,18 @@
+OK borrador, puntuación, guardado sin avance, tempo, intentos, validación, conservación de tiempos y notas, historial y recomendaciones
+OK renderizado de Inicio y Estudio, cuenta atrás, inicio único, pausa, conservación, reanudación, rechazo de fechas distintas, sesiones vacías y cerradas
+OK B3.01 Cuenta atrás no consume tiempo de ejercicio ni tanda; pausa/reanudación
+OK B3.02 Ejecución continua, otros tiempos y descanso absoluto diferenciados
+OK B3.03 Confirmación manual de descanso y siguiente vuelta, sin contar espera
+OK B3.04 Descanso breve prolongado y terminado manualmente sin alterar prescripción
+OK B3.05 Intentos repetidos y descartados permanecen con tiempos propios
+OK B3.06 Checkpoint persistente conserva fracciones y no duplica segundos
+OK B3.07 Materialización automática y corrección manual no duplican ni inventan tiempos
+OK B3.08 Descanso entre tandas prolongado no consume ejecución ni afecta al plan
+OK B3.09 Notas largas, cuenta atrás y regulador comparten fase medida
+OK B3.10 Migración v8 → v9 conserva agenda, historial y plan; copias válidas
+OK B3.11 Configuración final reutilizada sin tiempos reales ni intentos
+OK B3.12 Totales compartidos y validación de registros estructurados inválidos
+OK comparación, días distintos, parciales, precisión ponderada, datos ausentes, controles, acceso a fuentes e integridad
+OK ejercicio, tempo, registro, días distintos, precisión, alertas, datos ausentes, subida, consolidación y descarga sin escritura
+OK semanas provisional y cerrada, evidencias, cambios combinados, exclusiones, descansos, falta de tiempo, datos obsoletos, confirmación parcial y retirada
+HTML autónomo verificado

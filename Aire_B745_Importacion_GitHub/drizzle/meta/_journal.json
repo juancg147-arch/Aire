@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797859355290,
+      "tag": "0000_keen_george_stacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798145356566,
+      "tag": "0001_b61_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798148103212,
+      "tag": "0002_b63_revisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798192975862,
+      "tag": "0003_b63b2_entities",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798196020315,
+      "tag": "0004_rapid_queen_noir",
+      "breakpoints": true
+    }
+  ]
+}

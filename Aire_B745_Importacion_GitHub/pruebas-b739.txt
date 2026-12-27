@@ -1,0 +1,123 @@
+## b739
+OK Las dos dimensiones se comparan y filtran por separado. Los BPM no asignan niveles.
+OK En notas largas se muestra cada pausa modificada. Los campos ausentes quedan sin valorar.
+OK Se conservan las ramas vinculadas. Se excluyen ciclos, huérfanos, otras técnicas y coincidencias de nombre.
+OK Sin cambios en sesiones, objetivos ni progresión. Una nueva variante no hereda valoraciones.
+OK Se admiten diarios anteriores y se conserva la ficha al exportar, restaurar y reconstruir entidades.
+OK Las fichas distintas se combinan. Las valoraciones contradictorias de la misma ficha requieren revisión.
+## b739-ui
+OK React muestra la misma comparación en la ficha, la semana y la serie. Los dos filtros funcionan juntos.
+OK Cancelar descarta la edición. Guardar un único campo conserva el otro y las sesiones.
+OK El enlace abre la variante seleccionada y los cambios de tempo semanal se distinguen de Biblioteca.
+## b739-sync
+OK Variante y valoraciones recuperadas en una segunda réplica local D1.
+OK La corrección y el borrado parcial viajan sin cambiar el ejercicio original.
+## b738
+OK Tempo de 60 a 62, consolidación y vuelta a 60. Ciclo, dos formatos de recuperación y parámetros de Estudio.
+OK La subida de repeticiones exige resultados limpios sin subir minutos ni pulso.
+OK Notas largas con pausas individuales, conservando perfil, altura, duración y objetivos.
+OK Con aviso de fatiga, se puede ensayar más despacio o ampliar la pausa. Se evita acortarla y se valida la serie mínima.
+OK Se rechazan subidas encadenadas, valores fuera de rango y cambios de historial o propuesta.
+## b738-ui
+OK Ajustar el paso, cambiar de tempo a repeticiones y cancelar sin escrituras.
+OK Nombres de notas y vista previa del descanso por nota.
+OK Confirmación única y lectura de la semana de subida y la de consolidación en Planificación.
+## b738-sync
+OK Ajustes y sesiones recuperados en una segunda réplica sintética
+OK Tres semanas a 58 BPM en la réplica local D1 sin duplicar sesiones.
+## b737
+OK Tres fases, cambio de año, selección de microciclo, restauración y programación semanal independiente.
+OK Límites de 2 a 6 semanas, pasos enteros, capacidad del ciclo y prohibición de encadenar subidas.
+OK Avisos de fatiga e historial insuficiente impiden aumentos sin evidencia.
+OK Citas, días de descanso, presupuesto y compromisos previos protegidos.
+OK Siete cambios durante la vista previa se rechazan sin sustituir ni insertar semanas.
+OK La meta de consolidación y el paso personal prevalecen en la propuesta inicial.
+## b737-ui
+OK Vista de las fases, paso inválido, vuelta y cancelación intacta.
+OK Guardar una vez, navegar a la primera semana y proteger las semanas guardadas.
+## b736
+OK Dos semanas cerradas y periodo provisional, fatiga localizada, métricas, privacidad y simulaciones reversibles.
+OK Escala 0–10, límite personal, fechas, sesiones abiertas y distinción entre fatiga general y local.
+OK Esfuerzo, sonido, registros parciales, cumplimiento y bloqueo de subidas de tempo.
+OK Se invalida una propuesta obsoleta al modificar la fatiga de un ejercicio durante la revisión.
+OK Recuperación y redistribución sin añadir minutos a la técnica con aviso.
+OK Confirmación, agenda, restauración en dos formatos y retirada de sesiones nuevas sin alterar el historial.
+## b736-ui
+OK Revisión por técnica, fatiga, sensaciones separadas, barras semanales y cancelación.
+OK Dos decisiones independientes, vista previa, confirmación de un día y retirada del calendario.
+## b735
+OK Reparto sin aumentar tiempo, revisión, vínculo de rutina, estudio, persistencia y deshacer.
+OK Reparto parcial en microciclo, alternativa de articulación y recálculo del saldo.
+OK Alta del ejercicio semanal en la tanda sin alterar pausas ni el resto de parámetros.
+OK Redondeo por segundos, prioridades, metas no fijadas, aviso de fatiga, duración y fechas protegidas.
+OK Once cambios simultáneos se rechazan sin escritura parcial.
+OK Deshacer protege sesiones iniciadas, reprogramadas, editadas o de hoy.
+## b735-ui
+OK Selección con minutos fuera de rango, revisión, vuelta al borrador y cancelación.
+OK Cambio de fecha y técnica, aplicación de 2 min, doble pulsación y deshacer desde el calendario.
+OK Los objetivos cambiados durante la revisión impiden aplicar una propuesta antigua.
+## b71
+OK 1 Lunes de inicio, cambio de año y rechazo de ajustes inválidos
+OK 2 Reparto, pausas, límites y selección parcial sin cambios previos
+OK 3 Aprobación obligatoria, duplicados y cambios en la agenda
+OK 4 Descanso, recuperación y fechas pasadas
+OK 5 Ocupación previa, horas solapadas o pasadas, sesiones canceladas y no realizadas
+OK 6 Estudio en otra fecha, ejecución y descanso, sin duplicar ni imputar tiempos ausentes
+OK 7 Biblioteca personal y duración mínima del recorrido completo de notas largas
+OK 8 Altas parciales, copia de ajustes y recuperación del diario y sus entidades
+OK 9 Deshacer conserva cambios manuales y retira únicamente las altas intactas
+OK 10 Microciclo y paso a Estudio con protección de sesiones iniciadas
+## b71-ui
+OK Controles React simulados · editar, previsualizar, desmarcar, confirmar 5 días, revisar y deshacer
+## b74
+OK 1 Dos días distintos de notas largas, registro declarado e intentos correctos
+OK 2 Dinámica solo con la misma secuencia y sin usar repeticiones descartadas
+OK 3 Sin aumento por datos insuficientes, intentos descartados, registros distintos o aviso de fatiga
+OK 4 Identidad y perfil individual conservados, sin importar resultados como prescripción
+OK 5 Reloj de tres notas, perfil al 60 %, historial, copia y continuidad entre semanas
+OK 6 Cuatro repeticiones cronometradas, tiempos mínimos y condiciones diferenciadas en Evolución
+## b74-ui
+OK React simulado · propuestas, edición por nota, articulación, sustitución, aprobación y retirada del lote
+## b710
+OK cuatro semanas, progresión, descarga, mantenimiento, sesiones abiertas y parciales, disponibilidad, ciclos de duración distinta y restauración
+## b715-ui
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+## b727-ui
+OK Filtro, comparación diaria, retirada independiente, vista previa y regreso al borrador sin guardar.
+## b5
+OK B5.01 Proyección común única por ID; no elimina variantes ni documentos ambiguos
+OK B5.02 Busca por método, autor, estudio, referencia y técnica; distingue ediciones
+OK B5.03 Una ficha documental heredada no está verificada; una asociación aproximada no es identidad exacta
+OK B5.04 Favoritos y anotaciones privados se conservan en copia v9
+OK B5.05 Corrección canónica mantiene ID, revisión, prescripción y resultados históricos
+OK B5.06 Crear variante copia parámetros, tiene ID distinto y enlace con original sin modificarlo
+OK B5.07 Documento privado y página solo mediante enlace explícito; verificación se invalida al cambiar edición
+OK B5.08 Rechaza preferencias duplicadas, URL insegura o dato mal tipado; versiones antiguas siguen válidas
+OK B5.09 Estudio libre y planificación usan la misma variante; las notas de ficha no contaminan resultados
+OK B5.10 Nombre corregido y variante de notas largas visibles en la identidad compartida
+## b5-validation
+OK B5V.01 Recorrido de método a ficha relacionada y vuelta conserva búsqueda, filtros y paginación
+OK B5V.02 Abrir ficha desde otra pantalla conserva contexto de Biblioteca y puede regresar al origen
+OK B5V.03 Destino explícito de sesión y tanda; una elección vieja o ausente no dirige a otra sesión
+OK B5V.04 Referencia corregida no transforma la ficha anterior en evidencia documental exacta
+OK B5V.05 Contraste manual se invalida si cambia nombre, variante, referencia o edición
+OK B5V.06 Diferencia explícita de parámetros guardados incluso cuando el campo real estaba vacío
+OK B5V.07 Relaciones padre, hijo y hermanos tienen prioridad aunque existan numerosas coincidencias del método
+OK B5V.08 Ciclo copia, estudio libre y exportación conservan la variante y los resultados tras recarga
+HTML autónomo verificado · Dificultad y variantes
+## b62-validation
+OK B62V.01 Sin permiso no se abre el diario de una cuenta sin red
+OK B62V.02 Dos activaciones de la misma cuenta mantienen un único permiso válido
+OK B62V.03 Dos primeras versiones independientes de una cuenta vacía requieren elegir el diario entero
+OK B62V.04 Rama fundada en revisión común se recupera sin red y se combina con cambios remotos independientes
+OK B62V.05 La confirmación de una comparación caducada no sobrescribe otra revisión
+OK B62V.06 Retirar el acceso sin red conserva el borrador y exige volver a verificar la cuenta
+OK B62V.07 Fallar las dos memorias impide desactivar el permiso con un borrador no recuperable
+OK B62V.08 Cambiar la cuenta durante la instalación del arranque no concede permiso al diario anterior
+OK B62V.09 Un acuse recibido mientras existe otra edición avanza la base de IndexedDB sin retirar la rama
+OK B62V.10 Una rama sin acreditación antigua no puede promover la base ni archivar con permiso revocado
+OK B62V.11 La identidad cambiada mientras se comprueba la conexión impide enviar el borrador privado
+OK B62V.12 El service worker rechaza HTML obsoleto y solo usa el arranque neutral para navegación
+OK B62V.13 Actualizar un service worker antiguo exige una copia de la versión nueva, no la anterior
+RESUMEN: 13 validaciones independientes B6.2 · callbacks y API reales, dispositivo y red simulados.
+HTML autónomo verificado · Dificultad y variantes

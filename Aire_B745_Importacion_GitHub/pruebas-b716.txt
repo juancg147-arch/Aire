@@ -1,0 +1,11 @@
+OK tres secciones, minutos y tempo conservados, validación por sección y regreso de la vista previa sin escritura
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+OK semanas provisional y cerrada, evidencias, cambios combinados, exclusiones, descansos, falta de tiempo, datos obsoletos, confirmación parcial y retirada
+OK vista previa, borrador, deshacer y guardado independiente del calendario
+OK comparar, probar y deshacer sin escribir objetivos ni sesiones
+OK controles de separación, selección, restablecer y guardar el reparto revisado
+OK Revisión → prueba → deshacer → vista previa → confirmación → retirada del lote
+OK catálogo común, búsqueda, selección de tanda, programación independiente, objetivos y selección del reparto
+OK React simulado · propuestas, edición por nota, articulación, sustitución, aprobación y retirada del lote
+OK React simulado · revisión, cambio de ejercicio, ajuste de carga, tempo, aprobación, deshacer y navegación
+HTML autónomo verificado

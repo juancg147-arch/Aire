@@ -1,0 +1,8 @@
+OK ventana de 7 días, sesión pendiente, repaso, nueva ejecución, duplicados, sustitución sin más minutos, cambios externos, aprobación parcial e historial
+OK controles simulados de propuesta, vista previa y deshacer antes de guardar
+OK resumen e historial, tiempos, fatiga cero, intentos, avisos, pendientes, sin valoración, cambios de plan y registros antiguos
+OK borrador, puntuación, guardado sin avance, tempo, intentos, validación, conservación de tiempos y notas, historial y recomendaciones
+OK semanas provisional y cerrada, evidencias, cambios combinados, exclusiones, descansos, falta de tiempo, datos obsoletos, confirmación parcial y retirada
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+OK tres secciones, minutos y tempo conservados, validación por sección y regreso de la vista previa sin escritura
+HTML autónomo verificado

@@ -1,0 +1,34 @@
+OK parámetros compartidos, tiempos y unidades, dinámica individual, referencia de tempo, configuración final sin resultados, faltante frente a cero e identidad corregida sin alterar recorrido
+OK UI simulada: editor personalizado, ruta vigente de Estudio, resumen e historial con los mismos segundos y matices; ninguna fase ausente se muestra como cero
+OK · v8.2: nomenclatura, referencias, pasos Clarke, duración real de ruta vs. plantilla, identidad persistente y backup compatible
+OK B4.01 Fechas inclusivas, semanas de lunes a domingo, mes y rango inválido
+OK B4.02 Tiempos medidos y no clasificados; no se imputan descansos generales a ejercicios
+OK B4.03 Ceros explícitos no se confunden con ausencia; fases genéricas B2 no se inventan
+OK B4.04 Agenda usa fecha prevista, sesión usa fecha real; canceladas y futuras no penalizan
+OK B4.05 Ejercicios sustituidos o añadidos no cuentan como originales; sin plan se indica desconocido
+OK B4.06 Identidad estable con nombre cambiado, filtros por categoría/método/ciclo y sin ciclo
+OK B4.07 Los registros parciales de reloj también aparecen en históriales y evolución
+OK B4.08 Condiciones y tempo comparable: no mezclar referencias y no sustituir dato ausente
+OK B4.09 Notas largas: intentos repetidos y marcas omitidas sin inferir sonido ni tiempo
+OK B4.10 Corrección actualiza proyección, conserva original y vincula origen exportado
+OK B4.11 Sumas de distribución y días coinciden sin duplicar tiempos de sesión; externos separados
+OK B4.12 Proyección no modifica datos; entradas legacy sin fecha no entran en estadística fechada
+OK B4.13 Calendario mantiene fecha real y programada, y aplica filtros sin cambiar agenda
+OK B5.01 Proyección común única por ID; no elimina variantes ni documentos ambiguos
+OK B5.02 Busca por método, autor, estudio, referencia y técnica; distingue ediciones
+OK B5.03 Una ficha documental heredada no está verificada; una asociación aproximada no es identidad exacta
+OK B5.04 Favoritos y anotaciones privados se conservan en copia v9
+OK B5.05 Corrección canónica mantiene ID, revisión, prescripción y resultados históricos
+OK B5.06 Crear variante copia parámetros, tiene ID distinto y enlace con original sin modificarlo
+OK B5.07 Documento privado y página solo mediante enlace explícito; verificación se invalida al cambiar edición
+OK B5.08 Rechaza preferencias duplicadas, URL insegura o dato mal tipado; versiones antiguas siguen válidas
+OK B5.09 Estudio libre y planificación usan la misma variante; las notas de ficha no contaminan resultados
+OK B5.10 Nombre corregido y variante de notas largas visibles en la identidad compartida
+OK 1 Dos días distintos de notas largas, registro declarado e intentos correctos
+OK 2 Dinámica solo con la misma secuencia y sin usar repeticiones descartadas
+OK 3 Sin aumento por datos insuficientes, intentos descartados, registros distintos o aviso de fatiga
+OK 4 Identidad y perfil individual conservados, sin importar resultados como prescripción
+OK 5 Reloj de tres notas, perfil al 60 %, historial, copia y continuidad entre semanas
+OK 6 Cuatro repeticiones cronometradas, tiempos mínimos y condiciones diferenciadas en Evolución
+OK React simulado · propuestas, edición por nota, articulación, sustitución, aprobación y retirada del lote
+OK Inicio → calendario → plan → estudio → evolución → estudio → registro → plan → calendario; contexto, pausa, historial e identidad conservados

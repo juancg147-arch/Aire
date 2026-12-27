@@ -1,0 +1,25 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> site-creator-vinext-starter@0.1.0 db:generate
+> drizzle-kit generate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/workspace/scratch/802f51b7348c/aire-b63b43/drizzle.config.ts'
+15 tables
+aire_chunks 4 columns 0 indexes 0 fks
+aire_commits 7 columns 1 indexes 0 fks
+aire_current 11 columns 2 indexes 0 fks
+diaries 5 columns 0 indexes 0 fks
+diary_operations 5 columns 0 indexes 0 fks
+diary_recovery 3 columns 0 indexes 0 fks
+diary_revisions 7 columns 0 indexes 0 fks
+aire_generations 12 columns 0 indexes 0 fks
+aire_heads 3 columns 0 indexes 0 fks
+notes 2 columns 0 indexes 0 fks
+aire_payloads 4 columns 0 indexes 0 fks
+aire_proposal_decisions 9 columns 0 indexes 0 fks
+aire_proposals 7 columns 1 indexes 0 fks
+aire_refs 7 columns 1 indexes 0 fks
+aire_versions 12 columns 0 indexes 0 fks
+
+[✓] Your SQL migration file ➜ drizzle/0004_rapid_queen_noir.sql 🚀

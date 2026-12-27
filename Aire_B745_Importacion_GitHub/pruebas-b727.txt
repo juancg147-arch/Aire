@@ -1,0 +1,43 @@
+## b727
+OK Una fila por técnica, acceso desde Estudio, minutos por día y descanso sin mutar el resumen.
+OK Repasos sin objetivo, varios ejercicios, periodos abiertos, datos ausentes y objetivos sin hueco.
+OK Retirada selectiva, recálculo de 75 a 70 min, 72 BPM preservados y rechazo de registros obsoletos.
+## b727-ui
+OK Filtro, comparación diaria, retirada independiente, vista previa y regreso al borrador sin guardar.
+## b715
+OK semanas provisional y cerrada, evidencias, cambios combinados, exclusiones, descansos, falta de tiempo, datos obsoletos, confirmación parcial y retirada
+## b715-ui
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+## b720
+OK ventana de 7 días, sesión pendiente, repaso, nueva ejecución, duplicados, sustitución sin más minutos, cambios externos, aprobación parcial e historial
+## b720-ui
+OK controles simulados de propuesta, vista previa y deshacer antes de guardar
+## b723
+OK A2 · 9 y 2, umbral incluido, límite desactivado, revisión, reparto y vista previa sin escritura
+OK ventanas de fatiga · cero, fechas, registros abiertos y valores ausentes o inválidos
+OK A6 · misma evidencia, semana y microciclo coinciden en 64, 60 y 56 BPM
+OK A3 · 8, 10, 14 y 0 minutos, cambio de referencia explícito y separado de la progresión
+OK aplicación aprobada, restauración, meta intacta, deshacer lote y control de aumento con aviso
+## b724
+OK A4 · 11 obsoleto bloqueado sin escrituras, confirmación parcial y nueva propuesta de 9 min
+OK D1 · 72 y 60 separados, cambio elegido, mismo reparto, guardado y restauración
+OK series, varios tempos, registro independiente, fatiga y sesión ya programada
+OK recorrido distinto, propuesta limpia sin copiar resultados, control de duración
+OK cambios relevantes invalidan la vista previa, las anotaciones libres se conservan
+## b724-ui
+OK interfaz simulada · tempo, deshacer, bloqueo de calendario y ajustes obsoletos, vuelta al borrador
+## b725
+OK sesión única, reanudación tras restaurar, cuenta atrás restante y rechazo de dobles pulsaciones
+OK avance manual y directo, descanso de tanda respetado, tiempos diferenciados y cierre pendiente de confirmación
+OK resultado inválido y ejercicio con registro previo, incluido esfuerzo cero
+OK reapertura simulada del audio al reanudar y respeto del silencio
+## b725-ui
+OK controles simulados de Inicio y Estudio, borrador, desmarcar, avance, reabrir cierre y confirmar
+OK historial restaurado, propuesta desplegada para la sesión correcta y cancelación sin cambios
+## b726
+OK Repetir minutos protege jornadas especiales, estudio, citas, ceros y entradas inválidas.
+OK El hueco coincide con el reparto en seis casos de horario y ocupación.
+OK Ejecución y pausas se descuentan en su apartado, sin duplicar la planificación.
+## b726-ui
+OK Día seleccionado, horarios, edición, copia, deshacer, déficit y vista previa sin escrituras.
+HTML autónomo verificado

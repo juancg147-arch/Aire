@@ -1,0 +1,11 @@
+OK B63B4.2.01 Ventana local paginada: solo se leen los cinco registros seleccionados
+OK B63B4.2.02 Índice antiguo se reconstruye sin modificar revisión, cola ni registros
+OK B63B4.2.03 Proyección por enlaces, actividad y estado: una sola revisión coherente
+OK B63B4.2.04 Puesta, traslado y baja pendientes modifican la ventana sin alterar la confirmada; cursor anterior caduca
+OK B63B4.2.05 Conflicto sobre mismo registro: comparación exacta y sin envío automático
+OK B63B4.2.06 Corte durante la descarga de resolución: ni cola ni cabecera se retiran
+OK B63B4.2.07 Revisión caducada y rama con dos comandos: no se combina; archivo explícito y actualización atómica
+OK B63B4.2.08 Restauración cambia generación: se conserva la rama vieja y se exige copia íntegra
+OK B63B4.2.09 Interfaz real del App: estados de revisión y selección desde Ajustes, sin tocar API anterior
+OK B63B4.2.10 La ventana de cuenta cambiada no mezcla datos ni permisos
+RESUMEN: 10 pruebas específicas · API D1 local y callbacks del App padre; almacenamiento simulado, datos sintéticos.

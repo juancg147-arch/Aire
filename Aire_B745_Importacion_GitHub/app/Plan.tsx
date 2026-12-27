@@ -1,0 +1,261 @@
+// @ts-nocheck
+'use client'
+import {RoutineDifferences} from './RoutineDifferences'
+import {CycleWeeks} from './WeekSeries'
+import {CycleCompare} from './LoadTrend'
+import {occurrenceFor,occurrenceStatus,statusText,planLabel,dateText,canSchedule,removePlan,movePlan,addPlan,copyPlan,startInfo,planSessions,validDay} from './agenda.mjs'
+import {ScheduleSheet,State} from './AgendaViews'
+import {exerciseId,attachSlots,transaction,undoTransaction,replaceSlot,identify} from './identity.mjs'
+import {futureTargets} from './engine.mjs'
+import {Scope} from './Scope'
+import {Identity,ParameterSummary} from './ExerciseIdentity'
+import {exerciseParameters} from './parameters.mjs'
+import {useCatalog} from './CatalogContext'
+import {exerciseIdentity,isClarke,clarkeStudy,clarkeSteps,longSummary} from './presentation.mjs'
+import {cleanNote,noteRoute,defaultNotes} from './notes.mjs'
+import {NoteEditor} from './NoteEditor'
+import {useState,useRef,useEffect} from 'react'
+import {groupPlan,sum,rows,total,ready,sortItems,resize,moveGroup,label,sectionName} from './blocks.mjs'
+import {GripVertical,Coffee,Plus,Copy,ChevronUp,ChevronDown,X,Check,SlidersHorizontal,Clock3,Layers,Music2,Pencil,CalendarDays,Trash2,Play,BookOpen} from 'lucide-react'
+import {categories,catalog,item,teacher} from './model'
+import {RoutinePicker} from './RoutinePicker'
+import {ContextBack} from './JourneyActions'
+import {Guide,alternatives,guideItem} from './Library'
+import {units,unitFor} from './guides'
+import {catalogChoices,catalogueEntries,findExercises,displayExercise,cleanCatalogueExercise} from './catalogue.mjs'
+import {minutes,exKey} from './practice.mjs'
+import {Goals} from './practice'
+import {clone,id,completed,running,nextPlan,periods,priority,long,metric,key,makeMeso,copies,suggestions,duplicate,proposeForExisting,applyFuture,progressNotes} from './engine.mjs'
+export function Sheet({title,close,children,page=false}){
+ const ref=useRef(null)
+ useEffect(()=>{const el=ref.current;el.showModal();return ()=>el.close()},[])
+ return <dialog className={page?"pageSheet":undefined} ref={ref} onCancel={e=>{e.preventDefault();close()}}><div className="row sheethead"><h2>{title}</h2><button aria-label="Cerrar" onClick={close}><X size={20}/></button></div>{children}</dialog>
+}
+export function Tabs({values,index,set}){
+ return <div className="tabset">{values.map((v,i)=><button key={i} aria-pressed={i===index} className={index===i?'current':''} onClick={()=>set(i)}>{v}</button>)}</div>
+}
+export const choices=catalogChoices
+export function Category({c,set}){
+ return <select aria-label="Técnica" value={c} onChange={e=>set(+e.target.value)}>{categories.map((x,i)=><option key={i} value={i}>{x}</option>)}</select>
+}
+export function ExerciseEdit({original,d,fields,save,close,session=false,locked=false,future=[],addingTo=null,permanent=true,actionLabel=null,allowReplace=true,headerContent=null,sessionResult=null,routine=false}){
+ const [b,B]=useState(()=>identify(clone(original||item(4,9)))),[routeEdit,RE]=useState(false),[search,Q]=useState('')
+ const previousName=b.name,previousRoute=b.route
+ const refresh=()=>{if(long(b)&&!b.noteRoute&&b.route===previousRoute&&JSON.stringify(defaultNotes({...b,name:previousName}))!==JSON.stringify(defaultNotes(b)))b.noteRoute=noteRoute({...b,name:previousName}).map(cleanNote);B({...b})}
+ const entries=allowReplace?catalogueEntries(d):[],opts=entries.filter(x=>x.b.c===b.c).map(x=>x.b)
+ const filtered=search.trim()?findExercises(entries,{query:search}).map(x=>x.b):opts
+ const recent=[...new Map(d.sessions.slice().reverse().flatMap(s=>s.items.map(x=>[exKey(x),x]))).values()].slice(0,5)
+ const currentLong=long(b)&&session&&original&&exerciseId(b)===exerciseId(original)
+ const noteConfig=long(b)?exerciseParameters(b,currentLong?sessionResult:undefined):null
+ const timingValid=(long(b)?(b.noteRoute||currentLong?[]:['play','rest']):['play','rest','attempt']).every(k=>{if(k==='attempt'&&!long(b)&&!+b.play)return true;const v=b[k];return v==null||v===''||Number.isInteger(+v)&&+v>=(long(b)&&k==='play'?1:0)&&+v<=999})
+ const valid=b.name.trim()&&b.method.trim()&&+b.min>0&&+b.min<=120&&Number.isInteger(+b.min)&&(!(metric(b)||long(b))||b.bpm===''||b.bpm==null||+b.bpm>0)&&timingValid
+ function replace(x){const clean=cleanCatalogueExercise(displayExercise(d,x));B(identify({...clean,min:b.min,priority:priority(b)}))}
+ return <Sheet title={actionLabel|| (addingTo?'Añadir a '+addingTo:original?'Editar ejercicio':'Añadir ejercicio')} close={close} page>
+ {headerContent}{!locked&&allowReplace&&<details open={!original}><summary>{original?'Sustituir ejercicio':'Buscar en el catálogo'}</summary><input type="search" aria-label="Buscar ejercicio" placeholder="Método, estudio, página…" value={search} onChange={e=>Q(e.target.value)}/><Category c={b.c} set={c=>{replace(item(c));Q('')}}/>
+ {!search&&!!recent.length&&<details><summary>Recientes</summary>{recent.map(x=><button className="wide" key={exKey(x)} onClick={()=>replace(x)}><Identity b={x}/></button>)}</details>}
+ <div className="pickList81">{filtered.map((x,i)=><button key={i} className={exKey(x)===exKey(b)?'chosen':''} onClick={()=>{replace(x);Q('')}}><Identity b={x}/><Plus size={18}/></button>)}</div>{!filtered.length&&<p>Sin coincidencias.</p>}{original&&<p className="note">Una equivalencia conserva la finalidad, no necesariamente el tempo o la dificultad.</p>}</details>}
+ <div className="editIdentity82"><Identity b={b} r={currentLong?sessionResult:undefined} route={false} meta={!long(b)} raw/><small>{categories[b.c]}</small></div>
+ {!routine&&<details open={!original}><summary>Identificación y variante</summary><fieldset disabled={locked}>{fields(b,isClarke(b)?'method name':'method name ref variant',refresh)}</fieldset></details>}
+ {!routine&&isClarke(b)&&<div className="methodSettings82"><h3>Qué vas a tocar</h3><p>{exerciseIdentity(b).title}</p><label>Página PDF y números exactos<input disabled={locked} value={b.ref||''} placeholder="PDF 12–15 · nº 46–63" onChange={e=>{b.ref=e.target.value;refresh()}}/></label><label>Variante o articulación<input disabled={locked} value={b.variant||''} placeholder="Ligado, picado, selección…" onChange={e=>{b.variant=e.target.value;refresh()}}/></label><small>Indica tonalidades o fragmento exacto en la variante; conserva la referencia de tu edición.</small></div>}
+ {locked&&!routine&&<p>Conserva la identidad del ejercicio ya registrado. Para otra variante añade una fila.</p>}
+ <div className="grid"><label>Prioridad<select value={priority(b)} onChange={e=>{b.priority=e.target.value;refresh()}}>{['Prioritario','Complementario','Mantenimiento'].map(v=><option key={v}>{v}</option>)}</select></label>
+ <label>Minutos previstos<input type="number" inputMode="numeric" min="1" max="120" value={b.min} onChange={e=>{b.min=e.target.value;refresh()}}/></label></div>
+ {long(b)?<>
+ {currentLong?<p className="note">El recorrido actual se edita en Estudio, desde Recorrido.</p>:<>
+ {!routine&&<label>Recorrido<select disabled={locked} value={b.noteRoute?'Personalizado':b.route||(/mayor|do6/i.test(b.name)?'Diatónico':'Cromático')} onChange={e=>{delete b.noteRoute;b.route=e.target.value;b.name=b.route==='Registro medio'?'Notas largas en el centro':b.route==='Diatónico'?catalog[1][6].split('|')[1]:catalog[1][5].split('|')[1];b.variant=b.route==='Registro medio'?'Do4 a Do5, diatónico':b.route==='Diatónico'?'Do4 a Do6 en do mayor':'Do4 a Sol3 y Do♯4 a Do5';refresh()}}><option>Cromático</option><option>Diatónico</option><option>Registro medio</option>{b.noteRoute&&<option>Personalizado</option>}</select></label>}
+ <button className="wide soft" onClick={()=>RE(true)}>Editar notas · {noteConfig.route.count}</button>
+ {routeEdit&&<NoteEditor b={b} template close={()=>RE(false)} save={xs=>{b.noteRoute=xs.map(cleanNote);refresh();RE(false)}}/>}
+ {!b.noteRoute&&<div className="grid"><label>Tocar por nota (s)<input type="number" min="1" max="999" step="1" value={b.play??''} placeholder={noteConfig.route.entries[0]?.on} onChange={e=>{b.play=e.target.value;refresh()}}/></label><label>Descansar por nota (s)<input type="number" min="0" max="999" step="1" value={b.rest??''} placeholder={noteConfig.route.entries[0]?.off} onChange={e=>{b.rest=e.target.value;refresh()}}/></label></div>}
+ <label>Tempo base (BPM, para notas sin tempo propio)<input type="number" min="1" max="300" step="1" placeholder="60" value={b.bpm??''} onChange={e=>{b.tempo=!!metric(b);b.bpm=e.target.value;refresh()}}/></label>
+ </>}
+ <label className="check"><input type="checkbox" checked={metric(b)} onChange={e=>{b.tempo=e.target.checked;refresh()}}/>Registrar tempo real al finalizar</label>
+ <ParameterSummary b={b} r={currentLong?sessionResult:undefined} label={currentLong?'Configuración actual del recorrido':'Recorrido previsto'} expanded={false}/>
+ </>:<><label className="check"><input type="checkbox" checked={metric(b)} onChange={e=>{b.tempo=e.target.checked;if(!b.tempo)b.bpm='';refresh()}}/>Registrar tempo</label>{metric(b)&&fields(b,'bpm sub',refresh)}</>}
+ <details><summary>{long(b)?'Cuenta atrás, avance y aviso':'Registro, repeticiones y pausas'}</summary>
+ {!long(b)&&<div className="grid"><label>Articulación<input maxLength={160} value={b.articulation||''} onChange={e=>{b.articulation=e.target.value;refresh()}}/></label><label>Dinámica<input maxLength={160} value={b.dynamic||''} onChange={e=>{b.dynamic=e.target.value;refresh()}}/></label></div>}
+ {fields(b,long(b)?'cue':'reg attempt play rest cue',refresh)}
+ <label>Cuenta atrás<select value={b.countdownSeconds||0} onChange={e=>{b.countdownSeconds=+e.target.value;refresh()}}>{[0,3,5,10,15,20,30].map(n=><option key={n} value={n}>{n?n+' s':'Sin cuenta atrás'}</option>)}</select></label>
+ {!long(b)&&!+b.play&&<label className="check"><input type="checkbox" checked={!!b.openClock} onChange={e=>{b.openClock=e.target.checked;refresh()}}/>Cronómetro ascendente (minutos como referencia)</label>}
+ <label className="check"><input type="checkbox" checked={b.autoRest!==false} onChange={e=>{b.autoRest=e.target.checked;refresh()}}/>Iniciar descanso breve automáticamente</label>
+ <label className="check"><input type="checkbox" checked={b.autoNext!==false} onChange={e=>{b.autoNext=e.target.checked;refresh()}}/>Avanzar automáticamente tras descanso breve</label></details>
+ {!timingValid&&<p role="alert">Revisa los tiempos y repeticiones (enteros; tocar por nota de 1 a 999 s, pausa desde 0 s).</p>}
+ {sessionResult&&!long(b)&&<details><summary>Configuración actual del reloj de estudio</summary><ParameterSummary b={original||b} r={sessionResult} label="Configuración actual"/><p className="note">Los parámetros del reloj también se ajustan desde Ciclos en Estudio.</p></details>}
+ <Guide b={b} link={false}/>
+ {session&&<p>{permanent?"Solo los parámetros que cambies se aplicarán a los destinos elegidos. Las sesiones cerradas conservan sus datos.":"La plantilla no está vinculada o ha cambiado. Puedes editar solo esta sesión."}</p>}
+ <button disabled={!valid} className="dark wide" onClick={()=>save({...b,min:+b.min},false)}>{actionLabel||(addingTo?'Añadir a '+addingTo:session?'Solo hoy':'Guardar ejercicio')}</button>
+ {session&&permanent&&<button disabled={!valid} className="wide" onClick={()=>save({...b,min:+b.min},true)}>Hoy y en la plantilla</button>}
+ <Scope targets={future} disabled={!valid} apply={ids=>save({...b,min:+b.min},true,ids)}/>
+ </Sheet>
+}
+function Blocks({d,p,c,update,select,go,fields,choose,closed,active}){
+ const catalogueContext=useCatalog()
+ const [edit,E]=useState(null),[group,G]=useState(0),[pop,P]=useState(null),[amount,A]=useState(''),[durationKind,Dk]=useState('study'),[hist,H]=useState([])
+ const drag=useRef(null),work=sum(p.items),all=total(p)
+ const xs=pop===-1?p.items:rows(p,pop),sample=clone(xs),wanted=pop===-1&&durationKind==='total'?+amount-(all-work):+amount,valid=resize(sample,wanted)
+ function mutate(fn,others=[]){
+  const op=transaction([p,...others],()=>{
+   const before=new Map(p.items.map(x=>[x.slotId,[x.revision,JSON.stringify(x)]]))
+   fn();sortItems(p);attachSlots(p)
+   for(const x of p.items){
+    const old=before.get(x.slotId)
+    if(old&&old[0]===x.revision&&old[1]!==JSON.stringify(x))x.revision++
+   }
+  })
+  H([...hist.slice(-11),op]);update()
+ }
+ function undo(){
+  if(!undoTransaction(d,hist.at(-1)))return alert('El plan ha cambiado. Revisa las sesiones antes de deshacer.')
+  H(hist.slice(0,-1));update()
+ }
+ const targets=edit!=null&&p.items[edit]?futureTargets(d,c,p,p.items[edit]):[]
+ function dialog(i){P(i);Dk(i===-1?'total':'study');A(String(i===-1?(p.target||work)+all-work:sum(rows(p,i))))}
+ function move(i,g,before){
+  if(i==null||p.items[i]===before)return
+  mutate(()=>{const [x]=p.items.splice(i,1);x.group=g;p.items.splice(before?p.items.indexOf(before):p.items.length,0,x)})
+ }
+ function drop(e,g,b){e.preventDefault();e.stopPropagation();move(drag.current,g,b);drag.current=null}
+ function append(a){mutate(()=>{const i=p.groups.length;p.groups.push({title:a.title,pause:a.pause});p.items.push(...clone(a.items).map(b=>({...b,slotId:id(),group:i})))})}
+ return <><section className="budget">
+ <div className="stats">{[[work,'Estudio'],[all-work,'Descansos'],[all,'Total']].map(([n,k])=><div key={k}><b>{n}′</b>{k}</div>)}</div>
+ <div className="row"><button onClick={()=>dialog(-1)}><Clock3 size={17}/>Cambiar duración</button><button disabled={!hist.length} onClick={undo}>Deshacer</button></div>
+ {!!p.target&&<p className="hint">Objetivo · {p.target} min. {p.target===work?'Tiempo asignado.':p.target>work?'Quedan '+(p.target-work)+' min por asignar.':'Sobran '+(work-p.target)+' min.'}</p>}
+ <div className="timeRibbon">{periods(p).map((n,i)=>n>0&&<span key={i} title={(i%2?"Descanso":"Tanda "+(1+i/2))+" · "+n+" min"} className={i%2?"restSegment":""} style={{flex:n}}>{n}′</span>)}</div><p className="note">Las pausas breves cuentan como estudio. Los descansos entre tandas van aparte.</p>
+ {!!p.items.length&&<details><summary>Redistribuir en tandas</summary><p>Vuelve a repartir los ejercicios en orden. Se reemplazan los nombres de las tandas y se dividen los ejercicios que crucen una pausa. Puedes deshacerlo.</p><div className="cta">{[{title:'25 + 5',pattern:[{work:25,pause:5}]},{title:'20 + 5',pattern:[{work:20,pause:5}]},{title:'Sin cortes',pattern:[{work,pause:0}]},...d.presets].map((v,i)=><button key={i} onClick={()=>mutate(()=>{delete p.groups;p.pattern=clone(v.pattern);groupPlan(p)})}>{v.title}</button>)}</div></details>}
+ </section>
+ {p.groups.map((a,g)=>{
+ const list=rows(p,g),name=sectionName(p,g),last=g===p.groups.length-1,template={title:name,pause:a.pause,items:list}
+ return <div key={g} onDragOver={e=>e.preventDefault()} onDrop={e=>drop(e,g)}>
+ <section className="blockPanel">
+ <div className="row"><small>Tanda {g+1} de {p.groups.length}</small><button onClick={()=>dialog(g)}>{sum(list)} min <Pencil size={14}/></button></div>
+ <input aria-label={'Nombre de la tanda '+(g+1)} className="blockTitle" value={a.title} placeholder={'Tanda '+(g+1)} onChange={e=>{a.title=e.target.value;update()}}/>
+ {list.map((b,k)=>{
+  const i=p.items.indexOf(b),next=list[k+1]
+  return <div className="track" key={i} draggable onDragStart={e=>{drag.current=i;e.dataTransfer.setData('text/plain',String(i))}} onDragEnd={()=>drag.current=null} onDrop={e=>drop(e,g,b)}>
+  <button className="entry" onClick={()=>{G(g);E(i)}}><GripVertical size={18}/><Identity b={b}/><b>{b.min}′</b></button>
+  <details className="arrangeDetails"><summary>Orden y acciones</summary>{catalogueContext?.openExercise&&<button className="wide flat" onClick={()=>catalogueContext.openExercise(b)}><BookOpen size={16}/>Abrir ficha en Biblioteca</button>}<div className="arrange">
+  <button aria-label="Subir ejercicio" disabled={!k} onClick={()=>move(i,g,list[k-1])}><ChevronUp size={18}/></button>
+  <button aria-label="Bajar ejercicio" disabled={!next} onClick={()=>move(i,g,list[k+2])}><ChevronDown size={18}/></button>
+  <select value="" aria-label={'Mover '+b.name} onChange={e=>{if(e.target.value!=='')move(i,+e.target.value)}}><option value="">Mover</option>{p.groups.map((v,l)=><option key={l} disabled={l===g} value={l}>{sectionName(p,l)}</option>)}</select>
+  <button aria-label="Duplicar ejercicio" onClick={()=>mutate(()=>p.items.splice(i+1,0,{...clone(b),slotId:id()}))}><Copy size={16}/></button>
+  <button aria-label="Quitar ejercicio" onClick={()=>mutate(()=>p.items.splice(i,1))}><Trash2 size={16}/></button></div>
+  {b.fragment&&b.fragment+1===next?.fragment&&b.name===next.name&&b.method===next.method&&b.bpm===next.bpm&&b.variant===next.variant&&+b.min + +next.min<=120&&<button onClick={()=>mutate(()=>{b.min=+b.min + +next.min;delete b.fragment;p.items.splice(i+1,1)})}>Unir las dos partes</button>}
+  </details></div>})}
+ {!list.length&&<p>Añade un ejercicio o mueve uno aquí.</p>}
+ <div className="grid"><button className="soft" onClick={()=>{G(g);E(p.items.length)}}><Plus size={16}/>Ejercicio</button><button onClick={()=>{if(catalogueContext?.browseLibrary)catalogueContext.browseLibrary(c,p,g);else{select(c,p,g);go(2)}}}><BookOpen size={16}/>Biblioteca</button></div>
+ <details><summary>Opciones de tanda</summary><div className="cta">
+ <button disabled={!g} onClick={()=>mutate(()=>moveGroup(p,g,g-1))}>Subir</button><button disabled={last} onClick={()=>mutate(()=>moveGroup(p,g,g+1))}>Bajar</button>
+ <button onClick={()=>append(template)}>Duplicar al final</button>
+ <button disabled={!list.length} onClick={()=>{d.savedGroups.push(clone(template));update();alert('Plantilla de tanda guardada.')}}>Guardar plantilla</button>
+ <button disabled={p.groups.length===1} onClick={()=>{if(!list.length||confirm('¿Eliminar la tanda y sus ejercicios?'))mutate(()=>{p.items=p.items.filter(b=>b.group!==g);p.items.forEach(b=>{if(b.group>g)b.group--});p.groups.splice(g,1)})}}>Eliminar</button></div></details></section>
+ {!last&&<div className="intermission"><Coffee size={18}/>Descanso <button disabled={!a.pause} onClick={()=>mutate(()=>a.pause--)}>−</button><input aria-label={'Descanso tras tanda '+(g+1)} type="number" inputMode="numeric" min="0" max="240" value={a.pause||''} placeholder="0" onChange={e=>{let n=+e.target.value;if(Number.isInteger(n)&&n>=0&&n<=240)mutate(()=>a.pause=n)}}/>min<button disabled={a.pause===240} onClick={()=>mutate(()=>a.pause++)}>+</button></div>}</div>})}
+ <button className="wide" onClick={()=>append({title:'',pause:5,items:[]})}><Plus size={16}/>Añadir tanda</button>
+ {!!d.savedGroups.length&&<details><summary>Mis plantillas de tanda</summary>{d.savedGroups.map((v,k)=><div className="row" key={k}><button onClick={()=>append(v)}>Añadir {v.title} · {sum(v.items)} min</button><button onClick={()=>{if(confirm('¿Borrar la plantilla?')){d.savedGroups.splice(k,1);update()}}}>Quitar</button></div>)}</details>}
+
+ {pop!==null&&<Sheet title={pop===-1?'Duración de la sesión':sectionName(p,pop)} close={()=>P(null)}>
+ {pop===-1&&<label>Qué quieres modificar<select value={durationKind} onChange={e=>{const next=e.target.value;A(String(next==='total'?wanted+all-work:wanted));Dk(next)}}><option value="total">Tiempo total, incluidos descansos entre tandas</option><option value="study">Tiempo de estudio, sin descansos entre tandas</option></select></label>}
+ <label>{pop===-1&&durationKind==='total'?'Minutos totales':'Minutos de estudio'}<input type="number" inputMode="numeric" value={amount} onChange={e=>A(e.target.value)}/></label>
+ {pop===-1&&<><p>{wanted} min de estudio · {all-work} min de descanso · {wanted+all-work} min en total</p><div className="grid"><button disabled={!Number.isInteger(wanted)||wanted<=0} onClick={()=>{mutate(()=>p.target=wanted);P(null)}}>Fijar objetivo manual</button><button onClick={()=>{mutate(()=>delete p.target);P(null)}}>Sumar ejercicios</button></div></>}
+ {valid?<><h3>Reparto propuesto</h3>{xs.map((b,i)=><p key={i}>{b.method} · {label(b)} · {b.min} → <b>{sample[i].min} min</b></p>)}<button className="dark wide" onClick={()=>{mutate(()=>{resize(xs,wanted);if(pop===-1)p.target=wanted});P(null)}}>Repartir y aplicar</button></>:<p>Para repartir, asigna de 1 a 120 minutos por ejercicio.</p>}</Sheet>}
+ {edit!==null&&<ExerciseEdit d={d} fields={fields} original={p.items[edit]} future={targets} close={()=>E(null)} save={(b,both,ids=[])=>{
+   const old=p.items[edit]
+   mutate(()=>{
+    if(ids.length)applyFuture(d,c,p,edit,old,b,ids)
+    p.items[edit]=old?replaceSlot(old,b):{...b,group,slotId:id()}
+   },targets.filter(t=>ids.includes(t.plan.id)).map(t=>t.plan))
+   E(null)
+ }}/>}</>
+}
+function Matrix({c}){
+ const rows=categories.map((name,i)=>[name,...c.plans.map(p=>minutes({items:p.items.filter(x=>x.c===i)}))]).filter(r=>r.slice(1).some(Boolean))
+ return <details><summary>Minutos por técnica</summary><div className="scroll"><table className="matrix"><thead><tr><th>Bloque</th>{c.plans.map((_,j)=><th key={j}>S{j+1}</th>)}<th>Total</th></tr></thead><tbody>{[...rows,['Estudio',...c.plans.map(minutes)]].map(([n,...vals])=><tr key={n}><th>{n}</th>{vals.map((v,i)=><td key={i}>{v||'–'}</td>)}<th>{vals.reduce((s,x)=>s+x,0)}</th></tr>)}</tbody></table></div></details>
+}
+export function CycleSelect({d,c,select}){
+ return <select aria-label="Microciclo" value={c?.id||''} onChange={e=>select(d.cycles.find(x=>x.id===e.target.value))}>{!c&&<option value=''>Elegir microciclo</option>}{d.mesos.map((m,i)=><optgroup label={'M'+(i+1)+' · '+m.title} key={m.id}>{d.cycles.map((a,j)=>a.meso===m.id&&<option key={a.id} value={a.id}>MC {j+1} · {a.title} ({a.plans.filter(p=>completed(d,p)).length}/{a.plans.length})</option>)}</optgroup>)}<optgroup label='Sin mesociclo'>{d.cycles.filter(a=>a.meso===null).map(a=><option key={a.id} value={a.id}>MC {d.cycles.indexOf(a)+1} · {a.title}</option>)}</optgroup></select>
+}
+export function Plan({d,c,p,select,go,update,fields,msg,choose,view=0,back,planDay,initialDay,create,quick,history,backLabel='Planificación'}){
+ const [edit,E]=useState(null),[modal,M]=useState(''),[picked,K]=useState([]),[dest,D]=useState(c?.meso??''),[scheduleEdit,SE]=useState(false)
+ const registered=p?planSessions(d,p.id).filter(s=>s.done).slice().reverse().sort((a,b)=>(validDay(b.date)?b.date:'').localeCompare(validDay(a.date)?a.date:'')):[]
+ const m=c&&d.mesos.find(x=>x.id===c.meso),num=c?d.cycles.indexOf(c)+1:0,j=c?.plans.indexOf(p)??-1,active=running(d),o=p&&occurrenceFor(d,p.id),state=o&&occurrenceStatus(d,o),closed=p&&(completed(d,p)||['done','partial','cancelled','missed'].includes(state)),rows=modal==='proposal'&&c?suggestions(d,c):[]
+ const close=()=>{M('');E(null)}
+ const [existing,H]=useState('')
+ const future=c?d.cycles.slice(num).filter(a=>a.plans.some(plan=>!d.sessions.some(s=>s.pid===plan.id))):[]
+ const to=future.find(a=>a.id===existing)
+ const hits=to?proposeForExisting(d,c,to,rows,picked):0
+ const scroll=()=>window.scrollTo(0,0)
+ function focus(a,b){select(a,b);close();scroll()}
+ function move(list,i,n){const [x]=list.splice(i,1);list.splice(i+n,0,x);update()}
+ function add(a){const e=addPlan(d,a,c?.id||null);update();focus(e.c,e.p)}
+ function arrows(list,i){return [-1,1].map(n=><button key={n} aria-label={n===1?'Bajar':'Subir'} disabled={!list[i+n]} onClick={()=>move(list,i,n)}>{n===1?<ChevronDown size={17}/>:<ChevronUp size={17}/>}</button>)}
+ function duplicateCycle(){
+  if(modal==='proposal'&&to){
+   if(!hits||!confirm('¿Aplicar los cambios a '+hits+' ejercicios sin iniciar?'))return
+   proposeForExisting(d,c,to,rows,picked,true);update();focus(to,null);return
+  }
+  let target=dest||null
+  if(dest==='new'){const x=makeMeso();d.mesos.push(x);target=x.id}
+  const a=duplicate(c,rows,picked,target);d.cycles.push(a);update();focus(a,null)
+ }
+ if(p)return <div className="narrow">
+ <ContextBack label={'Volver a '+backLabel} onBack={back||(()=>focus(c,null))}/>
+ <h1>{p.title}</h1>
+ <div className="row"><b>{planLabel(d,p,c)} · {minutes(p)} min · {p.items.length} ejercicios</b><button onClick={()=>{d.templates.push(copyPlan(p));update();alert('Rutina guardada. Puedes reutilizarla desde Inicio o Plan.')}}><Copy size={16}/>Guardar rutina</button></div>
+ <section className="planScheduleB2"><div><small>Programación</small><h3>{o?dateText(o.date):'Sin fecha'}{o?.time?' · '+o.time:''}</h3>{o&&<State state={state}/>}</div><div className="cta">{canSchedule(d,p.id)&&<button className="soft" onClick={()=>SE(true)}><CalendarDays size={17}/>{o?'Cambiar fecha':'Programar'}</button>}{o&&<button className="flat" onClick={()=>planDay(o.date)}>Ver día</button>}</div></section>
+ {p.routineId&&<RoutineDifferences d={d} plan={p} update={update}/>}
+ {(!closed||active?.pid===p.id)&&<button className="wide dark planStudy76" disabled={!ready(p)&&active?.pid!==p.id} onClick={()=>choose(c,p)}><Play size={18}/>{active?.pid===p.id?'Continuar estudio':'Preparar estudio'}</button>}
+ {registered.length>0&&<div className="planRecord76"><div><b>Último registro</b><span>{validDay(registered[0].date)?dateText(registered[0].date):'Sin fecha verificable'} · {registered[0].partial?'Incompleto':'Completado'}</span></div><button className="soft" onClick={()=>history?.(registered[0])}>Ver registro</button></div>}
+ {registered.length>1&&<details><summary>Otros registros · {registered.length-1}</summary>{registered.slice(1).map((s,i)=><div className="planRecord76" key={s.sessionId||i}><div><b>{validDay(s.date)?dateText(s.date):'Sin fecha verificable'}</b><span>{s.partial?'Incompleto':'Completado'}</span></div><button onClick={()=>history?.(s)}>Ver registro</button></div>)}</details>}
+ {closed&&<p className="hint">{state==='cancelled'||state==='missed'?'Esta programación no está activa. Cambia la fecha o reactívala para estudiar.':'Sesión registrada. Los cambios de plantilla no alteran su ejecución.'}</p>}
+ {active?.pid===p.id&&<p className="hint">La sesión abierta mantiene su propia configuración. Para cambiarla entra en Estudio.</p>}
+ <details><summary>Nombre, objetivo y organización</summary>{fields(p,'title task goal')}
+ {!planSessions(d,p.id).length&&<label>Microciclo (opcional)<select value={c?.id||''} onChange={e=>{try{const next=movePlan(d,p.id,e.target.value||null);update();focus(next.c,next.p)}catch(e){alert(e.message)}}}><option value="">Sin ciclo</option>{d.cycles.map((a,i)=><option key={a.id} value={a.id}>MC {i+1} · {a.title}</option>)}</select></label>}
+ <div className="cta">{c&&arrows(c.plans,j)}<button onClick={()=>add({...p,title:p.title+' · copia'})}>Duplicar</button>
+ <button disabled={!!o||c&&c.plans.length<2||d.sessions.some(x=>x.pid===p.id)} onClick={()=>{if(confirm('¿Eliminar esta sesión sin registros ni fecha?')&&removePlan(d,p.id)){update();back?.()}}}>Eliminar</button></div></details>
+ {scheduleEdit&&<ScheduleSheet d={d} p={p} initialDay={initialDay} close={()=>SE(false)} update={update}/>}
+ <Blocks key={p.id} {...{d,p,c,select,update,fields,go,active,closed,choose}}/></div>
+ return <>
+ {view===1?<div className="narrow"><RoutinePicker d={d} fields={fields} update={update} onStudy={quick} onPlan={key=>create(null,null,key)}/></div>:<div className={"planLayout "+(view===2?'cycleView81':'')}><aside><div className="row"><small>Ciclos</small><button aria-label="Crear ciclo" onClick={()=>M('newCycle')}><Plus size={16}/></button></div>
+ {d.mesos.map((ms,i)=><section className="cyclelist" key={ms.id}><b>M{i+1} · {ms.title}</b>{ms.macroId&&<small>{d.macros.find(x=>x.id===ms.macroId)?.title}</small>}{ms.durationWeeks&&<small>{ms.durationWeeks} sem.</small>}{d.cycles.map((a,k)=>a.meso===ms.id&&<button key={a.id} className={c===a?'chosen':''} onClick={()=>focus(a,null)}><span>MC {k+1} · {a.title}</span><span>{a.plans.filter(b=>completed(d,b)).length}/{a.plans.length}</span></button>)}</section>)}
+ {d.cycles.some(a=>a.meso===null)&&<section className="cyclelist"><b>Sin mesociclo</b>{d.cycles.filter(a=>a.meso===null).map(a=><button key={a.id} className={a===c?'chosen':''} onClick={()=>focus(a,null)}>MC {d.cycles.indexOf(a)+1} · {a.title}</button>)}</section>}
+ <section className="cyclelist"><div className="row"><b>Sin ciclo</b><button aria-label="Nueva sesión sin ciclo" onClick={()=>create(null,null)}><Plus size={16}/></button></div>{d.standalone.map(a=><button key={a.id} onClick={()=>focus(null,a)}>{a.title}</button>)}</section>
+ <button className="wide" onClick={()=>M('macro')}>Macrociclos y mesociclos</button>
+ <Goals d={d} fields={fields} update={update}/></aside>
+ <article>{view===2&&m&&<section><small>Mesociclo</small><h2>{m.title}</h2><p>{m.goal}</p>{d.cycles.filter(a=>a.meso===m.id).map(a=><button className={"wide "+(a===c?"soft":"")} key={a.id} onClick={()=>focus(a,null)}>MC {d.cycles.indexOf(a)+1} · {a.title} · {a.plans.filter(p=>completed(d,p)).length}/{a.plans.length}</button>)}</section>}<div className="mobileOnly"><CycleSelect d={d} c={c} select={a=>focus(a,null)}/><div className="grid"><button onClick={()=>M('newCycle')}>Nuevo microciclo</button><button onClick={()=>M('macro')}>Macro y mesociclos</button></div>{!!d.standalone.length&&<details><summary>Sesiones sin ciclo · {d.standalone.length}</summary>{d.standalone.map(a=><button key={a.id} className="wide" onClick={()=>focus(null,a)}>{a.title}</button>)}</details>}</div>
+ {msg&&<section><b>Propuesta de ChatGPT</b><p className="pre">{msg}</p></section>}
+ <div className="row"><h2>MC {num} · {c.title}</h2><button onClick={()=>M('names')} aria-label="Editar ciclo"><Pencil size={17}/></button></div>
+ <p>{c.goal}</p><small>{c.durationWeeks??1} {c.durationWeeks===1||!c.durationWeeks?"semana":"semanas"} · {m?m.title:"Sin mesociclo"}</small><div className="cta"><button onClick={()=>{K([]);D(c.meso||'');M('duplicate')}}><Copy size={16}/>Duplicar</button><button className="soft" onClick={()=>{K([]);H('');D(c.meso||'');M('proposal')}}><SlidersHorizontal size={16}/>Proponer siguiente</button></div>
+ <div className="cycleSummary"><b>{c.plans.filter(p=>completed(d,p)).length}/{c.plans.length} sesiones completas</b><span>{c.plans.reduce((s,p)=>s+total(p),0)} min previstos</span></div><CycleWeeks d={d} c={c} open={planDay}/><CycleCompare d={d} c={c}/><Matrix c={c}/>
+ <div className="row"><h3>Sesiones</h3><button onClick={()=>create(null,c?.id||null)}><Plus size={18}/>Añadir sesión</button></div>
+ <div className="cards">{c.plans.map((a,i)=>{
+ const done=completed(d,a),live=active?.pid===a.id,appointment=occurrenceFor(d,a.id),state=appointment&&occurrenceStatus(d,appointment)
+ return <section key={a.id} className={'planCard '+(live||!done&&a===nextPlan(d,c)?'accent':'')}><small>S{i+1} · {state?statusText[state]:done?'Completada':live?'En curso':'Sin fecha'}{appointment?' · '+dateText(appointment.date,{day:'numeric',month:'short'})+(appointment.time?' · '+appointment.time:''):''}</small><h3>{a.title}</h3><p><b>{total(a)} min</b> en total · {a.items.length} ejercicios</p><p className="sub">{minutes(a)} estudio · {total(a)-minutes(a)} descanso · {a.groups.length} tandas</p><div className="prioritybar" aria-label="Distribución de prioridades">{['Prioritario','Complementario','Mantenimiento'].map((k,i)=>{const n=a.items.filter(b=>priority(b)===k).reduce((s,b)=>s+ +b.min,0);return n?<span key={k} className={'pr-'+i} style={{flex:n}} title={k+': '+n+' min'}/>:null})}</div><p className="note">{a.items.filter(b=>priority(b)==='Prioritario').slice(0,3).map(b=>b.name).join(' · ')||'Sin prioridades asignadas'}</p><p className="note">{a.task||[...new Set(a.items.map(x=>x.method))].join(' · ')}</p>
+ <div className="cta"><button onClick={()=>focus(c,a)}><Pencil size={16}/>Editar</button>{!done&&!['cancelled','missed','partial','done'].includes(state)&&<button className="dark" disabled={!ready(a)} onClick={()=>choose(c,a)}><Play size={15}/>{live?'Reanudar':'Preparar'}</button>}</div></section>})}</div>
+ <div className="mobileOnly"><Goals d={d} fields={fields} update={update}/></div></article></div>}
+ {modal==='names'&&<Sheet title="Objetivos y duración" close={close}>{m&&<><h3>Mesociclo</h3>{fields(m,'title goal')}<Weeks value={m.durationWeeks} fallback={4} save={v=>{m.durationWeeks=v;update()}}/></>}<h3>Microciclo</h3>{fields(c,'title goal')}<Weeks value={c.durationWeeks} fallback={1} save={v=>{c.durationWeeks=v;update()}}/><label>Mesociclo (opcional)<select value={c.meso||''} onChange={e=>{c.meso=e.target.value||null;update()}}><option value="">Sin mesociclo</option>{d.mesos.map(a=><option key={a.id} value={a.id}>{a.title}</option>)}</select></label>
+ <button className="dark wide" onClick={close}>Listo</button>
+ {d.cycles.length>1&&!d.sessions.some(s=>s.cid===c.id)&&!c.plans.some(p=>occurrenceFor(d,p.id))&&<button className="wide" onClick={()=>{if(confirm('¿Eliminar este microciclo sin actividad?')){d.cycles=d.cycles.filter(x=>x!==c);update();focus(d.cycles[0],null)}}}>Eliminar microciclo</button>}</Sheet>}
+ {modal==='newCycle'&&<NewCycleSheet d={d} close={close} update={update} focus={focus}/>}
+ {modal==='macro'&&<CycleHierarchy d={d} close={close} update={update} fields={fields}/>}
+
+ {['proposal','duplicate'].includes(modal)&&<Sheet title={modal==='proposal'?'Propuesta para otro ciclo':'Duplicar microciclo'} close={close}>
+ {modal==='proposal'&&future.length>0&&<label>Aplicar propuesta a<select value={existing} onChange={e=>H(e.target.value)}><option value="">Una copia nueva</option>{future.map(a=><option key={a.id} value={a.id}>MC {d.cycles.indexOf(a)+1} · {a.title}</option>)}</select></label>}
+ {(!to||modal!=='proposal')&&<><p>Se copiarán las {c.plans.length} sesiones de MC {num} sin resultados. Podrás editarlas antes de empezar.</p>
+ <label>Destino<select value={dest} onChange={e=>D(e.target.value)}><option value="">Sin mesociclo</option>{d.mesos.map((x,i)=><option key={x.id} value={x.id}>M{i+1} · {x.title}</option>)}<option value="new">Nuevo mesociclo</option></select></label></>}
+ {modal==='proposal'&&<><p>Solo se aplicarán los cambios que marques. Se comparan ejercicio, referencia, variante, registro, pulso y condiciones de serie.</p>{!!progressNotes(d,c).length&&<details><summary>Revisión de calidad y control · {progressNotes(d,c).length}</summary>{progressNotes(d,c).map(x=><section key={x.k}><Identity b={x.b}/><p>{x.pair.map(z=>z.date+' · '+(z.r.rating?z.r.rating+'/5':'Sin valorar')).join(' → ')}</p><p>{x.reason}</p></section>)}<p className="note">Son orientaciones para revisión manual, no cambios automáticos.</p></details>}{rows.map(x=><section key={x.token}><Identity b={x.b}/><p>{x.b.variant} · {x.b.bpm} BPM · {x.b.sub}</p><p>{x.reason}</p>{!!x.delta&&<label className="check"><input type="checkbox" checked={picked.includes(x.token)} onChange={e=>K(e.target.checked?[...picked,x.token]:picked.filter(k=>k!==x.token))}/>Probar {x.tempo} BPM</label>}</section>)}</>}
+ {modal==='proposal'&&to?<><p>Los cambios se aplican únicamente a las coincidencias que aún no hayas iniciado.</p><button className="dark wide" disabled={!hits} onClick={duplicateCycle}>Actualizar {hits} ejercicios</button></>:<button className="dark wide" onClick={duplicateCycle}>Crear microciclo{picked.length?' con '+picked.length+' cambios':''}</button>}</Sheet>}</>
+}
+
+function Weeks({value,fallback,save}){
+ return <label>Duración prevista (semanas)<input type="number" min="1" max="104" value={value??''} placeholder={String(fallback)} onChange={e=>{const n=e.target.value;if(n==='')save(undefined);else if(Number.isInteger(+n)&&+n>=1&&+n<=104)save(+n)}}/><small>Recomendación: {fallback} {fallback===1?'semana':'semanas'}; editable</small></label>
+}
+function NewCycleSheet({d,close,update,focus}){
+ const [name,N]=useState('Nuevo microciclo'),[meso,M]=useState(''),[weeks,W]=useState(1)
+ return <Sheet title="Crear microciclo" close={close}><label>Nombre<input value={name} onChange={e=>N(e.target.value)}/></label><label>Mesociclo (opcional)<select value={meso} onChange={e=>M(e.target.value)}><option value="">Sin mesociclo</option>{d.mesos.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}<option value="new">Nuevo mesociclo</option></select></label><Weeks value={weeks} fallback={1} save={W}/><button className="dark wide" disabled={!name.trim()} onClick={()=>{let mid=meso||null;if(meso==='new'){const m={...makeMeso(),title:'Nuevo mesociclo',durationWeeks:4};d.mesos.push(m);mid=m.id}const c={id:id(),meso:mid,title:name.trim(),goal:'',durationWeeks:weeks||1,plans:[copyPlan()]};d.cycles.push(c);update();focus(c,null)}}>Crear microciclo</button></Sheet>
+}
+function CycleHierarchy({d,close,update,fields}){
+ return <Sheet title="Macro y mesociclos" close={close}>
+ <div className="row"><h3>Macrociclos</h3><button onClick={()=>{d.macros.push({id:id(),title:'Nuevo macrociclo',goal:'',durationWeeks:12});update()}}><Plus size={17}/>Añadir</button></div>
+ {d.macros.map(m=><details key={m.id}><summary>{m.title}</summary>{fields(m,'title goal')}<Weeks value={m.durationWeeks} fallback={12} save={v=>{m.durationWeeks=v;update()}}/><button disabled={d.mesos.some(x=>x.macroId===m.id)} onClick={()=>{if(confirm('¿Eliminar este macrociclo vacío?')){d.macros=d.macros.filter(x=>x!==m);update()}}}>Eliminar</button></details>)}
+ <div className="row"><h3>Mesociclos</h3><button onClick={()=>{d.mesos.push({id:id(),title:'Nuevo mesociclo',goal:'',durationWeeks:4});update()}}><Plus size={17}/>Añadir</button></div>
+ {d.mesos.map(m=><details key={m.id}><summary>{m.title}</summary>{fields(m,'title goal')}<Weeks value={m.durationWeeks} fallback={4} save={v=>{m.durationWeeks=v;update()}}/><label>Macrociclo (opcional)<select value={m.macroId||''} onChange={e=>{m.macroId=e.target.value||null;update()}}><option value="">Sin macrociclo</option>{d.macros.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label><button disabled={d.mesos.length<2||d.cycles.some(c=>c.meso===m.id)} onClick={()=>{if(confirm('¿Eliminar este mesociclo vacío?')){d.mesos=d.mesos.filter(x=>x!==m);update()}}}>Eliminar</button></details>)}
+ <button className="dark wide" onClick={close}>Listo</button></Sheet>
+}

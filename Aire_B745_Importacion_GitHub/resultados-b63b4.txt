@@ -1,0 +1,14 @@
+OK B63B4.1.01 Inicio recibe la proyección exacta de entidades, no el diario v1
+OK B63B4.1.02 Biblioteca → Plan: el ejercicio y su identidad llegan por los callbacks de la aplicación
+OK B63B4.1.03 Plan → Inicio: calendario y sesión se ven en la misma copia local
+OK B63B4.1.04 Inicio → Estudio: ejercicio programado, ID y configuración conservados
+OK B63B4.1.05 Estudio → Evolución: ejecución independiente de la configuración original
+OK B63B4.1.06 Corrección bibliográfica se refleja en Evolución sin reescribir sesión anterior
+OK B63B4.1.07 Sincronización real por comandos en D1 y paridad exacta al abrir un segundo dispositivo
+OK B63B4.1.08 Una edición pequeña cambia una única entidad; no reenumera registros antiguos
+OK B63B4.1.09 Sustituir un objeto legacy ambiguo requiere revisión y conserva la fila anterior
+OK B63B4.1.10 Cambios de otra pestaña bloquean una proyección desfasada sin sobrescribirla
+OK B63B4.1.11 Sin respuesta del servidor: se conserva el comando y la vista puede reintentar
+OK B63B4.1.12 Sin cambios no se crean operaciones y el límite de lotes falla sin alterar datos
+OK B63B4.1.13 El alta de preferencias no abre la puerta a cambios estructurales arbitrarios de raíz
+RESUMEN: 13 pruebas específicas · UI padre + entidades + API D1 local; almacén simulado y datos sintéticos.

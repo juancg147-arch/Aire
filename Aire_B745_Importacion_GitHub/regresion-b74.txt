@@ -1,0 +1,34 @@
+check-b71
+OK 1 Lunes de inicio, cambio de año y rechazo de ajustes inválidos
+OK 2 Reparto, pausas, límites y selección parcial sin cambios previos
+OK 3 Aprobación obligatoria, duplicados y cambios en la agenda
+OK 4 Descanso, recuperación y fechas pasadas
+OK 5 Ocupación previa, horas solapadas o pasadas, sesiones canceladas y no realizadas
+OK 6 Estudio en otra fecha, ejecución y descanso, sin duplicar ni imputar tiempos ausentes
+OK 7 Biblioteca personal y duración mínima del recorrido completo de notas largas
+OK 8 Altas parciales, copia de ajustes y recuperación del diario y sus entidades
+OK 9 Deshacer conserva cambios manuales y retira únicamente las altas intactas
+OK 10 Microciclo y paso a Estudio con protección de sesiones iniciadas
+check-b72
+OK 1 Configuración B7.1 preservada y prioridades validadas
+Ejemplo / sin prioridad 20,25,0,15,20,15,20,15,0,0 con prioridad 15,20,0,15,30,15,25,10,0,0
+OK 2 Ejemplo de prueba y selección parcial sin aumentar minutos ni ocupar el descanso
+OK 3 Se prioriza el objetivo menos cubierto al descontar la agenda
+OK 4 Comparación anterior solo con semana cerrada y tiempos disponibles
+OK 5 Fatiga opcional con cero válido, valores ausentes y fuera de escala
+OK 6 Últimos 28 días, valoraciones y favorito explícito sin inventar verificación
+OK 7 Preferencia por método y caducidad de la comprobación al cambiar de edición
+OK 8 Elección manual y aprobación sin cambiar el historial ni aceptar una revisión obsoleta
+check-b73
+OK 1 Compatibilidad B7.2 y validación de tempos semanales
+OK 2 Dos días comparables y mismo criterio de progresión que los microciclos
+OK 3 Un solo día, variante de subdivisión, registro parcial, valoración baja o inválida y semana abierta
+OK 4 Aviso de fatiga bloquea incrementos sugeridos, conserva la revisión a la baja
+OK 5 Traslado voluntario y ajuste de objetivos sin ocupar descansos, sin cambiar la agenda
+OK 6 Tempo confirmado solo en las sesiones nuevas, datos y copia de respaldo intactos al deshacer
+check-b73-ui
+OK React simulado · revisión, cambio de ejercicio, ajuste de carga, tempo, aprobación, deshacer y navegación
+check-v5
+OK · migración, 3666 comprobaciones de reloj, pausas, marcas, cierre parcial, orden, propuestas y copias
+check-v7
+OK · 23 dossiers, 49 capítulos, 10 ejemplos con duración comprobada, 126 adaptaciones, condiciones de comparación y revisión de calidad

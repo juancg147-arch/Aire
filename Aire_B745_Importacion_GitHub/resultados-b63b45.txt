@@ -1,0 +1,10 @@
+OK 1 Exportación paginada incluye diario, catálogo, configuración, todas las propuestas y nota anterior
+OK 2 Descarga exige cuenta autenticada, cursor y sello de su cuenta
+OK 3 Detecta alteración de registro, propuesta, decisión o recuento
+OK 4 Alta o decisión sin cambio de revisión invalida una copia iniciada
+OK 5 Confirmación de propuesta incluye recibo de una revisión real
+OK 6 Repositorio bloquea copia de cuenta si quedan borradores locales
+OK 7 Restauración exige revisión y aprobación; archivo recalculado no sustituye evidencia real
+OK 8 CAS impide restaurar si surge una propuesta durante la preparación
+OK 9 Restaura diario como revisión nueva, conserva todas las propuestas actuales y reintento exacto
+TOTAL 9

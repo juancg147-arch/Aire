@@ -1,0 +1,6 @@
+OK 1 Compatibilidad B7.2 y validación de tempos semanales
+OK 2 Dos días comparables y mismo criterio de progresión que los microciclos
+OK 3 Un solo día, variante de subdivisión, registro parcial, valoración baja o inválida y semana abierta
+OK 4 Aviso de fatiga bloquea incrementos sugeridos, conserva la revisión a la baja
+OK 5 Traslado voluntario y ajuste de objetivos sin ocupar descansos, sin cambiar la agenda
+OK 6 Tempo confirmado solo en las sesiones nuevas, datos y copia de respaldo intactos al deshacer

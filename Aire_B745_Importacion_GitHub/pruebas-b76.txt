@@ -1,0 +1,3 @@
+OK Inicio → calendario → plan → estudio → evolución → estudio → registro → plan → calendario; contexto, pausa, historial e identidad conservados
+OK catálogo común, búsqueda, selección de tanda, programación independiente, objetivos y selección del reparto
+OK React simulado · propuestas, edición por nota, articulación, sustitución, aprobación y retirada del lote

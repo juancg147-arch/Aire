@@ -1,0 +1,42 @@
+## b745
+OK El calendario y el registro permiten iniciar hoy, sin arrancar al consultar.
+OK Selección por hora compartida con Inicio.
+OK Pausa, reanudación, una sola sesión abierta y fin del día.
+## b744
+OK semana y acciones secundarias
+OK inicio y calendario
+OK progreso, origen histórico y plan intacto
+## b717
+OK renderizado de Inicio y Estudio, cuenta atrás, inicio único, pausa, conservación, reanudación, rechazo de fechas distintas, sesiones vacías y cerradas
+## b725
+OK sesión única, reanudación tras restaurar, cuenta atrás restante y rechazo de dobles pulsaciones
+OK avance manual y directo, descanso de tanda respetado, tiempos diferenciados y cierre pendiente de confirmación
+OK resultado inválido y ejercicio con registro previo, incluido esfuerzo cero
+OK reapertura simulada del audio al reanudar y respeto del silencio
+## b725-ui
+OK controles simulados de Inicio y Estudio, borrador, desmarcar, avance, reabrir cierre y confirmar
+OK historial restaurado, propuesta desplegada para la sesión correcta y cancelación sin cambios
+## b743-ui
+OK Reducir, mantener, cancelar y deshacer los ajustes combinados sin escrituras.
+OK Confirmar las sesiones conserva metas e historial y usa la variante elegida.
+## b741-render
+OK React muestra la alternativa en Estudio, el desglose de Evolución y la opción Ejercicio sin modificar el diario.
+OK Los botones de tiempo abren solo las fuentes de la variante o del original, con sus duraciones respectivas.
+## b719
+OK resumen e historial, tiempos, fatiga cero, intentos, avisos, pendientes, sin valoración, cambios de plan y registros antiguos
+## b62-validation
+OK B62V.01 Sin permiso no se abre el diario de una cuenta sin red
+OK B62V.02 Dos activaciones de la misma cuenta mantienen un único permiso válido
+OK B62V.03 Dos primeras versiones independientes de una cuenta vacía requieren elegir el diario entero
+OK B62V.04 Rama fundada en revisión común se recupera sin red y se combina con cambios remotos independientes
+OK B62V.05 La confirmación de una comparación caducada no sobrescribe otra revisión
+OK B62V.06 Retirar el acceso sin red conserva el borrador y exige volver a verificar la cuenta
+OK B62V.07 Fallar las dos memorias impide desactivar el permiso con un borrador no recuperable
+OK B62V.08 Cambiar la cuenta durante la instalación del arranque no concede permiso al diario anterior
+OK B62V.09 Un acuse recibido mientras existe otra edición avanza la base de IndexedDB sin retirar la rama
+OK B62V.10 Una rama sin acreditación antigua no puede promover la base ni archivar con permiso revocado
+OK B62V.11 La identidad cambiada mientras se comprueba la conexión impide enviar el borrador privado
+OK B62V.12 El service worker rechaza HTML obsoleto y solo usa el arranque neutral para navegación
+OK B62V.13 Actualizar un service worker antiguo exige una copia de la versión nueva, no la anterior
+RESUMEN: 13 validaciones independientes B6.2 · callbacks y API reales, dispositivo y red simulados.
+HTML autónomo verificado · Estudio del día

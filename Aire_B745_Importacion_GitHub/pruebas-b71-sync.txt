@@ -1,0 +1,2 @@
+OK Ajustes y sesiones recuperados en una segunda réplica sintética
+OK Deshacer sincronizado sin perder los objetivos

@@ -1,0 +1,11 @@
+OK 1 No se concede el acceso sin permiso; sin red no se inventa un diario
+OK 2 Descarga interrumpida conserva etapa, pero impide abrir copia incompleta sin red
+OK 3 Edición sin conexión, reconstrucción tras nueva instancia y envío sin duplicados
+OK 4 Aprobación confirmada pero descarga cortada: resultado explícito y recuperación en nueva apertura
+OK 5 Respuesta de aprobación perdida: resultado desconocido, comprobar y recuperar sin repetir cambio
+OK 6 Cambio de cuenta bloquea la copia anterior, siguiente cuenta requiere permiso independiente
+OK 7 Caducidad de sesión en bandeja revoca permiso de acceso offline
+OK 8 Respuesta HTTP de acceso denegado o conflicto no equivale a desconexión
+OK 9 Una pestaña que vuelve al primer plano detecta el cambio de cuenta
+OK 10 Estudio iniciado sin red: tras reabrir, se conserva el registro y se persiste el reloj en pausa
+TOTAL 10

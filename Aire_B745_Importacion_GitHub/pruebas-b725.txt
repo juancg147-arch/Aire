@@ -1,0 +1,69 @@
+## b725
+OK sesión única, reanudación tras restaurar, cuenta atrás restante y rechazo de dobles pulsaciones
+OK avance manual y directo, descanso de tanda respetado, tiempos diferenciados y cierre pendiente de confirmación
+OK resultado inválido y ejercicio con registro previo, incluido esfuerzo cero
+OK reapertura simulada del audio al reanudar y respeto del silencio
+## b725-ui
+OK controles simulados de Inicio y Estudio, borrador, desmarcar, avance, reabrir cierre y confirmar
+OK historial restaurado, propuesta desplegada para la sesión correcta y cancelación sin cambios
+## b717
+OK renderizado de Inicio y Estudio, cuenta atrás, inicio único, pausa, conservación, reanudación, rechazo de fechas distintas, sesiones vacías y cerradas
+## b718
+OK borrador, puntuación, guardado sin avance, tempo, intentos, validación, conservación de tiempos y notas, historial y recomendaciones
+## b719
+OK resumen e historial, tiempos, fatiga cero, intentos, avisos, pendientes, sin valoración, cambios de plan y registros antiguos
+## b76-ui
+OK Inicio → calendario → plan → estudio → evolución → estudio → registro → plan → calendario; contexto, pausa, historial e identidad conservados
+## b716-ui
+OK tres secciones, minutos y tempo conservados, validación por sección y regreso de la vista previa sin escritura
+## b715-ui
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+## b720-ui
+OK controles simulados de propuesta, vista previa y deshacer antes de guardar
+## b724-ui
+OK interfaz simulada · tempo, deshacer, bloqueo de calendario y ajustes obsoletos, vuelta al borrador
+## b724
+OK A4 · 11 obsoleto bloqueado sin escrituras, confirmación parcial y nueva propuesta de 9 min
+OK D1 · 72 y 60 separados, cambio elegido, mismo reparto, guardado y restauración
+OK series, varios tempos, registro independiente, fatiga y sesión ya programada
+OK recorrido distinto, propuesta limpia sin copiar resultados, control de duración
+OK cambios relevantes invalidan la vista previa, las anotaciones libres se conservan
+## b723
+OK A2 · 9 y 2, umbral incluido, límite desactivado, revisión, reparto y vista previa sin escritura
+OK ventanas de fatiga · cero, fechas, registros abiertos y valores ausentes o inválidos
+OK A6 · misma evidencia, semana y microciclo coinciden en 64, 60 y 56 BPM
+OK A3 · 8, 10, 14 y 0 minutos, cambio de referencia explícito y separado de la progresión
+OK aplicación aprobada, restauración, meta intacta, deshacer lote y control de aumento con aviso
+## b722
+OK B7.22 A1 · ejercicio y series producen 9 min, mismo resumen numérico, origen y repaso coherentes
+OK B7.22 · sin duplicados, cero, discrepancias, datos incompletos, varios tempos y esfuerzo máximo
+OK B7.22 A5 · rechazo antes de guardar, corrección, recálculo a 11 min y recuperación del valor anterior
+OK B7.22 · editor compartido, aviso visible, alta y retirada de series en borrador
+## b3
+OK B3.01 Cuenta atrás no consume tiempo de ejercicio ni tanda; pausa/reanudación
+OK B3.02 Ejecución continua, otros tiempos y descanso absoluto diferenciados
+OK B3.03 Confirmación manual de descanso y siguiente vuelta, sin contar espera
+OK B3.04 Descanso breve prolongado y terminado manualmente sin alterar prescripción
+OK B3.05 Intentos repetidos y descartados permanecen con tiempos propios
+OK B3.06 Checkpoint persistente conserva fracciones y no duplica segundos
+OK B3.07 Materialización automática y corrección manual no duplican ni inventan tiempos
+OK B3.08 Descanso entre tandas prolongado no consume ejecución ni afecta al plan
+OK B3.09 Notas largas, cuenta atrás y regulador comparten fase medida
+OK B3.10 Migración v8 → v9 conserva agenda, historial y plan; copias válidas
+OK B3.11 Configuración final reutilizada sin tiempos reales ni intentos
+OK B3.12 Totales compartidos y validación de registros estructurados inválidos
+## b4
+OK B4.01 Fechas inclusivas, semanas de lunes a domingo, mes y rango inválido
+OK B4.02 Tiempos medidos y no clasificados; no se imputan descansos generales a ejercicios
+OK B4.03 Ceros explícitos no se confunden con ausencia; fases genéricas B2 no se inventan
+OK B4.04 Agenda usa fecha prevista, sesión usa fecha real; canceladas y futuras no penalizan
+OK B4.05 Ejercicios sustituidos o añadidos no cuentan como originales; sin plan se indica desconocido
+OK B4.06 Identidad estable con nombre cambiado, filtros por categoría/método/ciclo y sin ciclo
+OK B4.07 Los registros parciales de reloj también aparecen en históriales y evolución
+OK B4.08 Condiciones y tempo comparable: no mezclar referencias y no sustituir dato ausente
+OK B4.09 Notas largas: intentos repetidos y marcas omitidas sin inferir sonido ni tiempo
+OK B4.10 Corrección actualiza proyección, conserva original y vincula origen exportado
+OK B4.11 Sumas de distribución y días coinciden sin duplicar tiempos de sesión; externos separados
+OK B4.12 Proyección no modifica datos; entradas legacy sin fecha no entran en estadística fechada
+OK B4.13 Calendario mantiene fecha real y programada, y aplica filtros sin cambiar agenda
+HTML autónomo verificado

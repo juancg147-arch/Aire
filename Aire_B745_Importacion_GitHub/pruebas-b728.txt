@@ -1,0 +1,65 @@
+## b728
+OK Prioridad de Flexibilidad, dos alternativas, 75 minutos y borrador intacto.
+OK Agenda previa, estudio, datos inciertos, etiquetas, avisos de fatiga, separación y desempate por historial.
+OK 64 selecciones y 28 intercambios sin perder parámetros, minutos, tandas ni días excluidos.
+OK Rechazo de selección distinta, alteración y datos obsoletos. Confirmación, persistencia y deshacer.
+## b728-ui
+OK Comparación, vista semanal, cambio de fechas, deshacer intercambio, confirmación y retirada del lote.
+## b71
+OK 1 Lunes de inicio, cambio de año y rechazo de ajustes inválidos
+OK 2 Reparto, pausas, límites y selección parcial sin cambios previos
+OK 3 Aprobación obligatoria, duplicados y cambios en la agenda
+OK 4 Descanso, recuperación y fechas pasadas
+OK 5 Ocupación previa, horas solapadas o pasadas, sesiones canceladas y no realizadas
+OK 6 Estudio en otra fecha, ejecución y descanso, sin duplicar ni imputar tiempos ausentes
+OK 7 Biblioteca personal y duración mínima del recorrido completo de notas largas
+OK 8 Altas parciales, copia de ajustes y recuperación del diario y sus entidades
+OK 9 Deshacer conserva cambios manuales y retira únicamente las altas intactas
+OK 10 Microciclo y paso a Estudio con protección de sesiones iniciadas
+## b71-ui
+OK Controles React simulados · editar, previsualizar, desmarcar, confirmar 5 días, revisar y deshacer
+## b72
+OK 1 Configuración B7.1 preservada y prioridades validadas
+Ejemplo / sin prioridad 20,25,0,15,20,15,20,15,0,0 con prioridad 15,20,0,15,30,15,25,10,0,0
+OK 2 Ejemplo de prueba y selección parcial sin aumentar minutos ni ocupar el descanso
+OK 3 Se prioriza el objetivo menos cubierto al descontar la agenda
+OK 4 Comparación anterior solo con semana cerrada y tiempos disponibles
+OK 5 Fatiga opcional con cero válido, valores ausentes y fuera de escala
+OK 6 Últimos 28 días, valoraciones y favorito explícito sin inventar verificación
+OK 7 Preferencia por método y caducidad de la comprobación al cambiar de edición
+OK 8 Elección manual y aprobación sin cambiar el historial ni aceptar una revisión obsoleta
+## b73
+OK 1 Compatibilidad B7.2 y validación de tempos semanales
+OK 2 Dos días comparables y mismo criterio de progresión que los microciclos
+OK 3 Un solo día, variante de subdivisión, registro parcial, valoración baja o inválida y semana abierta
+OK 4 Aviso de fatiga bloquea incrementos sugeridos, conserva la revisión a la baja
+OK 5 Traslado voluntario y ajuste de objetivos sin ocupar descansos, sin cambiar la agenda
+OK 6 Tempo confirmado solo en las sesiones nuevas, datos y copia de respaldo intactos al deshacer
+## b79
+OK límites entre semanas, recuperación, agenda, cobertura, selección parcial, aprobación, deshacer y rechazo de datos obsoletos
+## b79-ui
+OK controles de separación, selección, restablecer y guardar el reparto revisado
+## b715
+OK semanas provisional y cerrada, evidencias, cambios combinados, exclusiones, descansos, falta de tiempo, datos obsoletos, confirmación parcial y retirada
+## b715-ui
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+## b720
+OK ventana de 7 días, sesión pendiente, repaso, nueva ejecución, duplicados, sustitución sin más minutos, cambios externos, aprobación parcial e historial
+## b724-ui
+OK interfaz simulada · tempo, deshacer, bloqueo de calendario y ajustes obsoletos, vuelta al borrador
+## b725-ui
+OK controles simulados de Inicio y Estudio, borrador, desmarcar, avance, reabrir cierre y confirmar
+OK historial restaurado, propuesta desplegada para la sesión correcta y cancelación sin cambios
+## b726
+OK Repetir minutos protege jornadas especiales, estudio, citas, ceros y entradas inválidas.
+OK El hueco coincide con el reparto en seis casos de horario y ocupación.
+OK Ejecución y pausas se descuentan en su apartado, sin duplicar la planificación.
+## b726-ui
+OK Día seleccionado, horarios, edición, copia, deshacer, déficit y vista previa sin escrituras.
+## b727
+OK Una fila por técnica, acceso desde Estudio, minutos por día y descanso sin mutar el resumen.
+OK Repasos sin objetivo, varios ejercicios, periodos abiertos, datos ausentes y objetivos sin hueco.
+OK Retirada selectiva, recálculo de 75 a 70 min, 72 BPM preservados y rechazo de registros obsoletos.
+## b727-ui
+OK Filtro, comparación diaria, retirada independiente, vista previa y regreso al borrador sin guardar.
+HTML autónomo verificado

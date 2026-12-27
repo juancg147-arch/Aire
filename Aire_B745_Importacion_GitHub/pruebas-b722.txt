@@ -1,0 +1,71 @@
+B722
+OK B7.22 A1 · ejercicio y series producen 9 min, mismo resumen numérico, origen y repaso coherentes
+OK B7.22 · sin duplicados, cero, discrepancias, datos incompletos, varios tempos y esfuerzo máximo
+OK B7.22 A5 · rechazo antes de guardar, corrección, recálculo a 11 min y recuperación del valor anterior
+OK B7.22 · editor compartido, aviso visible, alta y retirada de series en borrador
+B718
+OK borrador, puntuación, guardado sin avance, tempo, intentos, validación, conservación de tiempos y notas, historial y recomendaciones
+B719
+OK resumen e historial, tiempos, fatiga cero, intentos, avisos, pendientes, sin valoración, cambios de plan y registros antiguos
+B720
+OK ventana de 7 días, sesión pendiente, repaso, nueva ejecución, duplicados, sustitución sin más minutos, cambios externos, aprobación parcial e historial
+B720-ui
+OK controles simulados de propuesta, vista previa y deshacer antes de guardar
+B717
+OK renderizado de Inicio y Estudio, cuenta atrás, inicio único, pausa, conservación, reanudación, rechazo de fechas distintas, sesiones vacías y cerradas
+B713
+OK comparación, días distintos, parciales, precisión ponderada, datos ausentes, controles, acceso a fuentes e integridad
+B714
+OK ejercicio, tempo, registro, días distintos, precisión, alertas, datos ausentes, subida, consolidación y descarga sin escritura
+B714-ui
+OK vista previa, borrador, deshacer y guardado independiente del calendario
+B715
+OK semanas provisional y cerrada, evidencias, cambios combinados, exclusiones, descansos, falta de tiempo, datos obsoletos, confirmación parcial y retirada
+B715-ui
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+B710
+OK cuatro semanas, progresión, descarga, mantenimiento, sesiones abiertas y parciales, disponibilidad, ciclos de duración distinta y restauración
+B73
+OK 1 Compatibilidad B7.2 y validación de tempos semanales
+OK 2 Dos días comparables y mismo criterio de progresión que los microciclos
+OK 3 Un solo día, variante de subdivisión, registro parcial, valoración baja o inválida y semana abierta
+OK 4 Aviso de fatiga bloquea incrementos sugeridos, conserva la revisión a la baja
+OK 5 Traslado voluntario y ajuste de objetivos sin ocupar descansos, sin cambiar la agenda
+OK 6 Tempo confirmado solo en las sesiones nuevas, datos y copia de respaldo intactos al deshacer
+B74
+OK 1 Dos días distintos de notas largas, registro declarado e intentos correctos
+OK 2 Dinámica solo con la misma secuencia y sin usar repeticiones descartadas
+OK 3 Sin aumento por datos insuficientes, intentos descartados, registros distintos o aviso de fatiga
+OK 4 Identidad y perfil individual conservados, sin importar resultados como prescripción
+OK 5 Reloj de tres notas, perfil al 60 %, historial, copia y continuidad entre semanas
+OK 6 Cuatro repeticiones cronometradas, tiempos mínimos y condiciones diferenciadas en Evolución
+B78
+OK Comparación, prioridades, carga, fatiga, registros parciales o ausentes, borrador aislado y apertura de prueba
+B3
+OK B3.01 Cuenta atrás no consume tiempo de ejercicio ni tanda; pausa/reanudación
+OK B3.02 Ejecución continua, otros tiempos y descanso absoluto diferenciados
+OK B3.03 Confirmación manual de descanso y siguiente vuelta, sin contar espera
+OK B3.04 Descanso breve prolongado y terminado manualmente sin alterar prescripción
+OK B3.05 Intentos repetidos y descartados permanecen con tiempos propios
+OK B3.06 Checkpoint persistente conserva fracciones y no duplica segundos
+OK B3.07 Materialización automática y corrección manual no duplican ni inventan tiempos
+OK B3.08 Descanso entre tandas prolongado no consume ejecución ni afecta al plan
+OK B3.09 Notas largas, cuenta atrás y regulador comparten fase medida
+OK B3.10 Migración v8 → v9 conserva agenda, historial y plan; copias válidas
+OK B3.11 Configuración final reutilizada sin tiempos reales ni intentos
+OK B3.12 Totales compartidos y validación de registros estructurados inválidos
+B4
+OK B4.01 Fechas inclusivas, semanas de lunes a domingo, mes y rango inválido
+OK B4.02 Tiempos medidos y no clasificados; no se imputan descansos generales a ejercicios
+OK B4.03 Ceros explícitos no se confunden con ausencia; fases genéricas B2 no se inventan
+OK B4.04 Agenda usa fecha prevista, sesión usa fecha real; canceladas y futuras no penalizan
+OK B4.05 Ejercicios sustituidos o añadidos no cuentan como originales; sin plan se indica desconocido
+OK B4.06 Identidad estable con nombre cambiado, filtros por categoría/método/ciclo y sin ciclo
+OK B4.07 Los registros parciales de reloj también aparecen en históriales y evolución
+OK B4.08 Condiciones y tempo comparable: no mezclar referencias y no sustituir dato ausente
+OK B4.09 Notas largas: intentos repetidos y marcas omitidas sin inferir sonido ni tiempo
+OK B4.10 Corrección actualiza proyección, conserva original y vincula origen exportado
+OK B4.11 Sumas de distribución y días coinciden sin duplicar tiempos de sesión; externos separados
+OK B4.12 Proyección no modifica datos; entradas legacy sin fecha no entran en estadística fechada
+OK B4.13 Calendario mantiene fecha real y programada, y aplica filtros sin cambiar agenda
+HTML autónomo verificado

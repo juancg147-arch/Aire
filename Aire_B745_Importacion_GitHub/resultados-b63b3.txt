@@ -1,0 +1,19 @@
+OK B63B3.01 Permiso explícito, cuenta verificada y acceso bloqueado sin permiso
+OK B63B3.02 Primera descarga paginada, corte, reapertura del almacén y reanudación
+OK B63B3.03 Cursor queda ligado a revisión, cuenta y generación; lectura antigua intacta
+OK B63B3.04 Delta de revisión fija aplica bajas y cambios sin sustituir el resto
+OK B63B3.05 Borrador de sesión sin red, guardado durable y CAS entre pestañas
+OK B63B3.06 Dos cambios offline encadenados y lectura confirmada separada
+OK B63B3.07 Servidor confirma pero se pierde respuesta; reintento exacto sin duplicado
+OK B63B3.08 Dos pestañas sincronizan la misma operación; solo una revisión nueva
+OK B63B3.09 Recibo adulterado no elimina la cola; recibo real recupera la operación
+OK B63B3.10 Cambios independientes de dos dispositivos se combinan sin permisos adicionales
+OK B63B3.11 Edición concurrente del mismo registro conserva ambos valores para revisión
+OK B63B3.12 Restauración remota cambia generación; borrador antiguo no se aplica automáticamente
+OK B63B3.13 Página alterada no avanza el punto de reanudación ni cambia la copia confirmada
+OK B63B3.14 Cambio de cuenta bloquea la anterior y conserva su cola y borrador
+OK B63B3.15 Sesión remota caducada durante sincronización bloquea acceso sin perder pendientes
+OK B63B3.16 Fallo local durante escritura revierte cambios y no declara el borrador guardado
+OK B63B3.17 Revocación durante una petición impide confirmar en la copia local
+OK B63B3.18 Recuperación de evidencia anterior sin conversión ni escritura, con cuenta verificada
+RESUMEN: 18 pruebas · almacenamiento transaccional simulado + D1 local por API. Datos sintéticos.

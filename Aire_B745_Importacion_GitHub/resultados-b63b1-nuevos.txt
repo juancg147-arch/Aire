@@ -1,0 +1,31 @@
+OK B63B1.01 Canonicalización estable; conserva valores, arrays, Unicode y distingue ausente de null
+OK B63B1.02 JSON estricto rechaza claves duplicadas y peligrosas, no finitos, accessors y arrays discontinuos
+OK B63B1.03 Fragmentos UTF-8 >1,5 MB, cortes multibyte, huella y número de bytes comprobados
+OK B63B1.04 Importación v9 conserva bytes originales y reconstruye contenido exacto sin preparar ni migrar
+OK B63B1.05 V9 conserva preferencias ausentes frente a null, valores cero y vacíos, legado y órdenes
+OK B63B1.06 V1–v8 no se transforma implícitamente; fuente inválida o ambigua rechazada
+OK B63B1.07 IDs de planes comunes a ciclos y autónomos; duplicado no se corrige ni deduplica
+OK B63B1.08 Legacy sin sessionId: identidad estable en reintento, no se añade campo ni se recalcula al editar
+OK B63B1.09 Importación rechaza mapa legacy alterado, identidad intercambiada, fuente o huella modificadas
+OK B63B1.10 Detecta huérfanos, rangos duplicados y colecciones ocultas en raíz
+OK B63B1.11 Corpus rico: catálogo, variantes, PDF, notas largas, intentos, corrección, rutinas y descansos
+OK B63B1.12 Sesión activa con temporizador y estado de progreso no se retoca al migrar
+OK B63B1.13 Lectura aislada: mutar datos devueltos o fuente durante apertura no cambia el repositorio
+OK B63B1.14 Orden estable con rango intermedio; mover plan conserva ID, lineage y slots
+OK B63B1.15 Una edición actualiza solo su entidad, digest y revisión; no cambia prescripción ni resto
+OK B63B1.16 Comando idempotente y respuesta perdida; mismo operationId con otro contenido se rechaza
+OK B63B1.17 Concurrencia de dos comandos sobre la misma base: CAS no pierde primera edición
+OK B63B1.18 Cambio de revisión de entidad, cuenta o generación se rechaza incluso con revisión global correcta
+OK B63B1.19 Cambios múltiples atómicos: plan eliminado y vínculo pendiente inválido revierten lote entero
+OK B63B1.20 No se puede reescribir prescripción, eliminar sesión ni modificar resultado histórico sin corrección
+OK B63B1.21 Corrección inventada o duplicada no se confirma, y snapshot accessor no se ejecuta
+OK B63B1.22 Confirmación de agenda y sesión en mismo lote conserva la relación; dos activas son inválidas
+OK B63B1.23 Paginación por fecha, sin payload, cursor ligado a filtros y revisión; después de editar se invalida
+OK B63B1.24 Relaciones por ID común incluyen planes, sesiones, origen, variantes y catálogo histórico
+OK B63B1.25 Nuevo anónimo con identidad explícita mantiene clave; no se puede fabricar clave legacy
+OK B63B1.26 Diff no empareja una nueva importación ni pierde identidades anónimas
+OK B63B1.27 Comando inline excesivo no bloquea la base ni pierde borrador de quien lo envió
+OK B63B1.28 Cinco años sintéticos: más de 22 MB, 1300 sesiones y todas las relaciones reconstruidas
+MEDICIÓN B63B1 · {"sessions":1300,"sourceBytes":22044532,"entities":3936,"entityBytes":11956,"commandBytes":12470,"elapsedMs":37510}
+OK B63B1.29 Ventana de un año y edición individual sobre diario grande sin límite global de 1,5 MB
+RESUMEN: 29 pruebas B6.3b.1 · codec, identidad estable, fragmentos, repositorio de referencia y paridad; no API ni IDB.

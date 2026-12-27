@@ -1,0 +1,179 @@
+// @ts-nocheck
+'use client'
+import {DemandFilters,DemandEditor,FamilyComparison} from './Demand'
+import {demandText} from './demand.mjs'
+import {Identity,ParameterSummary} from './ExerciseIdentity'
+import {exerciseIdentity,clarkeStudy} from './presentation.mjs'
+import {Manual,Sources} from './Pedagogy'
+import {useState,useEffect,useMemo} from 'react'
+import {Star,BookOpen,Plus,Play,Copy,History,ChevronRight,Search,FileText} from 'lucide-react'
+import {useCatalog} from './CatalogContext'
+import {guideItem,catalogueEntries,methodsFor,findExercises,relatedEntries,normalize,methodId,exercisePref,methodPref,setCatalogPref,verificationFor,verificationSignature,pdfLink,urlOK,sourceFor,displayExercise} from './catalogue.mjs'
+import {categories} from './model'
+import {exerciseId} from './identity.mjs'
+import {hasResult} from './clock.mjs'
+import {topics,books,units,unitFor,reading} from './guides'
+import {dossiers,checks} from './knowledge/methods'
+import {exKey} from './practice.mjs'
+import {libraryPush,libraryBack,exerciseTarget,methodTarget} from './library-navigation.mjs'
+const match=(u,key)=>u[5].split(' ').includes(key)
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+export {guideItem}
+export function alternatives(b,choices){
+ const u=unitFor(b),tag=u?.[5].split(' ')[0]
+ const matches=units.filter(x=>x!==u&&tag&&match(x,tag)&&!['co','ma','ch','or','pr'].includes(x[0]))
+ const preferred=matches.filter(x=>x[5].split(' ')[0]===tag||x[0]==='sc'||x[0]==='sa')
+ return [...preferred.map(x=>guideItem(x)),...choices].filter((x,i,a)=>exKey(x)!==exKey(b)&&a.findIndex(y=>exKey(y)===exKey(x))===i)
+}
+function Method({id,read,level=1}){
+ const d=dossiers[id]
+ if(!d)return <p className="note">Acuerdos de estudio personales. No son instrucciones de un método publicado.</p>
+ return <div className="dossier">
+ <p className="methodAim">{d.aim}</p>
+ {level>0&&<><h3>Fundamentos del método</h3><div className="documentScope"><small>Resumen documental heredado · pendiente de contraste</small><p>{d.scope}</p></div>
+ {d.principles.map(([title,body])=><div key={title} className="principle"><h4>{title}</h4><p>{body}</p></div>)}
+ <h3>Cómo estudiarlo</h3><small>Lectura pedagógica · no es una cita literal</small><p>{d.pedagogy}</p><h3>Cómo evaluar el trabajo</h3><p>{d.evaluate}</p></>}
+ {level===2&&<><h3>Lectura heredada de la edición</h3>{reading[id]?.map(([title,body])=><div className="principle" key={title}><h4>{title}</h4><p>{body}</p></div>)}<Sources ids={d.sources}/></>}
+ {!!read&&<div className="methodLinks"><small>Otras lecturas · orientación, no equivalencia verificada</small><div className="cta">{d.related.map(k=><button key={k} onClick={()=>read(k)}>{books[k][0]}</button>)}</div></div>}
+ </div>
+}
+function Levels({value,onChange}){
+ return <div className="tabset readLevels">{['Esencial','Detallada','Fuentes'].map((m,i)=><button key={i} aria-pressed={i===value} className={value===i?'current':''} onClick={()=>onChange(i)}>{m}</button>)}</div>
+}
+const reference=u=>(['pr','col'].includes(u[0])?'':'PDF ')+u[2]
+function Detail({initial,add}){
+ const [u,U]=useState(initial),[level,L]=useState(0),[chosen,C]=useState('')
+ if(!u)return <p>No se ha asociado una ficha documental exacta a esta fila. Consulta el método desde la biblioteca o introduce su referencia en el plan.</p>
+ const [author,title]=books[u[0]],tag=u[5].split(' ')[0],own=u[0]==='pr'
+ const related=units.filter(x=>x!==u&&x[0]!==u[0]&&x[0]!=='pr'&&match(x,tag))
+ const similar=related.find(x=>[x[0],x[1]].join('|')===chosen)
+ const criterion=checks[u[0]+'|'+u[1]]||dossiers[u[0]]?.evaluate||'Registra las condiciones utilizadas y comprueba el sonido y la comodidad de la siguiente entrada.'
+ return <div className="guide">
+ <Identity b={guideItem(u)} raw/><p className="note">{title}</p>
+ <div className="source"><small>Cómo estudiarlo</small><p>{u[4]}</p></div><details><summary>{own?'Acuerdo personal':'Notas documentales heredadas · no verificadas en B5'}</summary><p>{u[3]}</p></details>
+ <div className="principle"><h4>Qué comprobar</h4><p>{criterion}</p></div>
+ {!own&&<><Levels value={level} onChange={L}/><Method id={u[0]} level={level}/></>}
+
+ {add&&<button className="wide dark" onClick={()=>add(guideItem(u))}>Añadir este ejercicio a la plantilla</button>}
+ {!!related.length&&<details><summary>Materiales de finalidad similar · orientación no verificada · {related.length}</summary><p>Comparten la familia «{topics[tag][0]}». No son equivalencias exactas de carga, tempo, registro ni articulación. Ajusta el ejercicio nuevo por su dificultad y establece otra referencia.</p><label>Comparar con<select value={chosen} onChange={e=>C(e.target.value)}><option value="">Elige otro método…</option>{related.map(x=><option key={x[0]+x[1]} value={[x[0],x[1]].join('|')}>{books[x[0]][0]} · {x[1]}</option>)}</select></label>
+ {similar&&<div className="equiv"><div><small>{author} · {reference(u)}</small><b>{u[1]}</b><p>{u[3]}</p></div><div><small>{books[similar[0]][0]} · {reference(similar)}</small><b>{similar[1]}</b><p>{similar[3]}</p></div><div className="cta"><button onClick={()=>{U(similar);C('');L(0)}}>Abrir ficha comparada</button>{add&&<button onClick={()=>add(guideItem(similar))}>Añadir ejercicio relacionado</button>}</div></div>}
+ {u!==initial&&<button onClick={()=>{U(initial);C('')}}>Volver a la ficha inicial</button>}</details>}</div>
+}
+function Lazy({u,add,label}){
+ const [open,O]=useState(false)
+ return <details onToggle={e=>{if(e.currentTarget===e.target)O(e.currentTarget.open)}}><summary>{label}</summary>{open&&<Detail initial={u} add={add}/>}</details>
+}
+export function Guide({b,link=true}){
+ const context=useCatalog(),source=sourceFor(context?displayExercise(context.d,b):b)
+ return <details key={JSON.stringify([exKey(b),b.ref,b.variant,source?.exact,source?.unit?.[0],source?.unit?.[1]])}><summary>Cómo estudiarlo y materiales relacionados</summary>
+ {source?<><p className="sub">{source.exact?'Ficha documental heredada · pendiente de verificar con el original.':'Material orientativo de la misma familia; no confirma la referencia exacta de este ejercicio.'}</p><Lazy label="Consultar orientación" u={source.unit}/></>:<p className="sub">Sin ficha documental asociada. Conserva tus propias indicaciones.</p>}
+ {link&&context?.openExercise&&<button className="wide flat" onClick={()=>context.openExercise(b)}>Abrir ficha en Biblioteca</button>}
+ </details>
+}
+
+const origins={reference:'Referencia de método',configuration:'Configuración de estudio',personal:'Personalizado',variant:'Variante personal'}
+const statusLabel={pending:'Referencia pendiente de contraste',user:'Contrastada por ti',personal:'Sin atribución editorial'}
+function Favorite({value,onClick,label}){
+ return <button className={'libFavoriteB5 '+(value?'isFavoriteB5':'')} aria-label={(value?'Quitar de favoritos: ':'Añadir a favoritos: ')+label} aria-pressed={!!value} onClick={onClick}><Star size={20} fill={value?'currentColor':'none'}/></button>
+}
+function MethodEditor({d,m,commit}){
+ const initial=m.pref||{},[v,V]=useState({...initial})
+ const set=(k,value)=>V(x=>({...x,[k]:value}))
+ return <details><summary>Mi edición y documento</summary>
+ <label>Edición (editorial, año o versión)<input value={v.edition||''} onChange={e=>set('edition',e.target.value)} placeholder="Edición de mi ejemplar"/></label>
+ <label>Nombre del documento<input value={v.documentName||''} onChange={e=>set('documentName',e.target.value)} placeholder="Mi PDF"/></label>
+ <label>Enlace privado al documento (opcional)<input type="url" inputMode="url" value={v.url||''} onChange={e=>set('url',e.target.value)} placeholder="https://…"/></label>
+ {v.url&&!urlOK(v.url)&&<p role="alert">Introduce un enlace HTTPS válido, sin credenciales.</p>}
+ <p className="sub">Se guarda únicamente el enlace que indiques, no una copia del PDF. No se comprueba su contenido automáticamente.</p>
+ <label>Mis anotaciones<textarea value={v.note||''} onChange={e=>set('note',e.target.value)}/></label>
+ <button className="wide" disabled={!!v.url&&!urlOK(v.url)} onClick={()=>commit('method',m.id,{edition:v.edition||'',documentName:v.documentName||'',url:v.url||'',note:v.note||''})}>Guardar ficha del método</button>
+ </details>
+}
+function ExerciseEditor({d,e,commit}){
+ const initial=e.pref||{},[v,V]=useState({...initial}),[verify,C]=useState(verificationFor(d,e)==='user')
+ const set=(k,value)=>{V(x=>({...x,[k]:value}));if(k!=='note')C(false)}
+ const shown={...e.base,...Object.fromEntries(['name','method','ref','variant'].filter(k=>v[k]?.trim()).map(k=>[k,v[k]]))}
+ const page=v.page===''||v.page==null?'':+v.page
+ const m=methodPref(d,methodId(shown))
+ const canVerify=!!m.edition&&!!m.documentName&&!!shown.ref&&Number.isInteger(page)&&page>=1&&page<=10000
+ return <details><summary>Mi ficha · corregir identidad o anotar</summary>
+ <p className="sub">Las correcciones de identificación se muestran en las pantallas relacionadas. El plan original y los valores ejecutados se conservan.</p>
+ <div className="grid"><label>Nombre correcto<input value={v.name??''} placeholder={e.base.name} onChange={x=>set('name',x.target.value)}/></label><label>Método correcto<input value={v.method??''} placeholder={e.base.method} onChange={x=>set('method',x.target.value)}/></label></div>
+ <label>Referencia correcta<input value={v.ref??''} placeholder={e.base.ref||'Página y número'} onChange={x=>set('ref',x.target.value)}/></label>
+ <label>Nombre de variante<input value={v.variant??''} placeholder={e.base.variant||'Opcional'} onChange={x=>set('variant',x.target.value)}/></label>
+ <label>Mis anotaciones<textarea value={v.note||''} onChange={x=>set('note',x.target.value)}/></label>
+ {e.origin!=='personal'&&<><label>Página de mi PDF (opcional)<input type="number" min="1" max="10000" value={v.page??''} onChange={x=>set('page',x.target.value)}/></label>
+ <label className="check"><input type="checkbox" checked={verify&&canVerify} disabled={!canVerify} onChange={x=>C(x.target.checked)}/>He comprobado personalmente esta referencia en mi documento.</label>
+ {!canVerify&&<p className="sub">Para confirmar una referencia, indica edición y documento en Métodos, y su página aquí.</p>}</>}
+ <button className="wide" disabled={page!==''&&(!Number.isInteger(page)||page<1||page>10000)} onClick={()=>{
+  const patch={name:v.name||'',method:v.method||'',ref:v.ref||'',variant:v.variant||'',note:v.note||'',page,verified:!!(verify&&canVerify)}
+  // Use the effective corrected label, not a stale previous override.
+  const effective={...e.base,...Object.fromEntries(['name','method','ref','variant'].filter(k=>patch[k].trim()).map(k=>[k,patch[k]]))}
+  patch.verifiedFor=patch.verified?verificationSignature(d,effective,page):''
+  commit('exercise',e.id,patch)
+ }}>Guardar ficha del ejercicio</button>
+ </details>
+}
+function latestFor(d,id){
+ return d.sessions.slice().reverse().filter(s=>s.done).flatMap(s=>s.items.flatMap((b,j)=>exerciseId(b)===id&&hasResult(s.results[j])?[{s,j,r:s.results[j]}]:[])).sort((a,b)=>(b.s.date||'').localeCompare(a.s.date||''))
+}
+function ExerciseDetail({d,e,entries,commit,open,read,add,study,variant,history,evolution}){
+ const p=e.pref,status=verificationFor(d,e),m=methodPref(d,e.method),pdf=pdfLink(m.url,p.page),previous=latestFor(d,e.id),last=previous[0],parent=entries.find(x=>x.id===e.b.parentExerciseId)
+ const children=entries.filter(x=>x.b.parentExerciseId===e.id)
+ return <div className="libDetailB5">
+ <p className="sub">{origins[e.origin]} · {statusLabel[status]}</p>
+ {e.b.ref&&<p><b>Referencia:</b> {e.b.ref}</p>}
+ <ParameterSummary b={e.base} label="Configuración de Biblioteca" minutesLabel="Duración predeterminada" expanded/>
+ {e.b.cue&&<p>{e.b.cue}</p>}
+ {p.note&&<div className="hint"><small>Mi anotación</small><p>{p.note}</p></div>}
+ <div className="libActionsB5"><button className="dark" onClick={()=>add(e.b)}><Plus size={18}/>Planificar</button><button onClick={()=>study(e.b)}><Play size={17}/>Estudiar</button><button onClick={()=>variant(e.b)}><Copy size={17}/>Crear variante</button></div>
+ <DemandEditor e={e} commit={commit}/>
+ <FamilyComparison entries={entries} e={e} open={open}/>
+ <div className="libHistoryB5"><b>Última ejecución</b>{last?<><p>{last.s.date||'Sin fecha'} · {last.s.title} · {last.r.done?'Completado':'Registro parcial'}</p><button className="flat" onClick={()=>history(last.s,last.j)}>Ver registro <ChevronRight size={16}/></button><button className="flat" onClick={()=>evolution(e.b)}>Ver evolución <ChevronRight size={16}/></button></>:<p className="sub">Sin ejecuciones registradas.</p>}</div>
+ {e.method!=='pr'&&<div className="libSourceB5"><button className="wide flat" onClick={()=>read(e.method)}><BookOpen size={17}/> Ver método</button>{pdf?<a className="libDocumentB5" href={pdf} target="_blank" rel="noopener noreferrer"><FileText size={17}/>{m.documentName||'Abrir mi documento'}{p.page?' · pág. '+p.page:''}</a>:<p className="sub">Documento original no vinculado.</p>}</div>}
+ <Guide b={e.base} link={false}/>
+ {parent&&<button className="wide flat" onClick={()=>open(parent.id)}>Ver ejercicio original vinculado</button>}
+ {!!children.length&&<details><summary>Mis variantes · {children.length}</summary>{children.map(x=><button className="wide" key={x.id} onClick={()=>open(x.id)}><Identity b={x.b}/></button>)}</details>}
+ <ExerciseEditor key={e.id} {...{d,e,commit}}/>
+ {!!relatedEntries(entries,e).length&&<details><summary>Otros ejercicios del método o variantes</summary><p className="sub">Relación de catálogo; no implica equivalencia de dificultad, carga ni una referencia musical verificada.</p>{relatedEntries(entries,e).map(x=><button className="wide" key={x.id} onClick={()=>open(x.id)}><Identity b={x.b}/></button>)}</details>}
+ </div>
+}
+function MethodDetail({d,m,entries,read,open,commit}){
+ const [level,L]=useState(0),mp=m.pref,url=pdfLink(mp.url)
+ return <div className="libDetailB5"><p>{m.summary||'Método o colección personal.'}</p>
+ <p className="sub">{mp.edition?'Mi edición: '+mp.edition:'Edición exacta pendiente de verificar.'}{m.locator?' · Localización heredada: '+m.locator:''}</p>
+ {mp.note&&<div className="hint"><small>Mi anotación</small><p>{mp.note}</p></div>}
+ {url&&<a href={url} className="libDocumentB5" target="_blank" rel="noopener noreferrer"><FileText size={17}/>{mp.documentName||'Abrir mi documento'}</a>}
+ <MethodEditor key={m.id} {...{d,m,commit}}/>
+ {dossiers[m.id]&&<details><summary>Objetivos técnicos, fundamentos y fuentes</summary><p className="sub">Material de la biblioteca anterior. Referencias conservadas, pendientes de verificar con el ejemplar original.</p><Levels value={level} onChange={L}/><Method id={m.id} read={read} level={level}/></details>}
+ <h3>Ejercicios · {m.entries.length}</h3>
+ {m.entries.map(e=><button className="libItemB5" key={e.id} onClick={()=>open(e.id)}><Identity b={e.b}/><ChevronRight size={17}/></button>)}
+ </div>
+}
+export function Library({d,add,study,variant,create,state,setState,update,history,evolution,returnTo}){
+ const context=useCatalog(),[local,F]=useState({tab:0,search:'',topic:'',opened:'',exercise:'',category:'',method:'',favorite:false,origin:'',limit:24})
+ const v=state||local,put=patch=>(setState||F)(prior=>({...prior,...patch}))
+ const tab=v.tab===3?3:v.tab===0?0:1,search=v.search||'',entries=catalogueEntries(d),methods=methodsFor(d,entries),show=v.limit||24
+ const commit=(kind,id,patch)=>{try{setCatalogPref(d,kind,id,patch);update();return true}catch(e){alert(e.message)}}
+ const push=patch=>(setState||F)(prior=>libraryPush(prior,patch))
+ const back=()=>{if(v.trail?.length)(setState||F)(libraryBack);else put({exercise:'',opened:''})}
+ const read=id=>{push(methodTarget(id));requestAnimationFrame(()=>document.getElementById('book-'+id)?.scrollIntoView({block:'start'}))}
+ const open=id=>{push(exerciseTarget(id));requestAnimationFrame(()=>document.getElementById('lib-exercise-detail')?.scrollIntoView({block:'start'}))}
+ const selected=entries.find(e=>e.id===v.exercise),filtered=findExercises(entries,{query:search,category:v.category??'',method:v.method??'',favorite:!!v.favorite,origin:v.origin??'',technicalDemand:v.technicalDemand,physicalDemand:v.physicalDemand})
+ const queryTokens=normalize(search).split(/\s+/).filter(Boolean)
+ const foundMethods=methods.filter(m=>(!v.favorite||m.pref.favorite)&&(queryTokens.every(t=>normalize([m.author,m.title,m.summary,mpText(m.pref)].join(' ')).includes(t))||findExercises(m.entries,{query:search}).length))
+ function mpText(p){return [p.edition,p.documentName].filter(Boolean).join(' ')}
+ return <div className="libraryB5">
+ {v.returnTab!=null&&returnTo&&<button className="flat" onClick={()=>returnTo(v.returnTab)}>Volver a {v.returnTab===0?'Estudio':v.returnTab===1?'Planificación':v.returnTab===3?'Evolución':'Inicio'}</button>}
+ {v.trail?.length>0&&!selected&&tab!==3&&<button className="flat" onClick={back}>Volver a la ficha anterior</button>}
+ <div className="tabset libtabs">{['Métodos','Ejercicios'].map((m,i)=><button key={i} aria-pressed={tab===i} className={tab===i?'current':''} onClick={()=>{(setState||F)(prior=>({...prior,trail:[],tab:i,opened:'',exercise:'',limit:24}))}}>{m}</button>)}</div>
+ {tab===3?<><button className="wide flat" onClick={back}>Volver a Métodos</button><Manual read={read}/></>:<>
+ <div className="libSearchB5"><Search size={19}/><input aria-label="Buscar en Biblioteca" type="search" value={search} placeholder="Método, autor, estudio, técnica…" onChange={e=>put({search:e.target.value,opened:'',exercise:'',limit:24,trail:[]})}/></div>
+ <div className="libToolbarB5"><button aria-pressed={!!v.favorite} className={v.favorite?'chosen':''} onClick={()=>put({favorite:!v.favorite,exercise:'',opened:'',limit:24,trail:[]})}><Star size={16}/> Favoritos</button>{tab===0?<button onClick={()=>push({tab:3})}><BookOpen size={16}/> Manual</button>:<button className="dark" onClick={()=>create()}><Plus size={18}/> Crear ejercicio</button>}</div>
+ {tab===0?<>{foundMethods.length===0&&<section>No hay métodos para esta búsqueda.</section>}{foundMethods.map(m=><section className="libCardB5" key={m.id} id={'book-'+m.id}><div className="row"><button className="libOpenB5" aria-expanded={v.opened===m.id} onClick={()=>put({opened:v.opened===m.id?'':m.id})}><span><b>{m.author}</b><small>{m.title} · {m.entries.length} ejercicios</small></span><ChevronRight size={18}/></button><Favorite value={m.pref.favorite} label={m.author} onClick={()=>commit('method',m.id,{favorite:!m.pref.favorite})}/></div>{v.opened===m.id&&<MethodDetail key={m.id} {...{d,m,entries,read,open,commit}}/>}</section>)}</>:<>
+ <details className="libFiltersB5"><summary>Filtros{[v.category,v.method,v.origin,v.technicalDemand,v.physicalDemand].some(Boolean)?' activos':''}</summary><div className="grid"><label>Categoría<select value={v.category??''} onChange={e=>put({category:e.target.value,exercise:'',limit:24,trail:[]})}><option value="">Todas</option>{categories.map((x,i)=><option value={i} key={i}>{x}</option>)}</select></label><label>Método<select value={v.method??''} onChange={e=>put({method:e.target.value,exercise:'',limit:24,trail:[]})}><option value="">Todos</option>{methods.map(m=><option key={m.id} value={m.id}>{m.author}</option>)}</select></label></div><label>Tipo<select value={v.origin??''} onChange={e=>put({origin:e.target.value,exercise:'',limit:24,trail:[]})}><option value="">Todos</option>{Object.entries(origins).map(([k,x])=><option value={k} key={k}>{x}</option>)}</select></label><DemandFilters v={v} put={put}/><button className="wide flat" onClick={()=>put({method:'',category:'',origin:'',technicalDemand:'',physicalDemand:'',favorite:false,exercise:'',limit:24,trail:[]})}>Quitar filtros</button></details>
+ {selected?<section id="lib-exercise-detail" className="libCardB5"><button className="flat" onClick={back}>{v.trail?.length?'Volver a la vista anterior':'Volver al catálogo'}</button><div className="row"><Identity b={selected.b} meta={false}/><Favorite value={selected.pref.favorite} label={selected.b.name} onClick={()=>commit('exercise',selected.id,{favorite:!selected.pref.favorite})}/></div><ExerciseDetail key={selected.id} e={selected} {...{d,entries,commit,open,read,add,study,variant,history,evolution}}/></section>:<><p className="sub">{filtered.length} ejercicios</p>{filtered.slice(0,show).map(e=><section className="libCardB5" key={e.id}><div className="row"><button className="libOpenB5" onClick={()=>put({exercise:e.id})}><span><Identity b={e.b}/><small>{categories[e.b.c]} · {origins[e.origin]}</small>{demandText(e)&&<small>{demandText(e)}</small>}</span><ChevronRight size={18}/></button><Favorite value={e.pref.favorite} label={e.b.name} onClick={()=>commit('exercise',e.id,{favorite:!e.pref.favorite})}/></div></section>)}{!filtered.length&&<section>No hay coincidencias.</section>}{filtered.length>show&&<button className="wide" onClick={()=>put({limit:show+24})}>Mostrar más ejercicios</button>}</>}
+ </>}
+ </>}
+ </div>
+}

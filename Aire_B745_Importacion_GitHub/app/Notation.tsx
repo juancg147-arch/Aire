@@ -1,0 +1,66 @@
+// @ts-nocheck
+'use client'
+import {memo,useEffect,useRef,useId} from 'react'
+import {dynamicProfile,dynamics} from './notes.mjs'
+import {noteTempo} from './parameters.mjs'
+const names=['Do','Re','Mi','Fa','Sol','La','Si']
+export function scoreRhythm(note,bpm=60){
+ const tempo=noteTempo(note,bpm),raw=note.beats||note.on*tempo/60
+ // Small subdivisions are rendered to the nearest sixteenth; the timer is independent.
+ let remaining=Math.max(.25,Math.round(raw*4)/4),room=4,figures=[]
+ for(let i=0;remaining>0&&i<5000;i++){
+  const n=[4,3,2,1.5,1,.75,.5,.25].find(x=>x<=remaining&&x<=room)||.25
+  figures.push({beats:n,bar:n===room});remaining-=n;room-=n;if(room===0)room=4
+ }
+ return {figures,approx:Math.abs(raw-Math.max(.25,Math.round(raw*4)/4))>.001||Math.abs(note.on-raw*60/tempo)>.001,tempo,beats:raw}
+}
+const degree=n=>names.findIndex(v=>n.startsWith(v))+(+n.at(-1)-4)*7
+function Head({x,y,beats=1}){
+ const stem=beats<4,filled=beats<2,base=[3,1.5,.75].includes(beats)?beats/1.5:beats,dotted=base!==beats,up=y>=54,side=up?x+7:x-7,top=y+(up?-30:30)
+ return <g><ellipse cx={x} cy={y} rx={beats===4?9:7} ry={5} fill={filled?'currentColor':'white'} stroke="currentColor" strokeWidth={1.8} transform={'rotate(-15 '+x+' '+y+')'}/>{stem&&<path d={'M '+side+' '+y+' V '+top} stroke="currentColor" strokeWidth="1.7" fill="none"/>}{base<1&&<path d={'M '+side+' '+top+' q '+(up?15:-15)+' '+(up?9:-9)+' '+(up?9:-9)+' '+(up?20:-20)} fill="none" stroke="currentColor" strokeWidth="2"/>}{base===.25&&<path d={'M '+side+' '+(top+(up?6:-6))+' q '+(up?15:-15)+' '+(up?9:-9)+' '+(up?9:-9)+' '+(up?20:-20)} fill="none" stroke="currentColor" strokeWidth="2"/>}{dotted&&<circle cx={x+13} cy={y} r={2.2} fill="currentColor"/>}</g>
+}
+export const MiniStaff=memo(function MiniStaff({note}){
+ const y=84-degree(note)*5,top=Math.min(14,y-12),bottom=Math.max(100,y+12)
+ return <svg className="miniStaff" viewBox={'0 '+top+' 104 '+(bottom-top)} aria-hidden="true">
+ {[34,44,54,64,74].map(v=><path key={v} stroke="currentColor" opacity=".55" d={'M3 '+v+'H101'}/>)}
+ {Array.from({length:40},(_,i)=>-116+i*10).filter(v=>v<34?y<=v:v>74&&y>=v).map(v=><path key={v} stroke="currentColor" d={'M51 '+v+'h26'}/>)}
+ <text x="5" y="71" fontSize="40" fill="currentColor" fontFamily="serif">𝄞</text>
+ <text x="36" y={y+5} fontSize={20} fill="currentColor">{note.match(/[♭♯]/)?.[0]}</text><Head x={64} y={y} beats={4}/></svg>
+})
+export const Score=memo(function Score({entry,bpm=60}){
+ const rhythm=scoreRhythm(entry,bpm),all=rhythm.figures,shown=all.slice(0,24),y=84-degree(entry.note)*5
+ const top=Math.min(8,y-42),bottom=Math.max(115,y+42),width=Math.max(164,74+shown.length*47)
+ return <div className="score81"><div className="scoreScroll"><svg viewBox={'0 '+top+' '+width+' '+(bottom-top)} width={Math.min(1200,width)} aria-label={entry.note+' · '+Math.round(rhythm.beats*100)/100+' pulsos a '+rhythm.tempo+' BPM'}>
+ {[34,44,54,64,74].map(v=><path key={v} stroke="currentColor" opacity=".65" d={'M4 '+v+'H'+(width-6)}/>)}
+ <text x="5" y="72" fontSize="46" fill="currentColor" fontFamily="serif">𝄞</text><text x="34" y="49" fontSize="16" fontWeight="bold" fill="currentColor">4</text><text x="34" y="67" fontSize="16" fontWeight="bold" fill="currentColor">4</text>
+ {shown.map((f,i)=>{const x=75+i*47;return <g key={i}>{Array.from({length:40},(_,j)=>-116+j*10).filter(v=>v<34?y<=v:v>74&&y>=v).map(v=><path key={v} stroke="currentColor" d={'M'+(x-12)+' '+v+'h24'}/>)}
+ {i===0&&<text x={x-23} y={y+5} fontSize={20} fill="currentColor">{entry.note.match(/[♭♯]/)?.[0]}</text>}<Head x={x} y={y} beats={f.beats}/>
+ {i<all.length-1&&<path d={'M'+(x+7)+' '+(y+8)+' q 17 14 33 0'} stroke="currentColor" strokeWidth="1.5" fill="none"/>}{f.bar&&<path d={'M'+(x+24)+' 34v40'} stroke="currentColor"/>}</g>})}
+ </svg></div><div className="scoreMeta">{entry.note} · {rhythm.tempo} BPM de referencia · {entry.on} s{rhythm.approx?' · notación aproximada':''}{all.length>shown.length?' · primeros 24 valores, '+all.length+' en total':''}</div></div>
+})
+export function Dynamics({entry,progress=0,animate=true,anchor=0}){
+ const points=dynamicProfile(entry),id='reg'+useId().replace(/:/g,''),clip=useRef(null),cursor=useRef(null)
+ const x=p=>16+248*p.at/100
+ const height=p=>1.5+dynamics.indexOf(p.level)*2.1
+ const top=points.map(p=>x(p)+','+(16-height(p))).join(' ')
+ const bottom=[...points].reverse().map(p=>x(p)+','+(16+height(p))).join(' ')
+ const fraction=Math.min(1,Math.max(0,progress))
+ useEffect(()=>{
+  if(!animate||!anchor||fraction>=1||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  let raf
+  function draw(){
+   const f=Math.min(1,fraction+Math.max(0,Date.now()-anchor)/1000/entry.on)
+   clip.current?.setAttribute('width',String(248*f))
+   cursor.current?.setAttribute('transform','translate('+(16+248*f)+' 0)')
+   if(f<1)raf=requestAnimationFrame(draw)
+  }
+  draw()
+  return ()=>cancelAnimationFrame(raf)
+ },[animate,anchor,fraction,entry.on,entry.id])
+ return <svg className="dyn81" viewBox="0 0 280 51" role="img" aria-label={'Dinámica prevista: '+points.map(p=>p.level).join(' a ')}>
+ <defs><clipPath id={id}><rect ref={clip} x="16" y="0" height="32" width={248*fraction}/></clipPath></defs>
+ <polygon points={top+' '+bottom} stroke="currentColor" strokeWidth="1.15" strokeLinejoin="round" fill="#d5e7e2"/>
+ {animate&&<><polygon points={top+' '+bottom} fill="currentColor" clipPath={'url(#'+id+')'}/><g ref={cursor} transform={'translate('+(16+248*fraction)+' 0)'}><path stroke="currentColor" strokeWidth="2" d="M0 2V30"/><circle cy="16" r="3" fill="white" stroke="currentColor"/></g></>}
+ {points.map((p,i)=>{const a=points[i-1],z=points[i+1];return <text key={i} x={x(p)} y="46" fontFamily="serif" fontStyle="italic" fontWeight="bold" fontSize="15" textAnchor="middle" fill="currentColor">{i===0||!z||x(p)-x(a)>21&&x(z)-x(p)>21?p.level:''}</text>})}
+ </svg>
+}

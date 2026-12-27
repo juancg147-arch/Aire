@@ -1,0 +1,2 @@
+OK Tempo, prioridades y sesiones recuperados en segunda réplica sintética
+OK Deshacer sincronizado sin perder los ajustes de tempo

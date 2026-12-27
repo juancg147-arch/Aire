@@ -1,0 +1,18 @@
+OK · 56 fichas, 6 sesiones, 90 adaptaciones, ciclos, navegación, copia, cargas e historial
+OK · migración, 3666 comprobaciones de reloj, pausas, marcas, cierre parcial, orden, propuestas y copias
+OK · migración v5, 170 duraciones, pausas, plantillas, navegación y 24 variantes
+OK · 23 dossiers, 49 capítulos, 10 ejemplos con duración comprobada, 126 adaptaciones, condiciones de comparación y revisión de calidad
+OK · v8: rutas y marcas, duración por nota, 30 combinaciones de reloj, cambios de sesión, preservación del plan, copia y validación
+OK · v8.1: tiempo extra de ejercicio y tanda, descanso absoluto, edición y registro por nota, perfil dinámico, copia compatible
+OK · v8.2: nomenclatura, referencias, pasos Clarke, duración real de ruta vs. plantilla, identidad persistente y backup compatible
+OK B1.01 Referencia, variante, corrección y tipo
+OK B1.02 Original, adaptación, ejecución y copia
+OK B1.03 Cambios futuros selectivos tras reordenar y deshacer conjunto
+OK B1.04 Duplicación, sustitución y protección de revisión
+OK B1.05 Nota medida, pausa, repetición y registro descartado
+OK B1.06 Corrección histórica conserva registro previo
+OK B1.07 Copias inválidas, huérfanos y archivos antiguos
+OK B1.08 Valoración y tempo opcionales, marcas antiguas y actuales
+OK B1.09 API simulada, validación y conflicto de revisión
+OK B1.10 Propagación desde una adaptación sin sobrescribir parámetros no editados
+OK B1.11 Repetición conserva valoración sin tiempo y no la traspasa al nuevo intento

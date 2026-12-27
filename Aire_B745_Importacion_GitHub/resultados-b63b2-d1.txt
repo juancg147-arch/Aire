@@ -1,0 +1,22 @@
+OK B63B2.01 Migraciones 0000–0003 en D1 local. Esquema aditivo sin migración automática
+OK B63B2.02 Cuenta autenticada obligatoria, JSON y versión de cliente controlados
+OK B63B2.03 Copia incorrecta bloquea migración y el diario queda intacto
+OK B63B2.04 Interrupción tras un lote deja visible v1. No se puede activar el trabajo incompleto
+OK B63B2.05 Reanudación de lotes, contenido y enlaces verificados antes del sellado
+OK B63B2.06 Cambio de revisión de origen impide el cambio de formato
+OK B63B2.07 Activación y reintento de la misma operación, preservación de bytes y equivalencia de contenido
+OK B63B2.08 Clientes anteriores, MCP y escrituras INSERT, UPDATE y DELETE quedan bloqueados solo en la cuenta activada
+OK B63B2.09 Consulta de entidad, fechas, paginación y relaciones con aislamiento de cuentas
+OK B63B2.10 Comando por API, idempotencia tras pérdida de respuesta y revisión anterior recuperable
+OK B63B2.11 Dos comandos simultáneos sobre la misma base. Solo se confirma uno y el otro queda en conflicto
+OK B63B2.12 Fallo interno de lote revierte cabecera, versión, recibo y contenido en D1
+OK B63B2.13 Integridad del historial, prescripción y dependencias con agenda
+OK B63B2.14 Restauración preparada obsoleta bloqueada por una edición posterior
+OK B63B2.15 Restaurar genera una nueva revisión y conserva la anterior y su contenido
+OK B63B2.16 Alta conjunta de plan, agenda y sesión, en una sola revisión
+OK B63B2.17 Baja de actividad conserva la revisión anterior y no resucita en la nueva
+OK B63B2.18 Diario sintético superior a 1,5 MB, fragmentación UTF-8 y lectura exacta
+OK B63B2.19 Acceso a la copia v1 protegida y restauración en v2 sin sobrescribir las ediciones posteriores
+OK B63B2.20 Páginas desfasadas, fecha corregida, formato de entrada y aislamiento de las copias anteriores
+OK B63B2.21 Fallos de integridad en fragmentos y bloqueo de migración sin los tres protectores
+RESUMEN: 21 pruebas de D1 local con workerd y API compilada. Datos sintéticos.

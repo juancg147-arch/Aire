@@ -1,0 +1,6 @@
+OK personalización, progresión, cambio de ejercicio, objetivos archivados y antiguos, agenda sin huecos, restauración y reconstrucción por entidades
+OK vista previa, borrador, deshacer y guardado independiente del calendario
+OK cuatro semanas, progresión, descarga, mantenimiento, sesiones abiertas y parciales, disponibilidad, ciclos de duración distinta y restauración
+OK comparar, probar y deshacer sin escribir objetivos ni sesiones
+OK controles de separación, selección, restablecer y guardar el reparto revisado
+OK Revisión → prueba → deshacer → vista previa → confirmación → retirada del lote

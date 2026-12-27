@@ -1,0 +1,17 @@
+OK tiempos, metas, agrupación, filtros, apertura de fuentes, cambio de semana, datos incompletos y lectura sin cambios
+OK personalización, progresión, cambio de ejercicio, objetivos archivados y antiguos, agenda sin huecos, restauración y reconstrucción por entidades
+OK vista previa, borrador, deshacer y guardado independiente del calendario
+OK B4.01 Fechas inclusivas, semanas de lunes a domingo, mes y rango inválido
+OK B4.02 Tiempos medidos y no clasificados; no se imputan descansos generales a ejercicios
+OK B4.03 Ceros explícitos no se confunden con ausencia; fases genéricas B2 no se inventan
+OK B4.04 Agenda usa fecha prevista, sesión usa fecha real; canceladas y futuras no penalizan
+OK B4.05 Ejercicios sustituidos o añadidos no cuentan como originales; sin plan se indica desconocido
+OK B4.06 Identidad estable con nombre cambiado, filtros por categoría/método/ciclo y sin ciclo
+OK B4.07 Los registros parciales de reloj también aparecen en históriales y evolución
+OK B4.08 Condiciones y tempo comparable: no mezclar referencias y no sustituir dato ausente
+OK B4.09 Notas largas: intentos repetidos y marcas omitidas sin inferir sonido ni tiempo
+OK B4.10 Corrección actualiza proyección, conserva original y vincula origen exportado
+OK B4.11 Sumas de distribución y días coinciden sin duplicar tiempos de sesión; externos separados
+OK B4.12 Proyección no modifica datos; entradas legacy sin fecha no entran en estadística fechada
+OK B4.13 Calendario mantiene fecha real y programada, y aplica filtros sin cambiar agenda
+HTML autónomo verificado

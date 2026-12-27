@@ -1,0 +1,7 @@
+OK cuatro semanas, progresión, descarga, mantenimiento, sesiones abiertas y parciales, disponibilidad, ciclos de duración distinta y restauración
+OK comparar, probar y deshacer sin escribir objetivos ni sesiones
+OK límites entre semanas, recuperación, agenda, cobertura, selección parcial, aprobación, deshacer y rechazo de datos obsoletos
+OK controles de separación, selección, restablecer y guardar el reparto revisado
+OK Comparación, prioridades, carga, fatiga, registros parciales o ausentes, borrador aislado y apertura de prueba
+OK Revisión → prueba → deshacer → vista previa → confirmación → retirada del lote
+OK React simulado · propuestas, edición por nota, articulación, sustitución, aprobación y retirada del lote

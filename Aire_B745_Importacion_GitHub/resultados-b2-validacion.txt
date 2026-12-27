@@ -1,0 +1,47 @@
+--- scripts/check-aire.mjs ---
+OK · 56 fichas, 6 sesiones, 90 adaptaciones, ciclos, navegación, copia, cargas e historial
+--- scripts/check-v5.mjs ---
+OK · migración, 3666 comprobaciones de reloj, pausas, marcas, cierre parcial, orden, propuestas y copias
+--- scripts/check-v6.mjs ---
+OK · migración v5, 170 duraciones, pausas, plantillas, navegación y 24 variantes
+--- scripts/check-v7.mjs ---
+OK · 23 dossiers, 49 capítulos, 10 ejemplos con duración comprobada, 126 adaptaciones, condiciones de comparación y revisión de calidad
+--- scripts/check-v8.mjs ---
+OK · v8: rutas y marcas, duración por nota, 30 combinaciones de reloj, cambios de sesión, preservación del plan, copia y validación
+--- scripts/check-v81.mjs ---
+OK · v8.1: tiempo extra de ejercicio y tanda, descanso absoluto, edición y registro por nota, perfil dinámico, copia compatible
+--- scripts/check-v82.mjs ---
+OK · v8.2: nomenclatura, referencias, pasos Clarke, duración real de ruta vs. plantilla, identidad persistente y backup compatible
+--- scripts/check-b1.mjs ---
+OK B1.01 Referencia, variante, corrección y tipo
+OK B1.02 Original, adaptación, ejecución y copia
+OK B1.03 Cambios futuros selectivos tras reordenar y deshacer conjunto
+OK B1.04 Duplicación, sustitución y protección de revisión
+OK B1.05 Nota medida, pausa, repetición y registro descartado
+OK B1.06 Corrección histórica conserva registro previo
+OK B1.07 Copias inválidas, huérfanos y archivos antiguos
+OK B1.08 Valoración y tempo opcionales, marcas antiguas y actuales
+OK B1.09 API simulada, validación y conflicto de revisión
+OK B1.10 Propagación desde una adaptación sin sobrescribir parámetros no editados
+OK B1.11 Repetición conserva valoración sin tiempo y no la traspasa al nuevo intento
+--- scripts/check-b2.mjs ---
+OK B2.01 Fechas locales, año bisiesto y semana lunes-domingo
+OK B2.02 Migración de esquema 7 sin fechas inventadas ni modificación de históricos
+OK B2.03 Varias sesiones por día, horario opcional, orden estable e Inicio
+OK B2.04 Reprogramar, cancelar, no realizada, reactivar: mismo ID y cronología
+OK B2.05 Sesión independiente, incorporación a ciclo sin perder programación
+OK B2.06 Plan, ocurrencia y ejecución separados al realizar otro día
+OK B2.07 Incompleta no reaparece como pendiente y se puede duplicar
+OK B2.08 Rutina desde original y configuración final sin datos reales
+OK B2.09 Día de descarga, objetivo cero y ciclos de duración configurable
+OK B2.10 Validación de vínculos inválidos, fechas y sesión huérfana
+OK B2.11 Deshacer cruza sesiones autónomas; futuras canceladas no reciben cambios
+--- scripts/check-b2-mcp.mjs ---
+OK B2.12 Consulta MCP simulada · permisos, solo lectura, fechas, datos sin ciclo, sesión sin fecha y separación plan/ejecución
+--- scripts/check-b2-validation.mjs ---
+OK B2V.01 Fecha prevista y real diferenciadas, enlace estable y marcador activo/registrado.
+OK B2V.02 Cancelación, no realizada, reactivación y etiqueta sin pérdida de identidad.
+OK B2V.03 Sesión libre activa, identificadores erróneos rechazados y persistencia idempotente.
+
+OK Migración histórica en memoria, idempotencia y archivo original inalterado.
+OK paquete local compilado.

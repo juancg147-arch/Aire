@@ -1,0 +1,11 @@
+OK catálogo común, búsqueda, selección de tanda, programación independiente, objetivos y selección del reparto
+OK Controles React simulados · editar, previsualizar, desmarcar, confirmar 5 días, revisar y deshacer
+OK Controles React simulados · prioridades, comparación, fatiga, explicación, confirmación parcial y deshacer
+OK React simulado · revisión, cambio de ejercicio, ajuste de carga, tempo, aprobación, deshacer y navegación
+OK React simulado · propuestas, edición por nota, articulación, sustitución, aprobación y retirada del lote
+OK 1 Dos días distintos de notas largas, registro declarado e intentos correctos
+OK 2 Dinámica solo con la misma secuencia y sin usar repeticiones descartadas
+OK 3 Sin aumento por datos insuficientes, intentos descartados, registros distintos o aviso de fatiga
+OK 4 Identidad y perfil individual conservados, sin importar resultados como prescripción
+OK 5 Reloj de tres notas, perfil al 60 %, historial, copia y continuidad entre semanas
+OK 6 Cuatro repeticiones cronometradas, tiempos mínimos y condiciones diferenciadas en Evolución

@@ -1,0 +1,27 @@
+OK renderizado de Inicio y Estudio, cuenta atrás, inicio único, pausa, conservación, reanudación, rechazo de fechas distintas, sesiones vacías y cerradas
+OK B3.01 Cuenta atrás no consume tiempo de ejercicio ni tanda; pausa/reanudación
+OK B3.02 Ejecución continua, otros tiempos y descanso absoluto diferenciados
+OK B3.03 Confirmación manual de descanso y siguiente vuelta, sin contar espera
+OK B3.04 Descanso breve prolongado y terminado manualmente sin alterar prescripción
+OK B3.05 Intentos repetidos y descartados permanecen con tiempos propios
+OK B3.06 Checkpoint persistente conserva fracciones y no duplica segundos
+OK B3.07 Materialización automática y corrección manual no duplican ni inventan tiempos
+OK B3.08 Descanso entre tandas prolongado no consume ejecución ni afecta al plan
+OK B3.09 Notas largas, cuenta atrás y regulador comparten fase medida
+OK B3.10 Migración v8 → v9 conserva agenda, historial y plan; copias válidas
+OK B3.11 Configuración final reutilizada sin tiempos reales ni intentos
+OK B3.12 Totales compartidos y validación de registros estructurados inválidos
+OK B2.01 Fechas locales, año bisiesto y semana lunes-domingo
+OK B2.02 Migración de esquema 7 sin fechas inventadas ni modificación de históricos
+OK B2.03 Varias sesiones por día, horario opcional, orden estable e Inicio
+OK B2.04 Reprogramar, cancelar, no realizada, reactivar: mismo ID y cronología
+OK B2.05 Sesión independiente, incorporación a ciclo sin perder programación
+OK B2.06 Plan, ocurrencia y ejecución separados al realizar otro día
+OK B2.07 Incompleta no reaparece como pendiente y se puede duplicar
+OK B2.08 Rutina desde original y configuración final sin datos reales
+OK B2.09 Día de descarga, objetivo cero y ciclos de duración configurable
+OK B2.10 Validación de vínculos inválidos, fechas y sesión huérfana
+OK B2.11 Deshacer cruza sesiones autónomas; futuras canceladas no reciben cambios
+OK tres secciones, minutos y tempo conservados, validación por sección y regreso de la vista previa sin escritura
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+HTML autónomo verificado

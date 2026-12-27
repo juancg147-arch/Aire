@@ -1,0 +1,76 @@
+## b734
+OK Vista previa sin escritura, tempo selectivo, conservación de registro y duración, deshacer exacto.
+OK Recuperación completa, carga semanal, Estudio, agenda, objetivos y persistencia en dos formatos.
+OK Orden y pausas, conservación de identidades inequívocas y protección de ejercicios repetidos.
+OK Notas largas por recorrido y control de duración mínima al combinar ajustes.
+OK 22 casos de conflicto al confirmar o deshacer sin escrituras parciales.
+OK Sesión de microciclo y exclusión de una sesión sin vínculo aunque coincida el nombre.
+## b734-ui
+OK Mis rutinas, revisar una diferencia, seguir comparando y cancelar sin modificar datos.
+OK Recuperación selectiva desde Rutinas, doble pulsación y deshacer.
+OK Planificación, restauración completa, duración actualizada y desaparición del aviso de diferencias.
+OK Seleccionar entre dos fechas, limpiar la selección y bloquear una edición obsoleta.
+## b733
+OK Selección individual, identidad, revisiones y restauración en los dos formatos del diario.
+OK Dos fechas, orden de ejercicios y título personalizado en el microciclo.
+OK Guardar solo la plantilla, duplicar sin arrastrar vínculos y asignar nombres independientes.
+OK Nueve cambios durante la edición. Se rechaza todo el lote sin escrituras parciales.
+OK Tandas y pausas preservadas, con rechazo de parámetros fuera de rango y nombres repetidos.
+## b733-ui
+OK Reordenar, duplicar, deshacer y salir sin guardar no cambia el diario.
+OK Ajustar tempo, revisar, volver a editar y aplicar a una única fecha. Estudio recibe el nuevo tempo.
+OK Duplicar y planificar crea una sesión vinculada únicamente a la copia.
+OK El cambio de nombre aislado respeta la agenda y el selector integrado sigue simplificado.
+## b732
+OK Repeticiones independientes, orden manual, minutos agregados, recorrido limpio y Biblioteca intacta.
+OK Límites compartidos, cambios no permitidos, valores inválidos y doce entradas de la misma técnica.
+OK Dieciséis movimientos con recálculo de tandas y pausas.
+OK Guardar, restaurar, programar e iniciar Estudio con orden, identidad y parámetros separados.
+## b732-ui
+OK Duplicar, ajustar tempo, mover con flechas y arrastre, eliminar y deshacer en el borrador.
+OK Elegir otro ejercicio de la misma técnica, cancelar el editor y guardar la versión elegida.
+## b731
+OK Prioridades, 5 + 6 + 4 minutos, parámetros semanales y repaso sin copiar resultados.
+OK 72 combinaciones de tiempo, tanda y pausas, límites y series indivisibles.
+OK Objetivo cubierto, ausencia de datos, aviso de fatiga y rechazo de cambios obsoletos.
+OK Guardado explícito, rechazo de duplicados, restauración y copia independiente en Plan.
+## b731-ui
+OK Controles de Inicio, alternativa de repaso, verificación, cambio de tiempo, cancelar y reutilizar.
+OK Creación desde Plan, selección automática de la plantilla y confirmación de agenda separada.
+## b75-ui
+OK catálogo común, búsqueda, selección de tanda, programación independiente, objetivos y selección del reparto
+## b71
+OK 1 Lunes de inicio, cambio de año y rechazo de ajustes inválidos
+OK 2 Reparto, pausas, límites y selección parcial sin cambios previos
+OK 3 Aprobación obligatoria, duplicados y cambios en la agenda
+OK 4 Descanso, recuperación y fechas pasadas
+OK 5 Ocupación previa, horas solapadas o pasadas, sesiones canceladas y no realizadas
+OK 6 Estudio en otra fecha, ejecución y descanso, sin duplicar ni imputar tiempos ausentes
+OK 7 Biblioteca personal y duración mínima del recorrido completo de notas largas
+OK 8 Altas parciales, copia de ajustes y recuperación del diario y sus entidades
+OK 9 Deshacer conserva cambios manuales y retira únicamente las altas intactas
+OK 10 Microciclo y paso a Estudio con protección de sesiones iniciadas
+## b71-ui
+OK Controles React simulados · editar, previsualizar, desmarcar, confirmar 5 días, revisar y deshacer
+## b74-ui
+OK React simulado · propuestas, edición por nota, articulación, sustitución, aprobación y retirada del lote
+## b715-ui
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+## b725-ui
+OK controles simulados de Inicio y Estudio, borrador, desmarcar, avance, reabrir cierre y confirmar
+OK historial restaurado, propuesta desplegada para la sesión correcta y cancelación sin cambios
+## b728
+OK Prioridad de Flexibilidad, dos alternativas, 75 minutos y borrador intacto.
+OK Agenda previa, estudio, datos inciertos, etiquetas, avisos de fatiga, separación y desempate por historial.
+OK 64 selecciones y 28 intercambios sin perder parámetros, minutos, tandas ni días excluidos.
+OK Rechazo de selección distinta, alteración y datos obsoletos. Confirmación, persistencia y deshacer.
+## b729
+OK Sesión parcial, minutos previstos y práctica posterior, selección y confirmación obligatoria.
+OK Duraciones desconocidas, minutos parciales medidos, sesiones vencidas y canceladas.
+OK Días protegidos, fecha distinta y aviso de fatiga invalidan la propuesta anterior.
+OK Alta, restauración, objetivos intactos, prevención de duplicados y deshacer.
+OK Aplazamiento sin minutos nuevos, historial, rechazo de ediciones simultáneas y reversión.
+## b730-ui
+OK Inicio, revisar, cancelar, confirmar, ver día, deshacer y bloqueo de cambios obsoletos · completar
+OK Inicio, revisar, cancelar, confirmar, ver día, deshacer y bloqueo de cambios obsoletos · aplazar
+HTML autónomo verificado · Comparar sesiones

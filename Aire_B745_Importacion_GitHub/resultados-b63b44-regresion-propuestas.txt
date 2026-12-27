@@ -1,0 +1,13 @@
+OK 1 Autenticación y consultas v2 de agenda, ciclo y registros
+OK 2 Paginación, filtros, límites y separación de cuentas
+OK 3 Texto conserva nota anterior sin cambiar revisión
+OK 4 Propuesta estructurada, comparación previa y replay sin escritura
+OK 5 Requiere aprobación explícita, no se puede alterar destino ni histórico
+OK 6 Aplicación selectiva editada, recibo idempotente e historia intacta
+OK 7 Propuesta desactualizada bloqueada y rechazo sin alterar diario
+OK 8 Reprogramación conserva identidad, historial y tiempo elegido
+OK 9 Transporte cliente verifica cuenta
+OK 10 Réplica: cambios locales pendientes bloquean la decisión; aprobación confirmada refresca el diario
+OK 11 Decisiones concurrentes: una sola decisión y una sola revisión como máximo
+OK 12 Compatibilidad con diario antiguo, sin herramientas v2 hasta migración
+TOTAL 12

@@ -1,0 +1,2 @@
+OK Prioridades, ajustes y sesiones recuperados en una segunda réplica sintética
+OK Deshacer sincronizado sin perder objetivos ni prioridades

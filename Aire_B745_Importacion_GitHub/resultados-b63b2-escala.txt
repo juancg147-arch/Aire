@@ -1,0 +1,9 @@
+D1 local inicializada
+Sesiones confirmadas 200
+Sesiones confirmadas 400
+Sesiones confirmadas 600
+Sesiones confirmadas 800
+Sesiones confirmadas 1000
+Sesiones confirmadas 1200
+Sesiones confirmadas 1300
+MEDICIÓN D1 LOCAL {"entities":3936,"bytes":22040551,"sessions":1300,"plans":1300,"occurrences":1300,"page":25,"changed":1,"commandBytes":12479,"rev":132}

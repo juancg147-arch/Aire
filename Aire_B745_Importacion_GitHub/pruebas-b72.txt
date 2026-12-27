@@ -1,0 +1,9 @@
+OK 1 Configuración B7.1 preservada y prioridades validadas
+Ejemplo / sin prioridad 20,25,0,15,20,15,20,15,0,0 con prioridad 15,20,0,15,30,15,25,10,0,0
+OK 2 Ejemplo de prueba y selección parcial sin aumentar minutos ni ocupar el descanso
+OK 3 Se prioriza el objetivo menos cubierto al descontar la agenda
+OK 4 Comparación anterior solo con semana cerrada y tiempos disponibles
+OK 5 Fatiga opcional con cero válido, valores ausentes y fuera de escala
+OK 6 Últimos 28 días, valoraciones y favorito explícito sin inventar verificación
+OK 7 Preferencia por método y caducidad de la comprobación al cambiar de edición
+OK 8 Elección manual y aprobación sin cambiar el historial ni aceptar una revisión obsoleta

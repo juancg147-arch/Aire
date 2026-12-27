@@ -1,0 +1,71 @@
+## b726
+OK Repetir minutos protege jornadas especiales, estudio, citas, ceros y entradas inválidas.
+OK El hueco coincide con el reparto en seis casos de horario y ocupación.
+OK Ejecución y pausas se descuentan en su apartado, sin duplicar la planificación.
+## b726-ui
+OK Día seleccionado, horarios, edición, copia, deshacer, déficit y vista previa sin escrituras.
+## b71
+OK 1 Lunes de inicio, cambio de año y rechazo de ajustes inválidos
+OK 2 Reparto, pausas, límites y selección parcial sin cambios previos
+OK 3 Aprobación obligatoria, duplicados y cambios en la agenda
+OK 4 Descanso, recuperación y fechas pasadas
+OK 5 Ocupación previa, horas solapadas o pasadas, sesiones canceladas y no realizadas
+OK 6 Estudio en otra fecha, ejecución y descanso, sin duplicar ni imputar tiempos ausentes
+OK 7 Biblioteca personal y duración mínima del recorrido completo de notas largas
+OK 8 Altas parciales, copia de ajustes y recuperación del diario y sus entidades
+OK 9 Deshacer conserva cambios manuales y retira únicamente las altas intactas
+OK 10 Microciclo y paso a Estudio con protección de sesiones iniciadas
+## b71-ui
+OK Controles React simulados · editar, previsualizar, desmarcar, confirmar 5 días, revisar y deshacer
+## b72
+OK 1 Configuración B7.1 preservada y prioridades validadas
+Ejemplo / sin prioridad 20,25,0,15,20,15,20,15,0,0 con prioridad 15,20,0,15,30,15,25,10,0,0
+OK 2 Ejemplo de prueba y selección parcial sin aumentar minutos ni ocupar el descanso
+OK 3 Se prioriza el objetivo menos cubierto al descontar la agenda
+OK 4 Comparación anterior solo con semana cerrada y tiempos disponibles
+OK 5 Fatiga opcional con cero válido, valores ausentes y fuera de escala
+OK 6 Últimos 28 días, valoraciones y favorito explícito sin inventar verificación
+OK 7 Preferencia por método y caducidad de la comprobación al cambiar de edición
+OK 8 Elección manual y aprobación sin cambiar el historial ni aceptar una revisión obsoleta
+## b72-ui
+OK Controles React simulados · prioridades, comparación, fatiga, explicación, confirmación parcial y deshacer
+## b73
+OK 1 Compatibilidad B7.2 y validación de tempos semanales
+OK 2 Dos días comparables y mismo criterio de progresión que los microciclos
+OK 3 Un solo día, variante de subdivisión, registro parcial, valoración baja o inválida y semana abierta
+OK 4 Aviso de fatiga bloquea incrementos sugeridos, conserva la revisión a la baja
+OK 5 Traslado voluntario y ajuste de objetivos sin ocupar descansos, sin cambiar la agenda
+OK 6 Tempo confirmado solo en las sesiones nuevas, datos y copia de respaldo intactos al deshacer
+## b73-ui
+OK React simulado · revisión, cambio de ejercicio, ajuste de carga, tempo, aprobación, deshacer y navegación
+## b79-ui
+OK controles de separación, selección, restablecer y guardar el reparto revisado
+## b715-ui
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+## b716-ui
+OK tres secciones, minutos y tempo conservados, validación por sección y regreso de la vista previa sin escritura
+## b720-ui
+OK controles simulados de propuesta, vista previa y deshacer antes de guardar
+## b723
+OK A2 · 9 y 2, umbral incluido, límite desactivado, revisión, reparto y vista previa sin escritura
+OK ventanas de fatiga · cero, fechas, registros abiertos y valores ausentes o inválidos
+OK A6 · misma evidencia, semana y microciclo coinciden en 64, 60 y 56 BPM
+OK A3 · 8, 10, 14 y 0 minutos, cambio de referencia explícito y separado de la progresión
+OK aplicación aprobada, restauración, meta intacta, deshacer lote y control de aumento con aviso
+## b724
+OK A4 · 11 obsoleto bloqueado sin escrituras, confirmación parcial y nueva propuesta de 9 min
+OK D1 · 72 y 60 separados, cambio elegido, mismo reparto, guardado y restauración
+OK series, varios tempos, registro independiente, fatiga y sesión ya programada
+OK recorrido distinto, propuesta limpia sin copiar resultados, control de duración
+OK cambios relevantes invalidan la vista previa, las anotaciones libres se conservan
+## b724-ui
+OK interfaz simulada · tempo, deshacer, bloqueo de calendario y ajustes obsoletos, vuelta al borrador
+## b725
+OK sesión única, reanudación tras restaurar, cuenta atrás restante y rechazo de dobles pulsaciones
+OK avance manual y directo, descanso de tanda respetado, tiempos diferenciados y cierre pendiente de confirmación
+OK resultado inválido y ejercicio con registro previo, incluido esfuerzo cero
+OK reapertura simulada del audio al reanudar y respeto del silencio
+## b725-ui
+OK controles simulados de Inicio y Estudio, borrador, desmarcar, avance, reabrir cierre y confirmar
+OK historial restaurado, propuesta desplegada para la sesión correcta y cancelación sin cambios
+HTML autónomo verificado

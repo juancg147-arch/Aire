@@ -1,0 +1,10 @@
+OK semanas provisional y cerrada, evidencias, cambios combinados, exclusiones, descansos, falta de tiempo, datos obsoletos, confirmación parcial y retirada
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+OK vista previa, borrador, deshacer y guardado independiente del calendario
+OK ejercicio, tempo, registro, días distintos, precisión, alertas, datos ausentes, subida, consolidación y descarga sin escritura
+OK vista previa, borrador, deshacer y guardado independiente del calendario
+OK comparar, probar y deshacer sin escribir objetivos ni sesiones
+OK controles de separación, selección, restablecer y guardar el reparto revisado
+OK Revisión → prueba → deshacer → vista previa → confirmación → retirada del lote
+OK catálogo común, búsqueda, selección de tanda, programación independiente, objetivos y selección del reparto
+HTML autónomo verificado

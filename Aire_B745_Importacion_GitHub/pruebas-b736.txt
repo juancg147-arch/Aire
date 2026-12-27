@@ -1,0 +1,76 @@
+## b736
+OK Dos semanas cerradas y periodo provisional, fatiga localizada, métricas, privacidad y simulaciones reversibles.
+OK Escala 0–10, límite personal, fechas, sesiones abiertas y distinción entre fatiga general y local.
+OK Esfuerzo, sonido, registros parciales, cumplimiento y bloqueo de subidas de tempo.
+OK Se invalida una propuesta obsoleta al modificar la fatiga de un ejercicio durante la revisión.
+OK Recuperación y redistribución sin añadir minutos a la técnica con aviso.
+OK Confirmación, agenda, restauración en dos formatos y retirada de sesiones nuevas sin alterar el historial.
+## b736-ui
+OK Revisión por técnica, fatiga, sensaciones separadas, barras semanales y cancelación.
+OK Dos decisiones independientes, vista previa, confirmación de un día y retirada del calendario.
+## b735
+OK Reparto sin aumentar tiempo, revisión, vínculo de rutina, estudio, persistencia y deshacer.
+OK Reparto parcial en microciclo, alternativa de articulación y recálculo del saldo.
+OK Alta del ejercicio semanal en la tanda sin alterar pausas ni el resto de parámetros.
+OK Redondeo por segundos, prioridades, metas no fijadas, aviso de fatiga, duración y fechas protegidas.
+OK Once cambios simultáneos se rechazan sin escritura parcial.
+OK Deshacer protege sesiones iniciadas, reprogramadas, editadas o de hoy.
+## b735-ui
+OK Selección con minutos fuera de rango, revisión, vuelta al borrador y cancelación.
+OK Cambio de fecha y técnica, aplicación de 2 min, doble pulsación y deshacer desde el calendario.
+OK Los objetivos cambiados durante la revisión impiden aplicar una propuesta antigua.
+## b71
+OK 1 Lunes de inicio, cambio de año y rechazo de ajustes inválidos
+OK 2 Reparto, pausas, límites y selección parcial sin cambios previos
+OK 3 Aprobación obligatoria, duplicados y cambios en la agenda
+OK 4 Descanso, recuperación y fechas pasadas
+OK 5 Ocupación previa, horas solapadas o pasadas, sesiones canceladas y no realizadas
+OK 6 Estudio en otra fecha, ejecución y descanso, sin duplicar ni imputar tiempos ausentes
+OK 7 Biblioteca personal y duración mínima del recorrido completo de notas largas
+OK 8 Altas parciales, copia de ajustes y recuperación del diario y sus entidades
+OK 9 Deshacer conserva cambios manuales y retira únicamente las altas intactas
+OK 10 Microciclo y paso a Estudio con protección de sesiones iniciadas
+## b710
+OK cuatro semanas, progresión, descarga, mantenimiento, sesiones abiertas y parciales, disponibilidad, ciclos de duración distinta y restauración
+## b710-ui
+OK comparar, probar y deshacer sin escribir objetivos ni sesiones
+## b711
+OK personalización, progresión, cambio de ejercicio, objetivos archivados y antiguos, agenda sin huecos, restauración y reconstrucción por entidades
+## b713
+OK comparación, días distintos, parciales, precisión ponderada, datos ausentes, controles, acceso a fuentes e integridad
+## b714
+OK ejercicio, tempo, registro, días distintos, precisión, alertas, datos ausentes, subida, consolidación y descarga sin escritura
+## b715
+OK semanas provisional y cerrada, evidencias, cambios combinados, exclusiones, descansos, falta de tiempo, datos obsoletos, confirmación parcial y retirada
+## b715-ui
+OK revisión integrada, quitar último, cancelar, combinar, usar borrador, deshacer conjunto y confirmar un día con controles simulados
+## b717
+OK renderizado de Inicio y Estudio, cuenta atrás, inicio único, pausa, conservación, reanudación, rechazo de fechas distintas, sesiones vacías y cerradas
+## b718
+OK borrador, puntuación, guardado sin avance, tempo, intentos, validación, conservación de tiempos y notas, historial y recomendaciones
+## b719
+OK resumen e historial, tiempos, fatiga cero, intentos, avisos, pendientes, sin valoración, cambios de plan y registros antiguos
+## b725
+OK sesión única, reanudación tras restaurar, cuenta atrás restante y rechazo de dobles pulsaciones
+OK avance manual y directo, descanso de tanda respetado, tiempos diferenciados y cierre pendiente de confirmación
+OK resultado inválido y ejercicio con registro previo, incluido esfuerzo cero
+OK reapertura simulada del audio al reanudar y respeto del silencio
+## b727
+OK Una fila por técnica, acceso desde Estudio, minutos por día y descanso sin mutar el resumen.
+OK Repasos sin objetivo, varios ejercicios, periodos abiertos, datos ausentes y objetivos sin hueco.
+OK Retirada selectiva, recálculo de 75 a 70 min, 72 BPM preservados y rechazo de registros obsoletos.
+## b727-ui
+OK Filtro, comparación diaria, retirada independiente, vista previa y regreso al borrador sin guardar.
+## b729
+OK Sesión parcial, minutos previstos y práctica posterior, selección y confirmación obligatoria.
+OK Duraciones desconocidas, minutos parciales medidos, sesiones vencidas y canceladas.
+OK Días protegidos, fecha distinta y aviso de fatiga invalidan la propuesta anterior.
+OK Alta, restauración, objetivos intactos, prevención de duplicados y deshacer.
+OK Aplazamiento sin minutos nuevos, historial, rechazo de ediciones simultáneas y reversión.
+## b729-ui
+OK Controles simulados, cancelar, confirmar y deshacer · minutos pendientes
+OK Controles simulados, cancelar, confirmar y deshacer · cambio de día
+## b730-ui
+OK Inicio, revisar, cancelar, confirmar, ver día, deshacer y bloqueo de cambios obsoletos · completar
+OK Inicio, revisar, cancelar, confirmar, ver día, deshacer y bloqueo de cambios obsoletos · aplazar
+HTML autónomo verificado · Progresión semanal

@@ -1,0 +1,26 @@
+// @ts-nocheck
+'use client'
+import {TimeSummary} from './TimeSummary'
+import {sessionReview} from './session-review.mjs'
+import {Identity} from './ExerciseIdentity'
+export function SessionReview({d,s,record}){
+ const {completed,pending,review,missing,plan,before,after}=sessionReview(d,s)
+ const changes=plan&&[plan.added&&plan.added+' añadidos',plan.substituted&&plan.substituted+' sustituidos',plan.omitted&&plan.omitted+' retirados'].filter(Boolean)
+ return <div className="recap719">
+ <div className="totals719"><b>{completed} de {s.items.length} ejercicios completados</b>{!!pending.length&&<span>{pending.length} {pending.length===1?"pendiente":"pendientes"}</span>}</div>
+ {plan&&<p>Plan original · {plan.done} de {plan.total} completados · {plan.minutes} min de ejercicios previstos</p>}
+ {changes?.length>0&&<p>{changes.join(' · ')}</p>}
+ <TimeSummary s={s} recordedOnly/>
+ {missing.length>0&&<p>Ejercicios completados sin duración registrada · {missing.length}</p>}
+ {(before!==null||after!==null)&&<p>Fatiga · Antes {before==null?'—':before+'/10'} · Después {after==null?'—':after+'/10'}</p>}
+ {s.done&&s.feel&&<p>{s.feel}</p>}
+ {review.length>0&&<div className="review719"><h3>Para repasar · {review.length}</h3>
+ {review.map(({j,why,stats})=><details key={j}><summary><span><Identity b={s.items[j]} r={s.results[j]} meta={false}/><small>{why}</small></span></summary>
+ <p>Ejercicio {j+1} · {s.results[j].done?'Completado':'Parcial'}</p>
+ {!!stats.length&&<p>{stats.join(' · ')}</p>}
+ {s.results[j].note&&<p>{s.results[j].note}</p>}
+ {record&&<button className="wide soft" onClick={()=>record(j)}>Ver registro del ejercicio</button>}
+ </details>)}</div>}
+ {!!pending.length&&<details><summary>Sin completar · {pending.length}</summary>{pending.map(j=><div className="pending719" key={j}><Identity b={s.items[j]} r={s.results[j]} meta={false}/></div>)}</details>}
+ </div>
+}

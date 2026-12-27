@@ -1,0 +1,68 @@
+"""Prueba local de la demo, con perfiles aislados y sin conexiones a la cuenta."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import os
+url=(Path.cwd().parent/'Aire_B725_Prueba.html').as_uri()
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'),headless=True,args=['--no-sandbox'])
+ for width,height in [(390,844),(820,1180)]:
+  ctx=browser.new_context(viewport=dict(width=width,height=height),is_mobile=True,has_touch=True,locale='es-ES',timezone_id='Europe/Madrid')
+  page=ctx.new_page()
+  page.set_default_timeout(3700)
+  errors=[]
+  page.on('pageerror',lambda e: errors.append(str(e)))
+  page.on('dialog',lambda msg: msg.accept())
+  def button(name):return page.get_by_role('button',name=name,exact=True)
+  def click(label):button(label).first.click()
+  def check(label):
+   assert not errors,errors
+   sizes=page.evaluate('''() => [document.documentElement,...document.querySelectorAll('dialog[open]')].map(e=>[e.scrollWidth,e.clientWidth])''')
+   assert all(w<=x+1 for w,x in sizes),(label,sizes)
+   if os.environ.get('AIRE_CAPTURE') and width==390:page.screenshot(path='/tmp/aire725-'+label+'.png')
+  try:
+   page.goto(url)
+   button('Empezar ahora').wait_for()
+   check('inicio')
+   click('Empezar ahora')
+   click('Volver a Inicio y pausar estudio')
+   button('Reanudar reloj').wait_for()
+   check('pausa')
+   click('Abrir en pausa')
+   assert 'Seguir' in page.locator('.studyDock81').inner_text()
+   click('Volver a Inicio y pausar estudio')
+   click('Reanudar reloj')
+   assert 'Pausar' in page.locator('.studyDock81').inner_text()
+   click('Resultado')
+   check('primer-resultado')
+   click('Completar e iniciar el siguiente')
+   assert 'Pausar' in page.locator('.studyDock81').inner_text()
+   click('Resultado')
+   check('segundo-resultado')
+   click('Confirmar 60 BPM y 3/3 limpios')
+   click('3 de 5 · Completo con fallos')
+   click('Completar ejercicio')
+   button('Finalizar y ver registro').wait_for()
+   check('resumen')
+   click('Guardar y reanudar más tarde')
+   click('Revisar cierre')
+   click('Finalizar y ver registro')
+   button('Revisar próxima semana').wait_for()
+   check('historial')
+   click('Revisar próxima semana')
+   page.locator('.revisit720 details[open]').first.wait_for()
+   assert 'Valoración de 3/5' in page.locator('.revisit720 details[open]').first.inner_text()
+   check('revision')
+   click('Cerrar')
+   assert button('Revisar próxima semana').is_visible()
+   page.reload()
+   button('Revisar próxima semana').wait_for()
+   assert not button('Empezar ahora').count()
+   click('Revisar próxima semana')
+   page.locator('.revisit720 details[open]').first.wait_for()
+   check('revision-inicio')
+   print('OK Chromium',width,height,'· pausa, avance, resultado, cierre, historial, revisión y recarga')
+  except Exception:
+   print('Errores',errors,'Pantalla',page.locator('dialog[open]').first.inner_text()[:520] if page.locator('dialog[open]').count() else page.locator('body').inner_text()[:680])
+   raise
+  finally:ctx.close()
+ browser.close()
