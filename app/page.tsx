@@ -888,7 +888,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {!targetHistory&&d.previous?.map((x,i)=><details key={i}><summary>Plan anterior {i+1}</summary>{x.active&&<p className="pre">{report(x.active)}</p>}{x.plans.map((a,j)=><p key={j}>{a.title} · {a.items.map(b=>b.method+' '+b.min+' min').join(', ')}</p>)}</details>)}
  {!targetHistory&&<details><summary>Archivo de Trompeta.html</summary>{!entityRepository&&<input type="file" accept=".json" onChange={e=>legacy(e.target.files[0])}/>}{d.legacy?.map((a,i)=><details key={i}><summary>{dayText(a.date)} · {a.title}</summary><p className="pre">{report(a)}</p></details>)}</details>}</>}
  {text&&<textarea rows={9} value={text} readOnly/>}</div>}
- {tab===4&&<div className="narrow"><small>{'Aire · B7.11 · Pruebas'}</small><h1>Ajustes</h1>
+ {tab===4&&<div className="narrow"><h1>Ajustes</h1>
  <section><h3>{entityRepository?'Réplica de prueba':local?'Diario local':'Cuenta privada'}</h3>
  {entityRepository?<><p>Los cambios se guardan por registro. Esta prueba no utiliza tu cuenta real.</p>
  <button className="wide" disabled={busy||save.localDurable===false||save.entityBlocked} onClick={syncEntities}>Sincronizar cambios pendientes</button>

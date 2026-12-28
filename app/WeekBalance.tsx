@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {many} from './words.mjs'
 import {names} from './week.mjs'
 export function WeekBalance({result,calculate,apply,valid}){
  return <div className="balance78">
@@ -14,7 +15,7 @@ export function WeekBalance({result,calculate,apply,valid}){
  </section>)}
  {!!result.rows.length&&<details><summary>Datos por técnica</summary>
  {result.rows.map(r=><div key={r.c} className="w72choice"><b>{names[r.c]}</b>
- <p>Semana anterior · {Number((r.seconds/60).toFixed(1)).toLocaleString('es-ES')} de {r.prior} min · {r.good} días con buen resultado</p>
+ <p>Semana anterior · {Number((r.seconds/60).toFixed(1)).toLocaleString('es-ES')} de {r.prior} min · {many(r.good,'día')} con buen resultado</p>
  <p>Objetivo actual · {r.target} min · {r.added} min nuevos</p>
  <span className="sub">{r.reason}</span></div>)}
  <p className="note">Los minutos de ejercicio incluyen pausas internas. Cuenta como buen resultado una ejecución completa con valoración de 4 o 5 y sin incidencias en los datos de calidad, esfuerzo e intentos.</p></details>}</>}
