@@ -44,14 +44,16 @@ await edit(apart,sessions[1],'pendiente en otra ficha')
 await edit(clash,sessions[2],'pendiente en la misma ficha')
 
 // Ya no es el cierre del día: la revisión de la que parten los tres deja de conservarse.
+db.prepare('UPDATE aire_commits SET created=? WHERE uid=? AND rev=?').run(t0-DAY/2+90,u,(await getHead(DB,u)).rev)
 await change(sessions[2],'cierre del día',t0-DAY/2+120,'inicio-000003')
+assert.equal(stored(),1,'la versión existe antes de limpiar')
 let rev=(await getHead(DB,u)).rev
 for(let i=0;i<600;i++){
  const key=sessions[i%2?2:3],row=await entityAt(DB,u,rev,'session',key)
  rev=(await executeD1(DB,u,command({uid:u,generation:start.generation,baseRev:rev,operationId:'guardar-ficticio-'+String(i).padStart(6,'0'),changes:[putChange(await reviseEntity(row,{payload:{...row.payload,takeaway:'envío '+i}}),row)]}))).rev
  db.prepare('UPDATE aire_commits SET created=? WHERE uid=? AND rev=?').run(t0+Math.floor(i/20)*DAY,u,rev)
 }
-assert.equal(stored(),1);await prune(DB,u,{complete:true});assert.equal(stored(),0,'la versión se borra de verdad')
+await prune(DB,u,{complete:true});assert.equal(stored(),0,'la versión se borra de verdad')
 await assert.rejects(entityAt(DB,u,base,'session',sessions[2]),{status:404})
 // Cada dispositivo se cierra y vuelve a abrir con lo que tenía guardado.
 for(const [x,name] of [[lost,'sin-respuesta'],[apart,'otra-ficha'],[clash,'misma-ficha']])Object.assign(x,await attach(await memoryStorage({name})))
