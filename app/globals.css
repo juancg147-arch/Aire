@@ -819,3 +819,11 @@ button.launch734{min-height:44px;color:var(--green);font-size:.87rem;padding:8px
 .learn746{overflow-wrap:anywhere}.learn746>summary small{display:block;color:var(--muted);font-weight:400}
 .aim746{margin:6px 0;color:var(--green);overflow-wrap:anywhere}
 .also747{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+/* Con el dedo: zonas de 44 px y campos de 16 px, que evitan que iOS amplíe la página al escribir. */
+.quality713{padding-inline:12px}
+@media(pointer:coarse){
+ summary{min-height:44px;padding-block:10px}
+ .calendarActionsB2 button,.libFavoriteB5,button.flat[aria-label]{min-width:44px;min-height:44px}
+ .tabset>button,main button,.tabset button,.player>.row button,.editline .cta button,.longOpts81 button,.study81 .longNote81 .noteTop81 button,.calendarActionsB2 button,.appointmentActionsB2 button,.activeReturnB2 button,.resumeB2 button,.monthGridB2 button,.planScheduleB2 .cta button,.roundRowB3 select,.draft731 summary,.compare734 summary{min-height:44px}
+ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+}

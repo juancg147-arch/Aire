@@ -15,6 +15,12 @@ async function journey(browser,[name,device]){
   // Abrir puede tardar en un equipo lento; se mide aparte de lo que se comprueba.
   await p.locator('nav').getByRole('button',{name:'Ajustes'}).first().click({trial:true,timeout:20000});const opened=((Date.now()-begin)/1000).toFixed(1)
   const first=await copy()
+  // Con el dedo: nada que pulsar mide menos de 44 px de alto ni un campo hace que iOS amplíe la página.
+  if(device.hasTouch)for(const x of ['Inicio','Plan','Biblioteca','Evolución','Ajustes']){
+   await tab(x);await p.waitForTimeout(150)
+   const small=await p.evaluate(()=>[...document.querySelectorAll('main button,main summary,main input,main select,main textarea')].filter(e=>e.checkVisibility()&&e.type!=='checkbox'&&e.type!=='radio'&&e.type!=='file').filter(e=>e.getBoundingClientRect().height<43.5||/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>(e.innerText||e.getAttribute('aria-label')||e.tagName).slice(0,40)+' '+Math.round(e.getBoundingClientRect().height)+' px'))
+   assert.deepEqual(small,[],x+' tiene zonas pequeñas')
+  }
   // Adaptar, deshacer y volver a aplicar.
   await tab('Inicio');await button(/^Completar la semana/).click();await p.getByText('Adaptar lo que queda de semana').waitFor();await look('Adaptar')
   await button(/^Añadir 9 min/).click();await button('Deshacer').click();await button(/^Completar la semana/).waitFor()
