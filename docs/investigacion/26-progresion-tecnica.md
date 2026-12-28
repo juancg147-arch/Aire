@@ -1,10 +1,14 @@
 # Aire 26 — Progresión técnica: leer y comparar antes de recomendar
 
-28/12/2026 · Diseño funcional #33 · Base main `4be1f86cf5565cb9cc309fd42945a88109465aa4` · No aprobación de #21, no cambio de código. Responsable: investigación; revisión: dirección, Claude/Codex. Deriva de 02,05,07,13–18,19–24 y #85, no nueva investigación.
+28/12/2026 · Diseño funcional #33 · Base main `4be1f86cf5565cb9cc309fd42945a88109465aa4` · Dirección #21 confirmada en #91; alcance técnico pendiente, no cambio de código. Responsable: investigación; revisión: dirección, Claude/Codex. Deriva de 02,05,07,13–18,19–24 y #85, no nueva investigación.
+
+**Precedencia (revisión 28/12):** [PR #91](https://github.com/juancg147-arch/Aire/pull/91), P1.1–P4.10, consolida las 33 decisiones confirmadas por Juan; #21/#29 tienen resuelta la dirección, aunque siguen abiertos para concreción técnica. El documento #91 aún es un PR, no una regla activa ni autorización de código, esquema, migración, tratamiento de datos reales o publicación. Las propuestas anteriores se subordinan a estas decisiones; no se repiten cuestionarios.
+
+**Estado técnico al cierre de esta revisión (main 4be1f86):** #76 en 30887e0 y #84 en cba06b7, ambos abiertos, correcciones verificadas en pruebas focales independientes y recomendados para integración tras autorización; no integrados. #76 separa completo/parcial por nota o vuelta, «Solo tiempo» con origen y «Sin medición»; 0 declarado es dato, descartados/omitidos aparte. #84 separa procedencia de tempos trabajados, satisfactorio y tempo único no-comparable; ceros medidos y modalidades según timeSources, sin cambiar criterio legado. Verificar diff compartido clock.mjs al integrar. #79 en d8addb2 corrige por registro atómico la carrera residual de preparaciones (11 grupos y 48 comprobaciones relacionadas comunicadas por Claude); falta revisión independiente de esa punta, sin Cloudflare real ni migración. #98 es issue de preparación T30-03: plan breve ahora; código de hechos compartidos sólo tras integrar #76/#84 y autorización concreta, sin alterar complete, métricas o reglas. No es un PR ni duplica biblioteca #89.
 
 ## 1. La unidad de progreso no es el ejercicio en abstracto
 
-La pregunta «¿estoy mejorando?» sólo tiene solución al definir qué cambió y dónde. La app actual ya guarda tempos, series, objetivos, valoración, esfuerzo, registro y parámetros. Usar REGISTRO_APRENDIZAJE, engine, learning, goal-quality, technical-review, evolution, trainer.exerciseFacts. La lectura nueva debe poder coexistir con la antigua. No modificar goodBpm, strongTake, complete, frecuencia ni historial sólo al integrar este documento (#21 pendiente; refactor de fichas bloqueado por D21-D según #81). La auditoría AI-01/02/03/04/05/06 requiere un contrato de observación más preciso.
+La pregunta «¿estoy mejorando?» sólo tiene solución al definir qué cambió y dónde. La app actual ya guarda tempos, series, objetivos, valoración, esfuerzo, registro y parámetros. Usar REGISTRO_APRENDIZAJE, engine, learning, goal-quality, technical-review, evolution, trainer.exerciseFacts. La lectura nueva debe poder coexistir con la antigua. No modificar goodBpm, strongTake, complete, frecuencia ni historial sólo al integrar este documento (#91 P1.1–P1.7 aprobadas; transición de fichas y constantes requiere autorización independiente D21-D según #81). La auditoría AI-01/02/03/04/05/06 requiere un contrato de observación más preciso.
 
 ## 2. Contrato de observación sin formulario nuevo
 
@@ -22,15 +26,15 @@ Una observación se refiere al ID de ejercicio/variante, ocurrencia y serie o re
 | Esfuerzo/fatiga | sensación declarada, momento de sesión | mismo resultado con menor esfuerzo declarado | esfuerzo=calidad, fatiga=lesión o diagnóstico |
 | Calidad/control | juicio explícito o criterio observable; procedencia | ataque, estabilidad, transición, final | rating compuesto o IA adivina sonido |
 
-AI-03/04: alcance de contenido por nota/vuelta, duración por reloj, declaración de ejecución y desconocido son diferentes. Cierre manual no afirma todos los intentos. Una toma descartada que duró 8s acredita exposición registrada, no logro; descanso de 300s no acredita cinco minutos de ejercicio hecho. #76 debe resolver sus casos antes de reutilizar alcance. AI-06: #84 tiene casos reproducidos (96 y112 con procedencia ausente; goodBpm explícito sin bpm; 0 de pausa medido etiquetado ausente). Separar procedencia de trabajados, satisfactorio y agregado; no reconstruir fuentes ausentes. Este documento no modifica ninguno de esos PR.
+AI-03/04: alcance de contenido por nota/vuelta, duración por reloj, declaración de ejecución y desconocido son diferentes. Cierre manual no afirma todos los intentos. Una toma descartada que duró 8s acredita exposición registrada, no logro; descanso de 300s no acredita cinco minutos de ejercicio hecho. #76 corrige los casos en 30887e0: sólo tiempo no significa contenido; no extender su alcance fuera de resumen. AI-06: #84 corrige los casos reproducidos en cba06b7 (96 y112 con procedencia por serie, goodBpm explícito declarado, cero clasificado medido). Separar procedencia de trabajados, satisfactorio y agregado; no reconstruir fuentes ausentes. Ambos pendientes de integración y autorización; #98 prepara reutilización.
 
-## 3. Decisiones propuestas para #21: listas y contratos de cálculo
+## 3. Decisiones #21 confirmadas y contrato de cálculo propuesto
 
-Propósitos existentes: explore (probar posibilidad), learn (adquirir), correct (cambiar estrategia), consolidate (reforzar condición conocida) y check (retorno o transferencia con pregunta). Ausente = no indicado. No son niveles ni condicionan finalizar. Cinco facetas de registro: alcanzado, controlado, articulado, dinámico, funcional dentro de patrón técnico; independientes y contextuales. Mostrar sólo las necesarias.
+Propósitos existentes: explore (probar posibilidad), learn (adquirir), correct (cambiar estrategia), consolidate (reforzar condición conocida) y check (retorno o transferencia con pregunta). Ausente = no indicado. P1.1 permite definir finalidad desde planificación; conservar lo planificado separado de la intención efectivamente indicada, no inferirla retroactivamente ni obligar a rellenar. No son niveles ni condicionan finalizar. Cinco facetas de registro: alcanzado, controlado, articulado, dinámico, funcional dentro de patrón técnico; independientes y contextuales. Mostrar sólo las necesarias.
 
 Para cada pregunta Q = (objetivo, identidad/variante o relación verificada, condición pertinente, criterio, ventana elegida), formar cohortes. No agrupar por nombre. Tres tipos de comparación: misma condición; distinta condición con intención de transferencia; indeterminada si falta dimensión decisiva. Definir qué es decisivo por pregunta: para pulso, unidad y subdivisión; para duración/estabilidad, nota/recorrido, duración y dinámica; para eficiencia declarada, misma tarea y criterio + esfuerzo conocido; para retorno, vínculo y contexto. Campos ausentes que no afecten no bloquean. Dos ausencias en campo decisivo no demuestran igualdad.
 
-**Cálculo propuesto, sólo descriptivo tras autorización:**
+**Dirección confirmada:** P1.2/P1.4/P1.5/P1.6: dimensiones independientes, cinco facetas opcionales, exploración separada y volver a comprobar dentro del estudio habitual. Los contratos siguientes concretan esa dirección; cálculo, claves, grupo/criterio y consumidores se autorizan técnicamente antes de implementar.
 - Mostrar todos los tempos trabajados, logro explícito puntual (incluidos exploratorios), y resultado comparable por intención. Si existe un goodBpm explícito, preservarlo como declaración contextual; no convertirlo en referencia consolidada sin observación.
 - Si existen recuentos válidos e independientes para igual condición/criterio, sumar favorables / sumar intentos válidos. No hacer promedio de porcentajes. Cualitativo aparte. Si agregado y series representan el mismo hecho, no sumarlos; si discrepan, mostrar contradicción y no elegir por conveniencia.
 - Mostrar consolidación y comprobación por separado. Aprender/corregir/explorar son evidencias válidas para sus finalidades; no borrarlas del historial ni incluirlas automáticamente en consolidación. Agregado legado mixto se rotula como tal.
@@ -39,7 +43,7 @@ Para cada pregunta Q = (objetivo, identidad/variante o relación verificada, con
 
 ## 4. Cómo se propone progresar
 
-El paso siguiente parte de una pregunta, no una fórmula. Mantener también es decisión. Priorizar un eje por cambio cuando se quiera interpretar su impacto; si varios cambian, registrar mezcla y abstenerse de atribuir causalidad. Propuesta preferente: elección explícita de valor/configuración por Juan o «mantener/comprobar», sin incrementar automáticamente. Se puede experimentar con una variante y volver a comparar. No prescribir dosis según referencias indirectas de fuerza o aprendizaje motor.
+El paso siguiente parte de una pregunta, no una fórmula. Mantener también es decisión. Priorizar un eje por cambio cuando se quiera interpretar su impacto; si varios cambian, registrar mezcla y abstenerse de atribuir causalidad. P1.3 aprueba propuestas individualizadas y pasos configurables por ejercicio; P2.2 aprueba revisión/progresión semanal individual por capacidad y ejercicio según resultados, no un incremento semanal obligatorio. Propuesta funcional: elegir eje, condición de partida y valor/configuración del paso para ese ejercicio (p. ej. un incremento elegido de 2 BPM, o mantener y comprobar; ejemplo, no constante recomendada), mostrar antes/después, impacto de otros parámetros y opción de mantener. No automáticamente incrementar. P1.7 autoriza detectar dificultad en estancamiento y ofrecer estrategias/alternativas. Se puede experimentar con una variante y volver a comparar. No prescribir dosis según referencias indirectas de fuerza o aprendizaje motor.
 
 | Evidencia observable | Siguiente opción explicable | Qué revisaría |
 |---|---|---|
@@ -55,7 +59,7 @@ El paso siguiente parte de una pregunta, no una fórmula. Mantener también es d
 
 A 96 BPM 16 pulsos duran 10s; a 80 duran 12s. Menos BPM no garantiza menos esfuerzo/exposición. 96 pulsos/min con cuatro notas por pulso son 384 notas/min nominales; con dos son 192. En ligado número de ataques puede ser distinto. Una nota larga de 12s repetida 4 veces son 48s nominales; 16s×3 también 48s, pero cada exposición y número de entradas cambian; descanso y calidad pueden ser diferentes. Si se reduce duración y se amplía registro, no evaluar progreso por tiempo sólo. Si dinámica más suave y diferente ataque, nuevo contexto. La extensión de rango se observa de forma contextual; no pedir máximo para demostrarlo.
 
-## 5. Semántica de las siete reglas históricas: plan de transición, no cambios activos
+## 5. Semántica de las siete reglas históricas: transición configurable, no cambios activos
 
 | Legado #81 | Recomendación pendiente | Salida durante transición |
 |---|---|---|
@@ -69,15 +73,17 @@ A 96 BPM 16 pulsos duran 10s; a 80 duran 12s. Menos BPM no garantiza menos esfue
 
 El PR futuro de código requiere decisión de D21-D incluso si mueve fichas con paridad. Primero lectura (pasos 1–3 de #81), revisar todos consumidores; no mezclar refactor y cambio pedagógico. Cada cambio aprobado debe tener antes/después, versión, motivo, fixture de frontera, condición de reversión. No activar evaluator por escribir una configuración.
 
+**Ejemplo de transición para autorización futura:** mantener el algoritmo y su salida como legado durante una refactorización de paridad autorizada; en fase separada, configurar por ejercicio y eje paso elegido, unidad, guardarraíles y condición de retorno. Para tempo 96 conocido, una propuesta de 98 sólo si Juan elige ese paso y se justifica, frente a la salida legada +4 cuando corresponda; si no hay comparabilidad, ofrecer mantener/observar. Para nota 12 s y descanso 8 s, una propuesta de variar sólo duración o pausa recalcula exposición y presupuesto; no reemplazar +1s/+2s/±1 conjuntamente. Cambiar explícitamente criterio/versiones por regla, con test de antes/después, ausencia y reversión. No transformar ejemplo en default ni desactivar avisos.
+
 ## 6. Proyección por capacidad
 
-Las referencias de cada ejercicio son longitudinales, pero mejoras en Clarke no se convierten en dominio global de toda digitación. En técnica mostrar distribución, condiciones practicadas, observaciones comparables y preguntas pendientes; separar primaria y «también trabaja». Si Juan registra criterio explícito de faceta secundaria, puede mostrarse como observación contextual si se autoriza; no acreditación por etiqueta ni suma de minutos. Comparar un ejercicio de flujo con otro requiere pregunta y relación de catálogo certificada; no mezclar valores. Preferencia por Molina, RF habitual y alternativas según #85; Colin no se presume hábito.
+Las referencias de cada ejercicio son longitudinales, pero mejoras en Clarke no se convierten en dominio global de toda digitación. En técnica mostrar distribución, condiciones practicadas, observaciones comparables y preguntas pendientes; separar primaria y «también trabaja». P3.3 aprueba contribución de secundaria si hay evidencia pertinente. Aplicar el contrato del bloque 25: criterio del objetivo, condición y resultado pertinente con fuente, mismo ID y sin doble tiempo. Mostrar observación secundaria pertinente; para convertirla en crédito o cumplimiento automático debe autorizarse el cálculo de la meta y sus unidades. P3.2 aprueba capacidad específica de escalas, arpegios e intervalos conservando histórico y agrupación visual; implementación/mapeo pendientes. Comparar un ejercicio de flujo con otro requiere pregunta y relación de catálogo certificada; no mezclar valores. Preferencia por Molina, RF habitual y alternativas según #85; Colin no se presume hábito.
 
 ## 7. Requisitos/aceptación
 
 | ID | Requisito propuesto | Fixture esperado |
 |---|---|---|
-| P26-01 | Identidad, condición y fuente | 96/112 series conocidas aunque agregado ausente; goodBpm explícito separado (AI-06/#84) |
+| P26-01 | Identidad, condición y fuente | 96/112 series conocidas, agregado no-comparable; goodBpm explícito separado (AI-06/#84) |
 | P26-02 | Clasificar propósito/facetas opcionales | 96 consolidar 3/3, 112 explorar 1/2, 116 explorar 0/2; trabajado todo, no reclamar dominio ni pérdida |
 | P26-03 | Agrupar recuentos sin duplicar | 1/2+9/10=10/12, 83,33%; cualitativo aparte, 8/12 conflictivo no suma |
 | P26-04 | Retorno/transferencia | 96 ligado 2/3 en otra ocasión; 96 articulado 2/2 aparte, no cierre por variante ni fecha |
@@ -85,8 +91,8 @@ Las referencias de cada ejercicio son longitudinales, pero mejoras en Clarke no 
 | P26-06 | Alcance distinto de valoración | cierre manual 300s pausa, descarte de 8s, tiempo manual 0: hechos conocidos, contenido no inferido (#76) |
 | P26-07 | Calidad vs situación | mismo resultado y menor esfuerzo declarado; no incremento obligatorio, no diagnóstico |
 | P26-08 | Paridad y trazabilidad | fixtures legado antes/después incl. ausente, 0, límites; no cambiar motor por este documento |
-| P26-09 | Capacidad contextual | 8 min primarios +4 =12, sin logro secundario automático |
+| P26-09 | Capacidad contextual | 8 min primarios +4 =12; evidencia específica de secundaria vinculada contribuye a criterio, etiqueta sola no; regla de crédito pendiente |
 
 ## 8. Resolución solicitada a Juan/dirección
 
-#21 Q24-01: aceptar/modificar/aplazar propósitos y facetas; exploración en histórico/exposición y separados recuentos; retorno comparable no reevaluado si no probado. #21 Q24-02: decidir por separado si se autoriza fichas con paridad y después qué reglas y parámetros explícitos se revisan. #29: decidir observación secundaria y categorías por separado. Si se aplaza, conservar comportamiento y proyección literal, sin nuevas recomendaciones. Aprobado: duración flexible, registro opcional, historial preservado, seguridad y aprobación humana. No se modifica la aplicación ni se ejecutan pruebas; ejemplos aritméticos verificables y alcance de #85. Revisión en PR documental independiente. 
+#91 P1.1–P1.7 resuelven dirección de #21, P2.2 progresión por ejercicio/capacidad, P3.1–P3.3 dirección de #29 y P4.9 análisis descriptivos automatizables con aprobación de cambios. No pedir de nuevo intención, facetas, exploración, revisión ni contribución secundaria. Pendiente: compatibilidad de claves, comparabilidad operativa y consumidores, criterio y unidad de crédito, mapeo de capacidades, especificación autorizada de pasos configurables y transición de cada regla legada D21-D (paridad primero si se autoriza). Mientras no se implemente, conservar métricas y reglas actuales, hechos literales; no presentar semántica nueva como ya activa. Aprobado además duración flexible, registro opcional, historial preservado, seguridad y aprobación humana. No se modifica la aplicación ni se ejecutan pruebas; ejemplos aritméticos verificables y alcance de #85. Revisión en PR documental independiente. 
