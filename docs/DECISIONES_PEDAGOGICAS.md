@@ -58,7 +58,7 @@ Una identidad común, variantes vinculadas, procedencia de la referencia y una i
 
 ## 4. Entrenador externo, preferencias y revisión (10 decisiones)
 
-Confirmadas en el cuarto cuestionario de Juan.
+Confirmación previa: [#21, bloque 4](https://github.com/juancg147-arch/Aire/issues/21#issuecomment-8162229361).
 
 | ID | Decisión aprobada |
 |---|---|
@@ -75,11 +75,13 @@ Confirmadas en el cuarto cuestionario de Juan.
 
 El entrenador no sustituye al profesor ni modifica el plan por iniciativa propia. Aceptar una recomendación indica preferencia o intención de probarla, no eficacia. Una mejora posterior puede ser compatible con una estrategia útil, pero no demuestra causalidad. El profesor aporta orientaciones contextualizadas; no se convierten en reglas globales ni se inventa una instrucción suya. Recopilar solo datos que aporten utilidad. Evitar preguntas repetidas y evaluaciones invasivas.
 
+**Contrato vigente de revisión (v2).** Con revisión vigente y confirmación explícita se pueden ajustar los valores de cambios seleccionados de minutos, BPM y fecha/hora en sesiones elegibles. Sustituir un ejercicio o plantear una estrategia libre requiere revisión manual. Aplicar o rechazar se registra por separado del resultado posterior. El formato anterior conserva la propuesta textual.
+
 ## 5. Alcance y límites de estas aprobaciones
 
 - Aire es una herramienta privada para el entrenamiento técnico de trompeta. Repertorio, obras, conciertos como entrenamiento y análisis acústico avanzado quedan fuera de esta fase. Agenda como contexto permitido.
 - Sin puntuación global, sin programa rígido, sin IA interna de momento. Modo claro, verde eucalipto, iPhone/iPad prioritarios, mismos datos y componentes compartidos. Complejidad pedagógica en el sistema, no en la pantalla.
-- Separar hechos medidos, declarados, calculados y ausentes. Ausente no equivale a cero, éxito ni fracaso; el reloj no mide por sí solo la calidad, la emisión de sonido o el esfuerzo. Distinguir contenido completado, cobertura parcial o sin medición de valoración de calidad.
+- Separar hechos medidos, declarados, calculados y ausentes. Ausente no equivale a cero, éxito ni fracaso; el reloj no mide por sí solo la calidad, la emisión de sonido o el esfuerzo. Separar la calidad de los cuatro estados de cobertura de #76 (`completo`, `parcial`, `solo-tiempo` y `sin-medicion`). El indicador legado `complete` de `exerciseFacts` no expresa esos cuatro estados. #84 aporta procedencia de tiempo y tempo, pero esa proyección aún carece de cobertura.
 - La práctica sin instrumento ocupa tiempo, se vincula al material y se registra diferenciada; no suma minutos de emisión instrumental ni certifica ejecución. La transferencia se comprueba posteriormente en otro ejercicio técnico pertinente, no mediante repertorio obligatorio.
 - No fijar universalmente BPM, cantidad de intentos favorables, duración, descanso, porcentajes de descarga, frecuencias, límites de fatiga o puntuaciones. Distinguir evidencia directa de trompeta, evidencia indirecta, recomendaciones de autores/profesores, hipótesis y decisiones del usuario.
 - La dirección P1.3 no ratifica ni retira indiscriminadamente los incrementos legados (+/−4 BPM en tempoAdvice; +1 s de nota, +2 s de descanso, +/−1 repetición en technicalReview). Inventariarlos, aclarar en qué contextos se aplican y presentar una especificación de transición configurable con ejemplos y guardarraíles. Hasta autorización concreta no cambiar su comportamiento. Conservar los controles manuales y resultados históricos.
@@ -98,11 +100,15 @@ Una propuesta debería identificar: ejercicio/variante y objetivo; evidencia com
 | Un ejercicio estable a 96 BPM; después se exploran 112 y 116 con fallos | Mantener evidencia comparable consolidada, mostrar exploraciones separadas y no interpretar automáticamente pérdida ni justificar una subida. |
 | Se completa un ejercicio sin valoración de sonido | Registrar cobertura y tempo observado según su origen; no fabricar calidad o tempo satisfactorio. |
 | Un registro anterior es incompleto o carece de intención | Mantener el histórico, mostrar lo desconocido y evitar clasificación retroactiva sin evidencia. |
-| Un ejercicio de 6 minutos trabaja flexibilidad y registro | 6 minutos instrumentales totales, capacidad principal atribuida una vez; secundaria como oportunidad y evidencia específica si existe. |
+| Consolidación a 96 BPM (3/3) y exploración a 116 (1/2), con un intento logrado | El legado muestra 116 satisfactorio en `tempos` y 4/5 en `reliability`. La propuesta conserva 96 y 3/3 como consolidación y presenta aparte 116 y 1/2. |
+| El único retorno posterior es exploratorio | Dejar pendiente la comparación de consolidación. `sequence` conserva la intención. Antes del uso por el entrenador, la agregación y `compareLater` necesitan criterios compatibles. Mantener el legado hasta autorizar la transición. |
+| Se registran 360 s de descanso | Cero segundos de ejecución y cobertura `solo-tiempo`. |
+| 96 BPM y valoración general 4 sin sonido ni control valorados | El legado deduce 96 satisfactorio. Conservar su origen deducido y las dos valoraciones ausentes. |
+| Un ejercicio con 6 minutos de ejecución registrada trabaja flexibilidad y registro | 6 minutos instrumentales totales, capacidad principal atribuida una vez; secundaria como oportunidad y evidencia específica si existe. |
 | Se propone sustituir ejercicio por variante más lenta | Justificar finalidad y examinar demanda física independiente del BPM. Conservar referencia y parámetros del ejercicio sustituido. |
 | Se reduce disponibilidad de un día | Mantener lo prioritario y reajustar el plan futuro propuesto, sin deuda de minutos ni modificar el plan histórico. |
 | Se atasca un patrón y se practica mentalmente | Registrar práctica sin instrumento por separado; ofrecer retorno voluntario al patrón y comprobar resultado instrumental posterior. |
-| Juan acepta, modifica o rechaza una propuesta | Conservar el estado explícito; no modificar automáticamente otra sesión ni interpretar aceptación como éxito. |
+| Juan acepta, modifica o rechaza una propuesta | Distinguir la decisión del resultado posterior y comprobar los límites de v2 del §4 para cada ajuste seleccionado. No modificar automáticamente otra sesión ni interpretar aceptación como éxito. |
 | Nueva indicación del profesor y datos insuficientes | Mostrar contexto pertinente y limitaciones, pedir una aclaración solo si cambia materialmente la propuesta. |
 
 Las pruebas deben utilizar datos sintéticos, distinguir plan original y ejecución, comprobar integración de Biblioteca, Planificación, Inicio, Estudio y Evolución, y validar persistencia antes de cualquier migración. Revisar normal y límites de forma focalizada, sin repetir toda la auditoría de investigación. Safari físico se registra como pendiente hasta realizarlo.
@@ -111,8 +117,10 @@ Las pruebas deben utilizar datos sintéticos, distinguir plan original y ejecuci
 
 Estado de referencia observado en main: 4be1f86cf5565cb9cc309fd42945a88109465aa4. En la consulta estaban abiertos #76 (cobertura), #79 (limpieza de migraciones/restauraciones abandonadas), #84 (procedencia de datos), #88 (inventario de biblioteca) y #89 (perfiles y relaciones). No supone confirmar su calidad ni ordenar su fusión; comprobar el estado y revisión en cada PR.
 
-1. **Claude Code (desarrollo principal):** terminar correcciones ya asignadas en #76/#79/#84, verificar dependencias y no activar reglas nuevas. Reutilizar ARQUITECTURA_ENTRENADOR.md y los hechos de ejercicio/técnica/semana. Preparar una especificación acotada para un flujo vertical de revisión semanal, propuesta y retorno al estudio. Presentar cambios de comportamiento, modelo de datos y transición de reglas legadas para autorización. No migrar el diario real.
-2. **Codex (apoyo y revisión independiente):** finalizar/revisar biblioteca según #88/#89, verificar referencias, perfiles y relaciones sin duplicar identidades ni modelos. Confirmar cómo la clasificación propuesta respeta P3.1–P3.8. Revisar los PR de Claude que le sean asignados con pruebas focalizadas; no editar sus archivos simultáneamente. Dejar Molina/Moreno como auditoría progresiva futura cuando exista una necesidad concreta.
+Actualización sobre `main` `3366077`. #76, #84 y #79 ya están integrados. #98 requiere autorización propia. #88 y #89 siguen abiertos y listos para revisión.
+
+1. **Claude Code (desarrollo principal):** verificar dependencias y no activar reglas nuevas. Reutilizar ARQUITECTURA_ENTRENADOR.md y los hechos de ejercicio/técnica/semana. Preparar una especificación acotada para un flujo vertical de revisión semanal, propuesta y retorno al estudio. Presentar cambios de comportamiento, modelo de datos y transición de reglas legadas para autorización. No migrar el diario real.
+2. **Codex (apoyo y revisión independiente):** finalizar/revisar biblioteca según #88/#89, verificar referencias, perfiles y relaciones sin duplicar identidades ni modelos. Confirmar cómo la clasificación propuesta respeta P3.1–P3.8. Revisar los PR de Claude que le sean asignados con pruebas focalizadas; no editar sus archivos simultáneamente. Tras integrar ambos PR, abrir un PR independiente para el [lote aprobado](https://github.com/juancg147-arch/Aire/issues/17#issuecomment-8162644831) de Molina (ejercicio 1, PDF 76) y Moreno/Aubier (B1 y B2, PDF 19 y 20).
 3. **Segunda cuenta de ChatGPT (investigación aplicada):** terminar encargos documentales ya asignados, sin repetir los informes existentes. Usar P1.1–P4.10 para resolver casos prácticos (evidencia comparable, alternativas ante dificultades, distribución adaptable, comprobación posterior), indicando qué necesita decisión adicional. No crear código ni reglas activas por cuenta propia.
 4. **Conversación de coordinación principal:** verificar resultados independientes y mantener un listado pequeño de decisiones pendientes, preparar el siguiente encargo con un issue, zonas de escritura, dependencias, SHA y aceptación verificable. Juan autoriza el desarrollo importante y decide cada publicación.
 
