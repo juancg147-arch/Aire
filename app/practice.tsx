@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {dayText} from './words.mjs'
 import {GoalFields} from './PersonalGoal'
 import {MonthGrid,State} from './AgendaViews'
 import {entriesOn,dateText,dayLabel,calendarFlags} from './agenda.mjs'
@@ -42,7 +43,7 @@ function HistoryChart({same,show}){
 }
 export function Previous({list,b,desc,full=false}){
  const matches=list.filter(x=>x.key===exKey(b)||exKey(x.b)===exKey(b)),same=matches.filter(x=>key(x.b,x.r)===key(b)),other=matches.filter(x=>!same.includes(x))
- const show=x=><><b>{x.date}</b><p>{[x.r.ref||x.b.ref,x.r.variant||x.b.variant,x.r.sub||x.b.sub,x.r.reg||x.b.reg].filter(Boolean).join(' · ')}</p><p>{desc(x.r)||'Hecho sin valores'} {hasNoteResults(x.r)&&noteResults(x.b,x.r).map((v,i)=>v&&noteRoute(x.b,x.r)[i].note+' '+v).filter(Boolean).join(' · ')}</p></>
+ const show=x=><><b>{dayText(x.date)}</b><p>{[x.r.ref||x.b.ref,x.r.variant||x.b.variant,x.r.sub||x.b.sub,x.r.reg||x.b.reg].filter(Boolean).join(' · ')}</p><p>{desc(x.r)||'Hecho sin valores'} {hasNoteResults(x.r)&&noteResults(x.b,x.r).map((v,i)=>v&&noteRoute(x.b,x.r)[i].note+' '+v).filter(Boolean).join(' · ')}</p></>
  if(!matches.length)return full?<p>Sin registros de este ejercicio.</p>:null
  return <>{same.length?<div className="hint"><small>Último resultado comparable</small>{show(same[0])}</div>:<p className="note">Sin registros en estas mismas condiciones.</p>}
  {same.length>1&&<details><summary>Historial comparable · {same.length}</summary><HistoryChart same={same} show={show}/></details>}
@@ -51,7 +52,7 @@ export function Previous({list,b,desc,full=false}){
 const byDate=(x,y)=>(y.date||'').localeCompare(x.date||'')
 export function Tasks({d,update}){
  const a=d.ensayos.filter(x=>x.type==='Clase'&&!x.closed&&(x.task||x.correction)&&!x.future).sort(byDate)
- return a.length?<section className="notepad"><small>Del profesor · pendiente</small>{a.map((x,i)=><div key={i}><b>{x.date} · {x.title||'Clase'}</b><p>{x.correction}</p><p>{x.task}</p><button onClick={()=>{x.closed=true;update()}}>Marcar como consolidado</button></div>)}</section>:null
+ return a.length?<section className="notepad"><small>Del profesor · pendiente</small>{a.map((x,i)=><div key={i}><b>{dayText(x.date)} · {x.title||'Clase'}</b><p>{x.correction}</p><p>{x.task}</p><button onClick={()=>{x.closed=true;update()}}>Marcar como consolidado</button></div>)}</section>:null
 }
 export function Agenda({d,update,fields,initialDay,setDay,openPlan,history,filters={category:'',cycle:''}}){
  const [localDate,Y]=useState(initialDay||today()),[filter,F]=useState(!!initialDay),day=initialDay||localDate,changeDay=setDay||Y
@@ -59,9 +60,9 @@ export function Agenda({d,update,fields,initialDay,setDay,openPlan,history,filte
  const show=x=>external&&(!filter||day===x.date)
  const [pick,A]=useState(0),[other,B]=useState(1)
  const past=d.ensayos.filter(x=>!x.future&&x.type==='Clase').sort(byDate)
- const options=past.map((x,i)=><option key={i} value={i}>{x.date} · {x.title||'Clase '+(past.length-i)}</option>)
+ const options=past.map((x,i)=><option key={i} value={i}>{dayText(x.date)} · {x.title||'Clase '+(past.length-i)}</option>)
  function add(type){d.ensayos.unshift({type,date:day||today(),future:day>today()||type==='Actuación',id:crypto.randomUUID()});update()}
- function card(x,i){return <details key={x.id||i}><summary>{x.type||'Ensayo'} · {x.date}<div className="sub">{x.title||'Sin título'} · {x.future?'Previsto':(x.min||'—')+' min'}</div></summary>
+ function card(x,i){return <details key={x.id||i}><summary>{x.type||'Ensayo'} · {dayText(x.date)}<div className="sub">{x.title||'Sin título'} · {x.future?'Previsto':(x.min||'—')+' min'}</div></summary>
  {fields(x,'date title min effort reg before after note')}
  {x.type==='Clase'&&<>{fields(x,'correction task checkup')}<label className="check"><input type="checkbox" checked={!!x.closed} onChange={e=>{x.closed=e.target.checked;update()}}/>Consolidado</label></>}
  <label className="check"><input type="checkbox" checked={!!x.future} onChange={e=>{x.future=e.target.checked;update()}}/>Pendiente · excluir de la carga</label>

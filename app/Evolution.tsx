@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {many,sessionCount} from './words.mjs'
 import {measuredValue} from './result-data.mjs'
 import {qualityGroups} from './goal-quality.mjs'
 import {LearningHistory,CheckList} from './LearningHistory'
@@ -117,8 +118,8 @@ function Compliance({p,drill}){
 function Fatigue({p,drill,limit,changeLimit}){
  if(!p.whole&&!p.rows.length)return null
  return <section><h2>Carga y sensaciones</h2><div className="evoStatsB4">
- <Stat label="Esfuerzo /10" value={decimal(p.effort.value)} sub={p.effort.n+' registros'} onClick={()=>drill(sourcesFor(p,'effort'))}/>
- {p.whole&&<><Stat label="Fatiga inicial /10" value={decimal(p.fatigueBefore.value)} sub={p.fatigueBefore.n+' sesiones'} onClick={()=>drill(sourcesFor(p,'fatigueBefore'))}/><Stat label="Fatiga final /10" value={decimal(p.fatigueAfter.value)} sub={p.fatigueAfter.n+' sesiones'} onClick={()=>drill(sourcesFor(p,'fatigueAfter'))}/></>}
+ <Stat label="Esfuerzo /10" value={decimal(p.effort.value)} sub={many(p.effort.n,'registro')} onClick={()=>drill(sourcesFor(p,'effort'))}/>
+ {p.whole&&<><Stat label="Fatiga inicial /10" value={decimal(p.fatigueBefore.value)} sub={sessionCount(p.fatigueBefore.n)} onClick={()=>drill(sourcesFor(p,'fatigueBefore'))}/><Stat label="Fatiga final /10" value={decimal(p.fatigueAfter.value)} sub={sessionCount(p.fatigueAfter.n)} onClick={()=>drill(sourcesFor(p,'fatigueAfter'))}/></>}
  </div>
  <details><summary>Tiempo y esfuerzo registrados juntos · {p.effortRows.length}</summary>{p.effortRows.length?p.effortRows.map(x=><RecordButton key={x.id+'-'+x.j} x={x} value={duration(rowTimes(x.r).play)+' · '+measuredValue(x.r,'effort')+'/10'} history={(session,j)=>drill({title:'Registro de carga',rows:[x]})}/>):<p>Sin registros con ambos valores.</p>}</details>
  {p.whole&&<details><summary>Fatiga por sesión · {p.fatigue.length}</summary><label>Mi aviso de fatiga final (opcional)<select value={limit??''} onChange={e=>changeLimit(e.target.value===''?null:+e.target.value)}><option value="">Sin aviso</option>{Array.from({length:11},(_,n)=><option key={n} value={n}>{n}/10</option>)}</select></label>
@@ -134,7 +135,7 @@ function ExerciseProgress({d,p,drill}){
  const tempo=metricEvidence(g.rows,'bpm'),good=tempo.filter(satisfactory),noteRows=noteEvidence(g.rows),notes=[...new Set(noteRows.map(x=>x.note))]
  const filtered=note&&notes.includes(note)?noteRows.filter(x=>x.note===note):noteRows
  return <section><h2>Progreso del ejercicio</h2><p className="sub">Se comparan registros en condiciones equivalentes; no se mezclan variantes ni recorridos distintos.</p>
- <label>Condiciones<select value={g.id} onChange={e=>{C(e.target.value);N('')}}>{groups.map((x,i)=><option key={x.id} value={x.id}>{i+1}. {x.label.length>110?x.label.slice(0,107)+'…':x.label} · {x.rows.length} registros</option>)}</select></label>
+ <label>Condiciones<select value={g.id} onChange={e=>{C(e.target.value);N('')}}>{groups.map((x,i)=><option key={x.id} value={x.id}>{i+1}. {x.label.length>110?x.label.slice(0,107)+'…':x.label} · {many(x.rows.length,'registro')}</option>)}</select></label>
  <details><summary>Parámetros de las condiciones seleccionadas</summary><p>{g.label}</p></details>
  {available.length?<><label>Indicador<select value={k} onChange={e=>M(e.target.value)}>{available.map(k=><option key={k} value={k}>{metricNames[k]}</option>)}</select></label>
  <BarRows rows={points.map((x,i)=>({...x,key:x.id+'-'+x.j+'-'+i}))} value={x=>x.value} format={decimal} label={x=>shortDate(x.date)} detail={x=>metricValue(x.r.rating,'rating')!==null?'Valoración '+x.r.rating+'/5':undefined} onClick={x=>drill({title:metricNames[k],rows:[{...x,display:decimal(x.value)}]})}/></>:<p>Sin medidas numéricas comparables.</p>}
