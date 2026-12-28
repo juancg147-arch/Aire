@@ -18,7 +18,7 @@ async function journey(browser,[name,device]){
   assert.deepEqual((await copy()).log.agenda.map(x=>x.id),first.log.agenda.map(x=>x.id),'deshacer retira solo lo añadido')
   await tab('Inicio');await button(/^Completar la semana/).click();await button(/^Añadir 9 min/).click();await p.getByLabel(/^sábado, 26 de diciembre, estudio planificado/).first().waitFor()
   // Estudiar la sesión prevista y registrar el ejercicio con comprobación pendiente.
-  await button(/^Empezar ahora/).click();await button(/^Siguiente/).click();await look('Estudio')
+  await button(/^Empezar ahora/).click();await button(/^Siguiente/).click();await p.getByText('También trabaja · Clarke · dedos').first().waitFor();await look('Estudio')
   await button('Registrar resultado').click();await button(/^4 de 5/).click();await button('Se conserva').click();await look('Resultado')
   await button('Completar ejercicio').click();await p.waitForTimeout(400)
   await button('Opciones para cerrar la sesión').click();await button('Finalizar como incompleta').click();await p.waitForTimeout(600)

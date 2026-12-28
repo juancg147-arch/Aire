@@ -25,7 +25,7 @@ Varios ejercicios trabajan más de una capacidad (AIRE-010). El documento del m�
 Con la versión de prueba abierta:
 
 1. **Inicio:** pulsa «Completar la semana». Debe proponer 9 minutos el sábado y nada el domingo. Añádelos, pulsa «Deshacer» y repite.
-2. **Estudio:** empieza la sesión de hoy y pasa al segundo ejercicio. Abre el documento, vuelve y comprueba que sigues en el mismo punto. (El enlace es ficticio: la página no cargará.)
+2. **Estudio:** empieza la sesión de hoy y pasa al segundo ejercicio. Debe indicar «También trabaja · Clarke · dedos». Abre el documento, vuelve y comprueba que sigues en el mismo punto. (El enlace es ficticio: la página no cargará.)
 3. **Resultado:** valora, marca «Se conserva» y finaliza como incompleta. Debe abrirse el registro de hoy.
 4. **Evolución:** el tiempo tocando y sin instrumento aparecen separados.
 5. **Biblioteca:** en el método «Ejemplo», cambia la edición. Las páginas deben quedar por revisar.
@@ -37,8 +37,8 @@ Anota qué te hizo dudar o pulsar de más, aunque funcione.
 ## Lo que no cubre
 - Safari, iPhone y iPad reales, lector PDF y teclado en pantalla.
 - Cuenta, sincronización, uso sin conexión y MCP.
-- La marca de varias capacidades todavía no se ve en la aplicación: es una propuesta (AIRE-010).
+- La lectura semanal de varias capacidades: solo existe como demostración (AIRE-010).
 - Las reglas de progresión, pendientes en #21.
 
 ## Dependencias
-La rama reúne, sin fusionar sus PR, #22, #23, #24, #25 y AIRE-010. Integrar después de ellos. Si AIRE-010 no se aprueba, basta con retirar `also` del caso y el punto 6 de la comprobación.
+La rama reúne #32, #25 y #30 sin haber fusionado sus PR. Integrar después de ellos.

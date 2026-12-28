@@ -68,7 +68,7 @@ const vc=clone(d),kinds=[1,10,11].map(n=>savePersonalExercise(vc,{c:3,min:5,meth
 assert.deepEqual(kinds,['vc','custom:cichowicz','custom:cichowicz'])
 console.log('OK 5 Biblioteca: al cambiar la edición la página queda por revisar; VC 1, 10 y 11 no se mezclan.')
 
-// 6 · Varias capacidades (prototipo de AIRE-010)
+// 6 · Varias capacidades (AIRE-010)
 const strip=x=>JSON.parse(JSON.stringify(x),(k,v)=>k==='also'?undefined:v),plain=strip(d),m=capacityView(d,now)
 assert.deepEqual(weekEvidence(plain,days[0],now).done,e.done);assert.deepEqual(projection(plain,filterDefaults(),now).times,p.times)
 assert.deepEqual(adaptWeek(plain,{now,minute:600}).rows,view.rows);assert.deepEqual(weekComparison(plain,period,now).count,v.count)
