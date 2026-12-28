@@ -34,6 +34,7 @@ Un informe integrado es una fuente, no una regla activa.
 - No se ha probado en Safari ni en dispositivos reales.
 - La versión publicada rechaza una copia creada con `main` si alguna ficha usa «También trabaja». Al revés no hay problema: conservar una copia antes de publicar.
 - El código anterior arrastra errores de lint. No bloquean, pero no pueden aumentar.
+- El diario admite 1,5 MB: con datos ficticios, unas 180 sesiones de 6 ejercicios. Decisión pendiente en [#62](https://github.com/juancg147-arch/Aire/issues/62).
 - `main` no está protegida en GitHub: la disciplina de PR depende de los agentes.
 
 ### A largo plazo
@@ -45,7 +46,7 @@ Pedidos por Juan el 28/12/2026, mientras terminan las investigaciones 17 y 18.
 2. AIRE-021: Aire como aplicación en iPhone y iPad.
 3. AIRE-022: continuar en otro dispositivo, borradores y copias.
 4. AIRE-023: revisión transversal de uso.
-5. AIRE-024: qué se puede reutilizar para el entrenador, sin reglas pedagógicas.
+5. AIRE-024: qué se puede reutilizar para el entrenador, sin reglas pedagógicas. [Arquitectura](ARQUITECTURA_ENTRENADOR.md).
 
 ## Fases y criterios de salida
 
