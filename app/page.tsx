@@ -80,12 +80,11 @@ function saveRaw(raw,filename){
 function download(log,filename){downloadRaw(JSON.stringify(log),filename)}
 function oversizedMemory(raw){try{const x=JSON.parse(raw);return validBackup(x.log)&&bytes(x.log)>DIARY_LIMIT?x.log:null}catch{return null}}
 const FORMAT='aire-formato'
-export default function App(props:any={}){return props.local||props.entityRepository?<Diary {...props}/>:<Account/>}
+export default function App(props:Parameters<typeof Diary>[0]={}){return props.local||props.entityRepository?<Diary {...props}/>:<Account/>}
 // La cuenta abre en el formato en que esté guardada. Aire no la cambia por su cuenta.
 function Account(){
  const [at,A]=useState(null),close=useRef(null)
  async function enlarged(){
-  A(null)
   try{
    const {openEnlarged}=await import('./entities/enlarged.mjs'),x=await openEnlarged()
    close.current=x.close;try{localStorage.setItem(FORMAT,'piezas')}catch{}
@@ -95,9 +94,9 @@ function Account(){
    A({error:[401,403].includes(e.status)||['LOCKED','ACCOUNT_CHANGED'].includes(e.code)?'Vuelve a iniciar sesión en la cuenta original.':e.code==='OFFLINE'||e.name==='TypeError'?'Sin conexión. Vuelve a intentarlo cuando tengas red.':'No se pudo abrir el diario. No se ha cambiado nada.'})
   }
  }
- useEffect(()=>{let known=false;try{known=localStorage.getItem(FORMAT)==='piezas'}catch{}if(known)enlarged();else A({});return ()=>close.current?.()},[])
+ useEffect(()=>{let known=false;try{known=localStorage.getItem(FORMAT)==='piezas'}catch{}Promise.resolve(known).then(yes=>yes?enlarged():A({}));return ()=>close.current?.()},[])
  if(at?.repository)return <Diary key={at.grant.token} entityRepository={at.repository}/>
- if(at&&!at.error)return <Diary onEnlarged={enlarged}/>
+ if(at&&!at.error)return <Diary onEnlarged={()=>{A(null);enlarged()}}/>
  return <main className="narrow loading"><h1>Aire</h1><p>{at?.error||'Cargando…'}</p>{at?.error&&<button onClick={()=>location.reload()}>Volver a cargar</button>}</main>
 }
 export function Diary({local=false,fixture=null,entityRepository=null,onEnlarged=null,initialPlanDay=null,demoVersion=71}={}){
@@ -1058,7 +1057,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  <button className="wide" onClick={()=>RP(null)}>Cerrar revisión</button></div>}
  <button className="wide" disabled={busy||offline} onClick={previousAccount}>Descargar revisión inmediatamente anterior</button>
  </details>}
- {entityRepository?.readCopy&&<label>Restaurar una copia de Aire<input type="file" accept=".json,application/json" disabled={busy||offline||!!active||save.entityBlocked} onChange={e=>{restoreCopy(e.target.files[0]);e.target.value=''}}/></label>}
+ {entityRepository?.readCopy&&<label>Restaurar una copia de Aire<input type="file" accept=".json,application/json" disabled={busy||offline||!!active} onChange={e=>{restoreCopy(e.target.files[0]);e.target.value=''}}/></label>}
  {!entityRepository&&<label>Restaurar una copia de Aire<input type="file" accept=".json,application/json" disabled={busy||!restoreAvailable()} onChange={e=>{restoreFile(e.target.files[0]);e.target.value=''}}/></label>}</section>
  {!demo&&canInstall()&&<details><summary>Usar como aplicación</summary><p>En Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». Aire se abrirá con su icono y a pantalla completa. Los registros son los mismos.</p></details>}
  <details><summary>Reloj y avisos</summary><p>Las pausas breves cuentan dentro de las tandas. Entra en el reloj de tanda para cambiar la distribución. Al navegar a otra sección se pausa el reloj. El cronómetro de ejecución registra tiempo de práctica, no detecta sonido por micrófono.</p><label className="check"><input type="checkbox" checked={!d.muted} onChange={e=>change(d,'muted',!e.target.checked)}/>Avisos sonoros en primer plano</label><label className="check"><input type="checkbox" checked={!d.noVisual} onChange={e=>change(d,'noVisual',!e.target.checked)}/>Avisos visuales</label><label className="check"><input type="checkbox" checked={!d.noDynamics} onChange={e=>change(d,'noDynamics',!e.target.checked)}/>Animación de reguladores</label><label className="check"><input type="checkbox" checked={!!d.haptics} onChange={e=>change(d,'haptics',e.target.checked)}/>Avisos hápticos (si el dispositivo los admite)</label><label className="check"><input type="checkbox" checked={!!d.autoBlockRest} onChange={e=>change(d,'autoBlockRest',e.target.checked)}/>Empezar siguiente tanda automáticamente tras el descanso</label><label className="check"><input type="checkbox" checked={!!d.keepBackground} onChange={e=>change(d,'keepBackground',e.target.checked)}/>Mantener reloj al ocultar la app, si el navegador lo permite</label><p>Mantén la pantalla encendida para escuchar los avisos. El tiempo previsto es una orientación: el reloj admite tiempo adicional. El tiempo real se registra al pausar o confirmar el ejercicio. Puedes corregirlo en Detalles.</p>
