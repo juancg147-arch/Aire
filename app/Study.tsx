@@ -1,6 +1,9 @@
 // @ts-nocheck
 'use client'
 import {studyTrace} from './week-trace.mjs'
+import {LearningFields,ReturnField} from './LearningFields'
+import {openCheck} from './learning.mjs'
+import {dateText} from './agenda.mjs'
 import {offInstrument} from './practice-mode.mjs'
 import {ResultSeries} from './ResultSeries'
 import {saveResult,nextStep,completeResult} from './quick-result.mjs'
@@ -32,7 +35,7 @@ import {Guide} from './Library'
 import {unitFor,books} from './guides'
 
 const ratingText=['Sin valorar','No realizable','Interrupciones frecuentes','Completo con fallos','Limpio y cómodo','Limpio, repetible tras pausa']
-export function ResultPanel({s,index,fields,close,save}){
+export function ResultPanel({s,index,fields,close,save,check}){
  const b=s.items[index],off=offInstrument(b), [r,setDraft]=useState(()=>structuredClone(s.results[index])),[error,setError]=useState('')
  function update(){setError('');setDraft({...r})}
  function edit(k,v){r[k]=v;update()}
@@ -63,6 +66,8 @@ export function ResultPanel({s,index,fields,close,save}){
  <details><summary>Tiempo y parámetros</summary>{fields(r,off?'last keys min play rest':'last sub reg keys min play rest before after',update)}
  </details>
  {!off&&<ResultSeries r={r} fields={fields} update={update}/>}
+ <ReturnField check={check} r={r} update={update} date={check&&dateText(check.row.date,{day:'numeric',month:'short'})}/>
+ <LearningFields b={b} r={r} update={update}/>
  {error&&<p role="alert">{error}</p>}
  <div className="next725"><small>{step.index<0?'Después':'A continuación'}</small><b>{step.index<0?'Resumen de la sesión':step.rest?'Descanso · '+periods(s)[2*b.group+1]+' min':exerciseIdentity(s.items[step.index]).title}</b></div>
  <button className="dark wide" onClick={()=>submit(true)}><CheckCircle2 size={19}/>{r.done?'Guardar y continuar':'Completar ejercicio'}</button>
@@ -98,7 +103,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  s.flexClock=true
  const [lastEdit,remember]=useState(null)
  const [noteView,NV]=useState(0),[mode,V]=useState(0),[addGroup,AG]=useState(null),[modal,M]=useState(()=>active&&!active.timer.at&&active.results.every(x=>x.done)?'end':''),[now,N]=useState(Date.now())
- const ownSound=useRef(null),audio=studySound||ownSound,last=useRef(''),j=s.focus,b=s.items[j],r=s.results[j],list=useMemo(()=>logs(d.sessions),[d])
+ const ownSound=useRef(null),audio=studySound||ownSound,last=useRef(''),j=s.focus,b=s.items[j],r=s.results[j],list=useMemo(()=>logs(d.sessions),[d]),check=useMemo(()=>b?openCheck(d,today(),b,r):null,[d,b])
  const spans=periods(s),v=b?frame(s,Math.max(now,s.timer.at)):null,t=v?.t,q=v?.q,paused=v?.pause
  const series=!paused&&q?.enabled,route=b&&long(b)?v.route||noteRoute(b,r):null,seq=route?.map(x=>x.note),note=seq?.[Math.min(q.i,q.count-1)],done=s.results.filter(x=>x.done).length
  const live=!!t?.at,info=b&&sourceFor(displayExercise(d,b))?.unit,close=()=>M('')
@@ -274,6 +279,8 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  <div className="row"><small className="method82">{paused?'Recuperación':presentation.method}</small>{!paused&&<button aria-label="Editar ejercicio o sustituir" onClick={()=>open('edit')}><ArrowLeftRight size={17}/>Cambiar</button>}</div>
  <h2>{paused?'Descanso completo':title}</h2><p className="reference82">{paused?'El tiempo de estudio está en pausa.':(route&&presentation.originalReference?'Referencia: '+presentation.originalReference:presentation.reference)||'Referencia no indicada'}</p>{!paused&&<small className="tech82">{route?presentation.variant:categories[b.c]}</small>}
  {weeklyLabel&&<small className="trace741">{weeklyLabel}</small>}
+ {!paused&&b.aim&&<p className="aim746"><b>Objetivo</b> · {b.aim}</p>}
+ {!paused&&check&&<p className="aim746">Comprueba si se mantiene lo del {dateText(check.row.date,{day:'numeric',month:'short'})}</p>}
  {!paused&&!route&&params}
  {!paused&&!route&&<div className="doNow82"><b>{offInstrument(b)?'Qué vas a practicar':'Qué vas a tocar'}</b>{viewParams.technique&&<span className="w74task">{viewParams.technique}</span>}<span>{b.variant||steps[0]||b.cue||presentation.detail||(info?'Orientación heredada: '+info[4]:presentation.title)}</span></div>}
  {series&&route&&<div className="longNote81"><div className="row noteTop81"><div><h3>{q.i>=q.count?'Recorrido terminado':note}</h3><span>Nota {Math.min(q.count,q.i+1)} de {q.count}</span></div><button onClick={()=>open('notes')} aria-label="Editar recorrido">Recorrido</button></div>
@@ -321,7 +328,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  {active&&i===j?<>{long(x)&&<button className="wide" onClick={()=>open('notes')}>Editar recorrido real</button>}<button className="soft wide" onClick={()=>open('result')}>{r.done?'Editar resultado':'Registrar resultado'}</button></>:<button className="wide" onClick={()=>{stop();if(t.pos!==x.group*2)jump(s,x.group*2);s.focus=i;commit()}}>{s.results[i].done?'✓ Revisar resultado':'Registrar'}</button>}</section>)}
  <button className="wide" onClick={()=>open('queue')}>Organizar sesión</button></div>}
  {active&&<div className="studyDock81"><button aria-label="Opciones para cerrar la sesión" onClick={()=>open('end')}><ChevronLeft size={20}/>Finalizar</button><button className="dark" disabled={paused?t.left<=0:series&&q.i>=q.count} onClick={toggle}>{live?<Pause size={20}/>:<Play size={20}/>} <span>{live?'Pausar':paused?'Descansar':'Seguir'}<small>{clock(paused?time:series&&q.i>=q.count?0:time)}{!paused&&!series&&v.over?' extra':''}</small></span></button><button onClick={()=>{if(paused&&t.left<=0)jumpTo(t.pos+1);else if(!paused)open('result');else jumpTo(t.pos+1)}}>{paused?'Siguiente':'Resultado'}<ChevronRight size={19}/></button></div>}
- {modal==='result'&&active&&!paused&&<ResultPanel key={s.sessionId+'-'+j} s={s} index={j} fields={fields} close={close} save={(advance,startNext)=>{close();if(advance){V(0);mark(startNext)}else commit()}}/>}
+ {modal==='result'&&active&&!paused&&<ResultPanel key={s.sessionId+'-'+j} s={s} index={j} fields={fields} check={check} close={close} save={(advance,startNext)=>{close();if(advance){V(0);mark(startNext)}else commit()}}/>}
  {modal==='blocks'&&<Sheet title="Reloj de sesión" close={close}>
  <p>{minutes(s)} min de estudio · {spans.reduce((a,b)=>a+b,0)} min con descansos completos</p>
  {spans.map((a,i)=>a>0&&<button key={i} className={'wide '+(i===t.pos?'soft':'')} onClick={()=>{jumpTo(i);close()}}>{i%2?'Descanso '+(i+1)/2:sectionName(s,i/2)} · {clock(Math.abs(i===t.pos?t.left:t.saved?.[i]??a*60))} de {a} min</button>)}

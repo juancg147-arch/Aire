@@ -87,7 +87,7 @@ export function moveRoutineRow(draft,from,to){
  slots.splice(to,0,slots.splice(from,1)[0])
  return {slots}
 }
-const parameters=['practice','priority','tempo','bpm','sub','reg','articulation','dynamic','attempt','play','rest','cue','countdownSeconds','autoRest','autoNext','openClock','noteRoute']
+const parameters=['practice','aim','priority','tempo','bpm','sub','reg','articulation','dynamic','attempt','play','rest','cue','countdownSeconds','autoRest','autoNext','openClock','noteRoute']
 export function routineEdit(b){
  const params={}
  for(const k of parameters)if(b[k]!==undefined)params[k]=k==='noteRoute'?cleanPlannedRoute(b[k]):structuredClone(b[k])

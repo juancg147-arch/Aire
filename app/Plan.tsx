@@ -61,6 +61,7 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
  {locked&&!routine&&<p>Conserva la identidad del ejercicio ya registrado. Para otra variante añade una fila.</p>}
  <div className="grid"><label>Prioridad<select value={priority(b)} onChange={e=>{b.priority=e.target.value;refresh()}}>{['Prioritario','Complementario','Mantenimiento'].map(v=><option key={v}>{v}</option>)}</select></label>
  <label>Minutos previstos<input type="number" inputMode="numeric" min="1" max="120" value={b.min} onChange={e=>{b.min=e.target.value;refresh()}}/></label></div>
+ <label>Objetivo del ejercicio (opcional)<input maxLength={300} value={b.aim||''} placeholder="Ej.: mantener el sonido en el salto" onChange={e=>{if(e.target.value)b.aim=e.target.value;else delete b.aim;refresh()}}/></label>
  <label>Práctica<select disabled={locked} value={b.practice||''} onChange={e=>{setPractice(b,e.target.value);refresh()}}><option value="">Con instrumento</option>{Object.entries(practiceModes).map(([k,n])=><option key={k} value={k}>{n}</option>)}{b.practice&&!practiceModes[b.practice]&&<option value={b.practice}>Sin instrumento</option>}</select></label>
  {b.practice&&<p className="note">Se registra aparte: no cuenta como ejecución, ni en los minutos semanales de la técnica, ni para proponer más tempo.</p>}
  {long(b)?<>

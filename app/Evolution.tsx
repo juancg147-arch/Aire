@@ -2,6 +2,8 @@
 'use client'
 import {measuredValue} from './result-data.mjs'
 import {qualityGroups} from './goal-quality.mjs'
+import {LearningHistory,CheckList} from './LearningHistory'
+import {exerciseId} from './identity.mjs'
 import {goalHistory} from './goal-history.mjs'
 import {useState} from 'react'
 import {ArrowRight,ChevronRight,Filter,CalendarDays} from 'lucide-react'
@@ -124,7 +126,7 @@ function Fatigue({p,drill,limit,changeLimit}){
  </section>
 }
 const metricNames={bpm:'Tempo (BPM)',rating:'Valoración /5',quality:'Sonido /5',control:'Control /5',effort:'Esfuerzo /10',play:'Ejecución (s)',duration:'Tiempo registrado (min)',attempt:'Intentos',ok:'Limpios'}
-function ExerciseProgress({p,drill}){
+function ExerciseProgress({d,p,drill}){
  const [condition,C]=useState(''),[metric,M]=useState('bpm'),[note,N]=useState('')
  const groups=conditions(p.rows),g=groups.find(x=>x.id===condition)||groups[0]
  if(!g)return <section><h2>Progreso del ejercicio</h2><p>No hay resultados para este ejercicio en el periodo.</p></section>
@@ -138,6 +140,7 @@ function ExerciseProgress({p,drill}){
  <BarRows rows={points.map((x,i)=>({...x,key:x.id+'-'+x.j+'-'+i}))} value={x=>x.value} format={decimal} label={x=>shortDate(x.date)} detail={x=>metricValue(x.r.rating,'rating')!==null?'Valoración '+x.r.rating+'/5':undefined} onClick={x=>drill({title:metricNames[k],rows:[{...x,display:decimal(x.value)}]})}/></>:<p>Sin medidas numéricas comparables.</p>}
  {g.rows.some(x=>x.r.reg)&&<details><summary>Registro declarado</summary>{g.rows.filter(x=>x.r.reg).map(x=><RecordButton key={x.id+'-'+x.j} x={x} value={x.r.reg+(satisfactory(x)?' · satisfactorio':'')} history={(session,j)=>drill({title:'Registro trabajado',rows:[x]})}/>)}</details>}
  {g.rows.some(x=>x.r.roundAttempts?.length)&&<details><summary>Intentos de series</summary>{g.rows.flatMap(x=>(x.r.roundAttempts||[]).map((a,i)=><button key={x.id+'-'+x.j+'-'+a.id} className="evoSourceB4" onClick={()=>drill({title:'Intento de la serie',rows:[x]})}><span><b>Vuelta {a.round} · intento {i+1}</b><small>{shortDate(x.date)} · {({valid:'Válido',discarded:'Descartado',unrated:'Sin valorar'})[a.mark]}</small></span><b>{duration(a.on)}<small>Descanso {duration(a.off)}</small></b></button>))}</details>}
+ <LearningHistory d={d} rows={g.rows} now={today()} id={exerciseId(g.rows[0].b)} drill={drill}/>
  {!offInstrument(g.rows[0].b)&&<details><summary>Máximos observados (opcional)</summary><div className="evoStatsB4"><Stat label="Tempo trabajado" value={tempo.length?Math.max(...tempo.map(x=>x.value))+' BPM':'—'} onClick={()=>drill({title:'Tempo trabajado',rows:tempo.map(x=>({...x,display:x.value+' BPM'}))})}/><Stat label="Tempo satisfactorio" value={good.length?Math.max(...good.map(x=>x.value))+' BPM':'—'} sub="Valoración 4–5" onClick={()=>drill({title:'Tempo satisfactorio',rows:good.map(x=>({...x,display:x.value+' BPM'}))})}/></div></details>}
  {noteRows.length>0&&<><h3>Notas largas · intentos</h3><div className="evoStatsB4"><Stat label="Notas con tiempo ejecutado" value={new Set(noteRows.filter(x=>x.on>0).map(x=>x.note)).size} onClick={()=>drill({title:'Registro trabajado',rows:[...new Set(noteRows.filter(x=>x.on>0).map(x=>x.row))]})}/><Stat label="Notas valoradas Bien" value={new Set(noteRows.filter(x=>x.mark==='Bien').map(x=>x.note)).size} onClick={()=>drill({title:'Registro satisfactorio',rows:[...new Set(noteRows.filter(x=>x.mark==='Bien').map(x=>x.row))]})}/></div>
  <label>Nota<select value={notes.includes(note)?note:''} onChange={e=>N(e.target.value)}><option value="">Todas</option>{notes.map(n=><option key={n}>{n}</option>)}</select></label>
@@ -156,9 +159,10 @@ export function EvolutionSummary({d,p,f,set,history,openPlan,copy,download,updat
  <p className="sub">{p.coverage.measured} de {p.coverage.registered} ejercicios con tiempo registrado. {p.activeDays} días con registros{p.days!=null?' de '+p.days+' transcurridos':''}.{p.restDays.length?' '+p.restDays.length+' días etiquetados de descanso.':''}</p>
  {!p.sessions.length&&<p>Aún no hay registros en esta selección. Puedes consultar la planificación más abajo.</p>}
  {p.external.length>0&&<button className="evoSourceB4" onClick={()=>drill(sourcesFor(p,'external'))}><span><b>Actividades externas</b><small>Separadas de Estudio · {p.externalCoverage}/{p.external.length} con duración</small></span><b>{p.externalCoverage?duration(p.externalMinutes*60):'—'}<ChevronRight size={17}/></b></button>}</section>
+ <CheckList d={d} now={today()} drill={drill}/>
  <GoalHistory {...{d,p,f,set,drill}}/>
  <Daily p={p} drill={drill}/><Compliance p={p} drill={drill}/><Distribution p={p} drill={drill} setExercise={exercise=>set({...f,exercise})}/>
- {f.exercise&&<ExerciseProgress key={f.exercise} p={p} drill={drill}/>}
+ {f.exercise&&<ExerciseProgress key={f.exercise} d={d} p={p} drill={drill}/>}
  <Fatigue p={p} drill={drill} limit={d.fatigueLimit} changeLimit={v=>{if(v===null)delete d.fatigueLimit;else d.fatigueLimit=v;update()}}/>
  <section><h2>Compartir datos</h2><div className="grid"><button onClick={()=>copy(JSON.stringify(periodExport(p),null,2))}>Copiar para ChatGPT</button><button onClick={()=>download(periodExport(p))}>Exportar selección</button></div></section>
  <SourceSheet source={source} close={()=>S(null)} {...{history,openPlan}}/>

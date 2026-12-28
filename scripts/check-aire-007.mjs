@@ -1,4 +1,4 @@
-// AIRE-005 · Práctica sin instrumento. Solo datos sintéticos.
+// AIRE-007 · Práctica sin instrumento. Solo datos sintéticos.
 import assert from 'node:assert/strict'
 import {reviewFixture} from './b743-fixture.mjs'
 import {setPractice,practiceModes,offInstrument} from '../app/practice-mode.mjs'
