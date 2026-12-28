@@ -113,12 +113,14 @@ export function deviceRecord(save,log,dirty){
  if(save.sourceBranch)record.retire.push({key:save.sourceBranch.key,token:save.sourceBranch.token})
  return record
 }
+// La compilación fija el identificador; sin compilar se usa la copia de referencia de public/.
+const shell=typeof __AIRE_SHELL__==='string'?__AIRE_SHELL__:'b745'
 export async function prepareShell(){
  if(!globalThis.navigator?.serviceWorker||!globalThis.caches)throw Error('Este navegador no admite el inicio sin conexión.')
- const registration=await navigator.serviceWorker.register('/aire-sw.js?v=b745',{scope:'/',updateViaCache:'none'})
+ const registration=await navigator.serviceWorker.register('/aire-sw.js?v='+shell,{scope:'/',updateViaCache:'none'})
  // register() can resolve with an older active worker before its update check.
  // Force a check if no candidate is installing; never accept an older cache.
- const cached=async()=>{const r=await (await caches.open('aire-b745-shell-1')).match('/offline.html');return !!r&&(await r.text()).includes('data-aire-shell="b745"')}
+ const cached=async()=>{const r=await (await caches.open('aire-'+shell+'-shell-1')).match('/offline.html');return !!r&&(await r.text()).includes('data-aire-shell="'+shell+'"')}
  if(!registration.installing&&!registration.waiting&&registration.active&&!await cached())await registration.update()
  const worker=registration.installing||registration.waiting||registration.active
  if(!worker)throw Error('No se pudo preparar el inicio sin conexión.')
