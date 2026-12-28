@@ -1,7 +1,7 @@
 // AIRE-009 · Recorrido en pantalla con datos ficticios, en tamaños de iPhone, iPad y ordenador.
 // Necesita Playwright instalado en el equipo; no es una dependencia de Aire.
 // Uso: npm run aceptacion && node scripts/browser-aire-009.cjs [carpeta de capturas]
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const page='file://'+path.resolve('outputs/aire-aceptacion.html'),shots=process.argv[2]
 const sizes=[['iPhone',devices['iPhone 13']],['iPad',devices['iPad (gen 7)']],['Ordenador',{viewport:{width:1280,height:850}}]]
 async function journey(browser,[name,device]){
@@ -38,4 +38,4 @@ async function journey(browser,[name,device]){
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,6).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
  await context.close()
 }
-(async()=>{const browser=await chromium.launch();await Promise.all(sizes.map(x=>journey(browser,x)));await browser.close()})()
+(async()=>{const browser=await engines[process.env.AIRE_NAVEGADOR||'chromium'].launch();await Promise.all(sizes.map(x=>journey(browser,x)));await browser.close()})()
