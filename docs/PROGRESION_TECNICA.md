@@ -275,7 +275,7 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 1. **Series vacías:** sin intención, tempo, recuento, resultado ni esfuerzo, no cuentan como exposición.
 2. **Notas largas:** una condición por recorrido, con la duración, el descanso y la dinámica de cada nota. El contenido sale de `coverage`. La lectura nota a nota queda para la entrega 2.
 3. **Textos de registro, articulación y dinámica:** se comparan como están escritos, igual que hoy. Dos escrituras distintas cuentan como diferencia.
-4. **Técnica sin familia** (una futura): como Calentamiento.
+4. **Técnica desconocida** (una futura): `family` es `null` y se dice «familia desconocida». Se comparan todos los ejes porque no se sabe cuáles definen la tarea, no porque sea un calentamiento.
 
 **1B, qué se vería.** Dentro del historial de aprendizaje del ejercicio, cerrado al entrar y con el ejemplo de §8. Usa toda la historia del ejercicio y lo dice, aunque el filtro de Evolución sea más corto: una referencia anterior al filtro sigue siéndolo. Sin registros con recuento, resultado o intención, no aparece.
 
