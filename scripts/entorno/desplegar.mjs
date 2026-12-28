@@ -6,6 +6,7 @@ import {join,resolve} from 'node:path'
 import {version} from './version.mjs'
 import {derive,strong} from './acceso.mjs'
 import {NAME,client,place,state,close,outside,works,current,goBack,measure,table,usage} from './cloudflare.mjs'
+import {enlarge} from './ampliar.mjs'
 import {previewFixture} from '../preview-fixture.mjs'
 import {today} from '../../app/model.js'
 const env=process.env,cli=resolve('node_modules/wrangler/bin/wrangler.js')
@@ -19,8 +20,8 @@ if(closing){await close(call);note('## Entorno de pruebas cerrado\n\nLa direcci�
 const examples=()=>JSON.stringify(previewFixture(today()))
 if(process.argv[2]==='medir'){
  // Diarios ficticios cada vez mayores, hasta cerca del máximo que admite Aire.
- const small=previewFixture(today()),grown=bytes=>{const d=structuredClone(small),done=d.sessions.filter(s=>s.done);let size=JSON.stringify(d).length,n=0;const each=done.map(s=>JSON.stringify(s).length+1);while(size+each[n%done.length]<bytes){d.sessions.push({...structuredClone(done[n%done.length]),id:'medida-'+n});size+=each[n%done.length]+10;n++}return d}
- const rows=await measure(await place(call),key,[{name:'Actual',log:small},...[400,800,1400].map(k=>({name:'Ampliado',log:grown(k*1000)}))])
+ const small=previewFixture(today())
+ const rows=await measure(await place(call),key,[{name:'Actual',log:small},...[400,800,1400].map(k=>({name:'Ampliado',log:enlarge(small,k*1000)}))])
  const cpu=await usage({token:env.CLOUDFLARE_API_TOKEN.trim(),account:env.CLOUDFLARE_ACCOUNT_ID.trim()}),id=JSON.parse(wrangler(['d1','list','--json'],{show:false}).replace(/^[^[]*/,'')).find(x=>x.name===NAME)?.uuid,db=id&&await call('/d1/database/'+id).catch(()=>null)
  note('## Consumo real\n\n'+table(rows)+'\n\n'+(cpu?'Proceso de hoy según Cloudflare: '+cpu.map(x=>x.status+' · '+x.requests+' peticiones · mediana '+x.p50.toFixed(1)+' ms · máximo habitual '+x.p99.toFixed(1)+' ms').join('; '):'Para ver aquí los milisegundos de proceso, añadir al token el permiso «Account Analytics: leer». También están en Cloudflare: Workers & Pages → aire-pruebas → Metrics')+'.\n\n'+(db?.file_size!=null?'Base de datos: '+(db.file_size/1e6).toFixed(1)+' MB de 500.':''))
  process.exit()
