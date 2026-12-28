@@ -53,6 +53,17 @@ const played=variant=>methodId({method:'Cichowicz / Friedrich',name:'Long Tone S
 assert.equal(played('Corto → largo → corto, cómodo.'),'fr');assert.equal(played('Versión larga'),'custom:cichowicz')
 console.log('OK El Friedrich breve no se mezcla con otras versiones.')
 
+for(const method of ['Cichowicz','Vincent Cichowicz','Cichowicz / Friedrich'])for(const name of ['VC I · grupo A','VC II · grupo A','VC-II','VC IV']){
+ assert.equal(c(method,name),'custom:cichowicz',method+' '+name)
+ assert.equal(sourceFor({c:3,method,name,ref:'',variant:''})?.unit??null,null,'sin ficha de Friedrich ni de VC 1')
+}
+
+for(const method of ['Vincent Cichowicz','Cichowicz / Friedrich'])for(const [name,ref] of [['VC II','VC 1'],['VC 1','VC II'],['VC \u2161',''],['VC VI',''],['VC 1 y II',''],['VC 1-II','']]){
+ assert.equal(c(method,name,ref),'custom:cichowicz',method+' '+name+' '+ref)
+ assert.equal(sourceFor({c:3,method,name,ref,variant:''})?.unit??null,null)
+}
+assert.equal(c('Cichowicz / Friedrich','VC 1, versión habitual'),'vc')
+
 const kinds={'VC 1':'vc','VC 1 · grupo A':'vc','VC1':'vc','VC-01':'vc','VC 10':'custom:cichowicz','VC 11':'custom:cichowicz','VC 11 · grupo A':'custom:cichowicz','VC 2':'custom:cichowicz','VC 1–11':'custom:cichowicz'}
 for(const method of ['Cichowicz','Vincent Cichowicz'])for(const [name,id] of Object.entries(kinds)){
  assert.equal(c(method,name),id,method+' '+name)
@@ -67,3 +78,8 @@ const found=q=>findExercises(catalogueEntries(d),{query:q}).map(e=>e.b.name)
 assert(found('VC 1').includes('VC 1')&&!found('VC 1').some(x=>/VC 1\d/.test(x)));assert.deepEqual(found('VC 10'),['VC 10'])
 assert(validBackup(d))
 console.log('OK VC 1, VC 10 y VC 11 son distintos en método, ficha, documento y búsqueda.')
+
+const {rehearsalOn}=await import('../app/agenda.mjs'),day='2027-01-08',on=xs=>rehearsalOn({ensayos:xs},day)
+assert.deepEqual([on([{date:day,type:'Ensayo'}]),on([{date:day,type:'Ensayo',future:true}]),on([{date:day}])],[true,true,true])
+assert.deepEqual([on([]),on([{date:day,type:'Clase'}]),on([{date:day,type:'Actuación'}]),on([{date:'2027-01-09',type:'Ensayo'}])],[false,false,false,false])
+console.log('OK El aviso de ensayo sale de la agenda, no del día de la semana.')

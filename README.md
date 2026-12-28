@@ -27,8 +27,7 @@ Se esperan nueve salidas correctas y 31 líneas OK según [el informe original](
 En el perfil `managed-linux`, `vite.config.ts` hace que Vite escuche en `0.0.0.0`, es decir, en todas las interfaces de red. Hasta resolver AIRE-002, cualquier ejecución de desarrollo debe limitarse a `127.0.0.1` dentro del entorno aislado, sin túneles ni vistas previas externas. No usar la vista previa gestionada que arranca Vite con `--host 0.0.0.0`.
 
 ```bash
-npm run dev -- --hostname 127.0.0.1   # perfil portable
-npm run dev -- --host 127.0.0.1       # perfil managed-linux
+npm run dev -- --host 127.0.0.1   # los dos perfiles; Vinext ya no admite --hostname
 ```
 
 ## Referencia técnica de vinext-starter
@@ -59,7 +58,7 @@ Publish archives outside the source checkout or under its ignored `outputs/` dir
 
 `scripts/sites-env.mjs` preserves the caller's HOME, npm cache, proxy, XDG, and temporary-directory configuration while defaulting Wrangler and Miniflare state to the checkout. If npm reports an unwritable cache, select a writable path with `npm_config_cache` for that install. The `dev` and `start` scripts also keep Wrangler logs inside the checkout. Generated `.sites-runtime/` and `.wrangler/` directories are disposable and ignored by Git.
 
-On portable, `npm run dev` uses `vinext dev` with HMR, starting at port 5173. Vinext records the running server in ignored `.vinext/` state, rejects an ordinary duplicate launch, and recovers stale state after a stopped process; exactly simultaneous starts can race. Pass `--port <port>` or `--hostname <host>` after `npm run dev --` when needed; keep portable previews on loopback.
+On portable, `npm run dev` uses `vinext dev` with HMR, starting at port 5173. Vinext records the running server in ignored `.vinext/` state, rejects an ordinary duplicate launch, and recovers stale state after a stopped process; exactly simultaneous starts can race. Pass `--port <port>` or `--host <host>` after `npm run dev --` when needed; keep portable previews on loopback.
 
 The portable profile simulates ChatGPT sign-in only for loopback development requests. Visit `/signin-with-chatgpt?return_to=/` to sign in as `local_seedy` (`seedy@sites.test`, display name `Seedy`) and `/signout-with-chatgpt?return_to=/` to sign out. The development cookie preserves that identity across server restarts. Mock auth is disabled in the managed-linux profile and is not included in production builds; hosted authentication remains dispatch-owned.
 
