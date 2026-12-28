@@ -14,13 +14,12 @@ async function seed(db,{reset=false}={}){
  if(reset)await db.prepare('UPDATE diaries SET body=?,rev=rev+1,operation_id=NULL,operation_hash=NULL WHERE uid=?').bind(body,UID).run()
 }
 let seeded=false
-export default {
- async fetch(request,env,ctx){
+async function answer(request,env,ctx){
   const url=new URL(request.url)
   // Sin configurar el acceso, o sin identificarse, no se muestra nada.
   if(!local(url,env)){
-   if(!env.ACCESS_TEAM||!env.ACCESS_AUD)return plain('El entorno de pruebas todavía no tiene configurado el acceso privado.',503)
-   if(!await allowed(request.headers.get('Cf-Access-Jwt-Assertion'),{team:env.ACCESS_TEAM,audience:env.ACCESS_AUD}))return plain('Acceso privado.',403)
+   if(!env.ACCESS_TEAM||!env.ACCESS_AUD||!env.ACCESS_WHO)return plain('El entorno de pruebas todavía no tiene configurado el acceso privado.',503)
+   if(!await allowed(request.headers.get('Cf-Access-Jwt-Assertion'),{team:env.ACCESS_TEAM,audience:env.ACCESS_AUD,who:env.ACCESS_WHO}))return plain('Acceso privado.',403)
   }
   if(url.pathname==='/prueba/version')return Response.json(JSON.parse(env.AIRE_VERSION||'{}'),{headers:{'Cache-Control':'no-store'}})
   if(url.pathname==='/prueba/reiniciar'){
@@ -39,5 +38,11 @@ export default {
   const response=await app.fetch(new Request(request,{headers}),env,ctx)
   if(!/^text\/html/.test(response.headers.get('Content-Type')||''))return response
   return new HTMLRewriter().on('head',{element(x){x.append('<script src="/prueba/barra.js" defer></script>',{html:true})}}).transform(response)
+}
+export default {
+ async fetch(request,env,ctx){
+  const response=await answer(request,env,ctx),headers=new Headers(response.headers)
+  headers.set('X-Robots-Tag','noindex, nofollow');headers.set('X-Frame-Options','DENY');headers.set('Referrer-Policy','same-origin');headers.set('X-Content-Type-Options','nosniff')
+  return new Response(response.body,{status:response.status,statusText:response.statusText,headers})
  }
 }

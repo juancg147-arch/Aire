@@ -20,6 +20,6 @@ write(out+'/wrangler.json',JSON.stringify({
  workers_dev:true,preview_urls:false,observability:{enabled:false},
  assets:{directory:'cliente',binding:'ASSETS',run_worker_first:true,html_handling:'none'},
  d1_databases:[{binding:'DB',database_name:'aire-pruebas',database_id:env.AIRE_D1||'00000000-0000-4000-8000-000000000001',migrations_dir:'migraciones'}],
- vars:{AIRE_VERSION:JSON.stringify(made),ACCESS_TEAM:env.ACCESS_TEAM||'',ACCESS_AUD:env.ACCESS_AUD||''}
+ vars:{AIRE_VERSION:JSON.stringify(made),ACCESS_TEAM:env.ACCESS_TEAM||'',ACCESS_AUD:env.ACCESS_AUD||'',ACCESS_WHO:env.ACCESS_WHO||''}
 },null,1))
 console.log(out+' · '+made.text)

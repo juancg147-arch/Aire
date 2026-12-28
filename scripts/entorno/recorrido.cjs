@@ -12,12 +12,17 @@ async function main(){
  const migrated=spawnSync(process.execPath,[wrangler,'d1','migrations','apply','DB','--config','wrangler.json','--local','--persist-to',data],{cwd:dir,env,encoding:'utf8'})
  assert.equal(migrated.status,0,migrated.stderr)
  // Tal como se desplegaría antes de configurar el acceso: cerrado por completo.
+ const built=/data-aire-shell="([0-9a-f]{12})"/.exec(fs.readFileSync(path.join(dir,'cliente/offline.html'),'utf8'))?.[1];assert(built,'falta la copia sin red de esta versión')
  let server=start(),browser
  try{
   await ready()
-  for(const x of ['/','/demo/','/api/log','/aire.svg','/prueba/version'])assert.equal((await fetch(origin+x)).status,503,x+' debe estar cerrado')
+  const {PATHS}=await import('./cloudflare.mjs'),shut=async(status,headers)=>{for(const x of [...PATHS,'/aire.svg','/local/aire.html'])for(const method of ['GET','POST']){const r=await fetch(origin+x,{method,headers,redirect:'manual'});assert.equal(r.status,status,method+' '+x+' debe estar cerrado');assert(!/aire-|sessions/i.test(await r.text()),x+' no revela nada')}}
+  await shut(503,{});await stop(server)
+  // Configurado, pero sin haber pasado por Access o con datos inventados.
+  server=start('--var','ACCESS_TEAM:equipo.cloudflareaccess.com','--var','ACCESS_AUD:aplicacion','--var','ACCESS_WHO:'+'a'.repeat(64));await ready()
+  await shut(403,{});await shut(403,{'Cf-Access-Jwt-Assertion':'e30.e30.e30','Cf-Access-Authenticated-User-Email':'persona@example.com','oai-authenticated-user-id':'persona-ficticia'})
   await stop(server);server=start('--var','AIRE_LOCAL:1');const version=await (await ready()).json();assert(version.commit&&version.text.includes(version.commit))
-  console.log('OK Cerrado hasta configurar el acceso')
+  console.log('OK Cerrado sin configurar y sin credencial válida')
   const log=async()=>(await (await fetch(origin+'/api/log',{headers:{'oai-authenticated-user-id':'otra-persona'}})).json())
   assert.equal((await fetch(origin+'/')).status,200);const first=await log();assert.equal(first.uid,'persona-ficticia','no se acepta una identidad de fuera');assert(first.log.sessions.length)
   browser=await engines[engine].launch();const errors=[]
@@ -42,7 +47,14 @@ async function main(){
   if(engine==='chromium'){
    await phone.p.reload();await phone.p.getByText('Al día').first().waitFor();const before=await log()
    await phone.tab('Ajustes');await phone.p.getByText('Uso sin conexión').first().click();await phone.button('Activar en este dispositivo').click();await phone.button('Desactivar acceso sin conexión').waitFor({timeout:20000})
-   await phone.context.setOffline(true);await phone.p.reload();await phone.p.getByText('Sin conexión').first().waitFor();await phone.tab('Inicio');await phone.button(/^Empezar ahora/).click();await phone.p.waitForTimeout(800)
+   // Recargar mientras se estudia, como hace un móvil por su cuenta: el estudio sigue y no hay aviso.
+   await phone.tab('Inicio');await phone.button(/^Empezar ahora/).click();const running=await saved(before.rev,'inicio');await phone.p.waitForTimeout(1500);await phone.p.reload();await phone.p.getByText('Estudio en curso').waitFor()
+   const kept=await saved(running.rev,'reloj al recargar');assert.equal(kept.log.sessions.filter(s=>!s.done).length,1);assert.equal(await phone.p.getByText('Borradores pendientes').count(),0)
+   console.log('OK Recargar mientras se estudia no interrumpe ni pide revisión')
+   await restart(phone);await phone.tab('Ajustes');await phone.p.getByText('Uso sin conexión').first().click();await phone.button('Activar en este dispositivo').click();await phone.button('Desactivar acceso sin conexión').waitFor({timeout:20000});before.rev=(await log()).rev
+   await phone.context.setOffline(true);await phone.p.reload();await phone.p.getByText('Sin conexión').first().waitFor()
+   assert.equal(await phone.p.evaluate(()=>document.documentElement.dataset.aireShell),built,'la copia sin red es la de esta versión')
+   await phone.tab('Inicio');await phone.button(/^Empezar ahora/).click();await phone.p.waitForTimeout(800)
    assert.equal((await log()).rev,before.rev,'sin red no llega nada');await phone.shot('sin-red')
    await phone.context.setOffline(false);assert((await saved(before.rev,'lo hecho sin red')).log.sessions.some(s=>!s.done))
    console.log('OK Lo estudiado sin conexión llega a la cuenta al volver la red')

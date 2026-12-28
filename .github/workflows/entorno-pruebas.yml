@@ -1,6 +1,6 @@
 # Actualiza el entorno de pruebas cuando main cambia y sus comprobaciones pasan.
-# Apagado mientras la variable AIRE_PRUEBAS_ACTIVO del repositorio no sea «si».
-# Solo conoce el proyecto «aire-pruebas» y su base de datos ficticia; no publica Aire.
+# Apagado mientras la variable AIRE_PRUEBAS_ACTIVO del repositorio no sea «si»: ponerla es la
+# confirmación de Juan. Solo conoce «aire-pruebas» y su base de datos ficticia; no publica Aire.
 name: Entorno de pruebas
 on:
   workflow_run:
@@ -8,37 +8,54 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      accion:
+        description: Qué hacer
+        type: choice
+        options: [actualizar, cerrar]
+        default: actualizar
 concurrency:
   group: entorno-pruebas
   cancel-in-progress: false
 permissions:
   contents: read
 jobs:
-  actualizar:
+  entorno:
     if: >-
-      vars.AIRE_PRUEBAS_ACTIVO == 'si' && github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && (inputs.accion == 'cerrar' || vars.AIRE_PRUEBAS_ACTIVO == 'si')) ||
+      (github.event_name == 'workflow_run' && vars.AIRE_PRUEBAS_ACTIVO == 'si' &&
+      github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       WRANGLER_SEND_METRICS: 'false'
+      ACCION: ${{ inputs.accion || 'actualizar' }}
     steps:
-      - uses: actions/checkout@v7
+      # Versiones fijadas por su identificador: este trabajo maneja una credencial.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - name: Descartar una versión ya superada
+        id: vigente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$ACCION" = cerrar ] || [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$(git rev-parse HEAD)" ]; then echo "si=si" >> "$GITHUB_OUTPUT"
+          else echo 'Hay un cambio más reciente en main: se actualizará con él.' >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.vigente.outputs.si == 'si'
         with:
           node-version: 22
-          cache: npm
-      - run: npm run install:ci
-      - run: npm run build
-      - name: Preparar y actualizar
+      - name: Compilar, sin credenciales
+        if: steps.vigente.outputs.si == 'si' && env.ACCION == 'actualizar'
+        run: npm run install:ci && npm run build
+      - name: Actualizar o cerrar
+        if: steps.vigente.outputs.si == 'si'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          ACCESS_TEAM: ${{ vars.ACCESS_TEAM }}
-          ACCESS_AUD: ${{ vars.ACCESS_AUD }}
-        run: node scripts/entorno/desplegar.mjs
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ACCESS_EMAIL: ${{ secrets.ACCESS_EMAIL }}
+        run: node scripts/entorno/desplegar.mjs "$ACCION"

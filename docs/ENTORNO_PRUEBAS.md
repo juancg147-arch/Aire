@@ -51,28 +51,70 @@ Fuentes: [Claude](https://support.claude.com/en/articles/9547008), [ChatGPT Site
 
 - Proyecto y base de datos se llaman `aire-pruebas`. No comparte nada con la aplicación publicada ni modifica su autenticación.
 - Una sola persona ficticia. Se descarta cualquier identidad que llegue en la petición.
-- Sin acceso configurado responde 503. Configurado, exige la credencial firmada de Cloudflare Access y la verifica en cada petición, también para la demostración.
 - «Reiniciar» recupera los ejemplos para todos los dispositivos. Uno que tuviera el reloj en marcha conserva su borrador y avisa.
 - Se actualiza cuando `main` cambia y sus comprobaciones pasan (`.github/workflows/entorno-pruebas.yml`). Los datos ficticios se mantienen entre versiones.
-- **Apagado** hasta que Juan lo autorice: fusionar no despliega nada.
+- **Apagado** hasta que Juan ponga `AIRE_PRUEBAS_ACTIVO` a `si`: esa es su confirmación.
+
+### Acceso
+- Cloudflare Access protege toda la dirección y admite un solo correo. El guion crea esa regla y la verifica **antes** de subir nada; si encuentra otra regla o más personas, se detiene.
+- Aire comprueba por su cuenta, en cada petición, la firma de Access y la huella del correo. Si Access se abriera por error, seguiría cerrado.
+- Tras cada actualización se piden diez direcciones desde fuera, sin identificarse. Si alguna se ve o no se puede confirmar, el entorno se cierra solo.
+- Las direcciones de vista previa están desactivadas. Una sola persona ficticia; se descarta cualquier identidad que llegue en la petición.
+- La credencial solo la recibe el último paso, en `main`, nunca un PR.
 
 ### Puesta en marcha, por Juan
-1. Crear una cuenta en [dash.cloudflare.com](https://dash.cloudflare.com/sign-up). Elegir el plan gratuito.
-2. Abrir *Workers & Pages* una vez y elegir el nombre del subdominio `workers.dev`. Copiar el *Account ID*.
-3. Abrir *Zero Trust*, elegir un nombre de equipo y el plan *Free*. Pide una tarjeta, aunque [indica que no se cobra](https://developers.cloudflare.com/cloudflare-one/setup).
-4. En *Mi perfil → Tokens de API → Crear token → personalizado*: permisos de cuenta *Workers Scripts: Editar*, *D1: Editar* y *Account Settings: Leer*, solo para esa cuenta.
-5. En GitHub, *Settings → Secrets and variables → Actions* del repositorio:
-   - secreto `CLOUDFLARE_API_TOKEN`: el token. No enviarlo por chat ni escribirlo en un issue.
-   - variable `CLOUDFLARE_ACCOUNT_ID`: el identificador de la cuenta.
-   - variable `AIRE_PRUEBAS_ACTIVO`: `si`.
-6. *Actions → Entorno de pruebas → Run workflow*. El entorno queda creado y cerrado.
-7. En Cloudflare, *Workers & Pages → aire-pruebas → Settings → Domains & Routes*: en `workers.dev`, [*Enable Cloudflare Access*](https://developers.cloudflare.com/changelog/post/2025-10-03-one-click-access-for-workers/). En *Manage Cloudflare Access*, dejar solo el correo propio.
-8. Guardar en GitHub las variables `ACCESS_AUD` (el valor *AUD* que muestra Cloudflare) y `ACCESS_TEAM` (`nombre.cloudflareaccess.com`, sin `https://`). Repetir el paso 6.
+Todo es gratuito. No elegir *Workers Paid* ni ningún otro plan de pago.
 
-Para apagarlo: `AIRE_PRUEBAS_ACTIVO` a `no`. Para retirarlo: borrar el proyecto y la base `aire-pruebas` en Cloudflare y revocar el token.
+**A. En Cloudflare, una sola visita**
+1. Crear la cuenta en [dash.cloudflare.com](https://dash.cloudflare.com/sign-up), confirmar el correo y activar la verificación en dos pasos.
+2. Abrir *Workers & Pages* y elegir el nombre `workers.dev`. Formará parte del enlace: conviene que no incluya nombre ni apellidos.
+3. Abrir *Zero Trust*, elegir un nombre de equipo y el plan *Free*. Pide una tarjeta, aunque [indica que no se cobra](https://developers.cloudflare.com/cloudflare-one/setup).
+4. Crear el token: *Mi perfil → Tokens de API → Crear token → Crear token personalizado*. Nombre `aire-pruebas`, limitado a esa cuenta, con estos permisos **de cuenta**:
+
+| Permiso | Nivel | Para qué |
+| --- | --- | --- |
+| Workers Scripts | Editar | Subir y cerrar el entorno |
+| D1 | Editar | Base de datos ficticia |
+| Access: Apps and Policies | Editar | Crear la puerta |
+| Access: Organizations, Identity Providers, and Groups | Leer | Conocer el nombre del equipo |
+
+**B. En GitHub, una sola visita**
+
+*Settings → Secrets and variables → Actions*, pestaña *Secrets*:
+
+| Secreto | Valor |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | El token |
+| `CLOUDFLARE_ACCOUNT_ID` | El *Account ID* que muestra *Workers & Pages* |
+| `ACCESS_EMAIL` | El correo de la cuenta de Cloudflare |
+
+No escribirlos en chats, issues ni archivos.
+
+**C. Confirmar**
+
+En la pestaña *Variables*, crear `AIRE_PRUEBAS_ACTIVO` con el valor `si`. Después, *Actions → Entorno de pruebas → Run workflow*. El resumen muestra el enlace, que ya no cambia. Se entra con la cuenta de Cloudflare y la sesión dura un mes en cada dispositivo.
+
+### Cerrar, volver atrás y recuperar
+- **Cerrar enseguida**, también desde el móvil: *Actions → Entorno de pruebas → Run workflow → cerrar*. Poner además `AIRE_PRUEBAS_ACTIVO` a `no` para que no se reabra.
+- **Una versión falla:** revertir su PR; el entorno se actualiza solo. Si falla la propia actualización, sigue la versión anterior.
+- **Datos estropeados:** «Reiniciar». Son ficticios.
+- **Credencial dudosa:** revocarla en Cloudflare y crear otra. Nada más depende de ella.
+- **La sesión de acceso caduca:** Aire indica que no hay conexión y conserva los borradores. Recargar lleva a la entrada.
+- **Retirarlo:** borrar en Cloudflare `aire-pruebas`, su base de datos y su aplicación de Access, y revocar el token.
+
+### Consumo
+El plan gratuito se detiene al alcanzar sus topes, no cobra.
+
+| Límite gratuito | Uso previsto |
+| --- | --- |
+| [100.000 peticiones al día](https://developers.cloudflare.com/workers/platform/limits/) | Cientos |
+| [100.000 filas escritas y 5 millones leídas al día](https://developers.cloudflare.com/workers/platform/pricing/) | Cientos |
+| 10 ms de proceso por petición | **Ajustado.** Medido aparte con el diario ficticio de 183 KB: unos 3 ms al leer y 7 al guardar, en caliente |
+
+Si un guardado supera el límite, falla y Aire conserva el borrador. Un diario grande no cabría: habría que contar con ello al valorar Cloudflare como alojamiento definitivo.
 
 ### Sin comprobar todavía
-El despliegue real, el consumo de CPU por petición en el plan gratuito (10 ms) y los permisos mínimos del token solo pueden confirmarse con la cuenta creada.
+El guion se ha ensayado completo con Cloudflare simulado. Solo la primera ejecución real confirmará los permisos exactos del token y el consumo de proceso.
 
 ## Límites
 No se ha probado en Safari ni en dispositivos reales. GitHub usa WebKit, el motor de Safari, en tamaños de iPhone y iPad.

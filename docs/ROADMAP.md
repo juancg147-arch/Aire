@@ -15,25 +15,29 @@ La versión publicada sigue siendo B7.45 (`3ed8e0d`). `main` va por delante y no
 | Base, dependencias y comparación semanal | Integrado | — |
 | Semana adaptable, práctica sin instrumento, aprendizaje, Biblioteca y «También trabaja» | Integrado | — |
 | Prueba en el móvil, página privada con datos ficticios | Integrado | — |
-| Textos y fechas | PR [#36](https://github.com/juancg147-arch/Aire/issues/36) | Fusión de Juan |
-| Comprobación automática | PR [#39](https://github.com/juancg147-arch/Aire/issues/39) | Fusión de Juan |
-| Entorno permanente de pruebas | PR [#41](https://github.com/juancg147-arch/Aire/issues/41), issue [#40](https://github.com/juancg147-arch/Aire/issues/40) | [#39](https://github.com/juancg147-arch/Aire/issues/39) y autorización de Cloudflare |
+| Textos y fechas | Integrado | — |
+| Comprobación automática en cada PR | Integrado | — |
+| Copia sin conexión actual y recarga durante el estudio | Integrado | Prueba en iPhone y iPad |
+| Entorno permanente de pruebas en Cloudflare | Aprobado por Juan el 28/12/2026; preparado y apagado. [Pasos](ENTORNO_PRUEBAS.md#puesta-en-marcha-por-juan) | Cuenta y confirmación de Juan |
 | Prueba de aceptación de la semana | Issue [#27](https://github.com/juancg147-arch/Aire/issues/27) | Juan, en iPhone y iPad |
 | Reglas del entrenador | Issue [#21](https://github.com/juancg147-arch/Aire/issues/21) | Investigación y aprobación de Juan |
 
 ### Investigación
 - 08–11: relevo en [#16](https://github.com/juancg147-arch/Aire/issues/16). Los defectos que señalaba están corregidos; no autoriza código nuevo.
 - 13: [informe de flexibilidad](investigacion/13-flexibilidad-molina-bai-lin-ost.md), integrado.
-- 14: borrador [#37](https://github.com/juancg147-arch/Aire/issues/37), pendiente de revisión pedagógica.
-- 15–18: en curso, [#33](https://github.com/juancg147-arch/Aire/issues/33).
+- 13 bis, 14 y 15: informes integrados en `docs/investigacion/`, como fuentes.
+- 16–18: en curso, [#33](https://github.com/juancg147-arch/Aire/issues/33).
 
 Un informe integrado es una fuente, no una regla activa.
 
 ### Limitaciones conocidas
 - No se ha probado en Safari ni en dispositivos reales.
 - La versión publicada rechaza una copia creada con `main` si alguna ficha usa «También trabaja». Al revés no hay problema: conservar una copia antes de publicar.
-- El código anterior arrastra errores de lint. No bloquean, pero no pueden aumentar desde [#39](https://github.com/juancg147-arch/Aire/issues/39).
+- El código anterior arrastra errores de lint. No bloquean, pero no pueden aumentar.
 - `main` no está protegida en GitHub: la disciplina de PR depende de los agentes.
+
+### A largo plazo
+Cloudflare como alojamiento definitivo es una posibilidad por valorar, si conserva todas las funciones y la conexión con ChatGPT. No está decidido.
 
 ### Lo siguiente, sin decisiones pendientes
 1. Experiencia de uso en iPhone y iPad: recorridos diarios más cortos y textos claros.
