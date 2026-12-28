@@ -23,7 +23,7 @@ const p=mkdtempSync(join(tmpdir(),'aire-b61v-'))
 const apiPath=join(p,'route.mjs'),appPath=join(p,'app.mjs')
 await build({entryPoints:['app/api/log/route.ts'],platform:'node',bundle:true,format:'esm',outfile:apiPath,define:{'import.meta.env.DEV':'false'},plugins:[{name:'fixture-db',setup(ctx){ctx.onResolve({filter:/^cloudflare:workers$/},()=>({path:'db',namespace:'stub'}));ctx.onLoad({filter:/.*/,namespace:'stub'},()=>({contents:'export const env={DB:globalThis.__b61vDB}'}))}}]})
 await build({entryPoints:['app/page.tsx'],platform:'node',format:'esm',bundle:true,outfile:appPath,jsx:'automatic',define:{'__AIRE_DEMO__':'false','process.env.NODE_ENV':'"production"'},plugins:[{name:'fixture-hooks',setup(ctx){ctx.onResolve({filter:/^react$/},x=>x.importer.endsWith('/app/page.tsx')?{path:'hooks',namespace:'synthetic'}:null);ctx.onLoad({filter:/.*/,namespace:'synthetic'},()=>({contents:['useState','useRef','useEffect'].map(k=>'export const '+k+'=(...args)=>globalThis.__b61vHooks.'+k+'(...args)').join('\n')}))}}]})
-const api=await import(pathToFileURL(apiPath)),App=(await import(pathToFileURL(appPath))).default
+const api=await import(pathToFileURL(apiPath)),App=(await import(pathToFileURL(appPath))).Diary
 class Storage{
  map=new Map();fail=false;get length(){return this.map.size}key(i){return [...this.map.keys()][i]}getItem(k){return this.map.get(k)??null}setItem(k,v){if(this.fail===true||typeof this.fail==='function'&&this.fail(k))throw Error('quota');this.map.set(k,v)}removeItem(k){this.map.delete(k)}
 }

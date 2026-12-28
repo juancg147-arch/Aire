@@ -124,7 +124,7 @@ El plan gratuito se detiene al alcanzar sus topes, no cobra.
 | Abrir Aire | 171 ms | 9 ms | La página de inicio se prepara al desplegar y no se generan ejemplos en el servidor |
 | Leer el diario | 150 ms | 32 ms | Si el diario coincide con la huella de su último guardado, no se vuelve a interpretar |
 
-Sirven para comparar; no son el consumo de Cloudflare. Para medirlo allí: *Actions → Entorno de pruebas → Run workflow → medir*. Guarda y lee diarios ficticios de 183 KB a 1,4 MB con un usuario aparte, indica si alguno falla y los borra. Los milisegundos exactos están en *Workers & Pages → aire-pruebas → Metrics*; con el permiso opcional *Account Analytics: leer* en el token aparecen también en el resumen.
+Sirven para comparar; no son el consumo de Cloudflare. Para medirlo allí: *Actions → Entorno de pruebas → Run workflow → medir*. Guarda y lee diarios ficticios de 183 KB a 1,4 MB con un usuario aparte, indica si alguno falla y los borra. Hace lo mismo con el diario por piezas: ampliar, abrir, guardar y restaurar. Los milisegundos exactos están en *Workers & Pages → aire-pruebas → Metrics*; con el permiso opcional *Account Analytics: leer* en el token aparecen también en el resumen.
 
 Si un guardado supera el límite, falla y Aire conserva el borrador.
 

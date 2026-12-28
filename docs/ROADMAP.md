@@ -48,6 +48,7 @@ Pedidos por Juan el 28/12/2026, mientras terminan las investigaciones 17 y 18.
 4. AIRE-023: revisión transversal de uso.
 5. AIRE-024: qué se puede reutilizar para el entrenador, sin reglas pedagógicas. [Arquitectura](ARQUITECTURA_ENTRENADOR.md).
 6. AIRE-025: ensayo de la ampliación del diario. [Resultado](AMPLIACION_DIARIO.md).
+7. AIRE-026: lo que faltaba de la ampliación, con datos ficticios. [Resultado](AMPLIACION_DIARIO.md).
 
 ## Fases y criterios de salida
 

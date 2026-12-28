@@ -101,7 +101,8 @@ async function main(){
   console.log('OK Empezar en el iPhone, cerrar, seguir en el iPad y volver')
   // La medida de consumo usa otro usuario ficticio y no deja rastro ni toca el diario de prueba.
   if(locked){
-   const {measure}=await import('./cloudflare.mjs'),was=await log(),rows=await measure('',key,[{name:'Actual',log:was.log}],{times:3,load:(u,o)=>fetch(u.replace('https://',origin),o)})
+   const {measure,measurePieces}=await import('./cloudflare.mjs'),via=(u,o)=>fetch(u.replace('https://',origin),o),was=await log(),rows=await measure('',key,[{name:'Actual',log:was.log}],{times:3,load:via})
+   const pieces=await measurePieces('',key,was.log,{times:3,load:via});assert(pieces.length===4&&pieces.every(x=>!x.error&&!x.fallos&&x.peticiones),JSON.stringify(pieces))
    assert.equal(rows[0].save.fallos+rows[0].read.fallos,0);assert.deepEqual(await log(),was)
    const left=await (await fetch(origin+'/api/log',{headers:{...me,'x-aire-medida':'1'}})).json();assert.equal(left.rev,0);assert.equal(left.uid,'medicion-ficticia')
   }

@@ -13,7 +13,7 @@ import {followRoute,previousRoute,afterFinish} from '../app/journey.mjs'
 const dir=mkdtempSync(join(tmpdir(),'aire-b76-'))
 try{
  const path=join(dir,'ui.mjs')
- await build({stdin:{contents:"export {default as App} from './app/page';export {Study} from './app/Study';export {Plan} from './app/Plan';export {Home} from './app/Home';export {ContextBack,ResumeStudy} from './app/JourneyActions';export {PlanningCalendar} from './app/AgendaViews';export {EvolutionFilters,EvolutionSummary} from './app/Evolution'",resolveDir:process.cwd()},bundle:true,jsx:'automatic',platform:'node',format:'esm',outfile:path,define:{'__AIRE_DEMO__':'true','process.env.NODE_ENV':'"production"'},plugins:[{name:'hooks',setup(ctx){
+ await build({stdin:{contents:"export {Diary as App} from './app/page';export {Study} from './app/Study';export {Plan} from './app/Plan';export {Home} from './app/Home';export {ContextBack,ResumeStudy} from './app/JourneyActions';export {PlanningCalendar} from './app/AgendaViews';export {EvolutionFilters,EvolutionSummary} from './app/Evolution'",resolveDir:process.cwd()},bundle:true,jsx:'automatic',platform:'node',format:'esm',outfile:path,define:{'__AIRE_DEMO__':'true','process.env.NODE_ENV':'"production"'},plugins:[{name:'hooks',setup(ctx){
  ctx.onResolve({filter:/^react$/},x=>/\/app\/(page|Plan|Study)\.tsx$/.test(x.importer)?{path:'hooks',namespace:'mock'}:null)
  ctx.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:['useState','useRef','useMemo','useEffect'].map(k=>'export const '+k+'=(...a)=>globalThis.b76.'+k+'(...a)').join('\n')}))
  }}]})

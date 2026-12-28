@@ -4,6 +4,7 @@ import {entityKindOK,entityRef,keyType,idKey,verifyEntity,ENTITY_FORMAT} from '.
 import {commandDigest,relationsOf,MAX_PAGE,createReferenceRepository} from './repository.mjs'
 import {validWeeks} from '../week-config.mjs'
 import {validDay} from '../agenda.mjs'
+import {assertKept,pruneAfter} from './retention.mjs'
 
 export function reject(status,message){throw Object.assign(Error(message),{status})}
 export function sql(db,text,...args){const s=db.prepare(text);return args.length?s.bind(...args):s}
@@ -129,7 +130,7 @@ export async function getMeta(db,u,h,kind,key){
 }
 export async function entityAt(db,u,rev,kind,key){
  if(!nowOK(rev)||!entityKindOK(kind)||!validKey(key))reject(400,'Referencia inválida')
- const m=await sql(db,`SELECT ${metaColumns},removed FROM aire_versions WHERE uid=? AND gen=(SELECT gen FROM aire_commits WHERE uid=? AND rev=?) AND kind=? AND k=? AND rev<=? ORDER BY rev DESC LIMIT 1`,u,u,rev,kind,key,rev).first()
+ const m=await sql(db,`SELECT ${metaColumns},removed FROM aire_versions WHERE uid=? AND gen=? AND kind=? AND k=? AND rev<=? ORDER BY rev DESC LIMIT 1`,u,await assertKept(db,u,rev),kind,key,rev).first()
  if(!m||m.removed)reject(404,'Registro no disponible')
  return readRow(db,u,m)
 }
@@ -282,5 +283,6 @@ export async function executeD1(db,u,input,approval=null){
   await assertHead(db,u,h);throw e
  }
  const ack=await replay();if(!ack)reject(503,'No se pudo confirmar la operación')
+ await pruneAfter(db,u,ack.rev)
  return ack
 }

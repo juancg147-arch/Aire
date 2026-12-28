@@ -71,6 +71,26 @@ export async function measure(host,key,diaries,{load=fetch,times=8}={}){
  }finally{await clean()}
  return rows
 }
+// Lo mismo con el diario por piezas: ampliar, abrir en un dispositivo nuevo, guardar y restaurar.
+export async function measurePieces(host,key,log,{load=fetch,times=8}={}){
+ const [{migrateFromDevice},{openEnlarged},{memoryStorage},{canonicalJSON}]=await Promise.all([import('../../app/entities/migration-steps.mjs'),import('../../app/entities/enlarged.mjs'),import('../b63b3-memory.mjs'),import('../../app/entities/canonical.mjs')])
+ const base='https://'+host,r=await load(base+'/prueba/entrar',{method:'POST',redirect:'manual',body:new URLSearchParams({clave:key})})
+ if(r.status!==303)throw Error('La clave no abre.')
+ const me={Cookie:(r.headers.get('set-cookie')||'').split(';')[0],'x-aire-medida':'1'},clean=()=>load(base+'/prueba/medida',{method:'POST',headers:{...me,'x-aire':'1'}}),raw=JSON.stringify(log),phases=[]
+ const fetcher=async(path,o={})=>{const t=Date.now(),x=await load(base+path,{method:o.method,body:o.body,headers:{...o.headers,...me}}),body=await x.arrayBuffer();phases.at(-1).list.push({ok:x.ok,status:x.status,ms:Date.now()-t});return new Response(body,{status:x.status,headers:x.headers})}
+ const phase=async(name,f)=>{phases.push({name,list:[]});try{return await f()}catch(e){phases.at(-1).error=e.message.slice(0,200);throw e}}
+ const send=async(paso,datos)=>{const x=await fetcher('/prueba/ampliar',{method:'POST',headers:{'x-aire':'1','content-type':'application/json'},body:JSON.stringify({paso,datos})}),d=await x.json().catch(()=>({}));if(!x.ok)throw Error('Paso «'+paso+'»: '+x.status);return d}
+ const local={length:0,key:()=>null,getItem:()=>null,setItem(){},removeItem(){}},open=async()=>{const x=await openEnlarged({name:'medida',fetcher,device:null,local,storage:await memoryStorage({name:'medida-'+crypto.randomUUID()})});return {...x,first:await x.repository.open()}}
+ try{
+  await clean();await phase('Preparar',async()=>{const x=await fetcher('/api/log',{method:'POST',headers:{'x-aire':'1'},body:JSON.stringify({expectedUid:'medicion-ficticia',rev:0,operationId:crypto.randomUUID(),log})});if(!x.ok)throw Error('Guardar: '+x.status)});phases.pop()
+  await phase('Ampliar',()=>migrateFromDevice({raw,rev:1,send}))
+  const x=await phase('Abrir en un dispositivo nuevo',open);let d=x.first.diary
+  await phase('Guardar una sesión',async()=>{for(let i=0;i<times;i++){d.sessions.at(-1).takeaway='Medida '+i;d=(await x.repository.commit(d)).diary??d;const y=await x.repository.sync();if(y.status!=='confirmed')throw Error('Sin confirmar');d=y.diary??d}})
+  await phase('Restaurar una copia',async()=>{const copy=await x.repository.readCopy(raw);const y=await copy.apply();if(canonicalJSON(y.diary.sessions)!==canonicalJSON(JSON.parse(raw).sessions))throw Error('La copia no coincide')})
+ }catch(e){if(!phases.at(-1)?.error)throw e}finally{await clean()}
+ return phases.map(({name,list,error})=>{const ms=list.map(x=>x.ms).sort((a,b)=>a-b);return {name,error,peticiones:list.length,fallos:list.filter(x=>!x.ok).length,estados:[...new Set(list.map(x=>x.status))].join(' '),ms:ms[ms.length>>1]||0,peor:ms.at(-1)||0,total:ms.reduce((a,b)=>a+b,0)}})
+}
+export const tablePieces=rows=>'| Diario por piezas | Peticiones | Resultado | Mediana | La más lenta | En total |\n| --- | --- | --- | --- | --- | --- |\n'+rows.map(x=>'| '+[x.name,x.peticiones,x.error?'No se completó: '+x.error:x.fallos?x.fallos+' fallos ('+x.estados+')':'Sin fallos',x.ms+' ms',x.peor+' ms',(x.total/1000).toFixed(1)+' s'].join(' | ')+' |').join('\n')
 export const table=rows=>'| Diario ficticio | Guardar | Leer |\n| --- | --- | --- |\n'+rows.map(x=>'| '+x.name+' · '+Math.round(x.bytes/1000)+' KB | '+[x.save,x.read].map(y=>(y.fallos?y.fallos+' fallos ('+y.estados+')':'Sin fallos')+' · '+y.ms+' ms').join(' | ')+' |').join('\n')
 // CPU real según Cloudflare. Necesita el permiso opcional «Account Analytics: leer».
 export async function usage({token,account,load=fetch,now=new Date()}){

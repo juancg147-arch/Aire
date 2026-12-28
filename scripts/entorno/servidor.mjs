@@ -22,13 +22,14 @@ async function restart(request,env){
 const TABLES=['aire_proposal_decisions','aire_proposals','aire_refs','aire_current','aire_versions','aire_commits','aire_chunks','aire_payloads','aire_generations','diary_operations','diary_recovery','diary_revisions']
 const STEPS={empezar:beginSteps,guardar:putStep,activar:finishSteps,volver:goBack,
  borrar:async(db,u)=>{await db.batch(['aire_heads','diaries',...TABLES].map(t=>db.prepare('DELETE FROM '+t+' WHERE uid=?').bind(u)));return {ok:true}}}
-async function trial(request,env){
+async function trial(request,env,uid){
  let data;try{const raw=await request.text();data=raw.length<2e6?JSON.parse(raw):null}catch{}
  const run=typeof data?.paso==='string'&&Object.hasOwn(STEPS,data.paso)?STEPS[data.paso]:null
  if(!run||!data.datos||typeof data.datos!=='object')return Response.json({message:'Paso no válido.'},{status:400})
- try{return Response.json(await run(env.DB,TRIAL,data.datos),{headers:{'Cache-Control':'no-store'}})}
+ try{return Response.json(await run(env.DB,uid,data.datos),{headers:{'Cache-Control':'no-store'}})}
  catch(e){const known=[400,404,409,413,422].includes(e.status);return Response.json({message:known?e.message:'No se pudo completar el paso.'},{status:known?e.status:503})}
 }
+const one=(request,name)=>request.headers.get(name)==='1'
 const page=request=>(request.method==='GET'||request.method==='HEAD')&&(request.headers.get('Accept')||'').includes('text/html')
 async function enter(request,url,env){
  const origin=request.headers.get('Origin')
@@ -62,11 +63,11 @@ async function inside(request,url,env,ctx){
   }
   if(url.pathname==='/prueba/medida'){
    if(request.method!=='POST'||request.headers.get('x-aire')!=='1')return plain('Petición no válida',405)
-   await env.DB.batch(['diaries','diary_recovery','diary_revisions','diary_operations'].map(t=>env.DB.prepare('DELETE FROM '+t+' WHERE uid=?').bind(TEST)));return Response.json({ok:true})
+   return Response.json(await STEPS.borrar(env.DB,TEST))
   }
   if(url.pathname==='/prueba/ampliar'){
-   if(request.method!=='POST'||request.headers.get('x-aire')!=='1'||request.headers.get('x-aire-ensayo')!=='1')return plain('Petición no válida',405)
-   return trial(request,env)
+   if(request.method!=='POST'||request.headers.get('x-aire')!=='1'||!one(request,'x-aire-ensayo')&&!one(request,'x-aire-medida'))return plain('Petición no válida',405)
+   return trial(request,env,one(request,'x-aire-medida')?TEST:TRIAL)
   }
   if(url.pathname==='/ensayo'&&page(request))return env.ASSETS.fetch(new Request(new URL('/ensayo/index.html',url),{method:request.method}))
   // El inicio es igual para todas las peticiones: se prepara al desplegar en lugar de generarlo cada vez.
@@ -79,7 +80,7 @@ async function inside(request,url,env,ctx){
    if(file.status!==404)return file
   }
   // Cualquier identidad que llegue de fuera se descarta.
-  const measuring=url.pathname==='/api/log'&&request.headers.get('x-aire-medida')==='1',trying=/^\/api\/(log|v2\/diary)$/.test(url.pathname)&&request.headers.get('x-aire-ensayo')==='1',headers=new Headers(request.headers)
+  const data=/^\/api\/(log|v2\/(diary|backup|proposals|restore))$/.test(url.pathname),measuring=data&&one(request,'x-aire-medida'),trying=data&&one(request,'x-aire-ensayo'),headers=new Headers(request.headers)
   for(const name of [...headers.keys()])if(name.startsWith('oai-')||name.startsWith('cf-access-')||name==='cookie')headers.delete(name)
   headers.set('oai-authenticated-user-id',measuring?TEST:trying?TRIAL:UID);headers.set('oai-authenticated-user-email','persona@example.com')
   return app.fetch(new Request(request,{headers}),env,ctx)

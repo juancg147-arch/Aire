@@ -96,3 +96,15 @@ export function configuredExercise(b,r){
  }
  return next
 }
+// Segundos de reloj entre dos copias de una sesión abierta si no cambió nada más; si hay algo anotado, null.
+export function clockOnly(before,after){
+ if(!before||!after||before.done||after.done||before.focus!==after.focus||before.results.length!==after.results.length)return null
+ const auto=['id','note','dynamic','on','off'],same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+ const rest=({timer,clockStats,notice,elapsed,results,...s})=>s
+ const result=({elapsed,timedPlay,timedRest,timedOther,roundAttempts,noteRoute,q,...r})=>[r,(roundAttempts||[]).filter(a=>a.mark!=='unrated').map(a=>[a.id,a.mark])]
+ const route=r=>r.noteRoute?.map(({actualOn,actualOff,attemptId,...x})=>x),round=r=>r.q&&[r.q.enabled,r.q.on,r.q.off,r.q.count]
+ // El primer segundo de reloj crea el recorrido de notas y la tanda con sus valores de partida.
+ const ok=before.results.every((a,i)=>{const b=after.results[i],[ra,rb]=[route(a),route(b)]
+  return same(result(a),result(b))&&(ra?same(ra,rb):!rb||rb.every(x=>Object.keys(x).every(k=>auto.includes(k))))&&(!a.q||same(round(a),round(b)))})
+ return ok&&same(rest(before),rest(after))?sessionTimes(after).total-sessionTimes(before).total:null
+}
