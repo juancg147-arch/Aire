@@ -30,6 +30,7 @@ import {categories,today} from './model'
 import {logs,minutes,exKey} from './practice.mjs'
 import {running,completed,nextPlan,periods,frame,freeze,checkpoint,startClock,jump,clock,notes,setup,priority,key,metric,invalid,long,begin,clone,applyFuture} from './engine.mjs'
 import {Tabs,Sheet,ExerciseEdit} from './Plan'
+import {AlsoLine} from './AlsoFields'
 import {Adapt,Tasks,Previous} from './practice'
 import {Guide} from './Library'
 import {SourceLinks} from './SourceAccess'
@@ -281,6 +282,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  <h2>{paused?'Descanso completo':title}</h2><p className="reference82">{paused?'El tiempo de estudio está en pausa.':(route&&presentation.originalReference?'Referencia: '+presentation.originalReference:presentation.reference)||'Referencia no indicada'}</p>{!paused&&<small className="tech82">{route?presentation.variant:categories[b.c]}</small>}
  {!paused&&<SourceLinks b={b}/>}
  {weeklyLabel&&<small className="trace741">{weeklyLabel}</small>}
+ {!paused&&<AlsoLine b={b}/>}
  {!paused&&b.aim&&<p className="aim746"><b>Objetivo</b> · {b.aim}</p>}
  {!paused&&check&&<p className="aim746">Comprueba si se mantiene lo del {dateText(check.row.date,{day:'numeric',month:'short'})}</p>}
  {!paused&&!route&&params}

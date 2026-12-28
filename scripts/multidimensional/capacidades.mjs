@@ -1,34 +1,12 @@
-// AIRE-010 · Prototipo aislado: un ejercicio que trabaja varias capacidades.
-// La aplicación no lo importa. Usa los cálculos de Aire sin modificarlos.
-//
-// El ejercicio conserva su técnica principal `c`, que recibe todos los minutos. Las
-// demás capacidades van en `also`, un texto opcional con códigos separados por comas.
-// Sin `also` (todo lo anterior) el ejercicio es exactamente el de siempre.
+// AIRE-010 · Prototipo de la lectura por capacidad, pendiente de aprobar. La aplicación
+// no lo importa: solo comparte con ella el campo «También trabaja» (app/capacities.mjs).
 import {offInstrument} from '../../app/practice-mode.mjs'
 import {hasResult,timeCoverage} from '../../app/clock.mjs'
 import {itemTimes,projection,filterDefaults} from '../../app/evolution.mjs'
 import {names} from '../../app/week.mjs'
 
-// [nombre, técnica de Aire]. Escalas, arpegios e intervalos comparten técnica: 7.
-export const capacities=Object.freeze({
- largas:['Notas largas',1],bending:['Bending',2],flujo:['Cichowicz / Friedrich',3],flexibilidad:['Flexibilidad',4],
- dedos:['Clarke · dedos',5],articulacion:['Articulación',6],escalas:['Escalas',7],arpegios:['Arpegios',7],intervalos:['Intervalos',7],
- registro:['Registro',8],pedales:['Pedales',9]})
-export const capacityName=k=>Object.hasOwn(capacities,k)?capacities[k][0]:'Capacidad no reconocida'
-// La técnica principal ya se cuenta por sí misma, así que no puede repetirse. La 7 es
-// la excepción: reúne tres capacidades y una escala puede trabajar también arpegios.
-export const allowed=(b,k)=>Object.hasOwn(capacities,k)&&(capacities[k][1]!==b.c||b.c===7)
-export const alsoOf=b=>typeof b?.also==='string'?[...new Set(b.also.split(',').map(x=>x.trim()).filter(Boolean))]:[]
-export function setAlso(b,list){
- const next=[...new Set(list)]
- if(next.some(k=>!allowed(b,k)))throw Error('Elige capacidades distintas de la principal.')
- if(next.length)b.also=next.join(',');else delete b.also
- return b
-}
-// Las fichas de la Biblioteca ya tienen varias etiquetas. Sirven para sugerir; nunca
-// se aplican solas, porque la etiqueta describe el material y no lo que se trabajó.
-const fromTag={sonido:'largas',aire:'flujo',cambio:'flexibilidad',dedos:'dedos',picado:'articulacion',multiple:'articulacion',bend:'bending',saltos:'intervalos',registro:'registro',pedal:'pedales'}
-export const suggest=entry=>[...new Set((entry.tags||[]).map(t=>fromTag[t]).filter(k=>k&&capacities[k][1]!==entry.b.c))]
+import {capacities,allowed,alsoOf} from '../../app/capacities.mjs'
+export * from '../../app/capacities.mjs'
 
 // Lectura por capacidad. Los minutos salen de la proyección de Evolución y pertenecen
 // a la técnica principal. Lo integrado son ocasiones: no se estima ningún reparto.

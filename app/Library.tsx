@@ -2,6 +2,9 @@
 'use client'
 import {DemandFilters,DemandEditor,FamilyComparison} from './Demand'
 import {demandText} from './demand.mjs'
+import {AlsoPicker} from './AlsoFields'
+import {suggest} from './capacities.mjs'
+import {cardAlso} from './catalogue.mjs'
 import {Identity,ParameterSummary} from './ExerciseIdentity'
 import {exerciseIdentity,clarkeStudy} from './presentation.mjs'
 import {Manual,Sources} from './Pedagogy'
@@ -130,6 +133,7 @@ function ExerciseDetail({d,e,entries,commit,open,read,add,study,variant,history,
  {e.b.cue&&<p>{e.b.cue}</p>}
  {p.note&&<div className="hint"><small>Mi anotación</small><p>{p.note}</p></div>}
  <div className="libActionsB5"><button className="dark" onClick={()=>add(e.b)}><Plus size={18}/>Planificar</button><button onClick={()=>study(e.b)}><Play size={17}/>Estudiar</button><button onClick={()=>variant(e.b)}><Copy size={17}/>Crear variante</button></div>
+ <AlsoPicker b={e.b} suggested={suggest(e)} toggle={k=>commit('exercise',e.id,cardAlso(e,k))} note="Se propondrá al planificarlo o estudiarlo; lo ya estudiado no cambia."/>
  <DemandEditor e={e} commit={commit}/>
  <FamilyComparison entries={entries} e={e} open={open}/>
  <div className="libHistoryB5"><b>Última ejecución</b>{last?<><p>{last.s.date||'Sin fecha'} · {last.s.title} · {last.r.done?'Completado':'Registro parcial'}</p><button className="flat" onClick={()=>history(last.s,last.j)}>Ver registro <ChevronRight size={16}/></button><button className="flat" onClick={()=>evolution(e.b)}>Ver evolución <ChevronRight size={16}/></button></>:<p className="sub">Sin ejecuciones registradas.</p>}</div>
