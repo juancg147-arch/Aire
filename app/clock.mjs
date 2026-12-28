@@ -27,6 +27,18 @@ export const timeCoverage=r=>({
  other:number(r.timedOther)>0||present(r.timedOther)&&number(r.elapsed)>0,
  total:resultTimes(r).measured
 })
+// De dónde sale cada tiempo de resultTimes: reloj («medido»), escrito («declarado»), suma de ambos («mixto») o «ausente».
+// Un cero del reloj clasificado es un dato; un hueco, no.
+export function timeSources(r){
+ const seen=timeCoverage(r),typed=(k,auto)=>present(r[k])&&!r[auto]
+ const play=typed('play','autoPlay')?'declarado':seen.play?'medido':'ausente',rest=typed('rest','autoRestValue')?'declarado':seen.rest?'medido':'ausente',other=seen.other?'medido':'ausente'
+ if(!seen.total)return {total:'ausente',play,rest,other}
+ const t=resultTimes(r),declared=typed('min','autoMin'),clock=number(r.elapsed)>0,own=declared||!present(r.elapsed)?number(r.min)*60:number(r.elapsed)
+ const parts=new Set([play,rest,other].filter(x=>x!=='ausente'))
+ // El total es lo mayor entre la duración del ejercicio y la suma de sus partes.
+ if((declared||clock||present(r.min))&&own>=t.play+t.shortRest+t.other)return {total:declared?'declarado':'medido',play,rest,other}
+ return {total:parts.size>1?'mixto':[...parts][0]||'medido',play,rest,other}
+}
 export function sessionTimes(s,preview=null){
  let play=0,off=0,shortRest=0,other=number(preview?.clockStats?.countdown??s.clockStats?.countdown),unknown=0,measured=false
  s.results.forEach((r,i)=>{
