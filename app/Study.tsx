@@ -235,7 +235,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
   for(const z of s.results){
    materializeTime(z)
   }
-  s.done=true;s.partial=partial;s.ended=today();delete d.chosen;update();close();onFinished?onFinished(s):go(3)
+  s.done=true;s.partial=partial;s.coverage=1;s.ended=today();delete d.chosen;update();close();onFinished?onFinished(s):go(3)
  }
  if(!b||!ready(s))return <section><h2>Hay tandas vacías</h2><button onClick={editPlan}>Añadir ejercicios</button></section>
  const head=(x,i)=>i>0&&s.items[i-1].group===x.group?null:<GroupHeading body={s} index={x.group} spans={spans}/>
