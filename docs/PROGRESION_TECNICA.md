@@ -26,8 +26,8 @@ Reproducido con los casos de `scripts/aire-037-fixture.mjs`. La prueba `check-ai
 | 96 consolidado y otro día fallar 112 | «lost» | Un reto distinto se lee como pérdida |
 | 96 ligado y otro día 96 articulado | «held» | `key` usa la articulación prevista, no la realizada |
 | Comprobar 96 con 4 repeticiones previstas en vez de 3 | Sigue pendiente | Para `key` es otra tarea |
-| Dos días solo explorando, valoración 4 | Propone +4 BPM | `tempoAdvice` no mira la intención |
-| Una exploración difícil, valoración 2 | Propone −4 BPM | Ídem |
+| Dos días solo explorando 96, 3/3 y valoración 4 | Propone +4 BPM o una repetición más | `tempoAdvice` y `technicalReview` no miran la intención |
+| Una exploración difícil, valoración 2 | Propone −4 BPM o una repetición menos | Ídem |
 
 ## 2. Intenciones y evidencia
 Las cinco intenciones (explorar, aprender, corregir, consolidar y comprobar) dicen **para qué** se hizo un intento, no cómo salió. Son opcionales. Lo que no la tiene queda «sin indicar» y no se clasifica después.
@@ -223,7 +223,7 @@ Se recomienda adelantar una versión mínima de la 7 tras la 1 (el ejemplo de §
 - **Vuelta atrás:** retirar el módulo. Nada depende de él.
 
 ## 12. Aceptación de la primera entrega
-Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 25 se han validado con un prototipo desechable, que no está en el repositorio.
+Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 25 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 
 | Escenario | Casos | Origen |
 | --- | --- | --- |

@@ -54,10 +54,10 @@ export const cases=[
  {id:'sin-instrumento',title:'Digitación silenciosa',b:{...tongue,practice:'finger'},days:[['2026-12-01',sets(set('correct',100,3,3))]],
   legacy:{good:[null],reliability:['3/3']},expected:{100:{correct:[3,3,1],retention:'no-reevaluado'}},off:true},
  // Las reglas actuales también leen la exploración: se fija aquí para que no cambie sin decidirlo.
- {id:'subida-explorando',title:'Dos días solo explorando',b:{...flex,bpm:'96'},days:[1,3].map(k=>['2026-12-0'+k,{...sets(set('explore',96,2,2,yes)),rating:4}]),
-  legacy:{good:[96,96],reliability:['2/2','2/2'],tempo:4},expected:{96:{explore:[4,4,2],retention:'solo-explorado'}},compare:['directa']},
- {id:'bajada-explorando',title:'Una exploración difícil',b:{...flex,bpm:'96'},days:[['2026-12-01',{...sets(set('explore',96,0,3,no)),rating:2}]],
-  legacy:{good:[null],reliability:['0/3'],tempo:-4},expected:{96:{explore:[0,3,1],retention:'sin-referencia'}}}
+ {id:'subida-explorando',title:'Dos días solo explorando',b:{...flex,attempt:'3'},days:[1,3].map(k=>['2026-12-0'+k,{...sets(set('explore',96,3,3,yes)),rating:4}]),
+  legacy:{good:[96,96],reliability:['3/3','3/3'],tempo:4,review:'Probar 4 repeticiones en lugar de 3'},expected:{96:{explore:[6,6,2],retention:'solo-explorado'}},compare:['directa']},
+ {id:'bajada-explorando',title:'Una exploración difícil',b:{...flex,attempt:'3'},days:[['2026-12-01',{...sets(set('explore',96,0,3,no)),rating:2}]],
+  legacy:{good:[null],reliability:['0/3'],tempo:-4,review:'Reducir de 3 a 2 repeticiones'},expected:{96:{explore:[0,3,1],retention:'sin-referencia'}}}
 ]
 // Caso L96 de la investigación 29: doce semanas con el mismo ejercicio.
 const weeks=[['01-05','consolidate',3,3],['01-12','consolidate',4,5],['01-19','check',4,4],['02-09','check',1,3],['02-23','check',2,3],['03-02','check',3,3],['03-16','check',4,5],['03-23','check',3,3],['03-24','consolidate',1,2]]
@@ -66,8 +66,16 @@ const plain=['3/3','4/5','4/4','1/3','2/3','3/3','4/5','3/3','1/2']
 cases.push(twelve('doce-semanas','Doce semanas, cada comprobación al empezar',[],{check:[17,21,6]},{good:Array(9).fill(null),reliability:plain}),
  twelve('doce-semanas-inmediata','Doce semanas, una comprobación tras corregir',[set('correct',96,2,4)],{check:[13,16,5],correct:[2,4,1],immediate:[4,5,1]},{good:Array(9).fill(null),reliability:plain.with(6,'6/9')}))
 
+// Notas largas: la primera entrega no crea recuentos por nota, así que solo se fija el cálculo actual.
+const route=['Do4','Mi4','Sol4'].map((note,i)=>({id:'n'+i,note,on:8,off:8,dynamic:'mf'})),long={c:1,kind:'long',bpm:'',noteRoute:route}
+const held=(rating,marks=[])=>({done:true,rating,noteRoute:route.map((x,i)=>({...x,actualOn:8,actualOff:8,mark:marks[i]||'Bien'}))})
+export const longCases=[
+ {id:'largas-dos-dias',title:'Notas largas completas dos días',b:long,days:[['2026-12-01',held(5)],['2026-12-03',held(4)]],legacy:{good:[null,null],reliability:[null,null],review:'Probar 1 s más por nota'}},
+ {id:'largas-revisar',title:'Notas largas con una nota por revisar',b:long,days:[['2026-12-01',held(3,['Bien','Revisar'])]],legacy:{good:[null],reliability:[null],review:'Añadir 2 s de descanso por nota'}}
+]
+
 export const planned=c=>({method:'Método ficticio',name:c.title,min:6,bpm:'96',play:'',rest:'',attempt:'',ref:'',variant:'',group:0,exerciseId:'caso-'+c.id,...c.b})
-export function progressDiary(list=cases){
+export function progressDiary(list=[...cases,...longCases]){
  const d=reviewFixture(now);d.sessions=[];d.agenda=[]
  for(const c of list)for(const [date,r,b={},s={}] of c.days){
   const {c:cycle,p}=addScheduledPlan(d,{title:c.title,items:[{...planned(c),...b}],groups:[{title:'',pause:0}]},undefined,'Ficticia',date),x=begin(cycle,p,undefined,d.agenda.at(-1))
