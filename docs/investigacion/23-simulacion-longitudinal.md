@@ -27,6 +27,11 @@ Conclusiones de diseño que deben pasar al bloque 24:
 
 Se reconsultó main, los PR abiertos y los comentarios de #21, #29 y #33. No han cambiado las tareas respecto al bloque 22: #72 (AIRE-027, resolver conservador VC I/II, aviso de ensayo, README) y #73 (AIRE-028, dispositivo dormido tras poda, pruebas ficticias) siguen abiertos. PR #75 abierto como propuesta documental; el original VC de 20 pp con bloques I y II ya fue confirmado y comunicado en #72. No corresponde implementar ni duplicar esos trabajos. #65, #67, #68, #71 y #74 están integrados como documentación; ello no convierte sus propuestas en reglas activas. #21 no tiene nuevas decisiones documentadas en los comentarios consultados. #29 conserva el acuerdo de «También trabaja» en ficha, edición y Estudio; quedan pendientes separación ESC/ARP/INT, contribución a metas secundarias y vistas de planificación/evolución. El historial y pruebas de #62/#69/#73 no autorizan migración real. No se modifica la rama de ninguna otra IA.
 
+**Actualización de coordinación al cerrar el PR (mismo día):** durante la elaboración aparecieron [PR #76 AIRE-029](https://github.com/juancg147-arch/Aire/pull/76) y [PR #77 AIRE-030](https://github.com/juancg147-arch/Aire/pull/77), ambos aún abiertos. Sus descripciones recogen dos decisiones recientes de Juan que prevalecen sobre cualquier hipótesis anterior:
+
+- #76: conservar finalización manual, datos originales e histórico. Claude ha propuesto `coverage.mjs` en solo lectura: nota alcanza duración prevista, vueltas tocadas no saltadas, fallback temporal con margen técnico de 5 s si no existe detalle y sin medición si no hay tiempo. Se muestra en resumen de nuevas sesiones (`coverage: 1`), sin cambiar evolución, recomendaciones, progresión o estado de sesión; el uso de esa distinción por entrenador/Evolución requiere decisión adicional. El criterio de cobertura por reloj no equivale por sí solo a calidad musical ni alcance declarado fuera del reloj. B23-03/06/07/36/37 y H23-03 deben reutilizar esta implementación, no duplicarla. D23-A se reduce a extensión semántica pendiente; se conserva decisión de Juan. El margen de 5 s es criterio técnico del PR, no umbral científico. Pruebas comunicadas 141 correctas; sin prueba propia ni navegador/Safari.
+- #77: Friedrich corto (RF/Q) es el ejercicio diario y referencia principal de Juan. Otras versiones de Cichowicz no se sustituyen automáticamente: se eligen manualmente; solo se proponen si favoritas, y no sustituyen Friedrich. Meta o elección explícita de semana prevalece. El escenario V/Q sigue siendo ficticio; V solo sería una elección explícita/pedida en la práctica personal, nunca alternativa automática por similitud. D22 de selección y S23-08/B23-28/29 se subordinan a esta preferencia, sin extenderla a todos los métodos. No repetir cambios de catálogo/presentación de #77; coordinar #72/#77. Pruebas comunicadas correctas, navegador/Safari pendientes. #76/#77 no estaban en la primera lectura; se constatan al cierre, sin cambio de main ni fusión.
+
 ### 2.1 Reutilización y alcance real
 
 Mapa obtenido de la lectura estática previa en la misma base, contrastado con contratos 20–22. Los casos describen expectativas futuras; no afirman que se ejecuten ya.
@@ -400,10 +405,10 @@ No introducir otros nombres de estados, nuevo almacén, ontología, cuadro de ma
 
 | Grupo | Qué debe decidir Juan/centro de mando | Recomendación de revisión |
 |---|---|---|
-| D23-A (20) | Oportunidad resuelta y alcance | Mantener semántica legada y nueva lectura explícita si aprobada; no bloqueo de ciclo por objetivo no logrado. |
+| D23-A (20/#76) | Oportunidad resuelta y uso de cobertura fuera del resumen | Reutilizar alcance de #76 y respetar su acuerdo, pendiente decidir extensión a ciclo/entrenador/Evolución; no bloqueo por objetivo no logrado. |
 | D23-B (#21) | Comparabilidad, propósito, fiabilidad y facetas | Resolver reglas de agrupación; conservar recuentos y no fijar porcentaje universal. |
 | D23-C (#29) | Clasificación/objetivos secundarios | Proteger minutos primarios; contribución de objetivos secundarios y ESC/ARP/INT son decisiones distintas. |
-| D23-D (22/#72) | Selección y referencia de métodos | Adoptar muestra focal, vínculos mínimos, no equivalencia ni búsqueda de más métodos sin necesidad. |
+| D23-D (22/#72/#77) | Selección y referencia de métodos | Prioridad acordada de Friedrich corto y restricciones de otras versiones; muestra focal, vínculos mínimos, no equivalencia ni búsqueda sin necesidad. |
 | D23-E (20/21) | Ajuste y propuestas dependientes | Validar presupuesto tras selección/edición; guardar alcance/decisión solo según permiso. No ampliar v2 de forma implícita. |
 | D23-F (#62/#73) | Datos reales/continuidad | Gates separados de persistencia, respaldo, restauración, dispositivos; no autorizar con esta simulación. |
 | D23-G (21) | Criterios de seguimiento personal | Retorno contextual opcional, no correlación = eficacia ni bucle de insistencia. |
