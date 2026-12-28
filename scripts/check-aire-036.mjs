@@ -107,3 +107,31 @@ console.log('OK Lo previsto, lo cambiado y lo hecho otro día se explican sin re
  assert.throws(()=>periodFacts(d,{from:now,to:from,now}));assert.throws(()=>weekFacts(d,{start:'2026-02-30',now}))
 }
 console.log('OK Los totales cuadran con Evolución y el diario no cambia.')
+
+// Una sesión antigua sin identidad y otra llamada como su posición: aunque el índice coincida, son dos registros.
+for(const done of [false,true]){
+ d.sessions=[];d.agenda=[]
+ const bare=session([item('Antigua',2)],'2026-12-08',[clock(12)],{coverage:null}),named=session([item('Con nombre',2)],'2026-12-09',[clock(20)],{done})
+ for(const k of ['prescription','sessionId'])delete bare[k]
+ named.sessionId='legacy-0';assert(validBackup(d))
+ const before=JSON.stringify(d),w=weekFacts(d,{start:from,now}),cite=xs=>xs.map(x=>JSON.stringify(x)),all=cite(w.observations.map(x=>x.ref)).sort(),cited=cite([...w.planned.flatMap(x=>x.refs),...w.unplanned.map(x=>x.ref)])
+ assert.equal(all.length,done?2:1);assert.equal(new Set(all).size,all.length,'cada registro, su referencia')
+ assert.equal(new Set(cited).size,cited.length,'ninguna se cita dos veces');assert.deepEqual(cited.sort(),all);assert.deepEqual(cite(w.techniques.flatMap(t=>t.refs)).sort(),all)
+ assert.deepEqual(w.unplanned.map(x=>x.reason),['Sin plan original conservado'])
+ assert.deepEqual(w.planned.map(x=>[x.refs.length,x.reason]),[done?[1,null]:[0,'Sesión abierta']])
+ for(const s of d.sessions.filter(s=>s.done))assert.deepEqual(exerciseFacts(d,s.items[0],now).observations.map(x=>x.ref),w.observations.filter(x=>x.date===s.date).map(x=>x.ref),'la misma referencia por ejercicio y por semana')
+ assert.equal(new Set(w.sessions.map(x=>x.sessionId)).size,w.sessions.length);assert.equal(JSON.stringify(d),before)
+}
+console.log('OK Cada registro tiene una referencia propia, también en sesiones antiguas.')
+
+// Un código de práctica desconocido no es tocar, aunque se llame «instrument»; omitirlo sí lo es.
+{
+ d.sessions=[];d.agenda=[]
+ const same=item('Misma tarea',2),odd={...same,practice:'instrument'},s=session([odd,same],'2026-12-08',[clock(23),clock(31)]);assert(validBackup(d))
+ const t=periodFacts(d,{from,to:now,now}).techniques[0]
+ assert.deepEqual([t.times.off,t.times.play,t.sources.off,t.sources.play],[23,31,{medido:1},{medido:1}])
+ assert.deepEqual(s.items.map((b,j)=>[only(s,j).off,only(s,j).provenance.off,only(s,j).provenance.play]),[[true,'medido','ausente'],[false,'ausente','medido']])
+ assert.deepEqual([odd,same].map(b=>exerciseFacts(d,b,now).observations.map(x=>x.ref.index)),[[0],[1]],'no se mezclan en la historia del ejercicio')
+ assert.deepEqual(weekFacts(d,{start:from,now}).planned.map(x=>x.off),[true,false])
+}
+console.log('OK La procedencia sigue a la modalidad real, no a su nombre.')
