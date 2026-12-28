@@ -151,9 +151,9 @@ export function setCatalogPref(d,kind,id,patch){
  d.libraryPrefs=p
 }
 // Written only while something is marked: an untouched card stays readable by earlier versions.
-export function toggleCardAlso(d,e,k){
+export function cardAlso(e,k){
  const b=toggleAlso({c:e.b.c,also:e.b.also},k)
- setCatalogPref(d,'exercise',e.id,{also:b.also||(e.base.also?'':undefined)})
+ return {also:b.also||(e.base.also?'':undefined)}
 }
 export const verificationSignature=(d,b,page)=>{const m=methodPref(d,methodId(b));return JSON.stringify([methodId(b),b.name||'',b.ref||'',b.variant||'',page||'',m.edition||'',m.documentName||'',m.url||''])}
 export function verificationFor(d,e){

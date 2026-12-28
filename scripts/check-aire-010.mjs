@@ -7,7 +7,7 @@ import {validBackup,logs} from '../app/practice.mjs'
 import {key,tempoAdvice} from '../app/engine.mjs'
 import {copyPlan} from '../app/agenda.mjs'
 import {exerciseId} from '../app/identity.mjs'
-import {catalogueEntries,savePersonalExercise,cleanCatalogueExercise,toggleCardAlso,displayExercise} from '../app/catalogue.mjs'
+import {catalogueEntries,savePersonalExercise,cleanCatalogueExercise,cardAlso,setCatalogPref,displayExercise} from '../app/catalogue.mjs'
 import {projection,filterDefaults,sumsForRows} from '../app/evolution.mjs'
 import {weekEvidence,proposeWeek} from '../app/week.mjs'
 import {loadTrend} from '../app/load-trend.mjs'
@@ -61,6 +61,7 @@ console.log('OK '+many.length+' de '+entries.length+' ejercicios tienen una suge
 
 // «También trabaja» en la aplicación: ficha, edición y Estudio.
 const f=JSON.parse(JSON.stringify(plain)),card=()=>catalogueEntries(f).find(e=>e.origin==='reference'&&e.b.c===6),first=card(),closed=JSON.stringify(f.sessions)
+const toggleCardAlso=(x,e,k)=>setCatalogPref(x,'exercise',e.id,cardAlso(e,k))
 toggleCardAlso(f,first,'dedos');toggleCardAlso(f,card(),'registro');assert.equal(card().b.also,'dedos,registro');assert(validBackup(f))
 assert.throws(()=>toggleCardAlso(f,card(),'articulacion'));assert.equal(JSON.stringify(f.sessions),closed,'marcar la ficha no toca lo estudiado')
 assert.equal(cleanCatalogueExercise(displayExercise(f,card().b)).also,'dedos,registro','se propone al planificar o estudiar')
