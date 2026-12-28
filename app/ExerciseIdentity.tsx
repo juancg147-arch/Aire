@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {practiceLabel} from './practice-mode.mjs'
 import {useCatalogLabel} from './CatalogContext'
 import {configurationDifference} from './catalogue.mjs'
 import {exerciseIdentity,isLong} from './presentation.mjs'
@@ -7,7 +8,7 @@ import {exerciseParameters} from './parameters.mjs'
 export function Identity({b,r,meta=true,route=false,raw=false}){
  const canonical=useCatalogLabel(b),x=exerciseIdentity(raw?b:canonical,r,b),v=exerciseParameters(b,r)
  const different=!raw&&configurationDifference(b,canonical)
- return <span className="identity82"><small className="method82">{x.method}</small><b>{x.title}</b>{meta&&<span className="sub">{[isLong(b)?(x.originalReference?'Referencia: '+x.originalReference:''):x.reference,!isLong(b)&&(x.variant||x.detail),(v.route?v.compact.replace(/^\d+ notas · /,''):v.compact)].filter(Boolean).join(' · ')}</span>}{meta&&different&&<span className="sub">{different}</span>}{route&&v.route&&<span className="routeText82">{v.route.routeText}</span>}</span>
+ return <span className="identity82"><small className="method82">{x.method}</small><b>{x.title}</b>{practiceLabel(b)&&<small className="off746">{practiceLabel(b)} · Sin instrumento</small>}{meta&&<span className="sub">{[isLong(b)?(x.originalReference?'Referencia: '+x.originalReference:''):x.reference,!isLong(b)&&(x.variant||x.detail),(v.route?v.compact.replace(/(^| · )\d+ notas · /,'$1'):v.compact).replace(practiceLabel(b),'').replace(/^ · /,'')].filter(Boolean).join(' · ')}</span>}{meta&&different&&<span className="sub">{different}</span>}{route&&v.route&&<span className="routeText82">{v.route.routeText}</span>}</span>
 }
 export function ParameterSummary({b,r,label='Parámetros previstos',expanded=false,source=false,showMinutes=true,minutesLabel='Tiempo previsto del ejercicio'}){
  const v=exerciseParameters(b,r)

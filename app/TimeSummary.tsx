@@ -2,11 +2,12 @@
 'use client'
 import {sessionTimes,timeCoverage} from './clock.mjs'
 import {clock} from './engine.mjs'
+import {offInstrument} from './practice-mode.mjs'
 export function TimeSummary({s,preview,compact=false,recordedOnly=false}){
  const x=sessionTimes(s,preview),closed=(s.done||recordedOnly)&&!preview
- const show=(k,extra=false)=>!closed||extra||s.results.some(r=>timeCoverage(r)[k])
+ const show=(k,extra=false)=>!closed||extra||s.results.some((r,j)=>timeCoverage(r)[k]&&(k!=='play'||!offInstrument(s.items[j])))
  return <div className={'timeSummaryB3 '+(compact?'compactB3':'')}>
- <div><small>Ejecución</small><b>{show('play')?clock(x.play):'—'}</b></div><div><small>Descansos</small><b>{show('rest',x.blockRest>0)?clock(x.rest):'—'}</b></div><div><small>Otros</small><b>{show('other',!!s.clockStats?.countdown)?clock(x.other):'—'}</b></div><div><small>Total registrado</small><b>{!closed||x.measured?clock(x.total):'—'}</b></div>
+ <div><small>{s.items.some(offInstrument)?'Con instrumento':'Ejecución'}</small><b>{show('play')?clock(x.play):'—'}</b></div>{s.items.some(offInstrument)&&<div><small>Sin instrumento</small><b>{x.off>0||!closed?clock(x.off):'—'}</b></div>}<div><small>Descansos</small><b>{show('rest',x.blockRest>0)?clock(x.rest):'—'}</b></div><div><small>Otros</small><b>{show('other',!!s.clockStats?.countdown)?clock(x.other):'—'}</b></div><div><small>Total registrado</small><b>{!closed||x.measured?clock(x.total):'—'}</b></div>
  {(!compact||x.unknown>0)&&<p className="sub">Pausas breves {clock(x.shortRest)} · entre tandas {clock(x.blockRest)}{x.unknown>0?' · sin clasificar '+clock(x.unknown):''}{!x.measured?' · aún sin tiempo registrado':''}</p>}
  </div>
 }

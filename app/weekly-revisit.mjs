@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {addDays,validDay,weekDays,createAgendaProjection,dateText} from './agenda.mjs'
 import {exerciseId} from './identity.mjs'
 import {verificationFor} from './catalogue.mjs'
@@ -15,6 +16,7 @@ export function recentExercises(d,now){
  closed.reverse().sort((a,b)=>b.date.localeCompare(a.date))
  for(const s of closed){
   for(let i=s.items.length-1;i>=0;i--){
+   if(offInstrument(s.items[i]))continue
    const b=s.items[i],id=exerciseId(b),key=JSON.stringify([b.c,id])
    if(seen.has(key))continue
    seen.add(key)

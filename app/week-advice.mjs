@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {fatigueWindow} from './fatigue.mjs'
 // Explanatory evidence is derived on demand. No notes or ratings are copied to plans.
 import {addDays,validDay} from './agenda.mjs'
@@ -18,6 +19,7 @@ export function recentPractice(d,start,now){
  for(const s of d.sessions){
   if(!s.done||!validDay(s.date)||s.date>end||s.date<from)continue
   for(const [i,b] of s.items.entries()){
+   if(offInstrument(b))continue
    const r=s.results[i],t=resultTimes(r),row=rows[b.c]
    if(s.date>=previous&&s.date<start){
     if(t.measured)row.seconds+=t.total

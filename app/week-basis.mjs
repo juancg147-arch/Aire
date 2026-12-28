@@ -10,7 +10,7 @@ export function weekBasis(d,now){
   s.sessionId,s.date,s.done,s.partial,s.after,
   s.done?s.items.map((b,j)=>{
    const r=s.results[j],time=resultTimes(r)
-   return [exerciseId(b),b.c,b.ref,b.variant,b.sub,b.reg,b.route,b.fragment,b.attempt,b.play,b.rest,b.articulation,b.dynamic,b.noteRoute,
+   return [exerciseId(b),b.c,b.ref,b.variant,b.sub,b.reg,b.route,b.fragment,b.attempt,b.play,b.rest,b.articulation,b.dynamic,b.noteRoute,b.practice,
     r.done,time.total,time.measured,r.bpm,r.sub,r.reg,r.route,r.fragment,r.attempt,r.ok,r.effort,r.quality,r.control,r.rating,r.after,
     r.sets?.map(x=>[x.bpm,x.attempt,x.ok,x.effort]),r.marks,r.noteRoute,r.roundAttempts?.map(x=>[x.round,x.complete,x.mark]),
     r.q&&[r.q.enabled,r.q.on,r.q.off,r.q.count]]

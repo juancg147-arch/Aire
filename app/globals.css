@@ -807,3 +807,6 @@ button.launch734{min-height:44px;color:var(--green);font-size:.87rem;padding:8px
 .next745 button{flex:1 1 135px}
 .appointmentB2:not(.heroAppointmentB2) .direct717{display:flex;flex-wrap:wrap}
 .appointmentB2:not(.heroAppointmentB2) .direct717 button{flex:1 1 132px;min-height:44px}
+
+/* Práctica sin instrumento */
+.off746{display:block;color:var(--green);font-weight:600}

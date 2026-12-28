@@ -4,6 +4,7 @@ import {key} from './engine.mjs'
 import {filterDefaults,metricValue,originalComparison} from './evolution.mjs'
 import {reliable,cautionFor} from './goal-quality.mjs'
 import {measurements} from './result-data.mjs'
+import {offInstrument} from './practice-mode.mjs'
 import {today} from './model.js'
 
 function recorded(s,j,p){
@@ -11,9 +12,9 @@ function recorded(s,j,p){
  const tempos=[...new Set([r,...(r.sets||[])].map(x=>metricValue(x.bpm,'bpm')).filter(Boolean))]
  const m=measurements(r)
  const attempts=m.warnings.length?null:metricValue(m.values.attempt,'attempt')
- const present=hasResult(r)
- const favorable=!!(s.done&&!s.partial&&r.done&&reliable({r}))
- return {b,r,j,attempts,tempos,present,favorable,warning:cautionFor(r),
+ const present=hasResult(r),off=offInstrument(b)
+ const favorable=!!(!off&&s.done&&!s.partial&&r.done&&reliable({r}))
+ return {b,r,j,off,attempts,tempos,present,favorable,warning:cautionFor(r),
   changed:!!p&&key(p)!==key(b,r),times:resultTimes(r),coverage:timeCoverage(r),
   corrected:s.corrections?.filter(x=>x.index===j).length||0}
 }

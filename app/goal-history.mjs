@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {activeGoals,goalTitle} from './personal-goal.mjs'
 import {names,weekExercise,weekOptions} from './week.mjs'
 import {exerciseId} from './identity.mjs'
@@ -47,7 +48,7 @@ export function goalHistory(d,p,f,now,includeWeekly=false){
  })
  const options=groups.size?weekOptions(d):[]
  return Array.from(groups,([c,goals])=>{
-  const rows=p.rows.filter(x=>+x.b.c===c&&x.date<=now)
+  const rows=p.rows.filter(x=>+x.b.c===c&&!offInstrument(x.b)&&x.date<=now)
   const measured=rows.map(x=>rowTimes(x.r)).filter(t=>t.measured)
   const seconds=measured.length?measured.reduce((a,t)=>a+t.total,0):null
   const target=plan?.targets?.[c]??null

@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {exerciseAlerts,exerciseAlertReason} from './fatigue.mjs'
 import {reviewWeek} from './week-review.mjs'
 import {proposeWeek,weekOptions} from './week.mjs'
@@ -26,7 +27,7 @@ export function weeklyBalance(d,w,{now=today(),choices=weekOptions(d),minute}={}
   const days=new Set(),good=new Set()
   let missing=false,caution=false
   for(const s of sessions)for(const [i,b] of s.items.entries()){
-   if(b.c!==c)continue
+   if(b.c!==c||offInstrument(b))continue
    const r=s.results[i],t=resultTimes(r)
    if(r.done&&!t.measured)missing=true
    if(t.total>0)days.add(s.date)

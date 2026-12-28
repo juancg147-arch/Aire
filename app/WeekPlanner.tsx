@@ -160,8 +160,8 @@ function Balance({rows,review=false}){
 }
 function Recorded({days}){
  const minutes=key=>days.reduce((a,s)=>a+s[key],0)/60
- const total=minutes('actual'),play=minutes('playing'),rest=minutes('rest'),unknown=minutes('unknown')
- return total>0?<p className="note">Total registrado · {n(total)} min<br/>Tocando {n(play)} · Descanso {n(rest)} · Otros {n(Math.max(0,total-play-rest-unknown))}{unknown>0?' · Sin clasificar '+n(unknown):''} min</p>:null
+ const total=minutes('actual'),play=minutes('playing'),rest=minutes('rest'),unknown=minutes('unknown'),off=minutes('off')
+ return total>0?<p className="note">Total registrado · {n(total)} min<br/>Tocando {n(play)}{off>0?' · Sin instrumento '+n(off):''} · Descanso {n(rest)} · Otros {n(Math.max(0,total-play-off-rest-unknown))}{unknown>0?' · Sin clasificar '+n(unknown):''} min</p>:null
 }
 export function WeekProgress({d,day,open,next}){
  const start=weekDays(day)[0],w=d.weeklyPlans?.find(w=>w.start===start)
