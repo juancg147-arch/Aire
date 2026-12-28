@@ -10,6 +10,15 @@ import {validDay} from './agenda.mjs'
 import {tempos,sequence,reliability,followUps,registerKinds} from './learning.mjs'
 
 const text=v=>typeof v==='string'&&v.trim()!==''
+const written=v=>v!=null&&String(v).trim()!==''
+// De dónde sale cada dato. «medido»: reloj de Aire; «declarado»: escrito en el ejercicio;
+// «series»: deducido de las series anotadas; «ausente»: no consta y no se rellena.
+const clocked=(typed,auto,timed)=>written(typed)&&!auto?'declarado':+timed>0?'medido':'ausente'
+function provenance(r){
+ const from=k=>metricValue(measuredValue(r,k),k)===null?'ausente':metricValue(r[k],k)===null?'series':'declarado'
+ return {time:clocked(r.min,r.autoMin,r.elapsed),play:clocked(r.play,r.autoPlay,r.timedPlay),rest:clocked(r.rest,r.autoRestValue,r.timedRest),
+  tempo:from('bpm'),effort:from('effort'),rating:from('rating'),quality:from('quality'),control:from('control')}
+}
 export function exerciseFacts(d,b,now){
  const id=exerciseId(b),practice=b.practice||'instrument',observations=[]
  for(const s of d.sessions){
@@ -20,7 +29,7 @@ export function exerciseFacts(d,b,now){
    const row=rowRef(d,s,j),num=k=>metricValue(measuredValue(r,k),k)
    observations.push({ref:{sessionId:row.id,index:j},date:s.date,complete:!!r.done&&!s.partial,condition:key(x,r),aim:x.aim||null,aimMet:r.aimMet||null,
     tempo:tempos(r),rating:num('rating'),quality:num('quality'),control:num('control'),effort:num('effort'),reliability:reliability(r),
-    sequence:sequence(r),difficulty:r.difficulty||null,strategy:r.strategy||null,times:itemTimes(row),
+    sequence:sequence(r),provenance:provenance(r),difficulty:r.difficulty||null,strategy:r.strategy||null,times:itemTimes(row),
     register:Object.fromEntries(Object.keys(registerKinds).flatMap(k=>r[k]?[[k,r[k]]]:[])),fatigue:{before:metricValue(s.before,'before'),after:metricValue(s.after,'after')}})
   })
  }
