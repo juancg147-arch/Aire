@@ -17,7 +17,7 @@ const alerts=[
  [/^drizzle\/|^db\/schema/,'Cambia la base de datos: necesita tu autorización y una copia antes de publicar.'],
  [/^app\/(entities|api|persistence|recovery|replica)/,'Toca el guardado o la sincronización: revisar con especial cuidado.'],
  [/^app\/(mcp|chatgpt-auth)/,'Toca la conexión con ChatGPT o el inicio de sesión.'],
- [/^package(-lock)?\.json$/,'Cambia dependencias.'],
+ [/^package-lock\.json$/,'Cambia dependencias.'],
  [/^\.github\/|^scripts\/entorno\//,'Cambia la automatización o el entorno de pruebas.']
 ]
 export function summary({report,changed,titles}){
@@ -29,5 +29,5 @@ export function summary({report,changed,titles}){
   ...(notes.length?['**Ten en cuenta**',...notes.map(x=>'- '+x),'']:[]),
   ...(failed.length?['**Falla**',...failed.map(x=>'- '+x.name+(x.note?' · '+x.note:'')),'']:[]),
   '**Comprobaciones:** '+(report.results.length?report.results.length-failed.length+' de '+report.results.length+' correctas':'no hacían falta')+' (alcance '+report.scope+', '+report.ran+' de '+report.available+' pruebas).',
-  ...(debt?['',debt]:[]),'','Commit '+report.commit.slice(0,7)].join('\n')+'\n'
+  ...(debt?['',debt]:[]),'','Commit '+(process.env.AIRE_COMMIT||report.commit).slice(0,7)].join('\n')+'\n'
 }
