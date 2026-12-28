@@ -74,3 +74,29 @@ De Juan, con los informes delante:
 3. Si el trabajo integrado puede cubrir parte de un objetivo semanal ([#29](https://github.com/juancg147-arch/Aire/issues/29)).
 4. Si se guarda la respuesta a cada propuesta.
 5. Cómo ampliar la capacidad del diario (#62).
+
+## Tras las investigaciones 18–22 (28/12/2026)
+El detalle funcional está en los informes [20](investigacion/20-diseno-funcional-periodizacion.md) y [21](investigacion/21-diseno-funcional-entrenador-personalizado.md) (el 22 sigue en PR). Aquí solo se ordena el trabajo técnico. Sus propuestas no están aprobadas.
+
+### Decidido por Juan y preparado en PR, sin fusionar
+| Decisión | Dónde | Efecto para el entrenador |
+| --- | --- | --- |
+| Distinguir contenido completo, parcial y sin medición (D21-E, en parte) | AIRE-029, `coverage.mjs` | Hecho observable por ejercicio. Todavía no lo usa ningún cálculo |
+| Friedrich corto es la referencia principal | AIRE-030, `main-reference.mjs` | Ninguna propuesta lo sustituye sola por otra versión |
+
+### Pasos sin reglas nuevas, en orden
+1. Añadir a `exerciseFacts` el contenido registrado (tras AIRE-029), conservando `complete` como está.
+2. Añadir la procedencia de cada dato (medido, declarado o ausente), sin completar huecos.
+3. Hechos por técnica y semana con el mismo formato, a partir de `week-basis.mjs` y `evolution.mjs`.
+4. Pasar las reglas actuales a fichas con pruebas de que el resultado no cambia.
+
+Los pasos 1 a 3 solo leen. El 4 no debe empezar antes de decidir D21-D.
+
+### Bloqueado por decisiones
+| Decisión | Qué bloquea |
+| --- | --- |
+| D21-A a C (#21): intenciones, exploración, satisfactorio, fiabilidad y retorno | Interpretar tempos y decir si algo se mantiene. Incluye los dos hallazgos de tempo de #70 |
+| D21-D (#21): incrementos fijos actuales | Fichas y cualquier progresión |
+| D21-F: guardar la respuesta a cada propuesta | Aprender de lo aceptado o rechazado; añade datos al diario |
+| D20-A a G: ciclos, oportunidades y recortes | Periodización |
+| D21-G (#62): diario ampliado con datos reales | Historial largo |
