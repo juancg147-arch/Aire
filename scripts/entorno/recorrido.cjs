@@ -2,7 +2,7 @@
 // Uso: npm run build && npm run entorno:preparar && node scripts/entorno/recorrido.cjs [capturas]
 const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),{spawn,spawnSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path')
 const root=path.resolve(__dirname,'../..'),dir=path.join(root,'outputs/entorno'),wrangler=path.join(root,'node_modules/wrangler/bin/wrangler.js'),engine=process.env.AIRE_NAVEGADOR||'chromium',shots=process.argv[2]
-const data=fs.mkdtempSync(path.join(os.tmpdir(),'aire-pruebas-')),port=8900+Math.floor(Math.random()*90),origin='http://localhost:'+port,env={...process.env,CI:'1',WRANGLER_SEND_METRICS:'false'}
+const data=fs.mkdtempSync(path.join(os.tmpdir(),'aire-pruebas-')),port=11000+Math.floor(Math.random()*9000),origin='http://localhost:'+port,env={...process.env,CI:'1',WRANGLER_SEND_METRICS:'false'}
 // Así nombra WebKit una petición propia interrumpida al recargar la página.
 const cancelled=/localhost:\d+\/(api\/\S+|version\.json) due to access control checks\.$/
 const start=(...vars)=>{const p=spawn(process.execPath,[wrangler,'dev','--config','wrangler.json','--local','--persist-to',data,'--ip','127.0.0.1','--port',String(port),'--inspector-port','0',...vars],{cwd:dir,env,stdio:['ignore','pipe','pipe']});p.log='';for(const s of [p.stdout,p.stderr])s.on('data',x=>p.log+=x);return p}

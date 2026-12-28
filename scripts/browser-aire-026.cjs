@@ -3,7 +3,8 @@
 // node scripts/browser-aire-026.cjs [carpeta de capturas]
 const {spawn}=require('node:child_process'),{mkdtempSync,rmSync}=require('node:fs'),{tmpdir}=require('node:os'),path=require('node:path'),assert=require('node:assert/strict')
 const engines=require('playwright'),{devices}=engines,engine=process.env.AIRE_NAVEGADOR||'chromium',shots=process.argv[2]
-const root=path.resolve(__dirname,'..'),state=mkdtempSync(path.join(tmpdir(),'aire-ampliado-')),port=42000+Math.floor(Math.random()*20000),origin='http://localhost:'+port
+// Puerto por debajo de 32768: por encima, Linux los presta a conexiones salientes y el servidor puede no arrancar.
+const root=path.resolve(__dirname,'..'),state=mkdtempSync(path.join(tmpdir(),'aire-ampliado-')),port=26000+Math.floor(Math.random()*6000),origin='http://localhost:'+port
 const server=spawn(process.execPath,[root+'/node_modules/wrangler/bin/wrangler.js','dev','--config','wrangler.json','--local','--persist-to',state,'--ip','127.0.0.1','--port',String(port),'--inspector-port','0','--var','AIRE_LOCAL:1'],{cwd:root+'/outputs/entorno',env:{...process.env,WRANGLER_SEND_METRICS:'false',CI:'1'}})
 let log='',browser;server.stdout.on('data',x=>log+=x);server.stderr.on('data',x=>log+=x)
 const wait=async(f,what,ms=20000)=>{const end=Date.now()+ms;let last;for(;;){try{last=await f();if(last)return last}catch(e){last=e.message}if(Date.now()>end)throw Error('No ocurrió: '+what+' · '+last);await new Promise(r=>setTimeout(r,200))}}
