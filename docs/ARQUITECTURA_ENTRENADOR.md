@@ -75,28 +75,34 @@ De Juan, con los informes delante:
 4. Si se guarda la respuesta a cada propuesta.
 5. Cómo ampliar la capacidad del diario (#62).
 
-## Tras las investigaciones 18–22 (28/12/2026)
-El detalle funcional está en los informes [20](investigacion/20-diseno-funcional-periodizacion.md) y [21](investigacion/21-diseno-funcional-entrenador-personalizado.md) (el 22 sigue en PR). Aquí solo se ordena el trabajo técnico. Sus propuestas no están aprobadas.
+El informe 24 las reúne con las demás: ver el final de este documento.
 
-### Decidido por Juan y preparado en PR, sin fusionar
-| Decisión | Dónde | Efecto para el entrenador |
-| --- | --- | --- |
-| Distinguir contenido completo, parcial y sin medición (D21-E, en parte) | AIRE-029, `coverage.mjs` | Hecho observable por ejercicio. Todavía no lo usa ningún cálculo |
-| Friedrich corto es la referencia principal | AIRE-030, `main-reference.mjs` | Ninguna propuesta lo sustituye sola por otra versión |
+## Tras las investigaciones 18–24 (28/12/2026)
+El detalle funcional está en los informes [20](investigacion/20-diseno-funcional-periodizacion.md), [21](investigacion/21-diseno-funcional-entrenador-personalizado.md) y [22](investigacion/22-integracion-funcional-metodos.md). Dos síntesis posteriores los ordenan:
+- El informe [24](investigacion/24-validacion-pedagogica-integrada.md) agrupa las decisiones pendientes en diez preguntas (Q24-01 a Q24-10, §13) y propone el itinerario (§12).
+- La [auditoría integral 01–24](investigacion/auditoria-integral-01-24.md) añade correcciones y prioridades (§4 y §8).
+
+Si un informe anterior dice otra cosa, valen estas dos. Aquí solo se ordena el trabajo técnico. **Que estén en `main` no aprueba sus propuestas.**
+
+### Decidido por Juan
+| Decisión | Dónde | Estado | Efecto para el entrenador |
+| --- | --- | --- | --- |
+| Distinguir contenido completo, parcial y sin medición (D21-E, en parte) | AIRE-029, `coverage.mjs` | En revisión, [#76](https://github.com/juancg147-arch/Aire/pull/76) | Hecho observable por ejercicio. Ningún cálculo lo usa; extenderlo es Q24-06 |
+| Friedrich corto es la referencia principal | AIRE-030, `main-reference.mjs` | Integrado, [#77](https://github.com/juancg147-arch/Aire/pull/77) | Ninguna propuesta lo sustituye sola por otra versión |
 
 ### Pasos sin reglas nuevas, en orden
-1. Añadir a `exerciseFacts` el contenido registrado (tras AIRE-029), conservando `complete` como está.
-2. Añadir la procedencia de cada dato (medido, declarado o ausente), sin completar huecos.
+1. Añadir a `exerciseFacts` el contenido registrado, conservando `complete` como está. Espera a que #76 se integre corregido: el tiempo total no demuestra el contenido (AI-04).
+2. Añadir la procedencia de cada dato, sin completar huecos: AIRE-035, en revisión en [#84](https://github.com/juancg147-arch/Aire/pull/84). Varios tempos no son un tempo ausente (AI-06) y el tiempo de ejecución del reloj no son segundos de sonido (AI-03).
 3. Hechos por técnica y semana con el mismo formato, a partir de `week-basis.mjs` y `evolution.mjs`.
 4. Pasar las reglas actuales a fichas con pruebas de que el resultado no cambia.
 
 Los pasos 1 a 3 solo leen. El 4 no debe empezar antes de decidir D21-D.
 
 ### Bloqueado por decisiones
-| Decisión | Qué bloquea |
-| --- | --- |
-| D21-A a C (#21): intenciones, exploración, satisfactorio, fiabilidad y retorno | Interpretar tempos y decir si algo se mantiene. Incluye los dos hallazgos de tempo de #70 |
-| D21-D (#21): incrementos fijos actuales | Fichas y cualquier progresión |
-| D21-F: guardar la respuesta a cada propuesta | Aprender de lo aceptado o rechazado; añade datos al diario |
-| D20-A a G: ciclos, oportunidades y recortes | Periodización |
-| D21-G (#62): diario ampliado con datos reales | Historial largo |
+| Decisión | Pregunta del 24 | Qué bloquea |
+| --- | --- | --- |
+| D21-A a C (#21): intenciones, exploración, satisfactorio, fiabilidad y retorno | Q24-01 | Interpretar tempos y decir si algo se mantiene. Incluye los dos hallazgos de tempo de #70 (AI-01 y AI-05) |
+| D21-D (#21): incrementos fijos actuales | Q24-02 | Fichas y cualquier progresión |
+| D21-F: guardar la respuesta a cada propuesta | Q24-09 | Aprender de lo aceptado o rechazado; añade datos al diario |
+| D20-A a G: ciclos, oportunidades y recortes | Q24-02 a 05 y 08 | Periodización |
+| D21-G (#62): diario ampliado con datos reales | Q24-09 | Historial largo |
