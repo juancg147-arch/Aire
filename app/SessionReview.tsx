@@ -12,7 +12,7 @@ export function SessionReview({d,s,record}){
  <div className="totals719"><b>{completed} de {s.items.length} ejercicios {content?'terminados':'completados'}</b>{!!pending.length&&<span>{pending.length} {pending.length===1?"pendiente":"pendientes"}</span>}</div>
  {content&&<p>Contenido previsto · {content.completo} {content.completo===1?'completo':'completos'} · {content.parcial} {content.parcial===1?'parcial':'parciales'} · {content.sinMedicion} sin medición</p>}
  {short?.length>0&&<details><summary>Parciales o sin medición · {short.length}</summary>{short.map(x=><div className="pending719" key={x.j}><Identity b={s.items[x.j]} r={s.results[x.j]} meta={false}/><small>{x.state==='parcial'?'Parcial':'Sin medición'} · {x.detail}</small></div>)}</details>}
- {plan&&<p>Plan original · {plan.done} de {plan.total} completados · {plan.minutes} min de ejercicios previstos</p>}
+ {plan&&<p>Plan original · {plan.done} de {plan.total} {content?'terminados':'completados'} · {plan.minutes} min de ejercicios previstos</p>}
  {changes?.length>0&&<p>{changes.join(' · ')}</p>}
  <TimeSummary s={s} recordedOnly/>
  {missing.length>0&&<p>Ejercicios completados sin duración registrada · {missing.length}</p>}
