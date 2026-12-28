@@ -42,6 +42,7 @@ jobs:
       - name: Comprobar
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
+          AIRE_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: npm run -s comprobar -- ${BASE:+--base=$BASE}
       - name: Generar demostraciones
         if: steps.cambios.outputs.codigo == 'si'
@@ -139,6 +140,8 @@ jobs:
           EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           marca='<!-- aire-resumen -->'
+          # El titular cuenta también los recorridos en pantalla.
+          if [ "$PANTALLAS" = failure ] && [ -f informe/resumen.md ]; then sed -i '1s/.*/## Hay algo que corregir antes de fusionar/' informe/resumen.md; fi
           {
             echo "$marca"
             if [ -f informe/resumen.md ]; then cat informe/resumen.md; else echo '## La comprobación no llegó a terminar'; fi
