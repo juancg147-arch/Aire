@@ -6,7 +6,11 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  await (await caches.open(CACHE)).put(PATH,r)
  await self.skipWaiting()
 })()))
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ // Solo sobran copias de inicio anteriores; el diario no se guarda aquí.
+ for(const name of await caches.keys())if(/^aire-.+-shell-\d+$/.test(name)&&name!==CACHE)await caches.delete(name)
+ await self.clients.claim()
+})()))
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url)
  if(req.method!=='GET'||req.mode!=='navigate'||u.origin!==location.origin||!['/','/offline.html'].includes(u.pathname)||u.search)return
