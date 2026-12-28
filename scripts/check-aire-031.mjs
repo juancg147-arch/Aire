@@ -76,6 +76,82 @@ assert.equal(passes,4);assert(!many.some(g=>gens().includes(g)));whole()
 assert.equal(await verifyBackup(await exportRevision(DB,u,start.rev)),print)
 console.log('OK Cuatro intentos abandonados se vacían uno por pasada, sin tocar el historial.')
 
+// Revisión de #79: una tanda que llega tarde no resucita un intento, se haya vaciado ya o no.
+const state=()=>JSON.stringify(['aire_versions','aire_current','aire_refs','aire_payloads','aire_chunks'].map(t=>[t,count(t)]))
+let saves=2
+const save=async()=>{
+ const h=await getHead(DB,u),r=await entityAt(DB,u,h.rev,'session',initial.rows.find(x=>x.kind==='session').key)
+ await executeD1(DB,u,command({uid:u,generation:h.generation,baseRev:h.rev,operationId:'guardar-ficticio-'+String(++saves).padStart(6,'0'),changes:[putChange(await reviseEntity(r,{payload:{...r.payload,takeaway:'guardado '+saves}}),r)]}))
+}
+const variant=async text=>{const x=structuredClone(log);x.sessions[1].takeaway=text;return (await copy(JSON.stringify(x))).snapshot}
+// Prepara y conserva cada paso enviado, para repetirlo más tarde como haría una red lenta.
+const attempt=async(snap,{db:D=DB,uid=u,parts=1}={})=>{
+ const calls=[],rev=(await getHead(D,uid)).rev
+ await assert.rejects(restoreFromDevice({snapshot:snap,rev,send:async(k,b)=>{
+  const data=JSON.parse(JSON.stringify(b));calls.push([k,data])
+  if(k==='activar'||calls.length>parts+1)throw TypeError('corte')
+  return steps.restore[k](D,uid,data)
+ }}),/corte/)
+ return {generation:calls[0][1].generation,begin:calls[0][1],late:calls.at(-1)[1]}
+}
+const jobRow=g=>db.prepare('SELECT progress,state FROM aire_generations WHERE uid=? AND gen=?').get(u,g)
+const gone={status:409},a=await attempt(await variant('tardía'))
+await save()
+let still=state();await assert.rejects(putStep(DB,u,a.late),gone);assert.equal(state(),still,'rechazada antes de la limpieza')
+assert.deepEqual(await sweepAbandoned(DB,u),{generations:1});still=state()
+const record=jobRow(a.generation)
+for(const run of [()=>putStep(DB,u,a.late),()=>putStep(DB,u,{...a.late,offset:0}),()=>finishSteps(DB,u,{generation:a.generation}),()=>beginRestore(DB,u,a.begin)])await assert.rejects(run(),gone)
+assert.equal(state(),still,'rechazada después');assert.deepEqual(jobRow(a.generation),record);whole()
+// La tanda ya había leído la preparación cuando otro guardado y la limpieza se adelantan.
+const during=async(run,meanwhile)=>{let once=true;return run({...DB,batch:async xs=>{if(once){once=false;await meanwhile()}return DB.batch(xs)}})}
+const c=await attempt(await variant('en vuelo'))
+await assert.rejects(during(D=>putStep(D,u,c.late),async()=>{await save();assert.deepEqual(await sweepAbandoned(DB,u),{generations:1});still=state()}),gone)
+assert.equal(state(),still);assert(!gens().includes(c.generation));assert.deepEqual(await sweepAbandoned(DB,u),{generations:0})
+// Y al revés: la limpieza ya la había elegido cuando llega la tanda.
+const e=await attempt(await variant('limpieza en curso'));await save()
+await during(D=>sweepAbandoned(D,u),()=>assert.rejects(putStep(DB,u,e.late),gone));assert(!gens().includes(e.generation));whole()
+console.log('OK Una tanda tardía se rechaza antes, durante y después de la limpieza, sin escribir nada.')
+
+// Cortada nada más empezar: sin versiones, solo con su correspondencia.
+const mapping=g=>db.prepare('SELECT mapping FROM aire_generations WHERE uid=? AND gen=?').get(u,g).mapping,has=(d,who=u)=>db.prepare('SELECT count(*) n FROM aire_payloads WHERE uid=? AND digest=?').get(who,d).n
+const lone=await variant('sin tandas'),empty=await attempt(lone,{parts:0}),map=mapping(empty.generation)
+assert.equal(jobRow(empty.generation).progress,0);assert.equal(has(map),1)
+assert.deepEqual(await sweepAbandoned(DB,u),{generations:0},'sigue siendo recuperable')
+await save();const again=await attempt(lone,{parts:0});assert.equal(mapping(again.generation),map)
+assert.notEqual(again.generation,empty.generation);assert.deepEqual(await sweepAbandoned(DB,u),{generations:0});assert.equal(has(map),1,'la usa un intento vigente')
+await save();assert.deepEqual(await sweepAbandoned(DB,u),{generations:1});assert.equal(has(map),0,'compartida solo por intentos abandonados')
+assert.deepEqual(await sweepAbandoned(DB,u),{generations:0});for(const x of [empty,again])await assert.rejects(putStep(DB,u,{...x.late,offset:0}),gone);whole()
+// La cuenta avanza entre la comprobación y la escritura de «empezar»: no queda ni ficha ni correspondencia.
+const race=await variant('empezar en vuelo'),rev=(await getHead(DB,u)).rev,made=count('aire_generations')
+await assert.rejects(during(D=>restoreFromDevice({snapshot:race,rev,send:(k,b)=>steps.restore[k](D,u,JSON.parse(JSON.stringify(b)))}),async()=>{await save();still=state()}),gone)
+assert.equal(count('aire_generations'),made);assert.equal(state(),still)
+console.log('OK Una preparación sin tandas se vacía cuando nadie más usa su correspondencia.')
+
+// Contenido compartido con el historial, con otro intento vigente y con otra cuenta que tiene el mismo diario.
+const other='otra-ficticia',old=await attempt(await variant('compartida uno'))
+await save()
+// Al empezar se limpia lo abandonado; aquí esa limpieza falla, para que los dos intentos coincidan.
+const failing={...DB,batch:async xs=>{if(xs[0].text.startsWith('DELETE'))throw Error('limpieza fallida');return DB.batch(xs)}}
+const live=await attempt(await variant('compartida uno'),{db:failing});assert.equal(mapping(live.generation),mapping(old.generation));assert(gens().includes(old.generation))
+db.prepare('INSERT INTO diaries(uid,body,rev) VALUES(?,?,8)').run(other,raw)
+await migrateFromDevice({raw,rev:8,send:async(k,b)=>steps.migrate[k](DB,other,JSON.parse(JSON.stringify(b)))})
+const theirs=await attempt(await variant('compartida uno'),{uid:other}),of=who=>JSON.stringify(['aire_versions','aire_current','aire_refs','aire_payloads','aire_generations'].map(t=>db.prepare('SELECT count(*) n FROM '+t+' WHERE uid=?').get(who).n)),before=of(other)
+const print2=await verifyBackup(await exportRevision(DB,other,9)),mine=(await getHead(DB,u)).rev,active=await verifyBackup(await exportRevision(DB,u,mine))
+assert.deepEqual(await sweepAbandoned(DB,u),{generations:1});assert.deepEqual(await sweepAbandoned(DB,u),{generations:0})
+assert(gens().includes(live.generation)&&!gens().includes(old.generation));assert.equal(of(other),before);whole()
+assert.equal(await verifyBackup(await exportRevision(DB,other,9)),print2);assert.equal(await verifyBackup(await exportRevision(DB,u,mine)),active);assert.equal(await verifyBackup(await exportRevision(DB,u,start.rev)),print)
+assert.equal((await sweepAbandoned(DB,other)).generations,0);assert(db.prepare('SELECT 1 FROM aire_versions WHERE uid=? AND gen=?').get(other,theirs.generation))
+// El vigente se reanuda entero después de limpiar el que compartía contenido con él.
+await restoreFromDevice({snapshot:await variant('compartida uno'),rev:mine,send:sender('restore')});whole()
+assert.equal((await getHead(DB,u)).generation,live.generation)
+console.log('OK La limpieza no toca lo que comparten el historial, un intento vigente u otra cuenta.')
+
+// Una respuesta perdida de algo ya activado se sigue contestando igual, también tras guardar más.
+await save()
+assert.equal((await beginRestore(DB,u,live.begin)).state,'sealed');assert.equal((await putStep(DB,u,live.late)).state,'sealed')
+assert.deepEqual(await finishSteps(DB,u,{generation:live.generation}),await getHead(DB,u));assert.deepEqual(await sweepAbandoned(DB,u),{generations:0})
+console.log('OK Los pasos repetidos de una restauración ya activada conservan su respuesta.')
+
 const kept=gens();head=await getHead(DB,u)
 const body=JSON.stringify((await (await import('../app/entities/codec.mjs')).reconstruct(await exportRevision(DB,u,head.rev))))
 await goBack(DB,u,{generation:head.generation,rev:head.rev,body})

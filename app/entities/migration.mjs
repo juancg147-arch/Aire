@@ -2,7 +2,7 @@
 // controlled maintenance process, never from an anonymous browser request.
 import {importV9,reconstruct,copySnapshot,assemble,ENTITY_FORMAT} from './codec.mjs'
 import {canonicalJSON,sha256,CANONICAL_FORMAT,byteLength} from './canonical.mjs'
-import {sql,all,getHead,readRows,writeRows,payloadStatements,content,metaColumns,receipt,reject,ref} from './d1.mjs'
+import {sql,all,getHead,readRows,writeRows,payloadStatements,content,metaColumns,receipt,reject,ref,currentRev} from './d1.mjs'
 import {relationsOf} from './repository.mjs'
 import {assertKept} from './retention.mjs'
 const token=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{16,80}$/.test(v)
@@ -108,8 +108,11 @@ async function prepare(db,u,{generation:g,base,sourceRev,mode,snapshot:s,afterPa
   }
   const writes=await writeRows(db,u,g,base+1,page)
   // An obsolete retry or sealed job fails the entire batch before writing.
-  writes.unshift(sql(db,`UPDATE aire_generations SET progress=CASE WHEN progress=? AND state='preparing' THEN ? ELSE NULL END WHERE uid=? AND gen=?`,start,offset,u,g))
-  await db.batch(writes)
+  writes.unshift(sql(db,`UPDATE aire_generations SET progress=CASE WHEN progress=? AND state='preparing' AND base=${currentRev('aire_generations.uid')} THEN ? ELSE NULL END WHERE uid=? AND gen=?`,start,offset,u,g))
+  try{await db.batch(writes)}catch(e){
+   const now=await sql(db,`SELECT ${currentRev('?')} AS rev`,u,u).first();if(now.rev!==base)reject(409,'La cuenta cambió')
+   throw e
+  }
   if(afterPage)await afterPage(offset)
  }
  j=await job(db,u,g)
