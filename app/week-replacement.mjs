@@ -1,3 +1,4 @@
+import {isMain,isComplement} from './main-reference.mjs'
 import {today} from './model.js'
 import {weekDays} from './agenda.mjs'
 import {weekOptions,weekExercise,proposeWeek,minimumMinutes} from './week.mjs'
@@ -62,7 +63,7 @@ function context(d,w,c,choices,now){
  const current=weekExercise(w,choices,c)
  const family=relatives(choices[c],a).filter(stored)
  const ids=new Set(family.map(x=>x.id))
- const other=gradeValues(a).every(Boolean)?choices[c].filter(x=>x.id!==a.id&&!ids.has(x.id)&&stored(x)&&gradeValues(x).every(Boolean)):[]
+ const other=gradeValues(a).every(Boolean)?choices[c].filter(x=>!(isMain(a)&&isComplement(x))&&x.id!==a.id&&!ids.has(x.id)&&stored(x)&&gradeValues(x).every(Boolean)):[]
  const alert=!!(fatigueWindow(d,now)?.alert||exerciseAlerts(d,now).has(c))
  const options=[...family,...other].flatMap(b=>{
   const independent=!ids.has(b.id)

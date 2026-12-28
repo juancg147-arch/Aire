@@ -1,4 +1,5 @@
 // One catalogue projection. Identity is persistent; configuration and history are snapshots.
+import {MAIN_METHOD,mainFirst} from './main-reference.mjs'
 import {toggleAlso} from './capacities.mjs'
 import {validGrade} from './demand.mjs'
 import {catalog,categories,item,teacher} from './model.js'
@@ -87,7 +88,7 @@ export function catalogueEntries(d){
   if(typeof p.also==='string'){if(p.also)b.also=p.also;else delete b.also}
   const origin=e.base.origin==='variant'||e.base.parentExerciseId?'variant':e.base.own||e.origins.has('personal')||method==='pr'?'personal':sourceFor(e.base)?.exact?'reference':'configuration'
   return {...e,b,method,source,origin,pref:p,tags:source?.unit[5].split(' ')||[]}
- }).sort((a,b)=>(a.b.method+' '+a.b.name+' '+a.b.variant).localeCompare(b.b.method+' '+b.b.name+' '+b.b.variant,'es'))
+ }).sort((a,b)=>mainFirst(a,b)||(a.b.method+' '+a.b.name+' '+a.b.variant).localeCompare(b.b.method+' '+b.b.name+' '+b.b.variant,'es'))
 }
 export function catalogChoices(d,c){
  return catalogueEntries(d).filter(x=>x.b.c===c).map(x=>x.b)
@@ -98,7 +99,7 @@ export function methodsFor(d,entries=catalogueEntries(d)){
   if(!map.has(e.method))map.set(e.method,{id:e.method,author:e.b.method,title:e.method===OTHER_CICHOWICZ?'Otras versiones o edición sin concretar':e.b.method,...(e.method===OTHER_CICHOWICZ?{author:'Cichowicz',summary:'No se asocian a la versión breve de Friedrich ni a VC 1. Si uno de estos ejercicios es de esos documentos, corrígelo en su ficha.'}:{}),entries:[],pref:methodPref(d,e.method)})
   map.get(e.method).entries.push(e)
  }
- return [...map.values()].filter(m=>m.entries.length).sort((a,b)=>a.author.localeCompare(b.author,'es'))
+ return [...map.values()].filter(m=>m.entries.length).sort((a,b)=>Number(b.id===MAIN_METHOD)-Number(a.id===MAIN_METHOD)||a.author.localeCompare(b.author,'es'))
 }
 export function findExercises(entries,{query='',method='',category='',favorite=false,origin='',technicalDemand='',physicalDemand=''}={}){
  const tokens=normalize(query).split(/\s+/).filter(Boolean)
