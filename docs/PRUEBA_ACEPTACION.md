@@ -39,6 +39,3 @@ Anota qué te hizo dudar o pulsar de más, aunque funcione.
 - Cuenta, sincronización, uso sin conexión y MCP.
 - La lectura semanal de varias capacidades: solo existe como demostración (AIRE-010).
 - Las reglas de progresión, pendientes en #21.
-
-## Dependencias
-La rama reúne #32, #25 y #30 sin haber fusionado sus PR. Integrar después de ellos.
