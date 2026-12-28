@@ -23,7 +23,8 @@ Consultadas en la documentación de cada servicio el 28/12/2026.
 | --- | --- | --- | --- |
 | Página privada de Claude | Solo su propietario, con su cuenta de Claude, mientras no la comparta | Nada nuevo. Autorización de Juan | **Propuesta** para revisar pantallas y recorridos |
 | Segundo proyecto en ChatGPT Sites | Privado por defecto; puede limitarse a su propietario | Crearlo desde la cuenta de Juan, con base de datos propia y vacía | No se actualiza solo desde GitHub |
-| Cloudflare con Access | Los correos autorizados | Cuenta propia, tarjeta registrada sin cargo y autorización de Juan | **Propuesta** para el entorno permanente |
+| Cloudflare con clave propia | Quien tenga la clave | Cuenta propia, sin tarjeta | **Elegida por Juan** el 28/12/2026 para el entorno permanente |
+| Cloudflare con Access | Los correos autorizados | Además, una tarjeta registrada, sin cargo | Descartada por ahora. Revisar antes de alojar datos reales |
 | GitHub Pages | Pública aunque el repositorio sea privado, salvo en Enterprise Cloud | — | Descartada |
 | Enviar el archivo | Quien lo reciba | — | Solo ordenador: la vista previa de iOS no ejecuta la aplicación |
 
@@ -44,35 +45,80 @@ Fuentes: [Claude](https://support.claude.com/en/articles/9547008), [ChatGPT Site
 | Guardado en servidor, borradores y conflictos | No | Sí |
 | Uso sin conexión y envío al volver | No | Sí |
 | Consultas MCP | No | Sí, contra la base ficticia; sin conectar ChatGPT |
-| Inicio de sesión de ChatGPT Sites | No | No: lo sustituye Cloudflare Access |
+| Inicio de sesión de ChatGPT Sites | No | No: lo sustituye la clave del entorno |
 
 ## Entorno permanente
 `npm run build && npm run entorno:preparar` reúne en `outputs/entorno` la misma compilación de Aire con una entrada propia (`scripts/entorno/servidor.mjs`). `node scripts/entorno/recorrido.cjs` lo prueba en local con dos dispositivos.
 
 - Proyecto y base de datos se llaman `aire-pruebas`. No comparte nada con la aplicación publicada ni modifica su autenticación.
 - Una sola persona ficticia. Se descarta cualquier identidad que llegue en la petición.
-- Sin acceso configurado responde 503. Configurado, exige la credencial firmada de Cloudflare Access y la verifica en cada petición, también para la demostración.
 - «Reiniciar» recupera los ejemplos para todos los dispositivos. Uno que tuviera el reloj en marcha conserva su borrador y avisa.
 - Se actualiza cuando `main` cambia y sus comprobaciones pasan (`.github/workflows/entorno-pruebas.yml`). Los datos ficticios se mantienen entre versiones.
-- **Apagado** hasta que Juan lo autorice: fusionar no despliega nada.
+- **Apagado** hasta que Juan ponga `AIRE_PRUEBAS_ACTIVO` a `si`: esa es su confirmación.
+
+### Acceso
+- Una clave larga abre el entorno y se recuerda 30 días en cada dispositivo. Se renueva sola al abrir Aire con menos de 15 días por delante.
+- La clave vive en el gestor de contraseñas de Juan y en los secretos de GitHub. Cloudflare solo guarda, como secreto, un valor derivado de ella.
+- La comprobación va antes que cualquier archivo, página o consulta. Sin cerradura configurada, todo responde 503; sin entrar, 401.
+- La sesión está firmada, caduca, solo viaja cifrada y no es accesible para los guiones de la página.
+- La cerradura sube en la misma operación que el contenido: no existe una versión sin ella.
+- Tras cada actualización se hacen 23 intentos desde fuera, incluidas una sesión inventada y una clave equivocada. Si algo se ve o no se puede confirmar, el entorno se cierra solo. Después entra con la clave y comprueba la versión y el diario ficticio.
+- Las direcciones de vista previa están desactivadas. Una sola persona ficticia; se descarta cualquier identidad que llegue en la petición.
+- Las credenciales solo las recibe el último paso, en `main`, nunca un PR.
+
+Límite de esta opción: cualquiera que conozca la dirección ve la pantalla de la clave y podría gastar las peticiones gratuitas del día. No accedería a nada ni causaría gasto. Con datos ficticios es suficiente; con datos reales habría que volver a valorar Access.
 
 ### Puesta en marcha, por Juan
-1. Crear una cuenta en [dash.cloudflare.com](https://dash.cloudflare.com/sign-up). Elegir el plan gratuito.
-2. Abrir *Workers & Pages* una vez y elegir el nombre del subdominio `workers.dev`. Copiar el *Account ID*.
-3. Abrir *Zero Trust*, elegir un nombre de equipo y el plan *Free*. Pide una tarjeta, aunque [indica que no se cobra](https://developers.cloudflare.com/cloudflare-one/setup).
-4. En *Mi perfil → Tokens de API → Crear token → personalizado*: permisos de cuenta *Workers Scripts: Editar*, *D1: Editar* y *Account Settings: Leer*, solo para esa cuenta.
-5. En GitHub, *Settings → Secrets and variables → Actions* del repositorio:
-   - secreto `CLOUDFLARE_API_TOKEN`: el token. No enviarlo por chat ni escribirlo en un issue.
-   - variable `CLOUDFLARE_ACCOUNT_ID`: el identificador de la cuenta.
-   - variable `AIRE_PRUEBAS_ACTIVO`: `si`.
-6. *Actions → Entorno de pruebas → Run workflow*. El entorno queda creado y cerrado.
-7. En Cloudflare, *Workers & Pages → aire-pruebas → Settings → Domains & Routes*: en `workers.dev`, [*Enable Cloudflare Access*](https://developers.cloudflare.com/changelog/post/2025-10-03-one-click-access-for-workers/). En *Manage Cloudflare Access*, dejar solo el correo propio.
-8. Guardar en GitHub las variables `ACCESS_AUD` (el valor *AUD* que muestra Cloudflare) y `ACCESS_TEAM` (`nombre.cloudflareaccess.com`, sin `https://`). Repetir el paso 6.
+Todo es gratuito y sin tarjeta. No elegir *Workers Paid* ni activar *Zero Trust*.
 
-Para apagarlo: `AIRE_PRUEBAS_ACTIVO` a `no`. Para retirarlo: borrar el proyecto y la base `aire-pruebas` en Cloudflare y revocar el token.
+**A. En Cloudflare, una sola visita**
+1. Crear la cuenta en [dash.cloudflare.com](https://dash.cloudflare.com/sign-up), confirmar el correo y activar la verificación en dos pasos.
+2. Abrir *Workers & Pages* y elegir el nombre `workers.dev`. Formará parte del enlace: conviene que no incluya nombre ni apellidos. Copiar también el *Account ID*.
+3. Crear el token: *Mi perfil → Tokens de API → Crear token → Crear token personalizado*. Nombre `aire-pruebas`, limitado a esa cuenta, con dos permisos **de cuenta**: *Workers Scripts: Editar* y *D1: Editar*.
+
+**B. La clave**
+
+Generar una contraseña nueva en el gestor de contraseñas, de al menos 20 caracteres. En la app Contraseñas del iPhone: sitio web `aire-pruebas.NOMBRE.workers.dev`, usuario `aire`. Así la rellenará en todos los dispositivos.
+
+**C. En GitHub, una sola visita**
+
+*Settings → Secrets and variables → Actions*, pestaña *Secrets*:
+
+| Secreto | Valor |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | El token |
+| `CLOUDFLARE_ACCOUNT_ID` | El *Account ID* |
+| `AIRE_CLAVE` | La clave |
+
+No escribirlos en chats, issues ni archivos.
+
+**D. Confirmar**
+
+En la pestaña *Variables*, crear `AIRE_PRUEBAS_ACTIVO` con el valor `si`. Después, *Actions → Entorno de pruebas → Run workflow*. El resumen muestra el enlace, que ya no cambia.
+
+### Cerrar, volver atrás y recuperar
+- **Cerrar enseguida**, también desde el móvil: *Actions → Entorno de pruebas → Run workflow → cerrar*. Poner además `AIRE_PRUEBAS_ACTIVO` a `no` para que no se reabra.
+- **Una versión falla:** revertir su PR; el entorno se actualiza solo. Si falla la propia actualización, sigue la versión anterior.
+- **Datos estropeados:** «Reiniciar». Son ficticios.
+- **Token dudoso:** revocarlo en Cloudflare y crear otro. Nada más depende de él.
+- **Clave dudosa o dispositivo perdido:** cambiar `AIRE_CLAVE` y ejecutar *Run workflow*. Todas las sesiones dejan de valer.
+- **La entrada caduca:** recargar lleva a la pantalla de la clave. Lo pendiente se conserva en el dispositivo; Aire puede pedir recuperarlo en Ajustes y volver a activar el uso sin conexión.
+- **Retirarlo:** borrar en Cloudflare `aire-pruebas` y su base de datos, y revocar el token.
+
+### Consumo
+El plan gratuito se detiene al alcanzar sus topes, no cobra.
+
+| Límite gratuito | Uso previsto |
+| --- | --- |
+| [100.000 peticiones al día](https://developers.cloudflare.com/workers/platform/limits/) | Cientos |
+| [100.000 filas escritas y 5 millones leídas al día](https://developers.cloudflare.com/workers/platform/pricing/) | Cientos |
+| 3 MB comprimidos por versión | 1,8 MB |
+| 10 ms de proceso por petición | **Ajustado.** Medido aparte con el diario ficticio de 183 KB: unos 3 ms al leer y 7 al guardar, en caliente |
+
+Si un guardado supera el límite, falla y Aire conserva el borrador. Un diario grande no cabría: habría que contar con ello al valorar Cloudflare como alojamiento definitivo.
 
 ### Sin comprobar todavía
-El despliegue real, el consumo de CPU por petición en el plan gratuito (10 ms) y los permisos mínimos del token solo pueden confirmarse con la cuenta creada.
+El guion se ha ensayado completo con Cloudflare simulado. Solo la primera ejecución real confirmará los permisos exactos del token y el consumo de proceso.
 
 ## Límites
 No se ha probado en Safari ni en dispositivos reales. GitHub usa WebKit, el motor de Safari, en tamaños de iPhone y iPad.
