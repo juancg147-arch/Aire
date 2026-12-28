@@ -2,7 +2,7 @@
 // controlled maintenance process, never from an anonymous browser request.
 import {importV9,reconstruct,copySnapshot,assemble,ENTITY_FORMAT} from './codec.mjs'
 import {canonicalJSON,sha256,CANONICAL_FORMAT,byteLength} from './canonical.mjs'
-import {sql,all,getHead,readRow,writeRow,payloadStatements,content,metaColumns,receipt,reject,ref} from './d1.mjs'
+import {sql,all,getHead,readRows,writeRows,payloadStatements,content,metaColumns,receipt,reject,ref} from './d1.mjs'
 import {relationsOf} from './repository.mjs'
 const token=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{16,80}$/.test(v)
 const ordered=rows=>rows.slice().sort((a,b)=>ref(a)<ref(b)?-1:ref(a)>ref(b)?1:0)
@@ -28,8 +28,8 @@ export async function* versionPages(db,u,gen,rev){
 async function loadSnapshot(db,u,j,rev,verifyStage=false){
  const rows=[]
  for await(const ms of versionPages(db,u,j.gen,rev)){
-  for(const m of ms){
-   const row=await readRow(db,u,m);rows.push(row)
+  for(const [i,row] of (await readRows(db,u,ms)).entries()){
+   const m=ms[i];rows.push(row)
    if(verifyStage){
     const current=await sql(db,'SELECT '+metaColumns+' FROM aire_current WHERE uid=? AND gen=? AND kind=? AND k=?',u,j.gen,m.kind,m.key).first()
     if(canonicalJSON(current)!==canonicalJSON(m))reject(422,'Índice inconsistente')
@@ -100,13 +100,14 @@ async function prepare(db,u,{generation:g,base,sourceRev,mode,snapshot:s,afterPa
  if(j.state==='sealed')return j
  let offset=j.progress
  while(offset<rows.length){
-  const writes=[],start=offset
+  const page=[],start=offset
   let size=0
-  while(offset<rows.length&&offset-start<12){
+  while(offset<rows.length&&offset-start<40){
    const row=rows[offset],len=byteLength(canonicalJSON(row.payload))
    if(size&&size+len>512*1024)break
-   writes.push(...await writeRow(db,u,g,base+1,row));size+=len;offset++
+   page.push({row});size+=len;offset++
   }
+  const writes=await writeRows(db,u,g,base+1,page)
   // An obsolete retry or sealed job fails the entire batch before writing.
   writes.unshift(sql(db,`UPDATE aire_generations SET progress=CASE WHEN progress=? AND state='preparing' THEN ? ELSE NULL END WHERE uid=? AND gen=?`,start,offset,u,g))
   await db.batch(writes)
