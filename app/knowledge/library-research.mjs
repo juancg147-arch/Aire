@@ -33,6 +33,36 @@ export const libraryResearch = {
   technical:['Precisión de llegada y retorno'], physical:['Amplitud','Zona del registro'],
   conditions:{register:'Según posición y fragmento',articulation:'Ligado',dynamics:null,density:null,pulse:null}
  },
+ molinaFlex76: {
+  guide:['mo','Flexibilidad · ejercicio 1 (PDF 76)','76'], scope:'exercise', kind:'method-material', evidence:'13 §2.1, 17 §4',
+  locatorStatus:'V', anchor:'Flexibilidad, ejercicio 1, PDF 76',
+  context:{edition:'12 rutinas para trompeta · copia de 120 páginas PDF del informe 13',
+   family:'Flexibilidad · grupos breves', limits:'Rutina N. El crédito a Davis de PDF 69 no verifica el origen del ejercicio de PDF 76.'},
+  primary:{facet:'F1',goal:'Comprobar la respuesta y la precisión del enlace al cambiar de posición.'}, secondary:['F2'],
+  technical:['Precisión de las transiciones entre posiciones'], physical:['Amplitud','Longitud de los grupos'],
+  conditions:{register:null,articulation:null,dynamics:null,density:'Grupos breves con cambios de posición.',pulse:'Tempo moderado en la muestra.'},
+  adjustments:['Fragmento y zona del registro','Pulso y pausas, comprobando la duración de cada pasada']
+ },
+ morenoB1: {
+  guide:['bm','Bending · B1 cromático','19'], scope:'exercise', kind:'method-material', evidence:'14 §2.3 y §9.2, 17 §5, 22 §9',
+  locatorStatus:'V', anchor:'Bending · B1 cromático, PDF 19',
+  context:{edition:'El centro tonal · masterclass Isla Verde 2009, copia de 233 páginas PDF',
+   family:'Bending · recorrido cromático (Moreno/Aubier)', limits:'Comprobación de la unidad en el informe. Sin atribución del bending personal ni equivalencia con B2.'},
+  primary:{facet:'B',goal:'Controlar la excursión y recuperar el centro a lo largo del recorrido cromático.'}, secondary:['R2','S'],
+  technical:['Precisión de la desviación y del regreso'], physical:['Amplitud de excursión','Zona y duración del sostén'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Tramo del recorrido cromático y zona del registro','Duración del sostén, repeticiones y pausas']
+ },
+ morenoB2: {
+  guide:['bm','Bending · B2 diatónico','20'], scope:'exercise', kind:'method-material', evidence:'14 §2.3 y §9.2, 17 §5, 22 §9',
+  locatorStatus:'V', anchor:'Bending · B2 diatónico, PDF 20',
+  context:{edition:'El centro tonal · masterclass Isla Verde 2009, copia de 233 páginas PDF',
+   family:'Bending · recorrido diatónico (Moreno/Aubier)', limits:'Comprobación de la unidad en el informe. Sin atribución del bending personal ni equivalencia con B1.'},
+  primary:{facet:'B',goal:'Controlar la excursión y recuperar el centro al cambiar de posición en el recorrido diatónico.'}, secondary:['R2','S'],
+  technical:['Precisión de la desviación y del regreso'], physical:['Amplitud de excursión','Zona y duración del sostén'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Tramo del recorrido diatónico y zona del registro','Duración del sostén, repeticiones y pausas']
+ },
  stampBending: {
   locatorStatus:'V',
   guide:['st','Bending de semitono','21'], scope:'exercise', kind:'method-material', evidence:'14 §2.1, 17 §5, 22 §9',
@@ -100,6 +130,12 @@ export const researchRelations = [
  {from:'sachsBending',to:'stampBending',type:'task-affinity',evidence:'14 §3, 17 §5, 22 §9',
   reason:'Comparten la desviación y el retorno controlado.',
   check:'No son sustitutos indistintos. Comparar excursión, sostén y calidad del retorno en una zona conocida.'},
+ {from:'morenoB1',to:'stampBending',type:'task-affinity',evidence:'17 §5 y §7.1',
+  reason:'Ambos permiten observar la recuperación del centro tras la desviación.',
+  check:'Comparar un tramo, la excursión y el sostén. Stamp aporta una referencia digitada y el recorrido cromático responde a otra configuración.'},
+ {from:'morenoB2',to:'sachsBending',type:'task-affinity',evidence:'17 §5 y §7.1',
+  reason:'Comparten la observación de la desviación y del regreso.',
+  check:'Comparar el tramo diatónico escogido con la sección 15 de Sachs. Revisar la zona, el sostén y la respuesta al volver antes de elegir.'},
  {from:'gekkerClarke',to:'clarkeSecond',type:'documented-adaptation',evidence:'15 §4.1, 22 §7.1',
   reason:'Gekker señala Clarke II como fuente en PDF 4.',
   check:'El vínculo cubre esa adaptación. Elegir fragmento, modo de ataque y pulso para cualquier comparación.'}
