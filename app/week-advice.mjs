@@ -3,6 +3,7 @@ import {fatigueWindow} from './fatigue.mjs'
 // Explanatory evidence is derived on demand. No notes or ratings are copied to plans.
 import {addDays,validDay} from './agenda.mjs'
 import {exerciseId} from './identity.mjs'
+import {isMain,isComplement} from './main-reference.mjs'
 import {verificationFor} from './catalogue.mjs'
 import {resultTimes} from './clock.mjs'
 import {metricValue} from './evolution.mjs'
@@ -50,8 +51,11 @@ export function exerciseAdvice(d,choices,context){
    // An unverified book entry cannot displace the default on reputation alone.
    // Explicit exercise favorites remain eligible, with a visible source warning.
    if(!favorite&&e.origins.size===1&&e.origins.has('history'))continue
-   if(index!==0&&!favorite&&!personal&&source!=='user'&&!(last?.rating>=4)&&!(method&&source==='personal'))continue
-   const score=(favorite?100:0)+(method?25:0)+(personal?20:0)+(source==='user'?30:0)+
+   const main=isMain(e)
+   // Complementario: nunca se propone solo, salvo que se haya marcado como favorito.
+   if(!favorite&&isComplement(e))continue
+   if(index!==0&&!main&&!favorite&&!personal&&source!=='user'&&!(last?.rating>=4)&&!(method&&source==='personal'))continue
+   const score=(main?200:0)+(favorite?100:0)+(method?25:0)+(personal?20:0)+(source==='user'?30:0)+
      (last?.rating>=4?40:0)+(last?.rating!=null&&last.rating<=2?-15:0)
    if(score>high||score===high&&(last?.date||'')>(best?.last?.date||'')){best=facts;high=score}
   }

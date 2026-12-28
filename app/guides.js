@@ -104,10 +104,13 @@ export const external=[
 // One rule decides which Cichowicz document is meant. Numbers are compared as
 // numbers: VC 10 and VC 11 are not VC 1, and an unknown one is never assumed.
 export function cichowiczKind(b){
- const plain=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()
+ const plain=x=>String(x??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()
  const m=plain(b.method),text=plain([b.name,b.ref,b.variant].filter(Boolean).join(' · '))
  if(!['cichowicz','vincent cichowicz','cichowicz / friedrich'].includes(m))return null
- const numbers=[...text.matchAll(/\bvc[\s.\-]*(\d+)(\s*(?:[-–—,/]|y|a|al)\s*\d+)?/g)]
+ // «VC I» y «VC II» son partes de la copia larga, no el Friedrich breve. Cualquier numeración romana,
+ // aunque otro campo diga «VC 1», queda sin ficha hasta confirmar la edición.
+ if(/\bvc[\s.\-]*[ivx]+\b/.test(text))return 'other'
+ const numbers=[...text.matchAll(/\bvc[\s.\-]*(\d+)(\s*(?:[-–—,/]|y|a|al)\s*(?:\d+|[ivx]+\b))?/g)]
  if(numbers.length)return numbers.every(x=>+x[1]===1&&!x[2])?'vc':'other'
  // «Corto → largo → corto» is how to play the short sheet, not another document.
  const document=plain([b.name,b.ref].filter(Boolean).join(' · '))
