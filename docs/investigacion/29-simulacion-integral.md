@@ -1,6 +1,10 @@
 # Aire 29 — Simulación integral del sistema de entrenamiento
 
-28/12/2026 · #33 · main `4be1f86cf5565cb9cc309fd42945a88109465aa4`. Simulación de mesa sintética, no diario de Juan ni ensayo de eficacia. Usa el diseño de 25–28, las pruebas B23/V24 y la auditoría #85. No ejecutar aplicación, enviar propuestas ni activar reglas. A diferencia de 23 (100 días de datos y casos adversariales), aquí se prueba el circuito completo de plan → experiencia → observación → interpretación → elección → siguiente plan; incluye cómo seguir si las decisiones siguen pendientes.
+28/12/2026 · #33 · main `4be1f86cf5565cb9cc309fd42945a88109465aa4`. Simulación de mesa sintética, no diario de Juan ni ensayo de eficacia. Usa el diseño de 25–28, las pruebas B23/V24 y la auditoría #85. No ejecutar aplicación, enviar propuestas ni activar reglas. A diferencia de 23 (100 días de datos y casos adversariales), aquí se prueba el circuito completo de plan → experiencia → observación → interpretación → elección → siguiente plan; incluye cómo seguir si la dirección confirmada aún no está implementada.
+
+**Precedencia (revisión 28/12):** [PR #91](https://github.com/juancg147-arch/Aire/pull/91), P1.1–P4.10, consolida las 33 decisiones confirmadas por Juan; #21/#29 tienen resuelta la dirección, aunque siguen abiertos para concreción técnica. El documento #91 aún es un PR, no una regla activa ni autorización de código, esquema, migración, tratamiento de datos reales o publicación. Las propuestas anteriores se subordinan a estas decisiones; no se repiten cuestionarios.
+
+**Estado técnico al cierre de esta revisión (main 4be1f86):** #76 en 30887e0 y #84 en cba06b7, ambos abiertos, correcciones verificadas en pruebas focales independientes y recomendados para integración tras autorización; no integrados. #76 separa completo/parcial por nota o vuelta, «Solo tiempo» con origen y «Sin medición»; 0 declarado es dato, descartados/omitidos aparte. #84 separa procedencia de tempos trabajados, satisfactorio y tempo único no-comparable; ceros medidos y modalidades según timeSources, sin cambiar criterio legado. Verificar diff compartido clock.mjs al integrar. #79 en d8addb2 corrige por registro atómico la carrera residual de preparaciones (11 grupos y 48 comprobaciones relacionadas comunicadas por Claude); falta revisión independiente de esa punta, sin Cloudflare real ni migración. #98 es issue de preparación T30-03: plan breve ahora; código de hechos compartidos sólo tras integrar #76/#84 y autorización concreta, sin alterar complete, métricas o reglas. No es un PR ni duplica biblioteca #89.
 
 ## 1. Fixture longitudinal de tres meses
 
@@ -57,7 +61,7 @@ No hay puntuación de progreso global. E01/E03/E23 son consolidación L96 (8/10)
 
 ## 2. Simulación de decisiones por semana
 
-| W | Pantalla/acción al empezar | Hechos → interpretación (si #21 aprobado) | Propuesta y decisión ficticia de Juan / resultado siguiente |
+| W | Pantalla/acción al empezar | Hechos → interpretación según #91 (simulación, no implementada) | Propuesta y decisión ficticia de Juan / resultado siguiente |
 |---|---|---|---|
 | 01 | Inicio, base RF elegida, énfasis L/A; cuatro oportunidades | E01/E02: referencia, no nivel global | mantener y volver; no aumentar por completo |
 | 02 | clase/ensayo en agenda, ajustar 265→240 | E03 condición conocida; clase no suma al ledger | reducir alcance de una oportunidad, resuelta parcial; no deuda 25 |
@@ -72,7 +76,7 @@ No hay puntuación de progreso global. E01/E03/E23 son consolidación L96 (8/10)
 | 11 | desde Biblioteca alternativa Colin contextual a Molina, fuente confirmada en fixture | E19 en material diferente; E20 respuesta inmediata L | aceptar un ensayo manual de tránsito, preservar Molina y original; no concluir Colin superior por una sesión |
 | 12 | Evolución, revisar alcance y propuesta; E23 llega tarde | E21 retorno separado, E22 diferente subdivisión, E23 conciliado | si propuesta emitida antes de E23, revalidar revisión; mantener conclusiones descriptivas; siguiente horizonte decidido por Juan |
 
-Si #21 sigue sin aprobar, en todas esas filas se pueden mostrar tempos, recuentos, contexto y limitaciones literalmente y adaptar agenda cuando exista autorización, pero no enseñar clasificaciones nuevas de progreso como métricas reales ni activar recomendaciones del motor. Si #76 no está resuelto, E12 sólo cierre y hechos disponibles, sin nuevo indicador de cobertura. #84 no validado: mostrar fuente conocida literal y no confiar en procedencia agregada. Si #62 no autorizado, fixture aislado; consulta de historial real limitada y marcada. #79 no se prueba en datos reales.
+La dirección de #21/#29 está confirmada por #91; las interpretaciones de la tabla son el comportamiento deseado, no métricas ya activas. Hasta autorizar e implementar semántica, mostrar hechos literales y adaptar agenda dentro del alcance autorizado. Hasta integrar #76, E12 sólo cierre y hechos disponibles; tras integración sólo resumen con alcance por nota/vuelta o solo tiempo, sin inferir calidad. #84 focalmente revisado, no integrado; hasta entonces fuente conocida literal, no confiar en agregado. #98 prepara lectura compartida. #62 no autorizado: fixture aislado, no migración ni consulta de diario real por este informe; #79 no se prueba en datos reales.
 
 ## 3. Escenarios adversariales integrados (adicionales a 23)
 
@@ -87,9 +91,11 @@ Si #21 sigue sin aprobar, en todas esas filas se pueden mostrar tempos, recuento
 | S29-07 | Tras propuesta de recorte se cambia selección y disponibilidad | vista recalculada; si no cabe, advertir; revisión/recibo antes de aplicar |
 | S29-08 | E23 aparece tras consulta de W12; antes agenda 190, I75 (otros iguales) | después R230/I115, diferencia 40; cierre de oportunidad pendiente se concilia, sin inventar retorno antes de dato |
 | S29-09 | consulta de 96 y112 con agregado no comparable, goodBpm explícito, pausa 0 | procedencia por valor, no ausente global; #84 caso focal |
-| S29-10 | feedback no autorizado o propuesta 84 realizada 74 | sin nueva memoria; evaluar 74, no atribuir a 84 |
-| S29-11 | ejercicio con etiqueta secundaria, 8 +4 min primarios | 12 min una sola vez; ni cumplimiento ni categoría derivada |
+| S29-10 | memoria aprobada en dirección P4.3 pero persistencia no autorizada, propuesta 84 modificada y realizada 74; rechazo por agenda | conservar decisión cuando exista canal autorizado; sin campos nuevos hasta autorización; evaluar 74, no atribuir a 84 ni al rechazo una preferencia global |
+| S29-11 | ejercicio primario flexibilidad 8 min con secundaria registro, otro registro primario 4 min; A sólo etiqueta, B observa ataque controlado en altura/condición pertinente con criterio y fuente explícitos | 12 min instrumentales totales (8 flexibilidad,4 registro), misma ocurrencia/serie; A oportunidad, B evidencia que puede contribuir a objetivo de criterio P3.3; no duplicar intento/tiempo ni acreditar por etiqueta. Cálculo de crédito pendiente de autorización, objetivo temporal conserva 4 min primarios |
 | S29-12 | usuario en móvil empieza/reanuda, consulta Biblioteca offline y vuelve, no valora | referencia/estado/temporizador conservados; cierre rápido; no falso guardado |
+
+**Variantes de aceptación sin ampliar el ledger:** en W05, si una indicación del profesor pertinente y documentada orienta el ataque, priorizarla sobre una sugerencia genérica y comprobar después; sin indicación conocida no inventarla. Si existen varias mejoras pertinentes, ordenar y agrupar, sin máximo artificial. E09/E10/E16 no prueban causalidad. En W09, ofrecer paso elegido/configurable por ejercicio y eje, o mantener; no aplicar incremento fijo nuevo ni alterar regla legada. Estas variantes son alternativas de escenario, no nuevas filas/recuentos.
 
 ## 4. Qué falla si el diseño se implementa ingenuamente
 
@@ -103,4 +109,4 @@ Si #21 sigue sin aprobar, en todas esas filas se pueden mostrar tempos, recuento
 
 ## 5. Comprobación y límites
 
-Validar sumas y recuentos contra tablas (script de comprobación documental local, no suite app). Los casos de 23/24 siguen siendo el oráculo anterior y no se reemplazan por esta muestra. No simular biomecánica, recuperación fisiológica, probabilidad de mejora ni meses reales de Juan. El diseño no demuestra que una intervención sea causalmente eficaz. Para validar producto usar fixtures y luego, con consentimiento, recorrido físico y uso habitual, sin pruebas añadidas de máximos. La cuenta principal decide #21/#29, alcance de ciclo y feedback; Claude/Codex revisan su código por separado.
+Validar sumas y recuentos contra tablas (script de comprobación documental local, no suite app). Los casos de 23/24 siguen siendo el oráculo anterior y no se reemplazan por esta muestra. No simular biomecánica, recuperación fisiológica, probabilidad de mejora ni meses reales de Juan. El diseño no demuestra que una intervención sea causalmente eficaz. Para validar producto usar fixtures y luego, con consentimiento, recorrido físico y uso habitual, sin pruebas añadidas de máximos. La cuenta principal concreta alcance técnico #21/#29 conforme a #91 (no repite decisiones), ciclo operativo, transición de reglas y persistencia/feedback; Claude/Codex revisan su código por separado.
