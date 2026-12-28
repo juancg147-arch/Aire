@@ -1,6 +1,6 @@
 # Primeras tareas para arrancar Aire
 
-La asignación vigente figura en [la hoja de ruta](ROADMAP.md#situación-de-la-fase-1) y GitHub Issues. Se conservan abajo los objetivos originales del piloto. La numeración inicial de automatización quedó sustituida al asignar AIRE-002 a seguridad.
+La asignación vigente figura en [la hoja de ruta](ROADMAP.md#situación-actual) y GitHub Issues. Se conservan abajo los objetivos originales del piloto. La numeración inicial de automatización quedó sustituida al asignar AIRE-002 a seguridad.
 
 ## AIRE-001 · Organización y consolidación del repositorio
 
