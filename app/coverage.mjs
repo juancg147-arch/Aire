@@ -7,27 +7,34 @@ import {resultTimes,timeSources} from './clock.mjs'
 export const contentText={completo:'Completo',parcial:'Parcial','solo-tiempo':'Solo tiempo','sin-medicion':'Sin medición'}
 const clock=s=>Math.floor(Math.round(s)/60)+':'+String(Math.round(s)%60).padStart(2,'0')
 const many=(n,one,more)=>n?' · '+n+' '+(n===1?one:more):''
-const observed=(done,total,unit,out)=>({state:done>=total?'completo':'parcial',detail:done+' de '+total+' '+unit+out})
-export function exerciseContent(b,r){
- let omitted=''
+// Los mismos datos sin texto, para quien los consulte sin pantalla. `null` es «no consta», nunca cero.
+export function contentCounts(b,r){
+ let omitted=null
+ const observed=(unit,done,total,discarded)=>({state:done>=total?'completo':'parcial',unit,done,total,discarded,omitted})
  if(long(b)){
   // Hecha si algún intento no descartado llegó a la duración prevista. Los descartados se conservan y se indican aparte.
   const reached=(x,a)=>+a.actualOn>=x.on,valid=a=>!['Descartada','Omitida'].includes(a.mark)
   const notes=noteRoute(b,r).map(x=>{const all=allAttempts(x),done=all.some(a=>reached(x,a)&&valid(a))
    return {sounded:all.some(a=>+a.actualOn>0),done,discarded:!done&&all.some(a=>reached(x,a)&&a.mark==='Descartada'),omitted:!done&&x.mark==='Omitida'}})
   const count=k=>notes.filter(x=>x[k]).length
-  omitted=many(count('omitted'),'omitida','omitidas')
-  if(count('sounded'))return observed(count('done'),notes.length,'notas con la duración prevista',many(count('discarded'),'solo en intentos descartados','solo en intentos descartados')+omitted)
+  omitted=count('omitted')
+  if(count('sounded'))return observed('notas',count('done'),notes.length,count('discarded'))
  }else if(r.roundAttempts?.length){
   const count=+(r.q?.count??setup(b).count),rounds=f=>new Set(r.roundAttempts.filter(a=>a.round<=count&&+a.on>=+a.plannedOn&&f(a)).map(a=>a.round))
   const done=rounds(a=>a.mark!=='discarded'),discarded=[...rounds(a=>a.mark==='discarded')].filter(x=>!done.has(x)).length
-  return observed(done.size,count,'vueltas tocadas',many(discarded,'solo en intentos descartados','solo en intentos descartados'))
+  return observed('vueltas',done.size,count,discarded)
  }
- // Sin detalle por nota o vuelta: se muestra el tiempo que consta y de dónde sale, sin afirmar qué contenido se hizo.
+ // Sin detalle por nota o vuelta solo consta el tiempo, sin afirmar qué contenido se hizo.
+ return {state:timeSources(r).total==='ausente'?'sin-medicion':'solo-tiempo',unit:null,done:null,total:null,discarded:null,omitted}
+}
+const unitText={notas:'notas con la duración prevista',vueltas:'vueltas tocadas'}
+export function exerciseContent(b,r){
+ const {state,unit,done,total,discarded,omitted}=contentCounts(b,r),skipped=many(omitted,'omitida','omitidas')
+ if(unit)return {state,detail:done+' de '+total+' '+unitText[unit]+many(discarded,'solo en intentos descartados','solo en intentos descartados')+skipped}
+ if(state==='sin-medicion')return {state,detail:'Sin duración registrada'+skipped}
  const from=timeSources(r),t=resultTimes(r),planned=(+b.min||0)*60
- if(from.total==='ausente')return {state:'sin-medicion',detail:'Sin duración registrada'+omitted}
- return {state:'solo-tiempo',detail:clock(t.total)+(planned?' de '+clock(planned)+' previstos':' · sin duración prevista')+' · '+{medido:'reloj',declarado:'escrito a mano',mixto:'reloj y escrito a mano'}[from.total]
-  +(from.play!=='ausente'&&!t.play&&t.total>0?' · sin ejecución registrada':'')+omitted}
+ return {state,detail:clock(t.total)+(planned?' de '+clock(planned)+' previstos':' · sin duración prevista')+' · '+{medido:'reloj',declarado:'escrito a mano',mixto:'reloj y escrito a mano'}[from.total]
+  +(from.play!=='ausente'&&!t.play&&t.total>0?' · sin ejecución registrada':'')+skipped}
 }
 // Solo sesiones terminadas con esta distinción: las anteriores se muestran como estaban.
 export function sessionContent(s){
