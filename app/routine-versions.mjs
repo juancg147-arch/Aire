@@ -12,7 +12,7 @@ import {checkExercise} from './routine-draft.mjs'
 const stale='La sesión, la fecha o la rutina han cambiado. Cierra la comparación y vuelve a abrirla.'
 const check=(ok,message=stale)=>{if(!ok)throw Error(message)}
 const fields={
- practice:'Práctica', min:'Duración',bpm:'Tempo',reg:'Registro',sub:'Subdivisión',articulation:'Articulación',
+ practice:'Práctica',aim:'Objetivo', min:'Duración',bpm:'Tempo',reg:'Registro',sub:'Subdivisión',articulation:'Articulación',
  dynamic:'Dinámica',attempt:'Repeticiones',play:'Ejecución',rest:'Descanso',noteRoute:'Recorrido de notas',
  priority:'Prioridad',cue:'Indicación',tempo:'Registrar tempo',countdownSeconds:'Cuenta atrás',
  autoRest:'Descanso automático',autoNext:'Avance automático',openClock:'Cronómetro ascendente'

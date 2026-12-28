@@ -1,6 +1,9 @@
 // @ts-nocheck
 'use client'
 import {studyTrace} from './week-trace.mjs'
+import {LearningFields} from './LearningFields'
+import {followUps} from './learning.mjs'
+import {dateText} from './agenda.mjs'
 import {ResultSeries} from './ResultSeries'
 import {saveResult,nextStep,completeResult} from './quick-result.mjs'
 import {technicalLabel} from './week-technical.mjs'
@@ -62,6 +65,7 @@ export function ResultPanel({s,index,fields,close,save}){
  <details><summary>Tiempo y parámetros</summary>{fields(r,'last sub reg keys min play rest before after',update)}
  </details>
  <ResultSeries r={r} fields={fields} update={update}/>
+ <LearningFields b={b} r={r} update={update}/>
  {error&&<p role="alert">{error}</p>}
  <div className="next725"><small>{step.index<0?'Después':'A continuación'}</small><b>{step.index<0?'Resumen de la sesión':step.rest?'Descanso · '+periods(s)[2*b.group+1]+' min':exerciseIdentity(s.items[step.index]).title}</b></div>
  <button className="dark wide" onClick={()=>submit(true)}><CheckCircle2 size={19}/>{r.done?'Guardar y continuar':'Completar ejercicio'}</button>
@@ -97,7 +101,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  s.flexClock=true
  const [lastEdit,remember]=useState(null)
  const [noteView,NV]=useState(0),[mode,V]=useState(0),[addGroup,AG]=useState(null),[modal,M]=useState(()=>active&&!active.timer.at&&active.results.every(x=>x.done)?'end':''),[now,N]=useState(Date.now())
- const ownSound=useRef(null),audio=studySound||ownSound,last=useRef(''),j=s.focus,b=s.items[j],r=s.results[j],list=useMemo(()=>logs(d.sessions),[d])
+ const ownSound=useRef(null),audio=studySound||ownSound,last=useRef(''),j=s.focus,b=s.items[j],r=s.results[j],list=useMemo(()=>logs(d.sessions),[d]),checks=useMemo(()=>b?followUps(d,today(),exKey(b)).filter(x=>x.status==='due'&&(x.row.b.practice||'')===(b.practice||'')):[],[d,b])
  const spans=periods(s),v=b?frame(s,Math.max(now,s.timer.at)):null,t=v?.t,q=v?.q,paused=v?.pause
  const series=!paused&&q?.enabled,route=b&&long(b)?v.route||noteRoute(b,r):null,seq=route?.map(x=>x.note),note=seq?.[Math.min(q.i,q.count-1)],done=s.results.filter(x=>x.done).length
  const live=!!t?.at,info=b&&sourceFor(displayExercise(d,b))?.unit,close=()=>M('')
@@ -273,8 +277,10 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  <div className="row"><small className="method82">{paused?'Recuperación':presentation.method}</small>{!paused&&<button aria-label="Editar ejercicio o sustituir" onClick={()=>open('edit')}><ArrowLeftRight size={17}/>Cambiar</button>}</div>
  <h2>{paused?'Descanso completo':title}</h2><p className="reference82">{paused?'El tiempo de estudio está en pausa.':(route&&presentation.originalReference?'Referencia: '+presentation.originalReference:presentation.reference)||'Referencia no indicada'}</p>{!paused&&<small className="tech82">{route?presentation.variant:categories[b.c]}</small>}
  {weeklyLabel&&<small className="trace741">{weeklyLabel}</small>}
+ {!paused&&b.aim&&<p className="aim746"><b>Objetivo</b> · {b.aim}</p>}
+ {!paused&&checks.length>0&&<p className="aim746">Comprueba si se mantiene lo del {dateText(checks.at(-1).row.date,{day:'numeric',month:'short'})}</p>}
  {!paused&&!route&&params}
- {!paused&&!route&&<div className="doNow82"><b>Qué vas a tocar</b>{viewParams.technique&&<span className="w74task">{viewParams.technique}</span>}<span>{b.variant||steps[0]||b.cue||presentation.detail||(info?'Orientación heredada: '+info[4]:presentation.title)}</span></div>}
+ {!paused&&!route&&<div className="doNow82"><b>{b.practice?'Qué vas a hacer':'Qué vas a tocar'}</b>{viewParams.technique&&<span className="w74task">{viewParams.technique}</span>}<span>{b.variant||steps[0]||b.cue||presentation.detail||(info?'Orientación heredada: '+info[4]:presentation.title)}</span></div>}
  {series&&route&&<div className="longNote81"><div className="row noteTop81"><div><h3>{q.i>=q.count?'Recorrido terminado':note}</h3><span>Nota {Math.min(q.count,q.i+1)} de {q.count}</span></div><button onClick={()=>open('notes')} aria-label="Editar recorrido">Recorrido</button></div>
  {noteView===0?<Score entry={route[Math.min(q.i,route.length-1)]} bpm={b.bpm}/>:<div className="routePicker81 continuous81">{route.map((a,i)=><button key={a.id} aria-label={'Ir a nota '+(i+1)+' '+a.note} className={i===q.i?'chosen':''} onClick={()=>{stop();restartRound(r.q,i);commit()}}><small>{i+1}</small><Score entry={a} bpm={b.bpm}/><span>{a.mark||((a.actualOn||a.actualOff)?'Registrada':'Pendiente')}</span></button>)}</div>}
  <Dynamics entry={route[Math.min(q.i,route.length-1)]} progress={v.countdown?0:q.resting||q.i>=q.count?1:q.sec/route[Math.min(q.i,route.length-1)].on} anchor={live&&!v.countdown&&!q.resting&&q.i<q.count?s.timer.at+Math.max(0,Math.floor((now-s.timer.at)/1000))*1000:0} animate={!d.noDynamics}/>

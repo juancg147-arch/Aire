@@ -1,7 +1,8 @@
+import {learned} from './clock.mjs'
 import {parts,reschedule} from './blocks.mjs'
 import {freeze,clone,jump} from './engine.mjs'
 export function hasWork(r){
- return !!(r.done||r.elapsed||r.timedPlay||r.timedRest||r.timedOther||r.roundAttempts?.length||r.rating||r.bpm||r.note||r.min||r.play||r.rest||r.attempt||r.marks||r.noteRoute||r.sets?.length)
+ return !!(r.done||r.elapsed||r.timedPlay||r.timedRest||r.timedOther||r.roundAttempts?.length||r.rating||r.bpm||r.note||r.min||r.play||r.rest||r.attempt||r.marks||r.noteRoute||r.sets?.length||learned.some(k=>r[k]))
 }
 export function preservePlan(s){
  s.prescription??=clone(s.items)
