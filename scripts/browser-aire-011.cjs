@@ -7,7 +7,9 @@ const frame='<!doctype html><meta name="viewport" content="width=device-width"><
 const sizes=[['iPhone',devices['iPhone 13']],['iPhone pequeño',devices['iPhone SE']],['iPad',devices['iPad (gen 7)']],['iPad horizontal',devices['iPad (gen 7) landscape']],['Ordenador',{viewport:{width:1280,height:850}}]]
 async function journey(browser,origin,[name,device]){
  const {defaultBrowserType,...options}=device,context=await browser.newContext(options),page=await context.newPage(),errors=[],calls=[]
- page.setDefaultTimeout(5000);page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))calls.push(new URL(r.url()).pathname)})
+ page.setDefaultTimeout(5000);
+ // WebKit anota como error que el marco bloquea confirm y alert: es justo lo que la prueba sustituye.
+ page.on('pageerror',e=>{if(!/^Use of window\.(confirm|alert) is not allowed in a sandboxed frame/.test(e.message))errors.push(e.message)});page.on('request',r=>{if(!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))calls.push(new URL(r.url()).pathname)})
  page.on('dialog',x=>errors.push('cuadro nativo: '+x.message()))
  // Sustituto del permiso de descargas de la página: guarda lo recibido para comprobarlo.
  await context.addInitScript(()=>{window.copias=[];window.claude={use:async n=>n==='downloads'?{save:async x=>{window.copias.push({name:x.filename,text:await x.data.text()});return {status:'saved'}}}:null}})
@@ -44,7 +46,9 @@ async function journey(browser,origin,[name,device]){
 }
 ;(async()=>{
  const server=http.createServer((r,s)=>{s.setHeader('Content-Type','text/html; charset=utf-8');r.url==='/'?s.end(frame):r.url==='/aire'?s.end(html):(s.statusCode=404,s.end())})
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await engines[process.env.AIRE_NAVEGADOR||'chromium'].launch()
- await Promise.all(sizes.map(x=>journey(browser,'http://127.0.0.1:'+server.address().port+'/',x)))
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const engine=process.env.AIRE_NAVEGADOR||'chromium',browser=await engines[engine].launch()
+ const go=x=>journey(browser,'http://127.0.0.1:'+server.address().port+'/',x)
+ // WebKit, de uno en uno: varias ventanas a la vez en un equipo pequeño tardan hasta diez veces más en abrir.
+ if(engine==='webkit')for(const x of sizes)await go(x);else await Promise.all(sizes.map(go))
  await browser.close();server.close()
 })()

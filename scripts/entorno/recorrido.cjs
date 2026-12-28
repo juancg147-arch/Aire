@@ -3,6 +3,8 @@
 const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),{spawn,spawnSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path')
 const root=path.resolve(__dirname,'../..'),dir=path.join(root,'outputs/entorno'),wrangler=path.join(root,'node_modules/wrangler/bin/wrangler.js'),engine=process.env.AIRE_NAVEGADOR||'chromium',shots=process.argv[2]
 const data=fs.mkdtempSync(path.join(os.tmpdir(),'aire-pruebas-')),port=8900+Math.floor(Math.random()*90),origin='http://localhost:'+port,env={...process.env,CI:'1',WRANGLER_SEND_METRICS:'false'}
+// Así nombra WebKit una petición propia interrumpida al recargar la página.
+const cancelled=/localhost:\d+\/api\/\S+ due to access control checks\.$/
 const start=(...vars)=>{const p=spawn(process.execPath,[wrangler,'dev','--config','wrangler.json','--local','--persist-to',data,'--ip','127.0.0.1','--port',String(port),'--inspector-port','0',...vars],{cwd:dir,env,stdio:['ignore','pipe','pipe']});p.log='';for(const s of [p.stdout,p.stderr])s.on('data',x=>p.log+=x);return p}
 const stop=p=>new Promise(r=>{p.on('close',r);p.kill('SIGTERM')})
 const ready=async()=>{for(let i=0;i<60;i++){try{return await fetch(origin+'/prueba/version')}catch{await new Promise(r=>setTimeout(r,500))}}throw Error('El servidor no arranca')}
@@ -19,7 +21,7 @@ async function main(){
   const log=async()=>(await (await fetch(origin+'/api/log',{headers:{'oai-authenticated-user-id':'otra-persona'}})).json())
   assert.equal((await fetch(origin+'/')).status,200);const first=await log();assert.equal(first.uid,'persona-ficticia','no se acepta una identidad de fuera');assert(first.log.sessions.length)
   browser=await engines[engine].launch();const errors=[]
-  const open=async name=>{const {defaultBrowserType,...options}=devices[name],context=await browser.newContext(options),p=await context.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',x=>x.accept());await p.goto(origin);await p.getByText(version.text).waitFor();await p.getByText('Al día').first().waitFor();return {context,p,tab:x=>p.locator('nav').getByRole('button',{name:x}).first().click(),button:x=>p.getByRole('button',{name:x}).first(),shot:n=>shots&&p.screenshot({path:path.join(shots,'entorno-'+n+'.png')})}}
+  const open=async name=>{const {defaultBrowserType,...options}=devices[name],context=await browser.newContext(options),p=await context.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>{if(!cancelled.test(e.message))errors.push(e.message)});p.on('dialog',x=>x.accept());await p.goto(origin);await p.getByText(version.text).waitFor();await p.getByText('Al día').first().waitFor();return {context,p,tab:x=>p.locator('nav').getByRole('button',{name:x}).first().click(),button:x=>p.getByRole('button',{name:x}).first(),shot:n=>shots&&p.screenshot({path:path.join(shots,'entorno-'+n+'.png')})}}
   const phone=await open('iPhone 13'),tablet=await open('iPad (gen 7)');await phone.shot('iphone')
   const saved=async(rev,what)=>{for(let i=0;i<40;i++){const x=await log();if(x.rev>rev)return x;await new Promise(r=>setTimeout(r,250))}throw Error('No se guardó: '+what)}
   // El iPhone empieza la sesión; el iPad la encuentra al abrir de nuevo.

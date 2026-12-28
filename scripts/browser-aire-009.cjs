@@ -41,4 +41,5 @@ async function journey(browser,[name,device]){
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,30).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
  await context.close()
 }
-(async()=>{const browser=await engines[process.env.AIRE_NAVEGADOR||'chromium'].launch();await Promise.all(sizes.map(x=>journey(browser,x)));await browser.close()})()
+// WebKit, de uno en uno: varias ventanas a la vez en un equipo pequeño tardan hasta diez veces más en abrir.
+(async()=>{const engine=process.env.AIRE_NAVEGADOR||'chromium',browser=await engines[engine].launch();if(engine==='webkit')for(const x of sizes)await journey(browser,x);else await Promise.all(sizes.map(x=>journey(browser,x)));await browser.close()})()
