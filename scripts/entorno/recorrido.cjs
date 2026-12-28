@@ -80,6 +80,25 @@ async function main(){
    await phone.context.setOffline(false);assert((await saved(before.rev,'lo hecho sin red')).log.sessions.some(s=>!s.done))
    console.log('OK Lo estudiado sin conexión llega a la cuenta al volver la red')
   }
+  // Empezar en el iPhone, cerrar, seguir en el iPad y volver al iPhone, sin recargar ni pulsar nada para sincronizar.
+  await phone.p.reload();await phone.p.getByText(version.text).waitFor();await phone.p.getByText('Estudio en curso').or(phone.p.getByText('Al día')).first().waitFor();await phone.p.waitForTimeout(1500)
+  await restart(phone);await restart(tablet);await phone.p.reload();await phone.p.getByText('Al día').first().waitFor()
+  const hide=(x,on)=>x.p.evaluate(on=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>on});document.dispatchEvent(new Event('visibilitychange'))},on)
+  let sends=0;phone.p.on('request',x=>{if(x.method()==='POST'&&x.url().endsWith('/api/log'))sends++})
+  const at=(await log()).rev;await phone.button(/^Empezar ahora/).click();const began=await saved(at,'inicio');await phone.p.waitForTimeout(12500);assert.equal(sends,1,'el reloj no envía el diario cada 10 segundos')
+  const t0=Date.now();await hide(phone,true);const closed=await saved(began.rev,'pausa al cerrar');assert(Date.now()-t0<2000);const mine=closed.log.sessions.find(s=>!s.done);assert.equal(mine.timer.at,0,'queda en pausa');assert(mine.elapsed>=12||JSON.stringify(mine)!==JSON.stringify(began.log.sessions.find(s=>!s.done)))
+  await hide(tablet,true);await hide(tablet,false);await tablet.p.getByText('Estudio en curso').waitFor();await tablet.button(/^(Continuar|Reanudar)/).click();const again=await saved(closed.rev,'continuar en el iPad');await tablet.p.waitForTimeout(2500);await hide(tablet,true);const second=await saved(again.rev,'pausa en el iPad')
+  await hide(phone,false);await phone.p.getByText('Al día').first().waitFor({state:'attached'});await phone.p.waitForTimeout(700);assert.equal((await log()).rev,second.rev,'mirar no guarda nada');assert.equal(await phone.p.getByText('Hay cambios de otro dispositivo').count(),0)
+  await phone.button(/^Seguir/).click();const third=await saved(second.rev,'seguir en el iPhone');assert.equal(third.log.sessions.filter(s=>!s.done).length,1);await phone.shot('vuelta')
+  // Cierre brusco sin haber activado el uso sin conexión: el reloj no se pierde ni pide revisión.
+  await phone.p.route('**/api/log',x=>x.request().method()==='POST'?x.abort():x.continue());await phone.p.waitForTimeout(10500);await phone.p.unroute('**/api/log');await phone.p.reload();await phone.p.getByText('Estudio en curso').waitFor();const rescued=await saved(third.rev,'lo pendiente tras el cierre')
+  assert.equal(rescued.log.sessions.filter(s=>!s.done).length,1);assert.equal(await phone.p.getByText('Borradores pendientes').count(),0)
+  await phone.p.reload();await phone.p.getByText('Al día').first().waitFor();assert.equal(await phone.p.getByText('Borradores pendientes').count(),0,'no reaparece')
+  // El iPad termina con la sesión mientras el iPhone la tenía abierta: el iPhone vuelve a Inicio.
+  const last=(await log()).rev;await phone.button(/^(Continuar|Reanudar)/).click();const resumed=await saved(last,'reanudar');await phone.p.waitForTimeout(1500);await hide(phone,true);await saved(resumed.rev,'pausa')
+  await tablet.p.reload();await tablet.p.getByText(version.text).waitFor();await tablet.p.getByText('Estudio en curso').waitFor();await restart(tablet);const over=(await log()).rev;await hide(phone,false)
+  await phone.p.getByRole('heading',{name:'Inicio',level:1}).waitFor();assert.equal(await phone.p.getByText('Estudio en curso').count(),0);await phone.p.waitForTimeout(700);assert.equal((await log()).rev,over)
+  console.log('OK Empezar en el iPhone, cerrar, seguir en el iPad y volver')
   // La medida de consumo usa otro usuario ficticio y no deja rastro ni toca el diario de prueba.
   if(locked){
    const {measure}=await import('./cloudflare.mjs'),was=await log(),rows=await measure('',key,[{name:'Actual',log:was.log}],{times:3,load:(u,o)=>fetch(u.replace('https://',origin),o)})

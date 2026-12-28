@@ -123,7 +123,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  useEffect(()=>()=>{audio.current?.close?.().catch(()=>{})},[])
  useEffect(()=>{
   if(!s.timer.at)return
-  let lastSecond=-1;const tick=()=>{const stamp=Date.now(),sec=Math.floor((stamp-s.timer.at)/1000);if(sec!==lastSecond){lastSecond=sec;if(sec>=10&&checkpoint(s,stamp))update();N(stamp)}},id=setInterval(tick,200);const hidden=(event)=>{if((document.hidden||event?.type==='pagehide')&&!d.keepBackground&&s.timer.at){freeze(s);s.notice='Pausa al ocultar la aplicación';update()}else tick()};document.addEventListener('visibilitychange',hidden);window.addEventListener('pagehide',hidden)
+  let lastSecond=-1;const tick=()=>{const stamp=Date.now(),sec=Math.floor((stamp-s.timer.at)/1000);if(sec!==lastSecond){lastSecond=sec;if(sec>=10&&checkpoint(s,stamp))update(true);N(stamp)}},id=setInterval(tick,200);const hidden=(event)=>{if((document.hidden||event?.type==='pagehide')&&!d.keepBackground&&s.timer.at){freeze(s);s.notice='Pausa al ocultar la aplicación';update()}else tick()};document.addEventListener('visibilitychange',hidden);window.addEventListener('pagehide',hidden)
   return ()=>{clearInterval(id);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('pagehide',hidden)}
  },[s.timer.at,d.keepBackground])
  useEffect(()=>{if(live)return keepAwake()},[live])
