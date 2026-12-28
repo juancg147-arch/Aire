@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {many,sessionCount} from './words.mjs'
 import {running} from './engine.mjs'
 import {nextPending,canResumeClock} from './quick-study.mjs'
 import {ReviewNextWeek,WeeklyPlanner,WeekProgress} from './WeekPlanner'
@@ -86,7 +87,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  const resume=state==='active'&&resumeNow&&canResumeClock(session)
  return <section className={'appointmentB2 '+(hero?'heroAppointmentB2':'')}><div className="row appointmentTopB2"><span className="appointmentTimeB2"><Clock3 size={15}/>{actual?'Registro':o?.time||'Sin hora'}</span><State state={state}/></div>{mark&&<small className="syncMark42">{mark}</small>}
  <h2>{session?.title||p.title}</h2><small>{source?planLabel(d,source.p,source.c):session?.cid?'Ciclo archivado':'Sin ciclo'}{o&&session&&session.date!==o.date?' · '+(actual?'Programada '+dateText(o.date,{day:'numeric',month:'short'}):(session.done?'Realizada ':'Iniciada ')+dateText(session.date,{day:'numeric',month:'short'})):''}</small>
- {closed&&session?<p className="appointmentMetaB2">{session.results.filter(r=>r.done).length}/{session.items.length} ejercicios · {hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</p>:<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{body.groups.length} tandas · {body.items.length} ejercicios</span></div>}
+ {closed&&session?<p className="appointmentMetaB2">{session.results.filter(r=>r.done).length}/{many(session.items.length,'ejercicio')} · {hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</p>:<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{many(body.groups.length,'tanda')} · {many(body.items.length,'ejercicio')}</span></div>}
  {hero&&!closed&&body.items.length>0&&<div className="now717">
  <small>{session?(session.timer?.pos%2?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa'):'Primer ejercicio'} · {1+(session?.focus||0)} de {body.items.length}</small>
  <Identity b={body.items[session?.focus||0]||body.items[0]} r={session?.results?.[session.focus]}/>
@@ -137,7 +138,7 @@ export function PlanningCalendar({d,startNow,resumeNow,day,setDay,openPlan,start
  const pending=agenda.pending()
  return <><div className="planningActions75"><button className="wide dark" onClick={()=>create(day,null)}><Plus size={19}/>Nueva sesión</button><div><WeeklyPlanner d={d} day={day} setDay={setDay} update={update} externalOpen={weekOpen} closeExternal={()=>WO(false)} disabled={d.sessions.some(s=>!s.done)}/></div></div><WeekProgress d={d} day={day} next={date=>{setDay(date);if(!d.sessions.some(s=>!s.done))WO(true)}}/>{d.sessions.some(s=>!s.done)&&<p className="note">Termina el estudio abierto para planificar la semana.</p>}<div className="scheduleGridB2"><div><MonthGrid day={day} setDay={setDay} flags={date=>agenda.flags(date)}/>
  <button className="wide" onClick={()=>T(true)}>Etiqueta y objetivo del día</button>
- {!!pending.length&&<details className="calendarPendingB2"><summary>{pending.length} sesiones pendientes de revisar</summary>{pending.map(o=>{const e=agenda.findPlan(o.pid);return e&&<div key={o.id} className="agendaExerciseB2"><div><b>{e.p.title}</b><small>{dateText(o.date)}</small></div><button onClick={()=>S(e.p)}>Revisar</button></div>})}</details>}
+ {!!pending.length&&<details className="calendarPendingB2"><summary>{sessionCount(pending.length)} por revisar</summary>{pending.map(o=>{const e=agenda.findPlan(o.pid);return e&&<div key={o.id} className="agendaExerciseB2"><div><b>{e.p.title}</b><small>{dateText(o.date)}</small></div><button onClick={()=>S(e.p)}>Revisar</button></div>})}</details>}
  <details className="calendarPendingB2"><summary>Sesiones sin fecha · {unassigned.length}</summary>{unassigned.map(({p,c})=><div key={p.id} className="agendaExerciseB2"><button className="flat" onClick={()=>openPlan(p.id)}><div><b>{p.title}</b><small>{planLabel(d,p,c)} · {minutes(p)} min</small></div></button><button onClick={()=>S(p)} aria-label={'Programar '+p.title}><CalendarDays size={17}/></button></div>)}</details></div>
  <div className="dayPaneB2"><div className="row dayTitleB2"><div><h2>{day===today()?'Hoy':dateText(day)}</h2><DayTag d={d} day={day} agenda={agenda} syncMarks={syncMarks}/></div></div>
  {!entries.length&&<section className="emptyDayB2"><CalendarDays size={30}/><h3>Sin sesiones planificadas</h3></section>}

@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {dayText} from './words.mjs'
 import {ChevronRight} from 'lucide-react'
 import {weekComparison} from './week-comparison.mjs'
 import {exerciseName} from './personal-goal.mjs'
@@ -44,13 +45,13 @@ export function WeekComparison({d,period}){
  <small>{v.count} registros · {v.timed} con tiempo · {v.favorable} favorables</small></span><ChevronRight size={18}/></summary>
  <p>El total incluye pausas internas y excluye las pausas entre tandas. El tiempo efectivo mide solo la ejecución. El guion indica que falta el dato.</p>
  <small>Los registros abiertos son provisionales. Solo se valora como favorable un ejercicio completado en una sesión completa.</small>
- {v.labels.map(x=><p key={x.date}>{x.date} · {x.label}</p>)}
+ {v.labels.map(x=><p key={x.date}>{dayText(x.date)} · {x.label}</p>)}
  {v.groups.map(([c,rows])=><details key={c}>
  <summary style={{paddingBlock:12,cursor:"pointer"}}><b>{names[c]} · {rows.length}</b></summary>
  {rows.map(({p,b,current,record,s,planned,title,status,reason},i)=><article key={i} style={{borderTop:'1px solid var(--line)',paddingBlock:10}}>
  <b>{exerciseName(p||current||b||record.b)}</b>
  <p>{title} · {status}</p>
- <small>{planned?'Prevista '+planned:'Sin agenda'}{s&&' · Sesión '+s.date}</small>
+ <small>{planned?'Prevista '+planned:'Sin agenda'}{s&&' · Sesión '+dayText(s.date)}</small>
  {p&&<p><b>Original</b> · <Planned b={p}/></p>}
  {current&&<p>Plan vigente, sin instantánea original · <Planned b={current}/></p>}
  {reason&&<p>{reason}</p>}

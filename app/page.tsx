@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {dayText,many,sessionCount} from './words.mjs'
 import {entityRef} from './entities/codec.mjs'
 import {EntityConflictPanel} from './EntityConflictPanel'
 import {ProposalInbox} from './ProposalInbox'
@@ -435,7 +436,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    if(save.locked||save.serial!==serial||save.pending)throw Error('Cambios recientes. Vuelve a intentarlo.')
    if(entry.rev>x.rev&&!entry.replica)throw Error('La cuenta aún no ha confirmado esta revisión. Conserva el borrador.')
    const next=restoreDiary(entry.log,{now:true})
-   if(!confirm('¿Recuperar este borrador de '+next.sessions.length+' sesiones? La versión actual tendrá un punto recuperable. Las demás copias permanecerán separadas.'))return
+   if(!confirm('¿Recuperar este borrador de '+sessionCount(next.sessions.length)+'? La versión actual tendrá un punto recuperable. Las demás copias permanecerán separadas.'))return
    if(!checkpointNow(d))throw Error('No se pudo verificar una copia recuperable. No se aplicaron cambios.')
    const old={rev:save.rev,inflight:save.inflight,pending:save.pending,conflict:save.conflict,base:save.base,baseVerified:save.baseVerified,sourceBranch:save.sourceBranch,restoreIntent:save.restoreIntent}
    save.base=entry.replica?clone(entry.base):clone(x.diary);save.baseVerified=entry.replica?entry.baseVerified===true:entry.rev===x.rev&&x.baseVerified===true;save.sourceBranch=entry.replica?entry:null
@@ -650,7 +651,7 @@ function restoreFile(file){
    if(remote.rev!==save.rev)throw Error('La cuenta cambió. Actualiza antes de restaurar.')
   }
   if(save.locked||save.serial!==serial||save.pending||save.busy||save.inflight||save.conflict||save.localConflict||running(save.latest))throw Error('Hay cambios pendientes o estudio activo.')
-  if(!confirm('¿Restaurar '+restored.sessions.length+' sesiones y '+restored.ensayos.length+' actividades? Reemplaza el diario actual tras comprobar un punto recuperable.'))return
+  if(!confirm('¿Restaurar '+sessionCount(restored.sessions.length)+' y '+many(restored.ensayos.length,'actividad','actividades')+'? Reemplaza el diario actual tras comprobar un punto recuperable.'))return
   commitRestore(restored)
  }).catch(e=>{if(!local&&[401,403].includes(e.status))lockAccount();else alert((e.message||'Copia inválida.')+' No se aplicaron cambios.')}).finally(finishRecoveryAction)
 }
@@ -855,7 +856,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {targetHistory&&!evo.sessions.includes(targetHistory)&&<p className="note">Este registro está fuera de los filtros actuales.</p>}
  {(targetHistory?[targetHistory]:filteredHistory).map((a,i)=>{
  const mc=d.cycles.find(x=>x.id===a.cid),idx=mc?.plans.findIndex(p=>p.id===a.pid)
- return <details key={historyKey(a)} id={'history-'+historyKey(a)} open={historyFocus===historyKey(a)||undefined}><summary><small>{idx>=0?'MC '+(d.cycles.indexOf(mc)+1)+' · S'+(idx+1):a.cid===null?'Sin ciclo':'Sesión archivada'} · {a.date} {a.partial?'· Incompleta':'· Completada'}</small>{a.title}</summary>
+ return <details key={historyKey(a)} id={'history-'+historyKey(a)} open={historyFocus===historyKey(a)||undefined}><summary><small>{idx>=0?'MC '+(d.cycles.indexOf(mc)+1)+' · S'+(idx+1):a.cid===null?'Sin ciclo':'Sesión archivada'} · {dayText(a.date)} {a.partial?'· Incompleta':'· Completada'}</small>{a.title}</summary>
  {!validDay(a.date)&&<p className="hint">Registro sin fecha verificable. Se conserva fuera de las estadísticas de periodos.</p>}{a.mode&&<p>{a.mode}</p>}<SessionReview d={d} s={a} record={j=>history(a,j)}/>
  {targetHistory===a&&historyItem==null&&<NextToday record={a} {...{d,startNow,start,openPlan}}/>}
  {targetHistory===a&&<ReviewNextWeek d={d} session={a} update={update} planDay={planDay}/>}
@@ -873,7 +874,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  <small>Resultado real</small><RoundHistory r={a.results[j]}/><p>{desc(a.results[j])||'Sin valores'}{marks(b,a.results[j])}</p>{a.results[j].sets.map((x,k)=><p key={k}>Serie {k+1} · {desc(x)}</p>)}<button className="wide" onClick={()=>HE({a,j,r:clone(a.results[j]),mode:'result'})}>Corregir resultado</button>{long(b)&&<button className="wide" onClick={()=>HE({a,j,r:clone(a.results[j]),mode:'notes'})}>Corregir notas largas</button>}<Guide b={b}/></details>)}</details>})}
  {!filteredHistory.length&&<section>No hay sesiones registradas para estos filtros. <button onClick={()=>EF({...filterDefaults(),period:'all'})}>Ver todo el historial</button></section>}
  {!targetHistory&&d.previous?.map((x,i)=><details key={i}><summary>Plan anterior {i+1}</summary>{x.active&&<p className="pre">{report(x.active)}</p>}{x.plans.map((a,j)=><p key={j}>{a.title} · {a.items.map(b=>b.method+' '+b.min+' min').join(', ')}</p>)}</details>)}
- {!targetHistory&&<details><summary>Archivo de Trompeta.html</summary>{!entityRepository&&<input type="file" accept=".json" onChange={e=>legacy(e.target.files[0])}/>}{d.legacy?.map((a,i)=><details key={i}><summary>{a.date} · {a.title}</summary><p className="pre">{report(a)}</p></details>)}</details>}</>}
+ {!targetHistory&&<details><summary>Archivo de Trompeta.html</summary>{!entityRepository&&<input type="file" accept=".json" onChange={e=>legacy(e.target.files[0])}/>}{d.legacy?.map((a,i)=><details key={i}><summary>{dayText(a.date)} · {a.title}</summary><p className="pre">{report(a)}</p></details>)}</details>}</>}
  {text&&<textarea rows={9} value={text} readOnly/>}</div>}
  {tab===4&&<div className="narrow"><small>{'Aire · B7.11 · Pruebas'}</small><h1>Ajustes</h1>
  <section><h3>{entityRepository?'Réplica de prueba':local?'Diario local':'Cuenta privada'}</h3>
@@ -907,7 +908,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
   </fieldset>)}
   <button className="dark wide" disabled={busy||save.busy||!decision.complete||!!active?.timer.at} onClick={()=>applyReview(review,decision)}>{decision.conflicts.length?'Aplicar selección':'Combinar cambios'}</button>
  </section>}
- {!local&&recoveries.length>0&&<section><h3>Borradores por revisar</h3><p>Se conservan separados. No se combinarán automáticamente.</p>{recoveries.map((entry,i)=><div className="hint" key={entry.key}><b>Borrador {i+1} · {entry.ok?'Revisión '+entry.rev:'Necesita revisión'}</b><p>{entry.ok?entry.log?.sessions?.length+' sesiones guardadas':entry.reason}</p><div className="cta"><button onClick={()=>downloadRaw(entry.ok||entry.oversize?JSON.stringify(entry.log):entry.raw,'Aire-borrador-'+(i+1)+'-'+today()+'.json')}>Descargar</button><button disabled={busy||save.busy||!!save.pending} onClick={()=>archiveDraft(entry)}>Archivar</button>{entry.ok&&<button disabled={busy||save.busy||!!save.pending||!!active?.timer.at} onClick={()=>recoverDraft(entry)}>Recuperar</button>}</div></div>)}</section>}
+ {!local&&recoveries.length>0&&<section><h3>Borradores por revisar</h3><p>Se conservan separados. No se combinarán automáticamente.</p>{recoveries.map((entry,i)=><div className="hint" key={entry.key}><b>Borrador {i+1} · {entry.ok?'Revisión '+entry.rev:'Necesita revisión'}</b><p>{entry.ok?'Sesiones guardadas: '+(entry.log?.sessions?.length??0):entry.reason}</p><div className="cta"><button onClick={()=>downloadRaw(entry.ok||entry.oversize?JSON.stringify(entry.log):entry.raw,'Aire-borrador-'+(i+1)+'-'+today()+'.json')}>Descargar</button><button disabled={busy||save.busy||!!save.pending} onClick={()=>archiveDraft(entry)}>Archivar</button>{entry.ok&&<button disabled={busy||save.busy||!!save.pending||!!active?.timer.at} onClick={()=>recoverDraft(entry)}>Recuperar</button>}</div></div>)}</section>}
  <section><h3>Copias de seguridad</h3> {entityRepository?.exportAccountBackup&&<BackupPanel repository={entityRepository} disabled={busy||save.busy||save.localDurable===false||save.entityBlocked||!!active||offline} before={()=>{save.busy=true;B(true)}} after={()=>{save.busy=false;B(false)}} onAuthError={lockAccount} download={download}/>} {!entityRepository&&<div className="capacity63"><h4>Almacenamiento</h4><div className="row"><b>{sizeText(save.capacity.used)} de {sizeText(save.capacity.limit)}</b><span>{save.capacity.percent}%</span></div><progress aria-label="Capacidad del diario" value={Math.min(save.capacity.used,save.capacity.limit)} max={save.capacity.limit}/><p>{save.capacity.level==='full'?'El diario supera el límite. Descarga los datos completos; no se enviarán ni se truncarán.':save.capacity.level==='urgent'?'Queda poco margen. Descarga una copia completa antes de seguir acumulando registros.':save.capacity.level==='warning'?'Se acerca el límite actual. Conserva una copia completa.':'Los registros del diario no se eliminan automáticamente.'}</p></div>}<button className="wide dark" onClick={backup}>{entityRepository?'Descargar diario local JSON':'Descargar copia JSON'}</button>
  {checkpoint&&<button className="wide" onClick={()=>{const log=loadCheckpoint(localStorage,cpKey());if(log)download(log,'Aire-punto-recuperable-'+today()+'.json');else alert('No se pudo comprobar la copia recuperable.')}}>Descargar punto recuperable local</button>}
  {!local&&<button className="wide" onClick={exportArchived}>Descargar borradores archivados</button>}

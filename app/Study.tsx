@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {dayText,many} from './words.mjs'
 import {studyTrace} from './week-trace.mjs'
 import {LearningFields,ReturnField} from './LearningFields'
 import {openCheck} from './learning.mjs'
@@ -269,7 +270,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  <p className="note">Mismo ejercicio, referencia, variante, registro y pulso.</p></details>
 
  <Tasks d={d} update={update}/>
- {d.ensayos.filter(x=>x.future&&x.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,1).map(x=><section key={x.date}><small>Próxima cita</small>{x.date} · {x.title||x.type}</section>)}
+ {d.ensayos.filter(x=>x.future&&x.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,1).map(x=><section key={x.date}><small>Próxima cita</small>{dayText(x.date)} · {x.title||x.type}</section>)}
  {(!active||(!done&&!live&&s.results.every(z=>!z.elapsed&&!z.bpm&&!z.note&&!z.rating&&!z.min&&!z.sets.length)))&&<Adapt p={p} begin={a=>{
   if(active&&!confirm('¿Preparar la variante desde la plantilla y reiniciar los relojes de esta sesión? Se guardará una copia de la sesión anterior en Evolución.'))return
   const z=begin(c,p,a,occurrence);z.before=a.before;if(active)z.date=active.date
@@ -320,7 +321,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  return <div className={'study81 '+(paused?'rest81':'')}>{mode===2?<div className="row"><small>{sectionName(s,b.group)} · {j+1}/{s.items.length}</small><button onClick={()=>V(0)}>Salir de concentración</button></div>:header}
  <div className="studybar"><Tabs values={['Guiado','Lista','Foco']} index={mode} set={V}/>{control}</div>
 
- {!active&&mode===0&&<div className="startStrip"><div><b>{s.items.length} ejercicios · {total(s)} min</b><span>{minutes(s)} min de estudio + {total(s)-minutes(s)} min de descanso</span></div><button className="dark" onClick={toggle}><Play size={18} fill="currentColor"/>Iniciar estudio</button></div>}
+ {!active&&mode===0&&<div className="startStrip"><div><b>{many(s.items.length,'ejercicio')} · {total(s)} min</b><span>{minutes(s)} min de estudio + {total(s)-minutes(s)} min de descanso</span></div><button className="dark" onClick={toggle}><Play size={18} fill="currentColor"/>Iniciar estudio</button></div>}
  {!done&&!live&&mode===0&&<details className="before717"><summary>Antes de tocar · opcional</summary>{fields(s,'intention before',active?update:()=>T({...s}))}</details>}
  {s.previousClock&&<p className="hint">Hemos conservado los ejercicios y los resultados de la sesión iniciada en la versión anterior. Se han recalculado las tandas sin partir ejercicios. Revisa los tiempos antes de seguir.<button onClick={()=>{delete s.previousClock;commit()}}>Entendido</button></p>}
  
