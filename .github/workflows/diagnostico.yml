@@ -1,0 +1,26 @@
+name: Diagnóstico WebKit
+on:
+  push:
+    branches: [claude/aire-013-diagnostico-webkit]
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        variante: [archivo-paralelo, archivo-serie, http-paralelo]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v7
+        with: {node-version: 22, cache: npm}
+      - run: npm run install:ci && npm run -s aceptacion
+      - run: npm install --prefix /tmp/n --no-audit --no-fund playwright@1.63.0 && /tmp/n/node_modules/.bin/playwright install --with-deps --only-shell webkit
+      - env: {NODE_PATH: /tmp/n/node_modules, AIRE_NAVEGADOR: webkit, V: '${{ matrix.variante }}'}
+        run: |
+          [ "$V" = archivo-serie ] && export SERIE=1
+          if [ "$V" = http-paralelo ]; then (cd outputs && python3 -m http.server 8123 >/dev/null 2>&1 &) ; sleep 1; export PAGINA=http://127.0.0.1:8123/aire-aceptacion.html; fi
+          for i in 1 2; do echo "vuelta $i"; mkdir -p /tmp/c$i; node scripts/browser-aire-009.cjs /tmp/c$i || true; done
