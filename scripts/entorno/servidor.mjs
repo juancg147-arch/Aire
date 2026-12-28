@@ -3,19 +3,20 @@
 import app from './server/index.js'
 import {opens,session,remaining,DAYS} from './acceso.mjs'
 import {gate} from './entrada.mjs'
-import {previewFixture} from '../preview-fixture.mjs'
-import {today} from '../../app/model.js'
-const UID='persona-ficticia'
+import {DIARY_LIMIT,currentDiary} from '../../app/persistence.mjs'
+const UID='persona-ficticia',TEST='medicion-ficticia'
 const plain=(text,status)=>new Response(text,{status,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}})
 const go=headers=>new Response(null,{status:303,headers:{Location:'/','Cache-Control':'no-store',...headers}})
 const local=(url,env)=>env.AIRE_LOCAL==='1'&&['127.0.0.1','localhost'].includes(url.hostname)
-async function seed(db,{reset=false}={}){
- const body=JSON.stringify(previewFixture(today()))
- await db.prepare('INSERT INTO diaries(uid,body,rev) VALUES(?,?,1) ON CONFLICT(uid) DO NOTHING').bind(UID,body).run()
- // Reiniciar es una revisión más: los otros dispositivos la reciben como cualquier cambio.
- if(reset)await db.prepare('UPDATE diaries SET body=?,rev=rev+1,operation_id=NULL,operation_hash=NULL WHERE uid=?').bind(body,UID).run()
+// Los ejemplos se generan fuera, en el dispositivo o al desplegar: aquí costaban 66 ms por arranque.
+// Reiniciar es una revisión más: los otros dispositivos la reciben como cualquier cambio.
+async function restart(request,env){
+ const body=await request.text();let log
+ try{log=body.length<=DIARY_LIMIT?JSON.parse(body):null}catch{}
+ if(!log||!currentDiary(log))return plain('Ejemplos no válidos.',400)
+ await env.DB.prepare('INSERT INTO diaries(uid,body,rev) VALUES(?,?,1) ON CONFLICT(uid) DO UPDATE SET body=excluded.body,rev=diaries.rev+1,operation_id=NULL,operation_hash=NULL').bind(UID,JSON.stringify(log)).run()
+ return Response.json({ok:true})
 }
-let seeded=false
 const page=request=>(request.method==='GET'||request.method==='HEAD')&&(request.headers.get('Accept')||'').includes('text/html')
 async function enter(request,url,env){
  const origin=request.headers.get('Origin')
@@ -42,24 +43,32 @@ async function inside(request,url,env,ctx){
   if(url.pathname==='/prueba/version')return Response.json(JSON.parse(env.AIRE_VERSION||'{}'),{headers:{'Cache-Control':'no-store'}})
   if(url.pathname==='/prueba/reiniciar'){
    if(request.method!=='POST'||request.headers.get('x-aire')!=='1')return plain('Petición no válida',405)
-   await seed(env.DB,{reset:true});return Response.json({ok:true})
+   return restart(request,env)
+  }
+  if(url.pathname==='/prueba/medida'){
+   if(request.method!=='POST'||request.headers.get('x-aire')!=='1')return plain('Petición no válida',405)
+   await env.DB.batch(['diaries','diary_recovery','diary_revisions','diary_operations'].map(t=>env.DB.prepare('DELETE FROM '+t+' WHERE uid=?').bind(TEST)));return Response.json({ok:true})
+  }
+  // El inicio es igual para todas las peticiones: se prepara al desplegar en lugar de generarlo cada vez.
+  if(url.pathname==='/'&&page(request)&&!url.search){
+   const home=await env.ASSETS.fetch(new Request(new URL('/prueba/inicio.html',url),{method:request.method}))
+   if(home.ok)return new Response(home.body,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})
   }
   if(request.method==='GET'||request.method==='HEAD'){
    const file=await env.ASSETS.fetch(request)
    if(file.status!==404)return file
   }
-  if(!seeded){await seed(env.DB);seeded=true}
   // Cualquier identidad que llegue de fuera se descarta.
-  const headers=new Headers(request.headers)
+  const measuring=url.pathname==='/api/log'&&request.headers.get('x-aire-medida')==='1',headers=new Headers(request.headers)
   for(const name of [...headers.keys()])if(name.startsWith('oai-')||name.startsWith('cf-access-')||name==='cookie')headers.delete(name)
-  headers.set('oai-authenticated-user-id',UID);headers.set('oai-authenticated-user-email','persona@example.com')
-  const response=await app.fetch(new Request(request,{headers}),env,ctx)
-  if(!/^text\/html/.test(response.headers.get('Content-Type')||''))return response
-  return new HTMLRewriter().on('head',{element(x){x.append('<script src="/prueba/barra.js" defer></script>',{html:true})}}).transform(response)
+  headers.set('oai-authenticated-user-id',measuring?TEST:UID);headers.set('oai-authenticated-user-email','persona@example.com')
+  return app.fetch(new Request(request,{headers}),env,ctx)
 }
 export default {
  async fetch(request,env,ctx){
   const response=await answer(request,env,ctx),headers=new Headers(response.headers)
+  // Rechazar sin leer lo enviado dejaba la conexión inservible para la petición siguiente.
+  if(request.body&&!request.bodyUsed)await (Number(request.headers.get('Content-Length')||0)<2e6?request.arrayBuffer():request.body.cancel()).catch(()=>{})
   headers.set('X-Robots-Tag','noindex, nofollow');headers.set('X-Frame-Options','DENY');headers.set('Referrer-Policy','same-origin');headers.set('X-Content-Type-Options','nosniff')
   return new Response(response.body,{status:response.status,statusText:response.statusText,headers})
  }

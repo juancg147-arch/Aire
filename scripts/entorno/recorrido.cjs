@@ -28,6 +28,9 @@ async function main(){
   // WebKit no guarda en http://localhost una sesión que exige conexión segura: ese motor usa el modo local.
   const locked=engine==='chromium',me=locked?{Cookie:cookie}:{};if(!locked){await stop(server);server=start('--var','AIRE_LOCAL:1');await ready()}
   const version=await (await fetch(origin+'/prueba/version',{headers:me})).json();assert(version.commit&&version.text.includes(version.commit))
+  // Los ejemplos no los genera el servidor: se cargan al desplegar o al reiniciar.
+  const {previewFixture}=await import('../preview-fixture.mjs'),{today}=await import('../../app/model.js'),load=body=>fetch(origin+'/prueba/reiniciar',{method:'POST',headers:{...me,'x-aire':'1'},body})
+  assert.equal((await load('{}')).status,400);assert.equal((await load(JSON.stringify(previewFixture(today())))).status,200)
   console.log('OK Cerrado sin configurar, sin clave y con sesiones inventadas')
   const log=async()=>(await (await fetch(origin+'/api/log',{headers:{...me,'oai-authenticated-user-id':'otra-persona'}})).json())
   assert.equal((await fetch(origin+'/',{headers:me})).status,200);const first=await log();assert.equal(first.uid,'persona-ficticia','no se acepta una identidad de fuera');assert(first.log.sessions.length)
@@ -66,6 +69,12 @@ async function main(){
    await phone.context.setOffline(false);assert((await saved(before.rev,'lo hecho sin red')).log.sessions.some(s=>!s.done))
    console.log('OK Lo estudiado sin conexión llega a la cuenta al volver la red')
   }
+  // La medida de consumo usa otro usuario ficticio y no deja rastro ni toca el diario de prueba.
+  if(locked){
+   const {measure}=await import('./cloudflare.mjs'),was=await log(),rows=await measure('',key,[{name:'Actual',log:was.log}],{times:3,load:(u,o)=>fetch(u.replace('https://',origin),o)})
+   assert.equal(rows[0].save.fallos+rows[0].read.fallos,0);assert.deepEqual(await log(),was)
+   const left=await (await fetch(origin+'/api/log',{headers:{...me,'x-aire-medida':'1'}})).json();assert.equal(left.rev,0);assert.equal(left.uid,'medicion-ficticia')
+  }
   // La entrada se renueva al abrir Aire. Si aun así caduca con el reloj en marcha, nada se pierde.
   if(locked){
    const {session}=await import('./acceso.mjs'),old=(await session(lock,Date.now()/1000-20*86400)).split(';')[0],visit=c=>fetch(origin+'/',{headers:{Accept:'text/html',Cookie:c}})
@@ -81,4 +90,4 @@ async function main(){
   assert.deepEqual(errors,[])
  }finally{await browser?.close();await stop(server);fs.rmSync(data,{recursive:true,force:true})}
 }
-main().catch(e=>{console.log('FALLO entorno · '+e.message);process.exitCode=1})
+main().catch(e=>{console.log("FALLO entorno · "+(process.env.DETALLE?e.stack:e.message));process.exitCode=1})
