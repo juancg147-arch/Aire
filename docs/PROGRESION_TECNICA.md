@@ -1,0 +1,258 @@
+# Evaluación y progresión técnica individual
+
+AIRE-037 · Issue [#100](https://github.com/juancg147-arch/Aire/issues/100). **Especificación. No hay código de la aplicación ni reglas activas.**
+
+Desarrolla las [33 decisiones](DECISIONES_PEDAGOGICAS.md) (sobre todo P1.1 a P1.7, P2.2, P3.3 y P4.8), la [investigación 26](investigacion/26-progresion-tecnica.md) y la [auditoría integral](investigacion/auditoria-integral-01-24.md). Usa los hechos compartidos de [#99](https://github.com/juancg147-arch/Aire/pull/99), que debe integrarse antes.
+
+## En resumen
+Para cada ejercicio, Aire podrá decir por separado qué se ha probado, qué ha salido alguna vez, qué se está consolidando, con qué regularidad, qué se ha vuelto a comprobar y qué se ha llevado a otra situación. Siempre con recuentos y registros a la vista. Sin nota global, sin porcentaje de dominio y sin umbrales nuevos.
+
+Tres capas que no se mezclan:
+
+| Capa | Qué contiene | Dónde |
+| --- | --- | --- |
+| **Hechos** | Lo registrado y su procedencia | `trainer.mjs`, `exerciseFacts` |
+| **Interpretación** | Lo que este documento define. Se recalcula y no se guarda | `progress.mjs`, por crear |
+| **Propuesta** | Opciones con motivo y registros citados. Juan decide | `evaluateRules`, sin reglas activas |
+
+## 1. Qué ocurre hoy
+Reproducido con los casos de `scripts/aire-037-fixture.mjs`. La prueba `check-aire-037` fija estos resultados para que nadie los cambie sin decidirlo.
+
+| Caso | Aire calcula hoy | Motivo |
+| --- | --- | --- |
+| 96 consolidar 3/3 y 116 explorar 1/2 | Satisfactorio 116, fiabilidad 4/5 | `tempos` y `reliability` no miran la intención |
+| Lo anterior y otro día comprobar 96, 3/3 | «lost»: no se mantiene | Se compara 96 con el 116 explorado |
+| 96 consolidado y otro día solo explorar 96 | «held», y cierra la comprobación | `followUps` acepta cualquier intención |
+| 96 consolidado y otro día fallar 112 | «lost» | Un reto distinto se lee como pérdida |
+| 96 ligado y otro día 96 articulado | «held» | `key` usa la articulación prevista, no la realizada |
+| Comprobar 96 con 4 repeticiones previstas en vez de 3 | Sigue pendiente | Para `key` es otra tarea |
+| Dos días solo explorando, valoración 4 | Propone +4 BPM | `tempoAdvice` no mira la intención |
+| Una exploración difícil, valoración 2 | Propone −4 BPM | Ídem |
+
+## 2. Intenciones y evidencia
+Las cinco intenciones (explorar, aprender, corregir, consolidar y comprobar) dicen **para qué** se hizo un intento, no cómo salió. Son opcionales. Lo que no la tiene queda «sin indicar» y no se clasifica después.
+
+La unidad es el **intento anotado**: una serie, o el resultado completo si no hay series.
+
+| Concepto | Qué lo demuestra | Qué se muestra | Qué no significa |
+| --- | --- | --- | --- |
+| Exposición | Cualquier registro en esa condición, aunque no tenga recuento | Días y registros | Que saliera bien |
+| Logro puntual | Un intento «Conseguido» o, sin resultado indicado, al menos uno limpio. Con cualquier intención | Fecha, condición y si es declarado o sale del recuento | Que sea estable |
+| Aprendizaje en curso | Intentos de aprender o corregir | Sus recuentos, aparte | Consolidación |
+| Consolidación | Intentos de consolidar | Limpios/intentos y días | Que ya esté consolidado |
+| Regularidad | Consolidar y comprobar, repartidos por días | Una línea por día; cada intención con su suma | Un veredicto: no hay mínimo |
+| Retención | Comprobar **otro día**, antes de trabajar ese ejercicio en la jornada; o la respuesta expresa «al volver» | Recuento, fecha y días transcurridos | Garantía de permanencia |
+| Transferencia | Un resultado en otra condición o variante vinculada, **si se planteó la pregunta** | Las dos condiciones y qué cambia | Que cierre la comprobación original |
+
+**Estados de la retención**
+- **Sin referencia:** aún no hay consolidación ni logro que comprobar.
+- **No reevaluado:** hay referencia y no se ha vuelto a comprobar. No es una pérdida.
+- **Solo explorado:** se ha vuelto, pero únicamente explorando. Sigue pendiente.
+- **Comprobado:** se muestra el recuento o la respuesta, sea bueno o malo.
+
+No existe «perdido». Una comprobación hecha después de trabajar el ejercicio ese mismo día es una **respuesta inmediata**. La primera vez en una condición es una primera observación.
+
+**Tres situaciones que no se confunden:** «0 de 3» es un resultado; «sin recuento» es un dato que falta; «no reevaluado» es algo que no se ha vuelto a hacer.
+
+## 3. Cinco casos de la auditoría
+**A · Explorar por encima.** 96 consolidar 3/3 y 116 explorar 1/2, conseguido.
+> **96** · consolidación 3/3, un día · no reevaluado
+> **116** · exploración 1/2 · un logro puntual · por comprobar
+
+**B · Volver solo explorando.** Otro día, 96 explorar 2/2 → «Solo explorado». El 3/3 se conserva y la comprobación sigue pendiente. Si Juan responde expresamente «Sigue costando», vale su respuesta.
+
+**C · Sin volver a probar.** 96 sigue «No reevaluado», pase el tiempo que pase y aunque se falle 112.
+
+**D · Terminado a mano.** El cierre no aporta aciertos ni contenido. Se muestra el estado de cobertura (`completo`, `parcial`, `solo-tiempo` o `sin-medicion`) y la procedencia del tiempo, sin deducir nada más.
+
+**E · Calidad y velocidad.** 96 BPM con valoración general 4:
+> 96 trabajado · valoración general 4 · sonido y control sin valorar · tempo satisfactorio no declarado
+
+El 96 que hoy deduce Aire se conserva como «deducido por el cálculo anterior».
+
+## 4. Dimensiones por familia
+Un solo mecanismo y una tabla pequeña de configuración. Cada familia declara sus ejes **decisivos**, los que definen la tarea. El resto son contexto. No se añade ningún campo.
+
+| Familia (técnica) | Ejes decisivos | Resultados que se leen hoy | Lo que hoy no consta |
+| --- | --- | --- | --- |
+| Notas largas (1) | Recorrido, duración, descanso, dinámica | Contenido realizado, marca de cada nota, sonido y control | Estabilidad medida; solo se conoce como valoración |
+| Bending (2) | Tempo, registro, duración, descanso | Recuento, sonido, control, dificultad | Excursión y retorno al centro: solo en objetivo o notas |
+| Flujo (3) | Tempo, registro, articulación, dinámica | Recuento, sonido, control | Continuidad como dato propio |
+| Flexibilidad (4) | Tempo, subdivisión, registro, articulación | Recuento, control, registro realizado | Amplitud en semitonos, salvo por el registro escrito |
+| Dedos (5) | Tempo, subdivisión, registro, articulación | Recuento, control | Coordinación como dato propio |
+| Articulación (6) | Tempo, subdivisión, articulación, dinámica, registro | Recuento, sonido, control | Ataques realmente ejecutados |
+| Escalas, arpegios e intervalos (7) | Tempo, subdivisión, registro, articulación | Recuento, control | Tonalidad y patrón: solo si están en la variante |
+| Registro (8) y pedales (9) | Registro, articulación, dinámica, duración, descanso | Las cinco facetas, sonido y control | — |
+
+**Reglas de lectura**
+- **Realizado antes que previsto.** Si consta la dinámica, articulación o registro realizados, prevalecen.
+- **Duración:** más segundos no es progreso por sí solo; se muestra junto a sonido y control.
+- **Densidad:** tempo × notas por pulso es una densidad *teórica*. No son ataques ejecutados.
+- **Escalas, arpegios e intervalos** se distinguen por el ejercicio y por «También trabaja». No se mezclan aunque compartan técnica.
+- **Registro:** alcanzado, controlado, articulado, dinámico y funcional son independientes. Un Mi alcanzado no afirma ninguno de los otros.
+- **Resistencia:** no es una técnica en Aire ni equivale a minutos. Se lee comparando calidad, esfuerzo y descansos en la misma tarea.
+- **Capacidad secundaria:** contexto. No duplica intentos ni acredita nada.
+- **Sin instrumento:** historia aparte. No aporta logros instrumentales.
+
+**A qué se atribuye cada dato.** El tempo, la intención, el recuento y el esfuerzo de una serie son de esa serie. La valoración, el sonido, el control y el esfuerzo general son del registro completo: solo se asocian a un tempo si hubo una única condición e intención. La fatiga se cita como contexto, nunca como causa.
+
+**Recuentos.** Se suman limpios e intentos; no se promedian porcentajes. Si el total y las series se contradicen, se muestran ambos y no cuentan.
+
+## 5. Comparar resultados
+Primero, la identidad: mismo ejercicio y misma modalidad. Después, los ejes de su familia.
+
+| Nivel | Cuándo | Para qué sirve |
+| --- | --- | --- |
+| **Directa** | Coinciden y constan todos los ejes decisivos, y el contexto es el mismo | Antes y después |
+| **Parcial** | Ningún eje decisivo difiere, pero falta alguno o cambia el contexto (descanso o repeticiones previstas) | Antes y después, diciendo qué falta o cambia |
+| **Orientativa** | Cambia algún eje decisivo, o es una variante vinculada | Describir qué se movió. No dice si es mejor |
+| **Insuficiente** | Otro ejercicio sin vínculo, otra modalidad, sin resultado o con recuentos contradictorios | No se compara |
+
+- La respuesta nombra siempre los ejes que cambian, los que constan solo en un lado y los que no constan en ninguno.
+- Una comparación directa o parcial puede responder a una comprobación, **salvo** que un eje decisivo conste solo en un lado.
+- La intención no cambia el nivel: decide en qué recuento entra el intento.
+- Si cambian varios ejes, no se atribuye el resultado a ninguno.
+
+| Ejemplo | Nivel | Se diría |
+| --- | --- | --- |
+| 96 3/3 con esfuerzo 7, y después 3/3 con 5 | Directa | «Mismo resultado, menor esfuerzo declarado» |
+| 3 repeticiones previstas y después 4 | Parcial | «Cambian las repeticiones previstas» |
+| 96 hasta Sol5 y 104 hasta Mi5 | Orientativa | «Más rápido y con menos registro» |
+| 16 pulsos a 96 y a 80 | Orientativa | «Más lento; cada frase pasa de 10 a 12 s» |
+| Notas de 12 s ×4 y de 16 s ×3 | Orientativa | «Más duración y menos entradas; 48 s en ambos» |
+| Clarke y Molina | Insuficiente | No se comparan |
+
+**Diferencia con hoy:** `key` separa por descanso y repeticiones previstas en todos los ejercicios. Aquí solo separan donde definen la tarea: notas largas, bending, registro y pedales. `key` no se modifica.
+
+## 6. Intención en la planificación (P1.1)
+Hoy solo se puede indicar en cada serie. Un ejercicio sin series no tiene dónde.
+
+**Propuesta, pendiente de autorizar:** un campo opcional `purpose` en el ejercicio previsto, con los mismos cinco valores.
+- Planificación: un selector opcional junto a «Objetivo del ejercicio». Vacío por defecto.
+- Estudio: aparece ya elegida y se cambia con un toque. Lo previsto queda en el plan original y lo realizado en la sesión.
+- La intención de una serie prevalece sobre la del ejercicio.
+
+Comprobado con datos ficticios: la versión publicada acepta y conserva ese campo, el almacenamiento por piezas lo mantiene, y `key` no cambia. Es un dato nuevo en el diario, así que lo decide Juan. **La primera entrega no lo necesita.**
+
+## 7. Hacia las propuestas
+De la lectura saldrán **opciones**. Mantener es siempre una de ellas.
+
+| Lo que consta | Opciones |
+| --- | --- |
+| Solo exploración | Seguir explorando o elegir una condición para consolidar |
+| Consolidación sin comprobar | Comprobar dentro del estudio habitual, o mantener |
+| Comprobado y objetivo cumplido según Juan | Mantener, variar **un** eje o probar una transferencia |
+| Comprobado con dificultad | Concretarla; estrategia técnica, cognitiva o sin instrumento; simplificar un eje; variante |
+| La misma dificultad varias veces | Recordar lo que ayudó, o una alternativa de la biblioteca |
+| Esfuerzo o fatiga altos | Reducir demanda física, más descanso, o cambiar de día. Es distinto de reducir dificultad técnica |
+| Datos insuficientes | Decir qué falta, sin proponer cambio |
+
+- El tamaño del paso lo elige Juan para cada ejercicio. Sin él: «paso sin definir», nunca una cifra inventada. Guardarlo exige otro cambio de datos: las fichas de biblioteca rechazan hoy campos nuevos.
+- «Objetivo cumplido» es la respuesta de Juan (`aimMet`), no un porcentaje.
+- Las indicaciones pertinentes del profesor tienen preferencia y se citan como suyas.
+- Aceptar una propuesta no es un resultado. Su utilidad se mira después, sin afirmar causalidad.
+
+**Periodización.** Cada ejercicio aportará a su semana un estado breve: en exploración, en aprendizaje, en consolidación, por comprobar o comprobado hace *n* días. Así pueden convivir el desarrollo de uno y el mantenimiento de otros. No crea cuotas, ni deuda, ni un objetivo por capacidad.
+
+## 8. En la aplicación
+Sin pantallas ni pasos nuevos. Cuando se autorice mostrarlo, iría en el detalle del ejercicio que ya existe en Evolución:
+
+> **96 BPM · Ligado** — Consolidación 3/3 · Por comprobar
+> **116 BPM · Ligado** — Exploración 1/2 · Un logro
+> *Ver cómo se ha calculado*
+
+Al desplegar: días, registros que se abren al tocarlos, ejes sin indicar y el cálculo anterior con su nombre. Corregir un resultado desde el Historial actualiza la lectura; no se guarda ninguna conclusión.
+
+## 9. Arquitectura
+```
+exerciseProgress(facts, {question?}) → {
+  version: 1, exerciseId, practice, off, family,
+  conditions: [{axes, unstated, exposure: {days, refs},
+    explore, learn, correct, consolidate, check, immediate, unspecified: {ok, attempts, days, refs} | null,
+    uncounted, achievements: [{ref, order, source}], occasions: [{date, purpose, ok, attempts, effort, refs}],
+    retention: {state, reference, answers, refs},
+    wholeResult: [{ref, rating, quality, control, effort, content}]}],
+  unattributed, conflicts, transfer, legacy: {tempos, reliability, checks}
+}
+compareConditions(family, a, b) → {level, differs, oneSided, unstated, context}
+```
+
+| Se reutiliza | Para |
+| --- | --- |
+| `exerciseFacts`, `periodFacts` | Única fuente. El módulo nuevo no lee el diario |
+| `sequence`, `measurements`, `registerKinds`, `offInstrument` | Series, contradicciones, facetas y modalidad |
+| `tempos`, `reliability`, `followUps` | Solo como «cálculo anterior» |
+| `libraryProfiles` | Más adelante, facetas del material como contexto. Son hipótesis, no resultados |
+| `ruleError`, `evaluateRules` | Futuras propuestas |
+
+A cada observación se le añaden, solo en lectura: ejes separados, `returned`, `recheck` y contradicciones de recuento. `condition` no cambia. La pregunta de transferencia llega como parámetro; no se guarda ni se deduce.
+
+## 10. Transición
+**El historial no se reescribe, no se reclasifica y no se rellena.** Las dos lecturas salen de los mismos registros: retirar la nueva deja Aire como estaba.
+
+| Cálculo actual | Quién lo usa | Qué se decidirá, regla por regla |
+| --- | --- | --- |
+| `tempos` | Historial de aprendizaje, hechos | Si un logro explorado puede ser «satisfactorio» |
+| `reliability` | Hechos | Separarla por intención |
+| `compareLater`, `followUps`, `openCheck` | «Por comprobar», Estudio | Que explorar no cierre ni indique pérdida |
+| `tempoAdvice` (±4 BPM) | Revisión semanal, series de semanas, sugerencias del plan | Paso por ejercicio; excluir exploración |
+| `technicalReview` (+1 s, +2 s, ±1 repetición) | Revisión semanal, series de semanas | Paso por ejercicio |
+| `strongTake`, `reliable`, `loadCaution` | Calidad, carga y semana | Si basta la valoración general cuando hay varias condiciones |
+
+Ninguno cambia con esta especificación. Cada cambio futuro llevará comparación antes y después, versión, motivo y vuelta atrás.
+
+## 11. Entregas
+
+| N.º | Entrega | Necesita de Juan |
+| --- | --- | --- |
+| **1** | **Evaluación individual:** `progress.mjs`, niveles de comparación e informe de diferencias con el cálculo anterior | Nada nuevo: solo lee y no cambia nada visible |
+| 2 | Interpretación multidimensional: qué ejes se movieron, notas largas nota a nota, facetas de registro | — |
+| 3 | Comparación a lo largo del tiempo: ventanas, mantenimiento y respuesta tras un descanso | — |
+| 4 | Perfiles de biblioteca como contexto | Coordinar con Codex |
+| 5 | Estados por ejercicio en la semana | Alcance |
+| 6 | Propuestas: fichas con resultado idéntico y, después, reglas nuevas una a una | Autorización expresa (D21-D) |
+| 7 | Presentación en Evolución | Aprobar el aspecto |
+
+Se recomienda adelantar una versión mínima de la 7 tras la 1 (el ejemplo de §8), para que Juan compruebe pronto si la lectura le resulta útil.
+
+### Primera entrega
+- **Archivos:** `app/progress.mjs` (nuevo), campos de lectura en `app/trainer.mjs`, ampliar `scripts/check-aire-037.mjs` y una fila en `ARQUITECTURA_ENTRENADOR.md`.
+- **Depende de:** #99 integrado y rama actualizada desde `main`.
+- **No incluye:** pantallas, campos en el diario, reglas, propuestas, ni cambios en `tempos`, `reliability`, `followUps`, `tempoAdvice` o `technicalReview`.
+- **Zonas de Codex:** ninguna. No toca `app/knowledge/`.
+- **Vuelta atrás:** retirar el módulo. Nada depende de él.
+
+## 12. Aceptación de la primera entrega
+Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 25 se han validado con un prototipo desechable, que no está en el repositorio.
+
+| Escenario | Casos | Origen |
+| --- | --- | --- |
+| Exploración conseguida y fallida | `exploracion-lograda`, `exploracion-fallida` | A · P26-02 · S29-02 |
+| Comprobar después de explorar | `comprobado-tras-explorar` | A · AI-01 |
+| Retorno exploratorio y respuesta expresa | `retorno-explorando`, `respuesta-al-volver` | B · P26-04 |
+| Ausencia de reevaluación | `sin-reevaluar` | C |
+| Consolidación y regularidad | `regularidad`, `doce-semanas` | P26-03 · doc. 29 |
+| Respuesta inmediata o de otro día | `respuesta-inmediata`, `comprobar-antes-de-corregir`, `doce-semanas-inmediata` | S29-03 |
+| Terminado a mano; datos desconocidos; cero | `cierre-manual`, `cero-y-ausente`, `dato-en-un-solo-lado`, `recuento-contradictorio` | D · P26-03 · P26-06 |
+| Solo valoración general | `solo-valoracion` | E |
+| Una dimensión sube y otra baja | `mas-rapido-menos-registro`, `menos-esfuerzo` | P26-05 · P26-07 |
+| Otra condición o contexto | `otra-articulacion`, `otras-repeticiones` | P26-04 |
+| Fatiga | `fatiga` | Doc. 23, E15 |
+| Registro anterior | `registro-antiguo` | #91 §6 |
+| Práctica sin instrumento | `sin-instrumento` | S29-03 |
+| Reglas que leen la exploración | `subida-explorando`, `bajada-explorando` | AI-02 |
+
+Se añadirán con el módulo, porque necesitan varios ejercicios o los hechos de #99: variante vinculada, cambio de ejercicio, transferencia con y sin pregunta, facetas de registro, solo tiempo con 300 s de descanso, capacidad secundaria y contenido parcial.
+
+**También se exige:**
+1. Los cálculos actuales dan lo mismo antes y después, y el diario no cambia.
+2. Cada recuento cita registros existentes, sin repetir ninguno.
+3. La prueba falla si se mezcla la exploración, si se promedian porcentajes o si explorar cierra una comprobación.
+4. Ningún texto dice «perdido», «dominado» ni da una puntuación.
+
+## 13. Riesgos y puntos para revisar
+- **Pocas intenciones anotadas.** Casi todo el historial quedará «sin indicar». Es correcto, pero la lectura será útil sobre todo desde que se empiecen a usar. La propuesta de §6 lo facilita.
+- **Ejes decisivos por familia.** Son una propuesta técnica basada en las investigaciones 13 a 17 y 26. Conviene que Codex la contraste.
+- **Texto libre.** «Do4–Sol5» y «Do4 a Sol5» parecen distintos. Se comparan literalmente y se muestra la diferencia; no se interpretan.
+- **Semana 11 de la investigación 29.** Allí volver a un ejercicio después de *otro* se considera respuesta inmediata. Aquí solo lo es si ese día ya se trabajó el mismo ejercicio.
+- **Notas largas.** La primera entrega muestra contenido y valoración, no un recuento por nota.
