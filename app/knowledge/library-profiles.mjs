@@ -48,12 +48,13 @@ export function libraryProfiles(d) {
   const research = match ? libraryResearch[match.key] : null
   const [technical,physical] = gradeValues(entry)
   const guide = entry.source?.unit
+  const hypothesis = research ? "aire-hypothesis" : null
   const relations = []
   if (entry.b.parentExerciseId) relations.push({type:'personal-variant',targetId:entry.b.parentExerciseId})
   for (const {from,to,type,evidence,reason,check} of researchRelations) {
    const targetId = referenceIds.get(to)
    if (from === match?.key && matches.get(targetId)?.match === 'guide') {
-    relations.push({type,targetId,evidence,reason,check})
+    relations.push({origin:type === "documented-adaptation" ? type : hypothesis,type,targetId,evidence,reason,check})
    }
   }
   return {
@@ -61,15 +62,16 @@ export function libraryProfiles(d) {
    origin:entry.origin, reference:entry.b.ref || null, variant:entry.b.variant || null,
    mainReference:isMain(entry), complement:isComplement(entry),
    source:{
-    guide:guide ? {methodId:guide[0],name:guide[1],locator:guide[2],exact:entry.source.exact} : null,
+    guide:guide ? {origin:"guides.js",methodId:guide[0],name:guide[1],locator:guide[2],exact:entry.source.exact} : null,
     personalVerification:verificationFor(d,entry),
-    research:research ? {kind:research.kind,scope:match.match === 'document' ? 'document' : research.scope,
+    research:research ? {locatorStatus:research.locatorStatus,kind:research.kind,scope:match.match === 'document' ? 'document' : research.scope,
      evidence:research.evidence,anchor:research.anchor} : null
    },
-   primaryObjective:research ? {...research.primary} : null,
+   primaryObjective:research ? {...research.primary,origin:hypothesis} : null,
+   facetOrigin:hypothesis, facetScope:research?.facetScope ?? research?.scope ?? null,
    secondaryFacets:[...(research?.secondary || [])], also:alsoOf(entry.b),
-   technicalDemand:{personalGrade:technical || null,factors:[...(research?.technical || [])]},
-   physicalDemand:{personalGrade:physical || null,factors:[...(research?.physical || [])]},
+   technicalDemand:{factorOrigin:hypothesis,personalGrade:technical || null,factors:[...(research?.technical || [])]},
+   physicalDemand:{factorOrigin:hypothesis,personalGrade:physical || null,factors:[...(research?.physical || [])]},
    conditions:{configured:configuredConditions(entry.b),documented:research ? {...research.conditions} : null},
    relations
   }

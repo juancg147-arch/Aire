@@ -18,11 +18,22 @@ for (const research of Object.values(libraryResearch)) {
  const [method,name,locator] = research.guide
  const matches = profiles.filter(p => p.source.guide?.exact && p.source.guide.methodId === method && p.source.guide.name === name && p.source.guide.locator === locator)
  assert.equal(matches.length,1,`${method} / ${name}`)
+ const item = matches[0]
+ assert.equal(item.source.research.locatorStatus,["ar","bai","vc"].includes(method) ? "E/V" : "V")
+ assert.equal(item.source.guide.origin,"guides.js")
+ for (const origin of [item.primaryObjective.origin,item.facetOrigin,item.technicalDemand.factorOrigin,item.physicalDemand.factorOrigin]) assert.equal(origin,"aire-hypothesis")
+ if (research === libraryResearch.cichowiczGroupA) assert.match(item.facetScope,/A–J/)
+ if (research === libraryResearch.baiLinChain) assert.deepEqual(item.relations,[])
  assert.equal(matches[0].primaryObjective.facet,research.primary.facet)
  assert.equal(matches[0].source.research.scope,research.scope)
  assert.equal(matches[0].source.research.anchor,research.anchor)
  assert(!matches[0].secondaryFacets.includes(matches[0].primaryObjective.facet))
 }
+assert.deepEqual(libraryResearch.stampBending.physical,['Excursión','Sostén'])
+assert.match(libraryResearch.stampBending.conditions.pulse,/pulso/)
+assert.match(libraryResearch.gekkerClarke.conditions.articulation,/K aislada corresponde a Gekker/)
+assert.equal(libraryResearch.baiLinReturn.conditions.density,null)
+assert.equal(libraryResearch.arbanDouble.conditions.density,null)
 assert.equal(profiles[0].mainReference,true)
 assert.equal(profiles[0].methodId,'fr')
 assert.equal(profiles[0].source.research.scope,'document')
