@@ -6,7 +6,7 @@ import {sql,all,getHead,readRows,writeRows,payloadStatements,content,metaColumns
 import {relationsOf} from './repository.mjs'
 const token=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{16,80}$/.test(v)
 const ordered=rows=>rows.slice().sort((a,b)=>ref(a)<ref(b)?-1:ref(a)>ref(b)?1:0)
-async function fingerprint(s){
+export async function fingerprint(s){
  return sha256(canonicalJSON([s.format,s.canonical,s.origin,s.legacyMap,ordered(s.rows).map(r=>[r.kind,r.key,r.digest])]))
 }
 const job=(db,u,g)=>sql(db,'SELECT * FROM aire_generations WHERE uid=? AND gen=?',u,g).first()

@@ -369,7 +369,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    if(entityRepository){
     const x=await entityRepository.open()
     network(navigator.onLine===false);save.rev=x.revision;save.localDurable=true;save.entityBlocked=x.reviewNeeded===true;save.entityReviewable=x.reviewNeeded===true;adopt(x.diary)
-    S(x.reviewNeeded?'Cambios pendientes de revisión':x.recoveredClock?'Reloj recuperado en pausa · cambios pendientes':x.pending?'Cambios guardados · pendientes':'Copia confirmada · revisión '+x.revision);if(x.reviewNeeded)T(4);return
+    S(x.reviewNeeded?'Cambios pendientes de revisión':x.recoveredClock?'Reloj recuperado en pausa · cambios pendientes':x.pending?'Cambios guardados · pendientes':'Copia confirmada · revisión '+x.revision);if(x.reviewNeeded)T(4);else if(x.pending)syncSoon();return
    }
    if(local){
     save.storage=localKey
@@ -409,6 +409,27 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    else S('Sin confirmar · cambios guardados en dispositivo')
   }finally{save.busy=false;B(false)}
  }
+ // Sincronización sola del almacenamiento por registros: sin avisos ni bloquear la pantalla.
+ async function syncQuiet(){
+  if(save.locked||save.busy||save.entityBlocked||save.localDurable===false||save.syncing||globalThis.navigator?.onLine===false)return
+  save.syncing=true;sending(save);const ticket=save.entityTicket,studying=!!running(save.latest)?.timer?.at
+  const show=x=>{if(x?.diary&&ticket===save.entityTicket)adopt(x.diary)}
+  try{
+   const x=await entityRepository.sync({studying});show(x)
+   if(x.status==='conflict'||x.status==='blocked'){save.entityBlocked=true;save.entityReviewable=true;S('Cambios pendientes de revisión')}
+   else{save.rev=x.revision;if(ticket===save.entityTicket)S(x.status==='waiting'?'Cambios guardados · pendientes':'Al día')}
+  }catch(e){
+   show(e)
+   if(e.code==='LOCKED'||[401,403].includes(e.status))lockAccount()
+   else if(['STALE','BLOCKED','INVALID'].includes(e.code)){save.entityBlocked=true;save.entityReviewable=false;S('Copia pendiente de revisión · exporta ahora')}
+   else S('Sin confirmar · cambios guardados en dispositivo')
+  }finally{save.syncing=false;if(ticket!==save.entityTicket)syncSoon(!!running(save.latest)?.timer?.at)}
+ }
+ function syncSoon(clock=false){
+  if(!entityRepository?.auto)return
+  const wait=globalThis.document?.hidden&&!clock?0:planSend(save,clock);if(wait===null)return
+  clearTimeout(save.t);save.t=setTimeout(syncQuiet,wait)
+ }
  async function reviewEntities(){
   if(!entityRepository||!save.entityReviewable||save.localDurable===false||save.busy)return
   if(running(save.latest)?.timer?.at)return alert('Pausa el reloj antes de revisar los cambios.')
@@ -439,7 +460,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   finally{save.busy=false;B(false)}
  }
  async function flush(){
-  if(entityRepository)return syncEntities()
+  if(entityRepository)return entityRepository.auto?syncQuiet():syncEntities()
   if(local||save.locked||save.busy||save.action)return
   if(save.offline&&globalThis.navigator?.onLine===false)return
   if(!save.pending)return
@@ -593,7 +614,16 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   async function refresh(){
    if(entityRepository?.checkAccess){
     if(save.locked||!save.latest||save.busy)return
-    try{const x=await entityRepository.checkAccess({online:navigator.onLine!==false});network(x.offline);if(!x.offline)R(x.changed&&!x.pending)}
+    try{const x=await entityRepository.checkAccess({online:navigator.onLine!==false});network(x.offline)
+     if(entityRepository.auto&&!x.offline&&x.pending){syncSoon();return}
+     const now=running(save.latest)
+     if(entityRepository.auto&&x.changed&&canAdopt(save,{open:!!document.querySelector?.('dialog[open]'),typing:['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName),running:!!now?.timer?.at})){
+      const ticket=save.entityTicket,y=await entityRepository.refresh();if(ticket!==save.entityTicket)return
+      save.rev=y.revision;adopt(y.diary);R(false);S('Al día')
+      if(save.tab===0&&running(y.diary)?.sessionId!==now?.sessionId){TR([]);scrollPositions.current[5]=0;T(5);window.scrollTo(0,0)}
+      return
+     }
+     if(!x.offline)R(x.changed&&!x.pending)}
     catch(e){if(e.code==='LOCKED'||[401,403,409].includes(e.status))lockAccount();else if(e.name==='TypeError')network(true)}
     return
    }
@@ -662,7 +692,8 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    adopt({...d});S('Guardando en dispositivo…')
    job.then(x=>{
     if(ticket!==save.entityTicket)return
-    save.localDurable=true;S(x.status==='confirmed'?'Copia confirmada · revisión '+x.revision:'Cambios guardados · pendientes')
+    save.localDurable=true;if(x.diary)adopt(x.diary)
+    S(x.status==='confirmed'?'Copia confirmada · revisión '+x.revision:'Cambios guardados · pendientes');syncSoon(clock)
    },e=>{
     if(ticket!==save.entityTicket)return
     if(e.code==='LOCKED'||[401,403].includes(e.status)){lockAccount();return}

@@ -224,8 +224,8 @@ async function dependencySet(db,u,h,c){
  if(plans.size)await select("kind IN ('occurrence','session') AND (kind,k) IN (SELECT kind,k FROM aire_refs WHERE uid=? AND gen=? AND target='plan' AND dest IN (SELECT value FROM json_each(?)))",u,g,JSON.stringify([...plans]))
  for(const r of await many([...cycles].map(k=>['cycle',k]))){if(!r)reject(422,'Microciclo inexistente');if(r.payload.meso)mesos.add(idKey(r.payload.meso))}
  // Retain a plan that remains in each cycle after moves/deletions.
- const kept=new Set(),candidates=(await all(sql(db,`SELECT * FROM (SELECT ${metaColumns},row_number() OVER (PARTITION BY parent ORDER BY rank) AS n FROM aire_current WHERE uid=? AND gen=? AND kind='plan' AND parent IN (SELECT value FROM json_each(?))) WHERE n<=33 ORDER BY parent,n`,u,g,JSON.stringify([...cycles]))))
-  .filter(p=>{if(kept.has(p.parent))return false;if(!old.has(ref(p)))kept.add(p.parent);return true}).map(({n,...p})=>p)
+ const kept=new Set(),candidates=(await all(sql(db,`SELECT kind,key,parent,rank,day,digest,payloadDigest,size,rev FROM (SELECT ${metaColumns},row_number() OVER (PARTITION BY parent ORDER BY rank) AS n FROM aire_current WHERE uid=? AND gen=? AND kind='plan' AND parent IN (SELECT value FROM json_each(?))) WHERE n<=33 ORDER BY parent,n`,u,g,JSON.stringify([...cycles]))))
+  .filter(p=>{if(kept.has(p.parent))return false;if(!old.has(ref(p)))kept.add(p.parent);return true})
  await load(candidates)
  for(const r of await many([...mesos].map(k=>['meso',k])))if(r?.payload.macroId)macros.add(idKey(r.payload.macroId))
  await many([...macros].map(k=>['macro',k]))

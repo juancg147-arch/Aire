@@ -135,6 +135,9 @@ Safari → Compartir → *Añadir a pantalla de inicio*. Se instala como **Aire 
 - Una versión nueva se abre sola al volver a Aire si no hay nada a medias. Si lo hay, aparece *Actualizar Aire*.
 - El nombre y los iconos (`/manifest.webmanifest`, `/icono-180.png`, `/icono-192.png`, `/icono-512.png`) se ven sin la clave, porque el iPhone los pide sin la sesión. No contienen datos. Es lo único abierto.
 
+### Ensayo de la ampliación del diario
+*Ensayo*, en la franja superior. Usa otra persona ficticia y se borra desde la misma pantalla. [Qué comprueba](AMPLIACION_DIARIO.md).
+
 ### Sin comprobar todavía
 La instalación, el teclado, la pantalla encendida y el sonido tras una llamada, en un iPhone y un iPad reales.
 
