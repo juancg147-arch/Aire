@@ -36,7 +36,7 @@ export const dossiers={
   ['Dos recorridos','El informe localiza B1 cromático en PDF 19 y B2 diatónico en PDF 20. Cada recorrido tiene su propia referencia.']],
  pedagogy:'Como hipótesis de Aire, elige un tramo que permita escuchar con claridad la desviación y el regreso. Para comparar con Stamp o Sachs, comprueba la zona, la amplitud y el sostén de cada recorrido.',
  evaluate:'Registra B1 o B2, el tramo elegido y la facilidad de regreso al centro. Separa la precisión de la excursión y la demanda del sostén.',
- sources:['motor'],related:['st','sa']},
+ sources:[],related:['st','sa']},
  st:{scope:'PDF 2–5, 10–12, 18–29 · calentamiento e instrucciones',aim:'Preparar la respuesta, reconocer el centro y coordinar cambios de afinación y registro.',principles:[
  ['Secuencia de preparación','La copia diferencia ejercicios respiratorios, labios solos, vibración de boquilla y trompeta. En labios solos se indica comenzar en el grave y mantener la primera altura 6–8 pulsos antes de ascender; no atribuir ese número a todas las largas de trompeta. El nº 3 de boquilla aspira a conectar una octava por respiración.'],
  ['Alternativas de calentamiento','3a y 3b son alternativas y la tradición se amplió con estudios suplementarios editados por Thomas Stevens. No es obligatorio realizar cada variante en una sola sesión.'],

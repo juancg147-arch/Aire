@@ -127,6 +127,16 @@ const newIds = new Set(additions.map(([method,name,page,category,facet,secondari
  return p.id
 }))
 assert.equal(newIds.size,3)
+for (const [page,name] of [['19','bending · b1 cromático'],['20','bending · b2 diatónico']]) {
+ const id = JSON.stringify(['benjamín moreno',name,'pdf '+page,''])
+ assert(newIds.has(id),'el crédito de sección no forma parte del identificador del libro')
+ const p = fresh.find(x => x.id === id)
+ assert.match(p.source.research.family,/Moreno\/Aubier/)
+}
+const molina76 = fresh.find(p => p.source.guide?.locator === '76' && newIds.has(p.id))
+assert.match(molina76.source.research.pattern,/cambios de posición/)
+assert.equal(molina76.conditions.documented.density,null)
+
 const oldMolina = fresh.find(p => p.methodId === 'mo' && p.name === 'Flexibilidad · rutina I')
 assert.equal(oldMolina.reference,'PDF 12–15')
 assert.equal(oldMolina.source.research,null)

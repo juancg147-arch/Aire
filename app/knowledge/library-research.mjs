@@ -37,10 +37,10 @@ export const libraryResearch = {
   guide:['mo','Flexibilidad · ejercicio 1 (PDF 76)','76'], scope:'exercise', kind:'method-material', evidence:'13 §2.1, 17 §4',
   locatorStatus:'V', anchor:'Flexibilidad, ejercicio 1, PDF 76',
   context:{edition:'12 rutinas para trompeta · copia de 120 páginas PDF del informe 13',
-   family:'Flexibilidad · grupos breves', limits:'Rutina N. El crédito a Davis de PDF 69 no verifica el origen del ejercicio de PDF 76.'},
+   family:'Flexibilidad · grupos breves', pattern:'Grupos breves con cambios de posición.', limits:'Rutina N. El crédito a Davis de PDF 69 no verifica el origen del ejercicio de PDF 76.'},
   primary:{facet:'F1',goal:'Comprobar la respuesta y la precisión del enlace al cambiar de posición.'}, secondary:['F2'],
   technical:['Precisión de las transiciones entre posiciones'], physical:['Amplitud','Longitud de los grupos'],
-  conditions:{register:null,articulation:null,dynamics:null,density:'Grupos breves con cambios de posición.',pulse:'Tempo moderado en la muestra.'},
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:'Tempo moderado en la muestra.'},
   adjustments:['Fragmento y zona del registro','Pulso y pausas, comprobando la duración de cada pasada']
  },
  morenoB1: {
