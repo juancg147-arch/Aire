@@ -103,6 +103,11 @@ cases.push(
  {id:'dos-sesiones-un-dia',title:'El mismo ejercicio en dos sesiones del mismo día',b:flex,days:[['2026-12-01',base],['2026-12-04',sets(set('correct',96,1,2))],['2026-12-04',again]],
   legacy:{good:[96,null,null],reliability:['3/3','1/2','4/5']},expected:{96:{consolidate:[3,3,1],correct:[1,2,1],unordered:[4,5,1],retention:'observado'}}})
 
+// Mismo descanso previsto: solo el medido dice si la exposición fue la misma, y sin él no se sabe.
+const paused=(effort,rest)=>({...sets(set('consolidate',96,3,3,{effort})),...(rest==null?{}:{elapsed:60+rest,timedPlay:60,timedRest:rest,timedOther:0})}),rested=(id,title,rest,exposure)=>({id,title,b:{...flex,rest:'10'},days:[['2026-12-01',paused('7',30)],['2026-12-04',paused('5',rest)]],
+ legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision','effort'],exposure})
+cases.push(rested('misma-pausa-medida','Misma pausa prevista y medida',30,true),rested('otra-pausa-medida','Misma pausa prevista, otra medida',90,false),rested('pausa-sin-medir','Misma pausa prevista, sin medir un día',null,null))
+
 // Notas largas: la primera entrega no crea recuentos por nota, así que ninguna crea referencia.
 const route=['Do4','Mi4','Sol4'].map((note,i)=>({id:'n'+i,note,on:8,off:8,dynamic:'mf'})),long={c:1,kind:'long',bpm:'',noteRoute:route}
 const held=(rating,marks=[])=>({done:true,rating,noteRoute:route.map((x,i)=>({...x,actualOn:8,actualOff:8,mark:marks[i]||'Bien'}))})

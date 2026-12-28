@@ -23,6 +23,7 @@ for(const c of all){
   const xs=attemptsOf(facts),v=compareConditions(p.family,xs[0],xs.at(-1))
   assert.deepEqual([v.level,...v.differs,...v.oneSided,...v.context],c.compare,c.id)
   if(c.supports)assert.deepEqual(v.supports,c.supports,c.id)
+  if('exposure' in c)assert.equal(v.exposure.same,c.exposure,c.id+': un descanso previsto igual no demuestra la misma carga')
  }
  assert.deepEqual([JSON.stringify(d),JSON.stringify(facts)],[before,copy],c.id+': solo lee')
 }

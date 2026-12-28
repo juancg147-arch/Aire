@@ -131,7 +131,7 @@ Primero, la identidad: mismo ejercicio y misma modalidad. Después, los ejes de 
 | **Precisión:** ¿sale igual de limpio? | Es directa o parcial y ningún eje decisivo consta solo en un lado. Es lo único que responde a una comprobación | Queda pendiente |
 | **Esfuerzo o regularidad bajo carga:** ¿cuesta menos? | Además, coinciden descanso, sostén y repeticiones previstos, y los intentos realizados | Se muestran ambos datos y qué cambió, sin decir que mejora |
 
-Descanso previsto, descanso medido e intentos realizados se muestran por separado. El descanso medido nunca decide: no hay un margen aprobado para considerarlo igual. Si el previsto no consta en ninguno, se indica.
+Descanso previsto, descanso medido e intentos realizados se muestran por separado. El descanso medido nunca decide: no hay un margen aprobado para considerarlo igual. Si el previsto no consta en ninguno, se indica. Que coincida el previsto tampoco demuestra la misma carga: si el medido difiere o no consta, se muestran los valores junto al esfuerzo, sin decir que la exposición fue igual.
 
 | Ejemplo | Nivel | Se diría |
 | --- | --- | --- |
@@ -196,7 +196,8 @@ exerciseProgress(facts, {question?}) → {
     wholeResult: [{ref, rating, quality, control, effort, provenance, content}]}],
   unattributed, conflicts, transfer, legacy: {tempos, reliability, checks}
 }
-compareConditions(family, a, b) → {level, differs, oneSided, unstated, context, supports: ['precision', 'effort']}
+compareConditions(family, a, b) → {level, differs, oneSided, unstated, context, supports: ['precision', 'effort'],
+  exposure: {attempts: [a, b], restPlanned: [a, b], restMeasured: [a, b], same: true | false | null}}
 ```
 `refs` identifica cada intento con `sessionId`, `index` y `order`; sin series, `order` es `null`. Cada dato general se cita una vez, con su procedencia: un esfuerzo que sale del máximo de las series no es otra declaración.
 
