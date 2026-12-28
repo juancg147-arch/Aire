@@ -11,6 +11,9 @@ rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true})
 cpSync('dist/server',out+'/server',{recursive:true});rmSync(out+'/server/wrangler.json',{force:true})
 cpSync('dist/client',out+'/cliente',{recursive:true});cpSync('drizzle',out+'/migraciones',{recursive:true,filter:x=>!x.includes('meta')})
 await build({entryPoints:['scripts/entorno/servidor.mjs'],outfile:out+'/entrada.js',bundle:true,format:'esm',target:'es2022',external:['./server/index.js'],charset:'utf8'})
+// Nombre e icono propios, para no confundirla con la aplicación de uso diario.
+cpSync('scripts/entorno/iconos',out+'/cliente',{recursive:true})
+write(out+'/cliente/manifest.webmanifest',JSON.stringify({...JSON.parse(read('public/manifest.webmanifest','utf8')),name:'Aire Pruebas',short_name:'Aire Pruebas'}))
 mkdirSync(out+'/cliente/prueba');mkdirSync(out+'/cliente/demo');
 await build({stdin:{contents:"import {previewFixture} from './scripts/preview-fixture.mjs';import {today} from './app/model.js';window.ejemplos=()=>JSON.stringify(previewFixture(today()))",resolveDir:process.cwd()},outfile:out+'/cliente/prueba/ejemplos.js',bundle:true,minify:true,format:'iife',target:'safari16',charset:'utf8'})
 for(const x of ['barra.js','limpiar.html'])cpSync('scripts/entorno/'+x,out+'/cliente/prueba/'+x)
@@ -32,6 +35,6 @@ try{
  let html
  for(let i=0;i<120&&!html;i++)try{const r=await fetch(origin+'/',{headers:{Accept:'text/html'}});if(r.ok)html=await r.text();else throw Error()}catch{await new Promise(r=>setTimeout(r,250))}
  if(!html?.includes('</head>')||!html.includes('/_next/static/'))throw Error('No se pudo preparar la página de inicio.')
- write(out+'/cliente/prueba/inicio.html',html.replace('</head>','<script src="/prueba/barra.js" defer></script></head>'))
+ write(out+'/cliente/prueba/inicio.html',html.replace('name="apple-mobile-web-app-title" content="Aire"','name="apple-mobile-web-app-title" content="Aire Pruebas"').replace('</head>','<script src="/prueba/barra.js" defer></script></head>'))
 }finally{const closed=new Promise(r=>dev.on('close',r));dev.kill('SIGTERM');await closed;rmSync('outputs/entorno-inicio',{recursive:true,force:true})}
 console.log(out+' · '+made.text)

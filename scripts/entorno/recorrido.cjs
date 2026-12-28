@@ -18,10 +18,14 @@ async function main(){
   await ready()
   const {PATHS}=await import('./cloudflare.mjs'),{derive,COOKIE}=await import('./acceso.mjs'),key='clave-Ficticia-solo-9417',lock=await derive(key)
   const shut=async(status,headers)=>{for(const x of [...PATHS,'/aire.svg','/local/aire.html','/signin-with-chatgpt'])for(const method of ['GET','POST','HEAD','OPTIONS']){const r=await fetch(origin+x,{method,headers,redirect:'manual'});assert.equal(r.status,status,method+' '+x+' debe estar cerrado');assert(!r.headers.get('set-cookie'));assert(!/aire-|sessions/i.test((await r.text()).replaceAll(COOKIE,'')),x+' no revela nada')}}
-  await shut(503,{});await stop(server)
+  const shutPaths=async xs=>{for(const x of xs)assert.equal((await fetch(origin+x,{redirect:'manual'})).status,401,x)}
+  await shut(503,{});assert.equal((await fetch(origin+'/icono-180.png')).status,503);await stop(server)
   // Con cerradura: sin sesión, con una inventada y con identidades de fuera.
   server=start('--var','CERRADURA:'+lock);await ready()
   const later=Math.floor(Date.now()/1000)+3600;await shut(401,{});await shut(401,{Accept:'text/html',Cookie:COOKIE+'='+later+'.'+lock,'Cf-Access-Authenticated-User-Email':'persona@example.com','oai-authenticated-user-id':'persona-ficticia'})
+  // Sin entrar solo se ven el nombre y los iconos, y no abren ninguna otra ruta.
+  assert.equal((await (await fetch(origin+'/manifest.webmanifest')).json()).name,'Aire Pruebas');for(const n of [180,192,512])assert.equal((await fetch(origin+'/icono-'+n+'.png')).headers.get('content-type'),'image/png')
+  await shutPaths(['/version.json','/icono-180.png/../api/log','/icono-180.png/','/%2Fapi/log','/prueba/inicio.html','/prueba/ejemplos.js','/prueba/medida']);assert.equal((await fetch(origin+'/icono-180.png',{method:'POST'})).status,401)
   const enter=(clave,headers={})=>fetch(origin+'/prueba/entrar',{method:'POST',redirect:'manual',headers,body:new URLSearchParams({clave})})
   for(const [clave,headers] of [['otra-Clave-ficticia-99'],[''],[lock],[key,{Origin:'https://otro.example.com'}]]){const r=await enter(clave,headers);assert.equal(r.status,401);assert(!r.headers.get('set-cookie'))}
   const opened=await enter(key),cookie=opened.headers.get('set-cookie').split(';')[0];assert.equal(opened.status,303);assert.equal(opened.headers.get('location'),'/')
@@ -43,12 +47,19 @@ async function main(){
   await phone.button(/^Empezar ahora/).click();const started=await saved(first.rev,'inicio de la sesión');assert(started.log.sessions.some(s=>!s.done))
   await tablet.p.reload();await tablet.p.getByText('Estudio en curso').waitFor();await tablet.shot('ipad')
   console.log('OK Lo iniciado en el iPhone se continúa en el iPad')
+  // Versión nueva: con un estudio en curso solo avisa.
+  const back=x=>x.p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))
+  await tablet.p.route('**/version.json',x=>x.fulfill({json:{shell:'otra-version'}}));await back(tablet);await tablet.p.getByText('Hay una actualización disponible.').waitFor();assert(await tablet.p.evaluate(()=>!sessionStorage.getItem('aire-version')))
   // Conexión de ChatGPT: lectura de la misma cuenta ficticia.
   const mcp=await (await fetch(origin+'/mcp',{method:'POST',headers:me,body:JSON.stringify({id:1,method:'tools/call',params:{name:'consultar_agenda',arguments:{}}})})).json();assert(!mcp.result.isError);assert(JSON.parse(mcp.result.content[0].text).dias.length)
   console.log('OK Consulta de la agenda como ChatGPT')
   // El iPad reinicia. El iPhone tenía el reloj en marcha: Aire conserva su tiempo y avisa, no lo borra.
   const restart=async x=>{await x.button('Reiniciar').click();await x.button('Pulsa otra vez').click();await x.p.waitForURL('**/prueba/limpiar.html').catch(()=>{});await x.p.waitForURL(origin+'/');await x.p.getByText(version.text).waitFor();await x.p.getByText('Al día').first().waitFor();assert.equal(await x.p.getByText('Estudio en curso').count(),0)}
   await restart(tablet);const reset=await log();assert(reset.rev>started.rev);assert(!reset.log.sessions.some(s=>!s.done))
+  // Sin nada a medias se abre sola, una vez.
+  await tablet.p.evaluate(()=>{window.antes=true});await back(tablet);await tablet.p.waitForFunction(()=>!window.antes);await tablet.p.getByText('Al día').first().waitFor()
+  await tablet.p.evaluate(()=>{window.antes=true});await back(tablet);await tablet.p.getByText('Hay una actualización disponible.').waitFor();await tablet.p.waitForTimeout(800);assert(await tablet.p.evaluate(()=>window.antes),'no recarga en bucle');await tablet.p.unroute('**/version.json')
+  console.log('OK Una versión nueva se abre sola solo si no hay nada a medias')
   await phone.p.reload();await phone.p.getByText('Borradores pendientes').first().waitFor();await phone.shot('borrador')
   await restart(phone);await tablet.p.reload();await tablet.p.getByText('Al día').first().waitFor();assert(!(await log()).log.sessions.some(s=>!s.done))
   console.log('OK Reiniciar recupera los ejemplos; un reloj en marcha en otro dispositivo no se pierde sin avisar')

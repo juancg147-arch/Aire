@@ -38,7 +38,10 @@ const door=gate({failed:true}),html=await door.text();assert.equal(door.status,4
 const code=read('scripts/entorno/desplegar.mjs','utf8'),config=read('scripts/entorno/preparar.mjs','utf8'),flow=read('.github/workflows/entorno-pruebas.yml','utf8'),server=read('scripts/entorno/servidor.mjs','utf8')
 assert(code.includes("'--secrets-file'")&&!config.includes('CERRADURA'),'la cerradura sube como secreto, con el contenido')
 assert(!code.includes('AIRE_LOCAL')&&!/vars:\{[^}]*AIRE_LOCAL/.test(config)&&config.includes("'--ip','127.0.0.1'"),'el modo local solo se usa al preparar, en la propia máquina')
-assert(server.indexOf('await remaining(')<server.indexOf('env.ASSETS.fetch')&&server.indexOf('await remaining(')<server.indexOf('app.fetch('))
+// Antes de comprobar la sesión solo se sirven el nombre y los iconos: cuatro rutas exactas, sin parámetros ni cookies.
+const open=server.split('\n').filter(x=>x.includes('PUBLIC'));assert.equal(open.length,2);assert.equal(open[0],"const PUBLIC=['/manifest.webmanifest','/icono-180.png','/icono-192.png','/icono-512.png']")
+assert(open[1].includes("PUBLIC.includes(url.pathname)&&['GET','HEAD'].includes(request.method))return env.ASSETS.fetch(new Request(new URL(url.pathname,url),{method:request.method}))"))
+{const rest=server.replace(open[1],'');assert(rest.indexOf('await remaining(')<rest.indexOf('env.ASSETS.fetch')&&rest.indexOf('await remaining(')<rest.indexOf('app.fetch('))}
 assert(config.includes("name:'aire-pruebas'")&&config.includes('preview_urls:false')&&config.includes('run_worker_first:true'))
 assert(!/uses: actions\/[\w-]+@v/.test(flow)&&!flow.includes('pull_request'),'credencial solo en main y con versiones fijadas')
 assert(!/previewFixture/.test(server),'el servidor no genera ejemplos')

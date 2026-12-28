@@ -24,16 +24,19 @@ async function enter(request,url,env){
  const key=(await request.formData().catch(()=>null))?.get('clave')
  return typeof key==='string'&&await opens(key,env.CERRADURA)?go({'Set-Cookie':await session(env.CERRADURA)}):gate({failed:true})
 }
+// El iPhone pide el icono y el nombre de la aplicación sin la sesión. Son lo único visible sin entrar.
+const PUBLIC=['/manifest.webmanifest','/icono-180.png','/icono-192.png','/icono-512.png']
 async function answer(request,env,ctx){
   const url=new URL(request.url)
   // Sin cerradura, o sin haber entrado, no se muestra nada. Va antes que cualquier archivo o consulta.
   if(!local(url,env)){
    if(!/^[0-9a-f]{64}$/.test(env.CERRADURA||''))return plain('Cerrado.',503)
+   if(PUBLIC.includes(url.pathname)&&['GET','HEAD'].includes(request.method))return env.ASSETS.fetch(new Request(new URL(url.pathname,url),{method:request.method}))
    if(url.pathname==='/prueba/entrar'&&request.method==='POST')return enter(request,url,env)
    const left=await remaining(request.headers.get('Cookie'),env.CERRADURA)
    if(!left)return page(request)?gate():plain('Acceso privado.',401)
    // Quien usa Aire a menudo no tiene que volver a escribir la clave.
-   if(page(request)&&left<DAYS*86400/2){const response=await inside(request,url,env,ctx),headers=new Headers(response.headers);headers.append('Set-Cookie',await session(env.CERRADURA));return new Response(response.body,{status:response.status,headers})}
+   if((page(request)||url.pathname==='/api/log'&&request.method==='GET')&&left<DAYS*86400/2){const response=await inside(request,url,env,ctx),headers=new Headers(response.headers);headers.append('Set-Cookie',await session(env.CERRADURA));return new Response(response.body,{status:response.status,headers})}
   }
   return inside(request,url,env,ctx)
 }

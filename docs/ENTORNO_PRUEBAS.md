@@ -128,7 +128,16 @@ Sirven para comparar; no son el consumo de Cloudflare. Para medirlo allí: *Acti
 
 Si un guardado supera el límite, falla y Aire conserva el borrador.
 
+### En el iPhone y el iPad
+Safari → Compartir → *Añadir a pantalla de inicio*. Se instala como **Aire Pruebas**, con icono marrón. Un acceso directo creado antes del 28/12/2026 hay que quitarlo y volver a añadirlo.
+
+- La aplicación instalada puede pedir la clave una vez, aunque Safari ya esté dentro. Después se renueva con el uso.
+- Una versión nueva se abre sola al volver a Aire si no hay nada a medias. Si lo hay, aparece *Actualizar Aire*.
+- El nombre y los iconos (`/manifest.webmanifest`, `/icono-180.png`, `/icono-192.png`, `/icono-512.png`) se ven sin la clave, porque el iPhone los pide sin la sesión. No contienen datos. Es lo único abierto.
+
 ### Sin comprobar todavía
+La instalación, el teclado, la pantalla encendida y el sonido tras una llamada, en un iPhone y un iPad reales.
+
 La vuelta automática a la versión anterior se ha ensayado con Cloudflare simulado.
 
 ## Límites

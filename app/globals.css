@@ -827,3 +827,9 @@ button.launch734{min-height:44px;color:var(--green);font-size:.87rem;padding:8px
  .tabset>button,main button,.tabset button,.player>.row button,.editline .cta button,.longOpts81 button,.study81 .longNote81 .noteTop81 button,.calendarActionsB2 button,.appointmentActionsB2 button,.activeReturnB2 button,.resumeB2 button,.monthGridB2 button,.planScheduleB2 .cta button,.roundRowB3 select,.draft731 summary,.compare734 summary{min-height:44px}
  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
 }
+/* Instalada o en horizontal: nada queda bajo la muesca ni bajo la barra de inicio. */
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.studying81 .study81{padding-top:10px}
+.studyDock81{padding-left:max(11px,calc((100vw - 850px)/2),env(safe-area-inset-left));padding-right:max(11px,calc((100vw - 850px)/2),env(safe-area-inset-right))}
+@media(max-width:720px){.shell81 nav{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}.pageSheet{padding-top:max(14px,env(safe-area-inset-top))}}

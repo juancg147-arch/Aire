@@ -117,6 +117,8 @@ export function deviceRecord(save,log,dirty){
 const shell=typeof __AIRE_SHELL__==='string'?__AIRE_SHELL__:'b745'
 export async function prepareShell(){
  if(!globalThis.navigator?.serviceWorker||!globalThis.caches)throw Error('Este navegador no admite el inicio sin conexión.')
+ // Pide al sistema que no borre la copia si falta espacio.
+ navigator.storage?.persist?.().catch(()=>{})
  const registration=await navigator.serviceWorker.register('/aire-sw.js?v='+shell,{scope:'/',updateViaCache:'none'})
  // register() can resolve with an older active worker before its update check.
  // Force a check if no candidate is installing; never accept an older cache.

@@ -1,6 +1,7 @@
 // @ts-nocheck
 'use client'
 import {dayText,many,sessionCount} from './words.mjs'
+import {newVersion,firstTry,idle,canInstall,shareable} from './app-shell.mjs'
 import {entityRef} from './entities/codec.mjs'
 import {EntityConflictPanel} from './EntityConflictPanel'
 import {ProposalInbox} from './ProposalInbox'
@@ -66,6 +67,11 @@ const storeKey=demo?'aire-b63-ensayo-1':'aire-local-2'
 const minutesOf=xs=>xs.reduce((t,x)=>t+Number(x.min),0)
 const getLog=()=>withDeadline(async signal=>{const r=await fetch('/api/log',{cache:'no-store',signal});if(!r.ok||r.redirected)throw new SyncError(r.redirected?401:r.status,'No se pudo confirmar la cuenta.');return r.json()})
 function downloadRaw(raw,filename='Aire-'+today()+'.json'){
+ const files=shareable(raw,filename)
+ if(files)navigator.share({files}).catch(e=>{if(e?.name!=='AbortError')saveRaw(raw,filename)})
+ else saveRaw(raw,filename)
+}
+function saveRaw(raw,filename){
  const a=document.createElement('a');a.download=filename;a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function download(log,filename){downloadRaw(JSON.stringify(log),filename)}
@@ -563,7 +569,12 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   load()
   const accordion=e=>{const el=e.target;if(el?.tagName!=='DETAILS'||!el.open||!el.parentElement)return;for(const sibling of el.parentElement.children)if(sibling!==el&&sibling.tagName==='DETAILS'&&sibling.open)sibling.open=false}
   document.addEventListener('toggle',accordion,true)
-  const check=()=>{if(!entityRepository&&!demo&&location.protocol!=='file:'&&!document.hidden)fetch('/version.txt',{cache:'no-store'}).then(r=>r.text()).then(v=>{if(Number(v)>8.5)W(true)}).catch(()=>{})}
+  const check=async back=>{
+   if(entityRepository||demo||local||location.protocol==='file:'||document.hidden)return
+   const version=await newVersion();if(!version)return
+   W(true)
+   if(back&&idle(save,!!document.querySelector?.('dialog[open]'))&&firstTry(version))location.reload()
+  }
   async function refresh(){
    if(entityRepository?.checkAccess){
     if(save.locked||!save.latest||save.busy)return
@@ -605,7 +616,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    network(true)
    if(!save.pending&&!save.conflict)S(save.deviceFailure?'Sin conexión · exporta ahora':'Sin conexión · guardado en dispositivo')
   }
-  check();const visibility=()=>{if(document.hidden)flush();else{check();refresh()}}
+  check();const visibility=()=>{if(document.hidden)flush();else{check(true);refresh()}}
   const storage=e=>{if(!local&&(save.uid||save.loadingUid)&&e.newValue){try{if(e.key==='aire-b62-revoke'&&e.newValue===save.grant?.id){setGrant(null);if(save.offline)lockAccount();return}if(e.key==='aire-b62-auth'&&e.newValue!==(save.uid||save.loadingUid)){lockAccount();return}const x=JSON.parse(e.newValue);if(x.uid===save.uid&&x.dirty===false&&x.rev>save.rev&&!save.pending&&!save.busy)R(true)}catch{}}}
   const exit=e=>{
    if(save.locked)return
@@ -937,6 +948,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  <button className="wide" disabled={busy||offline} onClick={previousAccount}>Descargar revisión inmediatamente anterior</button>
  </details>}
  {!entityRepository&&<label>Restaurar una copia de Aire<input type="file" accept=".json,application/json" disabled={busy||!restoreAvailable()} onChange={e=>{restoreFile(e.target.files[0]);e.target.value=''}}/></label>}</section>
+ {!demo&&canInstall()&&<details><summary>Usar como aplicación</summary><p>En Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». Aire se abrirá con su icono y a pantalla completa. Los registros son los mismos.</p></details>}
  <details><summary>Reloj y avisos</summary><p>Las pausas breves cuentan dentro de las tandas. Entra en el reloj de tanda para cambiar la distribución. Al navegar a otra sección se pausa el reloj. El cronómetro de ejecución registra tiempo de práctica, no detecta sonido por micrófono.</p><label className="check"><input type="checkbox" checked={!d.muted} onChange={e=>change(d,'muted',!e.target.checked)}/>Avisos sonoros en primer plano</label><label className="check"><input type="checkbox" checked={!d.noVisual} onChange={e=>change(d,'noVisual',!e.target.checked)}/>Avisos visuales</label><label className="check"><input type="checkbox" checked={!d.noDynamics} onChange={e=>change(d,'noDynamics',!e.target.checked)}/>Animación de reguladores</label><label className="check"><input type="checkbox" checked={!!d.haptics} onChange={e=>change(d,'haptics',e.target.checked)}/>Avisos hápticos (si el dispositivo los admite)</label><label className="check"><input type="checkbox" checked={!!d.autoBlockRest} onChange={e=>change(d,'autoBlockRest',e.target.checked)}/>Empezar siguiente tanda automáticamente tras el descanso</label><label className="check"><input type="checkbox" checked={!!d.keepBackground} onChange={e=>change(d,'keepBackground',e.target.checked)}/>Mantener reloj al ocultar la app, si el navegador lo permite</label><p>Mantén la pantalla encendida para escuchar los avisos. El tiempo previsto es una orientación: el reloj admite tiempo adicional. El tiempo real se registra al pausar o confirmar el ejercicio. Puedes corregirlo en Detalles.</p>
  {d.presets.map((x,i)=><div className="row" key={i}>{x.title}<button onClick={()=>{d.presets.splice(i,1);update()}}>Quitar preajuste</button></div>)}</details>
  <details><summary>Escalas de valoración</summary><p>Valoración, sonido y control · 1 inestable, 2 con dificultad, 3 aceptable, 4 bueno, 5 fácil y limpio.</p><p>Esfuerzo y fatiga · 0 reposo, 4 moderado, 6 exigente, 10 máximo. Tu referencia final es 6. Precisión · intentos limpios sobre el total.</p></details>
