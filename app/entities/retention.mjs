@@ -1,7 +1,7 @@
 // Limpieza de versiones intermedias del diario por piezas.
 // Se conservan las últimas 256 revisiones, el cierre de cada día y el inicio y el final de cada formato.
 // Una versión solo se borra cuando ninguna de esas revisiones la usa; la última de cada registro, nunca.
-import {sql,all,reject} from './d1.mjs'
+import {sql,all,reject,currentRev} from './d1.mjs'
 export const KEEP=256,EVERY=32
 const LIMIT=500,SPAN=1024
 // ¿Es la revisión `c` un punto que se conserva? Recibe la última revisión que ya queda fuera de las recientes.
@@ -34,4 +34,34 @@ export async function prune(db,u,{complete=false}={}){
 // Tras guardar, de vez en cuando. Un fallo aquí no afecta al guardado: se reintenta más adelante.
 export async function pruneAfter(db,u,rev){
  if(rev%EVERY===0)try{await prune(db,u)}catch{}
+ // En otro guardado, para no sumar las consultas de las dos limpiezas en la misma petición.
+ if(rev%EVERY===EVERY/2)try{await sweepAbandoned(db,u)}catch{}
+}
+
+// Preparaciones de migración o restauración abandonadas. Solo se vacía una que ya no puede activarse nunca:
+// no llegó a activarse y la cuenta ha pasado de su revisión de partida. Esa condición no puede deshacerse y la
+// comprueba también cada tanda al escribir, así que una que llegue tarde se rechaza antes o después de la limpieza.
+// Con la misma revisión de partida sigue siendo recuperable y no se toca. La ficha del intento se conserva: su
+// `mapping` queda como huella, sin contenido, y nada la lee porque la preparación se rechaza primero.
+const abandoned=`g.uid=?1 AND g.base<${currentRev('?1')} AND g.gen IS NOT (SELECT gen FROM aire_heads WHERE uid=?1)
+  AND NOT EXISTS(SELECT 1 FROM aire_commits c WHERE c.uid=?1 AND c.gen=g.gen)`
+// Correspondencias de una abandonada que no necesita ninguna preparación viva ni versión de otra. Las que solo
+// comparten varias abandonadas también sobran.
+const spare=`NOT EXISTS(SELECT 1 FROM aire_generations o WHERE o.uid=?1 AND o.mapping=g.mapping AND o.gen NOT IN (SELECT g.gen FROM aire_generations g WHERE ${abandoned}))`
+export async function sweepAbandoned(db,u){
+ // Una cortada nada más empezar no tiene versiones, solo su correspondencia.
+ const job=await sql(db,`SELECT g.gen FROM aire_generations g WHERE ${abandoned}
+  AND (EXISTS(SELECT 1 FROM aire_versions v WHERE v.uid=?1 AND v.gen=g.gen)
+   OR EXISTS(SELECT 1 FROM aire_payloads p WHERE p.uid=?1 AND p.digest=g.mapping) AND ${spare}
+    AND NOT EXISTS(SELECT 1 FROM aire_versions v WHERE v.uid=?1 AND v.body=g.mapping)) LIMIT 1`,u).first()
+ if(!job)return {generations:0}
+ // Primero el contenido que nadie más usa, mientras las versiones dicen cuál es; todo en una operación.
+ const unused=`uid=?1 AND digest IN (SELECT body FROM aire_versions WHERE uid=?1 AND gen=?2 UNION SELECT mapping FROM aire_generations WHERE uid=?1 AND gen=?2)
+  AND digest NOT IN (SELECT body FROM aire_versions WHERE uid=?1 AND gen<>?2
+   UNION SELECT mapping FROM aire_generations WHERE uid=?1 AND gen NOT IN (SELECT g.gen FROM aire_generations g WHERE ${abandoned}))`
+ await db.batch([
+  ...['aire_chunks','aire_payloads'].map(t=>sql(db,`DELETE FROM ${t} WHERE ${unused}`,u,job.gen)),
+  ...['aire_refs','aire_current','aire_versions'].map(t=>sql(db,`DELETE FROM ${t} WHERE uid=?1 AND gen=?2`,u,job.gen))
+ ])
+ return {generations:1}
 }
