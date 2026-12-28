@@ -6,10 +6,14 @@
 
 Juan abre Aire y encuentra una sesión reconocible, con su base técnica habitual, uno o varios desarrollos justificados y descansos. Si dispone de menos tiempo, la misma sesión puede reducirse sin convertirse en una sesión distinta ni generar deuda. Si cambia un mes, se revisa el objetivo, no se resetea todo. La capacidad prioritaria expresada de resistencia/eficiencia se trabaja a través de calidad en situaciones reales, no añadiendo minutos por obligación.
 
-Este documento operacionaliza 20 y 24 (K24-04–08, Q24-04/05/07/08) y los hallazgos AI-03/04/11/12/15 de la auditoría #85. No sustituye sus fuentes ni repite la evidencia. #82 y #85 integrados; #81 integrado. #72, #77, #80 y #83 integrados; #76, #79 y #84 abiertos con observaciones de revisión. #21 no resuelto. El catálogo es trabajo de Codex: sólo se define el contrato de consulta, no fichas, alias ni clasificación.
+Este documento operacionaliza 20 y 24 (K24-04–08, Q24-04/05/07/08) y los hallazgos AI-03/04/11/12/15 de la auditoría #85. No sustituye sus fuentes ni repite la evidencia. #82 y #85 integrados; #81 integrado. #72, #77, #80 y #83 integrados; #76, #79 y #84 abiertos; ver estado actualizado abajo. #21: dirección resuelta por #91; implementación pendiente. El catálogo es trabajo de Codex: sólo se define el contrato de consulta, no fichas, alias ni clasificación.
 
 
-**Coordinación al cierre:** Codex abrió #88 (inventario de cobertura: 132 identidades, 56 coincidencias exactas de guía, 68 orientativas y 8 sin guía, recuento comunicado, no certificación editorial) y #89 (consulta `libraryProfiles(diary)`, once perfiles piloto y relaciones dirigidas, sin conexión al entrenador). Ambos abiertos sobre la misma base; esperar su revisión/integración antes de consumir el contrato; no duplicar consulta, perfiles ni inventario. La conexión a trainer permanece bloqueada por #84/#21 en #89.
+**Coordinación al cierre:** Codex abrió #88 (inventario de cobertura: 132 identidades, 56 coincidencias exactas de guía, 68 orientativas y 8 sin guía, recuento comunicado, no certificación editorial) y #89 (consulta `libraryProfiles(diary)`, once perfiles piloto y relaciones dirigidas, sin conexión al entrenador). Ambos abiertos sobre la misma base; esperar su revisión/integración antes de consumir el contrato; no duplicar consulta, perfiles ni inventario. La conexión a trainer permanece bloqueada por la integración de #84, preparación de #98 y alcance técnico autorizado según #91; #21 tiene dirección aprobada.
+
+**Precedencia (revisión 28/12):** [PR #91](https://github.com/juancg147-arch/Aire/pull/91), P1.1–P4.10, consolida las 33 decisiones confirmadas por Juan; #21/#29 tienen resuelta la dirección, aunque siguen abiertos para concreción técnica. El documento #91 aún es un PR, no una regla activa ni autorización de código, esquema, migración, tratamiento de datos reales o publicación. Las propuestas anteriores se subordinan a estas decisiones; no se repiten cuestionarios.
+
+**Estado técnico al cierre de esta revisión (main 4be1f86):** #76 en 30887e0 y #84 en cba06b7, ambos abiertos, correcciones verificadas en pruebas focales independientes y recomendados para integración tras autorización; no integrados. #76 separa completo/parcial por nota o vuelta, «Solo tiempo» con origen y «Sin medición»; 0 declarado es dato, descartados/omitidos aparte. #84 separa procedencia de tempos trabajados, satisfactorio y tempo único no-comparable; ceros medidos y modalidades según timeSources, sin cambiar criterio legado. Verificar diff compartido clock.mjs al integrar. #79 en d8addb2 corrige por registro atómico la carrera residual de preparaciones (11 grupos y 48 comprobaciones relacionadas comunicadas por Claude); falta revisión independiente de esa punta, sin Cloudflare real ni migración. #98 es issue de preparación T30-03: plan breve ahora; código de hechos compartidos sólo tras integrar #76/#84 y autorización concreta, sin alterar complete, métricas o reglas. No es un PR ni duplica biblioteca #89.
 
 ## 2. Unidad de control: una oportunidad que se puede realizar de distintas maneras
 
@@ -19,7 +23,7 @@ Tres fotos: original O, vigente V y realizado R. Las ediciones temporales se apl
 
 ## 3. Estructura personal de una rutina
 
-En el editor existente, un rol es una sugerencia de orden, no campo obligatorio ni objetivo de cobertura. Preparación/base, desarrollo con énfasis, comprobación/retorno y opcionales. Se conservan los roles P/D/C/T del 17 como contexto semántico editorial; no duplicarlos si el producto ya expresa la misma función. El rol de una ocurrencia no cambia la intención de una serie (#21). Un retorno puede estar dentro de una base.
+En el editor existente, un rol es una sugerencia de orden, no campo obligatorio ni objetivo de cobertura. Preparación, desarrollo, consolidación y transferencia (P3.4); la base habitual, el énfasis, retorno y opcionalidad son decisiones de organización distintas. Se conservan los roles P/D/C/T del 17 como contexto semántico editorial; no duplicarlos si el producto ya expresa la misma función. El rol de una ocurrencia no cambia la intención de una serie (#21). Un retorno puede estar dentro de una base.
 
 | Componente configurable | Candidatos personales, no receta | Qué conservar al adaptar |
 |---|---|---|
@@ -34,7 +38,7 @@ El conjunto no exige hacer todos los métodos ni todas las familias cada día. E
 
 ## 4. Generación: ordenar sin inventar dosis
 
-Propuesta funcional, susceptible de aprobación por pasos. Un generador autorizado podría proceder así:
+Dirección aprobada P2.1–P2.8 y P3.4–P3.8; el procedimiento concreto es propuesta funcional, pendiente de autorización de alcance. Un generador autorizado podría proceder así:
 
 1. Leer fechas/ventanas disponibles, eventos de agenda que Juan haya decidido considerar, sesión activa y rutina elegida. Sin dato de disponibilidad: conservar duración flexible; no asumir 90 minutos exactos.
 2. Partir de la última rutina explícita o semana elegida, copiar identidad y parámetros; no entrenar un modelo con frecuencia de uso. Semántica de Friedrich ya integrada. Si no hay rutina, ofrecer configurar/duplicar una existente; no llenar una lista arbitraria.
@@ -72,11 +76,15 @@ Ejemplo de cuatro revisiones orientativas, no cuatro semanas obligatorias: estab
 | Contexto | Orden, pausa, preparación, clase/ensayo | Un evento no cuantifica automáticamente carga. |
 | Atención | Qué intenta mejorar hoy | Opcional; no exigir finalidad a todas las series. |
 
-Planificación puede mostrar distribución por primaria y etiquetas complementarias «también trabaja». Lo integrado no añade minutos ni satisface metas por defecto (#29). Escalas/arpegios/intervalos distinguibles en selección, clasificación histórica intacta mientras no haya aprobación. Unidad de meta actual preservada; cualquier nueva meta instrumental temporal es distinta y versionada. Nunca sumar BPM, esfuerzo, amplitud o dificultad en un índice de carga.
+Planificación distingue capacidad principal y secundarias. P3.2 aprueba diferenciar escalas, arpegios e intervalos como capacidades específicas, visualmente agrupadas y conservando el historial. No reclasificar automáticamente registros previos; falta concretar catálogo, mapeo histórico, unidades y consumidores. P3.3 permite que las secundarias contribuyan a objetivos por evidencia pertinente, no por etiqueta ni tiempo. Unidad de meta actual preservada hasta autorizar su transición; cualquier nueva meta instrumental temporal es distinta y versionada. Nunca sumar BPM, esfuerzo, amplitud o dificultad en un índice de carga.
+
+**Evidencia secundaria (P3.1–P3.3, contrato funcional):** la etiqueta «también trabaja» identifica una oportunidad, no un logro. Una observación pertinente identifica ocurrencia/serie, capacidad y objetivo concreto, criterio, condición real relevante y resultado observado con su fuente (p. ej. juicio explícito de Juan o recuento válido). Si un ejercicio primario de flexibilidad trabaja registro durante 8 min y Juan documenta que el ataque en una altura/condición concreta cumplió el criterio de su objetivo de registro, esa observación puede contribuir a ese objetivo; si sólo hay etiqueta, cierre, tiempo o valoración global, no acreditar. Otra tarea primaria de registro de 4 min da 12 min instrumentales registrados totales, 8 en flexibilidad y 4 en registro; la evidencia secundaria se vincula al mismo ID, no se duplica tiempo, intento ni ejecución. Un objetivo temporal no recibe minutos secundarios; una meta de criterio puede recibir evidencia pertinente en su unidad propia, sin sumar porcentajes heterogéneos ni presumir cumplimiento. Regla exacta de crédito, agregación, unidad y compatibilidad de histórico requieren especificación y autorización técnica; mientras tanto, lectura descriptiva contextual/pertinente, sin modificar métricas activas.
 
 ## 7. Revisión semanal que desemboca en decisión
 
 Resumen corto: (a) oportunidades resueltas vs previstas, (b) agenda original/vigente/registrada y tiempos clasificados, (c) qué referencias se compararon y qué sigue sin observar, (d) próximos énfasis y una propuesta de ajuste. Si hay registros tardíos o periodo incompleto, marcar alcance, no interpretar ausencia como descanso. No rehacer planes pasados. La pregunta de revisión: «¿Qué conviene mantener, comprobar o cambiar ahora?». No obligar a modificar.
+
+**Referencias habituales (P3.5):** Friedrich breve de uso diario, Molina configurado según preferencia; Molina y Moreno se amplían progresivamente cuando una familia útil o ancla dudosa lo requiera, no por volumen. Preferencia no impide alternativa justificada. Adaptar parámetros y guardar variante vinculada sólo si aporta utilidad explícita (P3.6/P3.8).
 
 ## 8. Requisitos y aceptación
 
@@ -87,13 +95,13 @@ Resumen corto: (a) oportunidades resueltas vs previstas, (b) agenda original/vig
 | P25-03 | Base/énfasis/retorno editables | RF habitual sigue en base; Colin candidato no sustituye Molina automáticamente | Q04/Q07; catálogo Codex |
 | P25-04 | Presupuesto verificable | 265→235; 12+18+5+10=45; pausa se suma una vez | K04/K07, AI-03 |
 | P25-05 | Adaptación no punitiva | Sin tiempo, omitir o mover; al volver disponibilidad no duplicar | B20, V24-04 |
-| P25-06 | Distribución sin doble cómputo | 8 min primarios +4 de otro ejercicio=12, secundaria sólo contexto | #29 |
+| P25-06 | Distribución sin doble cómputo | 8 min primarios +4=12; secundaria sola no acredita; observación pertinente vinculada puede contribuir a objetivo de criterio, sin duplicar tiempo | #29 |
 | P25-07 | Cierre y revisión no equivalen a logro | B parcial, C pendiente; cierre administrativo no certifica contenido | #76, AI-04 |
 | P25-08 | Revisión flexible de fases | Una capacidad vuelve, otra aprende; ninguna cuota o aumento automático | Q04, bloque 26 |
 | P25-09 | Simular antes de aplicar | Recorte editado por Juan vuelve a comprobar presupuesto; revisión obsoleta no aplica | #81, bloque 27 |
 
 ## 9. Decisiones y relevo
 
-Aprobado como dirección: amplia base técnica, duración libre, prioridad RF y alcance de edición, descansos configurables, ChatGPT externo, privacidad. Pendiente: definición operativa de ciclo y resolución, roles visibles, forma de meta, contribución secundaria, uso de alcance fuera de resumen, política/parametrización de recortes y nuevas recomendaciones. Propuesta: probar P25-01–05 en una entrega vertical ficticia tras aprobación granular, no construir un planificador nuevo. #76 debe corregir 300 s de pausa que parecían completo; la app no certifica contenido por duración. #84 no usar procedencia agregada ausente si sí hay valores individuales. #79 y #62 guardan continuidad; no usar diario real ni migrar.
+Aprobado como dirección: P2.1–P2.8 completos (base, progresión semanal individual por capacidad y ejercicio, mesociclos flexibles simultáneos, recorte prioritario sin deuda, referencias, recuperación/descarga individualizada sin calendario obligatorio, dificultad/demanda de conjunto, revisión semanal habitual y ajustes diarios justificados), P3.1–P3.8 y P1.1/P1.6. Revisar cada capacidad y ejercicio según resultados; no usar una misma progresión para todos. Proponer recuperación con historial, sensaciones y resultados, sin estimar fisiología. Pendiente técnico: ciclo operativo y resolución, editor/representación de roles, mapeo y unidad de metas, regla de crédito secundario, uso de cobertura fuera del resumen, algoritmo de recorte y alcance de cambios. Probar P25-01–06 en entrega vertical ficticia tras autorización concreta. #62 independiente, no usar diario real ni migrar.
 
 Fuentes de gobierno y diseño: AGENTS, CRITERIOS, ROADMAP, #21, #29, #33, 17–24 y auditoría #85; #81 prepara lectura. Sin nueva bibliografía ni afirmación causal. Los ejemplos no son recomendación personal aplicada; no se ejecutó código. Revisar la base antes de implementación. Reversión: descartar PR documental, sin efectos funcionales.
