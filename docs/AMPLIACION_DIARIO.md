@@ -1,5 +1,5 @@
 # Ampliación del diario · ensayo
-AIRE-025, issue [#62](https://github.com/juancg147-arch/Aire/issues/62). Solo datos ficticios y entorno de pruebas. La aplicación publicada y el diario real no cambian: ninguna ruta de Aire inicia esta migración.
+AIRE-025 y AIRE-026, issue [#62](https://github.com/juancg147-arch/Aire/issues/62). Solo datos ficticios y entorno de pruebas. La aplicación publicada y el diario real no cambian: ninguna ruta de Aire inicia esta migración. `/api/v2/restore` solo funciona en una cuenta ya ampliada.
 
 ## Qué se ensaya
 Hoy el diario es un único documento de 1,5 MB como máximo. En el formato por piezas (`app/entities/`), cada sesión, plan o cita se guarda por separado.
@@ -23,14 +23,21 @@ Diario ficticio de 1,4 MB y 655 sesiones. Consultas contadas con SQLite; el plan
 - **Migrar:** el dispositivo separa el diario, comprueba que se reconstruye igual y lo envía por pasos. Si se corta, continúa. El diario anterior se conserva.
 - **Volver atrás:** recupera el formato anterior con todo lo registrado después. Se niega si queda algo por enviar o si ya no cabe en 1,5 MB.
 
-## Qué falta antes de usarlo con el diario real
-1. **Limpiar versiones intermedias.** Se guardan todas: una sesión con 120 envíos ocupa 1,1 MB. Con cinco por semana, unos 280 MB al año; el máximo gratuito es 500 MB.
-2. **Abrir Aire directamente en el formato nuevo**, también sin conexión y desde una versión instalada antigua.
-3. **Cierre brusco con la misma sesión continuada en otro dispositivo:** aquí pide revisión; el formato actual lo resuelve solo.
-4. **Restaurar una copia** desde Ajustes: aún no está disponible en este formato.
-5. **Medir el proceso real en Cloudflare** y comprobarlo en el iPhone y el iPad.
+## Completado en AIRE-026
+Comprobado en local con datos ficticios.
 
-Después, la migración real necesita autorización expresa de Juan y una copia completa descargada.
+1. **Versiones intermedias.** Se conservan las últimas 256 revisiones y la última de cada día; las demás se limpian al guardar. La versión vigente de cada registro no se borra nunca. 600 envíos en 30 días dejan 274 versiones.
+2. **Abrir Aire en este formato.** Aire reconoce cómo está guardada la cuenta y abre sin pantallas nuevas, también sin conexión si ese dispositivo tenía permiso. Una versión anterior con un estudio sin enviar lo incorpora sola si continúa exactamente el diario ampliado; si no, lo ofrece en *Ajustes* para descargarlo.
+3. **Cierre brusco y sesión continuada en otro dispositivo.** Abrir Aire ya no detiene un reloj que corre en otro dispositivo. Si lo que quedó sin enviar es solo reloj, 2 minutos como máximo, vale la cuenta y lo otro queda archivado. Si había algo anotado o más tiempo, pide revisión. El formato actual también la pide cuando otro dispositivo guardó después.
+4. **Restaurar una copia** desde *Ajustes*: un diario de Aire o la copia completa de la cuenta. Antes descarga el diario actual, y la cuenta conserva la revisión anterior. No se puede con un estudio abierto o cambios por enviar.
+5. **Medida en Cloudflare:** *medir* incluye ahora ampliar, abrir, guardar y restaurar. [Cómo lanzarla](ENTORNO_PRUEBAS.md).
+
+## Qué falta antes de usarlo con el diario real
+- Lanzar *medir* en Cloudflare con esta versión y leer el resultado.
+- Probar el ensayo en el iPhone y el iPad de Juan.
+- Autorización expresa de Juan y una copia completa descargada.
 
 ## Archivos
 `app/entities/migration-steps.mjs` (pasos y vuelta atrás), `scripts/entorno/ensayo.jsx` (pantalla del ensayo), `scripts/check-aire-025.mjs`, `scripts/browser-aire-025.cjs` y `scripts/medir-piezas.mjs` (recuento de consultas).
+
+De AIRE-026: `app/entities/enlarged.mjs` (abrir la cuenta ampliada), `app/entities/retention.mjs` (limpieza), `app/api/v2/restore/route.ts`, `scripts/check-aire-026.mjs`, `scripts/check-aire-026-continuidad.mjs` y `scripts/browser-aire-026.cjs`.
