@@ -16,17 +16,24 @@ async function main(){
  let server=start(),browser
  try{
   await ready()
-  const {PATHS}=await import('./cloudflare.mjs'),shut=async(status,headers)=>{for(const x of [...PATHS,'/aire.svg','/local/aire.html'])for(const method of ['GET','POST']){const r=await fetch(origin+x,{method,headers,redirect:'manual'});assert.equal(r.status,status,method+' '+x+' debe estar cerrado');assert(!/aire-|sessions/i.test(await r.text()),x+' no revela nada')}}
+  const {PATHS}=await import('./cloudflare.mjs'),{derive,COOKIE}=await import('./acceso.mjs'),key='clave-Ficticia-solo-9417',lock=await derive(key)
+  const shut=async(status,headers)=>{for(const x of [...PATHS,'/aire.svg','/local/aire.html','/signin-with-chatgpt'])for(const method of ['GET','POST','HEAD','OPTIONS']){const r=await fetch(origin+x,{method,headers,redirect:'manual'});assert.equal(r.status,status,method+' '+x+' debe estar cerrado');assert(!r.headers.get('set-cookie'));assert(!/aire-|sessions/i.test((await r.text()).replaceAll(COOKIE,'')),x+' no revela nada')}}
   await shut(503,{});await stop(server)
-  // Configurado, pero sin haber pasado por Access o con datos inventados.
-  server=start('--var','ACCESS_TEAM:equipo.cloudflareaccess.com','--var','ACCESS_AUD:aplicacion','--var','ACCESS_WHO:'+'a'.repeat(64));await ready()
-  await shut(403,{});await shut(403,{'Cf-Access-Jwt-Assertion':'e30.e30.e30','Cf-Access-Authenticated-User-Email':'persona@example.com','oai-authenticated-user-id':'persona-ficticia'})
-  await stop(server);server=start('--var','AIRE_LOCAL:1');const version=await (await ready()).json();assert(version.commit&&version.text.includes(version.commit))
-  console.log('OK Cerrado sin configurar y sin credencial válida')
-  const log=async()=>(await (await fetch(origin+'/api/log',{headers:{'oai-authenticated-user-id':'otra-persona'}})).json())
-  assert.equal((await fetch(origin+'/')).status,200);const first=await log();assert.equal(first.uid,'persona-ficticia','no se acepta una identidad de fuera');assert(first.log.sessions.length)
+  // Con cerradura: sin sesión, con una inventada y con identidades de fuera.
+  server=start('--var','CERRADURA:'+lock);await ready()
+  const later=Math.floor(Date.now()/1000)+3600;await shut(401,{});await shut(401,{Accept:'text/html',Cookie:COOKIE+'='+later+'.'+lock,'Cf-Access-Authenticated-User-Email':'persona@example.com','oai-authenticated-user-id':'persona-ficticia'})
+  const enter=(clave,headers={})=>fetch(origin+'/prueba/entrar',{method:'POST',redirect:'manual',headers,body:new URLSearchParams({clave})})
+  for(const [clave,headers] of [['otra-Clave-ficticia-99'],[''],[lock],[key,{Origin:'https://otro.example.com'}]]){const r=await enter(clave,headers);assert.equal(r.status,401);assert(!r.headers.get('set-cookie'))}
+  const opened=await enter(key),cookie=opened.headers.get('set-cookie').split(';')[0];assert.equal(opened.status,303);assert.equal(opened.headers.get('location'),'/')
+  // WebKit no guarda en http://localhost una sesión que exige conexión segura: ese motor usa el modo local.
+  const locked=engine==='chromium',me=locked?{Cookie:cookie}:{};if(!locked){await stop(server);server=start('--var','AIRE_LOCAL:1');await ready()}
+  const version=await (await fetch(origin+'/prueba/version',{headers:me})).json();assert(version.commit&&version.text.includes(version.commit))
+  console.log('OK Cerrado sin configurar, sin clave y con sesiones inventadas')
+  const log=async()=>(await (await fetch(origin+'/api/log',{headers:{...me,'oai-authenticated-user-id':'otra-persona'}})).json())
+  assert.equal((await fetch(origin+'/',{headers:me})).status,200);const first=await log();assert.equal(first.uid,'persona-ficticia','no se acepta una identidad de fuera');assert(first.log.sessions.length)
   browser=await engines[engine].launch();const errors=[]
-  const open=async name=>{const {defaultBrowserType,...options}=devices[name],context=await browser.newContext(options),p=await context.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>{if(!cancelled.test(e.message))errors.push(e.message)});p.on('dialog',x=>x.accept());await p.goto(origin);await p.getByText(version.text).waitFor();await p.getByText('Al día').first().waitFor();return {context,p,tab:x=>p.locator('nav').getByRole('button',{name:x}).first().click(),button:x=>p.getByRole('button',{name:x}).first(),shot:n=>shots&&p.screenshot({path:path.join(shots,'entorno-'+n+'.png')})}}
+  const login=async(p,name)=>{await p.getByRole('heading',{name:'Acceso privado'}).waitFor();if(shots&&name)await p.screenshot({path:path.join(shots,'entorno-entrada-'+name.slice(0,4)+'.png')});if(name){await p.getByLabel('Clave').fill('otra-Clave-ficticia-99');await p.getByRole('button',{name:'Entrar'}).click();await p.getByText('La clave no es correcta.').waitFor()}await p.getByLabel('Clave').fill(key);await p.getByRole('button',{name:'Entrar'}).click()}
+  const open=async name=>{const {defaultBrowserType,...options}=devices[name],context=await browser.newContext(options),p=await context.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>{if(!cancelled.test(e.message))errors.push(e.message)});p.on('dialog',x=>x.accept());await p.goto(origin);if(locked)await login(p,name);await p.getByText(version.text).waitFor();await p.getByText('Al día').first().waitFor();return {context,p,tab:x=>p.locator('nav').getByRole('button',{name:x}).first().click(),button:x=>p.getByRole('button',{name:x}).first(),shot:n=>shots&&p.screenshot({path:path.join(shots,'entorno-'+n+'.png')})}}
   const phone=await open('iPhone 13'),tablet=await open('iPad (gen 7)');await phone.shot('iphone')
   const saved=async(rev,what)=>{for(let i=0;i<40;i++){const x=await log();if(x.rev>rev)return x;await new Promise(r=>setTimeout(r,250))}throw Error('No se guardó: '+what)}
   // El iPhone empieza la sesión; el iPad la encuentra al abrir de nuevo.
@@ -34,7 +41,7 @@ async function main(){
   await tablet.p.reload();await tablet.p.getByText('Estudio en curso').waitFor();await tablet.shot('ipad')
   console.log('OK Lo iniciado en el iPhone se continúa en el iPad')
   // Conexión de ChatGPT: lectura de la misma cuenta ficticia.
-  const mcp=await (await fetch(origin+'/mcp',{method:'POST',body:JSON.stringify({id:1,method:'tools/call',params:{name:'consultar_agenda',arguments:{}}})})).json();assert(!mcp.result.isError);assert(JSON.parse(mcp.result.content[0].text).dias.length)
+  const mcp=await (await fetch(origin+'/mcp',{method:'POST',headers:me,body:JSON.stringify({id:1,method:'tools/call',params:{name:'consultar_agenda',arguments:{}}})})).json();assert(!mcp.result.isError);assert(JSON.parse(mcp.result.content[0].text).dias.length)
   console.log('OK Consulta de la agenda como ChatGPT')
   // El iPad reinicia. El iPhone tenía el reloj en marcha: Aire conserva su tiempo y avisa, no lo borra.
   const restart=async x=>{await x.button('Reiniciar').click();await x.button('Pulsa otra vez').click();await x.p.waitForURL('**/prueba/limpiar.html').catch(()=>{});await x.p.waitForURL(origin+'/');await x.p.getByText(version.text).waitFor();await x.p.getByText('Al día').first().waitFor();assert.equal(await x.p.getByText('Estudio en curso').count(),0)}
@@ -58,6 +65,18 @@ async function main(){
    assert.equal((await log()).rev,before.rev,'sin red no llega nada');await phone.shot('sin-red')
    await phone.context.setOffline(false);assert((await saved(before.rev,'lo hecho sin red')).log.sessions.some(s=>!s.done))
    console.log('OK Lo estudiado sin conexión llega a la cuenta al volver la red')
+  }
+  // La entrada se renueva al abrir Aire. Si aun así caduca con el reloj en marcha, nada se pierde.
+  if(locked){
+   const {session}=await import('./acceso.mjs'),old=(await session(lock,Date.now()/1000-20*86400)).split(';')[0],visit=c=>fetch(origin+'/',{headers:{Accept:'text/html',Cookie:c}})
+   const renewed=await visit(old);assert.equal(renewed.status,200);assert(renewed.headers.get('set-cookie')?.startsWith(COOKIE));assert.equal((await visit(cookie)).headers.get('set-cookie'),null)
+   await restart(tablet);const before=await log();await tablet.button(/^Empezar ahora/).click();const running=await saved(before.rev,'inicio en el iPad')
+   await tablet.context.clearCookies();await tablet.p.waitForTimeout(1500);await tablet.p.reload();await login(tablet.p);await tablet.p.getByText('Al día').or(tablet.p.getByText('Borradores pendientes')).first().waitFor()
+   assert.equal((await log()).log.sessions.filter(s=>!s.done).length,1);assert((await log()).rev>=running.rev)
+   if(await tablet.p.getByText('Borradores pendientes').count()){await tablet.tab('Ajustes');await tablet.shot('recuperar');await tablet.button(/^Recuperar/).click();await tablet.p.getByText('Al día').first().waitFor()}
+   await tablet.tab('Inicio');await tablet.p.getByText('Estudio en curso').waitFor()
+   const c=(await tablet.context.cookies()).find(x=>x.name===COOKIE);assert(c.httpOnly&&c.secure&&c.sameSite==='Lax'&&c.domain==='localhost')
+   console.log('OK La entrada se renueva; si caduca mientras se estudia, no se pierde nada')
   }
   assert.deepEqual(errors,[])
  }finally{await browser?.close();await stop(server);fs.rmSync(data,{recursive:true,force:true})}
