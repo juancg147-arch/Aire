@@ -1,14 +1,44 @@
 # Aire — hoja de ruta para el desarrollo compartido
-27 de diciembre de 2026 · Base B7.45 · Propuesta para Juan
+Actualizada el 28 de diciembre de 2026
 
 ## Dirección
 Conservar Aire como aplicación privada de trompeta y seguir las decisiones de los diez cuestionarios. Primero trasladar el contexto y el proceso de desarrollo a un repositorio privado; mantener separados el alojamiento actual, los datos de estudio y los permisos de ChatGPT. El objetivo es que Juan pueda expresar una idea y recibir una mejora completa y probada, sin supervisar cada cambio técnico.
 
 ## Organización
-ChatGPT dirige y coordina. Codex y Claude Code comparten el desarrollo en igualdad de condiciones y se revisan mutuamente según [AGENTS.md](../AGENTS.md#coordinación-en-github). GitHub centraliza tareas, código, revisiones y decisiones. La comparación de resultados del piloto se mantiene. GitHub Actions y Playwright siguen previstos para automatizar las comprobaciones y los recorridos de interfaz. Los cambios pedagógicos o de arquitectura requieren decisión explícita.
+Juan decide. ChatGPT dirige y coordina; una segunda cuenta investiga ([#33](https://github.com/juancg147-arch/Aire/issues/33)). Claude Code es el desarrollador principal y Codex el complementario. El reparto y el método están en [AGENTS.md](../AGENTS.md#coordinación-en-github); la cola y el relevo, en [#17](https://github.com/juancg147-arch/Aire/issues/17).
 
-## Situación de la fase 1
-AIRE-001 organiza la raíz del repositorio y valida B7.45 en local. Tras la revisión cruzada y la integración, actualizar Codex según el [README](../README.md#validación-local). Claude Code investiga las dependencias en paralelo en AIRE-002 y aplicará las correcciones de seguridad sobre la nueva raíz después de integrar AIRE-001. Quedan pendientes el piloto de automatización y la revisión de lint en tareas separadas.
+## Situación actual
+La versión publicada sigue siendo B7.45 (`3ed8e0d`). `main` va por delante y no se ha publicado.
+
+| Bloque | Estado | Depende de |
+| --- | --- | --- |
+| Base, dependencias y comparación semanal | Integrado | — |
+| Semana adaptable, práctica sin instrumento, aprendizaje, Biblioteca y «También trabaja» | Integrado | — |
+| Prueba en el móvil | PR [#35](https://github.com/juancg147-arch/Aire/issues/35) | Fusión de Juan |
+| Textos y fechas | PR [#36](https://github.com/juancg147-arch/Aire/issues/36) | Fusión de Juan |
+| Comprobación automática | PR [#39](https://github.com/juancg147-arch/Aire/issues/39) | Fusión de Juan |
+| Entorno permanente de pruebas | PR [#41](https://github.com/juancg147-arch/Aire/issues/41), issue [#40](https://github.com/juancg147-arch/Aire/issues/40) | [#35](https://github.com/juancg147-arch/Aire/issues/35), [#39](https://github.com/juancg147-arch/Aire/issues/39) y autorización de Cloudflare |
+| Prueba de aceptación de la semana | Issue [#27](https://github.com/juancg147-arch/Aire/issues/27) | Juan, en iPhone y iPad |
+| Reglas del entrenador | Issue [#21](https://github.com/juancg147-arch/Aire/issues/21) | Investigación y aprobación de Juan |
+
+### Investigación
+- 08–11: relevo en [#16](https://github.com/juancg147-arch/Aire/issues/16). Los defectos que señalaba están corregidos; no autoriza código nuevo.
+- 13: [informe de flexibilidad](investigacion/13-flexibilidad-molina-bai-lin-ost.md), integrado.
+- 14: borrador [#37](https://github.com/juancg147-arch/Aire/issues/37), pendiente de revisión pedagógica.
+- 15–18: en curso, [#33](https://github.com/juancg147-arch/Aire/issues/33).
+
+Un informe integrado es una fuente, no una regla activa.
+
+### Limitaciones conocidas
+- No se ha probado en Safari ni en dispositivos reales.
+- La versión publicada rechaza una copia creada con `main` si alguna ficha usa «También trabaja». Al revés no hay problema: conservar una copia antes de publicar.
+- El código anterior arrastra errores de lint. No bloquean, pero no pueden aumentar desde [#39](https://github.com/juancg147-arch/Aire/issues/39).
+- `main` no está protegida en GitHub: la disciplina de PR depende de los agentes.
+
+### Lo siguiente, sin decisiones pendientes
+1. Experiencia de uso en iPhone y iPad: recorridos diarios más cortos y textos claros.
+2. Biblioteca: del método al fragmento.
+3. Sincronización y copias: más recorridos con dos dispositivos y sin conexión.
 
 ## Fases y criterios de salida
 
