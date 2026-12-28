@@ -24,4 +24,7 @@ for(const bad of ['{"version":1}','{',good.slice(0,-2)]){put(bad);if(bad!=='{'&&
 put(good);db.prepare('UPDATE diaries SET operation_hash=NULL WHERE uid=?').run(id);assert.deepEqual((await get()).data.log,two);assert.equal((await post(2,one)).status,200);assert.deepEqual((await get()).data.log,one)
 // Dos dispositivos con la misma revisión: solo uno guarda.
 assert.equal((await post(3,two,'operacion-ficticia-a')).status,200);assert.equal((await post(3,one,'operacion-ficticia-b')).status,409);assert.deepEqual((await get()).data.log,two)
+// Los diarios de la medida de consumo son válidos: un rechazo del servidor no se confundirá con falta de capacidad.
+const {enlarge}=await import('./entorno/ampliar.mjs'),{previewFixture}=await import('./preview-fixture.mjs'),{today}=await import('../app/model.js'),{currentDiary}=await import('../app/persistence.mjs'),small=previewFixture(today())
+for(const k of [400,800,1400]){const x=enlarge(small,k*1000),size=Buffer.byteLength(JSON.stringify(x));assert(currentDiary(x),k+' KB');assert(size>k*970&&size<=k*1000,k+' KB → '+size)}
 console.log('OK Leer y guardar sin trabajo repetido, con la misma protección.')
