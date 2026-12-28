@@ -1,7 +1,7 @@
 // AIRE-005 · Del ejercicio al fragmento del método. Solo documentos ficticios.
 import assert from 'node:assert/strict'
 import {reviewFixture} from './b743-fixture.mjs'
-import {catalogueEntries,methodsFor,methodId,methodPref,exercisePref,setCatalogPref,setMethodSource,confirmPage,sourceAccess,samePage,staleEntries,verificationFor,verificationSignature,savePersonalExercise} from '../app/catalogue.mjs'
+import {catalogueEntries,methodsFor,methodId,methodPref,exercisePref,setCatalogPref,setMethodSource,confirmPage,sourceAccess,samePage,staleEntries,verificationFor,verificationSignature,savePersonalExercise,sourceFor,findExercises} from '../app/catalogue.mjs'
 import {validBackup} from '../app/practice.mjs'
 
 const d=reviewFixture(),history=JSON.stringify([d.sessions,d.cycles,d.agenda])
@@ -49,3 +49,18 @@ assert.equal(c('Cichowicz','Flujo','Friedrich · 3 páginas'),'fr');assert.equal
 for(const x of [c('Cichowicz','Flujo descendente'),c('Cichowicz / Friedrich','Long Tone Studies · versión larga'),c('Cichowicz','Flow Studies')])assert.equal(x,'custom:cichowicz')
 assert(methodsFor(d).find(m=>m.id==='custom:cichowicz').summary.includes('Friedrich'))
 console.log('OK El Friedrich breve no se mezcla con otras versiones.')
+
+const kinds={'VC 1':'vc','VC 1 · grupo A':'vc','VC1':'vc','VC-01':'vc','VC 10':'custom:cichowicz','VC 11':'custom:cichowicz','VC 11 · grupo A':'custom:cichowicz','VC 2':'custom:cichowicz','VC 1–11':'custom:cichowicz'}
+for(const method of ['Cichowicz','Vincent Cichowicz'])for(const [name,id] of Object.entries(kinds)){
+ assert.equal(c(method,name),id,method+' '+name)
+ const source=sourceFor({c:3,method,name,ref:'',variant:''})
+ assert.equal(source?.unit[0]??null,id==='vc'?'vc':null,'la ficha documental coincide con el método')
+}
+const vc=[1,10,11].map(n=>savePersonalExercise(d,{c:3,min:5,method:'Cichowicz',name:'VC '+n,ref:'',variant:''}))
+assert.equal(new Set(vc.map(x=>x.exerciseId)).size,3)
+setMethodSource(d,methodsFor(d).find(m=>m.id==='vc'),{edition:'Ficticia',documentName:'VC 1',url:'https://example.com/vc1.pdf'})
+assert.deepEqual(vc.map(x=>!!access(x).url),[true,false,false],'el documento de VC 1 no se ofrece para VC 10 ni VC 11')
+const found=q=>findExercises(catalogueEntries(d),{query:q}).map(e=>e.b.name)
+assert(found('VC 1').includes('VC 1')&&!found('VC 1').some(x=>/VC 1\d/.test(x)));assert.deepEqual(found('VC 10'),['VC 10'])
+assert(validBackup(d))
+console.log('OK VC 1, VC 10 y VC 11 son distintos en método, ficha, documento y búsqueda.')

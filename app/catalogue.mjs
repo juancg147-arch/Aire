@@ -1,7 +1,7 @@
 // One catalogue projection. Identity is persistent; configuration and history are snapshots.
 import {validGrade} from './demand.mjs'
 import {catalog,categories,item,teacher} from './model.js'
-import {books,units,unitFor,topics} from './guides.js'
+import {books,units,unitFor,topics,cichowiczKind} from './guides.js'
 import {dossiers} from './knowledge/methods.js'
 import {exerciseId,identify,legacyKey,isLong} from './identity.mjs'
 import {freshId,cleanNote,defaultNotes,noteRoute} from './notes.mjs'
@@ -17,14 +17,8 @@ const direct=new Map(Object.entries(books).map(([id,b])=>[normalize(b[0]),id]))
 const OTHER_CICHOWICZ='custom:cichowicz'
 export function methodId(b){
  const m=normalize(b.method)
- // The short sheet associated with Friedrich is one specific edition. Longer
- // collections or an unspecified Cichowicz are never presented as that sheet.
- if(m==='cichowicz'||m==='cichowicz / friedrich'){
-  const text=normalize([b.name,b.ref,b.variant].join(' '))
-  if(m==='cichowicz'&&/vc\s*1/.test(text))return 'vc'
-  if(/\b(larg[ao]|complet[ao]|flow studies)\b/.test(text))return OTHER_CICHOWICZ
-  return m!=='cichowicz'||/friedrich|\bbreve\b|version corta/.test(text)?'fr':OTHER_CICHOWICZ
- }
+ const cichowicz=cichowiczKind(b)
+ if(cichowicz)return cichowicz==='other'?OTHER_CICHOWICZ:cichowicz
  return direct.get(m)||aliases[m]||'custom:'+m
 }
 const blank=()=>({methodPrefs:[],exercisePrefs:[]})
@@ -94,7 +88,7 @@ export function catalogChoices(d,c){
 export function methodsFor(d,entries=catalogueEntries(d)){
  const map=new Map(Object.entries(books).map(([id,b])=>[id,{id,author:b[0],title:b[1],locator:b[2],summary:b[3],entries:[],pref:methodPref(d,id)}]))
  for(const e of entries){
-  if(!map.has(e.method))map.set(e.method,{id:e.method,author:e.b.method,title:e.method===OTHER_CICHOWICZ?'Otras versiones o edición sin concretar':e.b.method,...(e.method===OTHER_CICHOWICZ?{author:'Cichowicz',summary:'No se asocian a la versión breve de Friedrich. Si uno de estos ejercicios es de esa hoja, corrige su método en la ficha.'}:{}),entries:[],pref:methodPref(d,e.method)})
+  if(!map.has(e.method))map.set(e.method,{id:e.method,author:e.b.method,title:e.method===OTHER_CICHOWICZ?'Otras versiones o edición sin concretar':e.b.method,...(e.method===OTHER_CICHOWICZ?{author:'Cichowicz',summary:'No se asocian a la versión breve de Friedrich ni a VC 1. Si uno de estos ejercicios es de esos documentos, corrígelo en su ficha.'}:{}),entries:[],pref:methodPref(d,e.method)})
   map.get(e.method).entries.push(e)
  }
  return [...map.values()].filter(m=>m.entries.length).sort((a,b)=>a.author.localeCompare(b.author,'es'))
@@ -108,7 +102,8 @@ export function findExercises(entries,{query='',method='',category='',favorite=f
   }
   const source=e.source?.unit,words=[e.b.method,e.b.name,e.b.ref,e.b.variant,books[e.method]?.[0],books[e.method]?.[1],categories[e.b.c],e.tags.map(t=>topics[t]?.[0]).join(' '),source?.[1],source?.[2],...e.aliases.flatMap(b=>[b.method,b.name,b.ref,b.variant])].join(' ')
   const hay=normalize(words)
-  return tokens.every(t=>hay.includes(t))
+  // A number means that number: «VC 1» does not bring up VC 10.
+  return tokens.every(t=>/^\d+$/.test(t)?new RegExp('(^|\\D)'+t+'(\\D|$)').test(hay):hay.includes(t))
  })
 }
 export const relatedEntries=(entries,e)=>{
