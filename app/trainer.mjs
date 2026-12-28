@@ -3,21 +3,28 @@
 // Nothing here writes to the diary or is called from a screen.
 import {key} from './engine.mjs'
 import {exerciseId} from './identity.mjs'
-import {hasResult} from './clock.mjs'
+import {hasResult,timeSources} from './clock.mjs'
 import {itemTimes,rowRef,metricValue} from './evolution.mjs'
-import {measuredValue} from './result-data.mjs'
+import {measuredValue,measurements} from './result-data.mjs'
+import {offInstrument} from './practice-mode.mjs'
 import {validDay} from './agenda.mjs'
 import {tempos,sequence,reliability,followUps,registerKinds} from './learning.mjs'
 
 const text=v=>typeof v==='string'&&v.trim()!==''
-const written=v=>v!=null&&String(v).trim()!==''
-// De dónde sale cada dato. «medido»: reloj de Aire; «declarado»: escrito en el ejercicio;
-// «series»: deducido de las series anotadas; «ausente»: no consta y no se rellena.
-const clocked=(typed,auto,timed)=>written(typed)&&!auto?'declarado':+timed>0?'medido':'ausente'
-function provenance(r){
+// De dónde sale cada dato. «medido»: reloj de Aire; «declarado»: escrito en el ejercicio; «mixto»: suma de ambos;
+// «series»: anotado en las series; «ausente»: no consta y no se rellena. Los tiempos usan las mismas columnas que `times`;
+// lo medido es la fase de ejecución del reloj, no segundos de sonido.
+function provenance(b,r,tempo){
  const from=k=>metricValue(measuredValue(r,k),k)===null?'ausente':metricValue(r[k],k)===null?'series':'declarado'
- return {time:clocked(r.min,r.autoMin,r.elapsed),play:clocked(r.play,r.autoPlay,r.timedPlay),rest:clocked(r.rest,r.autoRestValue,r.timedRest),
-  tempo:from('bpm'),effort:from('effort'),rating:from('rating'),quality:from('quality'),control:from('control')}
+ const {total,play,...time}=timeSources(r),off=offInstrument(b)
+ return {time:total,play:off?'ausente':play,off:off?play:'ausente',...time,tempo:tempoSources(r,tempo,from),effort:from('effort'),rating:from('rating'),quality:from('quality'),control:from('control')}
+}
+// Cada tempo trabajado conserva dónde se anotó. Con varios no hay un tempo único («no-comparable»), pero sí observaciones.
+// El satisfactorio no se decide aquí: solo se indica si está escrito, viene de una serie lograda o lo deduce el criterio actual.
+function tempoSources(r,{worked,source},from){
+ const typed=metricValue(r.bpm,'bpm'),steps=sequence(r)
+ return {single:measurements(r).mixed?'no-comparable':from('bpm'),good:{explicit:'declarado',steps:'series',result:'deducido'}[source]||'ausente',
+  worked:worked.map(bpm=>({bpm,declared:typed===bpm,steps:steps.filter(x=>x.bpm===bpm).map(x=>x.order)}))}
 }
 export function exerciseFacts(d,b,now){
  const id=exerciseId(b),practice=b.practice||'instrument',observations=[]
@@ -26,10 +33,10 @@ export function exerciseFacts(d,b,now){
   s.items.forEach((x,j)=>{
    const r=s.results[j]
    if(exerciseId(x)!==id||(x.practice||'instrument')!==practice||!hasResult(r))return
-   const row=rowRef(d,s,j),num=k=>metricValue(measuredValue(r,k),k)
+   const row=rowRef(d,s,j),tempo=tempos(r),num=k=>metricValue(measuredValue(r,k),k)
    observations.push({ref:{sessionId:row.id,index:j},date:s.date,complete:!!r.done&&!s.partial,condition:key(x,r),aim:x.aim||null,aimMet:r.aimMet||null,
-    tempo:tempos(r),rating:num('rating'),quality:num('quality'),control:num('control'),effort:num('effort'),reliability:reliability(r),
-    sequence:sequence(r),provenance:provenance(r),difficulty:r.difficulty||null,strategy:r.strategy||null,times:itemTimes(row),
+    tempo,rating:num('rating'),quality:num('quality'),control:num('control'),effort:num('effort'),reliability:reliability(r),
+    sequence:sequence(r),provenance:provenance(x,r,tempo),difficulty:r.difficulty||null,strategy:r.strategy||null,times:itemTimes(row),
     register:Object.fromEntries(Object.keys(registerKinds).flatMap(k=>r[k]?[[k,r[k]]]:[])),fatigue:{before:metricValue(s.before,'before'),after:metricValue(s.after,'after')}})
   })
  }
