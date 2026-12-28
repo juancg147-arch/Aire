@@ -7,7 +7,7 @@ export async function GET(req:Request){
  if(!uid)return reply({message:'Inicia sesión'},401)
  const db=env.DB!,q=new URL(req.url).searchParams
  try{
-  if(q.get('action')==='ledger')return reply(await backupLedgerPage(db,uid,q.get('stamp'),q.get('after')))
+  if(q.get('action')==='ledger')return reply(await backupLedgerPage(db,uid,q.get('stamp'),q.get('after') as any))
   if(q.get('action')==='head'||!q.has('action'))return reply(await backupHead(db,uid))
   return reply({message:'Acción no válida'},400)
  }catch(e:any){

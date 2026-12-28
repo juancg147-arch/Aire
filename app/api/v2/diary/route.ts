@@ -46,7 +46,7 @@ async function run(req:Request,write:boolean){
    const base=q.has('base')?Number(q.get('base')):null
    let cursor=null
    try{if(q.has('cursor')){cursor=parseStrictJSON(q.get('cursor'));if(!cursor||typeof cursor!=='object'||Array.isArray(cursor))throw Error()}}catch{return reply({message:'Cursor inválido'},400)}
-   return reply(action==='replica-manifest'?await replicaManifest(db,uid,rev,base):await replicaPage(db,uid,rev,base,cursor))
+   return reply(action==='replica-manifest'?await replicaManifest(db,uid,rev,base as any):await replicaPage(db,uid,rev,base as any,cursor))
   }
   if(action==='entity')return reply({uid,rev,row:await entityAt(db,uid,rev,q.get('kind'),q.get('key'))})
   if(rev!==h.rev)return reply({message:'Actualiza la consulta'},409)
