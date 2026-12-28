@@ -1,21 +1,22 @@
 // Versión de prueba: un único HTML con datos ficticios y memoria propia.
-// Uso: node scripts/preview.mjs [salida.html] [--day=AAAA-MM-DD]
+// Uso: node scripts/preview.mjs [salida.html] [--day=AAAA-MM-DD] [--aceptacion]
 import {build} from 'esbuild'
 import {readFileSync as read,writeFileSync as write,mkdirSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import {Script} from 'node:vm'
-const args=process.argv.slice(2),day=args.find(x=>x.startsWith('--day='))?.slice(6)||''
+import {ACCEPTANCE_DAY} from './acceptance-fixture.mjs'
+const args=process.argv.slice(2),acceptance=args.includes('--aceptacion'),day=args.find(x=>x.startsWith('--day='))?.slice(6)||(acceptance?ACCEPTANCE_DAY:'')
 if(day&&!/^\d{4}-\d{2}-\d{2}$/.test(day))throw Error('Usa --day=AAAA-MM-DD')
-const file=resolve(args.find(x=>!x.startsWith('--'))||'outputs/aire-prueba.html')
+const file=resolve(args.find(x=>!x.startsWith('--'))||(acceptance?'outputs/aire-aceptacion.html':'outputs/aire-prueba.html'))
 let revision='sin-git'
 try{revision=execFileSync('git',['rev-parse','--short','HEAD'],{encoding:'utf8'}).trim()+(execFileSync('git',['status','--porcelain','--untracked-files=no'],{encoding:'utf8'}).trim()?'+':'')}catch{}
 const contents=`
-import {previewFixture} from './scripts/preview-fixture.mjs'
+${acceptance?"import {acceptanceFixture as previewFixture} from './scripts/acceptance-fixture.mjs'":"import {previewFixture} from './scripts/preview-fixture.mjs'"}
 import {createRoot} from 'react-dom/client'
 import App from './app/page'
 import {today} from './app/model.js'
-const KEY='aire-prueba-1'
+const KEY='aire-prueba-1${acceptance?'-aceptacion':''}'
 // Memoria separada: nunca se lee ni se escribe una clave de la aplicación publicada.
 // Si el navegador no permite guardar, la prueba sigue funcionando hasta cerrarla.
 let disk=null
