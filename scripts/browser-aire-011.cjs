@@ -1,7 +1,7 @@
 // AIRE-011 · La versión de prueba dentro de un marco que bloquea avisos y descargas, como una
 // página privada. Datos ficticios; tamaños de iPhone, iPad y ordenador. Necesita Playwright.
 // Uso: npm run aceptacion && node scripts/browser-aire-011.cjs [carpeta de capturas]
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path')
+const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path')
 const shots=process.argv[2],html=fs.readFileSync('outputs/aire-aceptacion.html')
 const frame='<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:0}iframe{border:0;width:100vw;height:100vh;display:block}</style><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups" src="/aire"></iframe>'
 const sizes=[['iPhone',devices['iPhone 13']],['iPhone pequeño',devices['iPhone SE']],['iPad',devices['iPad (gen 7)']],['iPad horizontal',devices['iPad (gen 7) landscape']],['Ordenador',{viewport:{width:1280,height:850}}]]
@@ -44,7 +44,7 @@ async function journey(browser,origin,[name,device]){
 }
 ;(async()=>{
  const server=http.createServer((r,s)=>{s.setHeader('Content-Type','text/html; charset=utf-8');r.url==='/'?s.end(frame):r.url==='/aire'?s.end(html):(s.statusCode=404,s.end())})
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch()
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await engines[process.env.AIRE_NAVEGADOR||'chromium'].launch()
  await Promise.all(sizes.map(x=>journey(browser,'http://127.0.0.1:'+server.address().port+'/',x)))
  await browser.close();server.close()
 })()

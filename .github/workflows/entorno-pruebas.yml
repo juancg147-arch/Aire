@@ -1,0 +1,44 @@
+# Actualiza el entorno de pruebas cuando main cambia y sus comprobaciones pasan.
+# Apagado mientras la variable AIRE_PRUEBAS_ACTIVO del repositorio no sea «si».
+# Solo conoce el proyecto «aire-pruebas» y su base de datos ficticia; no publica Aire.
+name: Entorno de pruebas
+on:
+  workflow_run:
+    workflows: [Comprobar]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: entorno-pruebas
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  actualizar:
+    if: >-
+      vars.AIRE_PRUEBAS_ACTIVO == 'si' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm run install:ci
+      - run: npm run build
+      - name: Preparar y actualizar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          ACCESS_TEAM: ${{ vars.ACCESS_TEAM }}
+          ACCESS_AUD: ${{ vars.ACCESS_AUD }}
+        run: node scripts/entorno/desplegar.mjs

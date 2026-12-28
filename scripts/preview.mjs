@@ -3,14 +3,13 @@
 import {build} from 'esbuild'
 import {readFileSync as read,writeFileSync as write,mkdirSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
-import {execFileSync} from 'node:child_process'
 import {Script} from 'node:vm'
+import {version} from './entorno/version.mjs'
 import {ACCEPTANCE_DAY} from './acceptance-fixture.mjs'
 const args=process.argv.slice(2),acceptance=args.includes('--aceptacion'),day=args.find(x=>x.startsWith('--day='))?.slice(6)||(acceptance?ACCEPTANCE_DAY:'')
 if(day&&!/^\d{4}-\d{2}-\d{2}$/.test(day))throw Error('Usa --day=AAAA-MM-DD')
 const file=resolve(args.find(x=>!x.startsWith('--'))||(acceptance?'outputs/aire-aceptacion.html':'outputs/aire-prueba.html'))
-let revision='sin-git'
-try{revision=execFileSync('git',['rev-parse','--short','HEAD'],{encoding:'utf8'}).trim()+(execFileSync('git',['status','--porcelain','--untracked-files=no'],{encoding:'utf8'}).trim()?'+':'')}catch{}
+const {text:revision}=version()
 const contents=`
 ${acceptance?"import {acceptanceFixture as previewFixture} from './scripts/acceptance-fixture.mjs'":"import {previewFixture} from './scripts/preview-fixture.mjs'"}
 import {createRoot} from 'react-dom/client'
@@ -50,7 +49,7 @@ const plugins=day?[{name:'day',setup(b){b.onLoad({filter:/\/app\/model\.js$/},x=
 // Toda llamada de red de la aplicación se sustituye por un rechazo.
 const js=(await build({stdin:{contents,loader:'tsx',resolveDir:process.cwd()},plugins,jsx:'automatic',bundle:true,write:false,define:{fetch:'sinRed','__AIRE_DEMO__':'true','process.env.NODE_ENV':'"production"'},minify:true,charset:'utf8',target:'safari16'})).outputFiles[0].text
 const icon='data:image/svg+xml;base64,'+read('public/aire.svg').toString('base64')
-const css=read('app/globals.css','utf8')+'\n#prueba{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px;background:#824924;color:white;font-size:.82rem}#prueba+p{margin:0;padding:10px 14px;background:#f9f4e8}dialog[data-prueba]{width:min(420px,calc(100vw - 32px));border:0;border-radius:20px;padding:22px;box-shadow:0 12px 40px #0003;color:inherit;background:white}dialog[data-prueba]::backdrop{background:#0005}dialog[data-prueba] p{margin:0 0 18px;white-space:pre-line}dialog[data-prueba] div button:last-child{background:var(--green);color:white}dialog[data-prueba] div{display:flex;justify-content:flex-end;gap:10px}#prueba button{min-height:44px;background:transparent;color:white;border-color:#ffffff80;font-size:.82rem}'
+const css=read('app/globals.css','utf8')+'\n#prueba span{flex:1}#prueba{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px;background:#824924;color:white;font-size:.82rem}#prueba+p{margin:0;padding:10px 14px;background:#f9f4e8}dialog[data-prueba]{width:min(420px,calc(100vw - 32px));border:0;border-radius:20px;padding:22px;box-shadow:0 12px 40px #0003;color:inherit;background:white}dialog[data-prueba]::backdrop{background:#0005}dialog[data-prueba] p{margin:0 0 18px;white-space:pre-line}dialog[data-prueba] div button:last-child{background:var(--green);color:white}dialog[data-prueba] div{display:flex;justify-content:flex-end;gap:10px}#prueba button{min-height:44px;background:transparent;color:white;border-color:#ffffff80;font-size:.82rem}'
 const html='<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Aire · Prueba</title><meta name="claude:search" content="Versión de prueba de un diario de estudio de trompeta con datos ficticios. Se usa para revisar pantallas nuevas en ordenador, iPhone y iPad."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#824924"><style>'+css+'</style></head><body><div id="prueba"><span></span><button type="button">Reiniciar</button></div><div id="root"></div><script>'+js.replaceAll('</script','<\\/script').replaceAll('/aire.svg',icon)+'</script></body></html>'
 new Script(js)
 mkdirSync(dirname(file),{recursive:true});write(file,html)
