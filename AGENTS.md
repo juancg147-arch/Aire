@@ -4,7 +4,7 @@
 Aire es la herramienta personal de Juan para estudiar trompeta, planificar, registrar y progresar. Mantener el rumbo definido en docs/CRITERIOS.md. Para el trabajo actual consultar docs/ROADMAP.md, docs/ESTADO_INICIAL.md y el issue asignado. El código y las pruebas describen el funcionamiento existente. Las decisiones aprobadas por Juan prevalecen sobre propuestas de agentes e informes antiguos; si chocan, registrar el conflicto y escalar únicamente la decisión afectada.
 
 ## Coordinación en GitHub
-ChatGPT dirige el proyecto, concreta criterios de aceptación y coordina las dependencias. Codex y Claude Code tienen el mismo peso inicial como desarrolladores. Pueden alternar implementación y revisión según la tarea. Juan conserva las decisiones reservadas indicadas abajo.
+ChatGPT se encarga de la investigación científica, pedagógica y funcional y del diseño del sistema de entrenamiento. Claude Code es el desarrollador principal. Codex es el desarrollador complementario. Cada cambio lo revisa quien no lo ha escrito. Juan conserva las decisiones reservadas indicadas abajo.
 
 1. Usar un issue por tarea. Registrar alcance, responsable, revisor, zonas de escritura, dependencias y SHA de partida de `main`. Si dos tareas tocan los mismos archivos, acordar el orden antes de editar.
 2. Crear una rama independiente desde la base acordada, por ejemplo `codex/aire-001-raiz`. Tras integrar un requisito previo, actualizar la rama con `main`, revisar rutas y repetir las pruebas afectadas.
