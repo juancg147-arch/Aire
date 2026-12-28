@@ -14,10 +14,10 @@ La versión publicada sigue siendo B7.45 (`3ed8e0d`). `main` va por delante y no
 | --- | --- | --- |
 | Base, dependencias y comparación semanal | Integrado | — |
 | Semana adaptable, práctica sin instrumento, aprendizaje, Biblioteca y «También trabaja» | Integrado | — |
-| Prueba en el móvil | PR [#35](https://github.com/juancg147-arch/Aire/issues/35) | Fusión de Juan |
+| Prueba en el móvil, página privada con datos ficticios | Integrado | — |
 | Textos y fechas | PR [#36](https://github.com/juancg147-arch/Aire/issues/36) | Fusión de Juan |
 | Comprobación automática | PR [#39](https://github.com/juancg147-arch/Aire/issues/39) | Fusión de Juan |
-| Entorno permanente de pruebas | PR [#41](https://github.com/juancg147-arch/Aire/issues/41), issue [#40](https://github.com/juancg147-arch/Aire/issues/40) | [#35](https://github.com/juancg147-arch/Aire/issues/35), [#39](https://github.com/juancg147-arch/Aire/issues/39) y autorización de Cloudflare |
+| Entorno permanente de pruebas | PR [#41](https://github.com/juancg147-arch/Aire/issues/41), issue [#40](https://github.com/juancg147-arch/Aire/issues/40) | [#39](https://github.com/juancg147-arch/Aire/issues/39) y autorización de Cloudflare |
 | Prueba de aceptación de la semana | Issue [#27](https://github.com/juancg147-arch/Aire/issues/27) | Juan, en iPhone y iPad |
 | Reglas del entrenador | Issue [#21](https://github.com/juancg147-arch/Aire/issues/21) | Investigación y aprobación de Juan |
 
