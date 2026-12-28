@@ -79,7 +79,28 @@ function saveRaw(raw,filename){
 }
 function download(log,filename){downloadRaw(JSON.stringify(log),filename)}
 function oversizedMemory(raw){try{const x=JSON.parse(raw);return validBackup(x.log)&&bytes(x.log)>DIARY_LIMIT?x.log:null}catch{return null}}
-export default function App({local=false,fixture=null,entityRepository=null,initialPlanDay=null,demoVersion=71}={}){
+const FORMAT='aire-formato'
+export default function App(props:any={}){return props.local||props.entityRepository?<Diary {...props}/>:<Account/>}
+// La cuenta abre en el formato en que esté guardada. Aire no la cambia por su cuenta.
+function Account(){
+ const [at,A]=useState(null),close=useRef(null)
+ async function enlarged(){
+  A(null)
+  try{
+   const {openEnlarged}=await import('./entities/enlarged.mjs'),x=await openEnlarged()
+   close.current=x.close;try{localStorage.setItem(FORMAT,'piezas')}catch{}
+   A(x)
+  }catch(e){
+   if(e.status===409){try{localStorage.removeItem(FORMAT)}catch{}A({});return}
+   A({error:[401,403].includes(e.status)||['LOCKED','ACCOUNT_CHANGED'].includes(e.code)?'Vuelve a iniciar sesión en la cuenta original.':e.code==='OFFLINE'||e.name==='TypeError'?'Sin conexión. Vuelve a intentarlo cuando tengas red.':'No se pudo abrir el diario. No se ha cambiado nada.'})
+  }
+ }
+ useEffect(()=>{let known=false;try{known=localStorage.getItem(FORMAT)==='piezas'}catch{}if(known)enlarged();else A({});return ()=>close.current?.()},[])
+ if(at?.repository)return <Diary key={at.grant.token} entityRepository={at.repository}/>
+ if(at&&!at.error)return <Diary onEnlarged={enlarged}/>
+ return <main className="narrow loading"><h1>Aire</h1><p>{at?.error||'Cargando…'}</p>{at?.error&&<button onClick={()=>location.reload()}>Volver a cargar</button>}</main>
+}
+export function Diary({local=false,fixture=null,entityRepository=null,onEnlarged=null,initialPlanDay=null,demoVersion=71}={}){
  // The entity repository is injected only by the isolated integration harness.
  // No real-account switch or hidden URL activation.
  if(entityRepository)local=true
@@ -98,6 +119,8 @@ export default function App({local=false,fixture=null,entityRepository=null,init
  const [trusted,trustUI]=useState(false),[offline,netUI]=useState(false),[review,reviewUI]=useState(null),[choices,pickUI]=useState({}),[locked,lockUI]=useState(false)
  const [revisions,REV]=useState(null),[revisionPreview,RP]=useState(null)
  const [proposalOpen,PO]=useState(false),[proposalRefreshNeeded,PRN]=useState(null)
+ const [unsent,US]=useState(entityRepository?.previous||[]),[sinRed,SR]=useState(!!entityRepository?.offlineAccess?.on)
+ const confirmed=rev=>entityRepository.auto?'Al día':'Copia confirmada · revisión '+rev
  const [entityReview,ER]=useState(null),[entityChoices,EC]=useState({}),[entityError,EE]=useState(''),[dayMarks,DAYMARKS]=useState(null)
  // Only visible day's metadata, never download the full diary on navigation.
  // A stale result is discarded; absent metadata is not shown as confirmed.
@@ -263,6 +286,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   try{
    x=readRemote(await getLog())
   }catch(e){
+   if(e.status===426&&onEnlarged){onEnlarged();return}
    if([401,403].includes(e.status)){await device?.observe(null).catch(()=>{});try{localStorage.setItem('aire-b62-auth','!sin-sesion')}catch{}lockAccount();return}
    if(!device||!(e instanceof TypeError||e.status===0))throw e
    stored=await device.snapshot()
@@ -369,7 +393,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    if(entityRepository){
     const x=await entityRepository.open()
     network(navigator.onLine===false);save.rev=x.revision;save.localDurable=true;save.entityBlocked=x.reviewNeeded===true;save.entityReviewable=x.reviewNeeded===true;adopt(x.diary)
-    S(x.reviewNeeded?'Cambios pendientes de revisión':x.recoveredClock?'Reloj recuperado en pausa · cambios pendientes':x.pending?'Cambios guardados · pendientes':'Copia confirmada · revisión '+x.revision);if(x.reviewNeeded)T(4);else if(x.pending)syncSoon();return
+    S(x.reviewNeeded?'Cambios pendientes de revisión':x.recoveredClock?'Reloj recuperado en pausa · cambios pendientes':x.pending?'Cambios guardados · pendientes':confirmed(x.revision));if(entityRepository.offlineAccess?.on)entityRepository.offlineAccess.prepare().catch(()=>{});if(x.reviewNeeded)T(4);else if(x.pending)syncSoon();return
    }
    if(local){
     save.storage=localKey
@@ -401,7 +425,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   save.busy=true;B(true);S('Sincronizando…')
   try{
    const x=await entityRepository.sync()
-   if(x.status==='confirmed'){save.rev=x.revision;S('Copia confirmada · revisión '+x.revision)}
+   if(x.status==='confirmed'){save.rev=x.revision;S(confirmed(x.revision))}
    else{save.entityBlocked=true;save.entityReviewable=true;S('Cambios pendientes de revisión');T(4)}
   }catch(e){
    if(e.code==='LOCKED'||[401,403].includes(e.status)){lockAccount();return}
@@ -446,7 +470,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    const x=await entityRepository.resolve(entityReview,selection,true)
    adopt(x.diary);save.rev=x.revision;save.localDurable=true;save.entityBlocked=false;save.entityReviewable=false
    ER(null);EC({});P({});configure(null);HE(null);NS(null);HF('');HI(null);go(5,true)
-   S(x.pending?'Selección guardada · pendiente de sincronizar':'Copia confirmada · revisión '+x.revision)
+   S(x.pending?'Selección guardada · pendiente de sincronizar':confirmed(x.revision));if(x.pending)syncSoon()
   }catch(e){
    if(e.code==='LOCKED'||[401,403].includes(e.status)){lockAccount();return}
    EE(e.code==='STALE'?'Hay cambios nuevos. Cierra y vuelve a revisar.':'No se completó el cambio. Tu copia y los borradores se conservan.')
@@ -455,9 +479,13 @@ export default function App({local=false,fixture=null,entityRepository=null,init
  async function refreshEntities(){
   if(!entityRepository||save.busy||save.localDurable===false||save.entityBlocked||running(save.latest))return
   save.busy=true;B(true)
-  try{const x=await entityRepository.refresh();PRN(false);R(false);adopt(x.diary);save.rev=x.revision;P({});HF('');HI(null);S('Copia confirmada · revisión '+x.revision);go(5,true)}
+  try{const x=await entityRepository.refresh();PRN(false);R(false);adopt(x.diary);save.rev=x.revision;P({});HF('');HI(null);S(confirmed(x.revision));go(5,true)}
   catch(e){if(e.code==='LOCKED'||[401,403].includes(e.status))lockAccount();else alert('No se pudo actualizar sin afectar tus cambios. Se conserva la copia.')}
   finally{save.busy=false;B(false)}
+ }
+ // La cuenta se amplió desde otro sitio: lo pendiente ya está guardado aquí y se incorpora al volver a abrir.
+ function formatChanged(){
+  if(onEnlarged&&save.lastLocalOK!==false&&!save.busy&&!running(save.latest)?.timer?.at&&firstTry('piezas'))location.reload()
  }
  async function flush(){
   if(entityRepository)return entityRepository.auto?syncQuiet():syncEntities()
@@ -468,6 +496,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   if(save.conflict&&save.failure===409){if(!save.hasReview)return syncConflict();return}
   clearTimeout(save.t);sending(save)
   await flushConnected(save,{persist:journal,send:o=>sendOperation(fetch,o),status:v=>{if(!save.locked)S(v)}})
+  if(save.failure===426)formatChanged()
   if(save.locked)return
   if(save.failure===401||save.failure===403){lockAccount();return}
   if(save.failure===409&&save.pending){
@@ -606,7 +635,8 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   const accordion=e=>{const el=e.target;if(el?.tagName!=='DETAILS'||!el.open||!el.parentElement)return;for(const sibling of el.parentElement.children)if(sibling!==el&&sibling.tagName==='DETAILS'&&sibling.open)sibling.open=false}
   document.addEventListener('toggle',accordion,true)
   const check=async back=>{
-   if(entityRepository||demo||local||location.protocol==='file:'||document.hidden)return
+   if(entityRepository?!entityRepository.account||save.syncing||save.localDurable===false:demo||local)return
+   if(location.protocol==='file:'||document.hidden)return
    const version=await newVersion();if(!version)return
    W(true)
    if(back&&idle(save,!!document.querySelector?.('dialog[open]'))&&firstTry(version))location.reload()
@@ -661,7 +691,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
      }
      catch{save.shellReady=false}
     }
-   }catch(e){if([401,403].includes(e.status))lockAccount();else if(save.grant&&(e instanceof TypeError||e.status===0))disconnect()}
+   }catch(e){if(e.status===426)formatChanged();else if([401,403].includes(e.status))lockAccount();else if(save.grant&&(e instanceof TypeError||e.status===0))disconnect()}
   }
   function disconnect(){
    if(entityRepository){network(true);return}
@@ -693,7 +723,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    job.then(x=>{
     if(ticket!==save.entityTicket)return
     save.localDurable=true;if(x.diary)adopt(x.diary)
-    S(x.status==='confirmed'?'Copia confirmada · revisión '+x.revision:'Cambios guardados · pendientes');syncSoon(clock)
+    S(x.status==='confirmed'?confirmed(x.revision):'Cambios guardados · pendientes');syncSoon(clock)
    },e=>{
     if(ticket!==save.entityTicket)return
     if(e.code==='LOCKED'||[401,403].includes(e.status)){lockAccount();return}
@@ -721,6 +751,24 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   T(i);if(reset)window.scrollTo(0,0)
  }
 function fields(o,keys,cb=update){return <div className="grid">{keys.split(' ').map(k=><label key={k}>{labels[k]}{['goal','note','correction','task','checkup','cue'].includes(k)?<textarea value={o[k]??''} onChange={e=>{o[k]=e.target.value;cb()}}/>:<input value={o[k]??''} type={k==='date'?'date':isnum(k)?'number':'text'} inputMode={isnum(k)?'numeric':undefined} onChange={e=>{let v=e.target.value;if(k==='date'&&!validDay(v))return;if(isnum(k)&&v!==''&&(+v<0||+v>(['quality','control'].includes(k)?5:['before','after','next','effort'].includes(k)?10:99999)||(['quality','control'].includes(k)&&+v===0)))return;if(k==='min'&&o.autoMin)o.autoMin=false;if(k==='play'&&o.autoPlay)o.autoPlay=false;if(k==='rest'&&o.autoRestValue)o.autoRestValue=false;o[k]=v;if(k==='date'&&o.type&&v>today())o.future=true;cb()}}/>}</label>)}</div>}
+async function restoreCopy(file){
+ if(!file)return
+ if(save.busy||save.syncing||save.entityBlocked||save.localDurable===false||save.locked||offline||running(save.latest))return alert('Finaliza el estudio y espera a que se resuelva el guardado antes de restaurar.')
+ if(file.size>64*1024*1024)return alert('El archivo supera 64 MB. No se aplicaron cambios.')
+ save.busy=true;B(true)
+ try{
+  const copy=await entityRepository.readCopy(await file.text())
+  if(!confirm('¿Restaurar '+sessionCount(copy.sessions)+' y '+many(copy.activities,'actividad','actividades')+'? Reemplaza el diario actual, que se descarga antes y se conserva en la cuenta.'))return
+  try{download(save.latest,'Aire-antes-de-restaurar-'+today()+'.json')}catch{}
+  const x=await copy.apply((n,all)=>S('Restaurando… '+Math.round(n/all*100)+' %'))
+  adopt(x.diary);save.rev=x.revision;P({});LP({});HF('');HI(null);LU(prior=>libraryResetContext({...prior,exercise:'',opened:''}));S(confirmed(x.revision));go(5,true)
+ }catch(e){if(e.code==='LOCKED'||[401,403].includes(e.status))lockAccount();else{S('Copia sin restaurar');alert((e.code==='STALE'?'Hay cambios sin sincronizar. Espera a que indique «Al día».':e.message||'Copia inválida.')+' No se aplicaron cambios.')}}
+ finally{save.busy=false;B(false)}
+}
+async function toggleOffline(){
+ if(!confirm(sinRed?'¿Desactivar el acceso sin conexión en este navegador?':'¿Es un dispositivo personal? Quien tenga acceso a este navegador podrá abrir el diario sin conexión.'))return
+ B(true);try{await entityRepository.offlineAccess.set(!sinRed);SR(!sinRed)}catch(e){alert(e.message||'No se pudo preparar el acceso sin conexión.')}finally{B(false)}
+}
 function restoreFile(file){
  if(!file||!restoreAvailable())return alert('Finaliza el estudio y espera a que se resuelva el guardado antes de restaurar.')
  if(file.size>DIARY_LIMIT)return alert('La copia supera el límite de almacenamiento. Conserva el archivo original.')
@@ -919,6 +967,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {newer&&<section>Hay una actualización disponible.<button disabled={busy||save.busy||!!save.pending||!!active?.timer.at||save.localConflict||save.localDurable===false} onClick={()=>location.reload()}>Actualizar Aire</button></section>}
  {warn&&!(tab===4&&review)&&<section><b>{status}</b><p>Guarda la copia de este dispositivo antes de seguir.</p><button onClick={backup}>Descargar copia</button>{save.conflict&&<button onClick={()=>go(4,true)}>Revisar copias y conflicto</button>}</section>}
  {save.capacity?.level!=='normal'&&save.capacity?.level!=='full'&&tab!==4&&tab!==0&&<section className="capacity63 notice63"><div><b>Capacidad del diario · {save.capacity.percent}%</b><p>{save.capacity.level==='urgent'?'Queda poco espacio. Descarga una copia completa.':'Se acerca el límite actual de almacenamiento.'}</p></div><button onClick={()=>go(4,true)}>Ver almacenamiento</button></section>}
+ {unsent.length>0&&tab!==4&&tab!==0&&<section>Hay cambios anteriores sin incorporar.<button onClick={()=>go(4,true)}>Revisar</button></section>}
  {entityRepository&&offline&&<section><b>Sin conexión</b><p>Los cambios se conservan en este dispositivo. Sincronízalos cuando vuelva la conexión.</p></section>}
  {tab!==0&&tab!==5&&active&&<ResumeStudy s={active} resume={start}/>}
  {tab===5&&<Home adaptDisabled={!!(save.locked||save.entityBlocked||busy)} resumeNow={resumeNow} update={update} startNow={startNow} d={d} day={homeDay} setDay={HD} syncMarks={dayMarks?.serial===save.serial&&dayMarks.day===homeDay?dayMarks.marks:null} {...{openPlan,start,history,planDay,quick,manage}}/>}
@@ -959,12 +1008,14 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {!targetHistory&&<details><summary>Archivo de Trompeta.html</summary>{!entityRepository&&<input type="file" accept=".json" onChange={e=>legacy(e.target.files[0])}/>}{d.legacy?.map((a,i)=><details key={i}><summary>{dayText(a.date)} · {a.title}</summary><p className="pre">{report(a)}</p></details>)}</details>}</>}
  {text&&<textarea rows={9} value={text} readOnly/>}</div>}
  {tab===4&&<div className="narrow"><h1>Ajustes</h1>
- <section><h3>{entityRepository?'Réplica de prueba':local?'Diario local':'Cuenta privada'}</h3>
- {entityRepository?<><p>Los cambios se guardan por registro. Esta prueba no utiliza tu cuenta real.</p>
+ <section><h3>{entityRepository?.account?'Cuenta privada':entityRepository?'Réplica de prueba':local?'Diario local':'Cuenta privada'}</h3>
+ {entityRepository?<><p>{entityRepository.account?'Guardado automático con revisión. Antes de cambiar de dispositivo espera a que indique «Al día».':'Los cambios se guardan por registro. Esta prueba no utiliza tu cuenta real.'}</p>
  <button className="wide" disabled={busy||save.localDurable===false||save.entityBlocked} onClick={syncEntities}>Sincronizar cambios pendientes</button>
  <button className="wide" disabled={busy||save.localDurable===false||save.entityBlocked||!!active} onClick={refreshEntities}>Consultar cambios de la cuenta</button>
  {save.entityReviewable&&<button className="wide dark" disabled={busy||save.localDurable===false} onClick={reviewEntities}>Comparar y revisar cambios</button>}
- <button className="wide" onClick={()=>entityRepository.evidence().then(x=>download(x,'Aire-borradores-prueba.json')).catch(()=>alert('No se pudo recuperar el archivo.'))}>Descargar borradores de la réplica</button></>:local?<><p>{demo?'Prueba aislada con datos de ejemplo.':location.protocol==='file:'?'Archivo local independiente. Exporta una copia JSON periódicamente.':ready?'Disponible sin conexión.':'Preparando el uso sin conexión…'} Los cambios se guardan en este dispositivo.</p>
+ <button className="wide" onClick={()=>entityRepository.evidence().then(x=>download(x,'Aire-borradores-prueba.json')).catch(()=>alert('No se pudo recuperar el archivo.'))}>{entityRepository.account?'Descargar borradores archivados':'Descargar borradores de la réplica'}</button>
+ {entityRepository.offlineAccess&&<details><summary>Uso sin conexión</summary><p>{sinRed?'Este navegador puede abrir tu diario sin red. Sincronizará los cambios cuando vuelvas a tener conexión.':'Actívalo solo en un dispositivo personal. El diario quedará disponible para quien pueda abrir este navegador.'}</p>
+ <button className="wide" disabled={busy||offline} onClick={toggleOffline}>{sinRed?'Desactivar acceso sin conexión':'Activar en este dispositivo'}</button></details>}</>:local?<><p>{demo?'Prueba aislada con datos de ejemplo.':location.protocol==='file:'?'Archivo local independiente. Exporta una copia JSON periódicamente.':ready?'Disponible sin conexión.':'Preparando el uso sin conexión…'} Los cambios se guardan en este dispositivo.</p>
  {!demo&&location.protocol!=='file:'&&<><button className="wide" disabled={busy||save.localConflict} onClick={()=>transfer(false)}>Descargar mi cuenta</button><button className="dark wide" disabled={busy||save.localConflict} onClick={()=>transfer(true)}>Enviar cambios a Aire</button><a href="/">Abrir versión conectada</a></>}</>:<><p>Guardado automático con revisión. Antes de cambiar de dispositivo espera a que indique «Al día».</p><p>Puedes consultar desde el chat tus sesiones sincronizadas y recibir propuestas en Plan.</p>
  <button className="wide" disabled={busy||save.busy||!!save.pending||!!active?.timer.at} onClick={()=>location.reload()}>Actualizar desde mi cuenta</button>
  {save.pending&&!save.conflict&&<button className="wide" disabled={busy||save.busy} onClick={flush}>Reintentar guardado</button>}
@@ -991,6 +1042,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
   <button className="dark wide" disabled={busy||save.busy||!decision.complete||!!active?.timer.at} onClick={()=>applyReview(review,decision)}>{decision.conflicts.length?'Aplicar selección':'Combinar cambios'}</button>
  </section>}
  {!local&&recoveries.length>0&&<section><h3>Borradores por revisar</h3><p>Se conservan separados. No se combinarán automáticamente.</p>{recoveries.map((entry,i)=><div className="hint" key={entry.key}><b>Borrador {i+1} · {entry.ok?'Revisión '+entry.rev:'Necesita revisión'}</b><p>{entry.ok?'Sesiones guardadas: '+(entry.log?.sessions?.length??0):entry.reason}</p><div className="cta"><button onClick={()=>downloadRaw(entry.ok||entry.oversize?JSON.stringify(entry.log):entry.raw,'Aire-borrador-'+(i+1)+'-'+today()+'.json')}>Descargar</button><button disabled={busy||save.busy||!!save.pending} onClick={()=>archiveDraft(entry)}>Archivar</button>{entry.ok&&<button disabled={busy||save.busy||!!save.pending||!!active?.timer.at} onClick={()=>recoverDraft(entry)}>Recuperar</button>}</div></div>)}</section>}
+ {unsent.length>0&&<section><h3>Cambios anteriores sin incorporar</h3><p>Se guardaron en este dispositivo antes de ampliar el diario. Descárgalos para revisarlos; no se combinan solos.</p>{unsent.map((entry,i)=><div className="hint" key={entry.key}><b>Borrador {i+1}</b><div className="cta"><button onClick={()=>downloadRaw(entry.log?JSON.stringify(entry.log):entry.raw,'Aire-borrador-'+(i+1)+'-'+today()+'.json')}>Descargar</button><button disabled={busy} onClick={()=>confirm('¿Archivar esta copia sin aplicarla? Quedará guardada en este navegador.')&&entityRepository.archivePrevious(entry).then(()=>US(xs=>xs.filter(x=>x!==entry)),()=>alert('No se pudo archivar.'))}>Archivar</button></div></div>)}</section>}
  <section><h3>Copias de seguridad</h3> {entityRepository?.exportAccountBackup&&<BackupPanel repository={entityRepository} disabled={busy||save.busy||save.localDurable===false||save.entityBlocked||!!active||offline} before={()=>{save.busy=true;B(true)}} after={()=>{save.busy=false;B(false)}} onAuthError={lockAccount} download={download}/>} {!entityRepository&&<div className="capacity63"><h4>Almacenamiento</h4><div className="row"><b>{sizeText(save.capacity.used)} de {sizeText(save.capacity.limit)}</b><span>{save.capacity.percent}%</span></div><progress aria-label="Capacidad del diario" value={Math.min(save.capacity.used,save.capacity.limit)} max={save.capacity.limit}/><p>{save.capacity.level==='full'?'El diario supera el límite. Descarga los datos completos; no se enviarán ni se truncarán.':save.capacity.level==='urgent'?'Queda poco margen. Descarga una copia completa antes de seguir acumulando registros.':save.capacity.level==='warning'?'Se acerca el límite actual. Conserva una copia completa.':'Los registros del diario no se eliminan automáticamente.'}</p></div>}<button className="wide dark" onClick={backup}>{entityRepository?'Descargar diario local JSON':'Descargar copia JSON'}</button>
  {checkpoint&&<button className="wide" onClick={()=>{const log=loadCheckpoint(localStorage,cpKey());if(log)download(log,'Aire-punto-recuperable-'+today()+'.json');else alert('No se pudo comprobar la copia recuperable.')}}>Descargar punto recuperable local</button>}
  {!local&&<button className="wide" onClick={exportArchived}>Descargar borradores archivados</button>}
@@ -1006,6 +1058,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  <button className="wide" onClick={()=>RP(null)}>Cerrar revisión</button></div>}
  <button className="wide" disabled={busy||offline} onClick={previousAccount}>Descargar revisión inmediatamente anterior</button>
  </details>}
+ {entityRepository?.readCopy&&<label>Restaurar una copia de Aire<input type="file" accept=".json,application/json" disabled={busy||offline||!!active||save.entityBlocked} onChange={e=>{restoreCopy(e.target.files[0]);e.target.value=''}}/></label>}
  {!entityRepository&&<label>Restaurar una copia de Aire<input type="file" accept=".json,application/json" disabled={busy||!restoreAvailable()} onChange={e=>{restoreFile(e.target.files[0]);e.target.value=''}}/></label>}</section>
  {!demo&&canInstall()&&<details><summary>Usar como aplicación</summary><p>En Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». Aire se abrirá con su icono y a pantalla completa. Los registros son los mismos.</p></details>}
  <details><summary>Reloj y avisos</summary><p>Las pausas breves cuentan dentro de las tandas. Entra en el reloj de tanda para cambiar la distribución. Al navegar a otra sección se pausa el reloj. El cronómetro de ejecución registra tiempo de práctica, no detecta sonido por micrófono.</p><label className="check"><input type="checkbox" checked={!d.muted} onChange={e=>change(d,'muted',!e.target.checked)}/>Avisos sonoros en primer plano</label><label className="check"><input type="checkbox" checked={!d.noVisual} onChange={e=>change(d,'noVisual',!e.target.checked)}/>Avisos visuales</label><label className="check"><input type="checkbox" checked={!d.noDynamics} onChange={e=>change(d,'noDynamics',!e.target.checked)}/>Animación de reguladores</label><label className="check"><input type="checkbox" checked={!!d.haptics} onChange={e=>change(d,'haptics',e.target.checked)}/>Avisos hápticos (si el dispositivo los admite)</label><label className="check"><input type="checkbox" checked={!!d.autoBlockRest} onChange={e=>change(d,'autoBlockRest',e.target.checked)}/>Empezar siguiente tanda automáticamente tras el descanso</label><label className="check"><input type="checkbox" checked={!!d.keepBackground} onChange={e=>change(d,'keepBackground',e.target.checked)}/>Mantener reloj al ocultar la app, si el navegador lo permite</label><p>Mantén la pantalla encendida para escuchar los avisos. El tiempo previsto es una orientación: el reloj admite tiempo adicional. El tiempo real se registra al pausar o confirmar el ejercicio. Puedes corregirlo en Detalles.</p>
@@ -1017,7 +1070,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {proposalOpen&&entityRepository?.listProposals&&<ProposalInbox repository={entityRepository} onAuthError={lockAccount} close={()=>PO(false)} decide={async a=>{
   if(save.busy||save.entityBlocked||save.localDurable===false||save.latest.sessions.some(s=>!s.done))throw Error('Termina el estudio y sincroniza los cambios antes de decidir.')
   save.busy=true;B(true)
-  try{const x=await entityRepository.decideProposal(a);if(x.diary){adopt(x.diary);save.rev=x.revision;P({});HF('');HI(null);S('Copia confirmada · revisión '+x.revision)}if(x.needsRefresh){PRN(x.status);PO(false);S('Actualiza la copia antes de continuar')}return x}catch(e){if(e.code==='LOCKED'||[401,403].includes(e.status))lockAccount();throw e}finally{save.busy=false;B(false)}
+  try{const x=await entityRepository.decideProposal(a);if(x.diary){adopt(x.diary);save.rev=x.revision;P({});HF('');HI(null);S(confirmed(x.revision))}if(x.needsRefresh){PRN(x.status);PO(false);S('Actualiza la copia antes de continuar')}return x}catch(e){if(e.code==='LOCKED'||[401,403].includes(e.status))lockAccount();throw e}finally{save.busy=false;B(false)}
  }}/>}
  {entityRepository&&entityReview&&<EntityConflictPanel review={entityReview} choices={entityChoices} choose={(id,value)=>EC(prev=>({...prev,[id]:value}))} resolve={applyEntityReview} close={()=>{ER(null);EE('')}} busy={busy} error={entityError}/>}
  {newSession&&<NewSessionSheet d={d} fields={fields} initialDay={newSession.day} initialCycle={newSession.cycle} initialSource={newSession.source} close={()=>NS(null)} update={update} onCreated={(entry,day,existing)=>{if(day)PD(day);if(existing){planDay(day)}else openPlan(entry.p.id)}}/>}

@@ -3,6 +3,7 @@ import {canonicalJSON,jsonClone,sha256,digestOK,byteLength,CANONICAL_FORMAT} fro
 import {makeEntity,verifyEntity,entityKindOK,keyType,entityRef,validateLegacyMap,ENTITY_FORMAT,reconstruct} from './codec.mjs'
 import {command,commandDigest,putChange} from './repository.mjs'
 import {canKeepLocal} from './conflict-policy.mjs'
+import {clockOnly} from '../clock.mjs'
 import {indexRow,normalizeWindow,selectWindow} from './local-query.mjs'
 import {STORES,readLegacyAccount} from './offline-idb.mjs'
 const fail=(code,message)=>{throw Object.assign(Error(message),{code})}
@@ -13,6 +14,8 @@ const token=()=>globalThis.crypto.randomUUID()
 const key=(u,r)=>[u,r.kind,r.key]
 const rid=r=>entityRef(r.kind,r.key)
 const headOK=(h,u)=>h?.uid===u&&typeof h.generation==='string'&&h.generation.length>0&&integer(h.rev)&&h.rev>0
+// El reloj se envía cada minuto: una diferencia mayor no es solo un cierre brusco.
+const CLOCK_GAP=120
 const init=()=>({head:null,stage:null,seq:0,pending:0,version:0})
 const clone=x=>x===undefined?undefined:jsonClone(x)
 const rowIdentity=(r)=>{check(entityKindOK(r?.kind)&&typeof r.key==='string');keyType(r.key)}
@@ -362,6 +365,8 @@ export function createOfflineReplica(storage,remote,{legacyReader=readLegacyAcco
  }
  // Otro dispositivo guardó antes, pero en registros distintos: se incorpora lo suyo y se mantiene lo mío.
  // Si tocan lo mismo, o el resultado no es un diario válido, no cambia nada y sigue la revisión manual.
+ // Excepción: tras un cierre brusco aquí solo faltaba por enviar un rato de reloj, y la sesión ya siguió
+ // en otro dispositivo. Vale la de la cuenta; lo de aquí queda archivado.
  async function rebase(g){
   const start=await state(g),qs=await pending(g)
   if(qs[0]?.status!=='conflict')return false
@@ -372,15 +377,22 @@ export function createOfflineReplica(storage,remote,{legacyReader=readLegacyAcco
   const theirs=[];let cursor=null
   do{const p=await page(g,m,cursor);theirs.push(...p.rows);cursor=p.next;check(theirs.length<=m.count,'Copia paginada incompleta')}while(cursor)
   check(theirs.length===m.count,'Copia paginada incompleta')
-  if(theirs.some(e=>mine.has(rid(e))))return false
+  const settled=new Set()
+  for(const e of theirs.filter(e=>mine.has(rid(e)))){
+   const id=rid(e),steps=qs.flatMap(q=>q.command.changes.map((x,i)=>({x,prior:q.prior[i]}))).filter(z=>rid(z.x.row||z.x)===id),last=steps.at(-1).x.row
+   const seconds=e.kind==='session'&&e.row&&last&&steps[0].prior?clockOnly(steps[0].prior.payload,last.payload):null
+   if(e.row?.digest!==last?.digest&&(seconds===null||seconds<0||seconds>CLOCK_GAP))return false
+   settled.add(id)
+  }
   const base=await snapshot(g,{confirmed:true}),rows=new Map(base.snapshot.rows.map(r=>[rid(r),r]))
   for(const e of theirs)if(e.removed)rows.delete(rid(e));else rows.set(rid(e),e.row)
   // Dos altas a la vez ocupan el mismo lugar en la lista: la mía pasa al final.
   const place=r=>canonicalJSON([r.kind,r.parent,r.rank]),used=new Map([...rows.values()].map(r=>[place(r),rid(r)])),moved=new Map(),queue=[]
-  for(const [i,q] of qs.entries()){
+  for(const q of qs){
    const changes=[],prior=[]
    for(const x of q.command.changes){
     const id=rid(x.row||x),old=rows.get(id)??null
+    if(settled.has(id))continue
     let row=x.row
     if(row){
      const taken=used.get(place(row))
@@ -393,17 +405,17 @@ export function createOfflineReplica(storage,remote,{legacyReader=readLegacyAcco
     }else{if(!old)return false;used.delete(place(old));rows.delete(id);changes.push({...x,expected:old.digest})}
     prior.push(old)
    }
-   const c=command({uid:g.uid,generation:h.generation,baseRev:h.rev+i,operationId:token(),changes})
+   if(!changes.length)continue
+   const c=command({uid:g.uid,generation:h.generation,baseRev:h.rev+queue.length,operationId:token(),changes})
    queue.push({seq:q.seq,command:c,digest:await commandDigest(c),status:'queued',prior})
   }
   try{await reconstruct({...base.snapshot,rows:[...rows.values()]})}catch{return false}
   return rw(g,async(t,s)=>{
    if(s.version!==start.version)fail('STALE','La copia local cambió')
    for(const e of theirs){const k=key(g.uid,e);if(e.removed)await delConfirmed(t,g.uid,k);else await putConfirmed(t,g.uid,k,e.row)}
-   for(const [i,q] of queue.entries()){
-    await t.put('archive',[g.uid,q.seq],{...qs[i],status:'rebased'});await t.del('queue',[g.uid,q.seq])
-    q.seq=++s.seq;await t.put('queue',[g.uid,q.seq],q)
-   }
+   for(const q of qs){await t.put('archive',[g.uid,q.seq],{...q,status:'rebased'});await t.del('queue',[g.uid,q.seq])}
+   for(const q of queue){q.seq=++s.seq;await t.put('queue',[g.uid,q.seq],q)}
+   s.pending=queue.length
    await cleanStage(t,g.uid,s);s.head.rev=h.rev;s.version++;await save(t,g,s);return true
   })
  }

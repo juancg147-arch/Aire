@@ -158,16 +158,19 @@ export function createDiaryView(initial){
  return {diary:first,capture,delta,advance,stamp}
 }
 const signatures=s=>s.rows.map(r=>[ref(r),r.digest]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)
-export function createDiaryRepository(replica,grant,{proposalTransport=null,backupTransport=null,backupRemote=null,auto=false}={}){
+export function createDiaryRepository(replica,grant,{proposalTransport=null,backupTransport=null,backupRemote=null,auto=false,account=false,restoreTransport=null}={}){
  let view=null,tail=Promise.resolve(),blocked=false,reviewable=false
  const serial=fn=>{const job=tail.then(fn);tail=job.catch(()=>{});return job}
+ const ticking=d=>!!d?.sessions.some(s=>!s.done&&s.timer?.at)
+ // Un reloj que corre en otro dispositivo se ve aquí en pausa, sin guardar nada: abrir no interrumpe a nadie.
+ const show=(s,mine=false)=>{const v=createDiaryView(s);if(auto&&!mine)recoverClock(v.diary);return v}
  async function open(){
   return serial(async()=>{
    if(view)fail('OPEN','La vista ya está abierta')
    const s=await replica.state(grant)
    if(!s.head)await replica.refresh(grant)
    const local=await replica.snapshot(grant)
-   view=createDiaryView(local)
+   view=show(local)
    const qs=await replica.pending(grant)
    reviewable=blocked=!!qs.length&&['conflict','blocked'].includes(qs[0].status)
    let pending=local.pending,recoveredClock=false
@@ -196,7 +199,7 @@ export function createDiaryRepository(replica,grant,{proposalTransport=null,back
     // Mientras se guardaba llegó algo de otro dispositivo: se aplica solo lo que cambié, sobre lo nuevo.
     if(owner!==view){
      if(result.changes.length)await replica.enqueue(grant,result.changes,{expectedVersion:previous.version,merge:auto})
-     const s=await replica.snapshot(grant);view=createDiaryView(s)
+     const s=await replica.snapshot(grant);view=show(s,ticking(d))
      return {status:s.pending?'pending':'confirmed',pending:s.pending,changed:result.changes.length,revision:s.head.rev,diary:view.diary}
     }
     if(!result.changes.length){
@@ -228,7 +231,7 @@ export function createDiaryRepository(replica,grant,{proposalTransport=null,back
      state=await replica.state(grant)
     }
    }catch(e){
-    if(joined){view=createDiaryView(await replica.snapshot(grant));e.diary=view.diary;throw e}
+    if(joined){view=show(await replica.snapshot(grant),ticking(view.diary));e.diary=view.diary;throw e}
     // Sending state may have changed without changing the effective view.
     const s=await replica.snapshot(grant)
     if(!same(signatures(s.snapshot),signatures(view.stamp().snapshot))){blocked=true;throw e}
@@ -237,7 +240,7 @@ export function createDiaryRepository(replica,grant,{proposalTransport=null,back
    }
    // Another tab may have appended a command during the flush.
    const s=await replica.snapshot(grant)
-   if(joined){view=createDiaryView(s);return {status:s.pending?'pending':'confirmed',pending:s.pending,revision:s.head.rev,diary:view.diary}}
+   if(joined){view=show(s,ticking(view.diary));return {status:s.pending?'pending':'confirmed',pending:s.pending,revision:s.head.rev,diary:view.diary}}
    if(s.pending||!same(signatures(s.snapshot),signatures(view.stamp().snapshot))){blocked=true;fail('STALE','Hay cambios de otra pestaña; conserva la vista actual')}
    view.advance({next:s.snapshot},s.version)
    return {status:'confirmed',pending:0,revision:s.head.rev}
@@ -271,7 +274,7 @@ export function createDiaryRepository(replica,grant,{proposalTransport=null,back
    const current=await replica.state(grant)
    if(current.version!==view.stamp().version||current.pending)fail('STALE','Sincroniza o conserva la copia antes de actualizar')
    await replica.refresh(grant)
-   const s=await replica.snapshot(grant);view=createDiaryView(s)
+   const s=await replica.snapshot(grant);view=show(s)
    return {diary:view.diary,pending:s.pending,revision:s.head.rev}
   })
  }
@@ -318,5 +321,15 @@ export function createDiaryRepository(replica,grant,{proposalTransport=null,back
   }),
   accountUid:grant.uid
  }:{}
- return {auto,open,commit,sync,inspect,resolve,refresh,windows,evidence,checkAccess,...proposals,...backups}
+ // La copia elegida pasa a ser una revisión nueva; la actual se conserva en el historial de la cuenta.
+ const restores=restoreTransport?{restore:(source,onProgress)=>serial(async()=>{
+  if(!view||blocked)fail('BLOCKED','Revisa los cambios pendientes')
+  const state=await replica.state(grant)
+  if(state.pending||state.version!==view.stamp().version)fail('STALE','Sincroniza primero los cambios pendientes')
+  const {restoreFromDevice}=await import('./migration-steps.mjs')
+  await restoreFromDevice({snapshot:source,rev:state.head.rev,send:restoreTransport,onProgress})
+  await replica.refresh(grant);const s=await replica.snapshot(grant);view=show(s)
+  return {diary:view.diary,revision:s.head.rev}
+ })}:{}
+ return {auto,account,...restores,open,commit,sync,inspect,resolve,refresh,windows,evidence,checkAccess,...proposals,...backups}
 }

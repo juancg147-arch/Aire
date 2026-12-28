@@ -1,7 +1,8 @@
 // Migración y vuelta atrás por pasos cortos, dirigidas desde el dispositivo.
 // El dispositivo separa el diario y comprueba que se reconstruye igual; el servidor solo guarda
 // tandas pequeñas y comprueba huellas. Así cada petición cabe en el plan gratuito y se puede reanudar.
-// Ninguna ruta de Aire llama a este módulo: solo el entorno de pruebas, con datos ficticios.
+// Ninguna ruta de Aire inicia la migración: solo el entorno de pruebas, con datos ficticios.
+// Restaurar una copia sí tiene ruta (/api/v2/restore), pero solo existe para un diario ya ampliado.
 import {importV9,verifyEntity,validateLegacyMap,ENTITY_FORMAT,entityRef} from './codec.mjs'
 import {canonicalJSON,sha256,digestOK,byteLength,CANONICAL_FORMAT} from './canonical.mjs'
 import {sql,all,getHead,writeRows,payloadStatements,content,reject} from './d1.mjs'
@@ -11,16 +12,19 @@ export const STEP_ROWS=20,STEP_BYTES=192*1024
 const token=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{16,80}$/.test(v)
 const job=(db,u,g)=>sql(db,'SELECT gen,base,origin,manifest,mapping,count,progress,state,mode FROM aire_generations WHERE uid=? AND gen=?',u,g).first()
 const progress=j=>({generation:j.gen,progress:j.progress,count:j.count,state:j.state})
-export async function beginSteps(db,u,{generation:g,base,origin,manifest,count,legacyMap}){
+export const beginSteps=(db,u,data)=>begin(db,u,data,'migration')
+// Restaurar una copia dentro del formato nuevo: mismos pasos, sobre la revisión actual, que se conserva.
+export const beginRestore=(db,u,data)=>begin(db,u,data,'restore')
+async function begin(db,u,{generation:g,base,origin,manifest,count,legacyMap},mode){
  if(!token(g)||!revisionOK(base)||base<1||!digestOK(origin)||!digestOK(manifest)||!Number.isSafeInteger(count)||count<1||count>100000)reject(400,'Preparación no válida')
  try{validateLegacyMap(legacyMap,origin)}catch{reject(400,'Correspondencia no válida')}
- const source=await sql(db,'SELECT rev FROM diaries WHERE uid=?',u).first()
- if(await getHead(db,u)||source?.rev!==base)reject(409,'La cuenta cambió')
+ const head=await getHead(db,u),source=mode==='restore'?head:head?null:await sql(db,'SELECT rev FROM diaries WHERE uid=?',u).first()
+ if(source?.rev!==base&&head?.generation!==g)reject(409,'La cuenta cambió')
  const mapping=await payloadStatements(db,u,legacyMap)
  await db.batch([...mapping.writes,sql(db,`INSERT INTO aire_generations(uid,gen,base,source_rev,origin,manifest,mapping,count,progress,state,mode,created)
-  VALUES(?,?,?,?,?,?,?,?,0,'preparing','migration',unixepoch()) ON CONFLICT(uid,gen) DO NOTHING`,u,g,base,base,origin,manifest,mapping.digest,count)])
+  VALUES(?,?,?,?,?,?,?,?,0,'preparing',?,unixepoch()) ON CONFLICT(uid,gen) DO NOTHING`,u,g,base,mode==='restore'?null:base,origin,manifest,mapping.digest,count,mode)])
  const j=await job(db,u,g)
- if(j.mode!=='migration'||j.base!==base||j.origin!==origin||j.manifest!==manifest||j.count!==count||j.mapping!==mapping.digest)reject(409,'La preparación corresponde a otro contenido')
+ if(j.mode!==mode||j.base!==base||j.origin!==origin||j.manifest!==manifest||j.count!==count||j.mapping!==mapping.digest)reject(409,'La preparación corresponde a otro contenido')
  return progress(j)
 }
 export async function putStep(db,u,{generation:g,offset,rows}){
@@ -46,8 +50,9 @@ export async function finishSteps(db,u,{generation:g}){
   if(rows.length!==j.count||await fingerprint({format:ENTITY_FORMAT,canonical:CANONICAL_FORMAT,origin:j.origin,legacyMap:await content(db,u,j.mapping),rows})!==j.manifest)reject(422,'La copia no coincide')
   await sql(db,"UPDATE aire_generations SET state='sealed' WHERE uid=? AND gen=? AND state='preparing' AND progress=count",u,g).run()
  }
- const head=await getHead(db,u);if(head)return head.generation===g?head:reject(409,'La cuenta cambió')
- const source=await sql(db,'SELECT body FROM diaries WHERE uid=?',u).first()
+ const head=await getHead(db,u),again=j.mode==='restore';if(head?.generation===g)return head
+ if(again?head?.rev!==j.base:head)reject(409,'La cuenta cambió')
+ const source=again?null:await sql(db,'SELECT body FROM diaries WHERE uid=?',u).first()
  await activate(db,u,{generation:g,manifest:j.manifest,operationId:'activar-'+g.slice(-60),sourceRaw:source?.body})
  return getHead(db,u)
 }
@@ -70,9 +75,15 @@ export async function goBack(db,u,{generation:g,rev,body}){
  return await done()||reject(409,'La cuenta cambió')
 }
 // En el dispositivo: separa, comprueba y envía. `send(paso,datos)` devuelve la respuesta del servidor.
-export async function migrateFromDevice({raw,rev,send,onProgress=()=>{}}){
- const {snapshot:s}=await importV9(raw),manifest=await fingerprint(s)
- const rows=s.rows.slice().sort((a,b)=>entityRef(a.kind,a.key)<entityRef(b.kind,b.key)?-1:1),generation='piezas-'+rev+'-'+s.origin.slice(0,24)
+export async function migrateFromDevice({raw,rev,send,onProgress}){
+ const {snapshot}=await importV9(raw)
+ return sendSteps({snapshot,rev,send,onProgress,generation:'piezas-'+rev+'-'+snapshot.origin.slice(0,24)})
+}
+export async function restoreFromDevice({snapshot,rev,send,onProgress}){
+ return sendSteps({snapshot,rev,send,onProgress,generation:'copia-'+rev+'-'+(await fingerprint(snapshot)).slice(0,24)})
+}
+async function sendSteps({snapshot:s,rev,send,generation,onProgress=()=>{}}){
+ const manifest=await fingerprint(s),rows=s.rows.slice().sort((a,b)=>entityRef(a.kind,a.key)<entityRef(b.kind,b.key)?-1:1)
  let at=await send('empezar',{generation,base:rev,origin:s.origin,manifest,count:rows.length,legacyMap:s.legacyMap})
  onProgress(at.progress,rows.length)
  while(at.progress<rows.length){

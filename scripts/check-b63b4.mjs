@@ -33,7 +33,7 @@ try{
  const seed=await mf.dispatchFetch(new URL('/seed',url));assert(seed.ok,await seed.text())
  const out=join(dir,'ui.mjs')
  await build({entryPoints:['app/page.tsx'],platform:'node',format:'esm',bundle:true,outfile:out,jsx:'automatic',define:{'__AIRE_DEMO__':'false','process.env.NODE_ENV':'"production"'},plugins:[{name:'fixture-hooks',setup(ctx){ctx.onResolve({filter:/^react$/},x=>x.importer.endsWith('/app/page.tsx')?{path:'hooks',namespace:'synthetic'}:null);ctx.onLoad({filter:/.*/,namespace:'synthetic'},()=>({contents:['useState','useRef','useEffect'].map(k=>'export const '+k+'=(...args)=>globalThis.__b63b4Hooks.'+k+'(...args)').join('\n')}))}}]})
- const App=(await import(pathToFileURL(out))).default
+ const App=(await import(pathToFileURL(out))).Diary
  let requests=0,losing=false,account='alpha'
  const remote=createReplicaTransport({endpoint:'/api',fetcher:async(path,opts)=>{
   if(opts.method==='POST')requests++

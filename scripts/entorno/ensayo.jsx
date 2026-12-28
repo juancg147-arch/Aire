@@ -3,10 +3,7 @@
 import React,{useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import App from '../../app/page'
-import {openReplicaStorage} from '../../app/entities/offline-idb.mjs'
-import {createOfflineReplica,createReplicaTransport} from '../../app/entities/offline.mjs'
-import {createDiaryRepository} from '../../app/entities/diary-view.mjs'
-import {bootReplica} from '../../app/entities/replica-boot.mjs'
+import {openEnlarged} from '../../app/entities/enlarged.mjs'
 import {migrateFromDevice} from '../../app/entities/migration-steps.mjs'
 import {previewFixture} from '../preview-fixture.mjs'
 import {enlarge} from './ampliar.mjs'
@@ -17,13 +14,8 @@ const post=async(path,data,headers={})=>{const r=await fetcher(path,{method:'POS
 const step=(paso,datos={})=>post('/prueba/ampliar',{paso,datos})
 const size=(n)=>(n/1e6).toLocaleString('es',{maximumFractionDigits:2})+' MB'
 const forget=()=>new Promise(done=>{const q=indexedDB.deleteDatabase(NAME);q.onsuccess=q.onerror=q.onblocked=done})
-async function open(){
- const storage=await openReplicaStorage({name:NAME}),remote=createReplicaTransport({fetcher}),replica=createOfflineReplica(storage,remote)
- try{
-  const x=await bootReplica(replica,remote,{allowDevice:true})
-  return {replica,grant:x.grant,storage,repository:createDiaryRepository(replica,x.grant,{auto:true})}
- }catch(e){storage.close();throw e}
-}
+// Lo mismo que hace Aire con una cuenta ampliada. Aquí no se prepara el inicio sin conexión: es otra página.
+async function open(){const x=await openEnlarged({name:NAME,fetcher,device:null});return {...x,repository:{...x.repository,offlineAccess:null}}}
 // Qué hay en la cuenta del ensayo: el diario ya ampliado, el anterior o nada.
 async function look(){
  const head=await fetcher('/api/v2/diary?action=head',{cache:'no-store'})
@@ -39,12 +31,12 @@ function Trial(){
  const example=()=>act('Preparando ejemplos…',()=>post('/api/log',{expectedUid:old.uid,rev:0,operationId:crypto.randomUUID(),log:enlarge(previewFixture(today()),1.4e6)}))
  const extend=()=>act('Comprobando el diario…',async()=>{await forget();await migrateFromDevice({raw:old.raw,rev:old.rev,send:step,onProgress:(n,all)=>B('Ampliando… '+Math.round(n/all*100)+' %')})})
  const back=()=>act('Volviendo al formato anterior…',async()=>{
-  const {replica,grant,storage}=open_;const s=await replica.state(grant)
+  const {replica,grant,close}=open_;const s=await replica.state(grant)
   if(s.pending)throw Error('Hay cambios sin sincronizar. Vuelve a intentarlo cuando estén en la cuenta.')
   await replica.refresh(grant);const x=await replica.snapshot(grant,{confirmed:true})
-  await step('volver',{generation:x.head.generation,rev:x.head.rev,body:JSON.stringify(x.diary)});storage.close();O(null)
+  await step('volver',{generation:x.head.generation,rev:x.head.rev,body:JSON.stringify(x.diary)});close();O(null)
  })
- const clear=()=>act('Borrando el ensayo…',async()=>{open_?.storage.close();O(null);await step('borrar');await forget()})
+ const clear=()=>act('Borrando el ensayo…',async()=>{open_?.close();O(null);await step('borrar');await forget()})
  const plain=(text,fn)=><button type="button" disabled={!!busy} style={{minHeight:44,padding:'0 12px',background:'transparent',color:'inherit',border:'1px solid #ffffff80',borderRadius:12,font:'inherit'}} onClick={fn}>{text}</button>
  const twice=(id,text,fn)=>plain(armed===id?'Pulsa otra vez':text,()=>armed===id?fn():A(id))
  return <><div role="region" aria-label="Ensayo de ampliación" style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:'4px 10px',padding:'6px 14px',background:'#824924',color:'white',font:'.82rem/1.4 system-ui'}}>

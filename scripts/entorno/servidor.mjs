@@ -79,7 +79,7 @@ async function inside(request,url,env,ctx){
    if(file.status!==404)return file
   }
   // Cualquier identidad que llegue de fuera se descarta.
-  const measuring=url.pathname==='/api/log'&&request.headers.get('x-aire-medida')==='1',trying=/^\/api\/(log|v2\/diary)$/.test(url.pathname)&&request.headers.get('x-aire-ensayo')==='1',headers=new Headers(request.headers)
+  const measuring=url.pathname==='/api/log'&&request.headers.get('x-aire-medida')==='1',trying=/^\/api\/(log|v2\/(diary|backup|proposals|restore))$/.test(url.pathname)&&request.headers.get('x-aire-ensayo')==='1',headers=new Headers(request.headers)
   for(const name of [...headers.keys()])if(name.startsWith('oai-')||name.startsWith('cf-access-')||name==='cookie')headers.delete(name)
   headers.set('oai-authenticated-user-id',measuring?TEST:trying?TRIAL:UID);headers.set('oai-authenticated-user-email','persona@example.com')
   return app.fetch(new Request(request,{headers}),env,ctx)
