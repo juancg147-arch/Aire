@@ -6,6 +6,7 @@ import {validDay,weekDays,addDays,stepMonth,findPlan,occurrenceSession,occurrenc
 import {exerciseId,isLong} from './identity.mjs'
 import {noteRoute,allAttempts} from './notes.mjs'
 import {key} from './engine.mjs'
+import {offInstrument} from './practice-mode.mjs'
 import {categories} from './model.js'
 import {displayExercise} from './catalogue.mjs'
 
@@ -79,13 +80,15 @@ export function filteredExerciseOptions(d,f){
   return b?[{...x,b:displayExercise(d,b)}]:[]
  })
 }
-export const emptyTimes=()=>({play:0,rest:0,shortRest:0,blockRest:0,other:0,unknown:0,total:0,measured:false})
+export const emptyTimes=()=>({play:0,off:0,rest:0,shortRest:0,blockRest:0,other:0,unknown:0,total:0,measured:false})
 function combine(a,b){
- for(const k of ['play','rest','shortRest','blockRest','other','unknown','total'])a[k]+=b[k]||0
+ for(const k of ['play','off','rest','shortRest','blockRest','other','unknown','total'])a[k]+=b[k]||0
  a.measured||=b.measured
  return a
 }
 export const rowTimes=r=>{const x=resultTimes(r);return {...x,rest:x.shortRest,blockRest:0}}
+// Same total, but playing and practice without the instrument never share a column.
+export const itemTimes=x=>{const t=rowTimes(x.r);return offInstrument(x.b)?{...t,off:t.play,play:0}:{...t,off:0}}
 export const rowRef=(d,s,j)=>({session:s,id:historyKey(d,s),j,b:s.items[j],label:displayExercise(d,s.items[j]),r:s.results[j],date:s.date})
 export function resultRows(d,sessions,f={}){
  return sessions.flatMap(s=>s.items.flatMap((b,j)=>matchesExercise(b,f,d)&&hasResult(s.results[j])?[rowRef(d,s,j)]:[]))
@@ -95,7 +98,7 @@ export function mean(values){
  return {value:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,n:v.length}
 }
 export function sumsForRows(rows){
- return rows.reduce((a,x)=>combine(a,rowTimes(x.r)),emptyTimes())
+ return rows.reduce((a,x)=>combine(a,itemTimes(x)),emptyTimes())
 }
 const actualTimeRows=rows=>rows.filter(x=>measured(x.r))
 const planMin=items=>(items||[]).reduce((a,b)=>a+(number(b.min)||0),0)
@@ -162,12 +165,13 @@ export function projection(d,f,now){
   const end=range.to<now?range.to:now
   days=Math.round((Date.parse(end+'T12:00Z')-Date.parse(range.from+'T12:00Z'))/86400000)+1
  }
- const playCoverage=rows.filter(x=>timeCoverage(x.r).play).length
+ const playCoverage=rows.filter(x=>!offInstrument(x.b)&&timeCoverage(x.r).play).length
  const restCoverage=rows.filter(x=>timeCoverage(x.r).rest).length
  const otherCoverage=rows.filter(x=>timeCoverage(x.r).other).length
- const effortRows=rows.filter(x=>metricValue(measuredValue(x.r,'effort'),'effort')!==null&&timeCoverage(x.r).play)
- const fatigue=whole?sessions.filter(s=>['before','after','next'].some(k=>metricValue(s[k],k)!==null)).map(s=>({s,date:s.date,before:metricValue(s.before,'before'),after:metricValue(s.after,'after'),next:metricValue(s.next,'next'),time:sessionTimes(s),playKnown:s.results.some(r=>timeCoverage(r).play)})):[]
- return {filter:{...f},range,whole,days,sessions,sessionRefs:new Map(all.map(s=>[s,historyKey(d,s)])),rows,times,coverage:{registered:rows.length,measured:actualTimeRows(rows).length,play:playCoverage,rest:restCoverage,other:otherCoverage,blockRest:whole&&sessions.some(s=>s.clockStats?.blockRest>0),countdown:whole&&sessions.some(s=>s.clockStats?.countdown>0)},daily:[...daily.values()].sort((a,b)=>a.date.localeCompare(b.date)),activeDays:daily.size,planned,due,completed,partial,plannedSeconds:planned.filter(x=>x.status!=='cancelled').reduce((a,x)=>a+x.planned,0),original,originalCoverage:known.length,plannedExercises:known.reduce((a,x)=>a+x.rows.length,0),completedExercises:known.reduce((a,x)=>a+x.completed,0),external,externalMinutes:external.reduce((a,x)=>a+(number(x.min)||0),0),externalCoverage:external.filter(x=>number(x.min)!==null).length,distribution:{category:grouped(rows,'category'),method:grouped(rows,'method'),exercise:grouped(rows,'exercise')},effortRows,effort:mean(rows.map(x=>metricValue(measuredValue(x.r,'effort'),'effort'))),rating:mean(rows.map(x=>metricValue(x.r.rating,'rating'))),fatigue,fatigueBefore:mean(fatigue.map(x=>x.before)),fatigueAfter:mean(fatigue.map(x=>x.after)),restDays:(d.dayLabels||[]).filter(x=>x.label==='Descanso'&&inRange(x.date,range)&&!f.cycle&&whole)}
+ const playing=rows.filter(x=>!offInstrument(x.b))
+ const effortRows=playing.filter(x=>metricValue(measuredValue(x.r,'effort'),'effort')!==null&&timeCoverage(x.r).play)
+ const fatigue=whole?sessions.filter(s=>['before','after','next'].some(k=>metricValue(s[k],k)!==null)).map(s=>({s,date:s.date,before:metricValue(s.before,'before'),after:metricValue(s.after,'after'),next:metricValue(s.next,'next'),time:sessionTimes(s),playKnown:s.results.some((r,j)=>!offInstrument(s.items[j])&&timeCoverage(r).play)})):[]
+ return {filter:{...f},range,whole,days,sessions,sessionRefs:new Map(all.map(s=>[s,historyKey(d,s)])),rows,times,coverage:{registered:rows.length,measured:actualTimeRows(rows).length,play:playCoverage,off:rows.filter(x=>offInstrument(x.b)&&timeCoverage(x.r).play).length,rest:restCoverage,other:otherCoverage,blockRest:whole&&sessions.some(s=>s.clockStats?.blockRest>0),countdown:whole&&sessions.some(s=>s.clockStats?.countdown>0)},daily:[...daily.values()].sort((a,b)=>a.date.localeCompare(b.date)),activeDays:daily.size,planned,due,completed,partial,plannedSeconds:planned.filter(x=>x.status!=='cancelled').reduce((a,x)=>a+x.planned,0),original,originalCoverage:known.length,plannedExercises:known.reduce((a,x)=>a+x.rows.length,0),completedExercises:known.reduce((a,x)=>a+x.completed,0),external,externalMinutes:external.reduce((a,x)=>a+(number(x.min)||0),0),externalCoverage:external.filter(x=>number(x.min)!==null).length,distribution:{category:grouped(rows,'category'),method:grouped(rows,'method'),exercise:grouped(rows,'exercise')},effortRows,effort:mean(playing.map(x=>metricValue(measuredValue(x.r,'effort'),'effort'))),rating:mean(rows.map(x=>metricValue(x.r.rating,'rating'))),fatigue,fatigueBefore:mean(fatigue.map(x=>x.before)),fatigueAfter:mean(fatigue.map(x=>x.after)),restDays:(d.dayLabels||[]).filter(x=>x.label==='Descanso'&&inRange(x.date,range)&&!f.cycle&&whole)}
 }
 export function conditions(rows){
  const groups=new Map()
@@ -200,5 +204,5 @@ export function metricEvidence(rows,metric){
 }
 export function periodExport(p){
  // JSON export uses exact sources and current corrected results, not raw diary settings.
- return {filter:p.filter,period:p.range,days:p.days,scope:p.whole?'sesiones':'ejercicios',times:p.times,coverage:p.coverage,daysWithRecords:p.activeDays,scheduled:p.planned.map(x=>({date:x.o.date,status:x.status,plannedSeconds:x.planned,sessionId:x.s?(p.sessionRefs.get(x.s)||x.s.sessionId||null):null,planId:x.p.id,originalSnapshot:x.snapshot})),originalComparisons:p.original.map(x=>({sessionId:p.sessionRefs.get(x.s),date:x.s.date,known:x.known,rows:x.rows.map(r=>({index:r.i,exerciseId:exerciseId(r.p),plannedMin:r.p.min,original:r.p,displayIdentity:{name:r.label.name,method:r.label.method,ref:r.label.ref,variant:r.label.variant},completed:r.done,matched:r.matched.map(y=>y.j),substituted:r.substituted.map(y=>y.j)}))})),records:p.rows.map(x=>({sessionId:x.id,index:x.j,date:x.date,exercise:x.b,displayIdentity:{name:x.label.name,method:x.label.method,ref:x.label.ref,variant:x.label.variant},result:x.r,times:rowTimes(x.r),corrections:(x.session.corrections||[]).filter(c=>c.index===x.j)})),sessions:p.sessions.map(s=>({id:p.sessionRefs.get(s),date:s.date,title:s.title,partial:!!s.partial,times:p.whole?sessionTimes(s):sumsForRows(p.rows.filter(x=>x.session===s)),...(p.whole?{before:s.before,after:s.after,next:s.next,feel:s.feel,note:s.note}: {})})),external:p.external,externalCoverage:p.externalCoverage,restDays:p.restDays}
+ return {filter:p.filter,period:p.range,days:p.days,scope:p.whole?'sesiones':'ejercicios',times:p.times,coverage:p.coverage,daysWithRecords:p.activeDays,scheduled:p.planned.map(x=>({date:x.o.date,status:x.status,plannedSeconds:x.planned,sessionId:x.s?(p.sessionRefs.get(x.s)||x.s.sessionId||null):null,planId:x.p.id,originalSnapshot:x.snapshot})),originalComparisons:p.original.map(x=>({sessionId:p.sessionRefs.get(x.s),date:x.s.date,known:x.known,rows:x.rows.map(r=>({index:r.i,exerciseId:exerciseId(r.p),plannedMin:r.p.min,original:r.p,displayIdentity:{name:r.label.name,method:r.label.method,ref:r.label.ref,variant:r.label.variant},completed:r.done,matched:r.matched.map(y=>y.j),substituted:r.substituted.map(y=>y.j)}))})),records:p.rows.map(x=>({sessionId:x.id,index:x.j,date:x.date,exercise:x.b,displayIdentity:{name:x.label.name,method:x.label.method,ref:x.label.ref,variant:x.label.variant},result:x.r,practice:x.b.practice||'instrument',times:itemTimes(x),corrections:(x.session.corrections||[]).filter(c=>c.index===x.j)})),sessions:p.sessions.map(s=>({id:p.sessionRefs.get(s),date:s.date,title:s.title,partial:!!s.partial,times:p.whole?sessionTimes(s):sumsForRows(p.rows.filter(x=>x.session===s)),...(p.whole?{before:s.before,after:s.after,next:s.next,feel:s.feel,note:s.note}: {})})),external:p.external,externalCoverage:p.externalCoverage,restDays:p.restDays}
 }

@@ -10,6 +10,7 @@ import {Sheet} from './Plan'
 import {categories,today} from './model'
 import {dateText,addDays} from './agenda.mjs'
 import {sectionName} from './blocks.mjs'
+import {offInstrument} from './practice-mode.mjs'
 import {Identity} from './ExerciseIdentity'
 import {secondsText,dynamicsText} from './parameters.mjs'
 import {projection,filterDefaults,exerciseOptions,filteredExerciseOptions,periodExport,conditions,noteEvidence,metricEvidence,satisfactory,number,metricValue,rowTimes,isExerciseFilter,historyKey} from './evolution.mjs'
@@ -63,13 +64,14 @@ function SourceSheet({source,close,history,openPlan}){
  </Sheet>
 }
 const sourcesFor=(p,metric)=>{
- if(metric==='play')return {title:'Tiempo de ejecución',rows:p.rows.filter(x=>timeCoverage(x.r).play).map(x=>({...x,display:duration(rowTimes(x.r).play)})),note:'Fase de tocar registrada o segundos declarados; no detección acústica.'}
+ if(metric==='play')return {title:'Tiempo de ejecución',rows:p.rows.filter(x=>!offInstrument(x.b)&&timeCoverage(x.r).play).map(x=>({...x,display:duration(rowTimes(x.r).play)})),note:'Fase de tocar registrada o segundos declarados; no detección acústica.'}
+ if(metric==='off')return {title:'Práctica sin instrumento',rows:p.rows.filter(x=>offInstrument(x.b)&&timeCoverage(x.r).play).map(x=>({...x,display:duration(rowTimes(x.r).play)})),note:'Canto, visualización, digitación, ritmo, escucha, análisis o memorización. No suma a la ejecución ni a los objetivos semanales de la técnica.'}
  if(metric==='session')return {title:'Sesiones registradas',sessions:p.sessions}
  if(metric==='planned')return {title:'Sesiones programadas',planned:p.planned}
  if(metric==='due')return {title:'Sesiones exigibles a fecha de hoy',planned:p.due}
  if(metric==='completed')return {title:'Ejercicios del plan original',comparisons:p.original}
  if(metric==='external')return {title:'Actividades realizadas',activities:p.external}
- if(metric==='effort')return {title:'Esfuerzo percibido',rows:p.rows.filter(x=>metricValue(measuredValue(x.r,'effort'),'effort')!==null).map(x=>({...x,display:metricValue(measuredValue(x.r,'effort'),'effort')+'/10'}))}
+ if(metric==='effort')return {title:'Esfuerzo percibido',rows:p.rows.filter(x=>!offInstrument(x.b)&&metricValue(measuredValue(x.r,'effort'),'effort')!==null).map(x=>({...x,display:metricValue(measuredValue(x.r,'effort'),'effort')+'/10'}))}
  if(metric==='fatigueBefore'||metric==='fatigueAfter'){const before=metric==='fatigueBefore';return {title:before?'Fatiga inicial':'Fatiga final',sessions:p.fatigue.filter(x=>(before?x.before:x.after)!==null).map(x=>x.s)}}
  if(metric==='coverage')return {title:'Cobertura de tiempos',rows:p.rows.map(x=>({...x,display:rowTimes(x.r).measured?duration(rowTimes(x.r).total):'Sin tiempo'}))}
  const title=({rest:'Descansos registrados',other:'Otros tiempos',unknown:'Tiempo sin clasificar',total:'Tiempo total registrado'})[metric]||'Registros'
@@ -92,11 +94,11 @@ function Daily({p,drill}){
 }
 function Distribution({p,drill,setExercise}){
  const [dimension,D]=useState('category'),[measure,M]=useState('play')
- const groups=p.distribution[dimension],value=x=>measure==='play'?x.rows.some(r=>timeCoverage(r.r).play)?x.time.play:null:x.time.measured?x.time.total:null
+ const groups=p.distribution[dimension],value=x=>measure==='play'?x.rows.some(r=>!offInstrument(r.b)&&timeCoverage(r.r).play)?x.time.play:null:measure==='off'?x.time.off||null:x.time.measured?x.time.total:null
  if(!groups.length)return null
  return <section><div className="row"><h2>Distribución</h2><select aria-label="Agrupar distribución" value={dimension} onChange={e=>D(e.target.value)}><option value="category">Categoría</option><option value="method">Método</option><option value="exercise">Ejercicio</option></select></div>
- <label>Tiempo<select value={measure} onChange={e=>M(e.target.value)}><option value="play">Ejecución</option><option value="total">Total del ejercicio</option></select></label>
- <BarRows rows={groups} value={value} label={x=>x.label} detail={x=>x.coverage+'/'+x.rows.length+' registros con tiempo'} onClick={x=>drill({title:x.label,rows:x.rows.map(r=>({...r,display:duration(measure==='play'?(timeCoverage(r.r).play?rowTimes(r.r).play:null):rowTimes(r.r).measured?rowTimes(r.r).total:null)})),note:'Tiempo atribuido a los ejercicios, sin imputar preparación general ni descansos entre tandas.'})}/>
+ <label>Tiempo<select value={measure} onChange={e=>M(e.target.value)}><option value="play">Ejecución</option>{p.coverage.off>0&&<option value="off">Sin instrumento</option>}<option value="total">Total del ejercicio</option></select></label>
+ <BarRows rows={groups} value={value} label={x=>x.label} detail={x=>x.coverage+'/'+x.rows.length+' registros con tiempo'} onClick={x=>drill({title:x.label,rows:x.rows.map(r=>({...r,display:duration(measure!=='total'?(offInstrument(r.b)===(measure==='off')&&timeCoverage(r.r).play?rowTimes(r.r).play:null):rowTimes(r.r).measured?rowTimes(r.r).total:null)})),note:'Tiempo atribuido a los ejercicios, sin imputar preparación general ni descansos entre tandas.'})}/>
  {dimension==='exercise'&&<label>Analizar un ejercicio<select value="" onChange={e=>setExercise(e.target.value)}><option value="">Elegir ejercicio</option>{groups.map(g=><option value={g.key} key={g.key}>{g.label}</option>)}</select></label>}
  </section>
 }
@@ -136,7 +138,7 @@ function ExerciseProgress({p,drill}){
  <BarRows rows={points.map((x,i)=>({...x,key:x.id+'-'+x.j+'-'+i}))} value={x=>x.value} format={decimal} label={x=>shortDate(x.date)} detail={x=>metricValue(x.r.rating,'rating')!==null?'Valoración '+x.r.rating+'/5':undefined} onClick={x=>drill({title:metricNames[k],rows:[{...x,display:decimal(x.value)}]})}/></>:<p>Sin medidas numéricas comparables.</p>}
  {g.rows.some(x=>x.r.reg)&&<details><summary>Registro declarado</summary>{g.rows.filter(x=>x.r.reg).map(x=><RecordButton key={x.id+'-'+x.j} x={x} value={x.r.reg+(satisfactory(x)?' · satisfactorio':'')} history={(session,j)=>drill({title:'Registro trabajado',rows:[x]})}/>)}</details>}
  {g.rows.some(x=>x.r.roundAttempts?.length)&&<details><summary>Intentos de series</summary>{g.rows.flatMap(x=>(x.r.roundAttempts||[]).map((a,i)=><button key={x.id+'-'+x.j+'-'+a.id} className="evoSourceB4" onClick={()=>drill({title:'Intento de la serie',rows:[x]})}><span><b>Vuelta {a.round} · intento {i+1}</b><small>{shortDate(x.date)} · {({valid:'Válido',discarded:'Descartado',unrated:'Sin valorar'})[a.mark]}</small></span><b>{duration(a.on)}<small>Descanso {duration(a.off)}</small></b></button>))}</details>}
- <details><summary>Máximos observados (opcional)</summary><div className="evoStatsB4"><Stat label="Tempo trabajado" value={tempo.length?Math.max(...tempo.map(x=>x.value))+' BPM':'—'} onClick={()=>drill({title:'Tempo trabajado',rows:tempo.map(x=>({...x,display:x.value+' BPM'}))})}/><Stat label="Tempo satisfactorio" value={good.length?Math.max(...good.map(x=>x.value))+' BPM':'—'} sub="Valoración 4–5" onClick={()=>drill({title:'Tempo satisfactorio',rows:good.map(x=>({...x,display:x.value+' BPM'}))})}/></div></details>
+ {!offInstrument(g.rows[0].b)&&<details><summary>Máximos observados (opcional)</summary><div className="evoStatsB4"><Stat label="Tempo trabajado" value={tempo.length?Math.max(...tempo.map(x=>x.value))+' BPM':'—'} onClick={()=>drill({title:'Tempo trabajado',rows:tempo.map(x=>({...x,display:x.value+' BPM'}))})}/><Stat label="Tempo satisfactorio" value={good.length?Math.max(...good.map(x=>x.value))+' BPM':'—'} sub="Valoración 4–5" onClick={()=>drill({title:'Tempo satisfactorio',rows:good.map(x=>({...x,display:x.value+' BPM'}))})}/></div></details>}
  {noteRows.length>0&&<><h3>Notas largas · intentos</h3><div className="evoStatsB4"><Stat label="Notas con tiempo ejecutado" value={new Set(noteRows.filter(x=>x.on>0).map(x=>x.note)).size} onClick={()=>drill({title:'Registro trabajado',rows:[...new Set(noteRows.filter(x=>x.on>0).map(x=>x.row))]})}/><Stat label="Notas valoradas Bien" value={new Set(noteRows.filter(x=>x.mark==='Bien').map(x=>x.note)).size} onClick={()=>drill({title:'Registro satisfactorio',rows:[...new Set(noteRows.filter(x=>x.mark==='Bien').map(x=>x.row))]})}/></div>
  <label>Nota<select value={notes.includes(note)?note:''} onChange={e=>N(e.target.value)}><option value="">Todas</option>{notes.map(n=><option key={n}>{n}</option>)}</select></label>
  {filtered.map((x,i)=><button key={i} className="evoSourceB4" onClick={()=>drill({title:'Intento · '+x.note,rows:[x.row]})}><span><b>{x.note} · {x.mark}</b><small>{shortDate(x.row.date)} · Previsto {x.plannedOn} s / {x.plannedOff} s · {x.referenceTempo} BPM de referencia</small><small>Dinámica prescrita: {dynamicsText(x)}</small></span><b>{secondsText(x.on)}<small>Descanso real {secondsText(x.off)}</small></b></button>)}</>}
@@ -148,8 +150,8 @@ export function EvolutionSummary({d,p,f,set,history,openPlan,copy,download,updat
  const stat=(label,key,value,sub)=> <Stat label={label} value={value} sub={sub} onClick={()=>drill(sourcesFor(p,key))}/>
  return <>
  <section className="evoPrimaryB4"><h2>Estudio registrado</h2><div className="evoStatsB4">
- {stat('Ejecución','play',p.coverage.play?duration(t.play):'—',p.coverage.play+'/'+p.coverage.registered+' ejercicios con dato')}
- {stat('Descansos','rest',p.coverage.rest||p.coverage.blockRest?duration(t.rest):'—')}{stat('Total registrado','total',t.measured?duration(t.total):'—')}{stat('Sesiones','session',p.sessions.length,p.sessions.filter(s=>s.partial).length+' '+(p.sessions.filter(s=>s.partial).length===1?'incompleta':'incompletas'))}
+ {stat('Ejecución','play',p.coverage.play?duration(t.play):'—',p.coverage.play+'/'+p.rows.filter(x=>!offInstrument(x.b)).length+' ejercicios con dato')}
+ {p.coverage.off>0&&stat('Sin instrumento','off',duration(t.off),'Tiempo separado de la ejecución')}{stat('Descansos','rest',p.coverage.rest||p.coverage.blockRest?duration(t.rest):'—')}{stat('Total registrado','total',t.measured?duration(t.total):'—')}{stat('Sesiones','session',p.sessions.length,p.sessions.filter(s=>s.partial).length+' '+(p.sessions.filter(s=>s.partial).length===1?'incompleta':'incompletas'))}
  </div><div className="evoMetaB4"><button className="flat" onClick={()=>drill(sourcesFor(p,'other'))}>Otros: {p.coverage.other||p.coverage.countdown?duration(t.other):'—'}</button><button className="flat" onClick={()=>drill(sourcesFor(p,'unknown'))}>Sin clasificar: {t.measured?duration(t.unknown):'—'}</button></div>
  <p className="sub">{p.coverage.measured} de {p.coverage.registered} ejercicios con tiempo registrado. {p.activeDays} días con registros{p.days!=null?' de '+p.days+' transcurridos':''}.{p.restDays.length?' '+p.restDays.length+' días etiquetados de descanso.':''}</p>
  {!p.sessions.length&&<p>Aún no hay registros en esta selección. Puedes consultar la planificación más abajo.</p>}
@@ -168,6 +170,7 @@ export function EvolutionCompare({d,p,f,second,setSecond,history,openPlan,copy})
  ['Sesiones registradas',x=>x.sessions.length,'session'],
  ['Días con registro',x=>x.activeDays,'session'],['Días transcurridos',x=>x.days,null],
  ['Ejecución',x=>x.coverage.play?duration(x.times.play):'—','play'],
+ ['Sin instrumento',x=>x.coverage.off?duration(x.times.off):'—','off'],
  ['Descansos',x=>x.coverage.rest||x.coverage.blockRest?duration(x.times.rest):'—','rest'],
  ['Otros tiempos',x=>x.coverage.other||x.coverage.countdown?duration(x.times.other):'—','other'],
  ['Sin clasificar',x=>x.times.measured?duration(x.times.unknown):'—','unknown'],

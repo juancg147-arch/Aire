@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {addDays,validDay,weekDays} from './agenda.mjs'
 import {loadTrend} from './load-trend.mjs'
 import {exerciseAlerts,fatigueValue,finalFatigue} from './fatigue.mjs'
@@ -18,6 +19,7 @@ export function progressionReport(d,w,now){
   for(const s of sessions){
    const seen=new Set()
    s.items.forEach((b,j)=>{
+    if(offInstrument(b))return
     const r=s.results[j],c=b.c
     if(!hasResult(r))return
     entries[c].push({r})

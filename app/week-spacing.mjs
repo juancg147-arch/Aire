@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {createAgendaProjection,addDays} from './agenda.mjs'
 import {resultTimes,hasResult} from './clock.mjs'
 
@@ -12,12 +13,13 @@ export function techniqueDays(d,start,now,count){
    if(x.session){
     if(x.session.date!==date)continue
     x.session.items.forEach((b,j)=>{
+     if(offInstrument(b))return
      const r=x.session.results[j],t=resultTimes(r)
      if(t.total>0)cells[b.c].seconds+=t.total
      else if(hasResult(r)||!x.session.done)cells[b.c].unknown=true
     })
    }else if(x.state==='scheduled'){
-    for(const b of x.p.items)cells[b.c].planned+=Number(b.min)
+    for(const b of x.p.items)if(!offInstrument(b))cells[b.c].planned+=Number(b.min)
    }
   }
   return {date,label,cells}

@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {revisitOptions} from './weekly-revisit.mjs'
 import {resultTimes} from './clock.mjs'
 import {today} from './model.js'
@@ -29,7 +30,7 @@ function calculate(d,w,opts,previousChoices){
  const insufficient=new Set()
  for(const s of d.sessions){
   if(!s.done||s.date<review.previous||s.date>review.end||s.date>opts.now)continue
-  s.items.forEach((b,j)=>{if(s.results[j]?.done&&!resultTimes(s.results[j]).measured)insufficient.add(b.c)})
+  s.items.forEach((b,j)=>{if(!offInstrument(b)&&s.results[j]?.done&&!resultTimes(s.results[j]).measured)insufficient.add(b.c)})
  }
  for(const g of plan.goals){
   const c=g.c,personal=goals.filter(x=>x.focusCategory===c)

@@ -44,7 +44,7 @@ export function sourceFor(b){
  return related?{unit:related,exact:false}:null
 }
 const withoutSlot=b=>{
- const {slotId,revision,group,index,planIndex,adaptIndex,sourceRev,sourceKey,original,...x}=structuredClone(b)
+ const {slotId,revision,group,index,planIndex,adaptIndex,sourceRev,sourceKey,original,practice,...x}=structuredClone(b)
  if(x.noteRoute)x.noteRoute=x.noteRoute.map(cleanNote)
  return identify(x)
 }
