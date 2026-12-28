@@ -2,33 +2,42 @@
 
 Issue #16 (AIRE-008). Prototipo aislado con datos ficticios: la aplicación no lo usa, no cambia el generador semanal y no guarda nada. `npm run simulacion` genera `outputs/aire-simulacion-semana.html`.
 
-| | A · Dos objetivos por día | B · Un objetivo por día |
-| --- | --- | --- |
-| Tramo diario | 7 + 7 min | 14 min |
-| Por objetivo | 14 min en dos días | 14 min en un día |
-| Prioridades en la semana | 70 min | 70 min |
-| Motivo para probarla | Segunda ocasión para comprobar | Más tiempo seguido para un problema |
-| Incertidumbre | El tramo puede quedarse corto | No hay comprobación esa semana |
-
-La preparación, el ejercicio de transferencia técnica, la clase y el ensayo son idénticos en ambas. Los minutos son datos de prueba, no una recomendación.
-
 ## Alcance
-Solo entrenamiento técnico. Las obras y el repertorio se trabajan con el profesor. La transferencia se hace entre ejercicios técnicos: por ejemplo, llevar un ligado a una escala. La clase y el ensayo aparecen solo como contexto de la agenda.
+Solo entrenamiento técnico. La transferencia se hace entre ejercicios técnicos. Clase y ensayo aparecen como contexto de la agenda. La duración es variable: unos 90 minutos son habituales, pero no son objetivo, límite ni obligación.
 
-La duración es variable. Unos 90 minutos son habituales, pero no son objetivo, límite ni obligación. Cada día admite su propio tiempo disponible; lo que sobra queda libre.
+## Propuesta C · Varios aspectos cada día
+Notas largas, bending, Cichowicz/Friedrich, Clarke, flexibilidad, articulación, escalas, arpegios, intervalos y registro. Cada día reúne seis o más, y el énfasis cambia de una jornada a otra.
+
+| Papel | Significado | Minutos |
+| --- | --- | --- |
+| Habitual | Ejercicio propio de mantenimiento | Suman |
+| Énfasis | Ejercicio propio con más atención ese día | Suman |
+| Opcional | Solo si hay tiempo y ganas | Aparte |
+| Integrado | Otro ejercicio también lo trabaja | No suman; cuentan como ocasión |
+
+Se pueden cambiar aspecto, papel, minutos y aspectos integrados, y añadir o quitar ejercicios. Los minutos y las relaciones de integración son ejemplos, no recomendaciones ni equivalencias acreditadas.
+
+## Modelos de comparación
+A reparte 7 + 7 minutos y da a cada objetivo dos días. B dedica 14 minutos a uno. Ambos suman 70 minutos de prioridades. C dura distinto cada día: sus minutos no son comparables con A y B.
 
 ## Reglas de cálculo
-- Cada ejercicio tiene un objetivo principal. Los secundarios se muestran, pero no suman.
+- Cada ejercicio suma una vez, en su aspecto principal.
 - Los tiempos se separan como en Aire: con instrumento, sin instrumento, descansos y otros.
-- Al acortar un día se reduce primero el tiempo activo desde el final. Un ejercicio que no cabe sale entero, y se indica con su descanso.
-- Un día omitido no se compensa. El sexto es opcional y el descanso queda vacío.
-- Una clase o un ensayo ocupa el tramo sin inventar minutos tocando. Si ya consta en la agenda, no se duplica.
+- Un día omitido no se compensa y el descanso está protegido.
+- Tiempo disponible, omisión y clase en el tramo son ajustes reversibles: el plan se conserva debajo.
+- Al faltar tiempo se recorta tiempo activo. Un ejercicio que no cabe sale entero, y se indica con su descanso y con lo que llevaba integrado.
 
-## Relación con el código actual
-`weekEvidence` ya reúne agenda, sesiones y actividades por día; la simulación puede leerlo sin escribir. `proposeWeek` reparte por técnicas y minutos, sin distinguir objetivo principal, secundario ni ocasión de comprobar. Esa sería la diferencia que integrar si se aprueba.
+## Defectos corregidos
+Encontrados al revisar el código. El informe 08 de ChatGPT no estaba disponible, así que **falta confirmar que son los tres que señala**.
+
+1. Al cambiar el objetivo de un ejercicio se arrastraban datos del anterior, como «sin BPM».
+2. Acortar un día borraba ejercicios: al recuperar tiempo no volvían, y el orden de los ajustes cambiaba el resultado.
+3. Un ejercicio con cero minutos activos contaba como día trabajado y como ocasión de comprobar.
+
+Además, la página afirmaba «mismo tiempo» aunque se hubieran editado los minutos, y la función de omitir aceptaba el día de descanso.
 
 ## Decisiones abiertas
-1. ¿Interesa que Aire ofrezca A, B o ambas, o solo la comparación?
-2. ¿Qué cuenta como comprobar: tocar de nuevo el pasaje o responder a la pregunta de AIRE-006?
-3. ¿Qué hacer con un ensayo exigente: solo mostrarlo o proponer aligerar ese día?
-4. Al acortar, ¿qué se conserva primero: la preparación, la prioridad o la transferencia? La simulación recorta desde el final por sencillez.
+1. ¿Qué aspectos deben ser habituales y cuántos énfasis admite un día? C usa dos o tres solo como ejemplo.
+2. Al faltar tiempo, ¿qué se conserva? C quita primero lo opcional, luego lo habitual y al final el énfasis. Es provisional.
+3. ¿Lo integrado basta para mantener un aspecto o hace falta trabajo propio?
+4. ¿Qué cuenta como comprobar y qué hacer con un ensayo exigente?
