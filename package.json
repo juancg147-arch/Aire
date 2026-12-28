@@ -16,6 +16,7 @@
     "prueba": "node scripts/preview.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "comprobar": "node scripts/ci/comprobar.mjs",
+    "entorno:preparar": "node scripts/entorno/preparar.mjs",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {

@@ -51,6 +51,7 @@ jobs:
           npm run -s aceptacion
           npm run -s simulacion
           npm run -s multidimensional
+          npm run -s entorno:preparar
       - name: Resumen
         if: always()
         run: if [ -f outputs/informe/resumen.md ]; then cat outputs/informe/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
@@ -67,6 +68,12 @@ jobs:
           name: demostraciones
           path: outputs/*.html
           retention-days: 14
+      - uses: actions/upload-artifact@v7
+        if: steps.cambios.outputs.codigo == 'si'
+        with:
+          name: entorno
+          path: outputs/entorno
+          retention-days: 1
   pantallas:
     name: Recorridos en Chromium y WebKit
     needs: comprobar
@@ -82,10 +89,16 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
+      - run: npm run install:ci
       - uses: actions/download-artifact@v8
         with:
           name: demostraciones
           path: outputs
+      - uses: actions/download-artifact@v8
+        with:
+          name: entorno
+          path: outputs/entorno
       - uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
@@ -101,7 +114,7 @@ jobs:
           mkdir -p outputs/capturas/chromium outputs/capturas/webkit
           fallo=0
           for navegador in chromium webkit; do
-            for prueba in scripts/browser-aire-*.cjs; do
+            for prueba in scripts/browser-aire-*.cjs scripts/entorno/recorrido.cjs; do
               echo "$navegador · $prueba"
               AIRE_NAVEGADOR=$navegador node "$prueba" "outputs/capturas/$navegador" | tee -a outputs/capturas/resultado.txt
               [ "${PIPESTATUS[0]}" = 0 ] || fallo=1
