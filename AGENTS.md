@@ -11,6 +11,21 @@ ChatGPT se encarga de la investigación científica, pedagógica y funcional y d
 3. Abrir un PR hacia `main` enlazado al issue con la evidencia indicada en Calidad transversal. Actualizar el issue con enlace, resultados y pendientes. Para B7.45 seguir [las comprobaciones](README.md#validación-local).
 4. El otro desarrollador revisa el diff y contrasta los criterios con pruebas independientes. Registrar hallazgos y resolución en el PR. Repetir la revisión si cambia el alcance. ChatGPT coordina la integración tras la revisión y las aprobaciones aplicables. El autor no se autofusiona ni publica. Registrar en el issue el SHA integrado antes de cerrarlo.
 
+### Estado de cada PR
+La lista de PR de GitHub es el tablero. El autor mantiene las etiquetas y el revisor cambia la suya.
+
+| Etiqueta | Quién la pone | Significado |
+| --- | --- | --- |
+| `necesita revisión` | Autor, al abrir el PR o subir cambios de contenido | Falta la revisión independiente |
+| `revisado` | Revisor, con un comentario «Conforme en SHA» | Vale para ese commit; si cambia el contenido, vuelve a `necesita revisión` |
+| `bloqueado` | Autor | Espera a otro PR, escrito como «Depende de #N» en la primera línea |
+| `probar en Aire Pruebas` | Autor | Hay algo que Juan puede mirar cuando se integre y se actualice el entorno |
+
+- **Preparado para integrar:** marca verde, `revisado` y sin `bloqueado`. El color y el comentario automático del PR dicen si las pruebas esperan, fallan o no terminaron.
+- **Orden:** primero los PR de los que dependen otros. Antes de editar, mirar los archivos de los PR abiertos; si coinciden, acordar el orden en el issue. Cuando `main` avance, unir `main` a la rama, sin reescribirla.
+- **Relevo:** antes de agotar la cuota, subir el trabajo aunque esté incompleto, con el PR en borrador, y comentar en el issue el SHA remoto, qué funciona, qué falla y el siguiente paso exacto.
+- **Última versión estable:** el último commit de `main` en verde. La franja de Aire Pruebas muestra cuál tiene. [Volver atrás](docs/ENTORNO_PRUEBAS.md#cerrar-volver-atrás-y-recuperar).
+
 ## Autonomía
 - Trabajar sobre una rama por tarea, con una base identificada y datos sintéticos. Proteger estable y producción; no hacer push directo a la rama estable ni auto-publicar.
 - Se permite proponer, implementar y probar correcciones y funcionalidades previamente aprobadas dentro de su alcance. Conservar la conducta existente salvo mejora justificada e incluida en la tarea.

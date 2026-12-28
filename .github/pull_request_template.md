@@ -1,4 +1,4 @@
-Issue #
+Issue # · Depende de: ninguno
 
 **Qué cambia para Juan**
 
@@ -9,3 +9,5 @@ Issue #
 **Sin comprobar**
 
 **Dependencias, riesgos y cómo revertir**
+
+<!-- Al abrirlo: etiqueta «necesita revisión», y «bloqueado» si depende de un PR sin integrar. -->
