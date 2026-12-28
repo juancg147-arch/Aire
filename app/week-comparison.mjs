@@ -39,6 +39,8 @@ export function weekComparison(d,{start,end},now=today()){
     rows.push({...base,p,c:p.c,record:recorded(s,j,p)})
    }
   }
+  // Without a snapshot the planned week still owes an explanation, never an original.
+  if(!actual&&!original.known)for(const b of s.items)rows.push({...base,b,c:b.c,reason:'Ejecución fuera de semana · Sin plan original conservado'})
   // Includes substitutions, insertions and legacy sessions without a snapshot.
   if(actual)s.items.forEach((b,j)=>{
    if(!used.has(j))rows.push({...base,c:b.c,record:recorded(s,j),
