@@ -35,7 +35,7 @@ import {Guide,Library,alternatives} from './Library'
 import {CatalogProvider} from './CatalogContext'
 import {displayExercise,savePersonalExercise,cleanCatalogueExercise} from './catalogue.mjs'
 import {libraryPush,libraryLeave,libraryResetContext,exerciseTarget,libraryDestination} from './library-navigation.mjs'
-import {DIARY_LIMIT,bytes,revisionOK,currentDiary,restoreDiary,readRemote,readJournal,scanDrafts,draftKey,checkpointKey,saveCheckpoint,loadCheckpoint,persistConnected,flushConnected,sendOperation,newOperationId,equalLog,writeLocalJournal,withDeadline,unfinishedBranch,planSend,sending,canAdopt} from './persistence.mjs'
+import {DIARY_LIMIT,bytes,revisionOK,currentDiary,restoreDiary,readRemote,readJournal,scanDrafts,draftKey,checkpointKey,saveCheckpoint,loadCheckpoint,persistConnected,encodeJournal,flushConnected,sendOperation,newOperationId,equalLog,writeLocalJournal,withDeadline,unfinishedBranch,planSend,sending,canAdopt} from './persistence.mjs'
 import {capacityInfo,sizeText,checkedHistory,checkedRevision,RECENT_REVISIONS,DAILY_REVISION_DAYS} from './recovery.mjs'
 import {deviceStore,deviceRecord,openDevice,prepareShell} from './replica.mjs'
 import {reconcile,compareText} from './reconcile.mjs'
@@ -83,21 +83,28 @@ const FORMAT='aire-formato'
 export default function App(props:Parameters<typeof Diary>[0]={}){return props.local||props.entityRepository?<Diary {...props}/>:<Account/>}
 // La cuenta abre en el formato en que esté guardada. Aire no la cambia por su cuenta.
 function Account(){
- const [at,A]=useState(null),close=useRef(null)
- async function enlarged(){
+ const [at,A]=useState(null),[entering,E]=useState(false),close=useRef(null)
+ // `draft` es lo que la pantalla anterior tiene sin enviar: puede no caber en el almacén del navegador.
+ async function enlarged(draft=null){
   try{
-   const {openEnlarged}=await import('./entities/enlarged.mjs'),x=await openEnlarged()
+   const {openEnlarged}=await import('./entities/enlarged.mjs'),x=await openEnlarged({draft})
    close.current=x.close;try{localStorage.setItem(FORMAT,'piezas')}catch{}
-   A(x)
+   A(x);return true
   }catch(e){
+   // Si no se pudo pasar lo pendiente, la pantalla anterior sigue abierta con ello.
+   if(draft)return false
    if(e.status===409){try{localStorage.removeItem(FORMAT)}catch{}A({});return}
    A({error:[401,403].includes(e.status)||['LOCKED','ACCOUNT_CHANGED'].includes(e.code)?'Vuelve a iniciar sesión en la cuenta original.':e.code==='OFFLINE'||e.name==='TypeError'?'Sin conexión. Vuelve a intentarlo cuando tengas red.':'No se pudo abrir el diario. No se ha cambiado nada.'})
   }
  }
  useEffect(()=>{let known=false;try{known=localStorage.getItem(FORMAT)==='piezas'}catch{}Promise.resolve(known).then(yes=>yes?enlarged():A({}));return ()=>close.current?.()},[])
  if(at?.repository)return <Diary key={at.grant.token} entityRepository={at.repository}/>
- if(at&&!at.error)return <Diary onEnlarged={()=>{A(null);enlarged()}}/>
- return <main className="narrow loading"><h1>Aire</h1><p>{at?.error||'Cargando…'}</p>{at?.error&&<button onClick={()=>location.reload()}>Volver a cargar</button>}</main>
+ const enter=async draft=>{E(true);try{return await enlarged(draft)}finally{E(false)}}
+ if(at&&!at.error)return <><div hidden={entering}><Diary onEnlarged={enter}/></div>{entering&&<Opening/>}</>
+ return <Opening error={at?.error}/>
+}
+function Opening({error=''}){
+ return <main className="narrow loading"><h1>Aire</h1><p>{error||'Cargando…'}</p>{error&&<button onClick={()=>location.reload()}>Volver a cargar</button>}</main>
 }
 export function Diary({local=false,fixture=null,entityRepository=null,onEnlarged=null,initialPlanDay=null,demoVersion=71}={}){
  // The entity repository is injected only by the isolated integration harness.
@@ -482,9 +489,18 @@ export function Diary({local=false,fixture=null,entityRepository=null,onEnlarged
   catch(e){if(e.code==='LOCKED'||[401,403].includes(e.status))lockAccount();else alert('No se pudo actualizar sin afectar tus cambios. Se conserva la copia.')}
   finally{save.busy=false;B(false)}
  }
- // La cuenta se amplió desde otro sitio: lo pendiente ya está guardado aquí y se incorpora al volver a abrir.
- function formatChanged(){
-  if(onEnlarged&&save.lastLocalOK!==false&&!save.busy&&!running(save.latest)?.timer?.at&&firstTry('piezas'))location.reload()
+ // La cuenta se amplió desde otro sitio: se pasa al formato nuevo con lo que aquí queda sin enviar.
+ async function formatChanged(){
+  if(!onEnlarged||save.entering||save.locked||save.busy||save.action||running(save.latest)?.timer?.at||document.querySelector?.('dialog[open]'))return
+  save.entering=true
+  try{
+   await save.writes
+   if(save.locked||save.busy||save.action)return
+   // Desde aquí esta pantalla no guarda nada más, salvo que haya que volver a ella.
+   const draft=save.pending||save.conflict||save.inflight?{key:save.storage,raw:encodeJournal(save,save.latest,true)}:null
+   save.locked=true;clearTimeout(save.t)
+   if(!await onEnlarged(draft)){save.locked=false;S('Cambios sin enviar · exporta ahora')}
+  }finally{save.entering=false}
  }
  async function flush(){
   if(entityRepository)return entityRepository.auto?syncQuiet():syncEntities()

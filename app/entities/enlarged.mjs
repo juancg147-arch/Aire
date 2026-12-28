@@ -7,7 +7,7 @@ import {createBackupTransport} from './backup-client.mjs'
 import {bootReplica} from './replica-boot.mjs'
 import {importV9,reconstruct,makeEntity,presentId,collections,entityRef} from './codec.mjs'
 import {putChange} from './repository.mjs'
-import {equalLog,scanDrafts,newOperationId,restoreDiary} from '../persistence.mjs'
+import {equalLog,scanDrafts,readJournal,newOperationId,restoreDiary} from '../persistence.mjs'
 import {deviceStore,openDevice,prepareShell} from '../replica.mjs'
 import {recoverClock} from '../clock.mjs'
 import {prepare} from '../identity.mjs'
@@ -15,17 +15,17 @@ import {verifyPortableBackup} from './backup-format.mjs'
 import {canonicalJSON,parseStrictJSON} from './canonical.mjs'
 const fail=(code,message)=>{throw Object.assign(Error(message),{code})}
 const ref=r=>entityRef(r.kind,r.key),same=(a,b)=>canonicalJSON(a)===canonicalJSON(b)
-export async function openEnlarged({name,fetcher=(...x)=>fetch(...x),device=undefined,storage=undefined,local=globalThis.localStorage}={}){
+export async function openEnlarged({name,fetcher=(...x)=>fetch(...x),device=undefined,storage=undefined,local=globalThis.localStorage,draft=null}={}){
  storage||=await openReplicaStorage(name?{name}:{})
  const remote=createReplicaTransport({fetcher}),replica=createOfflineReplica(storage,remote)
  try{
   if(device===undefined)device=await openDevice().then(deviceStore,()=>null)
   const old=await device?.snapshot().catch(()=>null)
   // El permiso para abrir sin conexión se mantiene al cambiar de formato.
-  if(old?.grant)local.setItem(OFFLINE,old.grant.uid)
+  if(old?.grant)try{local.setItem(OFFLINE,old.grant.uid)}catch{}
   const x=await bootReplica(replica,remote,{allowDevice:true}),uid=x.grant.uid
   if(x.offline&&local.getItem(OFFLINE)!==uid)fail('OFFLINE','Sin conexión. Vuelve a intentarlo cuando tengas red.')
-  const previous=await carryPrevious({replica,grant:x.grant,uid,rev:x.remoteRevision??x.revision,offline:x.offline,fetcher,device,local})
+  const previous=await carryPrevious({replica,grant:x.grant,uid,rev:x.remoteRevision??x.revision,offline:x.offline,fetcher,device,local,draft})
   const restoreTransport=async(paso,datos)=>{
    const r=await fetcher('/api/v2/restore',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'x-aire':'2','content-type':'application/json'},body:JSON.stringify({paso,datos})})
    const data=await r.json().catch(()=>null)
@@ -53,11 +53,20 @@ export async function openEnlarged({name,fetcher=(...x)=>fetch(...x),device=unde
 export const OFFLINE='aire-sin-conexion'
 // Lo que quedó sin enviar en el formato anterior. Se incorpora solo si continúa exactamente el diario que se amplió;
 // si no, se devuelve para descargarlo. Nunca se borra: lo incorporado queda en el archivo de borradores.
-export async function carryPrevious({replica,grant,uid,rev,offline,fetcher,device,local}){
+// `draft`: lo que tiene en memoria la pantalla anterior. Si no se incorpora y no está guardado, se rechaza el cambio.
+export async function carryPrevious(o){
+ const found=await previousDrafts(o),live=found.find(z=>z.live)
+ if(live&&o.local.getItem(live.key)!==live.raw)fail('UNSAVED','Hay cambios que no caben en este navegador')
+ return found
+}
+async function previousDrafts({replica,grant,uid,rev,offline,fetcher,device,local,draft}){
+ const live=draft&&{...draft,...readJournal(draft.raw,uid),live:true}
+ if(live&&!live.ok)fail('UNSAVED','No se pudieron leer los cambios pendientes')
  const stored=await device?.snapshot(uid).catch(()=>null)??null
  const list=source=>{
-  const branches=(stored?.branches||[]).filter(z=>!z.ok||!source||!equalLog(z.log,source.log)||z.inflight&&!equalLog(z.inflight.log,source.log))
-  return [...branches,...scanDrafts(local,uid,source).found.filter(z=>!branches.some(b=>b.key===z.key&&b.raw===z.raw))]
+  const differs=z=>!z.ok||!source||!equalLog(z.log,source.log)||z.inflight&&!equalLog(z.inflight.log,source.log)
+  const branches=[...(live?[live]:[]),...(stored?.branches||[]).filter(z=>z.key!==live?.key)].filter(differs)
+  return [...branches,...scanDrafts(local,uid,source).found.filter(z=>z.key!==live?.key&&!branches.some(b=>b.key===z.key&&b.raw===z.raw))]
  }
  if(!list(null).length)return []
  if(offline)return list(null)
@@ -73,13 +82,17 @@ export async function carryPrevious({replica,grant,uid,rev,offline,fetcher,devic
  const follows=source&&z.ok&&!z.legacy&&!z.restoreIntent&&(z.rev===source.rev||z.inflight&&source.rev===z.rev+1&&equalLog(z.inflight.log,source.log))
  if(found.length>1||!follows)return found
  try{await carry(replica,grant,source.raw,z.log)}catch(e){if(e.code==='LOCKED'||[401,403].includes(e.status))throw e;return found}
- try{await archive(device,local,uid,z)}catch{}
+ // Con la misma clave puede haber una copia en el dispositivo y otra en el navegador: si quedara una, volvería a incorporarse.
+ for(const b of stored?.branches||[])if(b.key===z.key)try{await device.archive(uid,b.key,b.token)}catch{}
+ try{if(local.getItem(z.key)!==null)await archive(null,local,uid,{key:z.key,raw:local.getItem(z.key)})}catch{}
  return []
 }
 async function archive(device,local,uid,z){
  if(z.replica)return device.archive(uid,z.key,z.token)
  const key='aire-b62-archive:'+encodeURIComponent(uid)+':'+newOperationId()
- local.setItem(key,z.raw);local.setItem(key+':source',z.key)
+ // Se mueve en lugar de copiarse: un diario grande no cabe dos veces.
+ const was=local.getItem(z.key);local.removeItem(z.key)
+ try{local.setItem(key,z.raw)}catch(e){if(was!==null)local.setItem(z.key,was);throw e}
 }
 async function carry(replica,grant,raw,log){
  const {snapshot}=await importV9(raw),view=createDiaryView({snapshot,version:0,diary:await reconstruct(snapshot)})

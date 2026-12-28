@@ -21,8 +21,8 @@ const api=Object.fromEntries(await Promise.all(['diary','restore','backup'].map(
 let most=0,offline=false,drop=null
 const fetcher=async(path,o={})=>{if(offline)throw TypeError('sin red');const a=n.statements,name=path.match(/^\/api\/v2\/(\w+)/)[1],r=await api[name][o.method||'GET'](new Request('https://prueba.invalid'+path,{method:o.method,body:o.body,headers:{...o.headers,'oai-authenticated-user-id':u}}));most=Math.max(most,n.statements-a);if(drop?.(path,o)){drop=null;throw TypeError('respuesta perdida')}return r}
 const account=async()=>reconstruct(await exportRevision(DB,u,(await getHead(DB,u)).rev))
-const shelf=(entries={})=>{const m=new Map(Object.entries(entries));return {get length(){return m.size},key:i=>[...m.keys()][i]??null,getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),m}}
-const open=async(name,local=shelf(),storage=null)=>{storage||=await memoryStorage({name});const x=await openEnlarged({storage,fetcher,device:null,local}),r=x.repository,y=await r.open();return {...x,r,local,storage,d:y.diary,first:y,async save(){const z=await r.commit(this.d);if(z.diary)this.d=z.diary;return z},async sync(o){const z=await r.sync(o);if(z.diary)this.d=z.diary;return z},async refresh(){this.d=(await r.refresh()).diary}}}
+const shelf=(entries={},limit=Infinity)=>{const m=new Map(Object.entries(entries));return {get length(){return m.size},key:i=>[...m.keys()][i]??null,getItem:k=>m.get(k)??null,setItem:(k,v)=>{let n=k.length+String(v).length;for(const [a,b] of m)if(a!==k)n+=a.length+b.length;if(n>limit)throw Error('QuotaExceededError');m.set(k,String(v))},removeItem:k=>m.delete(k),m}}
+const open=async(name,local=shelf(),storage=null,draft=null)=>{storage||=await memoryStorage({name});const x=await openEnlarged({storage,fetcher,device:null,local,draft}),r=x.repository,y=await r.open();return {...x,r,local,storage,d:y.diary,first:y,async save(){const z=await r.commit(this.d);if(z.diary)this.d=z.diary;return z},async sync(o){const z=await r.sync(o);if(z.diary)this.d=z.diary;return z},async refresh(){this.d=(await r.refresh()).diary}}}
 const fixture=previewFixture(today()),raw=JSON.stringify(fixture);db.prepare('INSERT INTO diaries(uid,body,rev) VALUES(?,?,7)').run(u,raw)
 const study=d=>{const p=addPlan(d,d.cycles[0].plans[0],null,'Estudio ficticio').p,o=schedule(d,p.id,today(),'20:00'),s=begin(null,p,undefined,o);d.sessions.push(s);return s}
 
@@ -40,6 +40,11 @@ assert.equal((await account()).sessions.length,fixture.sessions.length+1);assert
 const again=await open('viejo',shelf({[key]:draft(mine)}));assert.equal(again.first.pending,0,'no se duplica');assert.equal(again.r.previous.length,0)
 // Lo que no continúa exactamente ese diario se ofrece para descargar, sin tocar la cuenta.
 const other=plain(fixture);other.preferences='Otra rama';for(const bad of [{[key]:encodeJournal({uid:u,rev:5,inflight:null},other,true)},{[key]:draft(mine),[draftKey(u,'dos')]:draft(other)}]){const x=await open('rama',shelf(bad));assert(x.r.previous.length>0);assert.equal(x.first.pending,0);assert.equal(x.r.previous[0].log.sessions.length>0,true);await x.r.archivePrevious(x.r.previous[0])}
+// Un diario casi lleno no cabe dos veces en el navegador: el borrador se mueve, no se copia, y no vuelve a aparecer.
+{const raw=draft(mine),tight=shelf({[key]:raw},raw.length+200),disk=await memoryStorage({name:'justo'}),x=await open('justo',tight,disk);assert.equal(x.r.previous.length,0);assert.equal(tight.getItem(key),null);assert([...tight.m.values()].includes(raw))}
+// Y si ni siquiera cabía una vez, pasa desde la pantalla abierta. Lo que no se puede incorporar no se da por guardado.
+{const none=shelf({},100),x=await open('memoria',none,null,{key,raw:draft(mine)});assert.equal(x.r.previous.length,0);assert.equal(x.first.pending,0)
+ const later=plain(mine);later.sessions.at(-1).takeaway='Otra cosa';await assert.rejects(open('memoria-2',none,null,{key,raw:draft(later)}),{code:'UNSAVED'});assert.equal((await open('guardado',shelf({[key]:draft(later)}),null,{key,raw:draft(later)})).r.previous.length,1)}
 console.log('OK Lo que quedó sin enviar en la versión anterior se incorpora una sola vez; lo dudoso se ofrece aparte.')
 
 // Sin red: abre con lo guardado solo si ese dispositivo tenía permiso.
