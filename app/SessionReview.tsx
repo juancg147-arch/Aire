@@ -3,15 +3,15 @@
 import {TimeSummary} from './TimeSummary'
 import {sessionReview} from './session-review.mjs'
 import {Identity} from './ExerciseIdentity'
-import {sessionContent} from './coverage.mjs'
+import {sessionContent,contentText} from './coverage.mjs'
 export function SessionReview({d,s,record}){
  const {completed,pending,review,missing,plan,before,after}=sessionReview(d,s)
  const changes=plan&&[plan.added&&plan.added+' añadidos',plan.substituted&&plan.substituted+' sustituidos',plan.omitted&&plan.omitted+' retirados'].filter(Boolean)
  const content=sessionContent(s),short=content?.rows.filter(x=>x.state!=='completo')
  return <div className="recap719">
  <div className="totals719"><b>{completed} de {s.items.length} ejercicios {content?'terminados':'completados'}</b>{!!pending.length&&<span>{pending.length} {pending.length===1?"pendiente":"pendientes"}</span>}</div>
- {content&&<p>Contenido previsto · {content.completo} {content.completo===1?'completo':'completos'} · {content.parcial} {content.parcial===1?'parcial':'parciales'} · {content.sinMedicion} sin medición</p>}
- {short?.length>0&&<details><summary>Parciales o sin medición · {short.length}</summary>{short.map(x=><div className="pending719" key={x.j}><Identity b={s.items[x.j]} r={s.results[x.j]} meta={false}/><small>{x.state==='parcial'?'Parcial':'Sin medición'} · {x.detail}</small></div>)}</details>}
+ {content&&<p>Contenido previsto · {content.completo} {content.completo===1?'completo':'completos'} · {content.parcial} {content.parcial===1?'parcial':'parciales'} {content.soloTiempo>0&&' · '+content.soloTiempo+' solo con tiempo'} · {content.sinMedicion} sin medición</p>}
+ {short?.length>0&&<details><summary>Sin contenido completo registrado · {short.length}</summary>{short.map(x=><div className="pending719" key={x.j}><Identity b={s.items[x.j]} r={s.results[x.j]} meta={false}/><small>{contentText[x.state]} · {x.detail}</small></div>)}</details>}
  {plan&&<p>Plan original · {plan.done} de {plan.total} {content?'terminados':'completados'} · {plan.minutes} min de ejercicios previstos</p>}
  {changes?.length>0&&<p>{changes.join(' · ')}</p>}
  <TimeSummary s={s} recordedOnly/>
