@@ -3,11 +3,14 @@
 // Nothing here writes to the diary or is called from a screen.
 import {key} from './engine.mjs'
 import {exerciseId} from './identity.mjs'
-import {hasResult,timeSources} from './clock.mjs'
-import {itemTimes,rowRef,metricValue} from './evolution.mjs'
+import {hasResult,timeSources,sessionTimes} from './clock.mjs'
+import {itemTimes,rowRef,resultRows,sumsForRows,historyKey,metricValue} from './evolution.mjs'
+import {contentCounts} from './coverage.mjs'
+import {capacities,alsoOf,allowed} from './capacities.mjs'
+import {weekComparison} from './week-comparison.mjs'
 import {measuredValue,measurements} from './result-data.mjs'
 import {offInstrument} from './practice-mode.mjs'
-import {validDay} from './agenda.mjs'
+import {validDay,weekDays} from './agenda.mjs'
 import {tempos,sequence,reliability,followUps,registerKinds} from './learning.mjs'
 
 const text=v=>typeof v==='string'&&v.trim()!==''
@@ -26,23 +29,78 @@ function tempoSources(r,{worked,source},from){
  return {single:measurements(r).mixed?'no-comparable':from('bpm'),good:{explicit:'declarado',steps:'series',result:'deducido'}[source]||'ausente',
   worked:worked.map(bpm=>({bpm,declared:typed===bpm,steps:steps.filter(x=>x.bpm===bpm).map(x=>x.order)}))}
 }
+const practiceOf=b=>b.practice||'instrument'
+// Un código futuro podría llamarse también «instrument»: lo que decide si se toca es `offInstrument`, no el texto.
+const samePractice=(a,b)=>practiceOf(a)===practiceOf(b)&&offInstrument(a)===offInstrument(b)
+// Qué parte de lo previsto consta. Describe, no valora: ni calidad ni consolidación, y `complete` sigue aparte.
+// Las sesiones cerradas antes de esta distinción no se reinterpretan.
+const content=({session:s,b,r})=>s.coverage===1?{version:1,...contentCounts(b,r)}:{version:null,state:'no-evaluado',unit:null,done:null,total:null,discarded:null,omitted:null}
+// La única lectura de un ejercicio realizado. Técnica y semana citan su `ref`; no la copian.
+function observe(row){
+ const {session:s,b:x,r,j}=row,tempo=tempos(r),num=k=>metricValue(measuredValue(r,k),k)
+ return {ref:{sessionId:row.id,index:j},date:s.date,exerciseId:exerciseId(x),technique:x.c,practice:practiceOf(x),off:offInstrument(x),also:alsoOf(x),
+  complete:!!r.done&&!s.partial,content:content(row),condition:key(x,r),aim:x.aim||null,aimMet:r.aimMet||null,
+  tempo,rating:num('rating'),quality:num('quality'),control:num('control'),effort:num('effort'),reliability:reliability(r),
+  sequence:sequence(r),provenance:provenance(x,r,tempo),difficulty:r.difficulty||null,strategy:r.strategy||null,times:itemTimes(row),
+  register:Object.fromEntries(Object.keys(registerKinds).flatMap(k=>r[k]?[[k,r[k]]]:[])),fatigue:{before:metricValue(s.before,'before'),after:metricValue(s.after,'after')}}
+}
+const byDate=(a,z)=>(a.date||'').localeCompare(z.date||'')
 export function exerciseFacts(d,b,now){
- const id=exerciseId(b),practice=b.practice||'instrument',observations=[]
+ const id=exerciseId(b),observations=[]
  for(const s of d.sessions){
   if(!s.done||!validDay(s.date)||s.date>now)continue
-  s.items.forEach((x,j)=>{
-   const r=s.results[j]
-   if(exerciseId(x)!==id||(x.practice||'instrument')!==practice||!hasResult(r))return
-   const row=rowRef(d,s,j),tempo=tempos(r),num=k=>metricValue(measuredValue(r,k),k)
-   observations.push({ref:{sessionId:row.id,index:j},date:s.date,complete:!!r.done&&!s.partial,condition:key(x,r),aim:x.aim||null,aimMet:r.aimMet||null,
-    tempo,rating:num('rating'),quality:num('quality'),control:num('control'),effort:num('effort'),reliability:reliability(r),
-    sequence:sequence(r),provenance:provenance(x,r,tempo),difficulty:r.difficulty||null,strategy:r.strategy||null,times:itemTimes(row),
-    register:Object.fromEntries(Object.keys(registerKinds).flatMap(k=>r[k]?[[k,r[k]]]:[])),fatigue:{before:metricValue(s.before,'before'),after:metricValue(s.after,'after')}})
-  })
+  s.items.forEach((x,j)=>{if(exerciseId(x)===id&&samePractice(x,b)&&hasResult(s.results[j]))observations.push(observe(rowRef(d,s,j)))})
  }
- observations.sort((a,z)=>a.date.localeCompare(z.date))
- return {now,exerciseId:id,practice,condition:key(b),observations,
-  checks:followUps(d,now,id).filter(x=>(x.row.b.practice||'instrument')===practice).map(x=>({ref:{sessionId:x.row.id,index:x.row.j},on:x.on,status:x.status,later:x.later&&{sessionId:x.later.id,index:x.later.j}}))}
+ observations.sort(byDate)
+ return {now,exerciseId:id,practice:practiceOf(b),off:offInstrument(b),condition:key(b),observations,
+  checks:followUps(d,now,id).filter(x=>samePractice(x.row.b,b)).map(x=>({ref:{sessionId:x.row.id,index:x.row.j},on:x.on,status:x.status,later:x.later&&{sessionId:x.later.id,index:x.later.j}}))}
+}
+// Cuántos tiempos hay de cada procedencia. Tocar y practicar sin instrumento se cuentan por separado.
+function sources(observations){
+ const count=(k,xs=observations)=>xs.reduce((a,x)=>{const v=x.provenance[k];a[v]=(a[v]||0)+1;return a},{})
+ return {time:count('time'),play:count('play',observations.filter(x=>!x.off)),off:count('off',observations.filter(x=>x.off)),rest:count('rest')}
+}
+// Hechos de un periodo por técnica principal, que recibe todo el tiempo. `secondaryRefs` es contexto de «También trabaja»:
+// sin minutos y sin dar nada por cumplido. Con solo ese contexto, `times` y `sources` son `null`, no cero.
+// Suma de técnicas + descansos entre bloques + cuentas atrás = total de las sesiones.
+// Necesita el periodo completo en `d`: un diario leído a medias parecería falta de estudio. `rev` es su revisión, si se conoce.
+export function periodFacts(d,{from,to,now,rev=null}){
+ if(![from,to,now].every(validDay)||from>to)throw Error('El periodo necesita fechas válidas.')
+ const inside=d.sessions.filter(s=>validDay(s.date)&&s.date>=from&&s.date<=to&&s.date<=now),done=inside.filter(s=>s.done)
+ const seen=resultRows(d,done).map(row=>({row,x:observe(row)})).sort((a,z)=>byDate(a.x,z.x)),groups=new Map()
+ const group=c=>groups.get(c)||groups.set(c,{own:[],secondary:[]}).get(c)
+ for(const o of seen){
+  group(o.x.technique).own.push(o)
+  const others=o.x.also.filter(k=>allowed(o.row.b,k)).map(k=>capacities[k][1]).filter(c=>c!==o.x.technique)
+  for(const c of new Set(others))group(c).secondary.push(o)
+ }
+ const refs=list=>list.map(o=>({...o.x.ref}))
+ return {version:1,now,rev,range:{from,to},observations:seen.map(o=>o.x),
+  techniques:[...groups].sort(([a],[z])=>a-z).map(([technique,{own,secondary}])=>({technique,refs:refs(own),secondaryRefs:refs(secondary),days:new Set(own.map(o=>o.x.date)).size,
+   times:own.length?sumsForRows(own.map(o=>o.row)):null,sources:own.length?sources(own.map(o=>o.x)):null})),
+  sessions:done.map(s=>({sessionId:historyKey(d,s),date:s.date,partial:!!s.partial,fatigue:{before:metricValue(s.before,'before'),after:metricValue(s.after,'after'),next:metricValue(s.next,'next')},times:sessionTimes(s)})).sort(byDate),
+  open:inside.length-done.length}
+}
+// La semana de `start`, con lo previsto en ella tal como quedó guardado al empezar cada sesión. Lo hecho manda en su fecha.
+// `planned`: una entrada por ejercicio previsto, aunque se hiciera en dos partes. `date` es `null` si la sesión no estaba en el calendario.
+// `unplanned`: lo realizado que no estaba previsto para esta semana, con el motivo. Entre ambos citan cada observación una vez.
+export function weekFacts(d,{start,now,rev=null}){
+ if(!validDay(start))throw Error('La semana necesita una fecha válida.')
+ const days=weekDays(start),range={from:days[0],to:days[6]},facts=periodFacts(d,{...range,now,rev})
+ const known=new Set(facts.observations.map(x=>JSON.stringify(x.ref))),planned=new Map(),unplanned=[]
+ for(const x of weekComparison(d,{start:range.from,end:range.to},now).groups.flatMap(([,rows])=>rows)){
+  const ref=x.s&&x.record&&{sessionId:historyKey(d,x.s),index:x.record.j},refs=ref&&known.has(JSON.stringify(ref))?[ref]:[]
+  const slot=x.p||x.current||x.b
+  // Lo previsto pertenece a su semana, aunque se haya hecho en esta.
+  const elsewhere=x.planned&&(x.planned<range.from||x.planned>range.to)
+  if(!slot||elsewhere){if(refs.length)unplanned.push({ref,reason:slot?'Previsto en otra semana':x.reason});continue}
+  const entry=planned.get(slot)
+  if(entry){entry.refs.push(...refs);if(entry.refs.length)entry.reason=null;continue}
+  // Sin plan original solo se sabe que había una sesión: los minutos previstos no constan.
+  planned.set(slot,{date:x.planned||null,exerciseId:exerciseId(slot),technique:slot.c,practice:practiceOf(slot),off:offInstrument(slot),minutes:x.b?null:metricValue(slot.min,'min'),refs,
+   reason:x.reason||(refs.length?null:x.current?x.status:x.s.done?'Sin registro':'Sesión abierta')})
+ }
+ return {...facts,planned:[...planned.values()].sort(byDate),unplanned}
 }
 export const defaultRules=Object.freeze([])
 export function ruleError(x){
