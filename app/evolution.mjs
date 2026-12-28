@@ -21,7 +21,13 @@ export const metricValue=(v,k)=>{
  return n
 }
 const measured=r=>resultTimes(r).measured
-export const historyKey=(d,s)=>s.sessionId||'legacy-'+d.sessions.indexOf(s)
+// Una sesión antigua sin identidad se nombra por su posición. Si otra ya usa ese nombre, se añade una marca: nunca comparten referencia.
+export function historyKey(d,s){
+ if(s.sessionId)return s.sessionId
+ let id='legacy-'+d.sessions.indexOf(s)
+ while(d.sessions.some(x=>x.sessionId===id))id+='*'
+ return id
+}
 export const filterDefaults=()=>({period:'week',from:'',to:'',cycle:'',category:'',method:'',exercise:''})
 export const isExerciseFilter=f=>f.category!==''&&f.category!=null||!!f.method||!!f.exercise
 export function rangeFor(f,now){
