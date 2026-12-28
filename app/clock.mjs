@@ -17,7 +17,7 @@ export function resultTimes(r){
  return {play,shortRest,other,unknown:Math.max(0,exercise-classified),total:Math.max(exercise,classified),measured:present(r.elapsed)&&r.elapsed>0||present(r.min)||present(r.play)||present(r.rest)||classified>0}
 }
 // Kept here as plain names: clock is below the learning projection.
-export const learned=['goodBpm','aimMet','difficulty','strategy','dynamicReal','articulationReal','regReached','regControlled','regArticulated','regDynamic','regFunctional']
+export const learned=['goodBpm','aimMet','difficulty','strategy','returned','dynamicReal','articulationReal','regReached','regControlled','regArticulated','regDynamic','regFunctional']
 // A closed row can hold useful evidence even without a completion mark.
 export const hasResult=r=>!!(r.done||resultTimes(r).measured||r.elapsed||r.timedOther||r.roundAttempts?.length||r.marks&&Object.keys(r.marks).length||r.noteRoute?.some(x=>allAttempts(x).length)||r.sets?.length||['bpm','attempt','ok','rating','quality','control','effort','before','after','last','reg','keys','note',...learned].some(k=>r[k]!==null&&r[k]!==undefined&&r[k]!==''))
 // A zero from a fully classified B3 clock is evidence; legacy zero defaults are not.

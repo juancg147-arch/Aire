@@ -1,6 +1,6 @@
 // @ts-nocheck
 'use client'
-import {outcomes,purposes,registerKinds,registerNotes,learningText} from './learning.mjs'
+import {outcomes,purposes,registerKinds,registerNotes,learningText,returns} from './learning.mjs'
 import {offInstrument} from './practice-mode.mjs'
 const suggestions=['Aire','Sonido','Ataque','Lengua','Digitación','Coordinación','Flexibilidad','Afinación','Ritmo','Resistencia','Lectura','Memoria']
 export function Choice({label,options,value,set}){
@@ -10,6 +10,11 @@ export function StepFields({z,update}){
  const set=(k,v)=>{if(v)z[k]=v;else delete z[k];update()}
  return <><Choice label="Tipo de intento" options={purposes} value={z.purpose} set={v=>set('purpose',v)}/>
  <Choice label="Resultado" options={outcomes} value={z.outcome} set={v=>set('outcome',v)}/></>
+}
+export function ReturnField({check,r,update,date}){
+ if(!check&&!r.returned)return null
+ const x=check?.row.r
+ return <div className="return746"><Choice label={date?'Lo del '+date+', al volver':'Al volver al pasaje'} options={returns} value={r.returned} set={v=>{r.returned=v;update()}}/>{x&&(x.difficulty||x.strategy)&&<p className="note">{[x.difficulty,x.strategy].filter(Boolean).join(' · ')}</p>}</div>
 }
 export function LearningFields({b,r,update}){
  const set=(k,v)=>{r[k]=v;update()},summary=learningText(r)

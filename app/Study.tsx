@@ -1,9 +1,10 @@
 // @ts-nocheck
 'use client'
 import {studyTrace} from './week-trace.mjs'
-import {LearningFields} from './LearningFields'
-import {followUps} from './learning.mjs'
+import {LearningFields,ReturnField} from './LearningFields'
+import {openCheck} from './learning.mjs'
 import {dateText} from './agenda.mjs'
+import {offInstrument} from './practice-mode.mjs'
 import {ResultSeries} from './ResultSeries'
 import {saveResult,nextStep,completeResult} from './quick-result.mjs'
 import {technicalLabel} from './week-technical.mjs'
@@ -34,8 +35,8 @@ import {Guide} from './Library'
 import {unitFor,books} from './guides'
 
 const ratingText=['Sin valorar','No realizable','Interrupciones frecuentes','Completo con fallos','Limpio y cómodo','Limpio, repetible tras pausa']
-export function ResultPanel({s,index,fields,close,save}){
- const b=s.items[index], [r,setDraft]=useState(()=>structuredClone(s.results[index])),[error,setError]=useState('')
+export function ResultPanel({s,index,fields,close,save,check}){
+ const b=s.items[index],off=offInstrument(b), [r,setDraft]=useState(()=>structuredClone(s.results[index])),[error,setError]=useState('')
  function update(){setError('');setDraft({...r})}
  function edit(k,v){r[k]=v;update()}
  function submit(advance,startNext=false){
@@ -56,15 +57,16 @@ export function ResultPanel({s,index,fields,close,save}){
  <div className="quick result718">
  <Identity b={b} r={r} meta={false}/>
  <small>Ejercicio {index+1} de {s.items.length} · Reloj en pausa · {clock(r.elapsed||0)}</small>
- <div className="score718"><b>Valoración opcional</b><span aria-live="polite">{ratingText[+r.rating||0]}</span></div>
+ {off?<label>Observaciones (opcional)<textarea value={r.note||''} onChange={e=>edit('note',e.target.value)}/></label>:<><div className="score718"><b>Valoración opcional</b><span aria-live="polite">{ratingText[+r.rating||0]}</span></div>
  <div className="ratings">{[1,2,3,4,5].map(i=><button key={i} aria-label={i+' de 5 · '+ratingText[i]} aria-pressed={+r.rating===i} className={+r.rating===i?'dark':''} onClick={()=>edit('rating',+r.rating===i?'':i)}>{i}</button>)}</div>
  {together&&<button className="soft wide" aria-pressed={confirmed} onClick={()=>{r.bpm=confirmed?'':b.bpm;r.attempt=confirmed?'':count;r.ok=confirmed?'':count;update()}}><Check size={17}/>{!confirmed&&'Confirmar '}{b.bpm} BPM y {count}/{count} limpios</button>}
  {!together&&individual}
  <details><summary>{numbers.length?numbers.join(' · '):metric(b)?'Tempo, intentos y esfuerzo':'Intentos y esfuerzo'}</summary>{together&&individual}{fields(r,metric(b)?'bpm attempt ok effort':'attempt ok effort',update)}</details>
- <details><summary>Sonido, control y observaciones</summary>{fields(r,'quality control note',update)}</details>
- <details><summary>Tiempo y parámetros</summary>{fields(r,'last sub reg keys min play rest before after',update)}
+ <details><summary>Sonido, control y observaciones</summary>{fields(r,'quality control note',update)}</details></>}
+ <details><summary>Tiempo y parámetros</summary>{fields(r,off?'last keys min play rest':'last sub reg keys min play rest before after',update)}
  </details>
- <ResultSeries r={r} fields={fields} update={update}/>
+ {!off&&<ResultSeries r={r} fields={fields} update={update}/>}
+ <ReturnField check={check} r={r} update={update} date={check&&dateText(check.row.date,{day:'numeric',month:'short'})}/>
  <LearningFields b={b} r={r} update={update}/>
  {error&&<p role="alert">{error}</p>}
  <div className="next725"><small>{step.index<0?'Después':'A continuación'}</small><b>{step.index<0?'Resumen de la sesión':step.rest?'Descanso · '+periods(s)[2*b.group+1]+' min':exerciseIdentity(s.items[step.index]).title}</b></div>
@@ -101,7 +103,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  s.flexClock=true
  const [lastEdit,remember]=useState(null)
  const [noteView,NV]=useState(0),[mode,V]=useState(0),[addGroup,AG]=useState(null),[modal,M]=useState(()=>active&&!active.timer.at&&active.results.every(x=>x.done)?'end':''),[now,N]=useState(Date.now())
- const ownSound=useRef(null),audio=studySound||ownSound,last=useRef(''),j=s.focus,b=s.items[j],r=s.results[j],list=useMemo(()=>logs(d.sessions),[d]),checks=useMemo(()=>b?followUps(d,today(),exKey(b)).filter(x=>x.status==='due'&&(x.row.b.practice||'')===(b.practice||'')):[],[d,b])
+ const ownSound=useRef(null),audio=studySound||ownSound,last=useRef(''),j=s.focus,b=s.items[j],r=s.results[j],list=useMemo(()=>logs(d.sessions),[d]),check=useMemo(()=>b?openCheck(d,today(),b,r):null,[d,b])
  const spans=periods(s),v=b?frame(s,Math.max(now,s.timer.at)):null,t=v?.t,q=v?.q,paused=v?.pause
  const series=!paused&&q?.enabled,route=b&&long(b)?v.route||noteRoute(b,r):null,seq=route?.map(x=>x.note),note=seq?.[Math.min(q.i,q.count-1)],done=s.results.filter(x=>x.done).length
  const live=!!t?.at,info=b&&sourceFor(displayExercise(d,b))?.unit,close=()=>M('')
@@ -278,18 +280,18 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  <h2>{paused?'Descanso completo':title}</h2><p className="reference82">{paused?'El tiempo de estudio está en pausa.':(route&&presentation.originalReference?'Referencia: '+presentation.originalReference:presentation.reference)||'Referencia no indicada'}</p>{!paused&&<small className="tech82">{route?presentation.variant:categories[b.c]}</small>}
  {weeklyLabel&&<small className="trace741">{weeklyLabel}</small>}
  {!paused&&b.aim&&<p className="aim746"><b>Objetivo</b> · {b.aim}</p>}
- {!paused&&checks.length>0&&<p className="aim746">Comprueba si se mantiene lo del {dateText(checks.at(-1).row.date,{day:'numeric',month:'short'})}</p>}
+ {!paused&&check&&<p className="aim746">Comprueba si se mantiene lo del {dateText(check.row.date,{day:'numeric',month:'short'})}</p>}
  {!paused&&!route&&params}
- {!paused&&!route&&<div className="doNow82"><b>{b.practice?'Qué vas a hacer':'Qué vas a tocar'}</b>{viewParams.technique&&<span className="w74task">{viewParams.technique}</span>}<span>{b.variant||steps[0]||b.cue||presentation.detail||(info?'Orientación heredada: '+info[4]:presentation.title)}</span></div>}
+ {!paused&&!route&&<div className="doNow82"><b>{offInstrument(b)?'Qué vas a practicar':'Qué vas a tocar'}</b>{viewParams.technique&&<span className="w74task">{viewParams.technique}</span>}<span>{b.variant||steps[0]||b.cue||presentation.detail||(info?'Orientación heredada: '+info[4]:presentation.title)}</span></div>}
  {series&&route&&<div className="longNote81"><div className="row noteTop81"><div><h3>{q.i>=q.count?'Recorrido terminado':note}</h3><span>Nota {Math.min(q.count,q.i+1)} de {q.count}</span></div><button onClick={()=>open('notes')} aria-label="Editar recorrido">Recorrido</button></div>
  {noteView===0?<Score entry={route[Math.min(q.i,route.length-1)]} bpm={b.bpm}/>:<div className="routePicker81 continuous81">{route.map((a,i)=><button key={a.id} aria-label={'Ir a nota '+(i+1)+' '+a.note} className={i===q.i?'chosen':''} onClick={()=>{stop();restartRound(r.q,i);commit()}}><small>{i+1}</small><Score entry={a} bpm={b.bpm}/><span>{a.mark||((a.actualOn||a.actualOff)?'Registrada':'Pendiente')}</span></button>)}</div>}
  <Dynamics entry={route[Math.min(q.i,route.length-1)]} progress={v.countdown?0:q.resting||q.i>=q.count?1:q.sec/route[Math.min(q.i,route.length-1)].on} anchor={live&&!v.countdown&&!q.resting&&q.i<q.count?s.timer.at+Math.max(0,Math.floor((now-s.timer.at)/1000))*1000:0} animate={!d.noDynamics}/>
- <div className={'noteClock81 clock82 '+(q.resting?'noteRest81':'')}><small>{v.countdown?'Prepárate':q.i>=q.count?'Recorrido terminado':q.resting?'Descansa':'Toca'}</small><b>{clock(q.i>=q.count?0:time)}</b><span>{q.resting?'Siguiente: '+(seq[q.i+1]||'fin del recorrido'):'Después: '+route[Math.min(q.i,route.length-1)].off+' s de descanso'}</span></div>
+ <div className={'noteClock81 clock82 '+(q.resting?'noteRest81':'')}><small>{v.countdown?'Prepárate':q.i>=q.count?'Recorrido terminado':q.resting?'Descansa':offInstrument(b)?'Practica':'Toca'}</small><b>{clock(q.i>=q.count?0:time)}</b><span>{q.resting?'Siguiente: '+(seq[q.i+1]||'fin del recorrido'):'Después: '+route[Math.min(q.i,route.length-1)].off+' s de descanso'}</span></div>
  <button className="flat routeToggle82" onClick={()=>NV(noteView===0?1:0)}>{noteView===0?'Ver recorrido en pentagramas':'Volver a la nota actual'}</button>
  </div>}
  {!(series&&route)&&<div className="dialArea">
  <div className="dial"><svg viewBox="0 0 164 164" aria-hidden="true"><circle cx="82" cy="82" r="77"/><circle cx="82" cy="82" r="77" className="fill" pathLength="100" strokeDasharray={Math.max(0,Math.min(100,frac))*100+' 500'}/></svg>
- <div><small>{v.countdown?'Prepárate':paused?'Pausa':series?(q.i>=q.count?'Fin':q.resting?'Descansa':'Toca'):q.otherMode?'Otros tiempos':q.openClock?'Cronómetro':v.over?'Tiempo extra':'Ejercicio'}</small><b>{clock(series&&q.i>=q.count?0:time)}</b><span>{series?seq?(q.resting?'Pausa breve':route[Math.min(q.i,route.length-1)]?.dynamic):Math.min(q.count,q.i+1)+' / '+q.count:live?'En curso':notice?'Finalizado':'En pausa'}</span></div></div></div>}
+ <div><small>{v.countdown?'Prepárate':paused?'Pausa':series?(q.i>=q.count?'Fin':q.resting?'Descansa':offInstrument(b)?'Practica':'Toca'):q.otherMode?'Otros tiempos':q.openClock?'Cronómetro':v.over?'Tiempo extra':'Ejercicio'}</small><b>{clock(series&&q.i>=q.count?0:time)}</b><span>{series?seq?(q.resting?'Pausa breve':route[Math.min(q.i,route.length-1)]?.dynamic):Math.min(q.count,q.i+1)+' / '+q.count:live?'En curso':notice?'Finalizado':'En pausa'}</span></div></div></div>}
  {!paused&&route&&params}
  {series&&<div className="seriesline">{q.i<q.count&&seq&&seq[q.i+1]&&<>Después, <b>{seq[q.i+1]}</b> · </>}{v.over?'+'+clock(v.over)+' sobre lo previsto':clock(v.remaining)+' de ejercicio restante'}</div>}
  {!paused&&(v.over>0||v.blockOver>0||v.remaining===0)&&<div className="overtime81" role="status">Tiempo previsto cumplido. {v.over>0&&'+'+clock(v.over)+' del ejercicio. '}{v.blockOver>0&&'+'+clock(v.blockOver)+' de la tanda. '}Puedes continuar.</div>}
@@ -326,7 +328,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  {active&&i===j?<>{long(x)&&<button className="wide" onClick={()=>open('notes')}>Editar recorrido real</button>}<button className="soft wide" onClick={()=>open('result')}>{r.done?'Editar resultado':'Registrar resultado'}</button></>:<button className="wide" onClick={()=>{stop();if(t.pos!==x.group*2)jump(s,x.group*2);s.focus=i;commit()}}>{s.results[i].done?'✓ Revisar resultado':'Registrar'}</button>}</section>)}
  <button className="wide" onClick={()=>open('queue')}>Organizar sesión</button></div>}
  {active&&<div className="studyDock81"><button aria-label="Opciones para cerrar la sesión" onClick={()=>open('end')}><ChevronLeft size={20}/>Finalizar</button><button className="dark" disabled={paused?t.left<=0:series&&q.i>=q.count} onClick={toggle}>{live?<Pause size={20}/>:<Play size={20}/>} <span>{live?'Pausar':paused?'Descansar':'Seguir'}<small>{clock(paused?time:series&&q.i>=q.count?0:time)}{!paused&&!series&&v.over?' extra':''}</small></span></button><button onClick={()=>{if(paused&&t.left<=0)jumpTo(t.pos+1);else if(!paused)open('result');else jumpTo(t.pos+1)}}>{paused?'Siguiente':'Resultado'}<ChevronRight size={19}/></button></div>}
- {modal==='result'&&active&&!paused&&<ResultPanel key={s.sessionId+'-'+j} s={s} index={j} fields={fields} close={close} save={(advance,startNext)=>{close();if(advance){V(0);mark(startNext)}else commit()}}/>}
+ {modal==='result'&&active&&!paused&&<ResultPanel key={s.sessionId+'-'+j} s={s} index={j} fields={fields} check={check} close={close} save={(advance,startNext)=>{close();if(advance){V(0);mark(startNext)}else commit()}}/>}
  {modal==='blocks'&&<Sheet title="Reloj de sesión" close={close}>
  <p>{minutes(s)} min de estudio · {spans.reduce((a,b)=>a+b,0)} min con descansos completos</p>
  {spans.map((a,i)=>a>0&&<button key={i} className={'wide '+(i===t.pos?'soft':'')} onClick={()=>{jumpTo(i);close()}}>{i%2?'Descanso '+(i+1)/2:sectionName(s,i/2)} · {clock(Math.abs(i===t.pos?t.left:t.saved?.[i]??a*60))} de {a} min</button>)}

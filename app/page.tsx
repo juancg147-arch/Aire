@@ -21,7 +21,7 @@ import {NoteEditor} from './NoteEditor'
 import {setRoute} from './notes.mjs'
 import {resultError} from './quick-result.mjs'
 import {learningText} from './learning.mjs'
-import {LearningFields} from './LearningFields'
+import {LearningFields,ReturnField} from './LearningFields'
 import {ResultSeries} from './ResultSeries'
 import {Sheet} from './Plan'
 import {useEffect,useRef,useState} from 'react'
@@ -941,6 +941,6 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {quickMode==='routine'&&<Sheet title="Rutinas rápidas" close={()=>QM('')}><RoutinePicker d={d} fields={fields} update={update} day={tab===5?homeDay:planDate} onStudy={quick} onPlan={key=>{QM('');create(tab===5?homeDay:planDate,null,key)}}/></Sheet>}
  {routineSave&&<Sheet title="Guardar como rutina" close={()=>RS(null)}>{routineSave.prescription&&<button className="wide" onClick={()=>{d.templates.push(routineFromSession(routineSave,'original'));update();RS(null)}}>Plan original</button>}<button className="wide dark" onClick={()=>{d.templates.push(routineFromSession(routineSave,'final'));update();RS(null)}}>Configuración final de estudio</button></Sheet>}
  {historyEdit&&historyEdit.mode==='notes'&&<NoteEditor b={historyEdit.a.items[historyEdit.j]} r={historyEdit.r} history close={()=>HE(null)} save={xs=>{const {a,j,r}=historyEdit;setRoute(a.items[j],r,xs,{correction:true});correctResult(a,j,r);update();HE(null)}}/>}
- {historyEdit&&historyEdit.mode==='result'&&<Sheet title="Corregir resultado real" close={()=>HE(null)}><p>Los datos previstos y el resto de la sesión no cambian.</p>{fields(historyEdit.r,'bpm rating min play rest before after note',()=>HE({...historyEdit}))}<details><summary>Detalles opcionales</summary>{fields(historyEdit.r,'last sub reg keys quality control effort attempt ok',()=>HE({...historyEdit}))}</details><ResultSeries r={historyEdit.r} fields={fields} update={()=>HE({...historyEdit})}/><LearningFields b={historyEdit.a.items[historyEdit.j]} r={historyEdit.r} update={()=>HE({...historyEdit})}/><button className="dark wide" onClick={()=>{const {a,j,r}=historyEdit;const error=resultError(a.items[j],r);if(error)return alert(error);correctResult(a,j,r);update();HE(null)}}>Guardar corrección</button></Sheet>}
+ {historyEdit&&historyEdit.mode==='result'&&<Sheet title="Corregir resultado real" close={()=>HE(null)}><p>Los datos previstos y el resto de la sesión no cambian.</p>{fields(historyEdit.r,'bpm rating min play rest before after note',()=>HE({...historyEdit}))}<details><summary>Detalles opcionales</summary>{fields(historyEdit.r,'last sub reg keys quality control effort attempt ok',()=>HE({...historyEdit}))}</details><ResultSeries r={historyEdit.r} fields={fields} update={()=>HE({...historyEdit})}/><ReturnField r={historyEdit.r} update={()=>HE({...historyEdit})}/><LearningFields b={historyEdit.a.items[historyEdit.j]} r={historyEdit.r} update={()=>HE({...historyEdit})}/><button className="dark wide" onClick={()=>{const {a,j,r}=historyEdit;const error=resultError(a.items[j],r);if(error)return alert(error);correctResult(a,j,r);update();HE(null)}}>Guardar corrección</button></Sheet>}
  </div></main></CatalogProvider>
 }
