@@ -35,7 +35,7 @@ Originales aportados por el usuario en los ZIP privados de métodos. Las referen
 | Tony Molina, *12 rutinas para trompeta* | `pdf-12-rutinas-para-trompeta-tony-molina_compress.pdf`, 120 pp PDF | Prefacio/estructura (pp. 3–4, 6–7, ya auditadas en 12), barrido de encabezados y ejemplos visuales pp. 15, 31–32, 69, 76; **inventario individual de las doce rutinas todavía no certificado**. |
 | Bai Lin, *Lip Flexibilities*, Balquhidder Music, 1996 (BQ-038) | `BAI LIN.pdf`, 40 pp PDF | Prefacio p. 5, siete comienzos de sección comprobados y ejemplos de estructura. |
 | Nathan Ost, *21 Lip Flexibilities for Trumpet*, vol. I (2022), ed. Dallas Bayless | `1047496562-Ost-Nathan-21-Lip-Flexibilites-Volume-1.pdf`, 22 pp | Prefacio p. 2, localización de los 21 estudios; muestra visual de distintos tipos y última página. |
-| Nathan Ost, *21 More Lip Flexibilities for Trumpet*, vol. II (2023), ed. Dallas Bayless | `1047496596-Ost-Nathan-21-Lip-Flexibilites-Volume-2.pdf`, 21 pp | Localización de los 21 estudios, muestra visual y última página. |
+| Nathan Ost, *21 Lip Flexibilities for Trumpet*, vol. II (2023), ed. Dallas Bayless | `1047496596-Ost-Nathan-21-Lip-Flexibilites-Volume-2.pdf`, 21 pp | Localización de los 21 estudios, muestra visual y última página. |
 
 Los cuatro documentos suman 203 páginas PDF. Se ha hecho un barrido de localización, no una lectura musical exhaustiva de todas las notas. Los escaneos de Molina tienen zonas poco claras; no se convierte una coincidencia de OCR en referencia certificada. No se incluyen partituras, imágenes, transcripciones de notas, fragmentos musicales ni PDFs privados en GitHub. Las referencias permiten consultar la edición legítima. Las variantes sugeridas abajo son categorías analíticas, no reconstrucciones musicales.
 
@@ -186,7 +186,7 @@ La aplicación debe ayudar a elegir y entender la tarea en segundos, no obligar 
 | Revisión de carga | Guardar contexto y respuesta de la ejecución, sin sumar una vez por cada capacidad (A), separar minutos tocando y sin instrumento | Un ejercicio con etiquetas flexibilidad y registro cuenta una sola vez; una actividad mental vinculada no suma carga física, ni silencia la fatiga declarada. |
 | Recomendaciones | Mostrar hechos de los registros y sugerencias revisables por el usuario; candidato preparatorio, cambio de una dimensión, pregunta concreta; fuente de propuesta | No se cambia sesión, ejercicio o progresión automáticamente ni se inventan umbrales de esfuerzo. Posponer #21; no activar lógica nueva. |
 
-Al coordinar con Claude, **reutilizar en lo posible** lo ya documentado en `docs/REGISTRO_APRENDIZAJE.md` de `claude/aire-004-entorno-pruebas` (rama de #21, no presupone integración): `aim`, `practice`, propósito/resultado de intentos, `goodBpm`, `aimMet`, `difficulty`, `strategy`, `recheck`, `returned`, `dynamicReal`, `articulationReal`, `regReached`, `regControlled`, etc.; los campos previos de sonido/control/esfuerzo, repeticiones, duración y descanso. Las familias son descriptores, no entidades o campos obligatorios nuevos por decreto. La eventual distinción de unidad de pulso, condiciones de comparación y relaciones se contrastará con el esquema vigente y el PR de multidimensionalidad #30. No introducir campos duplicados ni decidir la definición de los cinco tipos de intento, denominator de fiabilidad o métricas de agudo fuera de #21.
+Al coordinar con Claude, **reutilizar en lo posible** lo ya documentado en `docs/REGISTRO_APRENDIZAJE.md` de `claude/aire-004-entorno-pruebas` (rama de #21, no presupone integración): `aim`, `practice`, propósito/resultado de intentos, `goodBpm`, `aimMet`, `difficulty`, `strategy`, `recheck`, `returned`, `dynamicReal`, `articulationReal`, `regReached`, `regControlled`, etc.; los campos previos de sonido/control/esfuerzo, repeticiones, duración y descanso. Las familias son descriptores, no entidades o campos obligatorios nuevos por decreto. La eventual distinción de unidad de pulso, condiciones de comparación y relaciones se contrastará con el esquema vigente y el PR de multidimensionalidad #30. No introducir campos duplicados ni decidir la definición de los cinco tipos de intento, denominador de fiabilidad o métricas de agudo fuera de #21.
 
 ### 6.1 Comprobaciones de aceptación para una fase futura (sin cambios ahora)
 
@@ -194,7 +194,7 @@ Al coordinar con Claude, **reutilizar en lo posible** lo ya documentado en `docs
 - Un registro de buena calidad en variante articulada no acredita ejecución ligada; un intento sin valoración mantiene resultado desconocido.
 - Un ejercicio con ritmo libre o cambios de metro permite evaluación por intención y control sin forzar BPM homogéneo.
 - Registro alto alcanzado no se muestra como alto controlado por defecto.
-- No se presenta la familia F7 inexistente o la sección VII como requisito final universal.
+- No se presenta la sección VII como requisito final universal ni las familias como niveles ordinales.
 - Las pantallas Inicio, Planificación, Estudio, Biblioteca y Evolución muestran la misma referencia e identidad, sin duplicar tiempos.
 - Una prueba de volver a la tarea puede quedar pendiente; ninguna fecha de retención se infiere sin dato o decisión.
 - La modificación temporal/permanente no reescribe el historial; la práctica mental vinculada no genera una propuesta de aumento de carga.
