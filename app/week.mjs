@@ -1,3 +1,4 @@
+import {isMain} from './main-reference.mjs'
 import {offInstrument} from './practice-mode.mjs'
 import {personalOption,rhythmContext} from './personal-rhythm.mjs'
 import {chunkLayout,rhythmOptions} from './week-rhythm.mjs'
@@ -27,7 +28,7 @@ export function weekOptions(d){
  return categories.map((_,c)=>{
   const choices=entries.filter(e=>e.b.c===c)
   const defaultId=exerciseId(item(c,0))
-  const score=e=>e.pref.favorite?0:e.b.own?1:e.id===defaultId?2:3
+  const score=e=>isMain(e)?-1:e.pref.favorite?0:e.b.own?1:e.id===defaultId?2:3
   return choices.sort((a,b)=>score(a)-score(b))
  })
 }
