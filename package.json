@@ -15,6 +15,7 @@
     "aceptacion": "node scripts/preview.mjs --aceptacion",
     "prueba": "node scripts/preview.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "comprobar": "node scripts/ci/comprobar.mjs",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {

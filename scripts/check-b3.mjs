@@ -19,7 +19,7 @@ test('B3.02 Ejecución continua, otros tiempos y descanso absoluto diferenciados
  const {s,r}=build({play:'',openClock:true});startClock(s,1000);at(s,7000);assert.equal(r.timedPlay,6)
  r.q.otherMode=true;startClock(s,10000);at(s,14000);assert.equal(r.timedOther,4)
  jump(s,1);startClock(s,15000);at(s,22000);assert.equal(s.clockStats.blockRest,7)
- assert.deepEqual(sessionTimes(s),{play:6,shortRest:0,blockRest:7,rest:7,other:4,unknown:0,total:17,measured:true})
+ assert.deepEqual(sessionTimes(s),{play:6,off:0,shortRest:0,blockRest:7,rest:7,other:4,unknown:0,total:17,measured:true})
 })
 test('B3.03 Confirmación manual de descanso y siguiente vuelta, sin contar espera',()=>{
  const {s,r}=build({play:4,rest:3,attempt:2,autoRest:false,autoNext:false});startClock(s,1000)

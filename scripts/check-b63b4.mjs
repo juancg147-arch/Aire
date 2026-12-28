@@ -113,7 +113,7 @@ try{
   Object.assign(s.results[0],{done:true,timedPlay:12,timedRest:4,timedOther:0,elapsed:16,rating:4})
   delete props.d.chosen
   props.update();props.onFinished(s);await saved()
-  assert(app.text().includes('Sesiones registradas'))
+  assert(app.text().includes('Registro de sesión'))
   const v=(await replica.snapshot(grant)).diary.sessions.find(x=>x.sessionId===sessionId)
   assert.equal(v.results[0].timedPlay,12);assert.equal(v.prescription[0].min,6)
   assert.equal(v.oid,s.oid)

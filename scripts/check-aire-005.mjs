@@ -48,6 +48,9 @@ assert.equal(c('Cichowicz / Friedrich','Long Tone Studies · versión corta'),'f
 assert.equal(c('Cichowicz','Flujo','Friedrich · 3 páginas'),'fr');assert.equal(c('Cichowicz','VC 1 · grupo A'),'vc')
 for(const x of [c('Cichowicz','Flujo descendente'),c('Cichowicz / Friedrich','Long Tone Studies · versión larga'),c('Cichowicz','Flow Studies')])assert.equal(x,'custom:cichowicz')
 assert(methodsFor(d).find(m=>m.id==='custom:cichowicz').summary.includes('Friedrich'))
+// La variante describe cómo se toca; no cambia de documento.
+const played=variant=>methodId({method:'Cichowicz / Friedrich',name:'Long Tone Studies · versión corta',ref:'Friedrich · PDF de 3 páginas',variant})
+assert.equal(played('Corto → largo → corto, cómodo.'),'fr');assert.equal(played('Versión larga'),'custom:cichowicz')
 console.log('OK El Friedrich breve no se mezcla con otras versiones.')
 
 const kinds={'VC 1':'vc','VC 1 · grupo A':'vc','VC1':'vc','VC-01':'vc','VC 10':'custom:cichowicz','VC 11':'custom:cichowicz','VC 11 · grupo A':'custom:cichowicz','VC 2':'custom:cichowicz','VC 1–11':'custom:cichowicz'}

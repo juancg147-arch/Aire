@@ -9,7 +9,7 @@ const b=addScheduledPlan(d,teacher().plans[1],null,'Sesión independiente',next,
 setDayLabel(d,next,'Recuperación',30)
 const s=begin(null,b.p,undefined,occurrenceFor(d,b.p.id));s.date=day;s.done=true;s.partial=true;d.sessions.push(s)
 let reads=0
-globalThis.__fakeAgenda={prepare(sql){if(sql==='SELECT rev FROM aire_heads WHERE uid=?')return{bind(){return {first:async()=>null}}};assert.match(sql,/^SELECT body FROM diaries WHERE uid=\?$/);return{bind(user){assert.equal(user,'fixture');return{first:async()=>{reads++;return{body:JSON.stringify(d)}}}}}}}
+globalThis.__fakeAgenda={prepare(sql){if(sql==='SELECT gen AS generation,rev FROM aire_heads WHERE uid=?')return{bind(){return {first:async()=>null}}};assert.match(sql,/^SELECT body FROM diaries WHERE uid=\?$/);return{bind(user){assert.equal(user,'fixture');return{first:async()=>{reads++;return{body:JSON.stringify(d)}}}}}}}
 const {outputFiles}=await build({entryPoints:['app/mcp/route.ts'],platform:'node',bundle:true,format:'esm',write:false,plugins:[{name:'fixture',setup(ctx){ctx.onResolve({filter:/^cloudflare:workers$/},()=>({path:'db',namespace:'stub'}));ctx.onLoad({filter:/.*/,namespace:'stub'},()=>({contents:'export const env={DB:globalThis.__fakeAgenda}'}))}}]})
 const {POST}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'))
 async function send(method,params,auth=true){const headers=auth?{'oai-authenticated-user-id':'fixture'}:{};return (await (await POST(new Request('https://example.invalid/mcp',{method:'POST',headers,body:JSON.stringify({id:1,method,params})}))).json()).result}

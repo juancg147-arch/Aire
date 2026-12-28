@@ -109,7 +109,9 @@ export function cichowiczKind(b){
  if(!['cichowicz','vincent cichowicz','cichowicz / friedrich'].includes(m))return null
  const numbers=[...text.matchAll(/\bvc[\s.\-]*(\d+)(\s*(?:[-–—,/]|y|a|al)\s*\d+)?/g)]
  if(numbers.length)return numbers.every(x=>+x[1]===1&&!x[2])?'vc':'other'
- if(/\b(larg[ao]|complet[ao]|flow studies)\b/.test(text))return 'other'
+ // «Corto → largo → corto» is how to play the short sheet, not another document.
+ const document=plain([b.name,b.ref].filter(Boolean).join(' · '))
+ if(/\b(larg[ao]|complet[ao]|flow studies)\b/.test(document)||/\bversion (larg|complet)a\b/.test(text))return 'other'
  if(m==='vincent cichowicz')return 'vc'
  return m==='cichowicz / friedrich'||/friedrich|\bbreve\b|version corta/.test(text)?'fr':'other'
 }

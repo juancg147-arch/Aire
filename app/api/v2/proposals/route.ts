@@ -23,7 +23,7 @@ async function run(req:Request,write:boolean){
    return reply({uid,...await decideProposal(db,uid,a)})
   }
   const q=new URL(req.url).searchParams,id=q.get('id')
-  return reply({uid,...(id?await getProposal(db,uid,h,id):await listProposals(db,uid,h,{before:q.get('before')}))})
+  return reply({uid,...(id?await getProposal(db,uid,h,id):await listProposals(db,uid,h,{before:q.get('before') as any}))})
  }catch(e:any){
   const status=[400,403,404,409,413,422].includes(e.status)?e.status:503
   return reply({message:status===503?'No se pudo confirmar. Actualiza la bandeja antes de repetir.':e.message},status)

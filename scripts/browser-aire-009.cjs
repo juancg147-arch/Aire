@@ -1,7 +1,7 @@
 // AIRE-009 · Recorrido en pantalla con datos ficticios, en tamaños de iPhone, iPad y ordenador.
 // Necesita Playwright instalado en el equipo; no es una dependencia de Aire.
 // Uso: npm run aceptacion && node scripts/browser-aire-009.cjs [carpeta de capturas]
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const page='file://'+path.resolve('outputs/aire-aceptacion.html'),shots=process.argv[2]
 const sizes=[['iPhone',devices['iPhone 13']],['iPad',devices['iPad (gen 7)']],['Ordenador',{viewport:{width:1280,height:850}}]]
 async function journey(browser,[name,device]){
@@ -11,7 +11,10 @@ async function journey(browser,[name,device]){
  let n=0;const look=async title=>{const [w,screen]=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert(w<=screen,title+' desborda');if(shots)await p.screenshot({path:path.join(shots,name+'-'+(++n)+'.png')})}
  const copy=async()=>{await tab('Ajustes');const [file]=await Promise.all([p.waitForEvent('download'),button('Descargar copia JSON').click()]),at=await file.path();return {at,log:JSON.parse(fs.readFileSync(at,'utf8'))}}
  try{
-  await p.goto(page);const first=await copy()
+  const begin=Date.now();await p.goto(page)
+  // Abrir puede tardar en un equipo lento; se mide aparte de lo que se comprueba.
+  await p.locator('nav').getByRole('button',{name:'Ajustes'}).first().click({trial:true,timeout:20000});const opened=((Date.now()-begin)/1000).toFixed(1)
+  const first=await copy()
   // Adaptar, deshacer y volver a aplicar.
   await tab('Inicio');await button(/^Completar la semana/).click();await p.getByText('Adaptar lo que queda de semana').waitFor();await look('Adaptar')
   await button(/^Añadir 9 min/).click();await button('Deshacer').click();await button(/^Completar la semana/).waitFor()
@@ -34,8 +37,9 @@ async function journey(browser,[name,device]){
   assert.notDeepEqual((await copy()).log.sessions,saved.log.sessions)
   await p.getByLabel('Restaurar una copia de Aire').setInputFiles(saved.at);await p.waitForTimeout(800)
   assert.deepEqual((await copy()).log,saved.log,'restaurar recupera la copia');await p.reload();assert.deepEqual((await copy()).log,saved.log,'recargar la conserva')
-  assert.deepEqual(errors,[]);console.log('OK '+name+' · adaptar, deshacer, estudiar, Evolución, Biblioteca, copia, restauración y recarga')
- }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,6).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
+  assert.deepEqual(errors,[]);console.log('OK '+name+' · adaptar, deshacer, estudiar, Evolución, Biblioteca, copia, restauración y recarga · abre en '+opened+' s')
+ }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,30).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
  await context.close()
 }
-(async()=>{const browser=await chromium.launch();await Promise.all(sizes.map(x=>journey(browser,x)));await browser.close()})()
+// WebKit, de uno en uno: varias ventanas a la vez en un equipo pequeño tardan hasta diez veces más en abrir.
+(async()=>{const engine=process.env.AIRE_NAVEGADOR||'chromium',browser=await engines[engine].launch();if(engine==='webkit')for(const x of sizes)await journey(browser,x);else await Promise.all(sizes.map(x=>journey(browser,x)));await browser.close()})()

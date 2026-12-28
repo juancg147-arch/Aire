@@ -67,12 +67,13 @@ test('Cambio de revisión de origen impide el cambio de formato',async db=>{
 test('Activación y reintento de la misma operación, preservación de bytes y equivalencia de contenido',async db=>{
  const b=await original(db),a=await switchTo(db);assert(a.rev===6);eq(a,await switchTo(db));eq(b,await original(db));eq(await current(db),JSON.parse(b.raw))
 })
-test('Clientes anteriores, MCP y escrituras INSERT, UPDATE y DELETE quedan bloqueados solo en la cuenta activada',async db=>{
+test('Clientes anteriores y escrituras INSERT, UPDATE y DELETE quedan bloqueados solo en la cuenta activada',async db=>{
  const b=await original(db)
  assert((await oldGET(request(u))).status===426);assert((await oldGET(request('synthetic-B'))).status===200)
  const r=await oldPOST(request(u,'',{expectedUid:u,rev:5,operationId:'operation-test-01',log:JSON.parse(b.raw)},'1'));assert(r.status===426)
  const out=await mcp(request(u,'',{id:1,method:'tools/call',params:{name:'consultar_agenda',arguments:{}}}))
- assert((await out.json()).result.isError)
+ // Desde B6.3b4 la conexión lee el diario v2; no vuelve al v1 congelado.
+ const read=(await out.json()).result;assert(!read.isError);assert(JSON.parse(read.content[0].text).revision!=null)
  for(const s of ["INSERT OR REPLACE INTO diaries(uid,body,rev) VALUES(?,'{}',1)","UPDATE diaries SET rev=rev+1 WHERE uid=?","DELETE FROM diaries WHERE uid=?"])await fails(()=>sql(db,s,u).run())
  eq(b,await original(db))
 })
