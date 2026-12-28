@@ -1,6 +1,8 @@
 # Entorno de pruebas
 
-`npm run prueba` genera `outputs/aire-prueba.html`: la aplicación completa en un único archivo, con datos ficticios.
+Issue #12 (AIRE-004).
+
+`npm run prueba` genera `outputs/aire-prueba.html`: la aplicación completa en un único archivo, con datos ficticios. La carpeta `outputs/` está excluida de Git.
 
 - No contiene datos personales ni credenciales. No se conecta a ninguna cuenta: `fetch` está anulado.
 - Usa claves de memoria propias (`aire-prueba-1:…`), separadas de las de la aplicación publicada.
