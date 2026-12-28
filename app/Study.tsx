@@ -330,7 +330,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  {s.previousClock&&<p className="hint">Hemos conservado los ejercicios y los resultados de la sesión iniciada en la versión anterior. Se han recalculado las tandas sin partir ejercicios. Revisa los tiempos antes de seguir.<button onClick={()=>{delete s.previousClock;commit()}}>Entendido</button></p>}
  
  {s.mode&&<p className="hint">{s.mode} · solo hoy</p>}
- {new Date().getDay()===5&&minutes(s)>50&&<p className="hint">Viernes de ensayo. Tienes una sesión corta en Plan.</p>}
+ {minutes(s)>50&&d.ensayos.some(x=>x.date===today()&&(x.type||'Ensayo')==='Ensayo')&&<p className="hint">Hoy tienes un ensayo en la agenda. Si te conviene, elige en Plan una sesión más corta.</p>}
  {mode===2?<div className="focusMode">{core}</div>:mode===0?<div className="study"><aside>{playlist}</aside><div className="exerciseColumn">{core}{help}</div></div>:<div className="narrow">
  {live&&<button className="wide dark" onClick={()=>V(0)}>{title} · {clock(time)} · Ver reloj</button>}
  {s.items.map((x,i)=><section key={i}>{head(x,i)}<div className="row"><small>{i+1} · {categories[x.c]} · {x.min} min</small><button aria-label={"Guiado · "+x.method+" · "+(i+1)} onClick={()=>focus(i)}><Clock3 size={16}/>Guiado</button></div><Identity b={x} r={s.results[i]}/>

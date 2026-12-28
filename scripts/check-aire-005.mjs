@@ -53,6 +53,11 @@ const played=variant=>methodId({method:'Cichowicz / Friedrich',name:'Long Tone S
 assert.equal(played('Corto → largo → corto, cómodo.'),'fr');assert.equal(played('Versión larga'),'custom:cichowicz')
 console.log('OK El Friedrich breve no se mezcla con otras versiones.')
 
+for(const method of ['Cichowicz','Vincent Cichowicz','Cichowicz / Friedrich'])for(const name of ['VC I · grupo A','VC II · grupo A','VC-II','VC IV']){
+ assert.equal(c(method,name),'custom:cichowicz',method+' '+name)
+ assert.equal(sourceFor({c:3,method,name,ref:'',variant:''})?.unit??null,null,'sin ficha de Friedrich ni de VC 1')
+}
+
 const kinds={'VC 1':'vc','VC 1 · grupo A':'vc','VC1':'vc','VC-01':'vc','VC 10':'custom:cichowicz','VC 11':'custom:cichowicz','VC 11 · grupo A':'custom:cichowicz','VC 2':'custom:cichowicz','VC 1–11':'custom:cichowicz'}
 for(const method of ['Cichowicz','Vincent Cichowicz'])for(const [name,id] of Object.entries(kinds)){
  assert.equal(c(method,name),id,method+' '+name)
