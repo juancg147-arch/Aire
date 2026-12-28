@@ -60,6 +60,22 @@ assert.equal(await verifyBackup(await exportRevision(DB,u,latest)),now)
 assert.equal(count('aire_generations',"gen='"+stale+"'"),1,'queda constancia del intento')
 console.log('OK Tras un guardado, la restauración abandonada se vacía sin tocar el historial.')
 
+// Varios intentos abandonados a la vez (revisión de #73): cada pasada vacía uno y acaban todos.
+head=await getHead(DB,u)
+const many=[]
+for(let i=0;i<4;i++){
+ const other=structuredClone(log);other.sessions[1].takeaway='copia distinta '+i
+ const {snapshot:s}=await copy(JSON.stringify(other))
+ many.push(await interrupted(seen=>restoreFromDevice({snapshot:s,rev:head.rev,send:sender('restore',true,seen)})))
+}
+assert.equal(new Set(many).size,4);assert(many.every(g=>gens().includes(g)),'con la misma revisión de partida se conservan')
+const rec=await entityAt(DB,u,head.rev,'session',initial.rows.find(r=>r.kind==='session').key)
+await executeD1(DB,u,command({uid:u,generation:head.generation,baseRev:head.rev,operationId:'guardar-ficticio-000002',changes:[putChange(await reviseEntity(rec,{payload:{...rec.payload,takeaway:'otro guardado'}}),rec)]}))
+let passes=0;while((await sweepAbandoned(DB,u)).generations)passes++
+assert.equal(passes,4);assert(!many.some(g=>gens().includes(g)));whole()
+assert.equal(await verifyBackup(await exportRevision(DB,u,start.rev)),print)
+console.log('OK Cuatro intentos abandonados se vacían uno por pasada, sin tocar el historial.')
+
 const kept=gens();head=await getHead(DB,u)
 const body=JSON.stringify((await (await import('../app/entities/codec.mjs')).reconstruct(await exportRevision(DB,u,head.rev))))
 await goBack(DB,u,{generation:head.generation,rev:head.rev,body})
