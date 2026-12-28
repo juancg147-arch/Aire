@@ -55,7 +55,7 @@ La ficha de una regla ya está definida y se comprueba en `ruleError`:
 ### Lo que falta por construir
 | Pieza | Para qué | Cuándo |
 | --- | --- | --- |
-| Hechos de una técnica y de una semana, con el mismo formato que los de ejercicio | Reglas de carga y distribución | Especificado en #98; espera autorización y #76/#84 |
+| Hechos de una técnica y de una semana, con el mismo formato que los de ejercicio | Reglas de carga y distribución | Especificado en #98; espera autorización |
 | Pasar las reglas actuales a fichas, sin cambiar su resultado | Poder ajustarlas o retirarlas en un sitio | Al autorizar la transición (#21) |
 | Guardar la respuesta de Juan a cada propuesta | Saber si una regla ayuda y no repetir lo descartado | Con la primera regla. Añade datos al diario: necesita aprobación |
 | Motivo y registros de una propuesta, dentro de las pantallas actuales | Explicar sin una sección nueva | Con la primera regla |
@@ -80,12 +80,12 @@ Si un informe anterior dice otra cosa, conviene leer antes estas dos. Aquí solo
 ### Decidido por Juan
 | Decisión | Dónde | Estado | Efecto para el entrenador |
 | --- | --- | --- | --- |
-| Distinguir contenido completo, parcial y sin medición (D21-E, en parte) | AIRE-029, `coverage.mjs` | En revisión, [#76](https://github.com/juancg147-arch/Aire/pull/76) | Hecho observable por ejercicio. Ningún cálculo lo usa; extenderlo es Q24-06 |
+| Distinguir contenido completo, parcial y sin medición (D21-E, en parte) | AIRE-029, `coverage.mjs` | Integrado, [#76](https://github.com/juancg147-arch/Aire/pull/76) | Hecho observable por ejercicio. Ningún cálculo lo usa; extenderlo es Q24-06 |
 | Friedrich corto es la referencia principal | AIRE-030, `main-reference.mjs` | Integrado, [#77](https://github.com/juancg147-arch/Aire/pull/77) | Ninguna propuesta lo sustituye sola por otra versión |
 
 ### Pasos sin reglas nuevas, en orden
-1. Añadir a `exerciseFacts` el contenido registrado, conservando `complete` como está. Espera a que #76 se integre corregido: el tiempo total no demuestra el contenido (AI-04).
-2. Añadir la procedencia de cada dato, sin completar huecos: AIRE-035, en revisión en [#84](https://github.com/juancg147-arch/Aire/pull/84). Varios tempos no son un tempo ausente (AI-06) y el tiempo de ejecución del reloj no son segundos de sonido (AI-03).
+1. Añadir a `exerciseFacts` el contenido registrado, conservando `complete` como está. `coverage.mjs` ya está integrado (#76); el tiempo total no demuestra el contenido (AI-04). Falta autorizar su uso fuera del resumen de sesión (#98).
+2. Añadir la procedencia de cada dato, sin completar huecos: hecho e integrado en AIRE-035, [#84](https://github.com/juancg147-arch/Aire/pull/84). Varios tempos no son un tempo ausente (AI-06) y el tiempo de ejecución del reloj no son segundos de sonido (AI-03).
 3. Hechos por técnica y semana con el mismo formato, a partir de `evolution.mjs` y `week-comparison.mjs`. Especificación en [#98](https://github.com/juancg147-arch/Aire/issues/98), pendiente de autorizar. `week-basis.mjs` no sirve como fuente: solo detecta cambios al preparar una semana y no mira tempo satisfactorio, registro, desglose del reloj ni contenido.
 4. Pasar las reglas actuales a fichas con pruebas de que el resultado no cambia.
 
