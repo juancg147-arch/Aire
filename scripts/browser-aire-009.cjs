@@ -32,7 +32,7 @@ async function journey(browser,[name,device]){
   await button('Completar ejercicio').click();await p.waitForTimeout(400)
   await button('Opciones para cerrar la sesión').click();await button('Finalizar como incompleta').click();await p.waitForTimeout(600)
   // Evolución y Biblioteca.
-  await p.getByText('1 de 3 ejercicios completados').waitFor();await look('Evolución')
+  await p.getByText('1 de 3 ejercicios terminados').waitFor();await p.getByText(/^Contenido previsto ·/).first().waitFor();await look('Evolución')
   await tab('Biblioteca');await button(/^Ejemplo/).click();await p.getByText('Mi edición y documento').click();await p.getByLabel(/^Edición/).fill('Otra edición ficticia')
   await button('Guardar ficha del método').click();await p.getByText('Páginas por revisar').waitFor();await look('Biblioteca')
   // Exportar, borrar, restaurar y recargar.
