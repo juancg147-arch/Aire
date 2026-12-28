@@ -5,6 +5,11 @@ Síntesis operativa de los cuestionarios 01–10. Mantener los documentos origin
 ## Identidad y prioridades
 Aire es para Juan, trompetista. Debe ayudar a estudiar, organizar una agenda, periodizar y registrar el progreso. Referencia conceptual Hevy para organización y progresión de rutinas. Estética propia ligera, inspirada en la claridad de Apple. Usar sus preferencias, no diseñar un producto comercial ni una comunidad de usuarios. Conservar las secciones existentes. Sin introducciones obligatorias ni explicaciones de venta. Prioridades: fiabilidad, integración transversal, simplicidad, mejoras pedagógicas y luego herramientas adicionales.
 
+## Alcance actual
+Decisión de Juan, diciembre de 2026. Por ahora Aire se centra exclusivamente en el entrenamiento técnico. Las obras y el repertorio se trabajan con su profesor. La transferencia se plantea entre ejercicios técnicos. Clases, ensayos y conciertos siguen en la agenda solo como contexto.
+
+Las sesiones tienen duración variable. Unos 90 minutos son habituales, pero no constituyen un objetivo, un límite ni una obligación.
+
 ## Criterios acordados por área
 
 | Cuestionario | Requisitos que debe respetar cualquier cambio |
