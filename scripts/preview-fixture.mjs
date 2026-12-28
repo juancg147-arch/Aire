@@ -2,6 +2,7 @@
 import {reviewFixture} from './b743-fixture.mjs'
 import {addDays,weekDays,addScheduledPlan} from '../app/agenda.mjs'
 import {begin} from '../app/engine.mjs'
+import {setCatalogPref} from '../app/catalogue.mjs'
 import {setPractice} from '../app/practice-mode.mjs'
 const FIXED='2026-12-27'
 const between=(a,b)=>Math.round((Date.parse(b+'T12:00Z')-Date.parse(a+'T12:00Z'))/864e5)
@@ -28,5 +29,8 @@ export function previewFixture(now){
  done(4,'Ejemplo · Sin instrumento',[setPractice(base({min:5}),'sing'),setPractice(base({min:5}),'finger'),high()],[
   {rating:4,sets:[]},{rating:4,sets:[]},{rating:4,effort:4,regReached:'Do6',regControlled:'Si♭5',regArticulated:'La5',regDynamic:'Sol5',regFunctional:'Sol5',strategy:'Más pausa entre intentos',sets:[]}])
  make('Prueba de hoy',[setPractice(base({min:3}),'sing'),base({aim:'Ataque limpio a volumen suave'}),high()],now)
+ // Documento inexistente: comprueba también que un enlace caído no impide estudiar.
+ setCatalogPref(d,'method','custom:ejemplo',{edition:'Edición ficticia',documentName:'Documento ficticio',url:'https://example.com/ficticio.pdf'})
+ for(const id of ['prueba-articulacion','prueba-agudo'])setCatalogPref(d,'exercise',id,{page:12,ref:id==='prueba-agudo'?'Ejercicio 2, línea 5':'Ejercicio 1, línea 2'})
  return d
 }
