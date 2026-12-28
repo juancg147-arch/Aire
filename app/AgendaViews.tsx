@@ -88,10 +88,6 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  return <section className={'appointmentB2 '+(hero?'heroAppointmentB2':'')}><div className="row appointmentTopB2"><span className="appointmentTimeB2"><Clock3 size={15}/>{actual?'Registro':o?.time||'Sin hora'}</span><State state={state}/></div>{mark&&<small className="syncMark42">{mark}</small>}
  <h2>{session?.title||p.title}</h2><small>{source?planLabel(d,source.p,source.c):session?.cid?'Ciclo archivado':'Sin ciclo'}{o&&session&&session.date!==o.date?' · '+(actual?'Programada '+dateText(o.date,{day:'numeric',month:'short'}):(session.done?'Realizada ':'Iniciada ')+dateText(session.date,{day:'numeric',month:'short'})):''}</small>
  {closed&&session?<p className="appointmentMetaB2">{session.results.filter(r=>r.done).length}/{many(session.items.length,'ejercicio')} · {hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</p>:<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{many(body.groups.length,'tanda')} · {many(body.items.length,'ejercicio')}</span></div>}
- {hero&&!closed&&body.items.length>0&&<div className="now717">
- <small>{session?(session.timer?.pos%2?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa'):'Primer ejercicio'} · {1+(session?.focus||0)} de {body.items.length}</small>
- <Identity b={body.items[session?.focus||0]||body.items[0]} r={session?.results?.[session.focus]}/>
- </div>}
  {directStart?<div className="direct717">
  <button className="dark wide" onClick={()=>startNow(pid)}><Play size={17}/>Empezar ahora</button>
  <button className="soft" onClick={()=>start(pid)}>Preparar</button>
@@ -100,10 +96,14 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  <button className="dark" onClick={()=>resumeNow(session.sessionId)}><Play size={17}/>{session.timer.pos%2?'Reanudar descanso':'Reanudar reloj'}</button>
  <button onClick={()=>start(pid)}>Abrir en pausa</button></div>:
  <button className="dark wide" onClick={()=>start(pid)}><Play size={17}/>{session?.results.every(r=>r.done)?'Revisar cierre':'Continuar estudio'}</button>)}
+ {hero&&!closed&&body.items.length>0&&<div className="now717">
+ <small>{session?(session.timer?.pos%2?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa'):'Primer ejercicio'} · {1+(session?.focus||0)} de {body.items.length}</small>
+ <Identity b={body.items[session?.focus||0]||body.items[0]} r={session?.results?.[session.focus]}/>
+ </div>}
  {hero&&!closed&&body.groups.length>1&&<div className="tandaPreviewB2">{body.groups.map((g,i)=><div key={i}><span>{sectionName(body,i)}</span><b>{minutes({items:body.items.filter(x=>x.group===i)})} min</b></div>)}</div>}
  {!closed&&!!body.items.length&&<SessionOutline body={body}/>}
- <div className="appointmentActionsB2">{((open&&!directStart)||(!hero&&!resume&&state==='active'))&&<button className="dark" disabled={!readyToPlay} onClick={()=>start(pid)}><Play size={16}/>{state==='active'?'Continuar estudio':'Preparar estudio'}</button>}
- {closed&&session?<button className="soft" onClick={()=>history(session)}>Ver registro<ChevronRight size={16}/></button>:source&&!(hero&&directStart)&&<button onClick={()=>openPlan(pid)}>{readyToPlay?'Ver sesión':'Completar sesión'}<ChevronRight size={16}/></button>}
+ <div className="appointmentActionsB2">{((open&&!directStart&&(readyToPlay||!source))||(!hero&&!resume&&state==='active'))&&<button className="dark" disabled={!readyToPlay} onClick={()=>start(pid)}><Play size={16}/>{state==='active'?'Continuar estudio':'Preparar estudio'}</button>}
+ {closed&&session?<button className="soft" onClick={()=>history(session)}>Ver registro<ChevronRight size={16}/></button>:source&&!(hero&&directStart)&&<button className={readyToPlay?undefined:'dark'} onClick={()=>openPlan(pid)}>{readyToPlay?'Ver sesión':'Completar sesión'}<ChevronRight size={16}/></button>}
  {o&&!session&&scheduleEdit&&<button className="flat" onClick={()=>scheduleEdit(p)} aria-label={'Reprogramar '+p.title}><CalendarDays size={18}/></button>}</div>
  {hero&&closed&&<ReviewNextWeek d={d} session={session} update={update} planDay={planDay}/>}
  </section>
