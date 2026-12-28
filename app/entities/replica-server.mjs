@@ -1,5 +1,5 @@
 // Read-only, revision-pinned export. No new schema or implicit migration.
-import {all,sql,reject,content,readRow,metaColumns} from './d1.mjs'
+import {all,sql,reject,content,readRows,metaColumns} from './d1.mjs'
 import {canonicalJSON,sha256,byteLength} from './canonical.mjs'
 import {entityKindOK} from './codec.mjs'
 const LIMIT=20, BUDGET=512*1024
@@ -34,13 +34,11 @@ export async function replicaPage(db,uid,rev,base=null,cursor=null){
  if(cursor&&(!entityKindOK(cursor.kind)||typeof cursor.key!=='string'||byteLength(cursor.key)>8192||cursor.scope!==j.scope))reject(409,'Cursor de otra réplica')
  const {where,args}=predicate(uid,j,rev,base,cursor)
  const ms=await all(sql(db,'SELECT '+metaColumns+',removed FROM aire_versions v WHERE '+where+' ORDER BY kind,k LIMIT ?',...args,LIMIT+1))
- const rows=[];let budget=0
- for(const m of ms.slice(0,LIMIT)){
-  // Large entities are retrieved individually using the same immutable rev.
-  let row=null
-  if(!m.removed&&m.size+budget<=BUDGET){row=await readRow(db,uid,m);budget+=byteLength(canonicalJSON(row))}
-  rows.push({kind:m.kind,key:m.key,digest:m.digest,removed:!!m.removed,row})
- }
+ let budget=0
+ // Large entities are retrieved individually using the same immutable rev.
+ const page=ms.slice(0,LIMIT),inline=page.filter(m=>!m.removed&&m.size+budget<=BUDGET&&(budget+=m.size,true))
+ const found=await readRows(db,uid,inline),full=new Map(inline.map((m,i)=>[m,found[i]]))
+ const rows=page.map(m=>({kind:m.kind,key:m.key,digest:m.digest,removed:!!m.removed,row:full.get(m)??null}))
  const last=rows.at(-1)
  return {uid,generation:j.generation,rev,base,scope:j.scope,rows,next:ms.length>LIMIT?{scope:j.scope,kind:last.kind,key:last.key}:null}
 }

@@ -132,7 +132,7 @@ jobs:
   resumen:
     name: Resumen en el PR
     needs: [comprobar, pantallas]
-    if: always() && github.event_name == 'pull_request' && needs.comprobar.result != 'cancelled'
+    if: always() && github.event_name == 'pull_request' && needs.comprobar.result != 'cancelled' && needs.pantallas.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # Único trabajo que escribe: un comentario que se actualiza. No ejecuta código del PR.

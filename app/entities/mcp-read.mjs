@@ -1,6 +1,6 @@
 // Server-only bounded reads over the same D1 entities that back Aire.
 // No monolithic diary reconstruction or access to the frozen v1 copy.
-import {all,sql,getMeta,readRow,assertHead,reject,metaColumns} from './d1.mjs'
+import {all,sql,getMeta,readRows,assertHead,reject,metaColumns} from './d1.mjs'
 import {canonicalJSON,sha256,byteLength,parseStrictJSON} from './canonical.mjs'
 import {idKey,entityRef,keyType} from './codec.mjs'
 import {validDay,addDays,createAgendaProjection} from '../agenda.mjs'
@@ -24,22 +24,27 @@ function checkRevision(h,a){
  if(a.revision!==undefined&&a.revision!==h.rev||a.generacion!==undefined&&a.generacion!==h.generation)reject(409,'La revisión cambió. Vuelve a consultar.')
 }
 export function scopedReader(db,uid,h){
- const cache=new Map();let total=0
+ const cache=new Map(),absent=new Set();let total=0
  const meta=(kind,key)=>getMeta(db,uid,h,kind,key)
- async function read(m){
-  if(!m)return null
-  const ref=entityRef(m.kind,m.key)
-  if(cache.has(ref))return cache.get(ref)
-  if(cache.size>=MAX_RECORDS||total+m.size>MAX_BYTES)reject(413,'Consulta demasiado amplia. Reduce el periodo o el límite de registros.')
-  total+=m.size
-  const r=await readRow(db,uid,m);cache.set(ref,r);return r
+ // Una lectura por grupo de registros: el plan gratuito limita las consultas por petición.
+ async function many(ms){
+  const fresh=[...new Map(ms.map(m=>[entityRef(m.kind,m.key),m])).entries()].filter(([ref])=>!cache.has(ref))
+  for(const [,m] of fresh)total+=m.size
+  if(cache.size+fresh.length>MAX_RECORDS||total>MAX_BYTES)reject(413,'Consulta demasiado amplia. Reduce el periodo o el límite de registros.')
+  const rows=await readRows(db,uid,fresh.map(([,m])=>m));fresh.forEach(([ref],i)=>cache.set(ref,rows[i]))
+  return ms.map(m=>cache.get(entityRef(m.kind,m.key)))
  }
- async function one(kind,key){return read(await meta(kind,key))}
+ const read=async m=>m?(await many([m]))[0]:null
+ async function load(kind,keys){
+  const want=[...new Set(keys)].filter(k=>{const ref=entityRef(kind,k);return !cache.has(ref)&&!absent.has(ref)});if(!want.length)return
+  const ms=await all(sql(db,'SELECT '+metaColumns+' FROM aire_current WHERE uid=? AND gen=? AND kind=? AND k IN (SELECT value FROM json_each(?))',uid,h.generation,kind,JSON.stringify(want)))
+  await many(ms);const found=new Set(ms.map(m=>m.key));for(const k of want)if(!found.has(k))absent.add(entityRef(kind,k))
+ }
+ async function one(kind,key){await load(kind,[key]);return cache.get(entityRef(kind,key))??null}
  // pred/order are exclusively fixed server literals, never user SQL.
  async function metas(kind,pred='',args=[],order='parent,rank,k',limit=51){
   return all(sql(db,'SELECT '+metaColumns+' FROM aire_current WHERE uid=? AND gen=? AND kind=?'+pred+' ORDER BY '+order+' LIMIT ?',uid,h.generation,kind,...args,limit))
  }
- async function many(ms){const rows=[];for(const m of ms)rows.push(await read(m));return rows}
  async function limited(kind,pred,args,order,limit=60){
   const ms=await metas(kind,pred,args,order,limit+1)
   if(ms.length>limit)reject(413,'Demasiados registros. Acota el periodo o usa consultar_registros.')
@@ -51,7 +56,7 @@ export function scopedReader(db,uid,h){
   if(byteLength(canonicalJSON(out))>MAX_BYTES)reject(413,'Respuesta demasiado amplia. Acota la consulta.')
   return out
  }
- return {meta,read,one,metas,many,limited,finish}
+ return {meta,read,one,load,metas,many,limited,finish}
 }
 const linked=(target,alias='aire_current')=>'EXISTS (SELECT 1 FROM aire_refs r WHERE r.uid='+alias+'.uid AND r.gen='+alias+'.gen AND r.kind='+alias+'.kind AND r.k='+alias+'.k AND r.target=? AND r.dest=?)'
 const unscheduled=' AND NOT EXISTS (SELECT 1 FROM aire_refs r WHERE r.uid=aire_current.uid AND r.gen=aire_current.gen AND r.target=\'plan\' AND r.dest=aire_current.k AND r.kind IN (\'occurrence\',\'session\'))'
@@ -103,11 +108,16 @@ export async function agendaV2(db,uid,h,a){
   const p=await r.one('plan',key);if(!p)reject(503,'Plan enlazado no disponible')
   pm.set(key,p);await addCycle(p.parent)
  }
- for(const o of occurrences){
-  await addPlan(idKey(o.payload.pid))
-  const links=await r.limited('session',' AND '+linked('occurrence'),['occurrence',o.key],byRank,2)
+ if(occurrences.length){
+  const links=await r.limited('session',' AND EXISTS (SELECT 1 FROM aire_refs r WHERE r.uid=aire_current.uid AND r.gen=aire_current.gen AND r.kind=aire_current.kind AND r.k=aire_current.k AND r.target=? AND r.dest IN (SELECT value FROM json_each(?)))',['occurrence',JSON.stringify(occurrences.map(o=>o.key))],byRank,2*occurrences.length)
   for(const s of links)sm.set(s.key,s)
  }
+ const held=[...sm.values()].map(s=>s.payload),keys=(xs,f)=>xs.filter(x=>x[f]).map(x=>idKey(x[f]))
+ await r.load('occurrence',keys(held,'oid'))
+ const plans=[...keys(occurrences.map(o=>o.payload),'pid'),...keys(held,'pid')];await r.load('plan',plans)
+ const parents=[];for(const k of plans)parents.push((await r.one('plan',k))?.parent)
+ await r.load('cycle',[...parents.filter(Boolean),...keys(held,'cid')])
+ for(const o of occurrences)await addPlan(idKey(o.payload.pid))
  for(const s of [...sm.values()]){
   if(s.payload.cid)await addCycle(idKey(s.payload.cid))
   if(s.payload.oid&&!om.has(idKey(s.payload.oid))){

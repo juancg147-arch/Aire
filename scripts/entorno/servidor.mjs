@@ -4,7 +4,8 @@ import app from './server/index.js'
 import {opens,session,remaining,DAYS} from './acceso.mjs'
 import {gate} from './entrada.mjs'
 import {DIARY_LIMIT,currentDiary} from '../../app/persistence.mjs'
-const UID='persona-ficticia',TEST='medicion-ficticia'
+import {beginSteps,putStep,finishSteps,goBack} from '../../app/entities/migration-steps.mjs'
+const UID='persona-ficticia',TEST='medicion-ficticia',TRIAL='ensayo-ficticio'
 const plain=(text,status)=>new Response(text,{status,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}})
 const go=headers=>new Response(null,{status:303,headers:{Location:'/','Cache-Control':'no-store',...headers}})
 const local=(url,env)=>env.AIRE_LOCAL==='1'&&['127.0.0.1','localhost'].includes(url.hostname)
@@ -16,6 +17,17 @@ async function restart(request,env){
  if(!log||!currentDiary(log))return plain('Ejemplos no válidos.',400)
  await env.DB.prepare('INSERT INTO diaries(uid,body,rev) VALUES(?,?,1) ON CONFLICT(uid) DO UPDATE SET body=excluded.body,rev=diaries.rev+1,operation_id=NULL,operation_hash=NULL').bind(UID,JSON.stringify(log)).run()
  return Response.json({ok:true})
+}
+// Ensayo de la ampliación, siempre con su propia persona ficticia.
+const TABLES=['aire_proposal_decisions','aire_proposals','aire_refs','aire_current','aire_versions','aire_commits','aire_chunks','aire_payloads','aire_generations','diary_operations','diary_recovery','diary_revisions']
+const STEPS={empezar:beginSteps,guardar:putStep,activar:finishSteps,volver:goBack,
+ borrar:async(db,u)=>{await db.batch(['aire_heads','diaries',...TABLES].map(t=>db.prepare('DELETE FROM '+t+' WHERE uid=?').bind(u)));return {ok:true}}}
+async function trial(request,env){
+ let data;try{const raw=await request.text();data=raw.length<2e6?JSON.parse(raw):null}catch{}
+ const run=typeof data?.paso==='string'&&Object.hasOwn(STEPS,data.paso)?STEPS[data.paso]:null
+ if(!run||!data.datos||typeof data.datos!=='object')return Response.json({message:'Paso no válido.'},{status:400})
+ try{return Response.json(await run(env.DB,TRIAL,data.datos),{headers:{'Cache-Control':'no-store'}})}
+ catch(e){const known=[400,404,409,413,422].includes(e.status);return Response.json({message:known?e.message:'No se pudo completar el paso.'},{status:known?e.status:503})}
 }
 const page=request=>(request.method==='GET'||request.method==='HEAD')&&(request.headers.get('Accept')||'').includes('text/html')
 async function enter(request,url,env){
@@ -52,6 +64,11 @@ async function inside(request,url,env,ctx){
    if(request.method!=='POST'||request.headers.get('x-aire')!=='1')return plain('Petición no válida',405)
    await env.DB.batch(['diaries','diary_recovery','diary_revisions','diary_operations'].map(t=>env.DB.prepare('DELETE FROM '+t+' WHERE uid=?').bind(TEST)));return Response.json({ok:true})
   }
+  if(url.pathname==='/prueba/ampliar'){
+   if(request.method!=='POST'||request.headers.get('x-aire')!=='1'||request.headers.get('x-aire-ensayo')!=='1')return plain('Petición no válida',405)
+   return trial(request,env)
+  }
+  if(url.pathname==='/ensayo'&&page(request))return env.ASSETS.fetch(new Request(new URL('/ensayo/index.html',url),{method:request.method}))
   // El inicio es igual para todas las peticiones: se prepara al desplegar en lugar de generarlo cada vez.
   if(url.pathname==='/'&&page(request)&&!url.search){
    const home=await env.ASSETS.fetch(new Request(new URL('/prueba/inicio.html',url),{method:request.method}))
@@ -62,9 +79,9 @@ async function inside(request,url,env,ctx){
    if(file.status!==404)return file
   }
   // Cualquier identidad que llegue de fuera se descarta.
-  const measuring=url.pathname==='/api/log'&&request.headers.get('x-aire-medida')==='1',headers=new Headers(request.headers)
+  const measuring=url.pathname==='/api/log'&&request.headers.get('x-aire-medida')==='1',trying=/^\/api\/(log|v2\/diary)$/.test(url.pathname)&&request.headers.get('x-aire-ensayo')==='1',headers=new Headers(request.headers)
   for(const name of [...headers.keys()])if(name.startsWith('oai-')||name.startsWith('cf-access-')||name==='cookie')headers.delete(name)
-  headers.set('oai-authenticated-user-id',measuring?TEST:UID);headers.set('oai-authenticated-user-email','persona@example.com')
+  headers.set('oai-authenticated-user-id',measuring?TEST:trying?TRIAL:UID);headers.set('oai-authenticated-user-email','persona@example.com')
   return app.fetch(new Request(request,{headers}),env,ctx)
 }
 export default {

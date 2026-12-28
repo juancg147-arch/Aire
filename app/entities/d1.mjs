@@ -28,12 +28,30 @@ export async function content(db,u,digest){
  }
  return decodePayload({format:CANONICAL_FORMAT,digest,byteCount:m.bytes,chunkCount:m.parts,chunkBytes:CHUNK_BYTES,chunks})
 }
-export async function readRow(db,u,m){
- const {kind,key,parent,rank,digest,payloadDigest}=m,payload=await content(db,u,payloadDigest)
+const READ_BYTES=512*1024
+export const readRow=async(db,u,m)=>checkRow(m,await content(db,u,m.payloadDigest))
+async function checkRow(m,payload){
+ const {kind,key,parent,rank,digest,payloadDigest}=m
  const row={kind,key,parent:parent||null,rank,digest,payloadDigest,payload}
  await verifyEntity(row)
  if(byteLength(canonicalJSON(payload))!==m.size||dateOf(row)!==m.day)reject(503,'Índice inconsistente')
  return row
+}
+// El plan gratuito de Cloudflare limita las consultas por petición: los registros pequeños se leen juntos.
+export async function readRows(db,u,ms){
+ const small=ms.filter(m=>m.size<=CHUNK_BYTES),bodies=new Map(),rows=[]
+ for(let i=0;i<small.length;){
+  const digests=new Set();let size=0
+  for(;i<small.length&&digests.size<100&&(!size||size+small[i].size<=READ_BYTES);i++){digests.add(small[i].payloadDigest);size+=small[i].size}
+  for(const r of await all(sql(db,`SELECT p.digest,p.bytes,c.data FROM aire_payloads p JOIN aire_chunks c ON c.uid=p.uid AND c.digest=p.digest AND c.seq=0
+   WHERE p.uid=? AND p.parts=1 AND p.digest IN (SELECT value FROM json_each(?))`,u,JSON.stringify([...digests]))))bodies.set(r.digest,r)
+ }
+ for(const m of ms){
+  if(m.size>CHUNK_BYTES){rows.push(await readRow(db,u,m));continue}
+  const b=bodies.get(m.payloadDigest);if(!b)reject(503,'Contenido incompleto')
+  rows.push(await checkRow(m,await decodePayload({format:CANONICAL_FORMAT,digest:b.digest,byteCount:b.bytes,chunkCount:1,chunkBytes:CHUNK_BYTES,chunks:[{seq:0,data:new Uint8Array(b.data)}]})))
+ }
+ return rows
 }
 export function dateOf(row){return typeof row.payload.date==='string'&&validDay(row.payload.date)?row.payload.date:null}
 export async function payloadStatements(db,u,payload,expected){
@@ -44,18 +62,38 @@ export async function payloadStatements(db,u,payload,expected){
  return {writes,digest:p.digest,size:p.byteCount}
 }
 export const fullColumns='uid,gen,kind,k,parent,rank,day,digest,body,size,rev'
-export async function writeRow(db,u,g,rev,row,remove=false){
- if(!validKey(row.key)||!validKey(row.parent??''))reject(413,'Clave demasiado grande')
- const {writes,size}=remove?{writes:[],size:0}:await payloadStatements(db,u,row.payload,row.payloadDigest)
- const args=[u,g,row.kind,row.key,row.parent??'',row.rank,dateOf(row),row.digest,row.payloadDigest,size,rev]
- writes.push(sql(db,'INSERT INTO aire_versions('+fullColumns+',removed) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',...args,remove?1:0))
- if(!remove){
-  writes.push(sql(db,'INSERT INTO aire_current('+fullColumns+') VALUES(?,?,?,?,?,?,?,?,?,?,?)',...args))
-  const refs=relationsOf(row)
-  if(refs.some(x=>!validKey(x.key)))reject(413,'Referencia demasiado larga')
-  if(refs.length)writes.push(sql(db,`INSERT INTO aire_refs(uid,gen,kind,k,target,dest,role)
-   SELECT ?,?,?,?,json_extract(value,'$.kind'),json_extract(value,'$.key'),json_extract(value,'$.role') FROM json_each(?)`,u,g,row.kind,row.key,JSON.stringify(refs)))
+const PAIRS="(SELECT json_extract(value,'$[0]'),json_extract(value,'$[1]') FROM json_each(?))"
+const columns=n=>Array.from({length:n},(_,i)=>`json_extract(value,'$[${i}]')`).join(',')
+// Una sentencia por tabla, sea cual sea el número de registros. Los bloques binarios van aparte:
+// D1 admite 100 valores por sentencia.
+export async function writeRows(db,u,g,rev,items){
+ const chunks=[],payloads=[],versions=[],current=[],links=[]
+ for(const {row,remove=false} of items){
+  if(!validKey(row.key)||!validKey(row.parent??''))reject(413,'Clave demasiado grande')
+  let size=0
+  if(!remove){
+   const p=await encodePayload(row.payload)
+   if(row.payloadDigest&&row.payloadDigest!==p.digest)reject(422,'Huella no válida')
+   size=p.byteCount;payloads.push([p.digest,p.byteCount,p.chunkCount])
+   for(const c of p.chunks)chunks.push([u,p.digest,c.seq,c.data.buffer])
+  }
+  const x=[row.kind,row.key,row.parent??'',row.rank,dateOf(row),row.digest,row.payloadDigest,size]
+  versions.push([...x,remove?1:0])
+  if(remove)continue
+  current.push(x)
+  for(const r of relationsOf(row)){if(!validKey(r.key))reject(413,'Referencia demasiado larga');links.push([row.kind,row.key,r.kind,r.key,r.role])}
  }
+ const writes=[]
+ for(let i=0;i<chunks.length;){
+  const page=[];let size=0
+  for(;i<chunks.length&&page.length<25&&(!size||size+chunks[i][3].byteLength<=READ_BYTES);i++){page.push(chunks[i]);size+=chunks[i][3].byteLength}
+  writes.push(sql(db,'INSERT INTO aire_chunks(uid,digest,seq,data) VALUES'+page.map(()=>'(?,?,?,?)').join(',')+' ON CONFLICT(uid,digest,seq) DO UPDATE SET data=NULL WHERE data<>excluded.data',...page.flat()))
+ }
+ if(payloads.length)writes.push(sql(db,`INSERT INTO aire_payloads(uid,digest,bytes,parts) SELECT ?,${columns(3)} FROM json_each(?) WHERE true
+  ON CONFLICT(uid,digest) DO UPDATE SET bytes=NULL WHERE bytes<>excluded.bytes OR parts<>excluded.parts`,u,JSON.stringify(payloads)))
+ writes.push(sql(db,`INSERT INTO aire_versions(uid,gen,rev,kind,k,parent,rank,day,digest,body,size,removed) SELECT ?,?,?,${columns(9)} FROM json_each(?)`,u,g,rev,JSON.stringify(versions)))
+ if(current.length)writes.push(sql(db,`INSERT INTO aire_current(uid,gen,rev,kind,k,parent,rank,day,digest,body,size) SELECT ?,?,?,${columns(8)} FROM json_each(?)`,u,g,rev,JSON.stringify(current)))
+ if(links.length)writes.push(sql(db,`INSERT INTO aire_refs(uid,gen,kind,k,target,dest,role) SELECT ?,?,${columns(5)} FROM json_each(?)`,u,g,JSON.stringify(links)))
  return writes
 }
 export async function queryWindow(db,u,h,options={}){
@@ -107,25 +145,31 @@ export async function receipt(db,u,op,digest){
 async function dependencySet(db,u,h,c){
  const g=h.generation,rows=new Map(),old=new Map(),plans=new Set(),cycles=new Set(),macros=new Set(),mesos=new Set()
  let bytes=0
- const load=async m=>{
-  if(!m)return
-  const k=ref(m)
-  if(rows.has(k))return rows.get(k)
-  bytes+=m.size
-  if(rows.size>=128||bytes>4*1024*1024)reject(413,'Se requiere preparación por lotes')
-  const r=await readRow(db,u,m);rows.set(k,r);return r
+ const seen=new Set()
+ const load=async ms=>{
+  const fresh=ms.filter(m=>m&&!rows.has(ref(m)))
+  for(const m of fresh)bytes+=m.size
+  if(rows.size+fresh.length>128||bytes>4*1024*1024)reject(413,'Se requiere preparación por lotes')
+  for(const r of await readRows(db,u,fresh))rows.set(ref(r),r)
  }
- const one=async(kind,key)=>load(await getMeta(db,u,h,kind,key))
- const select=async(pred,...args)=>{
-  const ms=await all(sql(db,'SELECT '+metaColumns+' FROM aire_current WHERE uid=? AND gen=? AND '+pred+' LIMIT 129',u,g,...args))
-  for(const m of ms)await load(m)
+ const select=async(pred,...args)=>load(await all(sql(db,'SELECT '+metaColumns+' FROM aire_current WHERE uid=? AND gen=? AND '+pred+' LIMIT 129',u,g,...args)))
+ const many=async pairs=>{
+  const missing=pairs.filter(([kind,key])=>{const k=entityRef(kind,key);if(seen.has(k))return false;seen.add(k);return !rows.has(k)})
+  if(missing.length)await select('(kind,k) IN '+PAIRS,JSON.stringify(missing))
+  return pairs.map(([kind,key])=>rows.get(entityRef(kind,key))??null)
  }
+ const one=async(kind,key)=>(await many([[kind,key]]))[0]
+ const valid=c.changes.map(change=>change.row||change).filter(x=>validKey(x.key))
+ await many([['root','$root'],...valid.map(x=>[x.kind,x.key])])
  const root=await one('root','$root')
  if(!root)reject(503,'Falta la raíz')
  await select("kind='referencePlan'")
- const basic=async kind=>load(await sql(db,'SELECT '+metaColumns+' FROM aire_current WHERE uid=? AND gen=? AND kind=? ORDER BY parent,rank LIMIT 1',u,g,kind).first())
+ const basic=async kind=>{const m=await sql(db,'SELECT '+metaColumns+' FROM aire_current WHERE uid=? AND gen=? AND kind=? ORDER BY parent,rank LIMIT 1',u,g,kind).first();await load([m]);return m}
  const first=await basic('cycle');cycles.add(first.key)
  const firstMeso=await basic('meso');mesos.add(firstMeso.key)
+ // Quién ocupa ya el lugar de cada registro que llega.
+ const places=c.changes.filter(x=>x.op==='put').map(({row:r})=>[r.kind,r.parent??'',r.rank])
+ if(places.length)await select(`(kind,parent,rank) IN (SELECT ${columns(3)} FROM json_each(?))`,JSON.stringify(places))
  // Dates, plans, session links and ranks are checked across the whole projection.
  const touched=new Set()
  function trace(r){
@@ -164,7 +208,6 @@ async function dependencySet(db,u,h,c){
       return canonicalJSON(a)}
     if(fixed(r.payload)!==fixed(root.payload))reject(422,'Cambio estructural de raíz')
    }
-   await select('kind=? AND parent=? AND rank=?',r.kind,r.parent??'',r.rank)
    trace(r)
   }
   trace(existing)
@@ -172,24 +215,20 @@ async function dependencySet(db,u,h,c){
  if(c.changes.some(x=>(x.row||x).kind==='session')){
   // The only unfinished session must be last. Include both the current
   // tail and its dependencies, including when a new order is requested.
-  const tail=await load(await sql(db,"SELECT "+metaColumns+" FROM aire_current WHERE uid=? AND gen=? AND kind='session' ORDER BY rank DESC LIMIT 1",u,g).first())
-  trace(tail)
+  const tail=await sql(db,"SELECT "+metaColumns+" FROM aire_current WHERE uid=? AND gen=? AND kind='session' ORDER BY rank DESC LIMIT 1",u,g).first()
+  if(tail){await load([tail]);trace(rows.get(ref(tail)))}
  }
  for(const r of rows.values())trace(r)
- for(const oid of touched)trace(await one('occurrence',oid))
- for(const pid of plans){
-  trace(await one('plan',pid))
-  await select("kind IN ('occurrence','session') AND (kind,k) IN (SELECT kind,k FROM aire_refs WHERE uid=? AND gen=? AND target='plan' AND dest=?)",u,g,pid)
- }
- for(const k of cycles){
-  const r=await one('cycle',k);if(!r)reject(422,'Microciclo inexistente')
-  if(r.payload.meso)mesos.add(idKey(r.payload.meso))
-  // Retain a plan that remains in each cycle after moves/deletions.
-  const candidates=await all(sql(db,"SELECT "+metaColumns+" FROM aire_current WHERE uid=? AND gen=? AND kind='plan' AND parent=? ORDER BY rank LIMIT 33",u,g,k))
-  for(const p of candidates){await load(p);if(!old.has(ref(p)))break}
- }
- for(const k of mesos){const r=await one('meso',k);if(r?.payload.macroId)macros.add(idKey(r.payload.macroId))}
- for(const k of macros)await one('macro',k)
+ for(const o of await many([...touched].map(k=>['occurrence',k])))trace(o)
+ for(const p of await many([...plans].map(k=>['plan',k])))trace(p)
+ if(plans.size)await select("kind IN ('occurrence','session') AND (kind,k) IN (SELECT kind,k FROM aire_refs WHERE uid=? AND gen=? AND target='plan' AND dest IN (SELECT value FROM json_each(?)))",u,g,JSON.stringify([...plans]))
+ for(const r of await many([...cycles].map(k=>['cycle',k]))){if(!r)reject(422,'Microciclo inexistente');if(r.payload.meso)mesos.add(idKey(r.payload.meso))}
+ // Retain a plan that remains in each cycle after moves/deletions.
+ const kept=new Set(),candidates=(await all(sql(db,`SELECT kind,key,parent,rank,day,digest,payloadDigest,size,rev FROM (SELECT ${metaColumns},row_number() OVER (PARTITION BY parent ORDER BY rank) AS n FROM aire_current WHERE uid=? AND gen=? AND kind='plan' AND parent IN (SELECT value FROM json_each(?))) WHERE n<=33 ORDER BY parent,n`,u,g,JSON.stringify([...cycles]))))
+  .filter(p=>{if(kept.has(p.parent))return false;if(!old.has(ref(p)))kept.add(p.parent);return true})
+ await load(candidates)
+ for(const r of await many([...mesos].map(k=>['meso',k])))if(r?.payload.macroId)macros.add(idKey(r.payload.macroId))
+ await many([...macros].map(k=>['macro',k]))
  for(const kind of ['methodPref','exercisePref']){
   const changes=c.changes.filter(x=>(x.row||x).kind===kind)
   if(!changes.length)continue
@@ -228,11 +267,11 @@ export async function executeD1(db,u,input,approval=null){
   // the batch rather than allowing a no-op CAS followed by detached writes.
   const writes=[sql(db,`INSERT INTO aire_commits(uid,gen,rev,op,digest,reason,created)
     VALUES(?,?,(SELECT rev+1 FROM aire_heads WHERE uid=? AND gen=? AND rev=?),?,?,'edit',unixepoch())`,u,g,u,g,h.rev,c.operationId,digest)]
-  for(const row of old.values()){
-   writes.push(sql(db,'DELETE FROM aire_refs WHERE uid=? AND gen=? AND kind=? AND k=?',u,g,row.kind,row.key))
-   writes.push(sql(db,'DELETE FROM aire_current WHERE uid=? AND gen=? AND kind=? AND k=?',u,g,row.kind,row.key))
+  if(old.size){
+   const keys=JSON.stringify([...old.values()].map(r=>[r.kind,r.key]))
+   for(const t of ['aire_refs','aire_current'])writes.push(sql(db,`DELETE FROM ${t} WHERE uid=? AND gen=? AND (kind,k) IN ${PAIRS}`,u,g,keys))
   }
-  for(const x of c.changes)writes.push(...await writeRow(db,u,g,rev,x.row||old.get(ref(x)),x.op==='delete'))
+  writes.push(...await writeRows(db,u,g,rev,c.changes.map(x=>({row:x.row||old.get(ref(x)),remove:x.op==='delete'}))))
   writes.push(sql(db,'UPDATE aire_heads SET rev=? WHERE uid=? AND gen=? AND rev=?',rev,u,g,h.rev))
   if(approval)writes.push(sql(db,`INSERT INTO aire_proposal_decisions(uid,id,decision,selection,digest,operation_id,command_digest,rev,created)
     VALUES(?,(SELECT id FROM aire_proposals WHERE uid=? AND id=? AND gen=? AND base_rev=? AND digest=?),'applied',?,?,?,?,?,unixepoch())`,

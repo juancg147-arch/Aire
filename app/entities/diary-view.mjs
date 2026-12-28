@@ -7,7 +7,7 @@ import {putChange,deleteChange,MAX_CHANGES} from './repository.mjs'
 import {recoverClock} from '../clock.mjs'
 import {collectAccountBackup} from './backup-client.mjs'
 const ref=x=>entityRef(x.kind,x.key)
-const bucket=x=>canonicalJSON([x.kind,x.parent])
+const bucket=x=>entityRef(x.kind,x.parent)
 const same=(a,b)=>canonicalJSON(a)===canonicalJSON(b)
 const fail=(code,message)=>{throw Object.assign(Error(message),{code})}
 const newId=()=>localKey(crypto.randomUUID())
@@ -36,6 +36,19 @@ function persisted(value){
   seen.delete(x);return result
  }
  return jsonClone(copy(value))
+}
+// ¿Sigue igual que la última copia comprobada? Un campo sin valor cuenta como ausente, igual que al guardar.
+function unchanged(live,saved){
+ if(live===null||typeof live!=='object')return live===saved&&!Object.is(live,-0)
+ if(saved===null||typeof saved!=='object'||Array.isArray(live)!==Array.isArray(saved))return false
+ if(Array.isArray(live)){
+  if(live.length!==saved.length||Object.keys(live).length!==live.length)return false
+  for(let i=0;i<live.length;i++)if(!unchanged(live[i],saved[i]))return false
+  return true
+ }
+ let n=0
+ for(const k of Object.keys(live)){if(live[k]===undefined)continue;if(!Object.hasOwn(saved,k)||!unchanged(live[k],saved[k]))return false;n++}
+ return n===Object.keys(saved).length
 }
 const anyId=(kind,value)=>{const id=presentId(kind,value);return id===null?null:idKey(id)}
 function grouped(rows){
@@ -86,7 +99,8 @@ function ranks(entries,previous){
 }
 export function createDiaryView(initial){
  let snapshot=initial.snapshot,version=initial.version
- const bindings=new WeakMap()
+ const bindings=new WeakMap(),known=new WeakMap()
+ let saved=new Map(snapshot.rows.map(r=>[ref(r),r.payload]))
  const first=initial.diary
  const buckets=grouped(snapshot.rows)
  // Exact initial projection order is already validated by reconstruct().
@@ -102,11 +116,13 @@ export function createDiaryView(initial){
    if(known&&id!==null&&known!==id)fail('IDENTITY','No se puede cambiar una identidad existente')
    const key=id??known??newId()
    if(!known)bindings.set(e.value,key)
-   const row={kind:e.kind,key,parent:e.parent,payload:persisted(e.payload)}
+   const row={kind:e.kind,key,parent:e.parent,payload:null},last=saved.get(ref(row))
+   row.payload=last&&unchanged(e.payload,last)?last:persisted(e.payload)
    if(seen.has(ref(row)))fail('IDENTITY','Identidades repetidas')
    seen.add(ref(row));rows.push(row);return key
   })
-  rows.push({kind:'root',key:'$root',parent:null,payload:persisted(root)})
+  const top=saved.get(ref({kind:'root',key:'$root'}))
+  rows.push({kind:'root',key:'$root',parent:null,payload:top&&unchanged(root,top)?top:persisted(root)})
   return rows
  }
  async function delta(captured){
@@ -114,8 +130,8 @@ export function createDiaryView(initial){
   const after=new Map(captured.map(r=>[ref(r),r]))
   // If an anonymous object was replaced rather than edited in place, we
   // cannot prove it is the same legacy record. Fail instead of deleting it.
-  const lostBuckets=new Set(snapshot.rows.filter(r=>keyType(r.key)!=='id'&&keyType(r.key)!=='root'&&!after.has(ref(r))).map(bucket))
-  for(const r of captured)if(keyType(r.key)==='local'&&!before.has(ref(r))&&lostBuckets.has(bucket(r)))fail('IDENTITY','Cambio ambiguo de un registro sin identidad; conserva la copia')
+  const lostBuckets=new Set(snapshot.rows.filter(r=>!after.has(ref(r))&&!['id','root'].includes(keyType(r.key))).map(bucket))
+  for(const r of captured)if(!before.has(ref(r))&&keyType(r.key)==='local'&&lostBuckets.has(bucket(r)))fail('IDENTITY','Cambio ambiguo de un registro sin identidad; conserva la copia')
   const current=[],changes=[]
   // Captured buckets are in UI order, unlike the stored index.
   const lists=new Map()
@@ -124,7 +140,7 @@ export function createDiaryView(initial){
    const assigned=entries[0].kind==='root'?[0]:ranks(entries,before)
    for(let i=0;i<entries.length;i++){
     const e=entries[i],old=before.get(ref(e)),rank=assigned[i]
-    if(old&&old.rank===rank&&old.parent===e.parent&&same(old.payload,e.payload)){current.push(old);continue}
+    if(old&&old.rank===rank&&old.parent===e.parent&&(old.payload===e.payload||same(old.payload,e.payload))){current.push(old);continue}
     const row=await makeEntity({...e,rank})
     current.push(row);changes.push(putChange(row,old))
    }
@@ -134,15 +150,15 @@ export function createDiaryView(initial){
   const next={...snapshot,rows:current}
   // Structural/domain validation for the transitional projection. No
   // re-hashing of unchanged rows; server checks every emitted command again.
-  assemble(next)
+  assemble(next,known)
   return {changes,next}
  }
- function advance(result,nextVersion){snapshot=result.next;version=nextVersion}
+ function advance(result,nextVersion){snapshot=result.next;version=nextVersion;saved=new Map(snapshot.rows.map(r=>[ref(r),r.payload]))}
  const stamp=()=>({version,snapshot})
  return {diary:first,capture,delta,advance,stamp}
 }
 const signatures=s=>s.rows.map(r=>[ref(r),r.digest]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)
-export function createDiaryRepository(replica,grant,{proposalTransport=null,backupTransport=null,backupRemote=null}={}){
+export function createDiaryRepository(replica,grant,{proposalTransport=null,backupTransport=null,backupRemote=null,auto=false}={}){
  let view=null,tail=Promise.resolve(),blocked=false,reviewable=false
  const serial=fn=>{const job=tail.then(fn);tail=job.catch(()=>{});return job}
  async function open(){
@@ -171,34 +187,48 @@ export function createDiaryRepository(replica,grant,{proposalTransport=null,back
  function commit(d){
   if(!view||blocked){reviewable=false;return Promise.reject(Object.assign(Error('Revisa los cambios pendientes antes de continuar'),{code:'BLOCKED'}))}
   let captured
+  const owner=view
   try{captured=view.capture(d)}catch(e){blocked=true;return Promise.reject(e)}
   return serial(async()=>{
    if(blocked)fail('BLOCKED','Los cambios anteriores necesitan revisión')
    try{
-    const previous=view.stamp(),result=await view.delta(captured)
+    const previous=view.stamp(),result=await owner.delta(captured)
+    // Mientras se guardaba llegó algo de otro dispositivo: se aplica solo lo que cambié, sobre lo nuevo.
+    if(owner!==view){
+     if(result.changes.length)await replica.enqueue(grant,result.changes,{expectedVersion:previous.version,merge:auto})
+     const s=await replica.snapshot(grant);view=createDiaryView(s)
+     return {status:s.pending?'pending':'confirmed',pending:s.pending,changed:result.changes.length,revision:s.head.rev,diary:view.diary}
+    }
     if(!result.changes.length){
      const s=await replica.state(grant)
      if(s.version!==previous.version)fail('STALE','La copia local cambió')
      return {status:s.pending?'pending':'confirmed',pending:s.pending,changed:0,revision:s.head.rev}
     }
-    const q=await replica.enqueue(grant,result.changes,{expectedVersion:previous.version})
+    const q=await replica.enqueue(grant,result.changes,{expectedVersion:previous.version,merge:auto})
     view.advance(result,q.localVersion)
     return {status:'pending',pending:q.localPending,changed:result.changes.length}
    }catch(e){blocked=true;throw e}
   })
  }
- async function sync(){
+ async function sync({studying=false}={}){
   return serial(async()=>{
    if(!view||blocked)fail('BLOCKED','Exporta o revisa los cambios sin guardar')
    let state=await replica.state(grant)
    if(state.version!==view.stamp().version){blocked=true;fail('STALE','El diario cambió en otra pestaña')}
+   let joined=0
    try{
     while(state.pending){
      const result=await replica.flushOne(grant)
+     if(studying&&['conflict','blocked'].includes(result.status)){
+      await replica.hold(grant);state=await replica.state(grant);view.advance({next:view.stamp().snapshot},state.version)
+      return {status:'waiting',pending:state.pending,revision:state.head.rev}
+     }
+     if(auto&&result.status==='conflict'&&joined<3&&await replica.rebase(grant)){joined++;state=await replica.state(grant);continue}
      if(result.status==='conflict'||result.status==='blocked'){blocked=true;reviewable=true;return {status:result.status,pending:state.pending}}
      state=await replica.state(grant)
     }
    }catch(e){
+    if(joined){view=createDiaryView(await replica.snapshot(grant));e.diary=view.diary;throw e}
     // Sending state may have changed without changing the effective view.
     const s=await replica.snapshot(grant)
     if(!same(signatures(s.snapshot),signatures(view.stamp().snapshot))){blocked=true;throw e}
@@ -207,6 +237,7 @@ export function createDiaryRepository(replica,grant,{proposalTransport=null,back
    }
    // Another tab may have appended a command during the flush.
    const s=await replica.snapshot(grant)
+   if(joined){view=createDiaryView(s);return {status:s.pending?'pending':'confirmed',pending:s.pending,revision:s.head.rev,diary:view.diary}}
    if(s.pending||!same(signatures(s.snapshot),signatures(view.stamp().snapshot))){blocked=true;fail('STALE','Hay cambios de otra pestaña; conserva la vista actual')}
    view.advance({next:s.snapshot},s.version)
    return {status:'confirmed',pending:0,revision:s.head.rev}
@@ -287,5 +318,5 @@ export function createDiaryRepository(replica,grant,{proposalTransport=null,back
   }),
   accountUid:grant.uid
  }:{}
- return {open,commit,sync,inspect,resolve,refresh,windows,evidence,checkAccess,...proposals,...backups}
+ return {auto,open,commit,sync,inspect,resolve,refresh,windows,evidence,checkAccess,...proposals,...backups}
 }

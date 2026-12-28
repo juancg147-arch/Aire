@@ -1,6 +1,6 @@
 // B6.3b.3 · Offline replica + durable outbox. UI activation is deliberately separate.
 import {canonicalJSON,jsonClone,sha256,digestOK,byteLength,CANONICAL_FORMAT} from './canonical.mjs'
-import {verifyEntity,entityKindOK,keyType,entityRef,validateLegacyMap,ENTITY_FORMAT,reconstruct} from './codec.mjs'
+import {makeEntity,verifyEntity,entityKindOK,keyType,entityRef,validateLegacyMap,ENTITY_FORMAT,reconstruct} from './codec.mjs'
 import {command,commandDigest,putChange} from './repository.mjs'
 import {canKeepLocal} from './conflict-policy.mjs'
 import {indexRow,normalizeWindow,selectWindow} from './local-query.mjs'
@@ -256,13 +256,34 @@ export function createOfflineReplica(storage,remote,{legacyReader=readLegacyAcco
    return {complete:true,head:s.head}
   })
  }
- async function enqueue(g,changes,{expectedVersion}={}){
+ // Reúne en un envío los guardados seguidos que aún no han salido: un estudio largo sin conexión no llena la cola.
+ async function join(g0,last,c){
+  if(last?.status!=='queued')return null
+  const changes=new Map(last.command.changes.map((x,i)=>[rid(x.row||x),{x,prior:last.prior[i]}]))
+  for(const x of c.changes){
+   const id=rid(x.row||x),old=changes.get(id)
+   // Cada corrección de una sesión terminada conserva su propio paso.
+   if(old?.prior?.kind==='session'&&old.prior.payload.done)return null
+   if(!old){changes.set(id,{x,prior:undefined});continue}
+   if(x.op==='delete'&&!old.prior||x.op==='put'&&x.row.digest===old.prior?.digest)changes.delete(id)
+   else changes.set(id,{prior:old.prior,x:x.op==='put'?putChange(x.row,old.prior):{...x,expected:old.prior.digest}})
+  }
+  if(!changes.size)return null
+  const prior=[]
+  for(const [,v] of changes)prior.push(v.prior===undefined?(v.x.expected===null?null:await get(g0,(v.x.row||v.x).kind,(v.x.row||v.x).key)):v.prior)
+  try{
+   const cmd=command({uid:c.uid,generation:c.generation,baseRev:last.command.baseRev,operationId:token(),changes:[...changes.values()].map(v=>v.x)})
+   return {seq:last.seq,command:cmd,digest:await commandDigest(cmd),prior}
+  }catch{return null}
+ }
+ async function enqueue(g,changes,{expectedVersion,merge=false}={}){
   const before=await state(g)
   if(expectedVersion!==undefined&&before.version!==expectedVersion)fail('STALE','La copia de trabajo cambió en otra pestaña')
   if(!before.head)fail('EMPTY','Primero descarga una copia')
   const c=command({uid:g.uid,generation:before.head.generation,baseRev:before.head.rev+before.pending,operationId:token(),changes})
   const digest=await commandDigest(c)
   for(const x of c.changes){rowIdentity(x.row||x);if(x.op==='put')await verifyEntity(x.row)}
+  const joined=merge&&before.pending?await join(g,(await pending(g)).at(-1),c):null
   return rw(g,async(t,s)=>{
    if(s.version!==before.version)fail('STALE','Otra pestaña cambió el estudio')
    if(s.pending>=64)fail('LIMIT','Sincroniza la cola antes de añadir más cambios')
@@ -275,6 +296,10 @@ export function createOfflineReplica(storage,remote,{legacyReader=readLegacyAcco
     prior.push(r)
    }
    await cleanStage(t,g.uid,s)
+   if(joined){
+    const q={...qs.at(-1),...joined};check(q.seq===joined.seq&&q.status==='queued','La cola cambió')
+    await t.put('queue',[g.uid,q.seq],q);s.version++;await save(t,g,s);return {...q,localVersion:s.version,localPending:s.pending}
+   }
    const q={seq:++s.seq,command:c,digest,status:'queued',prior}
    await t.put('queue',[g.uid,q.seq],q)
    s.pending++;s.version++;await save(t,g,s);return {...q,localVersion:s.version,localPending:s.pending}
@@ -324,6 +349,60 @@ export function createOfflineReplica(storage,remote,{legacyReader=readLegacyAcco
    await t.put('archive',[g.uid,q.seq],{status:'confirmed',receipt:ack})
    await t.del('queue',[g.uid,q.seq]);s.head.rev=ack.rev;s.pending--;s.version++;await save(t,g,s)
    return {status:'confirmed',receipt:ack}
+  })
+ }
+ // Otro dispositivo guardó antes, pero en registros distintos: se incorpora lo suyo y se mantiene lo mío.
+ // Si tocan lo mismo, o el resultado no es un diario válido, no cambia nada y sigue la revisión manual.
+ async function rebase(g){
+  const start=await state(g),qs=await pending(g)
+  if(qs[0]?.status!=='conflict')return false
+  const h=await checkAccount(g,await network(g,()=>remote.head()))
+  if(h.generation!==start.head.generation||h.rev<=start.head.rev)return false
+  const m=await manifest(g,h,start.head.rev),mine=new Set(qs.flatMap(q=>q.command.changes.map(x=>rid(x.row||x))))
+  if(m.count>400||m.mapping!==start.head.mapping)return false
+  const theirs=[];let cursor=null
+  do{const p=await page(g,m,cursor);theirs.push(...p.rows);cursor=p.next;check(theirs.length<=m.count,'Copia paginada incompleta')}while(cursor)
+  check(theirs.length===m.count,'Copia paginada incompleta')
+  if(theirs.some(e=>mine.has(rid(e))))return false
+  const base=await snapshot(g,{confirmed:true}),rows=new Map(base.snapshot.rows.map(r=>[rid(r),r]))
+  for(const e of theirs)if(e.removed)rows.delete(rid(e));else rows.set(rid(e),e.row)
+  // Dos altas a la vez ocupan el mismo lugar en la lista: la mía pasa al final.
+  const place=r=>canonicalJSON([r.kind,r.parent,r.rank]),used=new Map([...rows.values()].map(r=>[place(r),rid(r)])),moved=new Map(),queue=[]
+  for(const [i,q] of qs.entries()){
+   const changes=[],prior=[]
+   for(const x of q.command.changes){
+    const id=rid(x.row||x),old=rows.get(id)??null
+    let row=x.row
+    if(row){
+     const taken=used.get(place(row))
+     if(moved.has(id))row=await makeEntity({...row,rank:moved.get(id)})
+     else if(!old&&taken&&taken!==id){
+      const last=Math.max(...[...rows.values()].filter(r=>r.kind===row.kind&&r.parent===row.parent).map(r=>r.rank))
+      row=await makeEntity({...row,rank:last+1024});moved.set(id,row.rank)
+     }
+     if(old)used.delete(place(old));used.set(place(row),id);rows.set(id,row);changes.push(putChange(row,old))
+    }else{if(!old)return false;used.delete(place(old));rows.delete(id);changes.push({...x,expected:old.digest})}
+    prior.push(old)
+   }
+   const c=command({uid:g.uid,generation:h.generation,baseRev:h.rev+i,operationId:token(),changes})
+   queue.push({seq:q.seq,command:c,digest:await commandDigest(c),status:'queued',prior})
+  }
+  try{await reconstruct({...base.snapshot,rows:[...rows.values()]})}catch{return false}
+  return rw(g,async(t,s)=>{
+   if(s.version!==start.version)fail('STALE','La copia local cambió')
+   for(const e of theirs){const k=key(g.uid,e);if(e.removed)await delConfirmed(t,g.uid,k);else await putConfirmed(t,g.uid,k,e.row)}
+   for(const [i,q] of queue.entries()){
+    await t.put('archive',[g.uid,q.seq],{...qs[i],status:'rebased'});await t.del('queue',[g.uid,q.seq])
+    q.seq=++s.seq;await t.put('queue',[g.uid,q.seq],q)
+   }
+   await cleanStage(t,g.uid,s);s.head.rev=h.rev;s.version++;await save(t,g,s);return true
+  })
+ }
+ // Con el reloj en marcha no se interrumpe el estudio: el envío rechazado espera en la cola a la próxima pausa.
+ async function hold(g){
+  return rw(g,async(t,s)=>{
+   const q=(await queue(t,g.uid))[0];if(!['conflict','blocked'].includes(q?.status))return
+   q.status='queued';delete q.error;await t.put('queue',[g.uid,q.seq],q);s.version++;await save(t,g,s)
   })
  }
  async function inspectConflict(g){
@@ -495,5 +574,5 @@ export function createOfflineReplica(storage,remote,{legacyReader=readLegacyAcco
   // (including oversize branches), tokens, archives, and verification flags.
   return {format:'aire-legacy-drafts-evidence-1',uid:g.uid,remoteHead:h,evidence}
  }
- return {grant,reopen,revoke,state,checkConnection,get,list,windows,snapshot,pending,refresh,enqueue,flushOne,inspectConflict,resolveConflict,archivePending,tryRebase,writeWork,readWork,recoverDrafts,recoverLegacy}
+ return {grant,reopen,revoke,state,checkConnection,get,list,windows,snapshot,pending,refresh,enqueue,flushOne,inspectConflict,resolveConflict,archivePending,tryRebase,rebase,hold,writeWork,readWork,recoverDrafts,recoverLegacy}
 }

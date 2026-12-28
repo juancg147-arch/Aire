@@ -22,7 +22,8 @@ export const presentId=(kind,payload)=>{const v=payload?.[idFields[kind]];return
 export const idKey=id=>{if(!text(id))throw Error('ID no válido');return canonicalJSON(['id',id])}
 export const localKey=token=>{if(typeof token!=='string'||!/^[A-Za-z0-9_-]{16,80}$/.test(token))throw Error('Identidad local no válida');return canonicalJSON(['local',token])}
 const legacyKey=(digest,path,index)=>canonicalJSON(['legacy',digest,path,index])
-export const entityRef=(kind,key)=>canonicalJSON([kind,key])
+// Mismo texto que canonicalJSON([kind,key]), sin recorrerlo como un documento: se pide miles de veces.
+export const entityRef=(kind,key)=>typeof kind==='string'&&typeof key==='string'?'['+JSON.stringify(kind)+','+JSON.stringify(key)+']':canonicalJSON([kind,key])
 export const entityKindOK=kind=>kinds.has(kind)
 export function keyType(key){
  if(key==='$root')return 'root'
@@ -132,20 +133,25 @@ export async function importV9(raw){
 // Structural validation and reconstruction for trusted in-memory entity sets.
 // Payload and descriptor hashes are verified by reconstruct(), never skipped
 // for external inputs. This function is not itself a cryptographic verifier.
-export function assemble(snapshot){
+// `known` reúne registros y correspondencias ya comprobados que no se han modificado: no se repite su
+// revisión individual ni se copian. La validación del diario resultante se hace siempre entera.
+export function assemble(snapshot,known=null){
+ const jsonOwn=known?x=>x:jsonClone
  if(!keysExactly(snapshot,['format','canonical','origin','legacyMap','rows'])||snapshot.format!==ENTITY_FORMAT||snapshot.canonical!==CANONICAL_FORMAT||!Array.isArray(snapshot.rows)||!digestOK(snapshot.origin))throw Error('Formato de entidades no válido')
- const legacy=validateLegacyMap(snapshot.legacyMap,snapshot.origin),refs=new Set(),sets=new Map(),used=new Set()
+ const legacy=known?.get(snapshot.legacyMap)??validateLegacyMap(snapshot.legacyMap,snapshot.origin)
+ known?.set(snapshot.legacyMap,legacy)
+ const refs=new Set(),sets=new Map(),used=new Set()
  for(const row of snapshot.rows){
-  validateDescriptor(row)
+  if(!known?.has(row)){validateDescriptor(row);known?.set(row,true)}
   const ref=entityRef(row.kind,row.key);if(refs.has(ref))throw Error('Identidad de almacenamiento duplicada')
   refs.add(ref)
-  if(keyType(row.key)==='legacy'&&!legacy.has(ref))throw Error('Falta correspondencia legacy')
-  const bucket=canonicalJSON([row.kind,row.parent])
+  if(row.key.startsWith('["legacy"')&&!legacy.has(ref))throw Error('Falta correspondencia legacy')
+  const bucket=entityRef(row.kind,row.parent)
   if(!sets.has(bucket))sets.set(bucket,[])
   sets.get(bucket).push(row)
  }
  function list(kind,parent=null){
-  const bucket=canonicalJSON([kind,parent]),rs=(sets.get(bucket)||[]).slice().sort((a,b)=>a.rank-b.rank)
+  const bucket=entityRef(kind,parent),rs=(sets.get(bucket)||[]).slice().sort((a,b)=>a.rank-b.rank)
   for(let i=0;i<rs.length;i++){
    if(i&&rs[i-1].rank===rs[i].rank)throw Error('Orden ambiguo: '+kind)
    used.add(entityRef(rs[i].kind,rs[i].key))
@@ -164,12 +170,12 @@ export function assemble(snapshot){
  }
  for(const path of root.collections){
   if(path.startsWith('libraryPrefs.')){
-   d.libraryPrefs[path.split('.')[1]]=list(collections[path]).map(r=>jsonClone(r.payload))
+   d.libraryPrefs[path.split('.')[1]]=list(collections[path]).map(r=>jsonOwn(r.payload))
    continue
   }
   if(own(d,path))throw Error('Colección duplicada en raíz')
-  if(path==='cycles')d.cycles=list('cycle').map(r=>({...jsonClone(r.payload),plans:list('plan',r.key).map(p=>jsonClone(p.payload))}))
-  else d[path]=list(collections[path]).map(r=>jsonClone(r.payload))
+  if(path==='cycles')d.cycles=list('cycle').map(r=>({...jsonOwn(r.payload),plans:list('plan',r.key).map(p=>jsonOwn(p.payload))}))
+  else d[path]=list(collections[path]).map(r=>jsonOwn(r.payload))
  }
  if(used.size!==refs.size)throw Error('Entidades huérfanas o colección no declarada')
  assertV9(d)

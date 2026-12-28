@@ -16,6 +16,9 @@ cpSync('scripts/entorno/iconos',out+'/cliente',{recursive:true})
 write(out+'/cliente/manifest.webmanifest',JSON.stringify({...JSON.parse(read('public/manifest.webmanifest','utf8')),name:'Aire Pruebas',short_name:'Aire Pruebas'}))
 mkdirSync(out+'/cliente/prueba');mkdirSync(out+'/cliente/demo');
 await build({stdin:{contents:"import {previewFixture} from './scripts/preview-fixture.mjs';import {today} from './app/model.js';window.ejemplos=()=>JSON.stringify(previewFixture(today()))",resolveDir:process.cwd()},outfile:out+'/cliente/prueba/ejemplos.js',bundle:true,minify:true,format:'iife',target:'safari16',charset:'utf8'})
+// Ensayo de la ampliación: la misma pantalla de Aire sobre el almacenamiento por piezas.
+mkdirSync(out+'/cliente/ensayo');await build({entryPoints:{ensayo:'scripts/entorno/ensayo.jsx',estilos:'app/globals.css'},outdir:out+'/cliente/ensayo',bundle:true,minify:true,format:'iife',target:'es2022',jsx:'automatic',charset:'utf8',legalComments:'none',external:['/aire.svg'],define:{'process.env.NODE_ENV':'"production"','__AIRE_DEMO__':'false','__AIRE_SHELL__':'"ensayo"'}})
+write(out+'/cliente/ensayo/index.html','<!doctype html><html lang="es"><meta charset="utf-8"><title>Aire · Ensayo</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#824924"><link rel="stylesheet" href="/ensayo/estilos.css"><body><div id="root"></div><script src="/ensayo/ensayo.js"></script></body></html>')
 for(const x of ['barra.js','limpiar.html'])cpSync('scripts/entorno/'+x,out+'/cliente/prueba/'+x)
 execFileSync(process.execPath,['scripts/preview.mjs',out+'/cliente/demo/index.html','--aceptacion'],{stdio:'inherit'})
 const made=version(),source=JSON.parse(read('dist/server/wrangler.json','utf8')),env=process.env
