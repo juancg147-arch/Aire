@@ -1,4 +1,5 @@
 // One catalogue projection. Identity is persistent; configuration and history are snapshots.
+import {toggleAlso} from './capacities.mjs'
 import {validGrade} from './demand.mjs'
 import {catalog,categories,item,teacher} from './model.js'
 import {books,units,unitFor,topics} from './guides.js'
@@ -64,7 +65,12 @@ export function catalogueEntries(d){
  const map=new Map()
  const add=(b,origin)=>{
   const id=exerciseId(b)
-  if(!map.has(id))map.set(id,{id,base:withoutSlot(b),origins:new Set(),aliases:[]})
+  if(!map.has(id)){
+   const base=withoutSlot(b)
+   // What one session or routine marked is not a statement about the exercise.
+   if(origin==='plan'||origin==='history')delete base.also
+   map.set(id,{id,base,origins:new Set(),aliases:[]})
+  }
   const e=map.get(id);e.origins.add(origin)
   if(!e.aliases.some(x=>x.method===b.method&&x.name===b.name&&x.ref===b.ref&&x.variant===b.variant&&x.c===b.c))e.aliases.push(b)
  }
@@ -76,6 +82,7 @@ export function catalogueEntries(d){
  d.sessions.forEach(s=>[...s.items,...(s.prescription||[])].forEach(b=>add(b,'history')))
  return [...map.values()].map(e=>{
   const b=displayExercise(d,e.base),source=sourceFor(b),method=methodId(b),p=exercisePref(d,e.id)
+  if(typeof p.also==='string'){if(p.also)b.also=p.also;else delete b.also}
   const origin=e.base.origin==='variant'||e.base.parentExerciseId?'variant':e.base.own||e.origins.has('personal')||method==='pr'?'personal':sourceFor(e.base)?.exact?'reference':'configuration'
   return {...e,b,method,source,origin,pref:p,tags:source?.unit[5].split(' ')||[]}
  }).sort((a,b)=>(a.b.method+' '+a.b.name+' '+a.b.variant).localeCompare(b.b.method+' '+b.b.name+' '+b.b.variant,'es'))
@@ -115,7 +122,7 @@ export function pdfLink(url,page){
  return u.href
 }
 const scalar=(v,max)=>typeof v==='string'&&v.length<=max
-const exerciseFields=['id','favorite','note','name','method','ref','variant','verified','page','verifiedFor','technicalDemand','physicalDemand']
+const exerciseFields=['id','favorite','note','name','method','ref','variant','verified','page','verifiedFor','technicalDemand','physicalDemand','also']
 const methodFields=['id','favorite','note','edition','documentName','url']
 function validPref(x,fields){
  if(!x||typeof x!=='object'||Array.isArray(x)||!scalar(x.id,2000)||!x.id||Object.keys(x).some(k=>!fields.includes(k)))return false
@@ -138,9 +145,15 @@ export function setCatalogPref(d,kind,id,patch){
  if(!['method','exercise'].includes(kind))throw Error('Ficha inválida')
  const p=structuredClone(prefs(d)),list=kind==='method'?p.methodPrefs:p.exercisePrefs,i=list.findIndex(x=>x.id===id)
  const next={...(i>=0?list[i]:{}),...patch,id}
+ for(const k of Object.keys(next))if(next[k]===undefined)delete next[k]
  if(i>=0)list[i]=next;else list.push(next)
  if(!validCataloguePrefs(p))throw Error('Datos de ficha no válidos.')
  d.libraryPrefs=p
+}
+// Written only while something is marked: an untouched card stays readable by earlier versions.
+export function toggleCardAlso(d,e,k){
+ const b=toggleAlso({c:e.b.c,also:e.b.also},k)
+ setCatalogPref(d,'exercise',e.id,{also:b.also||(e.base.also?'':undefined)})
 }
 export const verificationSignature=(d,b,page)=>{const m=methodPref(d,methodId(b));return JSON.stringify([methodId(b),b.name||'',b.ref||'',b.variant||'',page||'',m.edition||'',m.documentName||'',m.url||''])}
 export function verificationFor(d,e){

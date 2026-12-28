@@ -2,13 +2,15 @@
 'use client'
 import {DemandFilters,DemandEditor,FamilyComparison} from './Demand'
 import {demandText} from './demand.mjs'
+import {AlsoPicker} from './AlsoFields'
+import {suggest} from './capacities.mjs'
 import {Identity,ParameterSummary} from './ExerciseIdentity'
 import {exerciseIdentity,clarkeStudy} from './presentation.mjs'
 import {Manual,Sources} from './Pedagogy'
 import {useState,useEffect,useMemo} from 'react'
 import {Star,BookOpen,Plus,Play,Copy,History,ChevronRight,Search,FileText} from 'lucide-react'
 import {useCatalog} from './CatalogContext'
-import {guideItem,catalogueEntries,methodsFor,findExercises,relatedEntries,normalize,methodId,exercisePref,methodPref,setCatalogPref,verificationFor,verificationSignature,pdfLink,urlOK,sourceFor,displayExercise} from './catalogue.mjs'
+import {guideItem,catalogueEntries,methodsFor,findExercises,relatedEntries,normalize,methodId,exercisePref,methodPref,setCatalogPref,toggleCardAlso,verificationFor,verificationSignature,pdfLink,urlOK,sourceFor,displayExercise} from './catalogue.mjs'
 import {categories} from './model'
 import {exerciseId} from './identity.mjs'
 import {hasResult} from './clock.mjs'
@@ -127,6 +129,7 @@ function ExerciseDetail({d,e,entries,commit,open,read,add,study,variant,history,
  {e.b.cue&&<p>{e.b.cue}</p>}
  {p.note&&<div className="hint"><small>Mi anotación</small><p>{p.note}</p></div>}
  <div className="libActionsB5"><button className="dark" onClick={()=>add(e.b)}><Plus size={18}/>Planificar</button><button onClick={()=>study(e.b)}><Play size={17}/>Estudiar</button><button onClick={()=>variant(e.b)}><Copy size={17}/>Crear variante</button></div>
+ <AlsoPicker b={e.b} suggested={suggest(e)} toggle={k=>commit('also',e,k)} note="Se propondrá al planificarlo o estudiarlo; lo ya estudiado no cambia."/>
  <DemandEditor e={e} commit={commit}/>
  <FamilyComparison entries={entries} e={e} open={open}/>
  <div className="libHistoryB5"><b>Última ejecución</b>{last?<><p>{last.s.date||'Sin fecha'} · {last.s.title} · {last.r.done?'Completado':'Registro parcial'}</p><button className="flat" onClick={()=>history(last.s,last.j)}>Ver registro <ChevronRight size={16}/></button><button className="flat" onClick={()=>evolution(e.b)}>Ver evolución <ChevronRight size={16}/></button></>:<p className="sub">Sin ejecuciones registradas.</p>}</div>
@@ -154,7 +157,7 @@ export function Library({d,add,study,variant,create,state,setState,update,histor
  const context=useCatalog(),[local,F]=useState({tab:0,search:'',topic:'',opened:'',exercise:'',category:'',method:'',favorite:false,origin:'',limit:24})
  const v=state||local,put=patch=>(setState||F)(prior=>({...prior,...patch}))
  const tab=v.tab===3?3:v.tab===0?0:1,search=v.search||'',entries=catalogueEntries(d),methods=methodsFor(d,entries),show=v.limit||24
- const commit=(kind,id,patch)=>{try{setCatalogPref(d,kind,id,patch);update();return true}catch(e){alert(e.message)}}
+ const commit=(kind,id,patch)=>{try{kind==='also'?toggleCardAlso(d,id,patch):setCatalogPref(d,kind,id,patch);update();return true}catch(e){alert(e.message)}}
  const push=patch=>(setState||F)(prior=>libraryPush(prior,patch))
  const back=()=>{if(v.trail?.length)(setState||F)(libraryBack);else put({exercise:'',opened:''})}
  const read=id=>{push(methodTarget(id));requestAnimationFrame(()=>document.getElementById('book-'+id)?.scrollIntoView({block:'start'}))}
