@@ -13,7 +13,8 @@ const base=()=>migrate(teacher()),all={...filterDefaults(),period:'all'},now='20
 test('B5.01 Proyección común única por ID; no elimina variantes ni documentos ambiguos',()=>{
  const d=base(),before=JSON.stringify(d),e=catalogueEntries(d)
  assert.equal(new Set(e.map(x=>x.id)).size,e.length);assert.equal(e.length,132)
- assert.equal(methodsFor(d,e).length,24);assert.equal(e.filter(x=>x.source?.exact).length,56)
+ assert.equal(methodsFor(d,e).length,25); // AIRE-005: Cichowicz sin concretar, aparte de la hoja breve
+ assert.equal(e.filter(x=>x.source?.exact).length,56)
  for(const x of e)assert(catalogChoices(d,x.b.c).some(b=>exerciseId(b)===x.id))
  assert.equal(JSON.stringify(d),before)
 })

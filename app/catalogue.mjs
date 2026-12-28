@@ -1,7 +1,7 @@
 // One catalogue projection. Identity is persistent; configuration and history are snapshots.
 import {validGrade} from './demand.mjs'
 import {catalog,categories,item,teacher} from './model.js'
-import {books,units,unitFor,topics} from './guides.js'
+import {books,units,unitFor,topics,cichowiczKind} from './guides.js'
 import {dossiers} from './knowledge/methods.js'
 import {exerciseId,identify,legacyKey,isLong} from './identity.mjs'
 import {freshId,cleanNote,defaultNotes,noteRoute} from './notes.mjs'
@@ -14,9 +14,11 @@ export function guideItem(u,c){
 }
 const aliases={'clarke':'cl','arban':'ar','bai lin':'bai','cichowicz / friedrich':'fr','cichowicz':'vc','tony molina':'mo','stamp':'st','sachs':'sa','chris gekker':'ge','vizzutti':'vi','schlossberg':'sc','nathan ost i':'os','nathan ost ii':'ot','exercicis rutinaris':'pe','levi farrar':'fa','propio':'pr','rutina personal':'pr','libro de bending':'pr'}
 const direct=new Map(Object.entries(books).map(([id,b])=>[normalize(b[0]),id]))
+const OTHER_CICHOWICZ='custom:cichowicz'
 export function methodId(b){
  const m=normalize(b.method)
- if(m==='cichowicz')return /vc\s*1/i.test(b.name)?'vc':'fr'
+ const cichowicz=cichowiczKind(b)
+ if(cichowicz)return cichowicz==='other'?OTHER_CICHOWICZ:cichowicz
  return direct.get(m)||aliases[m]||'custom:'+m
 }
 const blank=()=>({methodPrefs:[],exercisePrefs:[]})
@@ -86,7 +88,7 @@ export function catalogChoices(d,c){
 export function methodsFor(d,entries=catalogueEntries(d)){
  const map=new Map(Object.entries(books).map(([id,b])=>[id,{id,author:b[0],title:b[1],locator:b[2],summary:b[3],entries:[],pref:methodPref(d,id)}]))
  for(const e of entries){
-  if(!map.has(e.method))map.set(e.method,{id:e.method,author:e.b.method,title:e.b.method,entries:[],pref:methodPref(d,e.method)})
+  if(!map.has(e.method))map.set(e.method,{id:e.method,author:e.b.method,title:e.method===OTHER_CICHOWICZ?'Otras versiones o edición sin concretar':e.b.method,...(e.method===OTHER_CICHOWICZ?{author:'Cichowicz',summary:'No se asocian a la versión breve de Friedrich ni a VC 1. Si uno de estos ejercicios es de esos documentos, corrígelo en su ficha.'}:{}),entries:[],pref:methodPref(d,e.method)})
   map.get(e.method).entries.push(e)
  }
  return [...map.values()].filter(m=>m.entries.length).sort((a,b)=>a.author.localeCompare(b.author,'es'))
@@ -100,7 +102,8 @@ export function findExercises(entries,{query='',method='',category='',favorite=f
   }
   const source=e.source?.unit,words=[e.b.method,e.b.name,e.b.ref,e.b.variant,books[e.method]?.[0],books[e.method]?.[1],categories[e.b.c],e.tags.map(t=>topics[t]?.[0]).join(' '),source?.[1],source?.[2],...e.aliases.flatMap(b=>[b.method,b.name,b.ref,b.variant])].join(' ')
   const hay=normalize(words)
-  return tokens.every(t=>hay.includes(t))
+  // A number means that number: «VC 1» does not bring up VC 10.
+  return tokens.every(t=>/^\d+$/.test(t)?new RegExp('(^|\\D)'+t+'(\\D|$)').test(hay):hay.includes(t))
  })
 }
 export const relatedEntries=(entries,e)=>{
@@ -147,6 +150,44 @@ export function verificationFor(d,e){
  const p=exercisePref(d,e.id),m=methodPref(d,e.method)
  if(e.origin==='personal'&&!e.base.parentExerciseId)return 'personal'
  return p.verified&&p.page&&m.edition&&m.documentName&&e.b.ref&&p.verifiedFor===verificationSignature(d,e.b,p.page)?'user':'pending'
+}
+// The signature is kept with every page, verified or not, so that a later change
+// of edition is detectable. Filling in something unknown is not a contradiction.
+const signed=p=>{try{const x=JSON.parse(p.verifiedFor);return Array.isArray(x)&&x.length===8?x:null}catch{return null}}
+export function pageStale(p,m,method){
+ const x=signed(p)
+ return !!p.page&&!!x&&(x[0]!==method||['edition','documentName','url'].some((k,i)=>x[5+i]&&x[5+i]!==(m[k]||'')))
+}
+// One projection for every screen. `b` is the exercise as displayed.
+export function sourceAccess(d,b){
+ const method=methodId(b),m=methodPref(d,method),url=pdfLink(m.url),own=exercisePref(d,b)
+ const parent=!own.page&&b.parentExerciseId?exercisePref(d,b.parentExerciseId):null
+ // Another reference is another passage: its page is not assumed.
+ const inherited=!!parent?.page&&!!b.ref&&signed(parent)?.[2]===b.ref,p=inherited?parent:own
+ const page=p.page||null,stale=pageStale(p,m,method)
+ const user=!inherited&&!!page&&!!p.verified&&p.verifiedFor===verificationSignature(d,b,page)
+ return {method,url,page,inherited,ref:b.ref||'',edition:m.edition||'',documentName:m.documentName||'',
+  pageUrl:page&&!stale?pdfLink(m.url,page):null,state:!page?'none':stale?'stale':user?'user':'pending'}
+}
+export function samePage(d,entries,e){
+ const x=sourceAccess(d,e.b)
+ return x.page&&x.state!=='stale'?entries.filter(o=>{if(o.id===e.id||o.method!==e.method)return false;const y=sourceAccess(d,o.b);return y.page===x.page&&y.state!=='stale'}):[]
+}
+export const staleEntries=(d,m)=>m.entries.filter(e=>pageStale(e.pref,methodPref(d,m.id),m.id))
+// Sign pages with everything known about their document before the edition they referred to changes.
+export function setMethodSource(d,m,patch){
+ const old=methodPref(d,m.id)
+ const draft={libraryPrefs:structuredClone(prefs(d))}
+ if(['edition','documentName','url'].some(k=>k in patch&&patch[k]!==(old[k]||'')))for(const e of m.entries){
+  if(!e.pref.page||pageStale(e.pref,old,m.id))continue
+  const now=verificationSignature(d,e.b,e.pref.page)
+  if(e.pref.verifiedFor!==now)setCatalogPref(draft,'exercise',e.id,{verifiedFor:now,verified:false})
+ }
+ setCatalogPref(draft,'method',m.id,patch);d.libraryPrefs=draft.libraryPrefs
+}
+export function confirmPage(d,e){
+ const m=methodPref(d,e.method),page=e.pref.page
+ setCatalogPref(d,'exercise',e.id,{verified:!!(m.edition&&m.documentName&&e.b.ref),verifiedFor:verificationSignature(d,e.b,page)})
 }
 
 export function configurationDifference(b,label){

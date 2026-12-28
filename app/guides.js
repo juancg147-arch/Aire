@@ -101,10 +101,23 @@ export const external=[
  ['dedos','Albert Lilly · International Trumpet Guild','https://trumpetguild.org/content/itg-news/56-itg-youth?start=152','Para Clarke III, contrasta el pulso de los dedos con el metrónomo y la afinación de los enlaces con el afinador. También puedes escuchar solo el ritmo de los pistones.'],
  ['aire','Jeff Conner · Yamaha, Fix It: Trumpet Teaching Tips','https://hub.yamaha.com/music-educators/instruments/winds-instruments/trumpet-pedagogy/','Conserva la estabilidad del aire al sostener y al cambiar de altura. Trabaja escalas, flexibilidad y ejercicios de flujo.']
 ]
+// One rule decides which Cichowicz document is meant. Numbers are compared as
+// numbers: VC 10 and VC 11 are not VC 1, and an unknown one is never assumed.
+export function cichowiczKind(b){
+ const plain=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()
+ const m=plain(b.method),text=plain([b.name,b.ref,b.variant].filter(Boolean).join(' · '))
+ if(!['cichowicz','vincent cichowicz','cichowicz / friedrich'].includes(m))return null
+ const numbers=[...text.matchAll(/\bvc[\s.\-]*(\d+)(\s*(?:[-–—,/]|y|a|al)\s*\d+)?/g)]
+ if(numbers.length)return numbers.every(x=>+x[1]===1&&!x[2])?'vc':'other'
+ if(/\b(larg[ao]|complet[ao]|flow studies)\b/.test(text))return 'other'
+ if(m==='vincent cichowicz')return 'vc'
+ return m==='cichowicz / friedrich'||/friedrich|\bbreve\b|version corta/.test(text)?'fr':'other'
+}
 export function unitFor(b){
- const m=b.method,n=b.name
+ const m=b.method,n=b.name,cichowicz=cichowiczKind(b)
+ if(cichowicz==='other')return undefined
  if(m==='Charles Colin')return units.find(x=>x[0]==='col')
- let k={'Clarke':'cl','Arban':'ar','Bai Lin':'bai','Cichowicz / Friedrich':'fr','Cichowicz':n.includes('VC 1')?'vc':'fr','Tony Molina':'mo','Stamp':'st','Sachs':'sa','Chris Gekker':'ge','Vizzutti':'vi','Schlossberg':'sc','Nathan Ost I':'os','Nathan Ost II':'ot','Exercicis rutinaris':'pe','Levi Farrar':'fa','Propio':'pr','Libro de bending':'pr'}[m]
+ let k={'Clarke':'cl','Arban':'ar','Bai Lin':'bai','Cichowicz / Friedrich':cichowicz,'Cichowicz':cichowicz,'Vincent Cichowicz':cichowicz,'Tony Molina':'mo','Stamp':'st','Sachs':'sa','Chris Gekker':'ge','Vizzutti':'vi','Schlossberg':'sc','Nathan Ost I':'os','Nathan Ost II':'ot','Exercicis rutinaris':'pe','Levi Farrar':'fa','Propio':'pr','Libro de bending':'pr'}[m]
  const a=units.filter(x=>x[0]===k)
  if(!a.length)return units.find(x=>books[x[0]][0]===m&&x[1]===n)
  const exact=a.find(x=>x[1]===n)
