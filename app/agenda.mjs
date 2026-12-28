@@ -179,3 +179,5 @@ export function routineFromSession(s,which='original'){
  })
  return copyPlan({title:s.title+' · rutina',items,groups:original?s.originalGroups:s.groups,task:s.task,goal:s.goal})
 }
+// Un ensayo anotado ese día, previsto o ya hecho. Las actividades antiguas sin tipo eran ensayos.
+export const rehearsalOn=(d,day)=>d.ensayos.some(x=>x.date===day&&(x.type||'Ensayo')==='Ensayo')

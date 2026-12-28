@@ -1,3 +1,4 @@
+import {isMain,isComplement} from './main-reference.mjs'
 import {isLong} from './identity.mjs'
 import {validRoute} from './notes.mjs'
 import {cleanPlannedRoute} from './week-technical.mjs'
@@ -39,8 +40,11 @@ export function routineContext(d,day=today(),now=today()){
     pending:info.source==='pending',review:previous?{why:previous.why,date:previous.date}:null}
   })
   const find=id=>options.find(o=>o.id===id)
-  const revisit=recent.find(x=>x.c===c&&find(x.id))
-  const preferred=linked?.focusExercise||w?.exercises[c]||revisit?.id||advice.options[c].best?.id
+  // La referencia principal va antes que lo último practicado; lo complementario no entra solo.
+  const automatic=id=>!isComplement(entries.find(e=>e.id===id))
+  const revisit=recent.find(x=>x.c===c&&find(x.id)&&automatic(x.id))
+  const main=entries.find(e=>isMain(e)&&find(e.id))
+  const preferred=linked?.focusExercise||w?.exercises[c]||main?.id||revisit?.id||advice.options[c].best?.id
   const choice=find(preferred)
   const missing=!!preferred&&!choice
   const eligible=!!choice&&remaining!==0&&!!(w||personal.length||revisit)
