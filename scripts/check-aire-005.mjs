@@ -72,3 +72,11 @@ assert(catalogueEntries(d).every(e=>!e.b.practice))
 assert(weekOptions(d).flat().every(e=>!e.b.practice))
 for(const k of Object.keys(practiceModes))assert(exerciseParameters(make(k)).compact.startsWith(practiceModes[k]))
 console.log('OK Se conserva en copias y rutinas, y no altera las fichas de Biblioteca.')
+
+// Caso acordado en #15: 12 min = 5 de emisión + 3 de escucha + 2 de descanso + 2 de otros.
+const mixed={items:[make(''),make('listen')],results:[{sets:[],elapsed:540,timedPlay:300,timedRest:120,timedOther:120},{sets:[],elapsed:180,timedPlay:180,timedRest:0,timedOther:0}]}
+const m=sessionTimes(mixed)
+assert.deepEqual([m.play,m.off,m.rest,m.other,m.unknown,m.total],[300,180,120,120,0,720])
+const legacy=sessionTimes({items:[make('')],results:[{sets:[],min:'12'}]})
+assert.deepEqual([legacy.play,legacy.off,legacy.unknown,legacy.total],[0,0,720,720])
+console.log('OK Caso de 12 min desglosado una sola vez; un total antiguo sigue sin clasificar.')
