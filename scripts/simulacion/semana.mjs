@@ -20,7 +20,7 @@ export function model(id){
    if(i===6)return {name,kind:'rest',blocks:[],context:[],set:[]}
    const own=(id==='A'?pairs[i].map(p=>block(p,7)):[block(priorities[i],14)])
    return {name,kind:'study',set:[],
-    blocks:[{kind:'prep',primary:'Preparación',exercise:'Preparación breve ficticia',also:[],play:4,off:0,rest:2,other:0},...own,{kind:'lesson',primary:'Frase de clase',exercise:'Frase de clase ficticia',also:[],play:3,off:1,rest:1,other:0}],
+    blocks:[{kind:'prep',primary:'Preparación',exercise:'Preparación breve ficticia',also:[],play:4,off:0,rest:2,other:0},...own,{kind:'transfer',primary:'Transferencia técnica',exercise:'Enlace ficticio de ligado a escala',also:[],play:3,off:1,rest:1,other:0}],
     context:i===2?[{type:'Clase',planned:60,recorded:true}]:i===3?[{type:'Ensayo exigente',planned:120,recorded:false}]:[]}
   })}
 }
@@ -60,6 +60,14 @@ export function shorten(week,i,limit){
    }else{over-=minutes(b);aside(day,b,'fuera por falta de tiempo');day.blocks.splice(day.blocks.indexOf(b),1)}
   }
  })
+}
+// Cada día dura lo que haya disponible. No hay duración objetivo: el tiempo que
+// sobra queda libre, sin rellenarlo ni pasarlo a otro día.
+export function fit(week,i,available){
+ if(!Number.isInteger(available)||available<0||available>600)throw Error('Indica minutos enteros entre 0 y 600.')
+ const w=shorten(week,i,available),free=available-sum(w.days[i].blocks.map(minutes))
+ w.days[i].available=available;w.days[i].free=free
+ return w
 }
 // Una clase o un ensayo ocupa el tramo. Su tiempo de ejecución se desconoce: no se
 // inventa ni se suma. Si ya estaba en la agenda, se usa ese mismo dato.

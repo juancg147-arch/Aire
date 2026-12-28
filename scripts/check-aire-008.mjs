@@ -1,7 +1,7 @@
 // AIRE-008 · Dos distribuciones ficticias con el mismo tiempo.
 import assert from 'node:assert/strict'
 import {readdirSync,readFileSync} from 'node:fs'
-import {model,summary,omit,shorten,replaceWindow,setPrimary,setPart,priorities,minutes,contextFrom,contextText,isReturn} from './simulacion/semana.mjs'
+import {model,summary,omit,shorten,replaceWindow,setPrimary,setPart,priorities,minutes,contextFrom,contextText,isReturn,fit} from './simulacion/semana.mjs'
 import {reviewFixture} from './b743-fixture.mjs'
 import {weekEvidence} from '../app/week.mjs'
 const A=model('A'),B=model('B'),a=summary(A),b=summary(B),before=JSON.stringify([A,B])
@@ -38,6 +38,14 @@ for(const w of [A,B])for(let limit=0;limit<=26;limit++){
 }
 assert.throws(()=>shorten(A,0,-1));assert.throws(()=>setPart(A,0,0,'rest',1.5))
 console.log('OK Al acortar, cada minuto y cada pausa retirados quedan indicados.')
+
+let varied=A;for(const [i,n] of [18,90,25,120,42].entries())varied=fit(varied,i,n)
+const v=summary(varied)
+varied.days.slice(0,5).forEach((x,i)=>{assert(v.days[i].total<=x.available);assert.equal(x.free,x.available-v.days[i].total)})
+assert.deepEqual(varied.days[1].blocks,A.days[1].blocks,'más tiempo no añade trabajo')
+assert.throws(()=>fit(A,0,1.5))
+assert(!/repertorio|obra|frase de clase/i.test(JSON.stringify([A,B])))
+console.log('OK Duraciones distintas cada día: el tiempo sobrante queda libre. Sin repertorio.')
 
 const c=replaceWindow(A,2,'Clase'),e=replaceWindow(A,0,'Ensayo exigente')
 assert.equal(c.days[2].context.length,1,'la clase de la agenda no se duplica');assert.match(contextText(c.days[2].context[0]),/no se suma/)

@@ -10,7 +10,12 @@ Issue #16 (AIRE-008). Prototipo aislado con datos ficticios: la aplicación no l
 | Motivo para probarla | Segunda ocasión para comprobar | Más tiempo seguido para un problema |
 | Incertidumbre | El tramo puede quedarse corto | No hay comprobación esa semana |
 
-La preparación, la frase de clase, la clase y el ensayo son idénticos en ambas. Los minutos son datos de prueba, no una recomendación.
+La preparación, el ejercicio de transferencia técnica, la clase y el ensayo son idénticos en ambas. Los minutos son datos de prueba, no una recomendación.
+
+## Alcance
+Solo entrenamiento técnico. Las obras y el repertorio se trabajan con el profesor. La transferencia se hace entre ejercicios técnicos: por ejemplo, llevar un ligado a una escala. La clase y el ensayo aparecen solo como contexto de la agenda.
+
+La duración es variable. Unos 90 minutos son habituales, pero no son objetivo, límite ni obligación. Cada día admite su propio tiempo disponible; lo que sobra queda libre.
 
 ## Reglas de cálculo
 - Cada ejercicio tiene un objetivo principal. Los secundarios se muestran, pero no suman.
@@ -26,4 +31,4 @@ La preparación, la frase de clase, la clase y el ensayo son idénticos en ambas
 1. ¿Interesa que Aire ofrezca A, B o ambas, o solo la comparación?
 2. ¿Qué cuenta como comprobar: tocar de nuevo el pasaje o responder a la pregunta de AIRE-006?
 3. ¿Qué hacer con un ensayo exigente: solo mostrarlo o proponer aligerar ese día?
-4. Al acortar, ¿qué se conserva primero: la preparación, la prioridad o la frase de clase? La simulación recorta desde el final por sencillez.
+4. Al acortar, ¿qué se conserva primero: la preparación, la prioridad o la transferencia? La simulación recorta desde el final por sencillez.
