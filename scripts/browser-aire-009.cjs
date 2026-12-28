@@ -1,0 +1,41 @@
+// AIRE-009 · Recorrido en pantalla con datos ficticios, en tamaños de iPhone, iPad y ordenador.
+// Necesita Playwright instalado en el equipo; no es una dependencia de Aire.
+// Uso: npm run aceptacion && node scripts/browser-aire-009.cjs [carpeta de capturas]
+const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const page='file://'+path.resolve('outputs/aire-aceptacion.html'),shots=process.argv[2]
+const sizes=[['iPhone',devices['iPhone 13']],['iPad',devices['iPad (gen 7)']],['Ordenador',{viewport:{width:1280,height:850}}]]
+async function journey(browser,[name,device]){
+ const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,acceptDownloads:true}),p=await context.newPage(),errors=[]
+ p.setDefaultTimeout(5000);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',x=>x.accept())
+ const button=x=>p.getByRole('button',{name:x}).first(),tab=x=>p.locator('nav').getByRole('button',{name:x}).first().click()
+ let n=0;const look=async title=>{const [w,screen]=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert(w<=screen,title+' desborda');if(shots)await p.screenshot({path:path.join(shots,name+'-'+(++n)+'.png')})}
+ const copy=async()=>{await tab('Ajustes');const [file]=await Promise.all([p.waitForEvent('download'),button('Descargar copia JSON').click()]),at=await file.path();return {at,log:JSON.parse(fs.readFileSync(at,'utf8'))}}
+ try{
+  await p.goto(page);const first=await copy()
+  // Adaptar, deshacer y volver a aplicar.
+  await tab('Inicio');await button(/^Completar la semana/).click();await p.getByText('Adaptar lo que queda de semana').waitFor();await look('Adaptar')
+  await button(/^Añadir 9 min/).click();await button('Deshacer').click();await button(/^Completar la semana/).waitFor()
+  assert.deepEqual((await copy()).log.agenda.map(x=>x.id),first.log.agenda.map(x=>x.id),'deshacer retira solo lo añadido')
+  await tab('Inicio');await button(/^Completar la semana/).click();await button(/^Añadir 9 min/).click();await p.getByLabel(/^sábado, 26 de diciembre, estudio planificado/).first().waitFor()
+  // Estudiar la sesión prevista y registrar el ejercicio con comprobación pendiente.
+  await button(/^Empezar ahora/).click();await button(/^Siguiente/).click();await p.getByText('También trabaja · Clarke · dedos').first().waitFor();await look('Estudio')
+  await button('Registrar resultado').click();await button(/^4 de 5/).click();await button('Se conserva').click();await look('Resultado')
+  await button('Completar ejercicio').click();await p.waitForTimeout(400)
+  await button('Opciones para cerrar la sesión').click();await button('Finalizar como incompleta').click();await p.waitForTimeout(600)
+  // Evolución y Biblioteca.
+  await p.getByText('1 de 3 ejercicios completados').waitFor();await look('Evolución')
+  await tab('Biblioteca');await button(/^Ejemplo/).click();await p.getByText('Mi edición y documento').click();await p.getByLabel(/^Edición/).fill('Otra edición ficticia')
+  await button('Guardar ficha del método').click();await p.getByText('Páginas por revisar').waitFor();await look('Biblioteca')
+  // Exportar, borrar, restaurar y recargar.
+  const saved=await copy(),today=saved.log.sessions.find(s=>s.date==='2026-12-25')
+  assert(today?.done);assert(today.results.some(r=>r.rating===4&&r.returned==='held'))
+  assert.deepEqual(saved.log.sessions.filter(s=>s.date<'2026-12-25'),first.log.sessions,'lo anterior no cambia')
+  await button('Reiniciar').click();await button('Pulsa otra vez').click();await p.waitForTimeout(700)
+  assert.notDeepEqual((await copy()).log.sessions,saved.log.sessions)
+  await p.getByLabel('Restaurar una copia de Aire').setInputFiles(saved.at);await p.waitForTimeout(800)
+  assert.deepEqual((await copy()).log,saved.log,'restaurar recupera la copia');await p.reload();assert.deepEqual((await copy()).log,saved.log,'recargar la conserva')
+  assert.deepEqual(errors,[]);console.log('OK '+name+' · adaptar, deshacer, estudiar, Evolución, Biblioteca, copia, restauración y recarga')
+ }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,6).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
+ await context.close()
+}
+(async()=>{const browser=await chromium.launch();await Promise.all(sizes.map(x=>journey(browser,x)));await browser.close()})()

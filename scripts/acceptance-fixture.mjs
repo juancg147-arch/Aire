@@ -1,0 +1,38 @@
+// AIRE-009 · Semana ficticia que reúne los casos de docs/CRITERIOS.md. Lunes sin
+// instrumento, martes completa, miércoles omitida, jueves parcial, viernes por hacer,
+// sábado libre y domingo de descanso.
+import {previewFixture} from './preview-fixture.mjs'
+import {weekDays,addScheduledPlan,setOccurrenceState,setDayLabel} from '../app/agenda.mjs'
+import {begin} from '../app/engine.mjs'
+import {setAlso} from './multidimensional/capacidades.mjs'
+export const ACCEPTANCE_DAY='2026-12-25'
+const route=[{note:'Sol4',on:12,off:12,dynamic:'mp'},{note:'Do5',on:10,off:12,dynamic:'p'},{note:'Mi5',on:8,off:14,dynamic:'p'}]
+const group=[{title:'',pause:0}]
+export const pieces={
+ long:()=>setAlso({c:1,kind:'long',exerciseId:'prueba-largas',method:'Ejemplo',name:'Notas largas ficticias',ref:'',variant:'',min:6,group:0,bpm:'60',tempo:false,noteRoute:route.map((x,i)=>({id:'nota-'+i,...x}))},['registro']),
+ variant:()=>setAlso({c:4,kind:'standard',exerciseId:'prueba-flex-variante',parentExerciseId:'prueba-flex',origin:'variant',method:'Ejemplo',name:'Flexibilidad ficticia',ref:'',variant:'Con pausa amplia',min:6,group:0,bpm:'60',tempo:true},['arpegios','intervalos']),
+ scale:()=>setAlso({c:7,kind:'standard',exerciseId:'prueba-escala',method:'Ejemplo',name:'Escala ficticia ligada y picada',ref:'',variant:'',min:8,group:0,bpm:'72',sub:'Corcheas',tempo:true},['articulacion','registro'])
+}
+export function acceptanceFixture(now=ACCEPTANCE_DAY){
+ const d=previewFixture(now),days=weekDays(now)
+ if(days[4]!==now)throw Error('La semana de aceptación se mira en viernes.')
+ const plan=(title,items,date)=>addScheduledPlan(d,{title,items,groups:group},null,title,date)
+ function record(date,title,items,results,extra={}){
+  const {p,c}=plan(title,items,date),s=begin(c,p,undefined,d.agenda.at(-1))
+  Object.assign(s,{date,done:true,sessionId:'aceptacion-'+date,...extra});s.timer.at=0
+  results.forEach((r,i)=>r&&Object.assign(s.results[i],{done:true,timedOther:0,...r,elapsed:r.timedPlay+r.timedRest+(r.timedOther||0)}))
+  d.sessions.push(s);return s
+ }
+ record(days[1],'Aceptación · Completa',[pieces.long(),pieces.variant(),pieces.scale()],[
+  {timedPlay:200,timedRest:160,rating:4,effort:3},{timedPlay:210,timedRest:150,rating:4,effort:4,bpm:'60'},
+  {timedPlay:300,timedRest:120,timedOther:60,rating:5,effort:4,bpm:'76',goodBpm:'74',aimMet:'yes',sets:[{purpose:'check',bpm:'72',outcome:'yes'},{purpose:'consolidate',bpm:'76',outcome:'yes'}]}],{before:2,after:4,next:3,note:'Sensación ficticia: llegada fácil'})
+ plan('Aceptación · Omitida',[pieces.scale()],days[2]);setOccurrenceState(d,d.agenda.at(-1).id,'missed')
+ record(days[3],'Aceptación · Parcial',[pieces.scale(),pieces.variant()],[{timedPlay:120,timedRest:60,rating:3,effort:5,bpm:'70'},null],{partial:true,before:3,after:6})
+ setDayLabel(d,days[2],'');setDayLabel(d,days[6],'Descanso')
+ for(const p of d.standalone)if(p.title==='Prueba de hoy')setAlso(p.items.find(b=>b.exerciseId==='prueba-articulacion'&&!b.practice),['dedos'])
+ // Meta ficticia para que haya algo que recuperar tras la omitida y la parcial.
+ d.weeklyPlans.find(w=>w.start===days[0]).targets[7]=20
+ // Las sesiones cerradas van por fecha; la que esté en curso, al final.
+ d.sessions.sort((a,b)=>(a.done?0:1)-(b.done?0:1)||a.date.localeCompare(b.date))
+ return d
+}
