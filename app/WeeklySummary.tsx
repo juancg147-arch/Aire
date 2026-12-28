@@ -5,6 +5,7 @@ import {ChevronRight,Undo2} from 'lucide-react'
 import {weeklySummary,checkSummary} from './weekly-summary.mjs'
 import {focusRows,withoutChoice} from './week-focus.mjs'
 import {WeekProgression} from './WeekProgression'
+import {WeekComparison} from './WeekComparison'
 import {QualityEvidence} from './QualityEvidence'
 import {dateText} from './agenda.mjs'
 import {names} from './week.mjs'
@@ -57,6 +58,7 @@ export function WeeklySummary({d,w,valid,accept,mode,initial,focusSession}){
  <p>{week.left>0?num(week.left)+' min del objetivo sin repartir':'Objetivos de tiempo cubiertos'}</p>
  {ids.length>0&&<small>Antes de los cambios · {view.baseline.work} min nuevos</small>}</div>
  </div>
+ <WeekComparison d={d} period={prev}/>
  <div className="focus727">
  <h3>Revisión por técnica</h3>
  {rows.length>0&&<button className="flat" aria-pressed={only} onClick={()=>filter(!only)}>{only?'Ver todas · '+rows.length:'Por revisar · '+attention}</button>}
