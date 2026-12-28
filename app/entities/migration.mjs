@@ -88,13 +88,22 @@ export async function prepareInitial(db,u,{generation,raw,afterPage}){
  const {snapshot}=await importV9(raw)
  return prepare(db,u,{generation,base:0,sourceRev:null,mode:'initial',snapshot,afterPage})
 }
+// Crea la ficha de una preparación con su correspondencia. Si la cuenta avanza justo antes, la revisión de partida
+// queda vacía, no se admite y no se escribe nada.
+export async function register(db,u,{generation:g,base,sourceRev,origin,manifest,mapping,count,mode}){
+ try{await db.batch([...mapping.writes,sql(db,`INSERT INTO aire_generations(uid,gen,base,source_rev,origin,manifest,mapping,count,progress,state,mode,created)
+  VALUES(?1,?2,CASE WHEN ${currentRev('?1')}=?3 THEN ?3 END,?4,?5,?6,?7,?8,0,'preparing',?9,unixepoch()) ON CONFLICT(uid,gen) DO NOTHING`,u,g,base,sourceRev,origin,manifest,mapping.digest,count,mode)])
+ }catch(e){await assertBase(db,u,base);throw e}
+}
+async function assertBase(db,u,base){
+ const now=await sql(db,`SELECT ${currentRev('?1')} AS rev`,u).first();if(now.rev!==base)reject(409,'La cuenta cambió')
+}
 async function prepare(db,u,{generation:g,base,sourceRev,mode,snapshot:s,afterPage}){
  if(!u||!token(g)||!Number.isSafeInteger(base)||base<0||!Number.isSafeInteger(base+1))reject(400,'Trabajo no válido')
  const manifest=await fingerprint(s),mapping=await payloadStatements(db,u,s.legacyMap)
  const rows=ordered(s.rows)
- await db.batch([...mapping.writes,sql(db,`INSERT INTO aire_generations(uid,gen,base,source_rev,origin,manifest,mapping,count,progress,state,mode,created)
- VALUES(?,?,?,?,?,?,?,?,0,'preparing',?,unixepoch()) ON CONFLICT(uid,gen) DO NOTHING`,u,g,base,sourceRev,s.origin,manifest,mapping.digest,rows.length,mode)])
  let j=await job(db,u,g)
+ if(!j){await register(db,u,{generation:g,base,sourceRev,origin:s.origin,manifest,mapping,count:rows.length,mode});j=await job(db,u,g)}
  if(j.manifest!==manifest||j.origin!==s.origin||j.base!==base||j.source_rev!==sourceRev||j.mode!==mode||j.mapping!==mapping.digest)reject(409,'La preparación corresponde a otro contenido')
  if(j.state==='sealed')return j
  let offset=j.progress
@@ -109,10 +118,7 @@ async function prepare(db,u,{generation:g,base,sourceRev,mode,snapshot:s,afterPa
   const writes=await writeRows(db,u,g,base+1,page)
   // An obsolete retry or sealed job fails the entire batch before writing.
   writes.unshift(sql(db,`UPDATE aire_generations SET progress=CASE WHEN progress=? AND state='preparing' AND base=${currentRev('aire_generations.uid')} THEN ? ELSE NULL END WHERE uid=? AND gen=?`,start,offset,u,g))
-  try{await db.batch(writes)}catch(e){
-   const now=await sql(db,`SELECT ${currentRev('?')} AS rev`,u,u).first();if(now.rev!==base)reject(409,'La cuenta cambió')
-   throw e
-  }
+  try{await db.batch(writes)}catch(e){await assertBase(db,u,base);throw e}
   if(afterPage)await afterPage(offset)
  }
  j=await job(db,u,g)

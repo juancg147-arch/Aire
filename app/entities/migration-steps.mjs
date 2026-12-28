@@ -6,7 +6,7 @@
 import {importV9,verifyEntity,validateLegacyMap,ENTITY_FORMAT,entityRef} from './codec.mjs'
 import {canonicalJSON,sha256,digestOK,byteLength,CANONICAL_FORMAT} from './canonical.mjs'
 import {sql,all,getHead,writeRows,payloadStatements,content,reject,currentRev} from './d1.mjs'
-import {activate,fingerprint} from './migration.mjs'
+import {activate,fingerprint,register} from './migration.mjs'
 import {sweepAbandoned} from './retention.mjs'
 import {currentDiary,DIARY_LIMIT,revisionOK} from '../persistence.mjs'
 export const STEP_ROWS=20,STEP_BYTES=192*1024
@@ -29,13 +29,7 @@ async function begin(db,u,{generation:g,base,origin,manifest,count,legacyMap},mo
  try{await sweepAbandoned(db,u)}catch{}
  const mapping=await payloadStatements(db,u,legacyMap)
  let j=await job(db,u,g)
- if(!j){
-  // Si la cuenta avanza justo ahora, la revisión de partida queda vacía, no se admite y no se escribe nada.
-  try{await db.batch([...mapping.writes,sql(db,`INSERT INTO aire_generations(uid,gen,base,source_rev,origin,manifest,mapping,count,progress,state,mode,created)
-   VALUES(?1,?2,CASE WHEN ${currentRev('?1')}=?3 THEN ?3 END,?4,?5,?6,?7,?8,0,'preparing',?9,unixepoch()) ON CONFLICT(uid,gen) DO NOTHING`,u,g,base,mode==='restore'?null:base,origin,manifest,mapping.digest,count,mode)])
-  }catch(e){const now=mode==='restore'?await getHead(db,u):await sql(db,'SELECT rev FROM diaries WHERE uid=?',u).first();if(now?.rev!==base)reject(409,'La cuenta cambió');throw e}
-  j=await job(db,u,g)
- }
+ if(!j){await register(db,u,{generation:g,base,sourceRev:mode==='restore'?null:base,origin,manifest,mapping,count,mode});j=await job(db,u,g)}
  if(j.mode!==mode||j.base!==base||j.origin!==origin||j.manifest!==manifest||j.count!==count||j.mapping!==mapping.digest)reject(409,'La preparación corresponde a otro contenido')
  return progress(usable(j))
 }

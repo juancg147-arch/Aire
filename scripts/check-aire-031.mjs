@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import {memoryD1} from './medir-piezas.mjs'
 import {previewFixture} from './preview-fixture.mjs'
 import {today} from '../app/model.js'
+import {sha256} from '../app/entities/canonical.mjs'
 import {getHead,executeD1,entityAt} from '../app/entities/d1.mjs'
-import {exportRevision,verifyBackup} from '../app/entities/migration.mjs'
+import {exportRevision,verifyBackup,prepareMigration,prepareInitial,prepareRestore,activate} from '../app/entities/migration.mjs'
 import {command,putChange,reviseEntity} from '../app/entities/repository.mjs'
 import {beginSteps,beginRestore,putStep,finishSteps,goBack,migrateFromDevice,restoreFromDevice} from '../app/entities/migration-steps.mjs'
 import {sweepAbandoned} from '../app/entities/retention.mjs'
@@ -151,6 +152,25 @@ await save()
 assert.equal((await beginRestore(DB,u,live.begin)).state,'sealed');assert.equal((await putStep(DB,u,live.late)).state,'sealed')
 assert.deepEqual(await finishSteps(DB,u,{generation:live.generation}),await getHead(DB,u));assert.deepEqual(await sweepAbandoned(DB,u),{generations:0})
 console.log('OK Los pasos repetidos de una restauración ya activada conservan su respuesta.')
+
+// Segunda revisión de #79: las preparaciones de mantenimiento tampoco dejan ficha si la cuenta avanza al crearla.
+const stored=who=>['aire_generations','aire_versions','aire_payloads','aire_chunks'].map(t=>db.prepare('SELECT count(*) n FROM '+t+' WHERE uid=?').get(who).n)
+const who='mantenimiento-ficticio',fresh='inicial-ficticia',backup={rev:7,raw,digest:await sha256(raw)},gm='mantenimiento-ficticio-01'
+db.prepare('INSERT INTO diaries(uid,body,rev) VALUES(?,?,7)').run(who,raw)
+await assert.rejects(during(D=>prepareMigration(D,who,{generation:gm,backup}),()=>db.prepare('UPDATE diaries SET rev=8 WHERE uid=?').run(who)),gone)
+assert.deepEqual(stored(who),[0,0,0,0])
+await assert.rejects(during(D=>prepareInitial(D,fresh,{generation:gm,raw}),()=>db.prepare('INSERT INTO diaries(uid,body,rev) VALUES(?,?,1)').run(fresh,raw)),gone)
+assert.deepEqual(stored(fresh),[0,0,0,0])
+// Con la revisión vigente sigue funcionando, y repetir una preparación ya activada devuelve la misma.
+backup.rev=8;const ready=await prepareMigration(DB,who,{generation:gm,backup})
+await activate(DB,who,{generation:gm,manifest:ready.manifest,operationId:'activar-mantenimiento-01',sourceRaw:raw});assert.equal((await getHead(DB,who)).rev,9)
+const edit=async()=>{const h=await getHead(DB,who),r=await entityAt(DB,who,h.rev,'session',initial.rows.find(x=>x.kind==='session').key);await executeD1(DB,who,command({uid:who,generation:h.generation,baseRev:h.rev,operationId:'guardar-mantenimiento-'+h.rev,changes:[putChange(await reviseEntity(r,{payload:{...r.payload,takeaway:'guardado '+h.rev}}),r)]}))}
+await edit();const back={generation:'mantenimiento-ficticio-02',rev:9,base:10,backupManifest:await verifyBackup(await exportRevision(DB,who,10))},held=stored(who)
+await assert.rejects(during(D=>prepareRestore(D,who,back),async()=>{await edit();held.splice(0,4,...stored(who))}),gone);assert.deepEqual(stored(who),held)
+back.base=11;back.backupManifest=await verifyBackup(await exportRevision(DB,who,11))
+const restored=await prepareRestore(DB,who,back),op={generation:back.generation,manifest:restored.manifest,operationId:'activar-mantenimiento-02'}
+const receipt=await activate(DB,who,op);await edit();assert.deepEqual(await activate(DB,who,op),{...receipt,latestRev:13});whole()
+console.log('OK Las preparaciones de mantenimiento no dejan restos si la cuenta avanza al empezar.')
 
 const kept=gens();head=await getHead(DB,u)
 const body=JSON.stringify((await (await import('../app/entities/codec.mjs')).reconstruct(await exportRevision(DB,u,head.rev))))
