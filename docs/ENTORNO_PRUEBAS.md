@@ -54,7 +54,7 @@ Fuentes: [Claude](https://support.claude.com/en/articles/9547008), [ChatGPT Site
 - Una sola persona ficticia. Se descarta cualquier identidad que llegue en la petición.
 - «Reiniciar» recupera los ejemplos para todos los dispositivos. Uno que tuviera el reloj en marcha conserva su borrador y avisa.
 - Se actualiza cuando `main` cambia y sus comprobaciones pasan (`.github/workflows/entorno-pruebas.yml`). Los datos ficticios se mantienen entre versiones.
-- **Apagado** hasta que Juan ponga `AIRE_PRUEBAS_ACTIVO` a `si`: esa es su confirmación.
+- **Activo** desde el 28/12/2026, confirmado por Juan. Se apaga con `AIRE_PRUEBAS_ACTIVO` a `no`.
 
 ### Acceso
 - Una clave larga abre el entorno y se recuerda 30 días en cada dispositivo. Se renueva sola al abrir Aire con menos de 15 días por delante.
@@ -98,7 +98,8 @@ En la pestaña *Variables*, crear `AIRE_PRUEBAS_ACTIVO` con el valor `si`. Despu
 
 ### Cerrar, volver atrás y recuperar
 - **Cerrar enseguida**, también desde el móvil: *Actions → Entorno de pruebas → Run workflow → cerrar*. Poner además `AIRE_PRUEBAS_ACTIVO` a `no` para que no se reabra.
-- **Una versión falla:** revertir su PR; el entorno se actualiza solo. Si falla la propia actualización, sigue la versión anterior.
+- **Una versión no funciona:** tras cada actualización, el guion entra con la clave y lee el diario. Si falla, vuelve solo a la versión anterior y la ejecución queda en rojo. Si tampoco la anterior responde, o usa otra clave, el entorno se cierra.
+- **Una versión funciona, pero no convence:** revertir su PR; el entorno se actualiza solo.
 - **Datos estropeados:** «Reiniciar». Son ficticios.
 - **Token dudoso:** revocarlo en Cloudflare y crear otro. Nada más depende de él.
 - **Clave dudosa o dispositivo perdido:** cambiar `AIRE_CLAVE` y ejecutar *Run workflow*. Todas las sesiones dejan de valer.
@@ -113,12 +114,31 @@ El plan gratuito se detiene al alcanzar sus topes, no cobra.
 | [100.000 peticiones al día](https://developers.cloudflare.com/workers/platform/limits/) | Cientos |
 | [100.000 filas escritas y 5 millones leídas al día](https://developers.cloudflare.com/workers/platform/pricing/) | Cientos |
 | 3 MB comprimidos por versión | 1,8 MB |
-| 10 ms de proceso por petición | **Ajustado.** Medido aparte con el diario ficticio de 183 KB: unos 3 ms al leer y 7 al guardar, en caliente |
+| 500 MB por base de datos | 12 revisiones recientes y 14 diarias: unos 5 MB con el diario ficticio, 40 MB con el máximo de 1,5 MB |
+| 10 ms de proceso por petición | El límite más ajustado. Ver abajo |
 
-Si un guardado supera el límite, falla y Aire conserva el borrador. Un diario grande no cabría: habría que contar con ello al valorar Cloudflare como alojamiento definitivo.
+**Proceso.** Con una sola persona, Cloudflare arranca el entorno en frío a menudo. Medido en local, con el simulador incluido, en la primera petición de cada tipo:
+
+| Primera petición | Antes | Ahora | Motivo |
+| --- | --- | --- | --- |
+| Abrir Aire | 171 ms | 9 ms | La página de inicio se prepara al desplegar y no se generan ejemplos en el servidor |
+| Leer el diario | 150 ms | 32 ms | Si el diario coincide con la huella de su último guardado, no se vuelve a interpretar |
+
+Sirven para comparar; no son el consumo de Cloudflare. Para medirlo allí: *Actions → Entorno de pruebas → Run workflow → medir*. Guarda y lee diarios ficticios de 183 KB a 1,4 MB con un usuario aparte, indica si alguno falla y los borra. Los milisegundos exactos están en *Workers & Pages → aire-pruebas → Metrics*; con el permiso opcional *Account Analytics: leer* en el token aparecen también en el resumen.
+
+Si un guardado supera el límite, falla y Aire conserva el borrador.
+
+### En el iPhone y el iPad
+Safari → Compartir → *Añadir a pantalla de inicio*. Se instala como **Aire Pruebas**, con icono marrón. Un acceso directo creado antes del 28/12/2026 hay que quitarlo y volver a añadirlo.
+
+- La aplicación instalada puede pedir la clave una vez, aunque Safari ya esté dentro. Después se renueva con el uso.
+- Una versión nueva se abre sola al volver a Aire si no hay nada a medias. Si lo hay, aparece *Actualizar Aire*.
+- El nombre y los iconos (`/manifest.webmanifest`, `/icono-180.png`, `/icono-192.png`, `/icono-512.png`) se ven sin la clave, porque el iPhone los pide sin la sesión. No contienen datos. Es lo único abierto.
 
 ### Sin comprobar todavía
-El guion se ha ensayado completo con Cloudflare simulado. Solo la primera ejecución real confirmará los permisos exactos del token y el consumo de proceso.
+La instalación, el teclado, la pantalla encendida y el sonido tras una llamada, en un iPhone y un iPad reales.
+
+La vuelta automática a la versión anterior se ha ensayado con Cloudflare simulado.
 
 ## Límites
 No se ha probado en Safari ni en dispositivos reales. GitHub usa WebKit, el motor de Safari, en tamaños de iPhone y iPad.

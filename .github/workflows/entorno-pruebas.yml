@@ -12,7 +12,7 @@ on:
       accion:
         description: Qué hacer
         type: choice
-        options: [actualizar, cerrar]
+        options: [actualizar, medir, cerrar]
         default: actualizar
 concurrency:
   group: entorno-pruebas
@@ -43,15 +43,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$ACCION" = cerrar ] || [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$(git rev-parse HEAD)" ]; then echo "si=si" >> "$GITHUB_OUTPUT"
+          if [ "$ACCION" != actualizar ] || [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$(git rev-parse HEAD)" ]; then echo "si=si" >> "$GITHUB_OUTPUT"
           else echo 'Hay un cambio más reciente en main: se actualizará con él.' >> "$GITHUB_STEP_SUMMARY"; fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.vigente.outputs.si == 'si'
         with:
           node-version: 22
       - name: Compilar, sin credenciales
-        if: steps.vigente.outputs.si == 'si' && env.ACCION == 'actualizar'
-        run: npm run install:ci && npm run build
+        if: steps.vigente.outputs.si == 'si' && env.ACCION != 'cerrar'
+        run: npm run install:ci && if [ "$ACCION" = actualizar ]; then npm run build; fi
       - name: Actualizar o cerrar
         if: steps.vigente.outputs.si == 'si'
         env:

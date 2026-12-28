@@ -827,3 +827,20 @@ button.launch734{min-height:44px;color:var(--green);font-size:.87rem;padding:8px
  .tabset>button,main button,.tabset button,.player>.row button,.editline .cta button,.longOpts81 button,.study81 .longNote81 .noteTop81 button,.calendarActionsB2 button,.appointmentActionsB2 button,.activeReturnB2 button,.resumeB2 button,.monthGridB2 button,.planScheduleB2 .cta button,.roundRowB3 select,.draft731 summary,.compare734 summary{min-height:44px}
  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
 }
+/* Instalada o en horizontal: nada queda bajo la muesca ni bajo la barra de inicio. */
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.studying81 .study81{padding-top:10px}
+.studyDock81{padding-left:max(11px,calc((100vw - 850px)/2),env(safe-area-inset-left));padding-right:max(11px,calc((100vw - 850px)/2),env(safe-area-inset-right))}
+@media(max-width:720px){.shell81 nav{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}.pageSheet{padding-top:max(14px,env(safe-area-inset-top))}}
+/* AIRE-023 · Alineación entre secciones. */
+.timeSummaryB3{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.timeSummaryB3>div{justify-content:space-between}
+.libtabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.planningActions75,.direct717{align-items:stretch}
+.planningActions75>*,.planningActions75 .w71entry{margin:0;height:100%}
+.pageSheet .sheethead,.pageSheet .adjustFoot{background:var(--paper)}
+@media(min-width:721px){.shell81 .status{min-width:min(210px,24vw);justify-content:center;text-wrap:balance}}
+@media(max-width:720px){.pageSheet{padding-top:0}.pageSheet .sheethead{padding-top:max(14px,env(safe-area-inset-top))}}
+.appointmentB2:not(.heroAppointmentB2) .direct717 button{margin:0;padding-inline:8px;font-size:.88rem}
+@media(min-width:361px){.planningActions75 .w71entry,.appointmentB2:not(.heroAppointmentB2) .direct717 button{white-space:nowrap}.planningActions75 .w71entry{padding-inline:8px}}

@@ -4,7 +4,7 @@ const {devices,...engines}=require('playwright'),assert=require('node:assert/str
 const root=path.resolve(__dirname,'../..'),dir=path.join(root,'outputs/entorno'),wrangler=path.join(root,'node_modules/wrangler/bin/wrangler.js'),engine=process.env.AIRE_NAVEGADOR||'chromium',shots=process.argv[2]
 const data=fs.mkdtempSync(path.join(os.tmpdir(),'aire-pruebas-')),port=8900+Math.floor(Math.random()*90),origin='http://localhost:'+port,env={...process.env,CI:'1',WRANGLER_SEND_METRICS:'false'}
 // Así nombra WebKit una petición propia interrumpida al recargar la página.
-const cancelled=/localhost:\d+\/api\/\S+ due to access control checks\.$/
+const cancelled=/localhost:\d+\/(api\/\S+|version\.json) due to access control checks\.$/
 const start=(...vars)=>{const p=spawn(process.execPath,[wrangler,'dev','--config','wrangler.json','--local','--persist-to',data,'--ip','127.0.0.1','--port',String(port),'--inspector-port','0',...vars],{cwd:dir,env,stdio:['ignore','pipe','pipe']});p.log='';for(const s of [p.stdout,p.stderr])s.on('data',x=>p.log+=x);return p}
 const stop=p=>new Promise(r=>{p.on('close',r);p.kill('SIGTERM')})
 const ready=async()=>{for(let i=0;i<60;i++){try{return await fetch(origin+'/prueba/version')}catch{await new Promise(r=>setTimeout(r,500))}}throw Error('El servidor no arranca')}
@@ -18,16 +18,23 @@ async function main(){
   await ready()
   const {PATHS}=await import('./cloudflare.mjs'),{derive,COOKIE}=await import('./acceso.mjs'),key='clave-Ficticia-solo-9417',lock=await derive(key)
   const shut=async(status,headers)=>{for(const x of [...PATHS,'/aire.svg','/local/aire.html','/signin-with-chatgpt'])for(const method of ['GET','POST','HEAD','OPTIONS']){const r=await fetch(origin+x,{method,headers,redirect:'manual'});assert.equal(r.status,status,method+' '+x+' debe estar cerrado');assert(!r.headers.get('set-cookie'));assert(!/aire-|sessions/i.test((await r.text()).replaceAll(COOKIE,'')),x+' no revela nada')}}
-  await shut(503,{});await stop(server)
+  const shutPaths=async xs=>{for(const x of xs)assert.equal((await fetch(origin+x,{redirect:'manual'})).status,401,x)}
+  await shut(503,{});assert.equal((await fetch(origin+'/icono-180.png')).status,503);await stop(server)
   // Con cerradura: sin sesión, con una inventada y con identidades de fuera.
   server=start('--var','CERRADURA:'+lock);await ready()
   const later=Math.floor(Date.now()/1000)+3600;await shut(401,{});await shut(401,{Accept:'text/html',Cookie:COOKIE+'='+later+'.'+lock,'Cf-Access-Authenticated-User-Email':'persona@example.com','oai-authenticated-user-id':'persona-ficticia'})
+  // Sin entrar solo se ven el nombre y los iconos, y no abren ninguna otra ruta.
+  assert.equal((await (await fetch(origin+'/manifest.webmanifest')).json()).name,'Aire Pruebas');for(const n of [180,192,512])assert.equal((await fetch(origin+'/icono-'+n+'.png')).headers.get('content-type'),'image/png')
+  await shutPaths(['/version.json','/icono-180.png/../api/log','/icono-180.png/','/%2Fapi/log','/prueba/inicio.html','/prueba/ejemplos.js','/prueba/medida']);assert.equal((await fetch(origin+'/icono-180.png',{method:'POST'})).status,401)
   const enter=(clave,headers={})=>fetch(origin+'/prueba/entrar',{method:'POST',redirect:'manual',headers,body:new URLSearchParams({clave})})
   for(const [clave,headers] of [['otra-Clave-ficticia-99'],[''],[lock],[key,{Origin:'https://otro.example.com'}]]){const r=await enter(clave,headers);assert.equal(r.status,401);assert(!r.headers.get('set-cookie'))}
   const opened=await enter(key),cookie=opened.headers.get('set-cookie').split(';')[0];assert.equal(opened.status,303);assert.equal(opened.headers.get('location'),'/')
   // WebKit no guarda en http://localhost una sesión que exige conexión segura: ese motor usa el modo local.
   const locked=engine==='chromium',me=locked?{Cookie:cookie}:{};if(!locked){await stop(server);server=start('--var','AIRE_LOCAL:1');await ready()}
   const version=await (await fetch(origin+'/prueba/version',{headers:me})).json();assert(version.commit&&version.text.includes(version.commit))
+  // Los ejemplos no los genera el servidor: se cargan al desplegar o al reiniciar.
+  const {previewFixture}=await import('../preview-fixture.mjs'),{today}=await import('../../app/model.js'),load=body=>fetch(origin+'/prueba/reiniciar',{method:'POST',headers:{...me,'x-aire':'1'},body})
+  assert.equal((await load('{}')).status,400);assert.equal((await load(JSON.stringify(previewFixture(today())))).status,200)
   console.log('OK Cerrado sin configurar, sin clave y con sesiones inventadas')
   const log=async()=>(await (await fetch(origin+'/api/log',{headers:{...me,'oai-authenticated-user-id':'otra-persona'}})).json())
   assert.equal((await fetch(origin+'/',{headers:me})).status,200);const first=await log();assert.equal(first.uid,'persona-ficticia','no se acepta una identidad de fuera');assert(first.log.sessions.length)
@@ -40,12 +47,19 @@ async function main(){
   await phone.button(/^Empezar ahora/).click();const started=await saved(first.rev,'inicio de la sesión');assert(started.log.sessions.some(s=>!s.done))
   await tablet.p.reload();await tablet.p.getByText('Estudio en curso').waitFor();await tablet.shot('ipad')
   console.log('OK Lo iniciado en el iPhone se continúa en el iPad')
+  // Versión nueva: con un estudio en curso solo avisa.
+  const back=x=>x.p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))
+  await tablet.p.route('**/version.json',x=>x.fulfill({json:{shell:'otra-version'}}));await back(tablet);await tablet.p.getByText('Hay una actualización disponible.').waitFor();assert(await tablet.p.evaluate(()=>!sessionStorage.getItem('aire-version')))
   // Conexión de ChatGPT: lectura de la misma cuenta ficticia.
   const mcp=await (await fetch(origin+'/mcp',{method:'POST',headers:me,body:JSON.stringify({id:1,method:'tools/call',params:{name:'consultar_agenda',arguments:{}}})})).json();assert(!mcp.result.isError);assert(JSON.parse(mcp.result.content[0].text).dias.length)
   console.log('OK Consulta de la agenda como ChatGPT')
   // El iPad reinicia. El iPhone tenía el reloj en marcha: Aire conserva su tiempo y avisa, no lo borra.
   const restart=async x=>{await x.button('Reiniciar').click();await x.button('Pulsa otra vez').click();await x.p.waitForURL('**/prueba/limpiar.html').catch(()=>{});await x.p.waitForURL(origin+'/');await x.p.getByText(version.text).waitFor();await x.p.getByText('Al día').first().waitFor();assert.equal(await x.p.getByText('Estudio en curso').count(),0)}
   await restart(tablet);const reset=await log();assert(reset.rev>started.rev);assert(!reset.log.sessions.some(s=>!s.done))
+  // Sin nada a medias se abre sola, una vez.
+  await tablet.p.evaluate(()=>{window.antes=true});await back(tablet);await tablet.p.waitForFunction(()=>!window.antes);await tablet.p.getByText('Al día').first().waitFor()
+  await tablet.p.evaluate(()=>{window.antes=true});await back(tablet);await tablet.p.getByText('Hay una actualización disponible.').waitFor();await tablet.p.waitForTimeout(800);assert(await tablet.p.evaluate(()=>window.antes),'no recarga en bucle');await tablet.p.unroute('**/version.json')
+  console.log('OK Una versión nueva se abre sola solo si no hay nada a medias')
   await phone.p.reload();await phone.p.getByText('Borradores pendientes').first().waitFor();await phone.shot('borrador')
   await restart(phone);await tablet.p.reload();await tablet.p.getByText('Al día').first().waitFor();assert(!(await log()).log.sessions.some(s=>!s.done))
   console.log('OK Reiniciar recupera los ejemplos; un reloj en marcha en otro dispositivo no se pierde sin avisar')
@@ -66,6 +80,31 @@ async function main(){
    await phone.context.setOffline(false);assert((await saved(before.rev,'lo hecho sin red')).log.sessions.some(s=>!s.done))
    console.log('OK Lo estudiado sin conexión llega a la cuenta al volver la red')
   }
+  // Empezar en el iPhone, cerrar, seguir en el iPad y volver al iPhone, sin recargar ni pulsar nada para sincronizar.
+  await phone.p.reload();await phone.p.getByText(version.text).waitFor();await phone.p.getByText('Estudio en curso').or(phone.p.getByText('Al día')).first().waitFor();await phone.p.waitForTimeout(1500)
+  await restart(phone);await restart(tablet);await phone.p.reload();await phone.p.getByText('Al día').first().waitFor()
+  const hide=(x,on)=>x.p.evaluate(on=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>on});document.dispatchEvent(new Event('visibilitychange'))},on)
+  let sends=0;phone.p.on('request',x=>{if(x.method()==='POST'&&x.url().endsWith('/api/log'))sends++})
+  const at=(await log()).rev;await phone.button(/^Empezar ahora/).click();const began=await saved(at,'inicio');await phone.p.waitForTimeout(12500);assert.equal(sends,1,'el reloj no envía el diario cada 10 segundos')
+  const t0=Date.now();await hide(phone,true);const closed=await saved(began.rev,'pausa al cerrar');assert(Date.now()-t0<2000);const mine=closed.log.sessions.find(s=>!s.done);assert.equal(mine.timer.at,0,'queda en pausa');assert(mine.elapsed>=12||JSON.stringify(mine)!==JSON.stringify(began.log.sessions.find(s=>!s.done)))
+  await hide(tablet,true);await hide(tablet,false);await tablet.p.getByText('Estudio en curso').waitFor();await tablet.button(/^(Continuar|Reanudar)/).click();const again=await saved(closed.rev,'continuar en el iPad');await tablet.p.waitForTimeout(2500);await hide(tablet,true);const second=await saved(again.rev,'pausa en el iPad')
+  await hide(phone,false);await phone.p.getByText('Al día').first().waitFor({state:'attached'});await phone.p.waitForTimeout(700);assert.equal((await log()).rev,second.rev,'mirar no guarda nada');assert.equal(await phone.p.getByText('Hay cambios de otro dispositivo').count(),0)
+  await phone.button(/^Seguir/).click();const third=await saved(second.rev,'seguir en el iPhone');assert.equal(third.log.sessions.filter(s=>!s.done).length,1);await phone.shot('vuelta')
+  // Cierre brusco sin haber activado el uso sin conexión: el reloj no se pierde ni pide revisión.
+  await phone.p.route('**/api/log',x=>x.request().method()==='POST'?x.abort():x.continue());await phone.p.waitForTimeout(10500);await phone.p.unroute('**/api/log');await phone.p.reload();await phone.p.getByText('Estudio en curso').waitFor();const rescued=await saved(third.rev,'lo pendiente tras el cierre')
+  assert.equal(rescued.log.sessions.filter(s=>!s.done).length,1);assert.equal(await phone.p.getByText('Borradores pendientes').count(),0)
+  await phone.p.reload();await phone.p.getByText('Al día').first().waitFor();assert.equal(await phone.p.getByText('Borradores pendientes').count(),0,'no reaparece')
+  // El iPad termina con la sesión mientras el iPhone la tenía abierta: el iPhone vuelve a Inicio.
+  const last=(await log()).rev;await phone.button(/^(Continuar|Reanudar)/).click();const resumed=await saved(last,'reanudar');await phone.p.waitForTimeout(1500);await hide(phone,true);await saved(resumed.rev,'pausa')
+  await tablet.p.reload();await tablet.p.getByText(version.text).waitFor();await tablet.p.getByText('Estudio en curso').waitFor();await restart(tablet);const over=(await log()).rev;await hide(phone,false)
+  await phone.p.getByRole('heading',{name:'Inicio',level:1}).waitFor();assert.equal(await phone.p.getByText('Estudio en curso').count(),0);await phone.p.waitForTimeout(700);assert.equal((await log()).rev,over)
+  console.log('OK Empezar en el iPhone, cerrar, seguir en el iPad y volver')
+  // La medida de consumo usa otro usuario ficticio y no deja rastro ni toca el diario de prueba.
+  if(locked){
+   const {measure}=await import('./cloudflare.mjs'),was=await log(),rows=await measure('',key,[{name:'Actual',log:was.log}],{times:3,load:(u,o)=>fetch(u.replace('https://',origin),o)})
+   assert.equal(rows[0].save.fallos+rows[0].read.fallos,0);assert.deepEqual(await log(),was)
+   const left=await (await fetch(origin+'/api/log',{headers:{...me,'x-aire-medida':'1'}})).json();assert.equal(left.rev,0);assert.equal(left.uid,'medicion-ficticia')
+  }
   // La entrada se renueva al abrir Aire. Si aun así caduca con el reloj en marcha, nada se pierde.
   if(locked){
    const {session}=await import('./acceso.mjs'),old=(await session(lock,Date.now()/1000-20*86400)).split(';')[0],visit=c=>fetch(origin+'/',{headers:{Accept:'text/html',Cookie:c}})
@@ -81,4 +120,4 @@ async function main(){
   assert.deepEqual(errors,[])
  }finally{await browser?.close();await stop(server);fs.rmSync(data,{recursive:true,force:true})}
 }
-main().catch(e=>{console.log('FALLO entorno · '+e.message);process.exitCode=1})
+main().catch(e=>{console.log("FALLO entorno · "+(process.env.DETALLE?e.stack:e.message));process.exitCode=1})

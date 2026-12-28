@@ -105,15 +105,22 @@ await test('Borrador corrupto conectado queda visible, no inicia escritura ni se
 })
 await test('Recuperación explícita desde misma revisión y descarga del checkpoint',async()=>{
  const u=uid+'-recover';reset(new Storage(),u);const before=altered('remoto');seed(u,before)
- const log=altered('borrador');const key=draftKey(u,'previous');storage.setItem(key,encodeJournal({uid:u,rev:1},log,true))
+ const log=altered('borrador');const key=draftKey(u,'previous');storage.setItem(key,encodeJournal({uid:u,rev:1,restoreIntent:true},log,true))
  const a=await open();a.settings();confirmation=false;await a.click('Recuperar');assert.equal(postCount,0)
  confirmation=true;await a.click('Recuperar');await until(()=>getDB(u).rev===2,'confirmación recuperación')
  assert.deepEqual(getDB(u).log,log);assert.deepEqual(loadCheckpoint(storage,checkpointKey(u,'unused')),before)
  a.settings();assert.equal(a.value(),'borrador');a.click('Descargar punto recuperable local');assert.deepEqual(await (await fetchBlob(downloads.at(-1).url)).json(),before)
 })
+await test('AIRE-022: un único borrador de la misma revisión continúa solo, con punto recuperable; dos piden revisión',async()=>{
+ const u=uid+'-auto';reset(new Storage(),u);const before=altered('remoto');seed(u,before);confirmation=false
+ const log=altered('borrador'),key=draftKey(u,'previous');storage.setItem(key,encodeJournal({uid:u,rev:1},log,true))
+ const a=await open();await until(()=>getDB(u).rev===2,'borrador enviado');assert.deepEqual(getDB(u).log,log);assert.deepEqual(loadCheckpoint(storage,checkpointKey(u,'unused')),before);assert.equal(storage.getItem(key),null);await until(()=>a.status()==='Al día','al día')
+ const v=uid+'-auto2';reset(new Storage(),v);seed(v,before);for(const k of ['uno','dos'])storage.setItem(draftKey(v,k),encodeJournal({uid:v,rev:1},altered(k),true))
+ const b=await open();assert.match(b.status(),/Borradores pendientes/);await delay(450);assert.equal(getDB(v).rev,1);assert.deepEqual(getDB(v).log,before)
+})
 await test('Si cambia el diario mientras se verifica la recuperación, se conserva la edición y no se sustituye',async()=>{
  const u=uid+'-race';reset(new Storage(),u);seed(u,altered('remoto'))
- const key=draftKey(u,'previous');storage.setItem(key,encodeJournal({uid:u,rev:1},altered('borrador'),true))
+ const key=draftKey(u,'previous');storage.setItem(key,encodeJournal({uid:u,rev:1,restoreIntent:true},altered('borrador'),true))
  const a=await open();a.settings();const gate=deferred();holdGet=gate;const action=a.click('Recuperar')
  // Simulates a queued callback that crosses a pending async action.
  a.edit('edición posterior');gate.resolve();await action;assert.match(alerts.at(-1),/cambió/);assert.equal(a.value(),'edición posterior');assert.equal(getDB(u).rev,1)

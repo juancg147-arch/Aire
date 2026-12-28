@@ -1,6 +1,7 @@
 // @ts-nocheck
 'use client'
 import {dayText,many,sessionCount} from './words.mjs'
+import {newVersion,firstTry,idle,canInstall,shareable} from './app-shell.mjs'
 import {entityRef} from './entities/codec.mjs'
 import {EntityConflictPanel} from './EntityConflictPanel'
 import {ProposalInbox} from './ProposalInbox'
@@ -34,7 +35,7 @@ import {Guide,Library,alternatives} from './Library'
 import {CatalogProvider} from './CatalogContext'
 import {displayExercise,savePersonalExercise,cleanCatalogueExercise} from './catalogue.mjs'
 import {libraryPush,libraryLeave,libraryResetContext,exerciseTarget,libraryDestination} from './library-navigation.mjs'
-import {DIARY_LIMIT,bytes,revisionOK,currentDiary,restoreDiary,readRemote,readJournal,scanDrafts,draftKey,checkpointKey,saveCheckpoint,loadCheckpoint,persistConnected,flushConnected,sendOperation,newOperationId,equalLog,writeLocalJournal,withDeadline,unfinishedBranch} from './persistence.mjs'
+import {DIARY_LIMIT,bytes,revisionOK,currentDiary,restoreDiary,readRemote,readJournal,scanDrafts,draftKey,checkpointKey,saveCheckpoint,loadCheckpoint,persistConnected,flushConnected,sendOperation,newOperationId,equalLog,writeLocalJournal,withDeadline,unfinishedBranch,planSend,sending,canAdopt} from './persistence.mjs'
 import {capacityInfo,sizeText,checkedHistory,checkedRevision,RECENT_REVISIONS,DAILY_REVISION_DAYS} from './recovery.mjs'
 import {deviceStore,deviceRecord,openDevice,prepareShell} from './replica.mjs'
 import {reconcile,compareText} from './reconcile.mjs'
@@ -65,7 +66,15 @@ const demo=typeof __AIRE_DEMO__!=='undefined'&&__AIRE_DEMO__
 const storeKey=demo?'aire-b63-ensayo-1':'aire-local-2'
 const minutesOf=xs=>xs.reduce((t,x)=>t+Number(x.min),0)
 const getLog=()=>withDeadline(async signal=>{const r=await fetch('/api/log',{cache:'no-store',signal});if(!r.ok||r.redirected)throw new SyncError(r.redirected?401:r.status,'No se pudo confirmar la cuenta.');return r.json()})
+// Una pestaña abierta sigue siendo dueña de su borrador: otra no lo recupera por su cuenta.
+const holdDraft=key=>{try{navigator.locks?.request(key,()=>new Promise(()=>{})).catch(()=>{})}catch{}}
+const openElsewhere=async key=>{try{return !!key&&!!(await navigator.locks?.query())?.held.some(x=>x.name===key)}catch{return true}}
 function downloadRaw(raw,filename='Aire-'+today()+'.json'){
+ const files=shareable(raw,filename)
+ if(files)navigator.share({files}).catch(e=>{if(e?.name!=='AbortError')saveRaw(raw,filename)})
+ else saveRaw(raw,filename)
+}
+function saveRaw(raw,filename){
  const a=document.createElement('a');a.download=filename;a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function download(log,filename){downloadRaw(JSON.stringify(log),filename)}
@@ -285,17 +294,17 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   if(x.rev===0&&stored?.head?.rev===0&&!x.log)x.diary=restoreDiary(stored.head.log,{now:true})
   if(stored?.head?.rev>x.rev)throw Error('La cuenta no ha confirmado la última revisión conocida.')
   setGrant(grant);save.uid=x.uid;save.loadingUid=null;save.rev=x.rev;save.base=clone(x.diary);save.baseVerified=x.baseVerified===true;save.beforeSend=verifySender
-  save.storage=draftKey(x.uid,newOperationId());M(x.message||'')
+  save.storage=draftKey(x.uid,newOperationId());holdDraft(save.storage);M(x.message||'')
   let drafts;try{drafts=scanDrafts(localStorage,x.uid,x,save.storage)}catch{drafts={ok:false,found:[]}}
   const pendingBranches=()=>(stored?.branches||[]).filter(z=>!z.ok||!equalLog(z.log,x.log)||z.inflight&&!equalLog(z.inflight.log,x.log))
-  const unfinished=grant&&drafts.ok?unfinishedBranch(drafts.found,pendingBranches(),x):null
-  if(unfinished)try{
-   await device.commit(grant,{uid:x.uid,branch:unfinished})
+  const draft=drafts.found[0],unfinished=drafts.ok&&!await openElsewhere(draft?.key)?unfinishedBranch(drafts.found,pendingBranches(),x):null
+  if(unfinished&&grant)try{
+   await device.commit(grant,{uid:x.uid,branch:{...unfinished,rev:undefined}})
    const next=await device.snapshot(x.uid)
    if(next?.grant?.id===grant.id){
     stored=next
     // Ya está en el dispositivo; se retira solo si nadie la ha cambiado entretanto.
-    if(localStorage.getItem(unfinished.key)===unfinished.raw){localStorage.removeItem(unfinished.key);drafts.found=[]}
+    if(localStorage.getItem(draft.key)===draft.raw){localStorage.removeItem(unfinished.key);drafts.found=[]}
    }
   }catch{}
   if(save.locked)return
@@ -318,6 +327,17 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    adopt(next);S(save.offline?'Sin conexión · guardado en dispositivo':'Borrador recuperado · pendiente')
    if(!save.offline)save.t=setTimeout(flush,50)
    return
+  }
+  // Sin acceso sin conexión, lo pendiente está solo en este navegador. Si nadie más ha guardado, continúa.
+  if(!grant&&unfinished&&found.length===1&&!save.offline){
+   const next=restoreDiary(draft.log,{now:true}),old={rev:save.rev,base:save.base}
+   save.rev=unfinished.rev;save.base=clone(unfinished.base);save.pending=clone(next);save.inflight=unfinished.rev===draft.rev?draft.inflight:null
+   if(checkpointNow(x.diary)&&stage(next,true)){
+    if(localStorage.getItem(draft.key)===draft.raw)localStorage.removeItem(draft.key)
+    adopt(next);S('Borrador recuperado · pendiente');save.t=setTimeout(flush,50)
+    return
+   }
+   Object.assign(save,old,{pending:null,inflight:null})
   }
   REC(found);adopt(x.diary)
   if(found.length){save.conflict=true;S('Borradores pendientes · revisa Ajustes');return}
@@ -425,6 +445,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   if(!save.pending)return
   if(bytes(save.pending)>DIARY_LIMIT){S('Diario supera el límite · exporta ahora');return}
   if(save.conflict&&save.failure===409){if(!save.hasReview)return syncConflict();return}
+  clearTimeout(save.t);sending(save)
   await flushConnected(save,{persist:journal,send:o=>sendOperation(fetch,o),status:v=>{if(!save.locked)S(v)}})
   if(save.locked)return
   if(save.failure===401||save.failure===403){lockAccount();return}
@@ -563,7 +584,12 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   load()
   const accordion=e=>{const el=e.target;if(el?.tagName!=='DETAILS'||!el.open||!el.parentElement)return;for(const sibling of el.parentElement.children)if(sibling!==el&&sibling.tagName==='DETAILS'&&sibling.open)sibling.open=false}
   document.addEventListener('toggle',accordion,true)
-  const check=()=>{if(!entityRepository&&!demo&&location.protocol!=='file:'&&!document.hidden)fetch('/version.txt',{cache:'no-store'}).then(r=>r.text()).then(v=>{if(Number(v)>8.5)W(true)}).catch(()=>{})}
+  const check=async back=>{
+   if(entityRepository||demo||local||location.protocol==='file:'||document.hidden)return
+   const version=await newVersion();if(!version)return
+   W(true)
+   if(back&&idle(save,!!document.querySelector?.('dialog[open]'))&&firstTry(version))location.reload()
+  }
   async function refresh(){
    if(entityRepository?.checkAccess){
     if(save.locked||!save.latest||save.busy)return
@@ -585,7 +611,15 @@ export default function App({local=false,fixture=null,entityRepository=null,init
     if(save.pending&&!save.busy&&!save.action){await flush();return}
     if(!save.busy&&!save.pending&&!save.conflict&&x.rev>save.rev){
      if(save.grant)await save.device.commit(save.grant,{uid:x.uid,head:{rev:x.rev,log:x.diary,baseVerified:x.baseVerified===true}})
-     R(true);S('Cambios disponibles en la cuenta')
+     const now=running(save.latest),box=document.activeElement?.tagName
+     if(canAdopt(save,{open:!!document.querySelector?.('dialog[open]'),typing:['INPUT','TEXTAREA','SELECT'].includes(box),running:!!now?.timer?.at})){
+      save.rev=x.rev;save.base=clone(x.diary);save.baseVerified=x.baseVerified===true;save.sourceBranch=null;save.superseded=null;save.rebases=0
+      adopt(x.diary);R(false)
+      const ok=journal(x.diary,false)
+      // El estudio abierto aquí terminó o se cambió en el otro dispositivo.
+      if(save.tab===0&&running(x.diary)?.sessionId!==now?.sessionId){TR([]);scrollPositions.current[5]=0;T(5);window.scrollTo(0,0)}
+      S(ok?'Al día':'Cuenta al día · sin copia local')
+     }else{R(true);S('Cambios disponibles en la cuenta')}
     }else if(wasOffline&&!save.pending&&!save.conflict)S('Al día')
     if(wasOffline&&save.grant&&!save.shellReady&&!save.locked){
      const prior=save.grant
@@ -605,7 +639,7 @@ export default function App({local=false,fixture=null,entityRepository=null,init
    network(true)
    if(!save.pending&&!save.conflict)S(save.deviceFailure?'Sin conexión · exporta ahora':'Sin conexión · guardado en dispositivo')
   }
-  check();const visibility=()=>{if(document.hidden)flush();else{check();refresh()}}
+  check();const visibility=()=>{if(document.hidden)setTimeout(flush,0);else{check(true);refresh()}}
   const storage=e=>{if(!local&&(save.uid||save.loadingUid)&&e.newValue){try{if(e.key==='aire-b62-revoke'&&e.newValue===save.grant?.id){setGrant(null);if(save.offline)lockAccount();return}if(e.key==='aire-b62-auth'&&e.newValue!==(save.uid||save.loadingUid)){lockAccount();return}const x=JSON.parse(e.newValue);if(x.uid===save.uid&&x.dirty===false&&x.rev>save.rev&&!save.pending&&!save.busy)R(true)}catch{}}}
   const exit=e=>{
    if(save.locked)return
@@ -615,7 +649,8 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   window.addEventListener('storage',storage);window.addEventListener('online',refresh);window.addEventListener('offline',disconnect);window.addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',visibility)
   return ()=>{window.removeEventListener('beforeunload',exit);document.removeEventListener('toggle',accordion,true);window.removeEventListener('storage',storage);window.removeEventListener('online',refresh);window.removeEventListener('offline',disconnect);window.removeEventListener('pageshow',refresh);document.removeEventListener('visibilitychange',visibility)}
  },[])
- function update(){
+ function update(clock){
+  clock=clock===true
   if(save.locked)return
   if(save.failure===409)reviewUI(null)
   prepare(d);
@@ -640,8 +675,12 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   save.pending=clone(d)
   const ok=journal(d,true)
   if(save.capacity.level==='full'){clearTimeout(save.t);S('Diario supera el límite · exporta ahora');return}
-  S(save.conflict?(ok?'Conflicto de versiones · conserva tu borrador':'Conflicto de versiones · sin copia local · exporta ahora'):ok?'Guardando…':'Sin espacio local · guardando en cuenta')
-  clearTimeout(save.t);if(!save.offline||globalThis.navigator?.onLine!==false)save.t=setTimeout(flush,400)
+  if(!clock||!ok||save.conflict)S(save.conflict?(ok?'Conflicto de versiones · conserva tu borrador':'Conflicto de versiones · sin copia local · exporta ahora'):ok?'Guardando…':'Sin espacio local · guardando en cuenta')
+  if(save.offline&&globalThis.navigator?.onLine===false){clearTimeout(save.t);save.due=0;return}
+  // Al ocultar Aire, el iPhone puede detenerla enseguida: la pausa se envía sin esperar.
+  if(globalThis.document?.hidden&&!clock){flush();return}
+  const wait=planSend(save,clock);if(wait===null)return
+  clearTimeout(save.t);save.t=setTimeout(flush,wait)
  }
  function change(o,k,v){o[k]=v;update()}
  function go(i,reset=false,contextual=false){
@@ -937,6 +976,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  <button className="wide" disabled={busy||offline} onClick={previousAccount}>Descargar revisión inmediatamente anterior</button>
  </details>}
  {!entityRepository&&<label>Restaurar una copia de Aire<input type="file" accept=".json,application/json" disabled={busy||!restoreAvailable()} onChange={e=>{restoreFile(e.target.files[0]);e.target.value=''}}/></label>}</section>
+ {!demo&&canInstall()&&<details><summary>Usar como aplicación</summary><p>En Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». Aire se abrirá con su icono y a pantalla completa. Los registros son los mismos.</p></details>}
  <details><summary>Reloj y avisos</summary><p>Las pausas breves cuentan dentro de las tandas. Entra en el reloj de tanda para cambiar la distribución. Al navegar a otra sección se pausa el reloj. El cronómetro de ejecución registra tiempo de práctica, no detecta sonido por micrófono.</p><label className="check"><input type="checkbox" checked={!d.muted} onChange={e=>change(d,'muted',!e.target.checked)}/>Avisos sonoros en primer plano</label><label className="check"><input type="checkbox" checked={!d.noVisual} onChange={e=>change(d,'noVisual',!e.target.checked)}/>Avisos visuales</label><label className="check"><input type="checkbox" checked={!d.noDynamics} onChange={e=>change(d,'noDynamics',!e.target.checked)}/>Animación de reguladores</label><label className="check"><input type="checkbox" checked={!!d.haptics} onChange={e=>change(d,'haptics',e.target.checked)}/>Avisos hápticos (si el dispositivo los admite)</label><label className="check"><input type="checkbox" checked={!!d.autoBlockRest} onChange={e=>change(d,'autoBlockRest',e.target.checked)}/>Empezar siguiente tanda automáticamente tras el descanso</label><label className="check"><input type="checkbox" checked={!!d.keepBackground} onChange={e=>change(d,'keepBackground',e.target.checked)}/>Mantener reloj al ocultar la app, si el navegador lo permite</label><p>Mantén la pantalla encendida para escuchar los avisos. El tiempo previsto es una orientación: el reloj admite tiempo adicional. El tiempo real se registra al pausar o confirmar el ejercicio. Puedes corregirlo en Detalles.</p>
  {d.presets.map((x,i)=><div className="row" key={i}>{x.title}<button onClick={()=>{d.presets.splice(i,1);update()}}>Quitar preajuste</button></div>)}</details>
  <details><summary>Escalas de valoración</summary><p>Valoración, sonido y control · 1 inestable, 2 con dificultad, 3 aceptable, 4 bueno, 5 fácil y limpio.</p><p>Esfuerzo y fatiga · 0 reposo, 4 moderado, 6 exigente, 10 máximo. Tu referencia final es 6. Precisión · intentos limpios sobre el total.</p></details>

@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {keepAwake} from './app-shell.mjs'
 import {dayText,many} from './words.mjs'
 import {studyTrace} from './week-trace.mjs'
 import {LearningFields,ReturnField} from './LearningFields'
@@ -114,15 +115,18 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  function sound(){enableStudySound(d,audio)}
  function ping(hz){
   try{const a=audio.current;if(!a||d.muted||document.hidden)return
+   // Una llamada o cambiar de aplicación interrumpe el sonido en el iPhone.
+   if(a.state!=='running')a.resume().catch(()=>{})
    const o=a.createOscillator(),g=a.createGain();o.frequency.value=hz;g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.32);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.33)
   }catch{}
  }
  useEffect(()=>()=>{audio.current?.close?.().catch(()=>{})},[])
  useEffect(()=>{
   if(!s.timer.at)return
-  let lastSecond=-1;const tick=()=>{const stamp=Date.now(),sec=Math.floor((stamp-s.timer.at)/1000);if(sec!==lastSecond){lastSecond=sec;if(sec>=10&&checkpoint(s,stamp))update();N(stamp)}},id=setInterval(tick,200);const hidden=(event)=>{if((document.hidden||event?.type==='pagehide')&&!d.keepBackground&&s.timer.at){freeze(s);s.notice='Pausa al ocultar la aplicación';update()}else tick()};document.addEventListener('visibilitychange',hidden);window.addEventListener('pagehide',hidden)
+  let lastSecond=-1;const tick=()=>{const stamp=Date.now(),sec=Math.floor((stamp-s.timer.at)/1000);if(sec!==lastSecond){lastSecond=sec;if(sec>=10&&checkpoint(s,stamp))update(true);N(stamp)}},id=setInterval(tick,200);const hidden=(event)=>{if((document.hidden||event?.type==='pagehide')&&!d.keepBackground&&s.timer.at){freeze(s);s.notice='Pausa al ocultar la aplicación';update()}else tick()};document.addEventListener('visibilitychange',hidden);window.addEventListener('pagehide',hidden)
   return ()=>{clearInterval(id);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('pagehide',hidden)}
  },[s.timer.at,d.keepBackground])
+ useEffect(()=>{if(live)return keepAwake()},[live])
  useEffect(()=>{
   if(!s.timer.at||!b){last.current='';return}
   const sig=[t.pos,j,q.i,q.resting,!!v.countdown].join('-')

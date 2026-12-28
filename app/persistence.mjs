@@ -80,11 +80,15 @@ export function scanDrafts(storage,uid,remote,currentKey=''){
 export function unfinishedBranch(found,branches,remote){
  const z=found.length===1?found[0]:null
  if(!z?.ok||!z.dirty||z.legacy||z.restoreIntent||branches.length>1)return null
- const mine=branches[0]
+ const mine=branches[0],same=(rev,raw,base,baseVerified)=>({key:z.key,token:newOperationId(),rev,raw,base:structuredClone(base),baseVerified,updated:Date.now()})
  // localStorage se escribe antes que el dispositivo: con la misma clave, es lo más reciente.
  if(mine&&(!mine.ok||mine.key!==z.key||mine.rev!==z.rev||mine.restoreIntent))return null
- if(!mine&&(remote.baseVerified!==true||remote.rev!==z.rev||!currentDiary(remote.log)))return null
- return {key:z.key,token:newOperationId(),raw:z.raw,base:structuredClone(mine?mine.base:remote.log),baseVerified:mine?mine.baseVerified===true:true,updated:Date.now()}
+ if(mine)return same(z.rev,z.raw,mine.base,mine.baseVerified===true)
+ if(remote.baseVerified!==true||!currentDiary(remote.log))return null
+ if(remote.rev===z.rev)return same(z.rev,z.raw,remote.log,true)
+ // El último envío sí llegó, pero la aplicación se cerró antes de saberlo: lo pendiente continúa desde ahí.
+ if(z.inflight&&remote.rev===z.rev+1&&equalLog(z.inflight.log,remote.log))return same(remote.rev,JSON.stringify({format:1,uid:z.uid,rev:remote.rev,dirty:true,log:z.log}),remote.log,true)
+ return null
 }
 export function persistConnected(storage,save,log,dirty){
  try{
@@ -184,3 +188,15 @@ export function writeLocalJournal(storage,save,log,dirty){
   return {ok:true,conflict:false}
  }catch{return {ok:false,conflict:false}}
 }
+
+// El reloj en marcha se guarda en el dispositivo cada 10 s, y en la cuenta como mucho una vez por minuto.
+export const CLOCK_SEND=60000
+export function sendDelay(save,clock,now=Date.now()){
+ const wait=clock?Math.max(400,CLOCK_SEND-(now-(save.sentAt||0))):400
+ // Un latido del reloj no retrasa un envío que ya estaba previsto antes.
+ return clock&&save.due>now&&save.due<=now+wait?null:wait
+}
+export function planSend(save,clock,now=Date.now()){const wait=sendDelay(save,clock,now);if(wait!==null)save.due=now+wait;return wait}
+export const sending=(save,now=Date.now())=>{save.due=0;save.sentAt=now}
+// ¿Se puede mostrar lo guardado desde otro dispositivo sin perder nada de este?
+export const canAdopt=(save,{open=false,typing=false,running=false}={})=>[0,5].includes(save.tab)&&!open&&!typing&&!running&&!save.pending&&!save.inflight&&!save.busy&&!save.action&&!save.conflict&&!save.localConflict&&!save.locked&&!save.offline&&!save.editorOpen&&!save.hasReview&&!save.restoreIntent

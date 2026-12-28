@@ -10,6 +10,9 @@ async function digest(text:string){
  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
  return Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')
 }
+// Un diario que coincide con la huella de su último guardado ya se validó entonces: no hace falta
+// volver a interpretarlo entero. Sin huella, o si no coincide, se valida como siempre.
+async function sealed(row:{rev:number,body:string,operation_hash?:string|null}|null){return !!row&&revisionOK(row.rev)&&row.rev>0&&!!row.operation_hash&&await digest((row.rev-1)+':'+row.body)===row.operation_hash}
 export async function GET(req:Request){
  const u=authenticated(req)
  if(!u)return reply({message:'Inicia sesión'},401)
@@ -45,7 +48,11 @@ export async function GET(req:Request){
    if(!validBackup(log)||!revisionOK(r.rev)||r.rev===0)return reply({message:'La copia anterior requiere revisión.'},422)
    return reply({uid:u,rev:r.rev,log})
   }
-  const r=await db.prepare("SELECT body,rev FROM diaries WHERE uid=?").bind(u).first<any>(),m=await db.prepare("SELECT message FROM notes WHERE uid=?").bind(u).first<any>()
+  const r=await db.prepare("SELECT body,rev,operation_hash FROM diaries WHERE uid=?").bind(u).first<any>(),m=await db.prepare("SELECT message FROM notes WHERE uid=?").bind(u).first<any>()
+  if(await sealed(r)){
+   const text='{"uid":'+JSON.stringify(u)+',"rev":'+r.rev+',"log":'+r.body+(m?.message===undefined?'':',"message":'+JSON.stringify(m.message))+'}'
+   return new Response(text,{headers:{...headers,'Content-Type':'application/json'}})
+  }
   const log=r?JSON.parse(r.body):null
   if(r&&(!log||!validBackup(log)||!revisionOK(r.rev)||r.rev===0))return reply({message:'El diario de la cuenta requiere revisión. No se sustituirá.'},422)
   return reply({uid:u,rev:r?.rev||0,log,message:m?.message})
@@ -86,11 +93,12 @@ export async function POST(req:Request){
   else{
    // A concurrent retry can already have committed; check its receipt below.
    // Do not replace even syntactically valid but schema-invalid server data.
-   const before=await db.prepare("SELECT body,rev FROM diaries WHERE uid=?").bind(u).first<any>()
+   const before=await db.prepare("SELECT body,rev,operation_hash FROM diaries WHERE uid=?").bind(u).first<any>()
    if(before&&before.rev===rev){
     let previous
-    try{previous=JSON.parse(before.body)}catch{return reply({message:'El diario existente requiere revisión. No se sustituyó.'},422)}
-    if(!validBackup(previous)||bytes(previous)>DIARY_LIMIT)return reply({message:'El diario existente requiere revisión. No se sustituyó.'},422)
+    const trusted=await sealed(before)
+    if(!trusted)try{previous=JSON.parse(before.body)}catch{return reply({message:'El diario existente requiere revisión. No se sustituyó.'},422)}
+    if(!trusted&&(!validBackup(previous)||bytes(previous)>DIARY_LIMIT))return reply({message:'El diario existente requiere revisión. No se sustituyó.'},422)
     await db.prepare("UPDATE diaries SET body=?,rev=rev+1,operation_id=?,operation_hash=? WHERE uid=? AND rev=? AND body=?").bind(body,operationId,hash,u,rev,before.body).run()
    }
   }
