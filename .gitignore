@@ -58,3 +58,6 @@ yarn-error.log*
 
 # Also ignore a local dependency symlink
 /node_modules
+
+# Versiones de prueba generadas
+/outputs/
