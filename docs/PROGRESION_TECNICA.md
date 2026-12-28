@@ -75,6 +75,7 @@ Un solo mecanismo y una tabla pequeña de configuración. Cada familia declara s
 
 | Familia (técnica) | Ejes decisivos | Resultados que se leen hoy | Lo que hoy no consta |
 | --- | --- | --- | --- |
+| Calentamiento (0) | Todos los que consten: no hay una tarea común que permita ignorar alguno | Recuento, sonido, control | — |
 | Notas largas (1) | Recorrido, duración, descanso, dinámica | Contenido realizado, marca de cada nota, sonido y control | Estabilidad medida; solo se conoce como valoración |
 | Bending (2) | Tempo, registro, duración, descanso | Recuento, sonido, control, dificultad | Excursión y retorno al centro: solo en objetivo o notas |
 | Flujo (3) | Tempo, registro, articulación, dinámica | Recuento, sonido, control | Continuidad como dato propio |
@@ -205,22 +206,60 @@ Ninguno cambia con esta especificación. Cada cambio futuro llevará comparació
 
 | N.º | Entrega | Necesita de Juan |
 | --- | --- | --- |
-| **1** | **Evaluación individual:** `progress.mjs`, niveles de comparación e informe de diferencias con el cálculo anterior | Nada nuevo: solo lee y no cambia nada visible |
+| **1** | **Evaluación individual:** cálculo de solo lectura (1A) y un bloque plegado en Evolución (1B) | Aprobar el alcance de 1A y 1B |
 | 2 | Interpretación multidimensional: qué ejes se movieron, notas largas nota a nota, facetas de registro | — |
 | 3 | Comparación a lo largo del tiempo: ventanas, mantenimiento y respuesta tras un descanso | — |
 | 4 | Perfiles de biblioteca como contexto | Coordinar con Codex |
 | 5 | Estados por ejercicio en la semana | Alcance |
 | 6 | Propuestas: fichas con resultado idéntico y, después, reglas nuevas una a una | Autorización expresa (D21-D) |
-| 7 | Presentación en Evolución | Aprobar el aspecto |
+| 7 | Presentación completa en Evolución | Aprobar el aspecto |
 
-Se recomienda adelantar una versión mínima de la 7 tras la 1 (el ejemplo de §8), para que Juan compruebe pronto si la lectura le resulta útil.
+Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comprobar pronto si la lectura le resulta útil.
 
 ### Primera entrega
-- **Archivos:** `app/progress.mjs` (nuevo), campos de lectura en `app/trainer.mjs`, ampliar `scripts/check-aire-037.mjs` y una fila en `ARQUITECTURA_ENTRENADOR.md`.
-- **Depende de:** #99 integrado y rama actualizada desde `main`.
-- **No incluye:** pantallas, campos en el diario, reglas, propuestas, ni cambios en `tempos`, `reliability`, `followUps`, `tempoAdvice` o `technicalReview`.
-- **Zonas de Codex:** ninguna. No toca `app/knowledge/`.
-- **Vuelta atrás:** retirar el módulo. Nada depende de él.
+**Condiciones para empezar:** #99 y #103 integrados y alcance aprobado por Juan. Rama nueva desde `main`. Dos PR, revisados por Codex: 1A y, después, 1B.
+
+**Archivos**
+
+| PR | Archivo | Cambio |
+| --- | --- | --- |
+| 1A | `app/progress.mjs` (nuevo) | `exerciseProgress`, `compareConditions` y la tabla de familias de §4. Funciones puras; no recibe el diario |
+| 1A | `app/trainer.mjs` | `observe` añade `axes`, `returned`, `recheck` y `conflict`; `exerciseFacts` añade `technique`. Solo campos nuevos |
+| 1A | `app/result-data.mjs` | `measurements` devuelve además `conflict`: el total contradice las series. Hoy solo consta dentro de un texto de aviso |
+| 1A | `scripts/aire-037-fixture.mjs`, `scripts/check-aire-037.mjs` | Contrastar `expected` y añadir los casos pendientes de §12 |
+| 1A | `docs/ARQUITECTURA_ENTRENADOR.md` | Una fila en la lista de capacidades |
+| 1B | `app/LearningHistory.tsx` | Un bloque plegado, «Por intención y condición» |
+| 1B | Recorridos | Abrir el bloque y un registro citado, en iPhone y iPad |
+
+**Funciones que se reutilizan**
+
+| Función | Para | No se vuelve a escribir |
+| --- | --- | --- |
+| `exerciseFacts` | Registros, modalidad, referencias y orden | Lectura del diario |
+| `exerciseParameters` | Duración, descanso, repeticiones y recorrido, con los valores por defecto de Aire y lo cambiado en la sesión | Reglas de series con reloj y de notas largas |
+| `sequence`, `measurements`, `metricValue` | Series, recuentos y valores ausentes | Conversión de datos |
+| `tempos`, `reliability`, `followUps` | Bloque `legacy`, sin tocarlo | Cálculo anterior |
+| `drill` de Evolución (1B) | Abrir los registros citados | Navegación |
+
+**Contratos que se conservan**
+- **Diario:** ni campos nuevos ni escrituras. Nada de lo calculado se guarda ni se exporta.
+- **Hechos de #99:** ningún campo existente cambia de nombre, valor o significado. `condition` sigue siendo `key`.
+- **`measurements`:** `values`, `warnings`, `info`, `peak`, `mixed` y `blocked`, idénticos.
+- **Cálculos actuales:** `key`, `tempos`, `reliability`, `followUps`, `compareLater`, `tempoAdvice`, `technicalReview` y `strongTake`, sin cambios. Los 27 `legacy` son la prueba.
+- **Reglas:** `defaultRules` sigue vacío y `evaluateRules` no recibe la lectura nueva.
+- **Ajeno:** `app/knowledge/`, la biblioteca, Estudio, la planificación y las notas de la semana.
+
+**Decisiones técnicas tomadas**
+1. **Series vacías:** sin intención, tempo, recuento, resultado ni esfuerzo, no cuentan como exposición.
+2. **Orden dentro del día:** el de las series y el de los ejercicios en la sesión. Entre dos sesiones del mismo día, el del diario.
+3. **Respuesta «al volver»:** se asocia a una condición solo si ese registro tiene una. Si tiene varias, va a `unattributed`.
+4. **Notas largas:** una condición por recorrido, con la duración, el descanso y la dinámica de cada nota. El contenido sale de `coverage`. La lectura nota a nota queda para la entrega 2.
+5. **Textos de registro, articulación y dinámica:** se comparan como están escritos, igual que hoy. Dos escrituras distintas cuentan como diferencia.
+6. **Técnica sin familia** (una futura): como Calentamiento.
+
+**1B, qué se vería.** Dentro del historial de aprendizaje del ejercicio, cerrado al entrar y con el ejemplo de §8. Usa toda la historia del ejercicio y lo dice, aunque el filtro de Evolución sea más corto: una referencia anterior al filtro sigue siéndolo. Sin registros con recuento, resultado o intención, no aparece.
+
+**Vuelta atrás:** revertir cada PR. Retirar 1B no afecta a 1A, y nada guardado depende de ninguno.
 
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 25 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
@@ -249,6 +288,10 @@ Se añadirán con el módulo, porque necesitan varios ejercicios o los hechos de
 2. Cada recuento cita registros existentes, sin repetir ninguno.
 3. La prueba falla si se mezcla la exploración, si se promedian porcentajes o si explorar cierra una comprobación.
 4. Ningún texto dice «perdido», «dominado» ni da una puntuación.
+5. Con los campos nuevos, los hechos de #99 dan lo mismo en todo lo anterior: se compara cada observación sin ellos.
+6. Cada decisión técnica de §11 tiene su caso, incluida una respuesta «al volver» con dos tempos.
+7. Las diez técnicas y una desconocida dan una lectura, sin errores ni ejes inventados.
+8. **1B:** cerrado al entrar; cada recuento abre sus registros; corregir uno desde el Historial actualiza la lectura; nada se desborda en iPhone ni iPad; el resto de Evolución no cambia.
 
 ## 13. Riesgos y puntos para revisar
 - **Pocas intenciones anotadas.** Casi todo el historial quedará «sin indicar». Es correcto, pero la lectura será útil sobre todo desde que se empiecen a usar. La propuesta de §6 lo facilita.
