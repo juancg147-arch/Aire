@@ -4,7 +4,7 @@ addEventListener('load',()=>setTimeout(async()=>{
  bar.setAttribute('role','region');bar.setAttribute('aria-label','Entorno de pruebas')
  bar.style.cssText='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:6px 14px;background:#824924;color:white;font:.82rem/1.4 system-ui'
  text.style.cssText='flex:1 1 150px';text.textContent='Prueba · datos ficticios'
- demo.href='/demo/';demo.textContent='Demo';demo.style.cssText='color:white;padding:10px 0'
+ demo.href='/demo/index.html';demo.textContent='Demo';demo.style.cssText='color:white;padding:10px 0'
  button.type='button';button.textContent='Reiniciar';button.style.cssText='min-height:44px;padding:0 14px;background:transparent;color:white;border:1px solid #ffffff80;border-radius:12px;font:inherit'
  let armed=0
  button.onclick=()=>{

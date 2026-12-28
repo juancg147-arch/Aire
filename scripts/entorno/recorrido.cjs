@@ -37,6 +37,16 @@ async function main(){
   await phone.p.reload();await phone.p.getByText('Borradores pendientes').first().waitFor();await phone.shot('borrador')
   await restart(phone);await tablet.p.reload();await tablet.p.getByText('Al día').first().waitFor();assert(!(await log()).log.sessions.some(s=>!s.done))
   console.log('OK Reiniciar recupera los ejemplos; un reloj en marcha en otro dispositivo no se pierde sin avisar')
+  // Sin red: se activa en el iPhone, se abre desde su copia, se empieza a estudiar y se envía al volver.
+  // Playwright no simula la falta de red para los service workers de WebKit.
+  if(engine==='chromium'){
+   await phone.p.reload();await phone.p.getByText('Al día').first().waitFor();const before=await log()
+   await phone.tab('Ajustes');await phone.p.getByText('Uso sin conexión').first().click();await phone.button('Activar en este dispositivo').click();await phone.button('Desactivar acceso sin conexión').waitFor({timeout:20000})
+   await phone.context.setOffline(true);await phone.p.reload();await phone.p.getByText('Sin conexión').first().waitFor();await phone.tab('Inicio');await phone.button(/^Empezar ahora/).click();await phone.p.waitForTimeout(800)
+   assert.equal((await log()).rev,before.rev,'sin red no llega nada');await phone.shot('sin-red')
+   await phone.context.setOffline(false);assert((await saved(before.rev,'lo hecho sin red')).log.sessions.some(s=>!s.done))
+   console.log('OK Lo estudiado sin conexión llega a la cuenta al volver la red')
+  }
   assert.deepEqual(errors,[])
  }finally{await browser?.close();await stop(server);fs.rmSync(data,{recursive:true,force:true})}
 }

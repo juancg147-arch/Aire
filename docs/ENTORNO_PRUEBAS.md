@@ -42,7 +42,7 @@ Fuentes: [Claude](https://support.claude.com/en/articles/9547008), [ChatGPT Site
 | Copia y restauración | Sí | Sí |
 | Mismo diario en iPhone, iPad y ordenador | No | Sí |
 | Guardado en servidor, borradores y conflictos | No | Sí |
-| Service worker y uso sin conexión | No | Disponible, sin recorrido automático |
+| Uso sin conexión y envío al volver | No | Sí |
 | Consultas MCP | No | Sí, contra la base ficticia; sin conectar ChatGPT |
 | Inicio de sesión de ChatGPT Sites | No | No: lo sustituye Cloudflare Access |
 

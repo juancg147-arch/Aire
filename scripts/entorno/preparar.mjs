@@ -18,7 +18,7 @@ write(out+'/wrangler.json',JSON.stringify({
  name:'aire-pruebas',main:'entrada.js',no_bundle:true,rules:[{type:'ESModule',globs:['**/*.js','**/*.mjs'],fallthrough:true}],
  compatibility_date:source.compatibility_date,compatibility_flags:source.compatibility_flags,
  workers_dev:true,preview_urls:false,observability:{enabled:false},
- assets:{directory:'cliente',binding:'ASSETS',run_worker_first:true},
+ assets:{directory:'cliente',binding:'ASSETS',run_worker_first:true,html_handling:'none'},
  d1_databases:[{binding:'DB',database_name:'aire-pruebas',database_id:env.AIRE_D1||'00000000-0000-4000-8000-000000000001',migrations_dir:'migraciones'}],
  vars:{AIRE_VERSION:JSON.stringify(made),ACCESS_TEAM:env.ACCESS_TEAM||'',ACCESS_AUD:env.ACCESS_AUD||''}
 },null,1))
