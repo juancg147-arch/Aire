@@ -210,7 +210,16 @@ export function createOfflineReplica(storage,remote,{legacyReader=readLegacyAcco
   return {rows:out,next:p.next}
  }
  const cleanStage=async(t,u,s)=>{if(s.stage){await t.clear('stage',u);s.stage=null}}
- async function refresh(g,{maxPages=Infinity}={}){
+ // Una descarga que quedó a medias puede apuntar a una revisión que ya no se conserva: se empieza de nuevo.
+ async function refresh(g,options={}){
+  const resumed=!!(await state(g)).stage
+  try{return await download(g,options)}catch(e){
+   if(!resumed||e.status!==404)throw e
+   await rw(g,async(t,s)=>{await cleanStage(t,g.uid,s);await save(t,g,s)})
+   return download(g,options)
+  }
+ }
+ async function download(g,{maxPages=Infinity}={}){
   check(maxPages===Infinity||integer(maxPages)&&maxPages>0)
   const initial=await state(g)
   if(initial.pending)fail('PENDING','Resuelve primero los cambios pendientes')

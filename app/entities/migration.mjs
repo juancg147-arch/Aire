@@ -4,6 +4,7 @@ import {importV9,reconstruct,copySnapshot,assemble,ENTITY_FORMAT} from './codec.
 import {canonicalJSON,sha256,CANONICAL_FORMAT,byteLength} from './canonical.mjs'
 import {sql,all,getHead,readRows,writeRows,payloadStatements,content,metaColumns,receipt,reject,ref} from './d1.mjs'
 import {relationsOf} from './repository.mjs'
+import {assertKept} from './retention.mjs'
 const token=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{16,80}$/.test(v)
 const ordered=rows=>rows.slice().sort((a,b)=>ref(a)<ref(b)?-1:ref(a)>ref(b)?1:0)
 export async function fingerprint(s){
@@ -49,9 +50,7 @@ async function loadSnapshot(db,u,j,rev,verifyStage=false){
  return snapshot
 }
 export async function exportRevision(db,u,rev){
- const c=await sql(db,'SELECT gen FROM aire_commits WHERE uid=? AND rev=?',u,rev).first()
- if(!c)reject(404,'Revisión no disponible')
- const j=await job(db,u,c.gen)
+ const j=await job(db,u,await assertKept(db,u,rev))
  if(!j||j.state!=='sealed')reject(503,'Generación no válida')
  return loadSnapshot(db,u,j,rev)
 }

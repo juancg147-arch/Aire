@@ -2,11 +2,13 @@
 import {all,sql,reject,content,readRows,metaColumns} from './d1.mjs'
 import {canonicalJSON,sha256,byteLength} from './canonical.mjs'
 import {entityKindOK} from './codec.mjs'
+import {assertKept} from './retention.mjs'
 const LIMIT=20, BUDGET=512*1024
 async function scope(db,uid,rev,base){
  const j=await sql(db,`SELECT c.gen AS generation,g.origin,g.mapping FROM aire_commits c
  JOIN aire_generations g ON g.uid=c.uid AND g.gen=c.gen WHERE c.uid=? AND c.rev=? AND g.state='sealed'`,uid,rev).first()
  if(!j)reject(404,'Revisión no disponible')
+ await assertKept(db,uid,rev)
  if(base!==null){
   if(!Number.isSafeInteger(base)||base<1||base>rev)reject(400,'Base no válida')
   const b=await sql(db,'SELECT gen FROM aire_commits WHERE uid=? AND rev=?',uid,base).first()
