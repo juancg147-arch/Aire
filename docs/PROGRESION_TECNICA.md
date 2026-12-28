@@ -41,16 +41,26 @@ La unidad es el **intento anotado**: una serie, o el resultado completo si no ha
 | Aprendizaje en curso | Intentos de aprender o corregir | Sus recuentos, aparte | Consolidación |
 | Consolidación | Intentos de consolidar | Limpios/intentos y días | Que ya esté consolidado |
 | Regularidad | Consolidar y comprobar, repartidos por días | Una línea por día; cada intención con su suma | Un veredicto: no hay mínimo |
-| Retención | Comprobar **otro día**, antes de trabajar ese ejercicio en la jornada; o la respuesta expresa «al volver» | Recuento, fecha y días transcurridos | Garantía de permanencia |
+| Retención | Comprobar **otro día**, sin trabajo previo relacionado en esa jornada; o la respuesta expresa «al volver» | Recuento, fecha y días transcurridos | Garantía de permanencia |
 | Transferencia | Un resultado en otra condición o variante vinculada, **si se planteó la pregunta** | Las dos condiciones y qué cambia | Que cierre la comprobación original |
 
+**Referencia.** Es un logro o una consolidación con al menos un intento limpio, siempre de un día anterior al retorno. Anotar «consolidar» sin un resultado válido no crea referencia; un 0/3 tampoco, aunque se conserva como resultado.
+
 **Estados de la retención**
-- **Sin referencia:** aún no hay consolidación ni logro que comprobar.
+- **Sin referencia:** aún no hay nada que comprobar.
 - **No reevaluado:** hay referencia y no se ha vuelto a comprobar. No es una pérdida.
 - **Solo explorado:** se ha vuelto, pero únicamente explorando. Sigue pendiente.
+- **Observado:** se comprobó otro día, pero en esa jornada hay otro trabajo relacionado y no consta cuál fue antes. Se muestra el recuento sin llamarlo retención.
 - **Comprobado:** se muestra el recuento o la respuesta, sea bueno o malo.
 
-No existe «perdido». Una comprobación hecha después de trabajar el ejercicio ese mismo día es una **respuesta inmediata**. La primera vez en una condición es una primera observación.
+No existe «perdido».
+
+**Orden dentro del día**
+- Las series de un registro sí tienen orden. Comprobar después de aprender, corregir, explorar o consolidar en ese registro es una **respuesta inmediata**.
+- Entre ejercicios o sesiones del mismo día, Aire no guarda ninguna hora: la posición en la lista no demuestra el orden real. Por eso se habla de «observado».
+- **Trabajo relacionado:** otro registro del mismo ejercicio, de la misma técnica principal o que declare trabajarla en «También trabaja», con o sin instrumento. Unas notas largas en la misma sesión no impiden comprobar un ligado.
+
+**Respuesta «al volver».** Vale para una condición solo si el registro tiene una. Con varias queda sin atribuir y no cierra ninguna.
 
 **Tres situaciones que no se confunden:** «0 de 3» es un resultado; «sin recuento» es un dato que falta; «no reevaluado» es algo que no se ha vuelto a hacer.
 
@@ -86,6 +96,7 @@ Un solo mecanismo y una tabla pequeña de configuración. Cada familia declara s
 | Registro (8) y pedales (9) | Registro, articulación, dinámica, duración, descanso | Las cinco facetas, sonido y control | — |
 
 **Reglas de lectura**
+- **Material:** referencia, variante, recorrido y fragmento son decisivos en todas las familias y se comparan uno a uno. Si nadie los indicó, basta la identidad del ejercicio; si constan solo un día, se dice. El número de parte que Aire pone al dividir un bloque por tiempo no es otro fragmento.
 - **Realizado antes que previsto.** Si consta la dinámica, articulación o registro realizados, prevalecen.
 - **Duración:** más segundos no es progreso por sí solo; se muestra junto a sonido y control.
 - **Densidad:** tempo × notas por pulso es una densidad *teórica*. No son ataques ejecutados.
@@ -110,14 +121,24 @@ Primero, la identidad: mismo ejercicio y misma modalidad. Después, los ejes de 
 | **Insuficiente** | Otro ejercicio sin vínculo, otra modalidad, sin resultado o con recuentos contradictorios | No se compara |
 
 - La respuesta nombra siempre los ejes que cambian, los que constan solo en un lado y los que no constan en ninguno.
-- Una comparación directa o parcial puede responder a una comprobación, **salvo** que un eje decisivo conste solo en un lado.
 - La intención no cambia el nivel: decide en qué recuento entra el intento.
 - Si cambian varios ejes, no se atribuye el resultado a ninguno.
+
+**Qué permite concluir.** El nivel no basta: depende de la pregunta.
+
+| Pregunta | Se puede contrastar si | Si no |
+| --- | --- | --- |
+| **Precisión:** ¿sale igual de limpio? | Es directa o parcial y ningún eje decisivo consta solo en un lado. Es lo único que responde a una comprobación | Queda pendiente |
+| **Esfuerzo o regularidad bajo carga:** ¿cuesta menos? | Además, coinciden descanso, sostén y repeticiones previstos, y los intentos realizados | Se muestran ambos datos y qué cambió, sin decir que mejora |
+
+Descanso previsto, descanso medido e intentos realizados se muestran por separado. El descanso medido nunca decide: no hay un margen aprobado para considerarlo igual. Si el previsto no consta en ninguno, se indica.
 
 | Ejemplo | Nivel | Se diría |
 | --- | --- | --- |
 | 96 3/3 con esfuerzo 7, y después 3/3 con 5 | Directa | «Mismo resultado, menor esfuerzo declarado» |
+| 3/3 con esfuerzo 7 y 10 s de descanso, y después 5 y 30 s | Parcial | «Misma precisión. El menor esfuerzo coincide con más descanso» |
 | 3 repeticiones previstas y después 4 | Parcial | «Cambian las repeticiones previstas» |
+| Primer enlace y segundo enlace | Orientativa | «Otro fragmento»; no se suman |
 | 96 hasta Sol5 y 104 hasta Mi5 | Orientativa | «Más rápido y con menos registro» |
 | 16 pulsos a 96 y a 80 | Orientativa | «Más lento; cada frase pasa de 10 a 12 s» |
 | Notas de 12 s ×4 y de 16 s ×3 | Orientativa | «Más duración y menos entradas; 48 s en ambos» |
@@ -169,14 +190,15 @@ Al desplegar: días, registros que se abren al tocarlos, ejes sin indicar y el c
 exerciseProgress(facts, {question?}) → {
   version: 1, exerciseId, practice, off, family,
   conditions: [{axes, unstated, exposure: {days, refs},
-    explore, learn, correct, consolidate, check, immediate, unspecified: {ok, attempts, days, refs} | null,
+    explore, learn, correct, consolidate, check, immediate, unordered, unspecified: {ok, attempts, days, refs} | null,
     uncounted, achievements: [{ref, order, source}], occasions: [{date, purpose, ok, attempts, effort, refs}],
     retention: {state, reference, answers, refs},
-    wholeResult: [{ref, rating, quality, control, effort, content}]}],
+    wholeResult: [{ref, rating, quality, control, effort, provenance, content}]}],
   unattributed, conflicts, transfer, legacy: {tempos, reliability, checks}
 }
-compareConditions(family, a, b) → {level, differs, oneSided, unstated, context}
+compareConditions(family, a, b) → {level, differs, oneSided, unstated, context, supports: ['precision', 'effort']}
 ```
+`refs` identifica cada intento con `sessionId`, `index` y `order`; sin series, `order` es `null`. Cada dato general se cita una vez, con su procedencia: un esfuerzo que sale del máximo de las series no es otra declaración.
 
 | Se reutiliza | Para |
 | --- | --- |
@@ -224,7 +246,7 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 | PR | Archivo | Cambio |
 | --- | --- | --- |
 | 1A | `app/progress.mjs` (nuevo) | `exerciseProgress`, `compareConditions` y la tabla de familias de §4. Funciones puras; no recibe el diario |
-| 1A | `app/trainer.mjs` | `observe` añade `axes`, `returned`, `recheck` y `conflict`; `exerciseFacts` añade `technique`. Solo campos nuevos |
+| 1A | `app/trainer.mjs` | `observe` añade `axes`, `returned`, `recheck` y `conflict`; `exerciseFacts` añade `technique` y, en cada observación, `sameDay`: referencias al trabajo relacionado de ese día. Solo campos nuevos |
 | 1A | `app/result-data.mjs` | `measurements` devuelve además `conflict`: el total contradice las series. Hoy solo consta dentro de un texto de aviso |
 | 1A | `scripts/aire-037-fixture.mjs`, `scripts/check-aire-037.mjs` | Contrastar `expected` y añadir los casos pendientes de §12 |
 | 1A | `docs/ARQUITECTURA_ENTRENADOR.md` | Una fila en la lista de capacidades |
@@ -245,24 +267,22 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 - **Diario:** ni campos nuevos ni escrituras. Nada de lo calculado se guarda ni se exporta.
 - **Hechos de #99:** ningún campo existente cambia de nombre, valor o significado. `condition` sigue siendo `key`.
 - **`measurements`:** `values`, `warnings`, `info`, `peak`, `mixed` y `blocked`, idénticos.
-- **Cálculos actuales:** `key`, `tempos`, `reliability`, `followUps`, `compareLater`, `tempoAdvice`, `technicalReview` y `strongTake`, sin cambios. Los 27 `legacy` son la prueba.
+- **Cálculos actuales:** `key`, `tempos`, `reliability`, `followUps`, `compareLater`, `tempoAdvice`, `technicalReview` y `strongTake`, sin cambios. Los 34 `legacy` son la prueba.
 - **Reglas:** `defaultRules` sigue vacío y `evaluateRules` no recibe la lectura nueva.
 - **Ajeno:** `app/knowledge/`, la biblioteca, Estudio, la planificación y las notas de la semana.
 
 **Decisiones técnicas tomadas**
 1. **Series vacías:** sin intención, tempo, recuento, resultado ni esfuerzo, no cuentan como exposición.
-2. **Orden dentro del día:** el de las series y el de los ejercicios en la sesión. Entre dos sesiones del mismo día, el del diario.
-3. **Respuesta «al volver»:** se asocia a una condición solo si ese registro tiene una. Si tiene varias, va a `unattributed`.
-4. **Notas largas:** una condición por recorrido, con la duración, el descanso y la dinámica de cada nota. El contenido sale de `coverage`. La lectura nota a nota queda para la entrega 2.
-5. **Textos de registro, articulación y dinámica:** se comparan como están escritos, igual que hoy. Dos escrituras distintas cuentan como diferencia.
-6. **Técnica sin familia** (una futura): como Calentamiento.
+2. **Notas largas:** una condición por recorrido, con la duración, el descanso y la dinámica de cada nota. El contenido sale de `coverage`. La lectura nota a nota queda para la entrega 2.
+3. **Textos de registro, articulación y dinámica:** se comparan como están escritos, igual que hoy. Dos escrituras distintas cuentan como diferencia.
+4. **Técnica sin familia** (una futura): como Calentamiento.
 
 **1B, qué se vería.** Dentro del historial de aprendizaje del ejercicio, cerrado al entrar y con el ejemplo de §8. Usa toda la historia del ejercicio y lo dice, aunque el filtro de Evolución sea más corto: una referencia anterior al filtro sigue siéndolo. Sin registros con recuento, resultado o intención, no aparece.
 
 **Vuelta atrás:** revertir cada PR. Retirar 1B no afecta a 1A, y nada guardado depende de ninguno.
 
 ## 12. Aceptación de la primera entrega
-Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 25 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
+Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 
 | Escenario | Casos | Origen |
 | --- | --- | --- |
@@ -278,6 +298,10 @@ Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el ex
 | Otra condición o contexto | `otra-articulacion`, `otras-repeticiones` | P26-04 |
 | Fatiga | `fatiga` | Doc. 23, E15 |
 | Registro anterior | `registro-antiguo` | #91 §6 |
+| Otro fragmento; bloque dividido por tiempo | `otro-fragmento`, `bloque-dividido` | Revisión de #103 |
+| Menos esfuerzo con más descanso | `menos-esfuerzo-mas-pausa` | Revisión de #103 |
+| Otro trabajo de la misma técnica, el mismo día o antes | `intervencion-misma-sesion`, `intervencion-otro-dia`, `otra-tecnica-misma-sesion` | Doc. 29, E19/E20 |
+| Respuesta general con dos tempos | `volver-con-dos-tempos` | Revisión de #103 |
 | Práctica sin instrumento | `sin-instrumento` | S29-03 |
 | Reglas que leen la exploración | `subida-explorando`, `bajada-explorando` | AI-02 |
 
@@ -289,7 +313,7 @@ Se añadirán con el módulo, porque necesitan varios ejercicios o los hechos de
 3. La prueba falla si se mezcla la exploración, si se promedian porcentajes o si explorar cierra una comprobación.
 4. Ningún texto dice «perdido», «dominado» ni da una puntuación.
 5. Con los campos nuevos, los hechos de #99 dan lo mismo en todo lo anterior: se compara cada observación sin ellos.
-6. Cada decisión técnica de §11 tiene su caso, incluida una respuesta «al volver» con dos tempos.
+6. Cada decisión técnica de §11 tiene su caso.
 7. Las diez técnicas y una desconocida dan una lectura, sin errores ni ejes inventados.
 8. **1B:** cerrado al entrar; cada recuento abre sus registros; corregir uno desde el Historial actualiza la lectura; nada se desborda en iPhone ni iPad; el resto de Evolución no cambia.
 
@@ -297,5 +321,6 @@ Se añadirán con el módulo, porque necesitan varios ejercicios o los hechos de
 - **Pocas intenciones anotadas.** Casi todo el historial quedará «sin indicar». Es correcto, pero la lectura será útil sobre todo desde que se empiecen a usar. La propuesta de §6 lo facilita.
 - **Ejes decisivos por familia.** Son una propuesta técnica basada en las investigaciones 13 a 17 y 26. Conviene que Codex la contraste.
 - **Texto libre.** «Do4–Sol5» y «Do4 a Sol5» parecen distintos. Se comparan literalmente y se muestra la diferencia; no se interpretan.
-- **Semana 11 de la investigación 29.** Allí volver a un ejercicio después de *otro* se considera respuesta inmediata. Aquí solo lo es si ese día ya se trabajó el mismo ejercicio.
+- **«Observado» será frecuente.** Si en una sesión hay dos ejercicios de la misma técnica, Aire no puede saber cuál fue primero. Guardar el orden real sería un dato nuevo y necesitaría la autorización de Juan.
+- **Trabajo relacionado.** Usar la técnica y «También trabaja» es un criterio amplio y prudente: puede marcar como «observada» una comprobación que sí fue la primera.
 - **Notas largas.** La primera entrega muestra contenido y valoración, no un recuento por nota.
