@@ -74,6 +74,18 @@ export function scanDrafts(storage,uid,remote,currentKey=''){
   return {ok:true,found}
  }catch{return {ok:false,found}}
 }
+// Al cerrar o recargar, el último cambio llega a localStorage pero puede no llegar al
+// dispositivo. Si nadie más ha cambiado nada no hay conflicto: se incorpora como la rama que
+// era y sigue la recuperación normal. En cualquier otro caso, null: lo decide la persona.
+export function unfinishedBranch(found,branches,remote){
+ const z=found.length===1?found[0]:null
+ if(!z?.ok||!z.dirty||z.legacy||z.restoreIntent||branches.length>1)return null
+ const mine=branches[0]
+ // localStorage se escribe antes que el dispositivo: con la misma clave, es lo más reciente.
+ if(mine&&(!mine.ok||mine.key!==z.key||mine.rev!==z.rev||mine.restoreIntent))return null
+ if(!mine&&(remote.baseVerified!==true||remote.rev!==z.rev||!currentDiary(remote.log)))return null
+ return {key:z.key,token:newOperationId(),raw:z.raw,base:structuredClone(mine?mine.base:remote.log),baseVerified:mine?mine.baseVerified===true:true,updated:Date.now()}
+}
 export function persistConnected(storage,save,log,dirty){
  try{
   const raw=encodeJournal(save,log,dirty)

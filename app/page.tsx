@@ -33,7 +33,7 @@ import {Guide,Library,alternatives} from './Library'
 import {CatalogProvider} from './CatalogContext'
 import {displayExercise,savePersonalExercise,cleanCatalogueExercise} from './catalogue.mjs'
 import {libraryPush,libraryLeave,libraryResetContext,exerciseTarget,libraryDestination} from './library-navigation.mjs'
-import {DIARY_LIMIT,bytes,revisionOK,currentDiary,restoreDiary,readRemote,readJournal,scanDrafts,draftKey,checkpointKey,saveCheckpoint,loadCheckpoint,persistConnected,flushConnected,sendOperation,newOperationId,equalLog,writeLocalJournal,withDeadline} from './persistence.mjs'
+import {DIARY_LIMIT,bytes,revisionOK,currentDiary,restoreDiary,readRemote,readJournal,scanDrafts,draftKey,checkpointKey,saveCheckpoint,loadCheckpoint,persistConnected,flushConnected,sendOperation,newOperationId,equalLog,writeLocalJournal,withDeadline,unfinishedBranch} from './persistence.mjs'
 import {capacityInfo,sizeText,checkedHistory,checkedRevision,RECENT_REVISIONS,DAILY_REVISION_DAYS} from './recovery.mjs'
 import {deviceStore,deviceRecord,openDevice,prepareShell} from './replica.mjs'
 import {reconcile,compareText} from './reconcile.mjs'
@@ -286,7 +286,19 @@ export default function App({local=false,fixture=null,entityRepository=null,init
   setGrant(grant);save.uid=x.uid;save.loadingUid=null;save.rev=x.rev;save.base=clone(x.diary);save.baseVerified=x.baseVerified===true;save.beforeSend=verifySender
   save.storage=draftKey(x.uid,newOperationId());M(x.message||'')
   let drafts;try{drafts=scanDrafts(localStorage,x.uid,x,save.storage)}catch{drafts={ok:false,found:[]}}
-  const branches=(stored?.branches||[]).filter(z=>!z.ok||!equalLog(z.log,x.log)||z.inflight&&!equalLog(z.inflight.log,x.log))
+  const pendingBranches=()=>(stored?.branches||[]).filter(z=>!z.ok||!equalLog(z.log,x.log)||z.inflight&&!equalLog(z.inflight.log,x.log))
+  const unfinished=grant&&drafts.ok?unfinishedBranch(drafts.found,pendingBranches(),x):null
+  if(unfinished)try{
+   await device.commit(grant,{uid:x.uid,branch:unfinished})
+   const next=await device.snapshot(x.uid)
+   if(next?.grant?.id===grant.id){
+    stored=next
+    // Ya está en el dispositivo; se retira solo si nadie la ha cambiado entretanto.
+    if(localStorage.getItem(unfinished.key)===unfinished.raw){localStorage.removeItem(unfinished.key);drafts.found=[]}
+   }
+  }catch{}
+  if(save.locked)return
+  const branches=pendingBranches()
   if(stored&&!save.offline){
    const completed=stored.branches.filter(z=>!branches.includes(z)).map(({key,token})=>({key,token}))
    if(completed.length&&grant)await device.commit(grant,{uid:x.uid,head:{rev:x.rev,log:x.diary,baseVerified:x.baseVerified===true},retire:completed}).catch(()=>{save.deviceFailure=true})
