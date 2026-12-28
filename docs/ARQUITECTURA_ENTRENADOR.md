@@ -82,7 +82,7 @@ El detalle funcional está en los informes [20](investigacion/20-diseno-funciona
 - El informe [24](investigacion/24-validacion-pedagogica-integrada.md) agrupa las decisiones pendientes en diez preguntas (Q24-01 a Q24-10, §13) y propone el itinerario (§12).
 - La [auditoría integral 01–24](investigacion/auditoria-integral-01-24.md) añade correcciones y prioridades (§4 y §8).
 
-Si un informe anterior dice otra cosa, valen estas dos. Aquí solo se ordena el trabajo técnico. **Que estén en `main` no aprueba sus propuestas.**
+Si un informe anterior dice otra cosa, conviene leer antes estas dos. Aquí solo se ordena el trabajo técnico. **Que estén en `main` no aprueba sus propuestas.**
 
 ### Decidido por Juan
 | Decisión | Dónde | Estado | Efecto para el entrenador |
