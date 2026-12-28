@@ -808,3 +808,14 @@ button.launch734{min-height:44px;color:var(--green);font-size:.87rem;padding:8px
 .next745 button{flex:1 1 135px}
 .appointmentB2:not(.heroAppointmentB2) .direct717{display:flex;flex-wrap:wrap}
 .appointmentB2:not(.heroAppointmentB2) .direct717 button{flex:1 1 132px;min-height:44px}
+
+/* Práctica sin instrumento */
+.off746{display:block;color:var(--green);font-weight:600}
+
+/* Registro de aprendizaje */
+.choice746{margin-block:10px}.choice746>small{display:block;color:var(--muted);margin-bottom:6px}
+.choice746>div{display:flex;flex-wrap:wrap;gap:6px}
+.choice746 button{min-height:44px;flex:1 1 auto;padding:8px 12px;font-size:.9rem;margin:0}
+.learn746{overflow-wrap:anywhere}.learn746>summary small{display:block;color:var(--muted);font-weight:400}
+.aim746{margin:6px 0;color:var(--green);overflow-wrap:anywhere}
+.also747{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}

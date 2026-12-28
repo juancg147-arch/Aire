@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {today} from './model.js'
 import {createAgendaProjection,weekDays,validDay,canSchedule,findPlan,occurrenceFor} from './agenda.mjs'
 import {weekOptions,weekEvidence,weekExercise,minimumMinutes} from './week.mjs'
@@ -37,6 +38,7 @@ export function transferOptions(d,start,now=today()){
  const choices=weekOptions(d),unknown=new Set()
  for(const day of evidence.days)for(const {session:s} of agenda.entries(day.date,now)){
   if(s?.date===day.date)s.items.forEach((b,i)=>{
+   if(offInstrument(b))return
    const r=s.results[i]
    if((r.done||hasResult(r))&&!resultTimes(r).measured)unknown.add(b.c)
   })
@@ -50,6 +52,7 @@ export function transferOptions(d,start,now=today()){
   for(const {p,c,o,state} of agenda.entries(day.date,now)){
    if(state!=='scheduled'||!o||!ready(p)||!canSchedule(d,p.id))continue
    for(const [i,b] of p.items.entries()){
+    if(offInstrument(b))continue
     const donor=rows[b.c]
     if(!donor.spare||donor.priority||donor.unknown||priority(b)==='Prioritario')continue
     const available=Math.min(donor.spare,+b.min-minimumMinutes(b))
@@ -57,7 +60,7 @@ export function transferOptions(d,start,now=today()){
     const block=p.items.filter(x=>x.group===b.group)
     if(block.reduce((a,x)=>a+Number(x.min),0)>w.block)continue
     for(const goal of needs){
-     const existing=block.filter(x=>x.c===goal.c)
+     const existing=block.filter(x=>x.c===goal.c&&!offInstrument(x))
      // Do not guess which of several repeated exercises the player meant.
      if(existing.length>1)continue
      const j=existing.length?p.items.indexOf(existing[0]):-1

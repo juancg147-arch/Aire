@@ -28,9 +28,9 @@ function Execution({record:x}){
  <p><b>Realizado</b> · {x.tempos.length?x.tempos.join(' / ')+' BPM':'Sin tempo registrado'}
  {r.reg&&' · '+r.reg}{x.attempts!=null&&' · Intentos '+x.attempts}{x.corrected>0&&' · Corregido ('+x.corrected+')'}</p>
  {x.changed&&<p>Condiciones distintas {[r.reg||b.reg,r.sub||b.sub,r.variant||b.variant,b.articulation,b.dynamic].filter(Boolean).join(' · ')}</p>}
- <p>Total {time('total',t.total)} · Efectivo {time('play',t.play)} · Pausas {time('rest',t.shortRest)} · Otros {time('other',t.other)}
+ <p>Total {time('total',t.total)} · {x.off?'Sin instrumento':'Efectivo'} {time('play',t.play)} · Pausas {time('rest',t.shortRest)} · Otros {time('other',t.other)}
  {t.unknown>0&&' · Sin clasificar '+time('total',t.unknown)}</p>
- <p><b>{x.favorable?'Favorable':!r.rating?'Sin valoración':'Sin evidencia favorable'}</b>
+ <p><b>{x.off?'Práctica sin instrumento':x.favorable?'Favorable':!r.rating?'Sin valoración':'Sin evidencia favorable'}</b>
  {r.rating?' · '+r.rating+'/5':''}{x.warning&&' · '+x.warning}
  {x.tempos.length>1&&' · Sin comparación entre tempos'}</p>
  </>

@@ -1,6 +1,7 @@
 // Shared read-only parameter presentation. Never infer actual execution from a prescription.
 import {noteRoute,cleanNote,dynamicProfile,routeSeconds,duration,allAttempts} from './notes.mjs'
 import {isLong} from './identity.mjs'
+import {practiceLabel} from './practice-mode.mjs'
 import {configuredExercise} from './clock.mjs'
 
 const present=v=>v!==null&&v!==undefined&&(typeof v!=='string'||v.trim()!=='')
@@ -30,15 +31,15 @@ export function exerciseParameters(b,r){
  if(isLong(b)){
   const route=routeParameters(noteRoute(b,r),c.bpm)
   return {kind:'long',minutes,route,tempo:route.tempo,technique:route.technique,
-   compact:join([route.technique,route.tempo]),details:[['Recorrido',route.count+' notas escritas'],['Ejecución prevista',secondsText(route.play)],['Descanso previsto',secondsText(route.rest)],['Total de una vuelta',secondsText(route.total)],['Tempo de referencia',route.tempo.replace(' de referencia','')]]}
+   compact:join([practiceLabel(b),route.technique,route.tempo]),details:[...(practiceLabel(b)?[['Práctica',practiceLabel(b)]]:[]),['Recorrido',route.count+' notas escritas'],['Ejecución prevista',secondsText(route.play)],['Descanso previsto',secondsText(route.rest)],['Total de una vuelta',secondsText(route.total)],['Tempo de referencia',route.tempo.replace(' de referencia','')]]}
  }
  const timed=duration(c.play,0,1)>0,on=timed?duration(c.play,16,1):null,off=timed?duration(c.rest,on):null,count=timed?duration(c.attempt,3,1):positive(c.attempt)?+c.attempt:null
  const tempo=positive(c.bpm)?+c.bpm+' BPM':'Sin fijar',pulse=c.sub||''
  const series=timed?count+' rep. × '+on+' s / '+off+' s de pausa':count?count+' rep. sin reloj de series':''
  const clock=timed?'':c.openClock?'Cronómetro ascendente':''
  const technique=join([c.reg,c.articulation,c.dynamic,series,clock])
- return {kind:'standard',minutes,tempo,pulse,technique,series,timed,on,off,count,compact:join([positive(c.bpm)?tempo:'',pulse,technique]),
-  details:[['Tempo previsto',tempo],...(pulse?[['Pulso',pulse]]:[]),...(c.reg?[['Registro',c.reg]]:[]),...(c.articulation?[['Articulación',c.articulation]]:[]),...(c.dynamic?[['Dinámica',c.dynamic]]:[]),...(count?[['Repeticiones',String(count)]]:[]),...(timed?[['Tocar por repetición',secondsText(on)],['Pausa por repetición',secondsText(off)],['Total de la serie',secondsText((on+off)*count)]]:clock?[['Reloj',clock]]:[])]}
+ return {kind:'standard',minutes,tempo,pulse,technique,series,timed,on,off,count,compact:join([practiceLabel(b),positive(c.bpm)?tempo:'',pulse,technique]),
+  details:[...(practiceLabel(b)?[['Práctica',practiceLabel(b)]]:[]),['Tempo previsto',tempo],...(pulse?[['Pulso',pulse]]:[]),...(c.reg?[['Registro',c.reg]]:[]),...(c.articulation?[['Articulación',c.articulation]]:[]),...(c.dynamic?[['Dinámica',c.dynamic]]:[]),...(count?[['Repeticiones',String(count)]]:[]),...(timed?[['Tocar por repetición',secondsText(on)],['Pausa por repetición',secondsText(off)],['Total de la serie',secondsText((on+off)*count)]]:clock?[['Reloj',clock]]:[])]}
 }
 // A configuration snapshot for display/export; do not alter configuredExercise,
 // which is also used by the progression engine and its comparison keys.

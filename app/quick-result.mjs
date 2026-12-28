@@ -1,13 +1,14 @@
 import {invalid,jump,periods,startClock} from './engine.mjs'
+import {learningKeys,learningError} from './learning.mjs'
 import {hasResult,materializeTime} from './clock.mjs'
-export function resultError(b,r){return invalid(b,r,true)}
+export function resultError(b,r){return invalid(b,r,true)||learningError(r)}
 export function saveResult(s,index,draft){
  if(s.done||s.focus!==index||s.timer.at||s.timer.pos%2)throw Error('Revisa el ejercicio actual antes de guardar.')
  const error=resultError(s.items[index],draft)
  if(error)throw Error(error)
  // Only the editable measurements belong to this panel. Clock and note history remain authoritative.
  const r=s.results[index]
- for(const k of ['rating','bpm','last','sub','reg','keys','quality','control','effort','attempt','ok','min','play','rest','before','after','note','sets','autoMin','autoPlay','autoRestValue']){
+ for(const k of ['rating','bpm','last','sub','reg','keys','quality','control','effort','attempt','ok','min','play','rest','before','after','note','sets','autoMin','autoPlay','autoRestValue',...learningKeys]){
   if(Object.hasOwn(draft,k))r[k]=structuredClone(draft[k])
  }
 }

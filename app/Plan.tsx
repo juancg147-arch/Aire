@@ -22,6 +22,9 @@ import {RoutinePicker} from './RoutinePicker'
 import {ContextBack} from './JourneyActions'
 import {Guide,alternatives,guideItem} from './Library'
 import {units,unitFor} from './guides'
+import {practiceModes,setPractice} from './practice-mode.mjs'
+import {AlsoPicker} from './AlsoFields'
+import {toggleAlso} from './capacities.mjs'
 import {catalogChoices,catalogueEntries,findExercises,displayExercise,cleanCatalogueExercise} from './catalogue.mjs'
 import {minutes,exKey} from './practice.mjs'
 import {Goals} from './practice'
@@ -60,6 +63,10 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
  {locked&&!routine&&<p>Conserva la identidad del ejercicio ya registrado. Para otra variante añade una fila.</p>}
  <div className="grid"><label>Prioridad<select value={priority(b)} onChange={e=>{b.priority=e.target.value;refresh()}}>{['Prioritario','Complementario','Mantenimiento'].map(v=><option key={v}>{v}</option>)}</select></label>
  <label>Minutos previstos<input type="number" inputMode="numeric" min="1" max="120" value={b.min} onChange={e=>{b.min=e.target.value;refresh()}}/></label></div>
+ <label>Objetivo del ejercicio (opcional)<input maxLength={300} value={b.aim||''} placeholder="Ej.: mantener el sonido en el salto" onChange={e=>{if(e.target.value)b.aim=e.target.value;else delete b.aim;refresh()}}/></label>
+ <AlsoPicker b={b} toggle={k=>{toggleAlso(b,k);refresh()}}/>
+ <label>Práctica<select disabled={locked} value={b.practice||''} onChange={e=>{setPractice(b,e.target.value);refresh()}}><option value="">Con instrumento</option>{Object.entries(practiceModes).map(([k,n])=><option key={k} value={k}>{n}</option>)}{b.practice&&!practiceModes[b.practice]&&<option value={b.practice}>Sin instrumento</option>}</select></label>
+ {b.practice&&<p className="note">Se registra aparte: no cuenta como ejecución, ni en los minutos semanales de la técnica, ni para proponer más tempo.</p>}
  {long(b)?<>
  {currentLong?<p className="note">El recorrido actual se edita en Estudio, desde Recorrido.</p>:<>
  {!routine&&<label>Recorrido<select disabled={locked} value={b.noteRoute?'Personalizado':b.route||(/mayor|do6/i.test(b.name)?'Diatónico':'Cromático')} onChange={e=>{delete b.noteRoute;b.route=e.target.value;b.name=b.route==='Registro medio'?'Notas largas en el centro':b.route==='Diatónico'?catalog[1][6].split('|')[1]:catalog[1][5].split('|')[1];b.variant=b.route==='Registro medio'?'Do4 a Do5, diatónico':b.route==='Diatónico'?'Do4 a Do6 en do mayor':'Do4 a Sol3 y Do♯4 a Do5';refresh()}}><option>Cromático</option><option>Diatónico</option><option>Registro medio</option>{b.noteRoute&&<option>Personalizado</option>}</select></label>}

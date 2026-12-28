@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {finalFatigue,reachesLimit,fatigueValue,exerciseAlertReason} from './fatigue.mjs'
 import {measuredValue} from './result-data.mjs'
 import {addDays,weekDays,validDay} from './agenda.mjs'
@@ -19,6 +20,7 @@ function measure(sessions,limit){
   const f=finalFatigue(s)
   if(f!==null)fatigue.push(f)
   s.items.forEach((b,i)=>{
+   if(offInstrument(b))return
    const r=s.results[i],v=rows[b.c],t=resultTimes(r)
    if(!hasResult(r))return
    entries++

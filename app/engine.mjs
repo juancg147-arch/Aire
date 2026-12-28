@@ -3,6 +3,7 @@ import {measurements,measurementError,measuredValue} from './result-data.mjs'
 import {STUDY_SCHEMA,upgradeStudy,clockDefaults,emptyClockStats,configuredExercise} from './clock.mjs'
 import {SCHEMA_VERSION,upgradeAgenda,planEntries,occurrenceFor,canStartOccurrence} from './agenda.mjs'
 import {freshId,archiveAttempt,defaultNotes,noteRoute,routeSignature,duration} from './notes.mjs'
+import {offInstrument} from './practice-mode.mjs'
 import {upgrade,parts,atGroup,groupPlan,rows} from './blocks.mjs'
 import {today,teacher,timeline,start,moveClock} from './model.js'
 import {minutes,logs,exKey,interval} from './practice.mjs'
@@ -22,7 +23,7 @@ export const key=(b,r={})=>{
  const current=long(b)&&(b.noteRoute||r.noteRoute)?routeSignature(noteRoute(b,r)):''
  const base=current?routeSignature(noteRoute({...b,noteRoute:undefined},{q:r.q})):''
  const route=current===base?'':current
- return JSON.stringify([exKey(original),...([...['ref','variant','sub','reg','route','fragment'].map(k=>r[k]||b[k]||''),on,off,count,...(b.articulation||b.dynamic?[b.articulation||'',b.dynamic||'']:[]),...(route?[route]:[])].map(v=>String(v).normalize('NFC').trim().toLowerCase()))])
+ return JSON.stringify([exKey(original),...([...['ref','variant','sub','reg','route','fragment'].map(k=>r[k]||b[k]||''),on,off,count,...(b.articulation||b.dynamic?[b.articulation||'',b.dynamic||'']:[]),...(route?[route]:[]),...(offInstrument(b)?['practice:'+b.practice]:[])].map(v=>String(v).normalize('NFC').trim().toLowerCase()))])
 }
 // Compare observations that share the same documented task and conditions.
 function cycleEvidence(d,c,now){

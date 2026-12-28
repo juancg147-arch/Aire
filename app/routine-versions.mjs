@@ -5,19 +5,21 @@ import {exerciseId} from './identity.mjs'
 import {freshId} from './notes.mjs'
 import {ready,total} from './blocks.mjs'
 import {currentDiary} from './persistence.mjs'
+import {practiceLabel} from './practice-mode.mjs'
+import {alsoText} from './capacities.mjs'
 import {minimumMinutes} from './week.mjs'
 import {checkExercise} from './routine-draft.mjs'
 
 const stale='La sesión, la fecha o la rutina han cambiado. Cierra la comparación y vuelve a abrirla.'
 const check=(ok,message=stale)=>{if(!ok)throw Error(message)}
 const fields={
- min:'Duración',bpm:'Tempo',reg:'Registro',sub:'Subdivisión',articulation:'Articulación',
+ practice:'Práctica',also:'También trabaja',aim:'Objetivo', min:'Duración',bpm:'Tempo',reg:'Registro',sub:'Subdivisión',articulation:'Articulación',
  dynamic:'Dinámica',attempt:'Repeticiones',play:'Ejecución',rest:'Descanso',noteRoute:'Recorrido de notas',
  priority:'Prioridad',cue:'Indicación',tempo:'Registrar tempo',countdownSeconds:'Cuenta atrás',
  autoRest:'Descanso automático',autoNext:'Avance automático',openClock:'Cronómetro ascendente'
 }
 const suffix={min:' min',bpm:' BPM',play:' s',rest:' s',countdownSeconds:' s'}
-const value=(b,k)=>b[k]==null||b[k]===''?'Sin definir':typeof b[k]==='boolean'?(b[k]?'Sí':'No'):k==='noteRoute'?b[k].length+' notas personalizadas':String(b[k])+(suffix[k]||'')
+const value=(b,k)=>b[k]==null||b[k]===''?'Sin definir':typeof b[k]==='boolean'?(b[k]?'Sí':'No'):k==='also'?alsoText(b):k==='practice'?practiceLabel(b):k==='noteRoute'?b[k].length+' notas personalizadas':String(b[k])+(suffix[k]||'')
 const exercise=b=>{const {revision,slotId,...data}=b;return data}
 function positions(plan){
  const map=new Map()

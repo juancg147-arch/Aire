@@ -1,5 +1,6 @@
 import {allAttempts} from './notes.mjs'
 import {isLong} from './identity.mjs'
+import {offInstrument} from './practice-mode.mjs'
 // Additive B3 time accounting: unknown historical time is never labelled as playing.
 export const STUDY_SCHEMA=9
 export const upgradeStudy=d=>{if(d.version<STUDY_SCHEMA)d.version=STUDY_SCHEMA;return d}
@@ -15,8 +16,10 @@ export function resultTimes(r){
  const exercise=present(r.min)&&(!r.autoMin||!present(r.elapsed))?number(r.min)*60:number(r.elapsed)
  return {play,shortRest,other,unknown:Math.max(0,exercise-classified),total:Math.max(exercise,classified),measured:present(r.elapsed)&&r.elapsed>0||present(r.min)||present(r.play)||present(r.rest)||classified>0}
 }
+// Kept here as plain names: clock is below the learning projection.
+export const learned=['goodBpm','aimMet','difficulty','strategy','returned','dynamicReal','articulationReal','regReached','regControlled','regArticulated','regDynamic','regFunctional']
 // A closed row can hold useful evidence even without a completion mark.
-export const hasResult=r=>!!(r.done||resultTimes(r).measured||r.elapsed||r.timedOther||r.roundAttempts?.length||r.marks&&Object.keys(r.marks).length||r.noteRoute?.some(x=>allAttempts(x).length)||r.sets?.length||['bpm','attempt','ok','rating','quality','control','effort','before','after','last','reg','keys','note'].some(k=>r[k]!==null&&r[k]!==undefined&&r[k]!==''))
+export const hasResult=r=>!!(r.done||resultTimes(r).measured||r.elapsed||r.timedOther||r.roundAttempts?.length||r.marks&&Object.keys(r.marks).length||r.noteRoute?.some(x=>allAttempts(x).length)||r.sets?.length||['bpm','attempt','ok','rating','quality','control','effort','before','after','last','reg','keys','note',...learned].some(k=>r[k]!==null&&r[k]!==undefined&&r[k]!==''))
 // A zero from a fully classified B3 clock is evidence; legacy zero defaults are not.
 export const timeCoverage=r=>({
  play:present(r.play)||number(r.timedPlay)>0||present(r.timedOther)&&number(r.elapsed)>0&&present(r.timedPlay),
@@ -25,16 +28,17 @@ export const timeCoverage=r=>({
  total:resultTimes(r).measured
 })
 export function sessionTimes(s,preview=null){
- let play=0,shortRest=0,other=number(preview?.clockStats?.countdown??s.clockStats?.countdown),unknown=0,measured=false
+ let play=0,off=0,shortRest=0,other=number(preview?.clockStats?.countdown??s.clockStats?.countdown),unknown=0,measured=false
  s.results.forEach((r,i)=>{
   const live=preview&&i===s.focus?{...r,elapsed:preview.elapsed,timedPlay:preview.play,timedRest:preview.rest,timedOther:preview.other}:r
-  const x=resultTimes(live);play+=x.play;shortRest+=x.shortRest;other+=x.other;unknown+=x.unknown;measured||=x.measured
+  const x=resultTimes(live);if(offInstrument(s.items?.[i]))off+=x.play;else play+=x.play
+  shortRest+=x.shortRest;other+=x.other;unknown+=x.unknown;measured||=x.measured
  })
  const blockRest=number(preview?.clockStats?.blockRest??s.clockStats?.blockRest)
- return {play,shortRest,blockRest,rest:shortRest+blockRest,other,unknown,total:play+shortRest+blockRest+other+unknown,measured:measured||blockRest>0||other>0}
+ return {play,off,shortRest,blockRest,rest:shortRest+blockRest,other,unknown,total:play+off+shortRest+blockRest+other+unknown,measured:measured||blockRest>0||other>0}
 }
-export const addTimes=ss=>ss.reduce((a,s)=>{const x=sessionTimes(s);for(const k of ['play','shortRest','blockRest','rest','other','unknown','total'])a[k]+=x[k];a.measured||=x.measured;return a},{play:0,shortRest:0,blockRest:0,rest:0,other:0,unknown:0,total:0,measured:false})
-export const timeText=x=>x.measured?'Ejecución '+Math.round(x.play)+' s · Descansos '+Math.round(x.rest)+' s · Otros '+Math.round(x.other)+' s'+(x.unknown?' · Sin clasificar '+Math.round(x.unknown)+' s':'')+' · Total '+Math.round(x.total)+' s':'Sin tiempo registrado'
+export const addTimes=ss=>ss.reduce((a,s)=>{const x=sessionTimes(s);for(const k of ['play','off','shortRest','blockRest','rest','other','unknown','total'])a[k]+=x[k];a.measured||=x.measured;return a},{play:0,off:0,shortRest:0,blockRest:0,rest:0,other:0,unknown:0,total:0,measured:false})
+export const timeText=x=>x.measured?'Ejecución '+Math.round(x.play)+' s'+(x.off?' · Sin instrumento '+Math.round(x.off)+' s':'')+' · Descansos '+Math.round(x.rest)+' s · Otros '+Math.round(x.other)+' s'+(x.unknown?' · Sin clasificar '+Math.round(x.unknown)+' s':'')+' · Total '+Math.round(x.total)+' s':'Sin tiempo registrado'
 export function extendRest(s,seconds){
  if(!Number.isInteger(seconds)||seconds<=0||seconds>3600||s.timer.at)return false
  if(s.timer.pos%2===1){s.timer.left+=seconds;return true}

@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {today} from './model.js'
 import {createAgendaProjection,weekDays,schedule,findPlan,canSchedule} from './agenda.mjs'
 import {hasResult,resultTimes} from './clock.mjs'
@@ -11,7 +12,7 @@ import {currentDiary} from './persistence.mjs'
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const check=(v,m)=>{if(!v)throw Error(m)}
 const fresh='La semana ha cambiado. Vuelve a calcular la adaptación.'
-const sumBy=(items,c)=>items.reduce((n,b)=>n+(b.c===c?Number(b.min):0),0)
+const sumBy=(items,c)=>items.reduce((n,b)=>n+(b.c===c&&!offInstrument(b)?Number(b.min):0),0)
 
 // Only closed work with a known prescription, and explicit missed dates,
 // can create a deficit. Later work and scheduled minutes get first credit.
@@ -29,13 +30,14 @@ function observations(d,base,now,agenda){
    if(day.date>now)continue
    if(x.state==='missed'){
     incidents.push({date:day.date,title:x.p.title,kind:'No realizada'})
-    for(const b of x.p.items){rows[b.c].missed+=+b.min;losses[b.c]+=+b.min}
+    for(const b of x.p.items)if(!offInstrument(b)){rows[b.c].missed+=+b.min;losses[b.c]+=+b.min}
     continue
    }
    const s=x.session
    if(!s?.done||s.date!==day.date)continue
    const actual=rows.map(()=>0)
    s.items.forEach((b,j)=>{
+    if(offInstrument(b))return
     const r=s.results[j],t=resultTimes(r)
     if(hasResult(r)&&!t.measured)rows[b.c].unknown=true
     actual[b.c]+=t.total

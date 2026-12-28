@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {measurements} from './result-data.mjs'
 import {key,metric} from './engine.mjs'
 import {hasResult,resultTimes} from './clock.mjs'
@@ -15,7 +16,7 @@ export function qualityWindow(sessions,b,from,to){
   if(!s.done||!validDay(s.date)||s.date<from||s.date>to)continue
   s.items.forEach((item,j)=>{
    const r=s.results[j]
-   if(item.c!==b.c||!hasResult(r))return
+   if(item.c!==b.c||offInstrument(item)!==offInstrument(b)||!hasResult(r))return
    warning||=cautionFor(r)
    if(exerciseId(item)!==exerciseId(b)||isLong(item)!==isLong(b)){other++;return}
    const data=measurements(r),tempo=metricValue(data.values.bpm,'bpm')

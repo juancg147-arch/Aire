@@ -1,3 +1,4 @@
+import {offInstrument} from './practice-mode.mjs'
 import {personalOption,rhythmContext} from './personal-rhythm.mjs'
 import {chunkLayout,rhythmOptions} from './week-rhythm.mjs'
 import {weekBasis,checkBasis} from './week-basis.mjs'
@@ -46,7 +47,7 @@ export function weekEvidence(d,day,now=today(),agenda=createAgendaProjection(d))
  const done=zeros(),planned=zeros()
  const days=weekDays(day).map(date=>{
   const label=agenda.label(date),events=agenda.events(date)
-  let used=0,actual=0,playing=0,rest=0,unknown=0,open=false,missing=0,existing=0,hasSession=false
+  let used=0,actual=0,playing=0,off=0,rest=0,unknown=0,open=false,missing=0,existing=0,hasSession=false
   const windows=[]
   for(const x of agenda.entries(date,now)){
    if(x.session){
@@ -55,8 +56,9 @@ export function weekEvidence(d,day,now=today(),agenda=createAgendaProjection(d))
     hasSession=true
     if(!s.done)open=true
     const t=sessionTimes(s)
-    actual+=t.total;playing+=t.play;rest+=t.rest;unknown+=t.unknown
+    actual+=t.total;playing+=t.play;off+=t.off;rest+=t.rest;unknown+=t.unknown
     for(const [j,b] of s.items.entries()){
+     if(offInstrument(b))continue
      const r=s.results[j],time=resultTimes(r)
      if(time.measured)done[b.c]+=time.total
      else if(r.done)missing++
@@ -64,11 +66,11 @@ export function weekEvidence(d,day,now=today(),agenda=createAgendaProjection(d))
    }else if(x.state==='scheduled'){
     const n=total(x.p)
     used+=n;existing++
-    for(const b of x.p.items)planned[b.c]+=Number(b.min)
+    for(const b of x.p.items)if(!offInstrument(b))planned[b.c]+=Number(b.min)
     if(x.time)windows.push([toMinute(x.time),toMinute(x.time)+n])
    }
   }
-  return {date,label,events,used,actual,playing,rest,unknown,missing,existing,hasSession,open,windows,locked:date<now?'Día pasado':label?.label==='Descanso'?'Descanso':open?'En curso':''}
+  return {date,label,events,used,actual,playing,off,rest,unknown,missing,existing,hasSession,open,windows,locked:date<now?'Día pasado':label?.label==='Descanso'?'Descanso':open?'En curso':''}
  })
  return {days,done,planned}
 }
