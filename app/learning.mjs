@@ -13,6 +13,8 @@ import {pitch} from './notes.mjs'
 
 export const purposes=Object.freeze({explore:'Exploración',learn:'Aprendizaje',correct:'Corrección',consolidate:'Consolidación',check:'Comprobación'})
 export const outcomes=Object.freeze({yes:'Conseguido',partly:'A medias',no:'No conseguido'})
+// One optional answer when a passage is taken up again. 'pending' keeps it open.
+export const returns=Object.freeze({held:'Se conserva',hard:'Sigue costando',pending:'Pendiente'})
 export const registerKinds=Object.freeze({
  regReached:['Alcanzado','La nota suena'],
  regControlled:['Controlado','Se repite con sonido estable'],
@@ -20,7 +22,7 @@ export const registerKinds=Object.freeze({
  regDynamic:['Dinámico','Se mantiene al cambiar de dinámica'],
  regFunctional:['Funcional','Se usa dentro de la música']
 })
-export const learningKeys=Object.freeze(['goodBpm','aimMet','difficulty','strategy','recheck','dynamicReal','articulationReal',...Object.keys(registerKinds)])
+export const learningKeys=Object.freeze(['goodBpm','aimMet','difficulty','strategy','recheck','returned','dynamicReal','articulationReal',...Object.keys(registerKinds)])
 // A planned later check is an intention, not evidence of work already done.
 export const learningEvidence=learningKeys.filter(k=>k!=='recheck')
 
@@ -37,6 +39,7 @@ export function learningError(r){
  if(has(r.goodBpm)&&!(Number.isFinite(+r.goodBpm)&&+r.goodBpm>0&&+r.goodBpm<=1000))return 'Revisa el tempo satisfactorio.'
  if(has(r.recheck)&&!validDay(r.recheck))return 'Revisa la fecha de comprobación.'
  if(has(r.aimMet)&&!Object.hasOwn(outcomes,r.aimMet))return 'Revisa el resultado del objetivo.'
+ if(has(r.returned)&&!Object.hasOwn(returns,r.returned))return 'Revisa la respuesta al volver al pasaje.'
  for(const k of Object.keys(registerKinds))if(has(r[k])&&!pitch(r[k]))return 'Revisa la nota del registro '+registerKinds[k][0].toLowerCase()+'.'
  for(const [i,x] of (r.sets||[]).entries())if(has(x.purpose)&&!Object.hasOwn(purposes,x.purpose)||has(x.outcome)&&!Object.hasOwn(outcomes,x.outcome))return 'Serie '+(i+1)+' · Revisa el tipo o el resultado.'
  return ''
@@ -64,29 +67,33 @@ export function reliability(r){
 export function learningText(r){
  return [r.purpose&&purposes[r.purpose],r.outcome&&outcomes[r.outcome],r.aimMet&&'Objetivo '+(outcomes[r.aimMet]||'').toLowerCase(),has(r.goodBpm)&&'Tempo satisfactorio '+r.goodBpm+' BPM',
   has(r.difficulty)&&'Dificultad: '+r.difficulty,has(r.strategy)&&'Estrategia: '+r.strategy,has(r.dynamicReal)&&'Dinámica realizada: '+r.dynamicReal,has(r.articulationReal)&&'Articulación realizada: '+r.articulationReal,
-  ...Object.entries(registerKinds).map(([k,[n]])=>has(r[k])&&'Registro '+n.toLowerCase()+' '+r[k]),has(r.recheck)&&'Comprobar el '+r.recheck].filter(Boolean).join(' · ')
+  ...Object.entries(registerKinds).map(([k,[n]])=>has(r[k])&&'Registro '+n.toLowerCase()+' '+r[k]),has(r.returned)&&'Al volver: '+(returns[r.returned]||'').toLowerCase(),has(r.recheck)&&'Comprobar el '+r.recheck].filter(Boolean).join(' · ')
 }
 
 const rowsOf=(d,now)=>d.sessions.flatMap(s=>s.done&&validDay(s.date)&&s.date<=now?s.items.flatMap((b,j)=>hasResult(s.results[j])?[rowRef(d,s,j)]:[]):[]).sort((a,b)=>a.date.localeCompare(b.date))
 const sameTask=(a,b)=>exerciseId(a.b)===exerciseId(b.b)&&(a.b.practice||'')===(b.b.practice||'')
 export function compareLater(first,later){
  if(key(first.b,first.r)!==key(later.b,later.r))return 'other'
+ if(later.r.returned)return {held:'held',hard:'lost'}[later.r.returned]||'unrated'
  const before=tempos(first.r).good,now=tempos(later.r).good
  const judged=has(later.r.rating)||has(later.r.goodBpm)||sequence(later.r).some(x=>x.outcome)
  if(!later.r.done||later.session.partial||!judged)return 'unrated'
  return (before?now!=null&&now>=before:reliable(later))?'held':'lost'
 }
-export const checkText={pending:'Pendiente',due:'Por comprobar',held:'Se mantiene',lost:'No se mantiene todavía',other:'Hecho en otras condiciones',unrated:'Hecho sin valoración suficiente'}
+export const checkText={pending:'Pendiente',due:'Por comprobar',held:'Se mantiene',lost:'No se mantiene todavía'}
 // The player chooses each date. A later record answers it from that date onwards,
-// or earlier when one of its steps was explicitly a check.
+// or earlier when one of its steps was explicitly a check or the player answered.
+// Another passage or an unrated record leaves it open.
 export function followUps(d,now,id=null){
  const rows=rowsOf(d,now)
  return rows.flatMap((x,i)=>{
   if(!validDay(x.r.recheck)||id&&exerciseId(x.b)!==id)return []
-  const later=rows.slice(i+1).find(y=>y.date>x.date&&sameTask(x,y)&&(y.date>=x.r.recheck||(y.r.sets||[]).some(z=>z.purpose==='check')))||null
+  const later=rows.slice(i+1).find(y=>y.date>x.date&&sameTask(x,y)&&(y.date>=x.r.recheck||y.r.returned||(y.r.sets||[]).some(z=>z.purpose==='check'))&&['held','lost'].includes(compareLater(x,y)))||null
   return [{row:x,on:x.r.recheck,later,status:later?compareLater(x,later):x.r.recheck<=now?'due':'pending'}]
  })
 }
+// The latest open check for exactly this passage and these conditions.
+export const openCheck=(d,now,b,r)=>followUps(d,now,exerciseId(b)).filter(x=>x.status==='due'&&sameTask(x.row,{b})&&key(x.row.b,x.row.r)===key(b,r)).at(-1)||null
 export function registerHistory(rows){
  return Object.entries(registerKinds).flatMap(([k,[label,meaning]])=>{
   const points=rows.filter(x=>!offInstrument(x.b)&&pitch(x.r[k])).map(x=>({row:x,date:x.date,note:x.r[k],value:semitone(x.r[k])})).sort((a,b)=>a.date.localeCompare(b.date))

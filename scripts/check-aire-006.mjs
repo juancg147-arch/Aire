@@ -1,7 +1,7 @@
 // AIRE-006 · Registro del aprendizaje, multidimensional y base del entrenador. Datos sintéticos.
 import assert from 'node:assert/strict'
 import {reviewFixture} from './b743-fixture.mjs'
-import {tempos,sequence,followUps,registerHistory,difficulties,reliability,learningError,learningKeys,learningEvidence,registerNotes,semitone,learningText} from '../app/learning.mjs'
+import {openCheck,tempos,sequence,followUps,registerHistory,difficulties,reliability,learningError,learningKeys,learningEvidence,registerNotes,semitone,learningText} from '../app/learning.mjs'
 import {exerciseFacts,evaluateRules,defaultRules} from '../app/trainer.mjs'
 import {saveResult} from '../app/quick-result.mjs'
 import {learned,hasResult} from '../app/clock.mjs'
@@ -58,11 +58,21 @@ correctResult(last,0,{...last.results[0],goodBpm:'55'})
 assert.deepEqual(status(),['lost'])
 assert.equal(last.corrections[0].previousResult.goodBpm,'63')
 correctResult(last,0,{...last.results[0],goodBpm:'',rating:'',bpm:''})
-assert.deepEqual(status(),['unrated'])
+assert.deepEqual(status(),['due'])
 correctResult(last,0,{...last.results[0],goodBpm:'63',rating:4,reg:'Otro registro'})
-assert.deepEqual(status(),['other'])
+assert.deepEqual(status(),['due'])
 delete last.results[0].reg
-console.log('OK Comprobación posterior: pendiente, mantenida, no mantenida, sin valorar u otras condiciones.')
+// Pregunta única al volver (#14): manda la respuesta y «pendiente» no cierra nada.
+for(const [answer,expected] of [['hard','lost'],['pending','due'],['held','held']]){
+ correctResult(last,0,{...last.results[0],returned:answer});assert.deepEqual(status(),[expected],answer)
+}
+const open=structuredClone(d);open.sessions.pop()
+const task=open.sessions[0]&&open.sessions.find(s=>s.items[0].exerciseId===id).items[0]
+assert(openCheck(open,now,task,{sets:[]}))
+assert.equal(openCheck(open,now,{...task,variant:'Otra variante'},{sets:[]}),null)
+assert.equal(openCheck(open,now,{...task,ref:'Otro pasaje'},{sets:[]}),null)
+assert.match(learningError({returned:'x'}),/volver/)
+console.log('OK Comprobación posterior: pendiente, mantenida, no mantenida, respuesta al volver y otros pasajes que no la cierran.')
 
 const rows=d.sessions.filter(s=>s.items[0].exerciseId===id).map(s=>rowRef(d,s,0))
 const reached=registerHistory(rows).find(x=>x.k==='regReached')
