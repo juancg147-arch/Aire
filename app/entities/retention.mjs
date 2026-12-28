@@ -34,4 +34,26 @@ export async function prune(db,u,{complete=false}={}){
 // Tras guardar, de vez en cuando. Un fallo aquí no afecta al guardado: se reintenta más adelante.
 export async function pruneAfter(db,u,rev){
  if(rev%EVERY===0)try{await prune(db,u)}catch{}
+ // En otro guardado, para no sumar las consultas de las dos limpiezas en la misma petición.
+ if(rev%EVERY===EVERY/2)try{await sweepAbandoned(db,u)}catch{}
+}
+
+// Preparaciones de migración o restauración abandonadas. Solo se vacía una que ya no puede activarse nunca:
+// no llegó a activarse y la cuenta ha pasado de su revisión de partida (las revisiones no retroceden).
+// Con la misma revisión de partida sigue siendo recuperable y no se toca. La ficha del intento se conserva.
+export async function sweepAbandoned(db,u){
+ const job=await sql(db,`SELECT g.gen FROM aire_generations g WHERE g.uid=?1
+  AND g.base<COALESCE((SELECT rev FROM aire_heads WHERE uid=?1),(SELECT rev FROM diaries WHERE uid=?1))
+  AND g.gen IS NOT (SELECT gen FROM aire_heads WHERE uid=?1)
+  AND NOT EXISTS(SELECT 1 FROM aire_commits c WHERE c.uid=?1 AND c.gen=g.gen)
+  AND EXISTS(SELECT 1 FROM aire_versions v WHERE v.uid=?1 AND v.gen=g.gen) LIMIT 1`,u).first()
+ if(!job)return {generations:0}
+ // Primero el contenido que nadie más usa, mientras las versiones dicen cuál es; todo en una operación.
+ const unused=`uid=?1 AND digest IN (SELECT body FROM aire_versions WHERE uid=?1 AND gen=?2 UNION SELECT mapping FROM aire_generations WHERE uid=?1 AND gen=?2)
+  AND digest NOT IN (SELECT body FROM aire_versions WHERE uid=?1 AND gen<>?2 UNION SELECT mapping FROM aire_generations WHERE uid=?1 AND gen<>?2)`
+ await db.batch([
+  ...['aire_chunks','aire_payloads'].map(t=>sql(db,`DELETE FROM ${t} WHERE ${unused}`,u,job.gen)),
+  ...['aire_refs','aire_current','aire_versions'].map(t=>sql(db,`DELETE FROM ${t} WHERE uid=?1 AND gen=?2`,u,job.gen))
+ ])
+ return {generations:1}
 }

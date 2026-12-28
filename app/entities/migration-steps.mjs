@@ -7,6 +7,7 @@ import {importV9,verifyEntity,validateLegacyMap,ENTITY_FORMAT,entityRef} from '.
 import {canonicalJSON,sha256,digestOK,byteLength,CANONICAL_FORMAT} from './canonical.mjs'
 import {sql,all,getHead,writeRows,payloadStatements,content,reject} from './d1.mjs'
 import {activate,fingerprint} from './migration.mjs'
+import {sweepAbandoned} from './retention.mjs'
 import {currentDiary,DIARY_LIMIT,revisionOK} from '../persistence.mjs'
 export const STEP_ROWS=20,STEP_BYTES=192*1024
 const token=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{16,80}$/.test(v)
@@ -20,6 +21,8 @@ async function begin(db,u,{generation:g,base,origin,manifest,count,legacyMap},mo
  try{validateLegacyMap(legacyMap,origin)}catch{reject(400,'Correspondencia no válida')}
  const head=await getHead(db,u),source=mode==='restore'?head:head?null:await sql(db,'SELECT rev FROM diaries WHERE uid=?',u).first()
  if(source?.rev!==base&&head?.generation!==g)reject(409,'La cuenta cambió')
+ // Antes de ocupar más sitio, se libera lo de un intento que ya no puede terminarse. Si falla, se reintenta luego.
+ try{await sweepAbandoned(db,u)}catch{}
  const mapping=await payloadStatements(db,u,legacyMap)
  await db.batch([...mapping.writes,sql(db,`INSERT INTO aire_generations(uid,gen,base,source_rev,origin,manifest,mapping,count,progress,state,mode,created)
   VALUES(?,?,?,?,?,?,?,?,0,'preparing',?,unixepoch()) ON CONFLICT(uid,gen) DO NOTHING`,u,g,base,mode==='restore'?null:base,origin,manifest,mapping.digest,count,mode)])
