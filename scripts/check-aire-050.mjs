@@ -1,6 +1,7 @@
 // AIRE-050 · Cómo interpreta Aire hoy el tiempo que falta. Fija el comportamiento actual, no lo aprueba:
 // si alguna de estas líneas cambia, tiene que ser por una decisión de Juan (docs/PERIODIZACION.md, §2 y §11).
 import assert from 'node:assert/strict'
+import {readFileSync,readdirSync} from 'node:fs'
 import {reviewFixture} from './b743-fixture.mjs'
 import {adapt,recommend,minutes} from '../app/practice.mjs'
 import {total,resize} from '../app/blocks.mjs'
@@ -19,7 +20,7 @@ const plan={title:'Ficticia de 60',groups:groups(3),items:[
  it('Ligados',4,12,1,{play:'60',rest:'60',attempt:'5',bpm:'96'}),it('Picado',6,8,1),it('Escala',7,7,2),it('Agudo',8,5,2)]}
 const find=(p,name)=>p.items.find(b=>b.name===name)
 
-// 1 · «Adaptar la sesión de hoy», en Estudio
+// 1 · El cálculo anterior de «Adaptar la sesión de hoy». Desde AIRE-057 la aplicación ya no lo usa.
 {
  assert.deepEqual([minutes(plan),total(plan)],[50,60]);const x=adapt(plan,1,40)
  assert.deepEqual([minutes(x),total(x)],[40,50],'las pausas no cuentan: con 40 min disponibles ocupa 50')
@@ -28,7 +29,8 @@ const find=(p,name)=>p.items.find(b=>b.name===name)
  const less=adapt(plan,2,50),rest=adapt(plan,3,50)
  assert.deepEqual([minutes(less),minutes(rest)],[32,15],'65 % y 15 min fijos');assert(!find(less,'Agudo')&&!find(less,'Largas')&&less.items[0].name==='Notas largas en el centro'&&!less.items[0].noteRoute,'cambia el recorrido por otro')
 }
-console.log('OK 1 Adaptar hoy: pausas sin contar, series cortadas y reducciones fijas.')
+for(const f of readdirSync(new URL('../app',import.meta.url)))if(/\.(mjs|tsx?)$/.test(f)&&f!=='practice.mjs'){const code=readFileSync(new URL('../app/'+f,import.meta.url),'utf8');for(const x of code.matchAll(/import \{([^}]*)\} from '\.\/practice\.mjs'/g))assert(!/\b(adapt|recommend)\b/.test(x[1]),f+' no vuelve al cálculo anterior')}
+console.log('OK 1 Cálculo anterior de adaptar hoy: sin contar pausas, con series cortadas y reducciones fijas. Retirado de la aplicación.')
 
 // 2 · «Cambiar duración», en Planificación
 {

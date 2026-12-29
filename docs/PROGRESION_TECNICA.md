@@ -21,13 +21,13 @@ Reproducido con los casos de `scripts/aire-037-fixture.mjs`. La prueba `check-ai
 | Caso | Aire calcula hoy | Motivo |
 | --- | --- | --- |
 | 96 consolidar 3/3 y 116 explorar 1/2 | Satisfactorio 116, fiabilidad 4/5 | `tempos` y `reliability` no miran la intención |
-| Lo anterior y otro día comprobar 96, 3/3 | «lost»: no se mantiene | Se compara 96 con el 116 explorado |
-| 96 consolidado y otro día solo explorar 96 | «held», y cierra la comprobación | `followUps` acepta cualquier intención |
-| 96 consolidado y otro día fallar 112 | «lost» | Un reto distinto se lee como pérdida |
+| Lo anterior y otro día comprobar 96, 3/3 | Se mantiene | Corregido en AIRE-065: antes se comparaba 96 con el 116 explorado |
+| 96 consolidado y otro día solo explorar 96 | Sigue por comprobar | Corregido en AIRE-064: antes cualquier intención respondía |
+| 96 consolidado y otro día fallar 112 | Sigue por comprobar | Corregido en AIRE-064: antes se leía como pérdida |
 | 96 ligado y otro día 96 articulado | «held» | `key` usa la articulación prevista, no la realizada |
 | Comprobar 96 con 4 repeticiones previstas en vez de 3 | Sigue pendiente | Para `key` es otra tarea |
-| Dos días solo explorando 96, 3/3 y valoración 4 | Propone +4 BPM o una repetición más | `tempoAdvice` y `technicalReview` no miran la intención |
-| Una exploración difícil, valoración 2 | Propone −4 BPM o una repetición menos | Ídem |
+| Dos días solo explorando 96, 3/3 y valoración 4 | No propone cambio | Corregido en AIRE-065: antes, +4 BPM o una repetición más |
+| Una exploración difícil, valoración 2 | No propone cambio | Corregido en AIRE-065: antes, −4 BPM o una repetición menos |
 
 ## 2. Intenciones y evidencia
 Las cinco intenciones (explorar, aprender, corregir, consolidar y comprobar) dicen **para qué** se hizo un intento, no cómo salió. Son opcionales. Lo que no la tiene queda «sin indicar» y no se clasifica después.
@@ -218,12 +218,12 @@ A cada observación se le añaden, solo en lectura: ejes separados, `returned`, 
 | --- | --- | --- |
 | `tempos` | Historial de aprendizaje, hechos | Si un logro explorado puede ser «satisfactorio» |
 | `reliability` | Hechos | Separarla por intención |
-| `compareLater`, `followUps`, `openCheck` | «Por comprobar», Estudio | Que explorar no cierre ni indique pérdida |
-| `tempoAdvice` (±4 BPM) | Revisión semanal, series de semanas, sugerencias del plan | Paso por ejercicio; excluir exploración |
-| `technicalReview` (+1 s, +2 s, ±1 repetición) | Revisión semanal, series de semanas | Paso por ejercicio |
+| `compareLater`, `followUps`, `openCheck` | «Por comprobar», Estudio | **Decidido el 29/12/2026 (AIRE-064):** solo responde comprobar o contestar «al volver» |
+| `tempoAdvice` (±4 BPM) | Revisión semanal, series de semanas, sugerencias del plan | **Decidido el 29/12/2026 (AIRE-065):** explorar no cuenta y manda lo anotado; ver [TRANSICION_REGLAS.md](TRANSICION_REGLAS.md). Falta el paso por ejercicio |
+| `technicalReview` (+1 s, +2 s, ±1 repetición) | Revisión semanal, series de semanas | Ídem |
 | `strongTake`, `reliable`, `loadCaution` | Calidad, carga y semana | Si basta la valoración general cuando hay varias condiciones |
 
-Ninguno cambia con esta especificación. Cada cambio futuro llevará comparación antes y después, versión, motivo y vuelta atrás.
+Ninguno cambió con esta especificación. Cada cambio futuro llevará comparación antes y después, versión, motivo y vuelta atrás.
 
 ## 11. Entregas
 
@@ -270,7 +270,7 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 - **Diario:** ni campos nuevos ni escrituras. Nada de lo calculado se guarda ni se exporta.
 - **Hechos de #99:** ningún campo existente cambia de nombre, valor o significado. `condition` sigue siendo `key`.
 - **`measurements`:** `values`, `warnings`, `info`, `peak`, `mixed` y `blocked`, idénticos.
-- **Cálculos actuales:** `key`, `tempos`, `reliability`, `followUps`, `compareLater`, `tempoAdvice`, `technicalReview` y `strongTake`, sin cambios. Los 34 `legacy` son la prueba.
+- **Cálculos actuales:** `key`, `tempos`, `reliability`, `followUps`, `compareLater`, `tempoAdvice`, `technicalReview` y `strongTake`, sin cambios. Los 34 `legacy` son la prueba. Después, AIRE-064 cambió `followUps` y `compareLater` por decisión de Juan.
 - **Reglas:** `defaultRules` sigue vacío y `evaluateRules` no recibe la lectura nueva.
 - **Ajeno:** `app/knowledge/`, la biblioteca, Estudio, la planificación y las notas de la semana.
 
