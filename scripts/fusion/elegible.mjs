@@ -5,6 +5,7 @@
 export const PATHS=['docs/BIBLIOTECA_COBERTURA.md','docs/BIBLIOTECA_PRIORIDADES.md','docs/BIBLIOTECA_SIGUIENTE_LOTE.md','docs/ENTORNO_PRUEBAS.md']
 const NEW_TEST=/^scripts\/check-aire-\d{3}\.mjs$/
 export const CHECKS=['Compilación y pruebas','Recorridos en Chromium y WebKit','Resumen en el PR']
+export const FAMILIES=['Claude','ChatGPT/Codex']
 const DAYS=7*864e5,SHA=/^[0-9a-f]{40}$/
 const SENSITIVE=/BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|[\w.+-]+@[\w-]+\.[a-z]{2,}/
 
@@ -39,7 +40,7 @@ export function eligible({pilot,pr,now}){
  }
  no((pr.checks||[]).some(r=>r.sha!==pr.head||r.status!=='completed'||!['success','skipped'].includes(r.conclusion)),'hay comprobaciones de otra versión, en marcha o en rojo')
  const r=pr.review
- no(!r||r.ok!==true||r.sha!==pr.head||r.authenticated!==true||!r.family||r.family===pr.family||!pr.family,'sin conformidad independiente y autenticada de esta versión')
+ no(!r||r.ok!==true||r.sha!==pr.head||r.authenticated!==true||!FAMILIES.includes(r.family)||!FAMILIES.includes(pr.family)||r.family===pr.family,'sin conformidad independiente y autenticada de esta versión')
  no(pr.objections!==false,'hay objeciones o no se han comprobado')
  no(pr.authorizedIssue!==true,'su issue no consta autorizado')
  no(pr.pendingDecision!==false,'hay una decisión pendiente o sin comprobar')

@@ -15,7 +15,7 @@ assert(run({files:[file('scripts/check-aire-999.mjs','added')]}).ok)
 const other='c'.repeat(40),checks=c=>pr().checks.map((x,i)=>i?x:{...x,...c})
 for(const [why,more] of Object.entries({
  'borrador':{draft:true},'otra base':{base:'otra'},'fork':{sameRepository:false},'SHA nuevo':{head:other},'la base cambió':{mainSha:other},'atrasado':{behindBy:1},'conflicto':{mergeable:null},
- 'revisión obsoleta':{review:{ok:true,sha:other,authenticated:true,family:'ChatGPT/Codex'}},'misma familia':{review:{ok:true,sha:head,authenticated:true,family:'Claude'}},'sin autenticar':{review:{ok:true,sha:head,family:'ChatGPT/Codex'}},'sin revisión':{review:undefined},
+ 'revisión obsoleta':{review:{ok:true,sha:other,authenticated:true,family:'ChatGPT/Codex'}},'misma familia':{review:{ok:true,sha:head,authenticated:true,family:'Claude'}},'sin autenticar':{review:{ok:true,sha:head,family:'ChatGPT/Codex'}},'sin revisión':{review:undefined},'revisor desconocido':{review:{ok:true,sha:head,authenticated:true,family:'unknown'}},'autor desconocido':{family:'automático'},
  'cancelada':{checks:checks({conclusion:'cancelled'})},'compilación omitida':{checks:checks({conclusion:'skipped'})},'falta una':{checks:pr().checks.slice(1)},'objeción':{objections:true},'sin comprobar':{objections:undefined},
  'sin autorización':{authorizedIssue:false},'decisión':{pendingDecision:true},'dependencia':{dependenciesMet:false},'despliegue':{deploys:undefined},'lista cortada':{changedFiles:2},'sin archivos':{files:[],changedFiles:0},
  'binario':{files:[file(PATHS[0],'modified',undefined)].map(f=>({...f,patch:undefined}))},'correo':{files:[file(PATHS[0],'modified','+a@b.com')]},
