@@ -72,23 +72,26 @@ export function learningText(r){
 
 const rowsOf=(d,now)=>d.sessions.flatMap(s=>s.done&&validDay(s.date)&&s.date<=now?s.items.flatMap((b,j)=>hasResult(s.results[j])?[rowRef(d,s,j)]:[]):[]).sort((a,b)=>a.date.localeCompare(b.date))
 const sameTask=(a,b)=>exerciseId(a.b)===exerciseId(b.b)&&(a.b.practice||'')===(b.b.practice||'')
+const isCheck=x=>x.purpose==='check'
+// Con series de otra intención en el mismo registro, solo hablan las de comprobar: ni el tempo, ni el recuento ni la valoración generales responden por ellas.
+const checked=r=>{const all=r.sets||[],own=all.filter(isCheck);return own.length&&own.length<all.length?{...r,sets:own,bpm:'',goodBpm:'',attempt:'',ok:'',rating:''}:r}
 export function compareLater(first,later){
  if(key(first.b,first.r)!==key(later.b,later.r))return 'other'
  if(later.r.returned)return {held:'held',hard:'lost'}[later.r.returned]||'unrated'
- const before=tempos(first.r).good,now=tempos(later.r).good
- const judged=has(later.r.rating)||has(later.r.goodBpm)||sequence(later.r).some(x=>x.outcome)
+ const r=checked(later.r),before=tempos(first.r).good,now=tempos(r).good
+ const steps=sequence(r).filter(isCheck),judged=has(r.rating)||has(r.goodBpm)||sequence(r).some(x=>x.outcome)
  if(!later.r.done||later.session.partial||!judged)return 'unrated'
- return (before?now!=null&&now>=before:reliable(later))?'held':'lost'
+ return (before?now!=null&&now>=before:has(r.rating)||!steps.some(x=>x.outcome)?reliable({...later,r}):steps.some(x=>x.outcome==='yes'))?'held':'lost'
 }
 export const checkText={pending:'Pendiente',due:'Por comprobar',held:'Se mantiene',lost:'No se mantiene todavía'}
-// The player chooses each date. A later record answers it from that date onwards,
-// or earlier when one of its steps was explicitly a check or the player answered.
-// Another passage or an unrated record leaves it open.
+// The player chooses each date. Only a later record that checks the passage answers it, before or
+// after that date: a step whose purpose is «Comprobación», or the player's answer «al volver».
+// Exploring or practising it, another passage or an unrated record leaves it open (Juan, 29/12/2026).
 export function followUps(d,now,id=null){
  const rows=rowsOf(d,now)
  return rows.flatMap((x,i)=>{
   if(!validDay(x.r.recheck)||id&&exerciseId(x.b)!==id)return []
-  const later=rows.slice(i+1).find(y=>y.date>x.date&&sameTask(x,y)&&(y.date>=x.r.recheck||y.r.returned||(y.r.sets||[]).some(z=>z.purpose==='check'))&&['held','lost'].includes(compareLater(x,y)))||null
+  const later=rows.slice(i+1).find(y=>y.date>x.date&&sameTask(x,y)&&(y.r.returned||(y.r.sets||[]).some(isCheck))&&['held','lost'].includes(compareLater(x,y)))||null
   return [{row:x,on:x.r.recheck,later,status:later?compareLater(x,later):x.r.recheck<=now?'due':'pending'}]
  })
 }
