@@ -44,7 +44,8 @@ assert.equal(build([pr(50,'a')],ok,[issue(1,['en curso'],'',{blockedBy:[2]}),{..
  assert.equal(at(['scripts/x.mjs']).prs[0].state,'pendiente de autorización');assert(at(['scripts/x.mjs'],prep).prs[0].ready)
  for(const files of [['app/x.mjs'],['app/x.mjs','docs/x.md'],['.github/workflows/x.yml'],[]])assert(!at(files,prep).prs[0].ready,files.join())
  assert(render(at(['app/x.mjs']),now).split('## Para los agentes')[0].includes('espera esta respuesta:** #50'))
- assert(at(['app/x.mjs'],'Issue #1',[...ok,say(1,'','Autorizo')]).prs[0].ready,'con la respuesta de Juan ya se puede')
+ assert(!at(['app/x.mjs'],'Issue #1',[...ok,say(1,'','Autorizo')]).prs[0].ready,'responder no basta: hay que aplicar la respuesta')
+ assert(build([pr(50,'a',{files:['app/x.mjs']})],ok,[issue(1,[])]).prs[0].ready,'sin la etiqueta, ya aplicada, se puede')
 }
 // Dos revisores: una conformidad no tapa la objeción del otro a esa versión. Se levanta por escrito.
 {
@@ -109,6 +110,17 @@ assert.equal(field('Responsable: uno\n\n**Ficha**\n- Responsable: dos','Responsa
  const one=[issue(4,['decisión de Juan','bloqueado'],'- Decide: ¿sí?',{askedAt:asked})],decide=c=>render(build([],c,one),now).split('## Para los agentes')
  assert(decide([])[0].includes('#4'));assert(decide([old])[0].includes('#4'),'un comentario anterior a la pregunta no la responde');assert(decide([say(4,'claude','Sí, adelante')])[0].includes('#4'))
  const [juan,agents]=decide([say(4,'','Sí, pero solo la primera')]);assert(!juan.includes('#4')&&agents.includes('Juan ha respondido'))
+}
+// Una negativa de Juan no deja el PR listo para integrar mientras no se aplique.
+{
+ const asked=new Date(Date.parse('2026-12-29T08:00:00Z')+tick*6e4).toISOString(),task=issue(4,['en curso','decisión de Juan'],'- Decide: ¿sí?',{askedAt:asked})
+ const m=build([pr(50,'a',{body:'Issue #4 · Depende de: ninguno'})],[...ok,say(4,'','No autorizo')],[task])
+ assert.equal(m.prs[0].state,'pendiente de autorización');assert(!m.prs[0].ready);assert.match(takeable(build([],[say(4,'','No autorizo')],[issue(4,['disponible','decisión de Juan'],'- Decide: ¿sí?',{askedAt:asked})]).tasks[0]),/decisión de Juan/)
+}
+// Una tarea cuyo requisito ya se cumplió aparece como pendiente, para desbloquearla.
+{
+ const done=issue(1,[],'',{state:'closed',state_reason:'completed'}),list=extra=>pending(build([],[],[done,issue(2,['bloqueado',...extra],'- Decide: ¿sí?',{blockedBy:[1]}),issue(3,['bloqueado'])]),'Claude')
+ assert.deepEqual(list([]),['Revisar si #2 ya puede pasar a disponible: sus requisitos están cumplidos']);assert.deepEqual(list(['decisión de Juan']),[])
 }
 // Tomar una tarea: gana el primer comentario y nadie toma lo que no está disponible.
 {

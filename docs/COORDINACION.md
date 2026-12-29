@@ -67,7 +67,7 @@ Las dependencias entre issues se registran con «Blocked by», de GitHub. Entre 
 | `disponible` | Autorizada y sin responsable |
 | `en curso` | Con responsable |
 | `bloqueado` | Espera a un issue, un PR o una decisión |
-| `decisión de Juan` | Aparece en «Decidir» hasta que Juan comente. Quitarla al aplicar la respuesta. Para preguntar de nuevo, volver a ponerla: solo cuentan los comentarios posteriores |
+| `decisión de Juan` | Aparece en «Decidir» hasta que Juan comente; el PR sigue sin poder integrarse. Quitarla solo al aplicar la respuesta. Para preguntar de nuevo, volver a ponerla: solo cuentan los comentarios posteriores |
 | `aplazado` | Sin prisa |
 | `referencia` | Contexto, no es una tarea |
 | Cerrado | Terminada, con el SHA integrado |

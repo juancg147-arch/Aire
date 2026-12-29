@@ -124,7 +124,8 @@ export function model({issues,comments,pulls,owner,now}){
  const talk=n=>byIssue.get(n)||[],openNumbers=new Set(issues.filter(x=>x.state==='open').map(x=>x.number))
  const register=issues.find(x=>!x.pull_request&&x.title===REGISTER)?.number||0
  const byNumber=new Map(issues.map(x=>[x.number,x])),missing=n=>met(byNumber.get(n))
- const pendingDecision=x=>x&&x.state==='open'&&labels(x).includes('decisión de Juan')&&!answer(x)
+ // Responder no es autorizar: la puerta sigue cerrada hasta que alguien interprete la respuesta y quite la etiqueta.
+ const pendingDecision=x=>x&&x.state==='open'&&labels(x).includes('decisión de Juan')
  const answer=x=>talk(x.number).filter(c=>author(c)==='Juan'&&c.user?.login===owner&&x.askedAt&&c.created_at>x.askedAt).at(-1)?.html_url||''
  const prs=pulls.map(p=>{
   const issue=refs(plain(p.body).match(/^.*\bIssue\s+#\d+/im)?.[0]||'')[0]||null,task=issues.find(x=>x.number===issue&&!x.pull_request)
@@ -155,7 +156,8 @@ export function model({issues,comments,pulls,owner,now}){
   return {number:x.number,title:x.title,state,decide:names.includes('decisión de Juan')?field(x.body,'Decide')||'ver el issue':'',
    // Cuenta como respuesta lo que Juan escriba a mano después de hacerle la pregunta, con las palabras que sean.
    answer:names.includes('decisión de Juan')?answer(x):'',held,owner:field(x.body,'Responsable'),zones:field(x.body,'Zonas(?: de escritura| reservadas)?'),
-   branch:field(x.body,'Rama'),prs:mine.map(p=>p.number),waits,moved,quiet:state==='en curso'&&now-new Date(moved)>QUIET*HOUR}
+   branch:field(x.body,'Rama'),prs:mine.map(p=>p.number),waits,
+   unblocked:state==='bloqueado'&&!names.includes('decisión de Juan')&&!waits.length&&!!((x.blockedBy||[]).length+needs(x.body).length),moved,quiet:state==='en curso'&&now-new Date(moved)>QUIET*HOUR}
  })
  const overlaps=[]
  for(let i=0;i<prs.length;i++)for(let j=i+1;j<prs.length;j++){
@@ -207,6 +209,7 @@ export function pending(m,family){
  }
  for(const q of m.requests)if(mine.test(q.to))out.push(`Solicitud en #${q.at}: ${cut(q.text,160)} ${q.url}`)
  for(const t of m.tasks.filter(t=>t.state==='disponible'))out.push(`Tomar #${t.number}: ${cut(t.title,90)}`)
+ for(const t of m.tasks.filter(t=>t.unblocked))out.push(`Revisar si #${t.number} ya puede pasar a disponible: sus requisitos están cumplidos`)
  for(const t of m.tasks.filter(t=>t.quiet))out.push(`Relevar #${t.number}, sin movimiento desde ${day(t.moved)}`)
  for(const t of m.tasks.filter(t=>t.state==='sin clasificar'))out.push(`Poner etiqueta a #${t.number}`)
  return out
@@ -215,7 +218,7 @@ export function pending(m,family){
 export function takeable(t){
  if(!t)return 'no es una tarea abierta'
  if(t.held)return 'ya la tiene '+(t.held.by||t.held.who)+': '+t.held.url
- if(t.decide&&!t.answer)return 'espera una decisión de Juan'
+ if(t.decide)return 'espera una decisión de Juan'
  if(t.waits.length)return 'espera a '+list(t.waits)
  return t.state==='disponible'?'':'su estado es «'+t.state+'»'
 }
