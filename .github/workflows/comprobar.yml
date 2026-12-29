@@ -24,7 +24,7 @@ jobs:
       pantallas: ${{ steps.cambios.outputs.pantallas }}
       motivo: ${{ steps.cambios.outputs.motivo }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -43,7 +43,7 @@ jobs:
           esac
           echo "base=$base" >> "$GITHUB_OUTPUT"
           node scripts/ci/comprobar.mjs ${base:+--base=$base} --alcance
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -66,21 +66,21 @@ jobs:
       - name: Resumen
         if: always()
         run: if [ -f outputs/informe/resumen.md ]; then cat outputs/informe/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: informe
           path: outputs/informe
           retention-days: 14
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.cambios.outputs.codigo == 'si'
         with:
           name: demostraciones
           path: outputs/*.html
           if-no-files-found: error
           retention-days: 14
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.cambios.outputs.codigo == 'si'
         with:
           name: entorno
@@ -95,23 +95,23 @@ jobs:
     timeout-minutes: 15
     # Trae los navegadores y sus bibliotecas. Instalarlas cada vez dependía del servidor de paquetes de Ubuntu,
     # que un día tardó nueve minutos y agotó el tiempo.
-    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    container: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
     env:
       PLAYWRIGHT: 1.63.0
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
       - run: npm run install:ci
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: demostraciones
           path: outputs
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: entorno
           path: outputs/entorno
@@ -124,14 +124,14 @@ jobs:
       - name: Resumen
         if: always()
         run: if [ -f outputs/informe-pantallas/resumen.md ]; then cat outputs/informe-pantallas/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: informe-pantallas
           path: outputs/informe-pantallas
           retention-days: 14
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: capturas
@@ -142,19 +142,19 @@ jobs:
   resumen:
     name: Resumen en el PR
     needs: [comprobar, pantallas]
-    if: always() && github.event_name == 'pull_request' && needs.comprobar.result != 'cancelled' && needs.pantallas.result != 'cancelled'
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && needs.comprobar.result != 'cancelled' && needs.pantallas.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # Único trabajo que escribe: un comentario que se actualiza. No ejecuta código del PR.
     permissions:
       pull-requests: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
           name: informe
           path: informe
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
           name: informe-pantallas

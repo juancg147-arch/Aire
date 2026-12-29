@@ -101,7 +101,7 @@ Generar una contraseña nueva en el gestor de contraseñas, de al menos 20 carac
 
 **C. En GitHub, una sola visita**
 
-*Settings → Secrets and variables → Actions*, pestaña *Secrets*:
+*Settings → Environments → aire-pruebas*. Política decidida por Juan el 29/12/2026: actualización automática, sin aprobación manual, con el entorno limitado a la rama `main` (*Deployment branches: Selected → main*). Antes de guardar los secretos, `main` debe tener una regla que exija PR y comprobaciones y bloquee forzados y borrado: con esa política, lo que entra en `main` puede usar las credenciales. Después, *Environment secrets*:
 
 | Secreto | Valor |
 | --- | --- |
