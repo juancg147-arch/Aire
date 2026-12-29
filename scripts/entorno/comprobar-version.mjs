@@ -59,6 +59,8 @@ async function main(){
  }
  const diary=async()=>{const r=await fetch(url+'/api/log');if(!r.ok)throw Error('Leer el diario: '+r.status);return r.json()}
  const save=(from,change)=>{const log=structuredClone(from.log);change(log);return fetch(url+'/api/log',{method:'POST',headers:{'content-type':'application/json','x-aire':'1'},body:JSON.stringify({expectedUid:from.uid,rev:from.rev,operationId:randomUUID(),log})})}
+ // Que el servidor acepte no basta: se relee y debe estar exactamente lo enviado.
+ const stored=async(from,change,why)=>{const sent=structuredClone(from.log);change(sent);must((await save(from,change)).ok,why);const x=await diary();must(isDeepStrictEqual(x.log,sent),why+': dice guardar y no conserva lo enviado');return x}
  const note=text=>log=>{log.sessions.at(-1).takeaway=text},kept=x=>x.log.sessions.at(-1).takeaway
  const must=(ok,why)=>{if(!ok)throw Error(why)}
  const step=async(name,f)=>{try{steps.push({name,ok:true,detail:await f()})}catch(e){steps.push({name,ok:false,detail:e.message});throw e}finally{const x=steps.at(-1);console.log((x.ok?'OK    ':'FALLO ')+name+' · '+x.detail)}}
@@ -68,18 +70,18 @@ async function main(){
    const a=await start(beforeDir);must(sha!==old&&before.sha.startsWith(a.commit),'la anterior dice ser '+a.commit)
    const {previewFixture}=await import(pathToFileURL(join(beforeDir,'scripts/preview-fixture.mjs'))),{today}=await import(pathToFileURL(join(beforeDir,'app/model.js')))
    must((await fetch(url+'/prueba/reiniciar',{method:'POST',headers:{'x-aire':'1'},body:JSON.stringify(previewFixture(today()))})).ok,'no se cargan los ejemplos')
-   const first=await diary();must((await save(first,note('Anotado en la anterior'))).ok,'la anterior no guarda');last=await diary();must(kept(last)==='Anotado en la anterior','no se conserva lo anotado')
+   last=await stored(await diary(),note('Anotado en la anterior'),'la anterior no guarda')
    const b=await start(nextDir);must(next.sha.startsWith(b.commit),'la nueva dice ser '+b.commit);return a.commit+' → '+b.commit
   })
   await step('Actualización',async()=>{const x=await diary();must(x.rev===last.rev&&isDeepStrictEqual(x.log,last.log),'el diario cambia al actualizar');return x.log.sessions.length+' sesiones iguales, revisión '+x.rev})
   await step('Dos dispositivos',async()=>{
-   const phone=await diary(),tablet=await diary();must((await save(phone,note('Desde el iPhone'))).ok,'no guarda el primero')
+   const phone=await diary(),tablet=await diary();await stored(phone,note('Desde el iPhone'),'no guarda el primero')
    const late=await save(tablet,note('Desde el iPad, con datos antiguos'));must(late.status===409,'un dispositivo atrasado debe recibir un conflicto y recibe '+late.status);must(kept(await diary())==='Desde el iPhone','el atrasado pisa lo anterior')
-   must((await save(await diary(),note('Desde el iPad, al día'))).ok,'no guarda el segundo al ponerse al día');last=await diary();return 'el atrasado no pisa al otro y puede continuar'
+   last=await stored(await diary(),note('Desde el iPad, al día'),'no guarda el segundo al ponerse al día');return 'el atrasado no pisa al otro y puede continuar'
   })
   await step('Vuelta atrás',async()=>{
-   await start(beforeDir);const x=await diary();must(isDeepStrictEqual(x.log,last.log),'la anterior no lee igual lo guardado con la nueva');must((await save(x,note('Tras volver atrás'))).ok,'la anterior ya no guarda')
-   last=await diary();await start(nextDir);must(isDeepStrictEqual((await diary()).log,last.log),'no se puede volver a la nueva');return 'se conserva lo registrado con la nueva, y se puede volver a ella'
+   await start(beforeDir);const x=await diary();must(isDeepStrictEqual(x.log,last.log),'la anterior no lee igual lo guardado con la nueva');last=await stored(x,note('Tras volver atrás'),'la anterior ya no guarda')
+   await start(nextDir);must(isDeepStrictEqual((await diary()).log,last.log),'no se puede volver a la nueva');return 'se conserva lo registrado con la nueva, y se puede volver a ella'
   })
   await stop()
   if(!process.argv.includes('--sin-pantalla'))// Siempre Chromium: el recorrido solo prueba el uso sin conexión con ese motor.
