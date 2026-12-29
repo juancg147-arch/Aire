@@ -6,6 +6,7 @@ import {weeklySummary,checkSummary} from './weekly-summary.mjs'
 import {focusRows,withoutChoice} from './week-focus.mjs'
 import {WeekProgression} from './WeekProgression'
 import {WeekComparison} from './WeekComparison'
+import {WeekStates} from './WeekStates'
 import {QualityEvidence} from './QualityEvidence'
 import {dateText} from './agenda.mjs'
 import {names} from './week.mjs'
@@ -59,6 +60,7 @@ export function WeeklySummary({d,w,valid,accept,mode,initial,focusSession}){
  {ids.length>0&&<small>Antes de los cambios · {view.baseline.work} min nuevos</small>}</div>
  </div>
  <WeekComparison d={d} period={prev}/>
+ <WeekStates d={d} period={prev}/>
  <div className="focus727">
  <h3>Revisión por técnica</h3>
  {rows.length>0&&<button className="flat" aria-pressed={only} onClick={()=>filter(!only)}>{only?'Ver todas · '+rows.length:'Por revisar · '+attention}</button>}

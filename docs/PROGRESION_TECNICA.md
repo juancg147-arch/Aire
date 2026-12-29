@@ -344,6 +344,20 @@ AIRE-061. En «Dificultades y estrategias», si la misma dificultad consta en do
 - Una variante propia dice de dónde viene y no hereda lo documentado. Sin perfil, se dice que Biblioteca aún no lo describe.
 - El entrenador (`trainer.mjs`) sigue sin leer los perfiles.
 
+### 5 · Estado de cada ejercicio en la semana
+AIRE-062. `weekStates(d, {start, end}, now)` (`app/week-states.mjs`) da el estado de cada condición trabajada en una semana. Se lee a fecha del final de esa semana: una semana pasada no sabe lo que vino después. En la revisión semanal, plegado: `app/WeekStates.tsx`.
+
+| Estado | Cuándo, en este orden |
+|---|---|
+| Comprobado hace *n* días | Consta una vuelta otro día. El resultado se muestra: «Sigue costando» también es una comprobación. |
+| Por comprobar | Se consolidó con algún intento limpio y no consta una vuelta otro día. |
+| En exploración, en aprendizaje, en consolidación | La última intención anotada. Corregir forma parte del aprendizaje; un logro explorando sigue siendo exploración. |
+| Comprobación sin resultado anterior | Se anotó «comprobar» sin nada previo con lo que medirlo. |
+| Sin intención indicada | No consta para qué se hizo. |
+
+- Es por condición, sin una fase única del ejercicio.
+- Solo aparecen ejercicios con registro esa semana. Lo que no se tocó no se convierte en deuda, y nada entra en el reparto ni en las propuestas.
+
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 
