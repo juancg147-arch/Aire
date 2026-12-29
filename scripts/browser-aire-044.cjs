@@ -19,6 +19,7 @@ async function journey(browser,copy,[name,device]){
  const {defaultBrowserType,...options}=device,context=await browser.newContext(options),p=await context.newPage(),errors=[]
  p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',x=>x.accept())
  const tab=x=>p.locator('nav').getByRole('button',{name:x}).first().click(),block=()=>p.locator('details',{has:p.locator(':scope > summary',{hasText:title})})
+ // Solo capturas de lo que cabe en pantalla: una más alta apaga la emulación táctil en algún Chromium y cambia las medidas siguientes.
  let n=0;const look=async what=>{
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),what+' desborda')
   assert.deepEqual(await block().evaluateAll(a=>a.flatMap(e=>[...e.querySelectorAll('button,button span,p,small')]).filter(e=>window.shown044(e)&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.innerText.slice(0,40))),[],what+' corta texto')
@@ -46,7 +47,6 @@ async function journey(browser,copy,[name,device]){
   // Entrega 3: un periodo elegido aquí, con sus huecos y su pausa. Las fechas propias se pueden cambiar.
   const time=block().locator('details',{has:p.locator(':scope > summary',{hasText:'A lo largo del tiempo'})});await time.locator('summary').click();await time.getByText('Sin registro en este periodo').waitFor();await time.getByText(/24 días sin registrar/).waitFor();await look('Tiempo')
   assert.deepEqual(await time.locator('.evoSourceB4 span > b').evaluateAll(a=>a.filter(e=>e.getBoundingClientRect().height>60).map(e=>e.innerText)),[],'los títulos no se aplastan')
-  if(shots)await time.screenshot({path:path.join(shots,name+'-tiempo.png')})
   await time.getByLabel('Periodo').selectOption('own');await time.getByLabel('Desde').fill('2026-11-01');await time.getByLabel('Hasta').fill('2026-11-30');await time.getByText('6 días con registro').waitFor();await look('Fechas');await time.getByLabel('Hasta').fill('2026-10-01');await time.getByText('Revisa las fechas del periodo.').waitFor();await state.click()
   // De la línea al registro, y del registro a Historial.
   await block().getByRole('button',{name:/^Comprobación 23 dic/}).click();await p.getByText('Registros en los que se basa.',{exact:false}).waitFor();if(shots)await p.screenshot({path:path.join(shots,name+'-registro.png')})
@@ -64,7 +64,7 @@ async function journey(browser,copy,[name,device]){
   // Sin intentos anotados no aparece; un recorrido largo cabe.
   await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('')
   await exercise('Flexibilidad · ejercicios 1–2 (PDF 31)');const hard=p.locator('details',{has:p.locator(':scope > summary',{hasText:'Dificultades y estrategias'})});await hard.locator('summary').first().click();await hard.locator('summary',{hasText:'Qué documenta Biblioteca'}).click()
-  await hard.getByText('Controlar la llegada y el regreso al cambiar de posición.').waitFor();await hard.getByText(/Falta confirmar la página en tu copia/).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Biblioteca desborda');if(shots)await hard.screenshot({path:path.join(shots,name+'-material.png')})
+  await hard.getByText('Controlar la llegada y el regreso al cambiar de posición.').waitFor();await hard.getByText(/Falta confirmar la página en tu copia/).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Biblioteca desborda');if(shots)await p.screenshot({path:path.join(shots,name+'-material.png')})
   await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('');await exercise('Solo tiempo ficticio');await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();assert.equal(await block().count(),0,'sin intentos no aparece')
   console.log('OK '+name+' · plegado, todo el historial, origen, corrección y lectura al día')
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,20).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
