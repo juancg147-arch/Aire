@@ -12,6 +12,9 @@ const all=[...cases,...longCases]
 for(const c of all){
  const d=progressDiary([c]),before=JSON.stringify(d),facts=exerciseFacts(d,planned(c),now),copy=JSON.stringify(facts),p=exerciseProgress(facts)
  assert.deepEqual(sorted(p.conditions.map(plain)),sorted(Object.values(c.expected)),c.id)
+ // Cada resultado pertenece a su condición: el nombre del caso («96 · Ligado», «sin tempo») tiene que estar en sus ejes.
+ if(!c.b.kind)for(const [name,want] of Object.entries(c.expected))assert(p.conditions.some(x=>sorted([plain(x)])[0]===sorted([want])[0]&&name.split(' · ').every(w=>w==='sin tempo'?x.axes.tempo===null:/^\d+$/.test(w)?x.axes.tempo===+w:Object.values(x.axes).some(v=>String(v).includes(w)))),c.id+': '+name)
+ for(const x of p.conditions)for(const ref of [...x.exposure.refs,...x.achievements.map(y=>y.ref)]){const own=attemptsOf(facts).find(y=>id(y.ref)===id(ref));assert(own&&Object.entries(x.axes).every(([k,v])=>own.axes[k]===v),c.id+': la referencia es de esa condición')}
  assert.deepEqual([p.conflicts.length,p.unattributed.length,p.off,p.transfer],[c.conflicts||0,c.unattributed||0,!!c.off,null],c.id)
  if(c.content)assert.deepEqual(facts.observations.map(x=>x.content.state),c.content,c.id)
  // Cada intento se cita una sola vez y su registro existe.
@@ -60,6 +63,15 @@ const [a]=attemptsOf(exerciseFacts(md,planned(mixed),now)),[z]=attemptsOf(exerci
 
 // Las diez técnicas y una que Aire aún no conoce.
 for(let c=0;c<10;c++){const {p}=run({...flex,c},[['2026-12-01',firm]]);assert.deepEqual([p.family,p.conditions.length,p.conditions[0].retention.state],[c,1,'no-reevaluado'])}
+// Los ejes que separan una tarea de otra, uno a uno y por familia (§4). El resto es contexto.
+const table={0:'tempo sub register articulation dynamic play rest',2:'tempo register play rest',3:'tempo register articulation dynamic',4:'tempo sub register articulation',5:'tempo sub register articulation',6:'tempo sub register articulation dynamic',7:'tempo sub register articulation',8:'register articulation dynamic play rest',9:'register articulation dynamic play rest',12:'tempo sub register articulation dynamic play rest'}
+const change={sub:{sub:'Semicorcheas'},register:{reg:'Do4–Mi5'},articulation:{articulation:'Simple'},dynamic:{dynamic:'pp'},play:{play:'20'},rest:{rest:'30'},repetitions:{attempt:'6'},ref:{ref:'N.º 2'},variant:{variant:'Otra'},route:{route:'Otro'},fragment:{fragment:'Segundo'}}
+const full={sub:'Corcheas',reg:'Do4–Sol5',articulation:'Ligado',dynamic:'mf',play:'10',rest:'10',attempt:'4',ref:'N.º 1',variant:'Una',route:'Uno',fragment:'Primero'}
+for(const [c,axes] of Object.entries(table))for(const k of ['tempo',...Object.keys(change)]){
+ const second=k==='tempo'?done(set('consolidate',104,3,3,{outcome:'yes'})):firm,{p,xs}=run({...full,c:+c},[['2026-12-01',firm],['2026-12-04',second,change[k]||{}]]),decides=axes.split(' ').includes(k)||['ref','variant','route','fragment'].includes(k),v=compareConditions(p.family,...xs)
+ assert.equal(p.conditions.length,decides?2:1,'familia '+c+' · '+k)
+ assert.equal(v.level,decides?'orientativa':'parcial','familia '+c+' · '+k);assert.deepEqual([...v.differs,...v.context],[['ref','variant','fragment'].includes(k)||k==='route'&&!v.differs.includes('route')?'material':k],'siempre se nombra lo que cambia')
+}
 const strange=run({...flex,c:12},[['2026-12-01',firm],['2026-12-04',{...firm,dynamicReal:'pp'}]]),warm=run({...flex,c:0},[['2026-12-01',firm]])
 assert.deepEqual([strange.p.family,strange.p.technique,strange.p.conditions.length],[null,12,2]);assert.deepEqual(strange.p.conditions[0].unstated,['route','dynamic','play','rest'])
 assert.deepEqual([warm.p.family,...warm.p.conditions[0].unstated],[0],'un calentamiento solo decide por lo que consta')
@@ -71,6 +83,13 @@ const text=run(flex,[['2026-12-01',firm],['2026-12-04',{...firm,reg:'Do4 a Sol5'
 const notes=['Do4','Mi4'].map((note,i)=>({id:'n'+i,note,on:8,off:8,dynamic:'mf'})),longer=notes.map((x,i)=>i?{...x,on:12}:x),long=run({c:1,kind:'long',bpm:'',noteRoute:notes},[['2026-12-01',{done:true,noteRoute:notes}],['2026-12-04',{done:true,noteRoute:longer}]])
 assert.equal(long.p.conditions.length,2);assert.deepEqual([long.p.conditions[0].axes.route,long.p.conditions[1].axes.play],['Do4 · Mi4','8 · 12'])
 const high=run({c:8,reg:'Do5–Mi6'},[['2026-12-01',{done:true,regReached:'Mi6',regControlled:'Re6'}]]);assert.deepEqual(high.facts.observations[0].register,{regReached:'Mi6',regControlled:'Re6'});assert.deepEqual([high.p.conditions[0].achievements.length,high.p.conditions[0].retention.state],[0,'sin-referencia'])
+
+// Los dos casos centrales, dato a dato.
+const read=name=>{const c=cases.find(x=>x.id===name),facts=exerciseFacts(progressDiary([c]),planned(c),now);return {facts,at:bpm=>exerciseProgress(facts).conditions.find(x=>x.axes.tempo===bpm)}},won=read('exploracion-lograda'),turned=read('retorno-explorando'),paused=read('solo-descanso')
+const [record]=won.facts.observations;assert.deepEqual([won.at(96).consolidate,won.at(116).explore],[{ok:3,attempts:3,days:1,refs:[{...record.ref,order:1}]},{ok:1,attempts:2,days:1,refs:[{...record.ref,order:2}]}])
+assert.deepEqual([won.at(96).explore,won.at(116).consolidate,won.at(116).achievements],[null,null,[{ref:{...record.ref,order:2},order:2,date:'2026-12-01',purpose:'explore',source:'declarado'}]])
+assert.deepEqual([turned.at(96).retention.state,turned.at(96).consolidate.ok,turned.at(96).explore.ok,turned.at(96).check,turned.at(96).retention.checks],['solo-explorado',3,2,null,[]])
+const rest=paused.at(null);assert.deepEqual([paused.facts.observations[0].times.play,paused.facts.observations[0].times.rest,rest.achievements.length,rest.unspecified,rest.uncounted.length],[0,300,0,null,1],'descansar no es tocar ni lograr')
 
 // Datos ausentes, contradictorios y generales: se muestran, no se rellenan ni se reparten.
 const odd=run(flex,[['2026-12-01',{...done(set('consolidate',96,3,3),{purpose:'explore',bpm:'116'}),attempt:'2',ok:'2',rating:4}],['2026-12-04',done(set('consolidate',96,5,3))]])

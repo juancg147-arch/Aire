@@ -116,7 +116,7 @@ Primero, la identidad: mismo ejercicio y misma modalidad. Después, los ejes de 
 | Nivel | Cuándo | Para qué sirve |
 | --- | --- | --- |
 | **Directa** | Coinciden y constan todos los ejes decisivos, y el contexto es el mismo | Antes y después |
-| **Parcial** | Ningún eje decisivo difiere, pero falta alguno o cambia el contexto (descanso o repeticiones previstas) | Antes y después, diciendo qué falta o cambia |
+| **Parcial** | Ningún eje decisivo difiere, pero falta alguno o cambia el contexto (cualquier otro eje, como el descanso o las repeticiones previstas) | Antes y después, diciendo qué falta o cambia |
 | **Orientativa** | Cambia algún eje decisivo, o es una variante vinculada | Describir qué se movió. No dice si es mejor |
 | **Insuficiente** | Otro ejercicio sin vínculo, otra modalidad, sin resultado o con recuentos contradictorios | No se compara |
 

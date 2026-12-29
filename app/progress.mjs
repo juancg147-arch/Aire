@@ -11,7 +11,8 @@ const familyOf=technique=>Object.hasOwn(families,String(technique))?Number(techn
 // Sin familia conocida se comparan todos los ejes porque no se sabe cuáles deciden, no porque sea un calentamiento.
 const decisive=family=>family===null||family===undefined?every:families[family]
 const material=axes=>['ref','variant','fragment','route'].filter(k=>!axes.includes(k))
-const context=['rest','repetitions','play','dynamic']
+// Lo que no define la tarea es contexto: no la separa, pero siempre se dice si cambia.
+const context=['rest','repetitions','play','dynamic','tempo','sub','register','articulation']
 
 const count=v=>Number.isInteger(v)&&v>=0
 const result=x=>x.counts||x.outcome!==null
@@ -55,7 +56,7 @@ export function compareConditions(family,a,b,{linked=false}={}){
  const reason=a.practice!==b.practice||a.off!==b.off?'otra-modalidad':other&&!linked?'otro-ejercicio':a.conflict||b.conflict?'recuento-contradictorio':!result(a)||!result(b)?'sin-resultado':null
  const level=reason?'insuficiente':other||differs.length?'orientativa':oneSided.length||unstated.length||around.length?'parcial':'directa'
  const precision=['directa','parcial'].includes(level)&&!oneSided.length&&a.counts&&b.counts
- // Con otro descanso, sostén, dinámica o número de intentos, un esfuerzo distinto no se puede atribuir.
+ // Con otro contexto (descanso, sostén, repeticiones…) u otro número de intentos, un esfuerzo distinto no se puede atribuir.
  const supports=precision?['precision',...(!around.length&&a.attempts===b.attempts?['effort']:[])]:[]
  return {level,reason,differs,oneSided,unstated,context:around,material:parts,supports,exposure:exposure(a,b)}
 }
