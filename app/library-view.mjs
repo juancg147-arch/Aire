@@ -30,8 +30,12 @@ export function distinctions(entries){
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)
  }
  for(const list of groups.values())if(list.length>1){
-  const text=(e,k)=>String(e.b[k]??'').trim(),plainOnes=list.filter(e=>!text(e,'variant'))
-  for(const e of list)marks.set(e.id,text(e,'variant').replace(/\.$/,'')||(plainOnes.length>1?text(e,'ref')||'Sin referencia':'Sin variante'))
+  const text=(e,k)=>String(e.b[k]??'').trim().replace(/\.$/,''),same=e=>list.filter(x=>text(x,'variant')===text(e,'variant')).length>1
+  // Si la variante también se repite, la referencia es lo que queda para distinguirlos.
+  for(const e of list){
+   const variant=text(e,'variant'),ref=text(e,'ref')||'Sin referencia'
+   marks.set(e.id,!same(e)?variant||'Sin variante':[variant,ref].filter(Boolean).join(' · '))
+  }
  }
  return marks
 }

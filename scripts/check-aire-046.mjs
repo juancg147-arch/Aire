@@ -18,6 +18,11 @@ const marks=distinctions(entries),seen=new Map()
 for(const e of entries){const x=exerciseIdentity(e.b),k=[x.method,x.title,marks.get(e.id)||''].join('|');assert(!seen.has(k),'se leen igual: '+k+' · '+e.id+' · '+seen.get(k));seen.set(k,e.id)}
 assert(marks.size>0&&marks.size<entries.length)
 console.log('OK Ningún par de ejercicios se lee igual en la lista.')
+// Fichas válidas que repiten también la variante: las distingue la referencia; sin ella, se dice.
+const card=(id,variant,ref)=>({id,b:{method:'Ficticio',name:'Ejercicio ficticio',variant,ref,c:0,min:5}})
+const twins=[card('x1','En ligado','PDF 1'),card('x2','En ligado.','PDF 2'),card('x3','En ligado',''),card('x4','Picado','PDF 1'),card('x5','','PDF 3')],copy=JSON.stringify(twins)
+assert.deepEqual([...distinctions(twins)],[['x1','En ligado · PDF 1'],['x2','En ligado · PDF 2'],['x3','En ligado · Sin referencia'],['x4','Picado'],['x5','Sin variante']])
+assert.equal(JSON.stringify(twins),copy);console.log('OK Con el mismo título y la misma variante, los distingue la referencia.')
 const routines=routineSources(d),pair=routines.filter(x=>x.p.title==='Agudo y doble picado');assert.equal(pair.length,2)
 const [a,b]=pair.map(x=>routineDistinction(x,routines));assert(a&&b&&a!==b);assert.match(a,/Estudio VI/);assert.match(b,/Estudio V /)
 assert.equal(routineDistinction(routines.find(x=>x.p.title==='Antes del ensayo'),routines),'')
