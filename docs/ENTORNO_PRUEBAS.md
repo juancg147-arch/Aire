@@ -47,6 +47,25 @@ Fuentes: [Claude](https://support.claude.com/en/articles/9547008), [ChatGPT Site
 | Consultas MCP | No | Sí, contra la base ficticia; sin conectar ChatGPT |
 | Inicio de sesión de ChatGPT Sites | No | No: lo sustituye la clave del entorno |
 
+## Comprobar una versión concreta
+En local, con datos ficticios, sin desplegar ni usar credenciales:
+
+```bash
+git fetch origin
+node scripts/entorno/comprobar-version.mjs --version=SHA --anterior=SHA
+```
+
+Sin `--anterior`, compara con la versión de la que parte. Prepara cada commit en una copia aparte y, sobre la misma base ficticia:
+1. **Identificación:** cada versión dice ser el commit pedido. La anterior carga los ejemplos y guarda una nota.
+2. **Actualización:** la nueva lee el mismo diario, sin diferencias.
+3. **Dos dispositivos:** el que tiene datos antiguos recibe un conflicto, no pisa al otro y puede continuar.
+4. **Vuelta atrás:** la anterior lee y guarda lo registrado con la nueva, y se puede volver a la nueva.
+5. **Recorrido en pantalla:** iPhone e iPad simulados, sin conexión y recuperación de borradores. `--sin-pantalla` lo omite y el informe queda «Incompleta».
+
+El informe queda en `outputs/versiones/` y dice «Apta en local», «No apta» o «Incompleta». Avisa si la versión cambia la base de datos. Tarda alrededor de un minuto y medio. Las copias se reutilizan; para borrar una: `git worktree remove --force outputs/versiones/COMMIT`.
+
+«Apta en local» no sustituye la [prueba de aceptación](PRUEBA_ACEPTACION.md) en el iPhone y el iPad ni autoriza a publicar.
+
 ## Entorno permanente
 `npm run build && npm run entorno:preparar` reúne en `outputs/entorno` la misma compilación de Aire con una entrada propia (`scripts/entorno/servidor.mjs`). `node scripts/entorno/recorrido.cjs` lo prueba en local con dos dispositivos.
 
@@ -82,7 +101,7 @@ Generar una contraseña nueva en el gestor de contraseñas, de al menos 20 carac
 
 **C. En GitHub, una sola visita**
 
-*Settings → Secrets and variables → Actions*, pestaña *Secrets*:
+*Settings → Environments → aire-pruebas*. Política decidida por Juan el 29/12/2026: actualización automática, sin aprobación manual, con el entorno limitado a la rama `main` (*Deployment branches: Selected → main*). Antes de guardar los secretos, `main` debe tener una regla que exija PR y comprobaciones y bloquee forzados y borrado: con esa política, lo que entra en `main` puede usar las credenciales. Después, *Environment secrets*:
 
 | Secreto | Valor |
 | --- | --- |

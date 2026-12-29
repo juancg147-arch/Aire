@@ -44,9 +44,11 @@ function observations(d,base,now,agenda){
     recorded[b.c]+=t.total/60
    })
    if(!s.oid||!s.prescription?.length)continue
+   // Lo que Juan acortó al preparar la sesión es un acuerdo, no tiempo que falte. Nunca se espera más que el plan original.
+   const expected=c=>Math.min(sumBy(s.prescription,c),s.adaptation?sumBy(s.adaptation,c):Infinity)
    let short=false
    for(const r of rows){
-    const c=r.c,n=Math.max(0,sumBy(s.prescription,c)-actual[c]/60)
+    const c=r.c,n=Math.max(0,expected(c)-actual[c]/60)
     if(n>0&&!r.unknown){r.short+=n;losses[c]+=n;short=true}
    }
    if(short)incidents.push({date:day.date,title:s.title,kind:s.partial?'Incompleta':'Menos tiempo'})
