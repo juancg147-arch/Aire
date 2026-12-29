@@ -295,6 +295,21 @@ conditionChange(progress, attempts, from, to) → {level, reason, changes: [{axi
 - Nunca se resume en dificultad, carga o mejora. Con varias diferencias se dice que el resultado no se puede atribuir a una sola.
 - En Evolución, dentro del bloque de 1B: «Comparar dos condiciones», plegado. Elegir la pareja no se guarda.
 
+### 2B · Notas largas, nota a nota
+AIRE-058. `noteFacts(d, b, now)` (`trainer.mjs`) da cada nota de cada registro con sus intentos; `noteProgress(condition, records)` (`progress.mjs`) los reúne por condición y lugar en el recorrido.
+
+| Estado de una nota en un registro | Cuándo |
+|---|---|
+| `hecha` | Algún intento no descartado llegó a la duración prevista. Mismo criterio que `coverage.mjs`. |
+| `corta` | Hay tiempo de un intento no descartado, pero ninguno llegó. |
+| `sin-tiempo` | Solo una marca, como «Revisar», sin tiempo. |
+| `descartada` / `omitida` | Todos los intentos se descartaron, o la nota se saltó. |
+| `no-consta` | Nada anotado. No es una nota fallada. |
+
+- Un descanso de 0 s es un dato; uno sin anotar es `null`. Lo previsto se muestra aparte y nunca se da por hecho.
+- El tiempo total del registro no se reparte entre notas. Los tiempos suman solo lo anotado nota a nota, con los intentos repetidos y descartados, e indican en cuántas notas consta.
+- La misma nota dos veces en el recorrido son dos notas.
+
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 

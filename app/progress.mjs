@@ -135,6 +135,22 @@ function general(o,own){
 }
 const says=x=>generalKeys.some(k=>x[k]!==null)||x.provenance.effort==='declarado'||x.total!==null
 
+// 2B · Las notas largas de una condición, por su lugar en el recorrido: el mismo Do4 dos veces son dos notas.
+// `records` son los de `noteFacts`. Cuenta registros, no intentos, y no suma ni promedia lo que falta.
+export const noteStates=Object.freeze(['hecha','corta','sin-tiempo','descartada','omitida','no-consta'])
+export function noteProgress(condition,records){
+ const ids=new Set(condition.exposure.refs.map(x=>x.sessionId+'|'+x.index)),own=records.filter(x=>ids.has(x.ref.sessionId+'|'+x.ref.index)),noted=own.filter(x=>x.notes.some(n=>n.attempts.length))
+ if(!noted.length)return null
+ const sum=xs=>xs.length?xs.reduce((a,v)=>a+v,0):null,known=(x,k)=>x.notes.flatMap(n=>n.attempts.map(a=>a[k]).filter(v=>v!==null))
+ return {records:own.map(x=>{const count=s=>x.notes.filter(n=>n.state===s).length
+   return {ref:{...x.ref},date:x.date,total:x.notes.length,states:Object.fromEntries(noteStates.map(s=>[s,count(s)])),
+    played:sum(known(x,'on')),rested:sum(known(x,'off')),withTime:x.notes.filter(n=>n.attempts.some(a=>a.on!==null)).length,withRest:x.notes.filter(n=>n.attempts.some(a=>a.off!==null)).length}}),
+  notes:own.at(-1).notes.map((n,i)=>{
+   const each=own.filter(x=>x.notes[i]?.note===n.note).map(x=>({ref:{...x.ref},date:x.date,...x.notes[i]}))
+   return {position:i+1,note:n.note,states:Object.fromEntries(noteStates.map(s=>[s,each.filter(x=>x.state===s).length])),
+    planned:[...new Map(each.map(x=>[x.on+'|'+x.off,{on:x.on,off:x.off}])).values()],last:each.filter(x=>x.attempts.length).at(-1)??null,refs:each.filter(x=>x.attempts.length).map(x=>x.ref)}
+  })}
+}
 export function exerciseProgress(facts,{question=null}={}){
  const family=familyOf(facts.technique),axes=decisive(family),keys=[...material(axes),...axes],attempts=attemptsOf(facts),kind=buckets(attempts,facts.related)
  const idOf=x=>JSON.stringify(keys.map(k=>x.axes[k])),groups=new Map()
