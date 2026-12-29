@@ -14,8 +14,11 @@ const seconds=v=>/^[\d.]+( · [\d.]+)*$/.test(v)?v.replaceAll('.',',')+' s':v
 // La dinámica de una nota larga es un perfil («p 0% · f 50% · p 100%»): se dicen sus niveles, «p→f→p».
 const levels=v=>/ 0%/.test(v)?each(v.split(/ · (?=\S+ 0%)/).map(x=>x.split(' · ').map(y=>y.replace(/ [\d.,]+%$/,'')).filter((y,i,ys)=>y!==ys[i-1]).join('→')).join(' · ')):each(v)
 const said={tempo:v=>v+' BPM',dynamic:levels,play:v=>'Duración '+seconds(each(v)),rest:v=>'Descanso '+seconds(each(v))}
-const axisText=(k,v)=>said[k]?said[k](v):String(v)
-const stated=(x,keys)=>keys.filter(k=>x.axes[k]!==null).map(k=>axisText(k,x.axes[k]))
+// La forma breve quita detalle. Si así dos valores distintos se leerían igual, se dice entero: «p 0%→f 30%→p 100%».
+const whole={dynamic:v=>each(v.split(/ · (?=\S+ 0%)/).map(x=>x.replaceAll(' · ','→')).join(' · ')),play:v=>'Duración '+seconds(v),rest:v=>'Descanso '+seconds(v)}
+const brief=(k,v)=>said[k]?said[k](v):String(v)
+const axisText=(k,v,among=[])=>whole[k]&&among.some(o=>o!==null&&o!==v&&brief(k,o)===brief(k,v))?whole[k](v):brief(k,v)
+const stated=(x,keys,all=[])=>keys.filter(k=>x.axes[k]!==null).map(k=>axisText(k,x.axes[k],all.map(y=>y.axes[k])))
 const lacking=keys=>keys.map(k=>names[k].toLowerCase()).join(', ')
 
 const refId=x=>x.sessionId+'|'+x.index+'|'+x.order
@@ -85,7 +88,7 @@ export function progressReading(progress,attempts,records=[]){
  const varies=one?keys:keys.filter(k=>xs.some(x=>x.axes[k]!==xs[0].axes[k])),fixed=one?[]:keys.filter(k=>!varies.includes(k))
  const conditions=xs.map((x,i)=>{
   const missing=one?[]:varies.filter(k=>x.axes[k]===null)
-  return {key:i,title:[...stated(x,varies),missing.length?'sin indicar '+lacking(missing):''].filter(Boolean).join(' · ')||'Condición sin detallar',
+  return {key:i,title:[...stated(x,varies,xs),missing.length?'sin indicar '+lacking(missing):''].filter(Boolean).join(' · ')||'Condición sin detallar',
    ...ownWords(x,noteReading(x,records)),last:dates.get(refId(x.exposure.refs.at(-1))),exposure:{value:days(x.exposure.days),refs:x.exposure.refs},changes:lacking(contextOf(x,attempts)),lines:lines(x,attempts,progress.family).filter(y=>y.key!=='uncounted'||!onlyNotes(x,records))}
  }).sort((a,b)=>b.last.localeCompare(a.last))
  const absent=xs.length?xs[0].unstated.filter(k=>one||fixed.includes(k)):[]
@@ -100,12 +103,12 @@ export const hasReading=(attempts,records=[])=>attempts.some(x=>x.counts||x.conf
 // 2A · Dos condiciones, una junto a otra. Se nombra cada cambio; no hay un resumen de dificultad, de carga ni de mejora.
 const moved={tempo:{more:'Más rápido',less:'Más lento'},play:{more:'Más duración',less:'Menos duración'},rest:{more:'Más descanso',less:'Menos descanso'},repetitions:{more:'Más repeticiones',less:'Menos repeticiones'}}
 const feminine=['ref','variant','sub','articulation','dynamic','play']
-const valueText=(k,vs)=>vs.length>3?'varios valores':vs.map(v=>v===null?'sin indicar':axisText(k,v).replace(/^(Duración|Descanso) /,'')).join(' o ')
+const valueText=(k,vs,others=[])=>vs.length>3?'varios valores':vs.map(v=>v===null?'sin indicar':axisText(k,v,[...vs,...others]).replace(/^(Duración|Descanso) /,'')).join(' o ')
 const levelText={orientativa:'Orientativo: cambia la tarea. Muestra qué se movió, no cuál es mejor.',parcial:'Parcial: algún dato consta solo en un lado, y no se sabe si la tarea era la misma.'}
 const reasonText={'sin-resultado':'Falta un resultado en una de las dos: se ve qué cambia, sin comparar cómo salió.','recuento-contradictorio':'Los recuentos de una de las dos no cuadran: se ve qué cambia, sin comparar cómo salió.'}
 export function changeReading(progress,attempts,from,to){
  const {level,reason,changes}=conditionChange(progress,attempts,from,to),sides=[from,to].map(i=>progress.conditions[i])
- const line=x=>({key:x.axis,label:moved[x.axis]?.[x.direction]??names[x.axis]+(x.oneSided?' · solo consta en un lado':x.from.length>1||x.to.length>1?' · cambia entre registros':' · '+(feminine.includes(x.axis)?'distinta':x.axis==='repetitions'?'distintas':'distinto')),detail:valueText(x.axis,x.from)+' → '+valueText(x.axis,x.to),context:x.role==='context'})
+ const line=x=>({key:x.axis,label:moved[x.axis]?.[x.direction]??names[x.axis]+(x.oneSided?' · solo consta en un lado':x.from.length>1||x.to.length>1?' · cambia entre registros':' · '+(feminine.includes(x.axis)?'distinta':x.axis==='repetitions'?'distintas':'distinto')),detail:valueText(x.axis,x.from,x.to)+' → '+valueText(x.axis,x.to,x.from),context:x.role==='context'})
  const own=sides.map(x=>{const refs=new Set(x.exposure.refs.map(refId));return attempts.filter(a=>refs.has(refId(a.ref)))})
  const cell=x=>x?{text:ratio(x),refs:x.refs}:null,rows=kinds.map(([k,label])=>[k,label,sides.map(x=>cell(x[k]))])
  // Lo que se valora del registro entero: el último dato de cada lado, sin media.
