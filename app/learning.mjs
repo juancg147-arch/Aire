@@ -75,12 +75,24 @@ const sameTask=(a,b)=>exerciseId(a.b)===exerciseId(b.b)&&(a.b.practice||'')===(b
 const isCheck=x=>x.purpose==='check'
 // Con series de otra intención en el mismo registro, solo hablan las de comprobar: ni el tempo, ni el recuento ni la valoración generales responden por ellas.
 const checked=r=>{const all=r.sets||[],own=all.filter(isCheck);return own.length&&own.length<all.length?{...r,sets:own,bpm:'',goodBpm:'',attempt:'',ok:'',rating:''}:r}
+// La referencia es lo conseguido sin explorar, si lo hay.
+const basis=r=>{const own=(r.sets||[]).filter(x=>x.purpose!=='explore');return own.length?{...r,sets:own}:r}
+// Sin resultado anotado, solo un recuento completo y limpio responde: no se fija ningún porcentaje.
+const said=x=>x.outcome==='yes'?'held':x.outcome?'lost':x.attempt>0&&x.ok===x.attempt?'held':null
 export function compareLater(first,later){
  if(key(first.b,first.r)!==key(later.b,later.r))return 'other'
  if(later.r.returned)return {held:'held',hard:'lost'}[later.r.returned]||'unrated'
- const r=checked(later.r),before=tempos(first.r).good,now=tempos(r).good
- const steps=sequence(r).filter(isCheck),judged=has(r.rating)||has(r.goodBpm)||sequence(r).some(x=>x.outcome)
- if(!later.r.done||later.session.partial||!judged)return 'unrated'
+ if(!later.r.done||later.session.partial)return 'unrated'
+ const r=checked(later.r),before=tempos(basis(first.r)).good,{good:now,source}=tempos(r),steps=sequence(r).filter(isCheck)
+ if(before&&steps.length&&steps.every(x=>x.bpm)){
+  // Habla del tempo que se comprobó. Conseguir uno mayor también vale; uno menor, o fallar uno mayor, la deja pendiente.
+  const own=steps.map(x=>({bpm:x.bpm,said:said(x)})).filter(x=>x.said),at=own.filter(x=>x.bpm===before)
+  if(source==='explicit'&&now>=before||own.some(x=>x.said==='held'&&x.bpm>=before))return 'held'
+  if(own.length)return at.length?'lost':'unrated'
+  if(!has(r.rating)&&!has(r.goodBpm))return 'unrated'
+  return now>=before?'held':steps.some(x=>x.bpm===before)?'lost':'unrated'
+ }
+ if(!has(r.rating)&&!has(r.goodBpm)&&!sequence(r).some(x=>x.outcome))return 'unrated'
  return (before?now!=null&&now>=before:has(r.rating)||!steps.some(x=>x.outcome)?reliable({...later,r}):steps.some(x=>x.outcome==='yes'))?'held':'lost'
 }
 export const checkText={pending:'Pendiente',due:'Por comprobar',held:'Se mantiene',lost:'No se mantiene todavía'}

@@ -41,7 +41,7 @@ export function technicalAxis(d,base,c,axis,now,choices=weekOptions(d)){
  check(initial.length,'Este ajuste no corresponde al ejercicio. Revisa los parámetros de la semana base.')
  const from=addDays(weekDays(now)[0],-7)
  const recent=d.sessions.filter(s=>s.done&&validDay(s.date)&&s.date>=from&&s.date<=now)
- const q=qualityWindow(recent,b,from,now)
+ const q=qualityWindow(recent,b,from,now,{progress:true})
  const records=logs(recent.filter(s=>!s.partial))
  const alert=fatigueWindow(d,now)?.alert||exerciseAlerts(d,now).has(c)
  const personal=activeGoals(d).filter(g=>g.focusCategory===c)

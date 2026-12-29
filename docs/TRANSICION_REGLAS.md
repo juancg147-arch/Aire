@@ -1,11 +1,11 @@
-# Transición de las reglas antiguas de progresión
+# Cuándo propone Aire subir o bajar
 
-AIRE-065 · Issue [#160](https://github.com/juancg147-arch/Aire/issues/160). **Propuesta: la aplicación no cambia.** Desarrolla el encargo de [DECISIONES_PEDAGOGICAS.md](DECISIONES_PEDAGOGICAS.md) §5 y de [#21](https://github.com/juancg147-arch/Aire/issues/21).
+AIRE-065 · Issue [#160](https://github.com/juancg147-arch/Aire/issues/160). **Autorizado por Juan el 29/12/2026: los cinco cambios.** Desarrolla el encargo de [DECISIONES_PEDAGOGICAS.md](DECISIONES_PEDAGOGICAS.md) §5 y de [#21](https://github.com/juancg147-arch/Aire/issues/21).
 
 ## En resumen
-Aire todavía sugiere subir o bajar con reglas anteriores a las decisiones de Juan. Nunca aplican nada solas, pero a veces contradicen lo que él anota. Se proponen cinco correcciones que **no necesitan datos nuevos** y se pueden aprobar por separado:
+Las reglas que sugieren subir o bajar son anteriores a las decisiones de Juan y a veces contradecían lo que él anota. Nunca aplican nada solas. Se corrigen en cinco puntos, **sin datos nuevos**:
 
-| | Cambio | Qué evita | Se apoya en |
+| | Regla | Qué evita | Se apoya en |
 | --- | --- | --- | --- |
 | **A** | Explorar no cuenta, ni para subir ni para bajar | Subir por haber probado; bajar porque un reto no salió | P1.5 y «Solo si compruebo» |
 | **B** | «A medias» o «No conseguido» impide proponer una subida | Subir cuando Juan ha dicho que no salió, solo por la valoración general | P1.2; «objetivo cumplido» es su respuesta |
@@ -15,7 +15,8 @@ Aire todavía sugiere subir o bajar con reglas anteriores a las decisiones de Ju
 
 Mantener sigue siendo siempre una opción.
 
-## Qué hace hoy cada regla
+## Las reglas, tal como estaban
+Cada una sigue existiendo, ahora con A–D encima.
 
 | Regla | Condición | Dónde se ve |
 | --- | --- | --- |
@@ -26,12 +27,12 @@ Mantener sigue siendo siempre una opción.
 | +1 s por nota | Dos días con el recorrido completo, notas «Bien» y valoración de 4 o 5 | Revisión semanal |
 | +2 s de descanso por nota | Valoración floja, esfuerzo alto o una nota por revisar | Revisión semanal |
 
-La fatiga y el esfuerzo alto ya impiden subir. **Eso no cambia:** un esfuerzo alto explorando, desde el primero de los dos días favorables, también impide subir. Lo que deja de hacer es pedir por sí solo que bajes.
+La fatiga y el esfuerzo alto ya impiden subir. **Eso no cambia:** un esfuerzo alto explorando, desde el primero de los dos días favorables, también impide subir. Lo que deja de hacer es pedir por sí solo que bajes. En la Revisión semanal basta con que sea de esa semana y de la misma técnica.
 
 ## Antes y después
-Diarios ficticios, 96 BPM y 3 repeticiones, o notas de 8 s con 8 s de descanso. `scripts/check-aire-065.mjs` comprueba que la columna «Hoy» es lo que ofrece la Revisión semanal; en notas largas, lo que calcula su regla.
+Diarios ficticios, 96 BPM y 3 repeticiones, o notas de 8 s con 8 s de descanso. `scripts/check-aire-065.mjs` comprueba la columna «Ahora», también en la Revisión semanal.
 
-| Caso | Hoy | Con A–D |
+| Caso | Antes | Ahora |
 | --- | --- | --- |
 | Dos días consolidando, conseguido | +4 BPM y +1 repetición | +4 BPM o +1 repetición |
 | Dos días solo explorando | +4 BPM y +1 repetición | Mantener |
@@ -55,9 +56,9 @@ Diarios ficticios, 96 BPM y 3 repeticiones, o notas de 8 s con 8 s de descanso. 
 Los registros antiguos se siguen leyendo igual: lo que no consta no se interpreta.
 
 ### Comprobaciones (cambio E)
-Lo que Estudio y Evolución dicen hoy, ya con «Solo si compruebo» ([#157](https://github.com/juancg147-arch/Aire/pull/157)):
+Lo que dicen Estudio y Evolución. «Antes» incluye ya «Solo si compruebo» ([#157](https://github.com/juancg147-arch/Aire/pull/157)):
 
-| Caso | Hoy | Con E |
+| Caso | Antes | Ahora |
 | --- | --- | --- |
 | Consolidar 96, comprobar 96 y sale | Se mantiene | Se mantiene |
 | Consolidar 96, comprobar 96 y no sale | No se mantiene todavía | No se mantiene todavía |
@@ -69,20 +70,19 @@ Lo que Estudio y Evolución dicen hoy, ya con «Solo si compruebo» ([#157](http
 | Consolidar 96, comprobar 96 con 1/3 y sin anotar resultado | Por comprobar | Por comprobar |
 | Solo explorar 116, comprobar 116 y sale | Se mantiene | Se mantiene |
 
-La respuesta «al volver» manda siempre. Con E, Estudio y el estado semanal (entrega 5, [#147](https://github.com/juancg147-arch/Aire/pull/147)) dejan de contradecirse en los casos de 90 BPM, 104 BPM sin conseguir, 3/3 sin resultado y 96 tras explorar 116.
+La respuesta «al volver» manda siempre. Un tempo satisfactorio que escriba él también vale. Estudio y el estado semanal (entrega 5, [#147](https://github.com/juancg147-arch/Aire/pull/147)) dejan de contradecirse en los casos de 90 BPM, 104 BPM sin conseguir, 3/3 sin resultado y 96 tras explorar 116.
 
 Quedan dos diferencias: con 1/3 sin resultado, la semana muestra que se comprobó y Estudio sigue preguntando si se mantiene; con 104 conseguido, Estudio da por respondido el 96 y la semana lo deja por comprobar.
 
 ## Límites
-- **Un registro que mezcla consolidar y explorar** no sirve para subir ni bajar, porque la valoración general no dice de cuál habla. A distinto tempo ya es así hoy. Quien explore siempre dentro del mismo registro verá menos propuestas.
+- **Un registro que mezcla consolidar y explorar** no sirve para subir ni bajar, porque la valoración general no dice de cuál habla. Quien explore siempre dentro del mismo registro verá menos propuestas.
 - **El tamaño del paso sigue siendo 4 BPM, 1 repetición, 1 s o 2 s.** Elegirlo por ejercicio (P1.3) exige guardar un dato nuevo y va aparte. En las series de semanas Juan ya elige el paso; la propuesta inicial allí es de 2 BPM.
-- **Los minutos por técnica** (`recommendLoad`) también cuentan como favorables los días explorados. Queda fuera: es carga, no dificultad, y se decide aparte.
+- **Los minutos por técnica** (`recommendLoad`) no cambian: siguen contando como favorables los días explorados. Es carga, no dificultad, y se decide aparte.
+- **«Notas de progreso» del plan** (`progressNotes`) son textos, no propuestas, y siguen leyendo todos los registros.
 - Dos días favorables siguen sin demostrar que algo se conserva. Exigir antes una comprobación haría a Aire mucho más lento en proponer; no se recomienda ahora.
 
-## Si se aprueba
-1. Un PR por cambio aprobado, o uno solo si se aprueban juntos, con esta misma tabla como prueba.
-2. Zonas: `app/engine.mjs`, `app/technical-review.mjs`, `app/week-quality.mjs`, `app/series-axis.mjs` para D, `app/WeeklyTechnique.tsx` y `app/WeekPlanner.tsx`, y para E, `app/learning.mjs`. Se acuerda antes con Planificación.
-3. No se toca el diario. Volver atrás es revertir el PR.
-
-## Decisión de Juan
-¿Se aplican A, B, C, D y E? **Recomendación: las cinco.** Solo hacen que las propuestas respeten lo que ya anota.
+## Cómo está hecho
+- Los criterios A y B están en un solo sitio, `app/result-data.mjs`, y los usan `tempoAdvice`, `technicalReview` y `qualityWindow` con `progress`.
+- D: cada subida nombra la otra. Al usar una, el ejercicio ya no es el mismo y la otra deja de ofrecerse.
+- E: `compareLater` en `app/learning.mjs`.
+- No se toca el diario. Volver atrás es revertir el cambio.
