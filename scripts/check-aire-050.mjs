@@ -55,13 +55,14 @@ function week(kind){
 }
 const get=k=>{const {added,kinds,home,fill}=week(k);return [added,kinds.join(),home?.title||null,fill]}
 assert.deepEqual(get('completa'),[0,'',null,0])
-assert.deepEqual(get('acordada'),[20,'Menos tiempo','Completar la semana',20],'hacer entera la versión acordada también cuenta como faltar')
+// Desde AIRE-058, decisión de Juan. El reparto que se abre a mano sigue llegando hasta el objetivo (paso 4 de §11, sin decidir).
+assert.deepEqual(get('acordada'),[0,'',null,20],'lo acortado a propósito no se vuelve a proponer')
 assert.deepEqual(get('omitida'),[40,'No realizada','Completar la semana',40])
 assert.deepEqual(get('cancelada'),[0,'',null,40],'cancelar no genera propuesta, pero el objetivo semanal sigue pidiendo los minutos')
 {
  const s=week('acordada').d.sessions[0];assert.deepEqual([minutes({items:s.prescription}),minutes({items:s.adaptation})],[40,20],'Aire sí guarda el original y lo acordado')
 }
-console.log('OK 3 Semana: una sesión omitida o acortada a propósito vuelve como minutos por añadir.')
+console.log('OK 3 Semana: una sesión omitida vuelve como minutos por añadir; una acortada a propósito, no.')
 
 // 4 · El reparto semanal admite varias técnicas al día
 {
