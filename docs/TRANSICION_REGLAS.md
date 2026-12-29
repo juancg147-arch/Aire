@@ -29,7 +29,7 @@ Mantener sigue siendo siempre una opción.
 La fatiga y el esfuerzo alto ya impiden subir. **Eso no cambia**, tampoco cuando el esfuerzo alto fue explorando.
 
 ## Antes y después
-Diarios ficticios, 96 BPM y 3 repeticiones. `scripts/check-aire-065.mjs` comprueba que la columna «Hoy» es lo que ofrece la Revisión semanal.
+Diarios ficticios, 96 BPM y 3 repeticiones, o notas de 8 s con 8 s de descanso. `scripts/check-aire-065.mjs` comprueba que la columna «Hoy» es lo que ofrece la Revisión semanal; en notas largas, lo que calcula su regla.
 
 | Caso | Hoy | Con A–D |
 | --- | --- | --- |
@@ -43,6 +43,13 @@ Diarios ficticios, 96 BPM y 3 repeticiones. `scripts/check-aire-065.mjs` comprue
 | Un día bueno y, después, uno flojo | −4 BPM y −1 repetición | −4 BPM y −1 repetición |
 | Esfuerzo alto el primer día | −1 repetición | −1 repetición |
 | Registros antiguos, sin intención ni resultado | +4 BPM y +1 repetición | +4 BPM o +1 repetición |
+| Notas largas: dos días consolidando, conseguido | +1 s por nota | +1 s por nota |
+| Notas largas: dos días solo explorando | +1 s por nota | Mantener |
+| Notas largas: una exploración floja tras un buen día | +2 s de descanso | Mantener |
+| Notas largas: dos días «No conseguido» | +1 s por nota | Mantener |
+| Notas largas: un día flojo y, después, uno bueno | +2 s de descanso | Mantener |
+| Notas largas: una nota por revisar el primer día | +2 s de descanso | +2 s de descanso |
+| Notas largas: esfuerzo alto el primer día | +2 s de descanso | +2 s de descanso |
 
 Los registros antiguos se siguen leyendo igual: lo que no consta no se interpreta.
 
@@ -67,7 +74,6 @@ Quedan dos diferencias: con 1/3 sin resultado, la semana muestra que se comprob�
 
 ## Límites
 - **Un registro que mezcla consolidar y explorar** no sirve para subir ni bajar, porque la valoración general no dice de cuál habla. A distinto tempo ya es así hoy. Quien explore siempre dentro del mismo registro verá menos propuestas.
-- **La simulación no cubre los segundos por nota ni de descanso.** A, B y C se les aplicarían igual, con pruebas propias antes de activarlos.
 - **El tamaño del paso sigue siendo 4 BPM, 1 repetición, 1 s o 2 s.** Elegirlo por ejercicio (P1.3) exige guardar un dato nuevo y va aparte. En las series de semanas Juan ya elige el paso; la propuesta inicial allí es de 2 BPM.
 - **Los minutos por técnica** (`recommendLoad`) también cuentan como favorables los días explorados. Queda fuera: es carga, no dificultad, y se decide aparte.
 - Dos días favorables siguen sin demostrar que algo se conserva. Exigir antes una comprobación haría a Aire mucho más lento en proponer; no se recomienda ahora.

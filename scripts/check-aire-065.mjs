@@ -61,10 +61,28 @@ for(const [name,first,sets,today,next] of checks){
  // La respuesta de Juan manda siempre, igual que hoy.
  for(const [returned,expected] of [['held','held'],['hard','lost']]){const y=pair(first,{sets,returned});assert.equal(y.today,expected);assert.equal(compareCheck(...y.rows),expected,name+' · al volver')}
 }
+// Notas largas: los segundos por nota y de descanso siguen los mismos cambios.
+const route=['Sol4','Do5'].map((note,i)=>({id:'n'+i,note,on:8,off:8})),more='Probar 1 s más por nota',rest='Añadir 2 s de descanso por nota'
+const held=(purpose,rating,outcome='yes',mark='Bien',extra={})=>({done:true,rating,sets:[{purpose,outcome}],noteRoute:route.map(n=>({...n,actualOn:8,actualOff:8,mark})),...extra})
+export const longNotes=[
+ ['Notas largas: dos días consolidando, conseguido',[held('consolidate',4),held('consolidate',4)],[more],[more],''],
+ ['Notas largas: dos días solo explorando',[held('explore',4),held('explore',4)],[more],[],'A'],
+ ['Notas largas: una exploración floja tras un buen día',[held('consolidate',4),held('explore',2,'no')],[rest],[],'A'],
+ ['Notas largas: dos días «No conseguido»',[held('consolidate',4,'no'),held('consolidate',4,'no')],[more],[],'B'],
+ ['Notas largas: un día flojo y, después, uno bueno',[held('consolidate',2),held('consolidate',5)],[rest],[],'C'],
+ ['Notas largas: una nota por revisar el primer día',[held('consolidate',4,'yes','Revisar'),held('consolidate',4)],[rest],[rest],''],
+ ['Notas largas: esfuerzo alto el primer día',[held('consolidate',4,'yes','Bien',{effort:'8'}),held('consolidate',4)],[rest],[rest],'']]
+for(const [name,days,today,next,why] of longNotes){
+ const c={id:'largas',title:'Largas ficticias',b:{c:1,bpm:'',noteRoute:route},days:days.map((r,i)=>['2026-12-'+(15+2*i),r])},b=planned(c),rows=logs(progressDiary([c]).sessions)
+ assert.deepEqual(compare(b,rows,[]).options,today,name+' · hoy');assert.deepEqual(compare(b,rows).options,next,name+' · propuesta')
+ if(why){assert.deepEqual(compare(b,rows,[why]).options,next,name+' · basta '+why);assert.notDeepEqual(compare(b,rows,Object.keys(changes).filter(k=>k!==why)).options,next,name+' · hace falta '+why)}
+}
 // La aplicación no usa la simulación, y la tabla del documento es la de esta prueba.
 for(const f of readdirSync(new URL('../app/',import.meta.url)).filter(f=>/\.(mjs|tsx?|js)$/.test(f)))assert(!readFileSync(new URL('../app/'+f,import.meta.url),'utf8').includes('entrenador/transicion'),f)
 const doc=readFileSync(new URL('../docs/TRANSICION_REGLAS.md',import.meta.url),'utf8'),short=xs=>xs.length?xs.map(x=>x.startsWith('Probar')?'+1 repetición':x.startsWith('Reducir')?'−1 repetición':x).join(' y '):'Mantener'
 for(const [name,,today,next] of cases)assert(doc.includes('| '+name+' | '+short(today)+' | '+(next.length>1&&next===up?short(next).replace(' y ',' o '):short(next))+' |'),'Falta en el documento: '+name)
 const said={held:'Se mantiene',lost:'No se mantiene todavía',due:'Por comprobar'}
 for(const [name,,,today,next] of checks)assert(doc.includes('| '+name+' | '+said[today]+' | '+said[next]+' |'),'Falta en el documento: '+name)
-console.log('OK '+(cases.length+checks.length)+' casos: qué proponen hoy las reglas antiguas y qué propondrían; la aplicación no cambia.')
+const seconds=xs=>xs.length?xs[0]===more?'+1 s por nota':'+2 s de descanso':'Mantener'
+for(const [name,,today,next] of longNotes)assert(doc.includes('| '+name+' | '+seconds(today)+' | '+seconds(next)+' |'),'Falta en el documento: '+name)
+console.log('OK '+(cases.length+checks.length+longNotes.length)+' casos: qué proponen hoy las reglas antiguas y qué propondrían; la aplicación no cambia.')
