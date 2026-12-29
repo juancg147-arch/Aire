@@ -75,6 +75,8 @@ const sameTask=(a,b)=>exerciseId(a.b)===exerciseId(b.b)&&(a.b.practice||'')===(b
 const isCheck=x=>x.purpose==='check'
 // Con series de otra intención en el mismo registro, solo hablan las de comprobar: ni el tempo, ni el recuento ni la valoración generales responden por ellas.
 const checked=r=>{const all=r.sets||[],own=all.filter(isCheck);return own.length&&own.length<all.length?{...r,sets:own,bpm:'',goodBpm:'',attempt:'',ok:'',rating:''}:r}
+// Un recuento que contradice el total no dice nada: quedan el resultado, el tempo satisfactorio y la valoración que anotó Juan.
+const counted=r=>measurements(r).conflict?{...r,attempt:'',ok:'',sets:(r.sets||[]).map(x=>({...x,attempt:'',ok:''}))}:r
 // La referencia es lo conseguido sin explorar, si lo hay. En un registro mixto, un tempo satisfactorio general puede ser el explorado: no la sustituye.
 const basis=r=>{const all=r.sets||[],own=all.filter(x=>x.purpose!=='explore');return !own.length||own.length===all.length?r:{...r,sets:own,goodBpm:own.some(x=>x.outcome==='yes'&&has(x.bpm))?'':r.goodBpm}}
 // Sin resultado anotado, solo un recuento completo y limpio responde: no se fija ningún porcentaje.
@@ -83,7 +85,7 @@ export function compareLater(first,later){
  if(key(first.b,first.r)!==key(later.b,later.r))return 'other'
  if(later.r.returned)return {held:'held',hard:'lost'}[later.r.returned]||'unrated'
  if(!later.r.done||later.session.partial)return 'unrated'
- const r=checked(later.r),before=tempos(basis(first.r)).good,{good:now,source}=tempos(r),steps=sequence(r).filter(isCheck)
+ const r=checked(counted(later.r)),before=tempos(basis(first.r)).good,{good:now,source}=tempos(r),steps=sequence(r).filter(isCheck)
  if(before&&steps.length&&steps.every(x=>x.bpm)){
   // Habla del tempo que se comprobó. Conseguir uno mayor también vale; uno menor, o fallar uno mayor, la deja pendiente.
   const own=steps.map(x=>({bpm:x.bpm,said:said(x)})).filter(x=>x.said),at=own.filter(x=>x.bpm===before)

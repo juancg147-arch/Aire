@@ -70,6 +70,8 @@ Lo que dicen Estudio y Evolución. «Antes» incluye ya «Solo si compruebo» ([
 | Consolidar 96, comprobar 96 con 1/3 y sin anotar resultado | Por comprobar | Por comprobar |
 | Solo explorar 116, comprobar 116 y sale | Se mantiene | Se mantiene |
 
+Si el recuento de las series contradice el total del ejercicio, el 3/3 no responde por sí solo; el resultado o la valoración que anote Juan, sí.
+
 La respuesta «al volver» manda siempre. Un tempo satisfactorio que escriba él también vale. Estudio y el estado semanal (entrega 5, [#147](https://github.com/juancg147-arch/Aire/pull/147)) dejan de contradecirse en los casos de 90 BPM, 104 BPM sin conseguir, 3/3 sin resultado y 96 tras explorar 116.
 
 Quedan dos diferencias: con 1/3 sin resultado, la semana muestra que se comprobó y Estudio sigue preguntando si se mantiene; con 104 conseguido, Estudio da por respondido el 96 y la semana lo deja por comprobar.

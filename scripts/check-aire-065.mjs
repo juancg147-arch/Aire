@@ -84,6 +84,9 @@ for(const [name,first,sets,,next] of checks){
 for(const goodBpm of ['','96','116'])for(const [bpm,outcome,expected] of [[96,'yes','held'],[96,'no','lost'],[90,'yes','due'],[116,'no','due']])assert.equal(reply([base,at('explore',116,'yes',1)],{sets:[at('check',bpm,outcome,outcome==='yes'?3:0)]},{goodBpm}),expected,[goodBpm,bpm,outcome].join(' '))
 assert.equal(reply([at('consolidate',96,'no',0),at('explore',116,'yes',1)],{sets:[at('check',100,'yes',3)]},{goodBpm:'100'}),'held')
 assert.equal(reply([base],{sets:[at('check',96,'yes',3)]},{goodBpm:'100'}),'due','sin exploración, manda el tempo que escribió Juan')
+// Un recuento que no cuadra con el total no responde por sí solo; lo que Juan declara, sí.
+for(const [over,expected] of [[{},'due'],[{returned:'held'},'held'],[{returned:'hard'},'lost'],[{rating:5},'held'],[{rating:2},'lost']])assert.equal(reply([base],{sets:[at('check',96,'',3)],attempt:'3',ok:'1',...over}),expected,'recuento contradictorio '+JSON.stringify(over))
+assert.equal(reply([base],{sets:[at('check',96,'yes',3)],attempt:'3',ok:'1'}),'held');assert.equal(reply([base],{sets:[at('check',96,'',3)],attempt:'3',ok:'3'}),'held')
 // Sin resultado ni recuento, la valoración de un registro solo de comprobar habla de su tempo, y un tempo satisfactorio escrito por Juan también vale.
 for(const [n,rating,expected] of [[96,5,'held'],[96,2,'lost'],[104,5,'held'],[104,2,'due'],[90,5,'due']])assert.equal(reply([base],{sets:[at('check',n)],rating}),expected,n+' '+rating)
 assert.equal(reply([base],{sets:[at('check',104,'no',0)],goodBpm:'96'}),'held')
