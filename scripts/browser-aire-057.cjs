@@ -9,7 +9,9 @@ async function diary(){
  for(const o of d.agenda)if(o.date===ACCEPTANCE_DAY)o.state='cancelled'
  // 40 min de estudio y 10 de pausas. La serie de «Ligados ficticios» necesita 10.
  const p={title:'Ajuste 57',groups:[{title:'',pause:5},{title:'',pause:5},{title:'',pause:0}],items:[item('Flujo ficticio',3,10,0,{priority:'Prioritario'}),item('Ligados ficticios',4,15,1,{play:'60',rest:'60',attempt:'5',priority:'Prioritario'}),item('Agudo ficticio',8,15,2,{priority:'Mantenimiento'})]}
- setAlso(p.items[2],['articulacion']);addScheduledPlan(d,p,null,'Ajuste 57',ACCEPTANCE_DAY);return d
+ setAlso(p.items[2],['articulacion']);addScheduledPlan(d,p,null,'Ajuste 57',ACCEPTANCE_DAY)
+ // Plan antiguo: una serie de 5 min que necesita 10. Con 10 min no hay alternativa, y tampoco cabe.
+ addScheduledPlan(d,{title:'Antigua 57',groups:[{title:'',pause:0}],items:[item('Serie antigua',4,5,0,{play:'60',rest:'60',attempt:'5',priority:'Prioritario'}),item('Libre ficticio',6,10,0,{priority:'Mantenimiento'})]},null,'Antigua 57',ACCEPTANCE_DAY);return d
 }
 async function journey(browser,[name,device],file){
  const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,deviceScaleFactor:1}),p=await context.newPage(),errors=[]
@@ -19,7 +21,11 @@ async function journey(browser,[name,device],file){
  try{
   await p.goto(page);await p.addStyleTag({content:'#prueba{display:none!important}'});await nav('Ajustes').click({timeout:20000})
   await p.getByLabel('Restaurar una copia de Aire').setInputFiles(file);await p.waitForTimeout(700);await nav('Inicio').click()
-  await p.getByRole('button',{name:/^Preparar/}).last().click();await p.locator('.study81').waitFor()
+  const prepare=async title=>{await p.getByText(title).first().waitFor();const list=p.getByRole('button',{name:/^Preparar/});for(let i=0;i<await list.count();i++){await list.nth(i).click();await p.locator('.study81').waitFor();if(await p.locator('.study81').getByText(title).count())return;await p.locator('.study81').getByRole('button',{name:'Inicio'}).first().click()}throw Error('No se encuentra '+title)}
+  await prepare('Antigua 57');await box.locator('summary').first().click();await box.getByLabel('Minutos, con pausas').fill('10');await box.getByText('Ocupa 5 min más de los que tienes.').waitFor()
+  assert.equal(await box.getByText('Cabe entera').count(),0,'sin alternativas no significa que quepa');await box.getByText('No se ofrecen opciones que la dejen cortada').waitFor();await shot()
+  await box.getByLabel('Minutos, con pausas').fill('15');await box.getByText('Cabe entera.').waitFor();await p.locator('.study81').getByRole('button',{name:'Inicio'}).first().click()
+  await prepare('Ajuste 57')
   await box.locator('summary').first().click();await box.getByText('50 min: 40 de estudio y 10 de pausas').waitFor();await shot()
   const time=box.getByLabel('Minutos, con pausas')
   await time.fill('60');await box.getByText('Cabe entera. Quedan 10 min libres.').waitFor();assert.equal(await box.getByRole('radio').count(),0,'si cabe, no se propone recortar')

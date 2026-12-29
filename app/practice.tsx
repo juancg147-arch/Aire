@@ -22,13 +22,15 @@ export function Adapt({p,begin}){
  const {choice,edits}=saved.basis===basis?saved:empty,available=time===''?null:+time
  const {options,notes}=available?alternatives(p,available):{options:[],notes:[]}
  const edit=(key,x)=>{const next={...edits,[key]:{...edits[key],...x}};S({basis,choice:'propio',edits:next})}
+ // Que no haya otra alternativa no significa que quepa: lo dice el tiempo.
+ const whole=available?preview(p,{},available):null,fits=whole?.free>=0
  let v=null,error='';try{v=preview(p,edits,available)}catch(e){error=e.message}
  return <details className="prep"><summary style={{minHeight:44}}>Adaptar la sesión de hoy</summary>
  <p>Solo cambia hoy. Tu plan se conserva entero.</p>
  <div className="grid"><label>Minutos, con pausas<input type="number" inputMode="numeric" min="1" max="1440" placeholder="Minutos" value={time} onChange={e=>{const n=e.target.value;if(n!==''&&!(Number.isInteger(+n)&&+n>=1&&+n<=1440))return;T(n===''?'':+n);if(choice!=='propio')S(empty)}}/></label>
  <label>Fatiga inicial /10<input type="number" inputMode="numeric" min="0" max="10" value={fat} onChange={e=>{if(+e.target.value>=0&&+e.target.value<=10)F(e.target.value)}}/></label></div>
  <p className="note">La fatiga se guarda con la sesión y no recorta nada: decides tú. Si hay dolor o pérdida de control, no toques.</p>
- {options.length===1&&<p role="status">Cabe entera{preview(p,{},available).free?'. Quedan '+preview(p,{},available).free+' min libres':''}.</p>}
+ {fits&&<p role="status">Cabe entera{whole.free?'. Quedan '+whole.free+' min libres':''}.</p>}
  {options.length>1&&<fieldset><legend>Opciones para {available} min</legend>{options.map(o=>{const x=preview(p,o.edits,available);return <label className="check" key={o.id}><input type="radio" name="fit057" checked={choice===o.id} onChange={()=>S({basis,choice:o.id,edits:o.edits})}/><span><b>{o.title}</b><small className="sub">{minText(x.after)}{x.free<0?' · sobran '+-x.free:x.free?' · '+x.free+' libres':''}</small></span></label>})}</fieldset>}
  {notes.map(x=><p className="note" key={x}>{x}</p>)}
  <details><summary style={{minHeight:44}}>Cambiar ejercicio a ejercicio</summary>{p.items.map((b,i)=>{const key=keyOf(b,i),x=edits[key]||{},cut=v?.items[i].cut;return <div className="adaptGroup" key={key}><b>{b.name}</b><small className="sub">{b.method} · previsto {b.min} min</small>
