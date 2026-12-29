@@ -1,6 +1,6 @@
 # Evaluación y progresión técnica individual
 
-AIRE-037 · Issue [#100](https://github.com/juancg147-arch/Aire/issues/100). **Especificación. La entrega 1A está en `app/progress.mjs` ([#105](https://github.com/juancg147-arch/Aire/pull/105)); no se muestra en ninguna pantalla y no hay reglas activas.**
+AIRE-037 · Issue [#100](https://github.com/juancg147-arch/Aire/issues/100). **Especificación. La entrega 1A está en `app/progress.mjs` ([#105](https://github.com/juancg147-arch/Aire/pull/105)) y se lee en Evolución, plegada (1B): `app/progress-text.mjs` y `app/LearningHistory.tsx`. No hay reglas activas.**
 
 Desarrolla las [33 decisiones](DECISIONES_PEDAGOGICAS.md) (sobre todo P1.1 a P1.7, P2.2, P3.3 y P4.8), la [investigación 26](investigacion/26-progresion-tecnica.md) y la [auditoría integral](investigacion/auditoria-integral-01-24.md). Usa los hechos compartidos de [#99](https://github.com/juancg147-arch/Aire/pull/99), que debe integrarse antes.
 
@@ -251,7 +251,9 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 | 1A | `app/result-data.mjs` | `measurements` devuelve además `conflict`: el total contradice las series. Hoy solo consta dentro de un texto de aviso |
 | 1A | `scripts/aire-037-fixture.mjs`, `scripts/check-aire-037.mjs` | Contrastar `expected` y añadir los casos pendientes de §12 |
 | 1A | `docs/ARQUITECTURA_ENTRENADOR.md` | Una fila en la lista de capacidades |
-| 1B | `app/LearningHistory.tsx` | Un bloque plegado, «Por intención y condición» |
+| 1B | `app/LearningHistory.tsx` | Un bloque plegado, «Por intención y condición». Solo se calcula al abrirlo |
+| 1B | `app/progress-text.mjs` (nuevo) | Las palabras de cada estado y recuento, con sus referencias. No calcula ni valora. Avisa si dos esfuerzos no son comparables y nombra el contexto que cambia |
+| 1B | `app/trainer.mjs` | Exporta `samePractice`; no cambia nada más |
 | 1B | Recorridos | Abrir el bloque y un registro citado, en iPhone y iPad |
 
 **Funciones que se reutilizan**

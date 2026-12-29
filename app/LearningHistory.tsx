@@ -1,8 +1,14 @@
 // @ts-nocheck
 'use client'
+import {useState} from 'react'
 import {dateText} from './agenda.mjs'
 import {Identity} from './ExerciseIdentity'
 import {tempos,sequence,stepText,followUps,checkText,registerHistory,difficulties,outcomes} from './learning.mjs'
+import {exerciseFacts,samePractice} from './trainer.mjs'
+import {attemptsOf,exerciseProgress} from './progress.mjs'
+import {progressReading,hasReading} from './progress-text.mjs'
+import {exerciseId} from './identity.mjs'
+import {historyKey,rowRef} from './evolution.mjs'
 const short=d=>dateText(d,{day:'numeric',month:'short'})
 export function CheckList({d,now,drill}){
  const rows=followUps(d,now).filter(x=>['due','pending'].includes(x.status)).sort((a,b)=>a.on.localeCompare(b.on))
@@ -10,11 +16,38 @@ export function CheckList({d,now,drill}){
  return <section><h2>Por comprobar</h2><p className="sub">Fechas que elegiste para ver si una mejora se mantiene.</p>
  {rows.map((x,i)=><button className="evoSourceB4" key={i} onClick={()=>drill({title:'Registro de partida',rows:[x.row]})}><span><Identity b={x.row.b} r={x.row.r} raw meta={false}/><small>{checkText[x.status]} · {short(x.on)}</small></span><b>{tempos(x.row.r).good?tempos(x.row.r).good+' BPM':''}</b></button>)}</section>
 }
+// Las condiciones más recientes a la vista; las demás, plegadas.
+const recent=6
+// Lectura de todo el historial del ejercicio. No se guarda: corregir un registro la cambia.
+export function IndividualReading({d,b,now,drill}){
+ const facts=exerciseFacts(d,b,now),attempts=attemptsOf(facts)
+ if(!hasReading(attempts))return <p>Aún no hay intentos con recuento, resultado o intención.</p>
+ const {common,absent,conditions,loose}=progressReading(exerciseProgress(facts),attempts)
+ const open=(title,refs)=>()=>{
+  const wanted=new Set(refs.map(x=>x.sessionId+'|'+x.index))
+  drill({title,note:'Registros en los que se basa. Pulsa uno para verlo o corregirlo.',rows:d.sessions.flatMap(s=>{const id=historyKey(d,s);return s.items.flatMap((_,j)=>wanted.has(id+'|'+j)?[rowRef(d,s,j)]:[])})})
+ }
+ const line=(x,title)=><button className="evoSourceB4" key={x.key} onClick={open(title,x.refs)}><span><b>{x.label}</b><small>{x.detail}</small></span><b>{x.value}</b></button>
+ const condition=x=><details key={x.key}><summary>{x.title}<small className="sub" style={{display:'block',fontWeight:400}}>{x.brief&&<>{x.brief}<br/></>}{x.state}</small></summary>{x.changes&&<p className="sub">Entre sus registros cambia: {x.changes}</p>}{x.lines.map(y=>line(y,y.label+' · '+x.title))}{line({key:'all',label:'Todos los registros',detail:'Último: '+short(x.last),value:x.exposure.value,refs:x.exposure.refs},x.title)}</details>
+ return <><p className="sub">Usa todo el historial de este ejercicio, aunque el periodo elegido sea más corto. Describe lo anotado: no es una nota ni una propuesta.</p>
+ {common&&<p className="sub">En todas: {common}</p>}{absent&&<p className="sub">Sin indicar: {absent}</p>}
+ {conditions.slice(0,recent).map(condition)}
+ {conditions.length>recent&&<details><summary>Condiciones anteriores · {conditions.length-recent}</summary>{conditions.slice(recent).map(condition)}</details>}
+ {loose.map(x=>line(x,x.label))}</>
+}
+// Basta mirar si hay algo anotado: la lectura completa solo se calcula al abrir el bloque.
+const has=v=>v!=null&&v!=='',noted=r=>has(r?.ok)||r?.sets?.some(x=>has(x.purpose)||has(x.outcome)||has(x.ok))
+const readable=(d,b,now)=>d.sessions.some(s=>s.done&&s.date<=now&&s.items.some((x,j)=>noted(s.results[j])&&exerciseId(x)===exerciseId(b)&&samePractice(x,b)))
+function IndividualBlock(props){
+ const [shown,S]=useState(false)
+ return <details onToggle={e=>{if(e.target===e.currentTarget)S(e.currentTarget.open)}}><summary>Por intención y condición</summary>{shown&&<IndividualReading {...props}/>}</details>
+}
 export function LearningHistory({d,rows,now,id,drill}){
  const paces=rows.map(x=>({x,t:tempos(x.r)})).filter(({t})=>t.worked.length||t.good)
  const chains=rows.filter(x=>sequence(x.r).some(z=>z.purpose||z.outcome)),checks=followUps(d,now,id).filter(z=>rows.some(x=>x.r===z.row.r)),reg=registerHistory(rows),hard=difficulties(rows),aims=rows.filter(x=>x.b.aim)
  const open=(title,x)=>()=>drill({title,rows:[x]})
  return <>
+ {rows.length>0&&readable(d,rows[0].b,now)&&<IndividualBlock key={id} d={d} b={rows[0].b} now={now} drill={drill}/>}
  {paces.some(({t})=>t.good)&&<details><summary>Tempo trabajado y satisfactorio</summary>{paces.map(({x,t},i)=><button className="evoSourceB4" key={i} onClick={open('Tempo',x)}><span><b>{short(x.date)}</b><small>Trabajado {t.worked.join(' / ')||'—'} BPM</small></span><b>{t.good?t.good+' BPM':'—'}<small>{t.source==='explicit'?'Anotado':t.source==='steps'?'Intento conseguido':t.source==='result'?'Resultado favorable':'Sin tempo satisfactorio'}</small></b></button>)}</details>}
  {aims.length>0&&<details><summary>Objetivos del ejercicio</summary>{aims.map((x,i)=><button className="evoSourceB4" key={i} onClick={open('Objetivo',x)}><span><b>{x.b.aim}</b><small>{short(x.date)}</small></span><b>{outcomes[x.r.aimMet]||'Sin valorar'}</b></button>)}</details>}
  {chains.length>0&&<details><summary>Secuencias de intentos</summary>{chains.map((x,i)=><button className="evoSourceB4" key={i} onClick={open('Secuencia',x)}><span><b>{short(x.date)}</b>{sequence(x.r).map(z=><small key={z.order}>{z.order}. {stepText(z)}</small>)}</span></button>)}</details>}
