@@ -64,7 +64,7 @@ async function journey(browser,copy,[name,device]){
   // Sin intentos anotados no aparece; un recorrido largo cabe.
   await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('')
   await exercise('Flexibilidad · ejercicios 1–2 (PDF 31)');const hard=p.locator('details',{has:p.locator(':scope > summary',{hasText:'Dificultades y estrategias'})});await hard.locator('summary').first().click();await hard.locator('summary',{hasText:'Qué documenta Biblioteca'}).click()
-  await hard.getByText('Controlar la llegada y el regreso al cambiar de posición.').waitFor();await hard.getByText(/Falta confirmar la página en tu copia/).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Biblioteca desborda');if(shots)await hard.screenshot({path:path.join(shots,name+'-material.png')})
+  await hard.getByText('Controlar la llegada y el regreso al cambiar de posición.').waitFor();await hard.getByText(/Falta confirmar la página en tu copia/).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Biblioteca desborda');if(shots)await p.screenshot({path:path.join(shots,name+'-material.png')})
   await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('');await exercise('Solo tiempo ficticio');await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();assert.equal(await block().count(),0,'sin intentos no aparece')
   console.log('OK '+name+' · plegado, todo el historial, origen, corrección y lectura al día')
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,20).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
