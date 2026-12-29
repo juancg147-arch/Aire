@@ -11,6 +11,9 @@ export function sql(db,text,...args){const s=db.prepare(text);return args.length
 export const all=async(stmt)=>(await stmt.all()).results
 export const getHead=(db,u)=>sql(db,'SELECT gen AS generation,rev FROM aire_heads WHERE uid=?',u).first()
 export const ref=r=>entityRef(r.kind,r.key)
+// Revisión vigente de la cuenta de `u` (una expresión SQL), sea cual sea su formato. Nunca retrocede: una preparación
+// que parte de otra ya no podrá activarse, y esa condición basta para invalidarla sin guardar ningún aviso.
+export function currentRev(u){return `COALESCE((SELECT h.rev FROM aire_heads h WHERE h.uid=${u}),(SELECT d.rev FROM diaries d WHERE d.uid=${u}),0)`}
 export const metaColumns='kind,k AS key,parent,rank,day,digest,body AS payloadDigest,size,rev'
 export const metadata=r=>({...r,parent:r.parent||null})
 const nowOK=n=>Number.isSafeInteger(n)&&n>=0
