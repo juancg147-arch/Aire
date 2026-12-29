@@ -60,7 +60,7 @@ function SourceSheet({source,close,history,openPlan}){
  {!rows.length&&!sessions.length&&!planned.length&&!comparisons.length&&!activities.length&&<p>No hay registros para este indicador.</p>}
  {sessions.map((s,i)=><button className="evoSourceB4" key={s.sessionId||i} onClick={()=>{close();history(s)}}><span><b>{s.title}</b><small>{shortDate(s.date)} · {s.partial?'Incompleta':'Completada'}</small></span><ChevronRight size={17}/></button>)}
  {rows.map((x,i)=><RecordButton key={x.id+'-'+x.j+'-'+i} x={x} history={(s,j)=>{close();history(s,j)}} value={x.display}/>)}
- {planned.map(x=><div key={x.o.id} className="evoSourceB4"><span><b>{x.p.title}</b><small>{shortDate(x.o.date)} · {({done:'Completada',partial:'Incompleta',cancelled:'Cancelada',missed:'No realizada',overdue:'Pendiente',scheduled:'Planificada',active:'En curso'})[x.status]} · {duration(x.planned)}</small></span><button onClick={()=>{close();x.s?.done?history(x.s):openPlan(x.p.id)}}>{x.s?.done?'Registro':'Plan'}</button></div>)}
+ {planned.map(x=><div key={x.o.id} className="evoSourceB4"><span><b>{x.p.title}</b><small>{shortDate(x.o.date)} · {({done:'Completada',partial:'Incompleta',cancelled:'Cancelada',missed:'No realizada',overdue:'Por revisar',scheduled:'Planificada',active:'En curso'})[x.status]} · {duration(x.planned)}</small></span><button onClick={()=>{close();x.s?.done?history(x.s):openPlan(x.p.id)}}>{x.s?.done?'Registro':'Plan'}</button></div>)}
  {comparisons.map((g,i)=><div key={g.s.sessionId||i} className="evoComparisonSourceB4"><button className="evoSourceB4" onClick={()=>{close();history(g.s)}}><span><b>{g.s.title}</b><small>{shortDate(g.s.date)} · {g.known?g.completed+'/'+g.rows.length+' previstos completados':'Sin plan original verificable'}</small></span><ChevronRight size={17}/></button>
  {g.rows.map(y=><div className="evoPlanRowB4" key={y.i}><span><b>{(y.label||y.p).name}</b><small>{y.p.min} min previstos · {y.done?'Completado':y.substituted.length?'Sustituido':'No consta completado'}</small></span><span>{y.time.measured?duration(y.time.total):'—'}</span></div>)}</div>)}
  {activities.map((x,i)=><div className="evoPlanRowB4" key={x.id||i}><span><b>{x.title||x.type}</b><small>{shortDate(x.date)} · {x.type}</small></span><b>{number(x.min)==null?'—':decimal(+x.min)+' min'}</b></div>)}
@@ -71,7 +71,7 @@ const sourcesFor=(p,metric)=>{
  if(metric==='off')return {title:'Práctica sin instrumento',rows:p.rows.filter(x=>offInstrument(x.b)&&timeCoverage(x.r).play).map(x=>({...x,display:duration(rowTimes(x.r).play)})),note:'Canto, visualización, digitación, ritmo, escucha, análisis o memorización. No suma a la ejecución ni a los objetivos semanales de la técnica.'}
  if(metric==='session')return {title:'Sesiones registradas',sessions:p.sessions}
  if(metric==='planned')return {title:'Sesiones programadas',planned:p.planned}
- if(metric==='due')return {title:'Sesiones exigibles a fecha de hoy',planned:p.due}
+ if(metric==='due')return {title:'Sesiones programadas hasta hoy',planned:p.due}
  if(metric==='completed')return {title:'Ejercicios del plan original',comparisons:p.original}
  if(metric==='external')return {title:'Actividades realizadas',activities:p.external}
  if(metric==='effort')return {title:'Esfuerzo percibido',rows:p.rows.filter(x=>!offInstrument(x.b)&&metricValue(measuredValue(x.r,'effort'),'effort')!==null).map(x=>({...x,display:metricValue(measuredValue(x.r,'effort'),'effort')+'/10'}))}
@@ -90,10 +90,14 @@ function BarRows({rows,value,label,detail,onClick,format=duration,scale}){
  const max=scale??Math.max(1,...rows.map(x=>value(x)||0))
  return <div className="evoBarsB4">{rows.map((x,i)=><button className="evoBarB4" key={x.key||x.date+'-'+i} onClick={()=>onClick(x)}><span>{label(x)}<b>{format(value(x))}</b></span><span className="evoTrackB4"><i style={{width:Math.max(0,(value(x)||0)*100/max)+'%'}}/></span>{detail&&<small>{detail(x)}</small>}</button>)}</div>
 }
+// Apartado plegado: el título y una cifra a la vista; el resto, a un toque.
+function Fold({title,note,children}){
+ return <section className="fold53"><details><summary><h2>{title}</h2>{note&&<span>{note}</span>}</summary>{children}</details></section>
+}
 function Daily({p,drill}){
  if(!p.daily.length)return null
  const scale=Math.max(1,...p.daily.map(x=>x.time.total));const show=rows=><BarRows rows={rows} scale={scale} value={x=>x.time.measured?x.time.total:null} label={x=>short(x.date)} detail={x=>x.sessions.length+' '+(x.sessions.length===1?'sesión':'sesiones')} onClick={x=>drill({title:shortDate(x.date),...(p.whole?{sessions:x.sessions}:{rows:x.rows})})}/>
- return <section><h2>Tiempo por día</h2>{show(p.daily.slice(-7))}{p.daily.length>7&&<details><summary>Ver los {p.daily.length-7} días anteriores</summary>{show(p.daily.slice(0,-7))}</details>}</section>
+ return <Fold title="Tiempo por día" note={many(p.daily.length,'día')}>{show(p.daily.slice(-7))}{p.daily.length>7&&<details><summary>Ver los {p.daily.length-7} días anteriores</summary>{show(p.daily.slice(0,-7))}</details>}</Fold>
 }
 // Cada medida cuenta solo los registros de su modalidad: el tiempo sin instrumento no respalda una ejecución vacía.
 export function timeDetail(rows,measure){
@@ -110,32 +114,32 @@ function Distribution({p,drill,setExercise}){
  const [dimension,D]=useState('category'),[measure,M]=useState('play')
  const groups=p.distribution[dimension],value=x=>timeValue(x,measure)
  if(!groups.length)return null
- return <section><div className="row"><h2>Distribución</h2><select aria-label="Agrupar distribución" value={dimension} onChange={e=>D(e.target.value)}><option value="category">Categoría</option><option value="method">Método</option><option value="exercise">Ejercicio</option></select></div>
+ return <Fold title="Distribución"><label>Agrupar<select aria-label="Agrupar distribución" value={dimension} onChange={e=>D(e.target.value)}><option value="category">Categoría</option><option value="method">Método</option><option value="exercise">Ejercicio</option></select></label>
  <label>Tiempo<select value={measure} onChange={e=>M(e.target.value)}><option value="play">Ejecución</option>{p.coverage.off>0&&<option value="off">Sin instrumento</option>}<option value="total">Total del ejercicio</option></select></label>
  <BarRows rows={groups} value={value} label={x=>x.label} detail={x=>timeDetail(x.rows,measure)} onClick={x=>drill({title:x.label,rows:x.rows.map(r=>({...r,display:duration(measure!=='total'?(offInstrument(r.b)===(measure==='off')&&timeCoverage(r.r).play?rowTimes(r.r).play:null):rowTimes(r.r).measured?rowTimes(r.r).total:null)})),note:'Tiempo atribuido a los ejercicios, sin imputar preparación general ni descansos entre tandas.'})}/>
  {dimension==='exercise'&&<label>Analizar un ejercicio<select value="" onChange={e=>setExercise(e.target.value)}><option value="">Elegir ejercicio</option>{groups.map(g=><option value={g.key} key={g.key}>{g.label}</option>)}</select></label>}
- </section>
+ </Fold>
 }
 function Compliance({p,drill}){
- return <section><h2>Plan frente a ejecución</h2>
+ return <Fold title="Plan frente a ejecución" note={p.due.length?p.completed.length+' de '+p.due.length+' completadas':''}>
  <div className="evoStatsB4">
  <Stat label="Sesiones programadas" value={p.planned.length} sub={duration(p.plannedSeconds)+' previstos sin canceladas'} onClick={()=>drill(sourcesFor(p,'planned'))}/>
- <Stat label="Completadas de las exigibles" value={p.due.length?p.completed.length+'/'+p.due.length:'—'} sub={p.partial.length+' '+(p.partial.length===1?'incompleta':'incompletas')} onClick={()=>drill(sourcesFor(p,'due'))}/>
+ <Stat label="Completadas hasta hoy" value={p.due.length?p.completed.length+'/'+p.due.length:'—'} sub={p.partial.length+' '+(p.partial.length===1?'incompleta':'incompletas')} onClick={()=>drill(sourcesFor(p,'due'))}/>
  <Stat label="Ejercicios originales completados" value={p.plannedExercises?p.completedExercises+'/'+p.plannedExercises:'—'} sub={ratio(p.completedExercises,p.plannedExercises)} onClick={()=>drill(sourcesFor(p,'completed'))}/>
  <Stat label="Sesiones con plan original" value={p.originalCoverage+'/'+p.original.length} sub="Cobertura de comparación" onClick={()=>drill(sourcesFor(p,'completed'))}/>
- </div><p className="sub">Agenda por fecha programada; ejecución por fecha real. Las sesiones futuras no son exigibles; las canceladas no penalizan. Los ejercicios añadidos o sustituidos no cuentan como originales completados.</p>
- </section>
+ </div><p className="sub">Agenda por fecha programada; ejecución por fecha real. Las sesiones futuras y las canceladas no entran en la cuenta de hoy. Los ejercicios añadidos o sustituidos no cuentan como originales completados.</p>
+ </Fold>
 }
 function Fatigue({p,drill,limit,changeLimit}){
  if(!p.whole&&!p.rows.length)return null
- return <section><h2>Carga y sensaciones</h2><div className="evoStatsB4">
+ return <Fold title="Carga y sensaciones" note={p.effort.n?'Esfuerzo '+decimal(p.effort.value)+'/10':''}><div className="evoStatsB4">
  <Stat label="Esfuerzo /10" value={decimal(p.effort.value)} sub={many(p.effort.n,'registro')} onClick={()=>drill(sourcesFor(p,'effort'))}/>
  {p.whole&&<><Stat label="Fatiga inicial /10" value={decimal(p.fatigueBefore.value)} sub={sessionCount(p.fatigueBefore.n)} onClick={()=>drill(sourcesFor(p,'fatigueBefore'))}/><Stat label="Fatiga final /10" value={decimal(p.fatigueAfter.value)} sub={sessionCount(p.fatigueAfter.n)} onClick={()=>drill(sourcesFor(p,'fatigueAfter'))}/></>}
  </div>
  <details><summary>Tiempo y esfuerzo registrados juntos · {p.effortRows.length}</summary>{p.effortRows.length?p.effortRows.map(x=><RecordButton key={x.id+'-'+x.j} x={x} value={duration(rowTimes(x.r).play)+' · '+measuredValue(x.r,'effort')+'/10'} history={(session,j)=>drill({title:'Registro de carga',rows:[x]})}/>):<p>Sin registros con ambos valores.</p>}</details>
  {p.whole&&<details><summary>Fatiga por sesión · {p.fatigue.length}</summary><label>Mi aviso de fatiga final (opcional)<select value={limit??''} onChange={e=>changeLimit(e.target.value===''?null:+e.target.value)}><option value="">Sin aviso</option>{Array.from({length:11},(_,n)=><option key={n} value={n}>{n}/10</option>)}</select></label>
  {p.fatigue.map((x,i)=><button className="evoSourceB4" key={x.s.sessionId||i} onClick={()=>drill({title:'Fatiga · '+shortDate(x.date),sessions:[x.s]})}><span><b>{shortDate(x.date)} · {x.s.title}</b><small>Inicial {x.before??'—'} · Final {x.after??'—'} · Al volver {x.next??'—'}</small>{limit!=null&&x.after!=null&&x.after>=limit&&<small className="evoAlertB4">Alcanza tu límite personal ({limit}/10)</small>}</span><b>{x.playKnown?duration(x.time.play):'—'}</b></button>)}<p className="sub">Se muestran las tendencias juntas sin atribuir causalidad ni emitir diagnósticos.</p></details>}
- </section>
+ </Fold>
 }
 const metricNames={bpm:'Tempo (BPM)',rating:'Valoración /5',quality:'Sonido /5',control:'Control /5',effort:'Esfuerzo /10',play:'Ejecución (s)',duration:'Tiempo registrado (min)',attempt:'Intentos',ok:'Limpios'}
 function ExerciseProgress({d,p,drill}){
@@ -166,17 +170,17 @@ export function EvolutionSummary({d,p,f,set,history,openPlan,copy,download,updat
  return <>
  <section className="evoPrimaryB4"><h2>Estudio registrado</h2><div className="evoStatsB4">
  {stat('Ejecución','play',p.coverage.play?duration(t.play):'—',p.coverage.play+'/'+p.rows.filter(x=>!offInstrument(x.b)).length+' ejercicios con dato')}
- {p.coverage.off>0&&stat('Sin instrumento','off',duration(t.off),'Tiempo separado de la ejecución')}{stat('Descansos','rest',p.coverage.rest||p.coverage.blockRest?duration(t.rest):'—')}{stat('Total registrado','total',t.measured?duration(t.total):'—')}{stat('Sesiones','session',p.sessions.length,p.sessions.filter(s=>s.partial).length+' '+(p.sessions.filter(s=>s.partial).length===1?'incompleta':'incompletas'))}
- </div><div className="evoMetaB4"><button className="flat" onClick={()=>drill(sourcesFor(p,'other'))}>Otros: {p.coverage.other||p.coverage.countdown?duration(t.other):'—'}</button><button className="flat" onClick={()=>drill(sourcesFor(p,'unknown'))}>Sin clasificar: {t.measured?duration(t.unknown):'—'}</button></div>
- <p className="sub">{p.coverage.measured} de {p.coverage.registered} ejercicios con tiempo registrado. {many(p.activeDays,'día')} con registros{p.days!=null?' de '+p.days+' transcurridos':''}.{p.restDays.length?' '+many(p.restDays.length,'día etiquetado','días etiquetados')+' de descanso.':''}</p>
+ {p.coverage.off>0&&stat('Sin instrumento','off',duration(t.off),'Tiempo separado de la ejecución')}{stat('Total registrado','total',t.measured?duration(t.total):'—')}{stat('Sesiones','session',p.sessions.length,p.sessions.filter(s=>s.partial).length+' '+(p.sessions.filter(s=>s.partial).length===1?'incompleta':'incompletas'))}
+ </div><details className="detail53"><summary>Descansos y detalle del tiempo</summary><div className="evoMetaB4"><button className="flat" onClick={()=>drill(sourcesFor(p,'rest'))}>Descansos: {p.coverage.rest||p.coverage.blockRest?duration(t.rest):'—'}</button><button className="flat" onClick={()=>drill(sourcesFor(p,'other'))}>Otros: {p.coverage.other||p.coverage.countdown?duration(t.other):'—'}</button><button className="flat" onClick={()=>drill(sourcesFor(p,'unknown'))}>Sin clasificar: {t.measured?duration(t.unknown):'—'}</button></div>
+ <p className="sub">{p.coverage.measured} de {p.coverage.registered} ejercicios con tiempo registrado. {many(p.activeDays,'día')} con registros{p.days!=null?' de '+p.days+' transcurridos':''}.{p.restDays.length?' '+many(p.restDays.length,'día etiquetado','días etiquetados')+' de descanso.':''}</p></details>
  {!p.sessions.length&&<p>Aún no hay registros en esta selección. Puedes consultar la planificación más abajo.</p>}
  {p.external.length>0&&<button className="evoSourceB4" onClick={()=>drill(sourcesFor(p,'external'))}><span><b>Actividades externas</b><small>Separadas de Estudio · {p.externalCoverage}/{p.external.length} con duración</small></span><b>{p.externalCoverage?duration(p.externalMinutes*60):'—'}<ChevronRight size={17}/></b></button>}</section>
  <CheckList d={d} now={today()} drill={drill}/>
  <GoalHistory {...{d,p,f,set,drill}}/>
- <Daily p={p} drill={drill}/><Compliance p={p} drill={drill}/><Distribution p={p} drill={drill} setExercise={exercise=>set({...f,exercise})}/>
  {f.exercise&&<ExerciseProgress key={f.exercise} d={d} p={p} drill={drill}/>}
+ <Daily p={p} drill={drill}/><Distribution p={p} drill={drill} setExercise={exercise=>set({...f,exercise})}/><Compliance p={p} drill={drill}/>
  <Fatigue p={p} drill={drill} limit={d.fatigueLimit} changeLimit={v=>{if(v===null)delete d.fatigueLimit;else d.fatigueLimit=v;update()}}/>
- <section><h2>Compartir datos</h2><div className="grid"><button onClick={()=>copy(JSON.stringify(periodExport(p),null,2))}>Copiar para ChatGPT</button><button onClick={()=>download(periodExport(p))}>Exportar selección</button></div></section>
+ <Fold title="Compartir datos"><div className="grid"><button onClick={()=>copy(JSON.stringify(periodExport(p),null,2))}>Copiar para ChatGPT</button><button onClick={()=>download(periodExport(p))}>Exportar selección</button></div></Fold>
  <SourceSheet source={source} close={()=>S(null)} {...{history,openPlan}}/>
  </>
 }
@@ -193,7 +197,7 @@ export function EvolutionCompare({d,p,f,second,setSecond,history,openPlan,copy})
  ['Total registrado',x=>x.times.measured?duration(x.times.total):'—','total'],
  ['Ejecución por día transcurrido',x=>x.days&&x.coverage.play?duration(x.times.play/x.days):'—','play'],
  ['Cobertura de tiempo',x=>x.coverage.measured+'/'+x.coverage.registered,'coverage'],
- ['Sesiones completadas / exigibles',x=>x.completed.length+'/'+x.due.length,'due'],
+ ['Completadas / programadas hasta hoy',x=>x.completed.length+'/'+x.due.length,'due'],
  ['Ejercicios originales completados',x=>x.completedExercises+'/'+x.plannedExercises,'completed'],
  ['Esfuerzo /10',x=>decimal(x.effort.value),'effort'],
  ['Fatiga final /10',x=>decimal(x.fatigueAfter.value),'fatigueAfter']
@@ -217,13 +221,12 @@ export function GoalHistory({d,p,f,set,drill}){
  const apart=!g.rows.length&&p.rows.some(x=>+x.b.c===g.c&&offInstrument(x.b)&&x.date<=now)
  const label=g.seconds==null?apart?'Sin tiempo con instrumento':'Sin tiempo registrado':duration(g.seconds)
  const target=g.target>0?' de '+duration(g.target*60):''
- const status=g.open?'Sesión abierta fuera del cálculo':g.missing?g.missing+' sin duración':g.target==null?'Sin plan semanal guardado':g.target===0?'Sin minutos asignados':g.delta==null?'Sin datos para comparar':g.delta===0?'Tiempo previsto alcanzado':duration(Math.abs(g.delta))+(g.delta>0?' por encima del plan':to>=now?' pendientes':' por debajo del plan')
- return <div key={g.c} className="goalRow712">
- <button disabled={!g.rows.length} onClick={()=>drill({title:g.name+' · '+short(from),note:'Duración total por ejercicio, incluidos sus descansos internos.',rows:g.rows.map(x=>({...x,display:rowTimes(x.r).measured?duration(rowTimes(x.r).total):'Sin duración'}))})}>
- <span><b>{g.title}</b><small>{g.title===g.name?'Plan semanal':g.name}{g.reference>0&&g.reference!==g.target?' · Meta actual '+g.reference+' min':''}</small></span>
- <span>{g.rows.length>0&&<>{g.rows.length} {g.rows.length===1?'registro':'registros'} <ChevronRight size={16}/></>}</span></button>
+ const status=g.open?'Sesión abierta fuera del cálculo':g.missing?g.missing+' sin duración':g.target==null?'Sin plan semanal guardado':g.target===0?'Sin minutos asignados':g.delta==null?'Sin datos para comparar':g.delta===0?'Tiempo previsto alcanzado':duration(Math.abs(g.delta))+(g.delta>0?' por encima del plan':' por debajo del plan')
+ return <details key={g.c} className="goalRow712">
+ <summary><span><b>{g.title}</b><small>{g.title===g.name?'Plan semanal':g.name}{g.reference>0&&g.reference!==g.target?' · Meta actual '+g.reference+' min':''}</small></span>
  <strong>{g.seconds==null&&g.target>0?'Plan de '+duration(g.target*60)+' · '+label:label+target}</strong>
  {g.target>0&&g.seconds!=null&&<progress aria-label={g.name} max={g.target*60} value={Math.min(g.seconds,g.target*60)}/>}
+ </summary>
  <small>{status}</small>
  {apart&&<small>La práctica sin instrumento de esta técnica se cuenta aparte.</small>}
  {g.unavailable&&<small>El ejercicio semanal ya no está disponible en Biblioteca.</small>}
@@ -234,7 +237,8 @@ export function GoalHistory({d,p,f,set,drill}){
  </button>)}
  <small>Los minutos suman para la técnica. Cada ejercicio conserva sus propios registros, aunque se haya tocado a otro tempo.</small>
  </details>}
- {qualityPanel(g.rows,drill)}</div>
+ {qualityPanel(g.rows,drill)} {g.rows.length>0&&<button className="wide soft" onClick={()=>drill({title:g.name+' · '+short(from),note:'Duración total por ejercicio, incluidos sus descansos internos.',rows:g.rows.map(x=>({...x,display:rowTimes(x.r).measured?duration(rowTimes(x.r).total):'Sin duración'}))})}>Ver {many(g.rows.length,'registro')} <ChevronRight size={16}/></button>}
+ </details>
  })}
  <p className="sub">Tiempo de toda la categoría en sesiones cerradas, incluidos descansos internos. Se compara con el plan guardado de esa semana. El tiempo por sí solo no mide la calidad.</p>
  <div className="grid"><button onClick={()=>move(-7)}>Semana anterior</button>{to<now?<button onClick={()=>move(7)}>Semana siguiente</button>:from>now?<button onClick={()=>set({...f,period:'week'})}>Esta semana</button>:null}</div>
