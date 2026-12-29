@@ -38,6 +38,9 @@ assert.deepEqual([change(zero,0,1).changes[0].direction,change(zero,0,1).level],
 // Notas largas: más duración solo si ninguna nota baja.
 const notes=on=>on.map((v,i)=>({id:'n'+i,note:['Do4','Mi4'][i],on:v,off:8,dynamic:'mf'})),long=(...ons)=>run({c:1,kind:'long',bpm:'',noteRoute:notes(ons[0])},ons.map((on,i)=>['2026-12-0'+(i+1),{done:true,noteRoute:notes(on)}]))
 const held=long([8,8],[8,12],[12,8]);assert.deepEqual([change(held,0,1).changes[0].direction,change(held,1,2).changes[0].direction],['more',null]);assert.equal(change(held,0,1).reason,'sin-resultado');assert.match(text(held,0,1).note,/Falta un resultado/)
+// Un cambio dentro de la dinámica se ve, aunque su forma breve sea la misma.
+const swell=at=>[{...notes([8])[0],profile:[{at:0,level:'p'},{at,level:'f'},{at:100,level:'p'}]}],swells=run({c:1,kind:'long',bpm:'',noteRoute:swell(30)},[30,70].map((at,i)=>['2026-12-0'+(i+1),{done:true,noteRoute:swell(at)}]))
+assert.deepEqual(text(swells).changes.map(x=>[x.label,x.detail]),[['Dinámica · distinta','p 0%→f 30%→p 100% → p 0%→f 70%→p 100%']])
 // Lo contradictorio no compara resultados.
 const odd=run(flex,[['2026-12-01',done(set('consolidate',96,3,3))],['2026-12-04',done(set('consolidate',104,5,3))]]);assert.equal(change(odd).reason,'recuento-contradictorio');assert.match(text(odd).note,/no cuadran/)
 assert.throws(()=>change(two,0,0));assert.throws(()=>change(two,0,9))
