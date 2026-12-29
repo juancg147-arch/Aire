@@ -6,9 +6,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+# Un cambio más reciente sustituye al anterior, también en main: el último contiene a los demás.
 concurrency:
   group: comprobar-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -16,23 +17,33 @@ jobs:
     name: Compilación y pruebas
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     outputs:
       pantallas: ${{ steps.cambios.outputs.pantallas }}
+      motivo: ${{ steps.cambios.outputs.motivo }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
+      # En un PR se compara con el main al que se ha unido, no con la base que GitHub guardó al abrirlo:
+      # si main ha avanzado, sus cambios parecerían del PR. En main, con la última versión que quedó en verde.
       - id: cambios
-        name: Ver qué ha cambiado
+        name: Decidir qué hay que comprobar
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$BASE" ]; then echo "codigo=si" >> "$GITHUB_OUTPUT"; echo "pantallas=si" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git diff --name-only "$BASE...HEAD" > /tmp/cambios
-          grep -qvE '^docs/|\.(md|txt)$' /tmp/cambios && echo "codigo=si" >> "$GITHUB_OUTPUT" || true
-          grep -qE '^(app|components|hooks|public|scripts|\.github)/|^package' /tmp/cambios && echo "pantallas=si" >> "$GITHUB_OUTPUT" || true
-      - uses: actions/setup-node@v7
+          case "$GITHUB_EVENT_NAME" in
+            pull_request) base=$(git rev-parse HEAD^1) ;;
+            push) base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/comprobar.yml/runs?branch=main&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' || true)
+              # En main solo se ahorra trabajo si todo lo nuevo son documentos. Con código se comprueba todo.
+              if ! git merge-base --is-ancestor "$base" HEAD 2>/dev/null || ! env -u GITHUB_OUTPUT node scripts/ci/comprobar.mjs --base="$base" --alcance | grep -q 'codigo=no'; then base=''; fi ;;
+          esac
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          node scripts/ci/comprobar.mjs ${base:+--base=$base} --alcance
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -41,7 +52,7 @@ jobs:
         run: npm run install:ci
       - name: Comprobar
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ steps.cambios.outputs.base }}
           AIRE_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: npm run -s comprobar -- ${BASE:+--base=$BASE}
       - name: Generar demostraciones
@@ -55,114 +66,126 @@ jobs:
       - name: Resumen
         if: always()
         run: if [ -f outputs/informe/resumen.md ]; then cat outputs/informe/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: informe
           path: outputs/informe
           retention-days: 14
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.cambios.outputs.codigo == 'si'
         with:
           name: demostraciones
           path: outputs/*.html
+          if-no-files-found: error
           retention-days: 14
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.cambios.outputs.codigo == 'si'
         with:
           name: entorno
           path: outputs/entorno
           retention-days: 1
+          if-no-files-found: error
   pantallas:
     name: Recorridos en Chromium y WebKit
     needs: comprobar
     if: needs.comprobar.outputs.pantallas == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Trae los navegadores y sus bibliotecas. Instalarlas cada vez dependía del servidor de paquetes de Ubuntu,
+    # que un día tardó nueve minutos y agotó el tiempo.
+    container: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
     env:
       PLAYWRIGHT: 1.63.0
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
       - run: npm run install:ci
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: demostraciones
           path: outputs
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: entorno
           path: outputs/entorno
-      - uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: navegadores-${{ runner.os }}-${{ env.PLAYWRIGHT }}
       - name: Preparar navegadores
-        run: |
-          npm install --prefix /tmp/navegadores --no-audit --no-fund "playwright@$PLAYWRIGHT"
-          /tmp/navegadores/node_modules/.bin/playwright install --with-deps --only-shell chromium webkit
+        run: npm install --prefix /tmp/navegadores --no-audit --no-fund "playwright@$PLAYWRIGHT"
       - name: Recorrer la aplicación
         env:
           NODE_PATH: /tmp/navegadores/node_modules
-        run: |
-          mkdir -p outputs/capturas/chromium outputs/capturas/webkit
-          fallo=0
-          for navegador in chromium webkit; do
-            for prueba in scripts/browser-aire-*.cjs scripts/entorno/recorrido.cjs; do
-              echo "$navegador · $prueba"
-              AIRE_NAVEGADOR=$navegador node "$prueba" "outputs/capturas/$navegador" | tee -a outputs/capturas/resultado.txt
-              [ "${PIPESTATUS[0]}" = 0 ] || fallo=1
-            done
-          done
-          { echo '### Recorridos en pantalla'; sed 's/^/- /' outputs/capturas/resultado.txt; } >> "$GITHUB_STEP_SUMMARY"
-          exit $fallo
-      - uses: actions/upload-artifact@v7
+        run: node scripts/ci/recorridos.mjs
+      - name: Resumen
+        if: always()
+        run: if [ -f outputs/informe-pantallas/resumen.md ]; then cat outputs/informe-pantallas/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: informe-pantallas
+          path: outputs/informe-pantallas
+          retention-days: 14
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: capturas
           path: outputs/capturas
           retention-days: 7
           if-no-files-found: ignore
+
   resumen:
     name: Resumen en el PR
     needs: [comprobar, pantallas]
-    if: always() && github.event_name == 'pull_request' && needs.comprobar.result != 'cancelled' && needs.pantallas.result != 'cancelled'
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && needs.comprobar.result != 'cancelled' && needs.pantallas.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # Único trabajo que escribe: un comentario que se actualiza. No ejecuta código del PR.
     permissions:
       pull-requests: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
           name: informe
           path: informe
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: informe-pantallas
+          path: pantallas
       - name: Escribir o actualizar el comentario
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
+          COMPROBAR: ${{ needs.comprobar.result }}
           PANTALLAS: ${{ needs.pantallas.result }}
+          MOTIVO: ${{ needs.comprobar.outputs.motivo }}
+          NECESARIOS: ${{ needs.comprobar.outputs.pantallas }}
           EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           marca='<!-- aire-resumen -->'
-          # El titular cuenta también los recorridos en pantalla.
-          if [ "$PANTALLAS" = failure ] && [ -f informe/resumen.md ]; then sed -i '1s/.*/## Hay algo que corregir antes de fusionar/' informe/resumen.md; fi
+          # Solo es verde si terminaron bien los dos trabajos y están sus informes. Lo que falta nunca parece aprobado.
+          titular=$(head -1 pantallas/resumen.md 2>/dev/null || true)
+          if [ -z "$titular" ]; then
+            if [ "$COMPROBAR" != success ]; then titular='No se pudo comprobar del todo: las pruebas pasaron, pero falló un paso posterior'
+            elif [ "$NECESARIOS" != no ] && { [ "$PANTALLAS" != success ] || [ ! -s pantallas/resumen.md ]; }; then titular='No se pudo comprobar del todo: los recorridos en pantalla no terminaron'; fi
+          fi
+          if [ -n "$titular" ] && grep -Eq '^## (Todo correcto|Solo cambia la documentación)' informe/resumen.md 2>/dev/null; then { echo "## $titular"; tail -n +2 informe/resumen.md; } > nuevo && mv nuevo informe/resumen.md; fi
           {
             echo "$marca"
-            if [ -f informe/resumen.md ]; then cat informe/resumen.md; else echo '## La comprobación no llegó a terminar'; fi
-            case "$PANTALLAS" in
-              success) printf '\n**Recorridos en pantalla:** correctos en Chromium y WebKit, el motor de Safari.\n' ;;
-              skipped) printf '\n**Recorridos en pantalla:** no se han ejecutado.\n' ;;
-              *) printf '\n**Recorridos en pantalla:** fallan. Revisar antes de fusionar.\n' ;;
-            esac
+            if [ -s informe/resumen.md ]; then cat informe/resumen.md; else echo '## La comprobación no llegó a terminar'; fi
+            echo
+            if [ -s pantallas/resumen.md ]; then tail -n +2 pantallas/resumen.md
+            elif [ "$NECESARIOS" = no ]; then echo "**Recorridos en pantalla:** no hacían falta ($MOTIVO)."
+            elif [ "$PANTALLAS" = skipped ]; then echo '**Recorridos en pantalla:** no se hicieron, porque la comprobación anterior no terminó bien.'
+            else echo '**Recorridos en pantalla:** no terminaron o no dejaron informe. La causa no consta.'; fi
             printf '\n[Informe, demostraciones y capturas](%s)\n' "$EJECUCION"
           } > comentario.md
           id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[]|select(.user.login==\"github-actions[bot]\" and (.body|startswith(\"$marca\")))][0].id // empty")

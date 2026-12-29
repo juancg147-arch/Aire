@@ -6,6 +6,7 @@ import {names} from './week.mjs'
 import {technicalLabel} from './week-technical.mjs'
 import {isLong} from './identity.mjs'
 import {metric} from './engine.mjs'
+import {adaptGoal} from './week-words.mjs'
 import {applyAdaptation} from './week-adapt.mjs'
 
 const when=(date,time='')=>dateText(date,{weekday:'short',day:'numeric',month:'short'})+(time?' · '+time:'')
@@ -40,11 +41,10 @@ export function WeekAdapt({d,view,disabled,onSave,close}){
  <p>Solo se proponen minutos de sesiones no realizadas o más cortas. Se descuentan la práctica de días posteriores y lo que ya está en la agenda.</p>
  {view.rows.map(r=><div key={r.c} className="line729">
  <div><strong>{names[r.c]}</strong><b>{extra(r.c)>0?'+'+extra(r.c)+' min':'Sin añadir'}</b></div>
- <p>{[r.missed>0&&minutes(r.missed)+' min no realizados',r.short>0&&minutes(r.short)+' min de menos',r.planned>0&&r.planned+' min en agenda'].filter(Boolean).join(' · ')}</p>
+ <p>{[r.missed>0&&minutes(r.missed)+' min no realizados',r.short>0&&minutes(r.short)+' min menos de lo previsto',r.planned>0&&r.planned+' min en agenda'].filter(Boolean).join(' · ')}</p>
  <p>{minutes(r.done/60)} min registrados · Objetivo {r.target} min</p>
  {r.exerciseAlert?<small>Aviso de fatiga tras el ejercicio. Se mantiene la carga programada.</small>:r.unknown?<small>Hay registros sin duración. Revisa los tiempos antes de añadir minutos.</small>:
- !r.pending?<small>Sin minutos enteros pendientes del objetivo.</small>:
- !r.limit?<small>Sin minutos enteros que recuperar tras descontar el estudio posterior y la agenda.</small>:
+ adaptGoal(r)?<small>{adaptGoal(r)}</small>:
  r.limit>extra(r.c)&&<small>Quedan {r.limit-extra(r.c)} min fuera de la selección.</small>}
  </div>)}
  {!view.rows.length&&<p role="status">No hay sesiones cortas o no realizadas que requieran una propuesta.</p>}
@@ -59,7 +59,7 @@ export function WeekAdapt({d,view,disabled,onSave,close}){
  {!!(view.incidents.length||view.overdue.length)&&<details><summary>Ver sesiones de origen</summary>
  {view.incidents.map((s,i)=><p key={i}>{when(s.date)} · {s.title} · {s.kind}</p>)}
  {view.overdue.map((s,i)=><p key={'o'+i}>{when(s.date)} · {s.title} · Pendiente de revisar</p>)}</details>}
- {!!view.overdue.length&&<p>Hay sesiones pasadas sin confirmar. Revísalas en el calendario. No se cuentan como perdidas.</p>}
+ {!!view.overdue.length&&<p>Hay sesiones pasadas sin confirmar. Revísalas en el calendario. No se cuentan como no realizadas.</p>}
  <details><summary>Cómo se eligen los días</summary><p>Se usan días con disponibilidad guardada, sin sesiones, registros, etiquetas ni citas. Se respetan las pausas, la hora y el final de la semana.</p></details>
  {error&&<p role="alert">{error}</p>}
  <div className="w71footer w75footer">
