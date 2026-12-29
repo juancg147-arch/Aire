@@ -61,11 +61,14 @@ function shorter(plan,available){
 export function alternatives(plan,available){
  const options=[{id:'mantener',title:'Mantener la sesión',edits:{}}],notes=[]
  if(preview(plan,{},available).free>=0)return {options,notes}
- const less=fewer(plan,+available),short=shorter(plan,+available)
+ // Una serie que el plan ya traía cortada no se ofrece como completa, y tampoco se le añaden minutos.
+ const cut=preview(plan).items.filter(x=>x.cut),whole=edits=>edits&&preview(plan,edits).items.every(x=>!x.cut)?edits:null
+ const some=fewer(plan,+available),all=shorter(plan,+available),less=whole(some),short=whole(all)
+ for(const x of cut)if(some&&!less||all&&!short)notes.push('«'+x.name+'» ya tiene en tu plan '+x.from+' min y su serie completa necesita '+x.cut+'. No se ofrecen opciones que la dejen cortada: puedes cambiarlo abajo.')
  if(less)options.push({id:'menos',title:'Menos ejercicios, completos',edits:less})
- else notes.push('Ningún ejercicio cabe entero en '+available+' min.')
+ else if(!some)notes.push('Ningún ejercicio cabe entero en '+available+' min.')
  if(short)options.push({id:'cortos',title:'Todos, más cortos',edits:short})
- else notes.push('No caben todos sin cortar alguna serie o alguna pausa.')
+ else if(!all)notes.push('No caben todos sin cortar alguna serie o alguna pausa.')
  if(less&&plan.items.some((b,i)=>less[keyOf(b,i)]&&!b.priority))notes.push('Para elegir qué quitar se usa la prioridad que Aire da a cada técnica, porque no todos los ejercicios tienen la tuya. Puedes cambiarlo abajo.')
  return {options,notes}
 }

@@ -23,7 +23,7 @@ export function Adapt({p,begin}){
  const {options,notes}=available?alternatives(p,available):{options:[],notes:[]}
  const edit=(key,x)=>{const next={...edits,[key]:{...edits[key],...x}};S({basis,choice:'propio',edits:next})}
  let v=null,error='';try{v=preview(p,edits,available)}catch(e){error=e.message}
- return <details className="prep"><summary>Adaptar la sesión de hoy</summary>
+ return <details className="prep"><summary style={{minHeight:44}}>Adaptar la sesión de hoy</summary>
  <p>Solo cambia hoy. Tu plan se conserva entero.</p>
  <div className="grid"><label>Minutos, con pausas<input type="number" inputMode="numeric" min="1" max="1440" placeholder="Minutos" value={time} onChange={e=>{const n=e.target.value;if(n!==''&&!(Number.isInteger(+n)&&+n>=1&&+n<=1440))return;T(n===''?'':+n);if(choice!=='propio')S(empty)}}/></label>
  <label>Fatiga inicial /10<input type="number" inputMode="numeric" min="0" max="10" value={fat} onChange={e=>{if(+e.target.value>=0&&+e.target.value<=10)F(e.target.value)}}/></label></div>
@@ -31,12 +31,13 @@ export function Adapt({p,begin}){
  {options.length===1&&<p role="status">Cabe entera{preview(p,{},available).free?'. Quedan '+preview(p,{},available).free+' min libres':''}.</p>}
  {options.length>1&&<fieldset><legend>Opciones para {available} min</legend>{options.map(o=>{const x=preview(p,o.edits,available);return <label className="check" key={o.id}><input type="radio" name="fit057" checked={choice===o.id} onChange={()=>S({basis,choice:o.id,edits:o.edits})}/><span><b>{o.title}</b><small className="sub">{minText(x.after)}{x.free<0?' · sobran '+-x.free:x.free?' · '+x.free+' libres':''}</small></span></label>})}</fieldset>}
  {notes.map(x=><p className="note" key={x}>{x}</p>)}
- <details><summary>Cambiar ejercicio a ejercicio</summary>{p.items.map((b,i)=>{const key=keyOf(b,i),x=edits[key]||{},cut=v?.items[i].cut;return <div className="adaptGroup" key={key}><b>{b.name}</b><small className="sub">{b.method} · previsto {b.min} min</small>
+ <details><summary style={{minHeight:44}}>Cambiar ejercicio a ejercicio</summary>{p.items.map((b,i)=>{const key=keyOf(b,i),x=edits[key]||{},cut=v?.items[i].cut;return <div className="adaptGroup" key={key}><b>{b.name}</b><small className="sub">{b.method} · previsto {b.min} min</small>
  <div className="grid"><label>Minutos hoy<input type="number" inputMode="numeric" min="1" max="120" aria-label={'Minutos hoy · '+b.name} disabled={!!x.omit} value={x.omit?'':x.min??b.min} onChange={e=>edit(key,{min:e.target.value===''?'':+e.target.value})}/></label>
  <label className="check"><input type="checkbox" aria-label={'Hoy no · '+b.name} checked={!!x.omit} onChange={e=>edit(key,{omit:e.target.checked})}/>Hoy no</label></div>
  {cut&&<p className="hint">La serie completa necesita {cut} min. Con {v.items[i].to} quedará cortada.</p>}</div>})}</details>
  <div role="status">{error?<p>{error}</p>:!v.draft?<p>No queda ningún ejercicio: equivale a no hacer la sesión.</p>:<><p><b>{minText(v.after)}</b>{v.changed&&' · antes '+v.before.total+' min'}</p>
  {v.free<0&&<p className="hint">Ocupa {-v.free} min más de los que tienes.</p>}
+ {v.items.filter(x=>x.cut).map(x=><p className="note" key={x.key}>Serie cortada: {x.name}, {x.to} de {x.cut} min.</p>)}
  {v.items.some(x=>!x.to)&&<p className="note">Hoy no: {v.items.filter(x=>!x.to).map(x=>x.name).join(', ')}.</p>}
  {!!v.lost.length&&<p className="note">Tampoco se trabaja como secundaria: {v.lost.join(', ')}.</p>}</>}</div>
  <button className="wide dark" disabled={!v?.draft} onClick={()=>begin({...start(v.draft),before:fat,timer:{at:0,pos:0,left:timeline(v.after.work)[0]*60}})}>Preparar sesión sin arrancar el reloj</button>

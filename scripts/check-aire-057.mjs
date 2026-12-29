@@ -41,6 +41,13 @@ for(let n=1;n<=70;n++)for(const {id,edits} of alternatives(P,n).options)if(id!==
  for(let n=8;n<60;n++)assert(!alternatives(home,n).options.find(x=>x.id==='menos').edits['1']?.omit,'la referencia principal sale la última')
  const bare=plan();for(const b of bare.items)delete b.priority;assert.match(alternatives(bare,40).notes.join(),/no todos los ejercicios tienen la tuya/);assert.deepEqual(alternatives(P,40).notes,[])
 }
+{
+ // Un plan antiguo puede traer ya una serie con menos minutos de los que necesita.
+ const old=(series,free)=>({title:'Antigua',groups:[{title:'',pause:0}],items:[it('Serie',4,5,0,{play:'60',rest:'60',attempt:'5',priority:series}),it('Libre',6,10,0,{priority:free})]})
+ const a=alternatives(old('Prioritario','Mantenimiento'),10);assert.deepEqual(a.options.map(x=>x.id),['mantener']);assert.match(a.notes.join(),/«Serie» ya tiene en tu plan 5 min y su serie completa necesita 10/)
+ const b=alternatives(old('Mantenimiento','Prioritario'),10);assert.deepEqual(b.options.map(x=>x.id),['mantener','menos'],'si la cortada sale, lo que queda sí está completo');assert.deepEqual(preview(old('Mantenimiento','Prioritario'),b.options[1].edits,10).items.map(x=>x.to),[0,10])
+ assert.equal(preview(old('',''),{1:{min:5}},10).items[0].cut,10,'a mano se puede, con aviso')
+}
 console.log('OK 1 De 1 a 70 min: cada alternativa cabe con sus pausas y conserva series y parámetros.')
 
 assert.deepEqual([alternatives(P,90).options.length,preview(P,{},90).free,preview(P,{},90).draft.items.length],[1,30,6]);assert.equal(preview(P).free,null,'sin dato no se supone tiempo')
