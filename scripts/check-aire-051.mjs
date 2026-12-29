@@ -51,6 +51,13 @@ for(const available of [40,35]){
  const tight=alternatives(P,20);assert(!option(tight,'cortos')&&tight.notes.some(x=>/sin cortar/.test(x)))
  assert.equal(option(alternatives(P,2),'menos'),undefined)
 }
+{
+ // Un plan antiguo puede traer ya una serie con menos minutos de los que necesita.
+ const old=(series,free)=>({title:'Antigua',groups:[{title:'',pause:0}],items:[it('Serie',4,5,0,{play:'60',rest:'60',attempt:'5',priority:series}),it('Libre',6,10,0,{priority:free})]})
+ const a=alternatives(old('Prioritario','Mantenimiento'),10);assert.deepEqual(a.options.map(x=>x.id),['mantener']);assert.match(a.notes.join(),/«Serie» ya tiene 5 min/)
+ const b=alternatives(old('Mantenimiento','Prioritario'),10);assert.deepEqual(b.options.map(x=>x.id),['mantener','menos']);assert.deepEqual(option(b,'menos').items.map(x=>x.to),[0,10])
+ assert.equal(preview(old('',''),{1:{min:5}},{available:10}).items[0].complete,false,'a mano se puede, con aviso')
+}
 console.log('OK 1 De 60 a 40 y 35: dos alternativas que caben con sus pausas, sin cortar series.')
 
 // 2 · Más tiempo del previsto

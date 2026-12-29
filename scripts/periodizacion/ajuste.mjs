@@ -138,11 +138,14 @@ export function alternatives(plan,available){
  check(whole(available,1,1440),'Indica el tiempo disponible.')
  const same=preview(plan,{},{available}),options=[{id:'mantener',title:'Mantener la sesión',view:same}]
  if(same.fits)return {available,options,notes:same.free?['Quedan '+same.free+' min libres. No se añade trabajo.']:[]}
- const notes=[],less=preview(plan,fewer(plan,available),{available}),short=shorter(plan,available)
- if(less.draft)options.push({id:'menos',title:'Menos ejercicios, completos',view:less})
- else notes.push('Ningún ejercicio cabe entero en '+available+' min.')
+ const notes=[],less=preview(plan,fewer(plan,available),{available}),all=shorter(plan,available)
+ // Una serie que el plan ya traía cortada no se ofrece como completa, y tampoco se le añaden minutos.
+ const intact=v=>v.items.every(x=>x.complete!==false||!x.to),short=all&&intact(preview(plan,all))?all:null
+ if(less.draft&&!intact(less)||all&&!short)for(const x of same.items)if(x.complete===false)notes.push('«'+x.name+'» ya tiene '+x.from+' min en el plan y su serie completa necesita '+x.needs+'. No se ofrecen opciones que la dejen cortada.')
+ if(less.draft&&intact(less))options.push({id:'menos',title:'Menos ejercicios, completos',view:less})
+ else if(!less.draft)notes.push('Ningún ejercicio cabe entero en '+available+' min.')
  if(short)options.push({id:'cortos',title:'Todos, más cortos',view:preview(plan,short,{available})})
- else notes.push('No caben todos sin cortar alguna serie o alguna pausa.')
+ else if(!all)notes.push('No caben todos sin cortar alguna serie o alguna pausa.')
  if(less.items.some(x=>x.action==='omitir hoy'&&!x.declared))notes.push('Algún ejercicio no tiene prioridad indicada: se usa la que Aire le da por su técnica.')
  return {available,options,notes}
 }
