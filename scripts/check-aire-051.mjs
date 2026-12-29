@@ -5,7 +5,7 @@ import {preview,alternatives,recovery,overrun,secondary,substitution,threeViews,
 import {reviewFixture} from './b743-fixture.mjs'
 import {addScheduledPlan,setOccurrenceState,weekDays} from '../app/agenda.mjs'
 import {begin,setup} from '../app/engine.mjs'
-import {minimumMinutes,weekOptions} from '../app/week.mjs'
+import {minimumMinutes,weekOptions,names} from '../app/week.mjs'
 import {adaptWeek} from '../app/week-adapt.mjs'
 import {periodFacts} from '../app/trainer.mjs'
 import {currentDiary} from '../app/persistence.mjs'
@@ -82,7 +82,12 @@ console.log('OK 3 Menor recuperación: se muestra lo declarado y Juan elige; nad
  assert.deepEqual(row(v,'Ligados').changes.map(c=>c.label),['Tempo previsto','Registro'])
  const reps=row(preview(P,{2:{attempt:6}}),'Ligados');assert.deepEqual([reps.needs,reps.to,reps.complete,reps.demand.physical],[12,12,true,'más'])
  assert.equal(row(preview(P,{2:{attempt:7}}),'Ligados').complete,false);assert.match(preview(P,{2:{attempt:7}}).notes[0],/necesita 14 min y quedan 12/)
- const louder=preview(P,{0:{noteRoute:route.map(n=>({...n,dynamic:'f'}))}});assert.equal(row(louder,'Largas').action,'ajustar')
+ const long=ns=>row(preview(P,{0:{noteRoute:ns}}),'Largas'),louder=long(route.map((n,i)=>i?n:{...n,dynamic:'f'}));assert.equal(louder.action,'ajustar')
+ assert.deepEqual(louder.demand.axes.map(a=>[a.axis,a.from,a.to,a.source]),[['noteRoute','1. Do4 mp · 20 s y 20 s de descanso','1. Do4 f · 20 s y 20 s de descanso','sin indicar']],'dice qué nota cambia')
+ for(const ns of [route.map((n,i)=>i?n:{...n,dynamic:'f'}),route.map((n,i)=>i<3?n:{...n,note:'Do6'}),route.map((n,i)=>({...n,on:[10,30,20,20][i]})),route.toReversed()])
+  assert.deepEqual([long(ns).demand.technical,long(ns).demand.physical],['sin determinar','sin determinar'],'los mismos totales no significan la misma demanda')
+ assert.deepEqual(long(route.map(n=>({...n,on:25}))).demand.axes.map(a=>[a.axis,a.physical]),[['play',1]])
+ assert.equal(row(preview(P,{0:{noteRoute:route.map(n=>({...n,dynamic:'f'})),direction:{noteRoute:{physical:1}}}}),'Largas').demand.physical,'más','solo si Juan lo indica')
 }
 console.log('OK 4 Tempo, registro, repeticiones y dinámica: cada eje por separado, sin nota de carga.')
 
@@ -95,8 +100,12 @@ console.log('OK 4 Tempo, registro, repeticiones y dinámica: cada eje por separa
  assert.deepEqual(budget(v.plan),{work:32,pauses:5,total:37});assert(v.next.options.slice(1).every(x=>x.view.fits&&x.view.after.total<=30));assert.match(v.note,/No indica/)
  assert.equal(overrun(s,67).next.options.length,1,'si cabe, no se propone recortar')
  const mid=structuredClone(s);mid.results[2]={sets:[],elapsed:240,timedPlay:120,timedRest:120,roundAttempts:[{id:'a',round:1,on:60,off:90,plannedOn:60,plannedOff:60,mark:'unrated',complete:true}]}
- const w=overrun(mid,60);assert.deepEqual([w.rest.within,w.rest.extra,w.open],[{planned:60,measured:90},450,480]);assert(!w.plan.items.some(b=>b.name==='Ligados'),'lo empezado no se toca')
- const pause=structuredClone(s);Object.assign(pause.timer,{pos:1,left:60});assert.equal(overrun(pause,60).open,60)
+ const w=overrun(mid,60);assert.deepEqual([w.rest.within,w.rest.extra,w.open],[{planned:60,measured:90,extra:30,pending:0},450,480]);assert(!w.plan.items.some(b=>b.name==='Ligados'),'lo empezado no se toca')
+ const pause=structuredClone(s);Object.assign(pause.timer,{pos:1,left:60});assert.equal(overrun(pause,60).open,60);assert.deepEqual(overrun(pause,60).rest.between,{planned:240,measured:720})
+ // Una pausa que aún no ha ocurrido no borra lo ya excedido.
+ const later=structuredClone(mid);later.results[2].roundAttempts.push({id:'b',round:2,on:60,off:0,plannedOn:60,plannedOff:60,mark:'unrated',complete:false})
+ assert.deepEqual(overrun(later,60).rest.within,{planned:60,measured:90,extra:30,pending:60});assert.equal(overrun(later,60).rest.extra,450)
+ const brief=structuredClone(later);brief.results[2].roundAttempts[1].off=20;assert.deepEqual(overrun(brief,60).rest.within,{planned:80,measured:110,extra:30,pending:40})
  assert.throws(()=>overrun({...s,timer:{...s.timer,at:1}},60),/Pausa/)
 }
 console.log('OK 5 Descanso prolongado: se mide aparte, no se juzga, y se ve qué cabe todavía.')
@@ -119,10 +128,15 @@ console.log('OK 6 Capacidad secundaria: ocasiones y observaciones propias; ni mi
  const entries=catalogueEntries(diary()),short=entries.find(isMain),long=entries.find(isComplement),v=substitution(entries,short.id,long.id)
  assert.deepEqual([v.equivalent,v.habitual,v.needsReason,v.keepsMain],[false,true,true,true]);assert.notEqual(v.relation,'variante vinculada')
  const e=(id,c,b={},pref={})=>({id,b:{...it(id,c,5,0,b),exerciseId:id},pref}),list=[e('a',4,{also:'registro',bpm:'96'},{physicalDemand:2}),e('b',4,{also:'intervalos',bpm:'72'},{physicalDemand:3}),e('c',6),e('d',4,{parentExerciseId:'a',rest:'9'})]
- const s=substitution(list,'a','b');assert.deepEqual([s.relation,s.lost,s.gained.length,s.needsReason],['relacionados, sin equivalencia acreditada',['Agudo'],1,true])
+ const s=substitution(list,'a','b');assert.deepEqual([s.relation,s.lost,s.gained.length,s.needsReason],['relacionados, sin equivalencia acreditada',['Registro'],1,true])
  assert.equal(s.ratings.find(x=>x.key==='physicalDemand').change,1);assert.equal(s.ratings.find(x=>x.key==='technicalDemand').change,null,'sin valorar no es igual')
  assert.equal(s.exercise.bpm,'72','no hereda el tempo');assert.equal(substitution(list,'a','c').relation,'sin relación registrada')
  assert.deepEqual([substitution(list,'a','d').relation,substitution(list,'a','d').equivalent],['variante vinculada',false])
+ // Escalas, arpegios e intervalos comparten técnica, pero cambiar una por otra es un cambio.
+ const seven=[e('x',4,{also:'escalas'}),e('y',4,{also:'arpegios'}),e('z',7),e('w',7,{also:'intervalos'})],swap=(a,b)=>{const v=substitution(seven,a,b);return [v.relation,v.shared,v.lost,v.gained,v.keepsMain]}
+ assert.deepEqual(swap('x','y'),['relacionados, sin equivalencia acreditada',['Flexibilidad'],['Escalas'],['Arpegios'],true])
+ assert.deepEqual(swap('x','z'),['relacionados, sin equivalencia acreditada',[],['Flexibilidad','Escalas'],[names[7]],false])
+ assert.deepEqual(swap('w','z').slice(1,4),[[names[7]],['Intervalos'],[]])
  const used=preview(P,{2:{replace:s.exercise}});assert.deepEqual([row(used,'Ligados').action,used.draft.items[2].name,used.draft.items[2].min,used.draft.items[2].bpm],['sustituir','b',12,'72'])
 }
 console.log('OK 7 Sustitución: relación, pérdidas y motivo; nunca equivalencia ni parámetros heredados.')

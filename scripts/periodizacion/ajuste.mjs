@@ -52,6 +52,13 @@ export function demand(before,after,direction={}){
   if(on[0]!==on[1])add('play',...on,Math.sign(on[1]-on[0]))
   if(off[0]!==off[1])add('rest',...off,Math.sign(off[1]-off[0]))
  }
+ // Un recorrido puede cambiar de notas, dinámica o reparto sin cambiar sus totales: se dice qué nota cambia, sin suponer hacia dónde.
+ if(long){
+  const [x,y]=[noteRoute(before),noteRoute(after)],what=n=>n?[n.note,n.dynamic,n.bpm||'',n.beats||'',JSON.stringify(n.profile||[])].join():'',time=k=>x.some((n,i)=>n[k]!==y[i]?.[k])
+  const split=time('on')&&a.play===b.play||time('off')&&a.rest===b.rest,moved=Array.from({length:Math.max(x.length,y.length)},(_,i)=>i).filter(i=>what(x[i])!==what(y[i])||split&&(x[i]?.on!==y[i]?.on||x[i]?.off!==y[i]?.off))
+  const line=(n,i)=>n?(i+1)+'. '+n.note+' '+n.dynamic+' · '+n.on+' s y '+n.off+' s de descanso':(i+1)+'. —'
+  if(moved.length)add('noteRoute',moved.map(i=>line(x[i],i)).join('; '),moved.map(i=>line(y[i],i)).join('; '),0)
+ }
  // Los textos se comparan como están escritos: Aire no interpreta si «hasta Mi5» es más o menos que «hasta Sol5».
  for(const k of texts)if((before[k]||'')!==(after[k]||''))add(k,before[k]||'',after[k]||'',0)
  return {axes,technical:joint(axes.map(x=>x.technical)),physical:joint(axes.map(x=>x.physical))}
@@ -163,14 +170,16 @@ export function recovery(plan,{before=null,limit=null,entries=[],restStep=null}=
 export function overrun(session,available){
  check(session&&!session.done&&!session.timer?.at,'Pausa el reloj para revisar el tiempo.')
  check(whole(available,1,1440),'Indica el tiempo disponible.')
- const used=sessionTimes(session),passed=session.groups.slice(0,Math.ceil(session.timer.pos/2)).reduce((n,g)=>n+ +g.pause*60,0)
- let planned=0,measured=0
+ // La pausa en curso solo cuenta por la parte transcurrida: lo que le falta no compensa un exceso anterior.
+ const used=sessionTimes(session),resting=session.timer.pos%2?Math.max(0,session.timer.left):0,passed=session.groups.slice(0,Math.ceil(session.timer.pos/2)).reduce((n,g)=>n+ +g.pause*60,0)-resting
+ let planned=0,measured=0,extra=0,pending=0
  session.items.forEach((b,i)=>{
   const r=session.results[i],xs=isLong(b)?noteRoute(b,r).filter(x=>x.actualOff!=null).map(x=>[x.off,x.actualOff]):(r.roundAttempts||[]).map(a=>[a.plannedOff,a.off])
-  for(const [p,m] of xs){planned+=p;measured+=m}
+  // Descanso a descanso. El último de un ejercicio sin cerrar puede estar a medias: su resto queda pendiente.
+  xs.forEach(([p,m],j)=>{const open=!r.done&&j===xs.length-1&&m<p;planned+=open?m:p;measured+=m;extra+=Math.max(0,m-p);if(open)pending+=p-m})
  })
- const rest={between:{planned:passed,measured:used.blockRest},within:{planned,measured}}
- rest.extra=Math.max(0,rest.between.measured-passed)+Math.max(0,measured-planned)
+ const rest={between:{planned:passed,measured:used.blockRest},within:{planned,measured,extra,pending}}
+ rest.extra=Math.max(0,rest.between.measured-passed)+extra
  const untouched=session.items.map((b,i)=>({b,i})).filter(({i})=>!hasWork(session.results[i]))
  // Lo empezado y sin cerrar conserva el tiempo que le queda, y también la pausa en curso y las que faltan hasta lo siguiente.
  const pos=session.timer.pos,first=untouched[0]?.b.group??0,pauses=session.groups.slice(Math.ceil(pos/2),first).reduce((n,g)=>n+ +g.pause*60,pos%2&&untouched.length?Math.max(0,session.timer.left):0)
@@ -193,12 +202,17 @@ export function secondary(facts,capacity){
 }
 
 // Sustituir: qué relación consta, qué se conserva y qué se pierde. Nunca afirma equivalencia ni copia parámetros.
-const worked=e=>new Set([e.b.c,...alsoOf(e.b).filter(k=>allowed(e.b,k)).map(k=>capacities[k][1])])
+// Se comparan capacidades, no técnicas: escalas, arpegios e intervalos comparten técnica pero no son lo mismo.
+// Como principal, la técnica 7 no dice cuál de las tres es: se nombra entera y no se da por conservada.
+const own=c=>{const ks=Object.keys(capacities).filter(k=>capacities[k][1]===c);return ks.length===1?ks[0]:c}
+const worked=e=>new Set([own(e.b.c),...alsoOf(e.b).filter(k=>allowed(e.b,k))])
+const technique=k=>typeof k==='number'?k:capacities[k][1]
 export function substitution(entries,from,to){
  const [a,b]=[from,to].map(id=>entries.find(e=>e.id===id))
  check(a&&b&&a!==b,'Elige dos ejercicios distintos de la Biblioteca.')
- const linked=relatives(entries,a).some(e=>e.id===to),[x,z]=[worked(a),worked(b)],shared=[...x].filter(c=>z.has(c)),label=c=>names[c]
- return {from,to,relation:linked?'variante vinculada':shared.length?'relacionados, sin equivalencia acreditada':'sin relación registrada',equivalent:false,
+ const linked=relatives(entries,a).some(e=>e.id===to),[x,z]=[worked(a),worked(b)],shared=[...x].filter(k=>z.has(k)),label=k=>typeof k==='number'?names[k]:capacityName(k)
+ const near=[...x].some(k=>[...z].some(q=>technique(k)===technique(q)))
+ return {from,to,relation:linked?'variante vinculada':near?'relacionados, sin equivalencia acreditada':'sin relación registrada',equivalent:false,
   keepsMain:a.b.c===b.b.c,shared:shared.map(label),lost:[...x].filter(c=>!z.has(c)).map(label),gained:[...z].filter(c=>!x.has(c)).map(label),
   // Cambiar la referencia habitual es posible, pero pide un motivo.
   habitual:isMain(a),needsReason:isMain(a)||!linked,ratings:compareDemand(a,b),changes:parameterChanges(a.b,b.b),
