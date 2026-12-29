@@ -1,5 +1,5 @@
 import {today} from './model.js'
-import {dateText,weekDays,createAgendaProjection} from './agenda.mjs'
+import {dateText,weekDays,createAgendaProjection,localDay} from './agenda.mjs'
 import {adaptWeek} from './week-adapt.mjs'
 import {names} from './week.mjs'
 
@@ -27,7 +27,11 @@ export function homeSuggestion(d,day,{now=today(),minute,agenda}={}){
   return overdue
  }
  const slots=view.plan?.slots.filter(s=>s.plan)||[]
- if(!slots.length)return overdue
+ if(!slots.length){
+  // Se ofrece el día en que se marca como no realizada. Después sigue en «Adaptar lo que queda de semana», sin insistir en Inicio.
+  const m=view.missed.find(m=>(m.days.length||m.items.length)&&localDay(Date.parse(m.before.changes.at(-1)?.at))===now)
+  return m?{kind:'missed',title:'Sesión no realizada',detail:'«'+m.p.title+'»: puedes dejarla, pasarla a otro día o elegir un ejercicio.'}:overdue
+ }
  const total=slots.reduce((n,s)=>n+s.minutes,0)
  const techniques=view.plan.goals.filter(g=>g.added).map(g=>names[g.c])
  const when=slots.length===1?(slots[0].date===now?'hoy':date(slots[0].date)):slots.length+' días'

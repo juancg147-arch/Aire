@@ -37,7 +37,7 @@ console.log('OK 1 Adaptar hoy: pausas sin contar, series cortadas y reducciones 
 }
 console.log('OK 2 Cambiar duración: reparto proporcional, sin mirar si la serie cabe entera.')
 
-// 3 · Lo que falta se convierte en minutos por recuperar
+// 3 · Lo que falta no se convierte en minutos por recuperar
 function week(kind){
  const d=reviewFixture(now);for(const k of ['sessions','agenda','standalone','ensayos','dayLabels','goals'])d[k]=[]
  d.fatigueLimit=null
@@ -55,12 +55,13 @@ const get=k=>{const {added,kinds,home,fill}=week(k);return [added,kinds.join(),h
 assert.deepEqual(get('completa'),[0,'',null,0])
 // Decisión de Juan: ni como propuesta (AIRE-058) ni en el reparto semanal (AIRE-063).
 assert.deepEqual(get('acordada'),[0,'',null,0],'lo acortado a propósito no se vuelve a proponer')
-assert.deepEqual(get('omitida'),[40,'No realizada','Completar la semana',40])
-assert.deepEqual(get('cancelada'),[0,'',null,40],'cancelar no genera propuesta, pero el objetivo semanal sigue pidiendo los minutos')
+// Tampoco lo omitido ni lo cancelado (AIRE-067).
+assert.deepEqual(get('omitida'),[0,'No realizada',null,0])
+assert.deepEqual(get('cancelada'),[0,'',null,0])
 {
  const s=week('acordada').d.sessions[0];assert.deepEqual([minutes({items:s.prescription}),minutes({items:s.adaptation})],[40,20],'Aire sí guarda el original y lo acordado')
 }
-console.log('OK 3 Semana: una sesión omitida vuelve como minutos por añadir; una acortada a propósito, no.')
+console.log('OK 3 Semana: lo omitido, cancelado o acortado a propósito no vuelve como minutos por añadir.')
 
 // 4 · El reparto semanal admite varias técnicas al día
 {

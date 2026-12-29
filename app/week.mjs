@@ -54,7 +54,8 @@ export function agreedCut(s){
  return cut.map((_,c)=>Math.max(0,before[c]-Math.max(after[c],actual[c])))
 }
 export function weekEvidence(d,day,now=today(),agenda=createAgendaProjection(d)){
- const done=zeros(),planned=zeros(),agreed=zeros()
+ // `agreed`: lo que esta semana no se vuelve a pedir. `dropped`: la parte de sesiones canceladas o no realizadas.
+ const done=zeros(),planned=zeros(),agreed=zeros(),dropped=zeros()
  const days=weekDays(day).map(date=>{
   const label=agenda.label(date),events=agenda.events(date)
   let used=0,actual=0,playing=0,off=0,rest=0,unknown=0,open=false,missing=0,existing=0,hasSession=false
@@ -79,11 +80,11 @@ export function weekEvidence(d,day,now=today(),agenda=createAgendaProjection(d))
     used+=n;existing++
     for(const b of x.p.items)if(!offInstrument(b))planned[b.c]+=Number(b.min)
     if(x.time)windows.push([toMinute(x.time),toMinute(x.time)+n])
-   }
+   }else if(['missed','cancelled'].includes(x.state))for(const b of x.p.items)if(!offInstrument(b)){agreed[b.c]+=Number(b.min);dropped[b.c]+=Number(b.min)}
   }
   return {date,label,events,used,actual,playing,off,rest,unknown,missing,existing,hasSession,open,windows,locked:date<now?'Día pasado':label?.label==='Descanso'?'Descanso':open?'En curso':''}
  })
- return {days,done,planned,agreed}
+ return {days,done,planned,agreed,dropped}
 }
 const toMinute=t=>Number(t.slice(0,2))*60+Number(t.slice(3))
 export function minimumMinutes(b){
@@ -134,7 +135,7 @@ export function weekExercise(config,choices,c){
 export function proposeWeek(d,config,{now=today(),minute=now===today()?localMinute():0,choices=weekOptions(d),spacing=[]}={}){
  check(validWeek(config)&&validDay(now),'Revisa las fechas, minutos y pausas.')
  check(!config.cycle||d.cycles.some(c=>c.id===config.cycle),'El microciclo ya no está disponible.')
- const {days,done,planned,agreed}=weekEvidence(d,config.start,now)
+ const {days,done,planned,agreed,dropped}=weekEvidence(d,config.start,now)
  const advice=adviceFor(d,config.start,now,choices)
  const exercises=choices.map((_,c)=>weekExercise(config,choices,c))
  const goals=config.targets.map((target,c)=>{
@@ -143,7 +144,7 @@ export function proposeWeek(d,config,{now=today(),minute=now===today()?localMinu
   const minimum=exercises[c]?minimumMinutes(exercises[c]):Infinity
   const priority=!!config.priorities?.[c]
   const prior=advice.rows[c],reason=advice.options[c].byId.get(config.exercises[c])||null
-  return {c,target,priority,prior,reason,actual:done[c],planned:planned[c],agreed:agreed[c],remaining,minimum,added:0,missing:!exercises[c]}
+  return {c,target,priority,prior,reason,actual:done[c],planned:planned[c],agreed:agreed[c],dropped:dropped[c],remaining,minimum,added:0,missing:!exercises[c]}
  })
  const slots=days.map((day,i)=>({...day,time:config.times[i],available:capacity(day,config,i,now,minute),chunks:zeros(),count:0,work:0,minutes:0,plan:null}))
  check(Array.isArray(spacing)&&spacing.every(c=>Number.isInteger(c)&&c>=0&&c<goals.length),'Revisa las técnicas seleccionadas.')

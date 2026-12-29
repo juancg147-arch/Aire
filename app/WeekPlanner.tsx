@@ -137,7 +137,7 @@ function Why({rows,choices}){
   const pending=Math.max(0,g.target-g.planned-g.actual/60-g.agreed)
   return <div key={g.c} className="w72choice">
    <b>{names[g.c]}{g.priority?' · Prioridad':''}</b>
-   <p className="note">{pending>0?n(pending)+' min por cubrir · '+g.added+' min seleccionados':g.agreed>0&&g.target>g.planned+g.actual/60?'Nada más que añadir: el resto lo acortaste a propósito.':'Objetivo cubierto por lo registrado o previsto.'}
+   <p className="note">{pending>0?n(pending)+' min por cubrir · '+g.added+' min seleccionados':g.agreed>0&&g.target>g.planned+g.actual/60?g.dropped>0?'Nada más que añadir: el resto es de sesiones canceladas, no realizadas o acortadas.':'Nada más que añadir: el resto lo acortaste a propósito.':'Objetivo cubierto por lo registrado o previsto.'}
    {g.prior.gap>0&&pending>0&&' Recibe algo más de peso por el registro anterior de '+n(g.prior.seconds/60)+' de '+g.prior.priorTarget+' min.'}</p>
    {pending>0&&(e?<><span>{name(e.b)}</span><p className="note">{facts(g.reason)}</p></>:<p className="note">El ejercicio guardado ya no está disponible.</p>)}
   </div>
@@ -155,7 +155,7 @@ function Balance({rows,review=false}){
  {rows.filter(x=>x.target>0||x.actual>0||x.planned>0).map(g=><div key={g.c} className="w71stat">
   <div><b>{names[g.c]}{g.priority&&<Flag size={14} className="w72mark" aria-label="Prioridad" fill="currentColor"/>}</b><span>{n(g.actual/60)} + {g.planned}{review&&' + '+g.added} / {g.target||'—'} min</span></div>
   <Meter row={g}/>
-  {g.agreed>0&&g.target>g.planned+g.actual/60&&<p className="note">{n(g.agreed)} min acortados a propósito. No se vuelven a pedir.</p>}
+  {g.agreed>0&&g.target>g.planned+g.actual/60&&<p className="note">{[g.agreed>g.dropped&&n(g.agreed-g.dropped)+' min acortados a propósito',g.dropped>0&&n(g.dropped)+' min de sesiones canceladas o no realizadas'].filter(Boolean).join(' y ')}. No se vuelven a pedir.</p>}
   {g.left>0&&<p className="note">{n(g.left)} min sin repartir{g.missing?' · elige un ejercicio':g.minimum>1?' · serie de '+g.minimum+' min como mínimo':''}</p>}
  </div>)}</div>
 }
@@ -168,7 +168,7 @@ export function WeekProgress({d,day,open,next}){
  const start=weekDays(day)[0],w=d.weeklyPlans?.find(w=>w.start===start)
  if(!w)return null
  const v=weekEvidence(d,day)
- const rows=w.targets.map((target,c)=>({target,c,priority:target>0&&!!w.priorities?.[c],actual:v.done[c],planned:v.planned[c],agreed:v.agreed[c],added:0}))
+ const rows=w.targets.map((target,c)=>({target,c,priority:target>0&&!!w.priorities?.[c],actual:v.done[c],planned:v.planned[c],agreed:v.agreed[c],dropped:v.dropped[c],added:0}))
  return <details className="w71history"><summary>Objetivos de la semana <span className="w75progress">{n(v.done.reduce((a,b)=>a+b,0)/60)} / {w.targets.reduce((a,b)=>a+b,0)} min registrados</span></summary>
  <Recorded days={v.days}/><Balance rows={rows}/><CompareWeeks context={recentPractice(d,start,today())} w={w}/><p className="note">Tiempo de ejercicio registrado, incluidas las pausas internas. Las pausas entre tandas quedan fuera del objetivo técnico.</p>
  {open&&<button className="wide soft" onClick={()=>open(start)}>Revisar semana</button>}

@@ -23,7 +23,7 @@ async function journey(browser,origin,[name,device]){
   for(const x of ['Inicio','Plan','Biblioteca','Evolución','Ajustes']){await tab(x);await p.waitForTimeout(150);await fits()}
   const first=await copy()
   // Cancelar conserva; aceptar completa la misma acción.
-  const complete=async()=>{await tab('Inicio');await button(/^Completar la semana/).click();await button(/^Añadir 9 min/).click();await button('Deshacer').waitFor()}
+  const complete=async()=>{await tab('Inicio');await button(/^Completar la semana/).click();await button(/^Añadir 5 min/).click();await button('Deshacer').waitFor()}
   await complete();await button('Deshacer').click();await ask.waitFor();await look();await answer('Cancelar');await button('Deshacer').waitFor()
   await button('Deshacer').click();await answer('Aceptar');await button(/^Completar la semana/).waitFor()
   assert.deepEqual((await copy()).agenda.map(x=>x.id),first.agenda.map(x=>x.id),'aceptar deshace')

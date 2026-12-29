@@ -40,7 +40,7 @@ same(week(40,{agreed:10,done:5}),25,10)
 assert.equal(week(30,{agreed:10,done:10}).added,10,'si Juan sube el objetivo, se añade solo lo nuevo')
 console.log('OK 1 Reparto, resumen, traspasos y rutinas coinciden: lo acortado a propósito no se vuelve a pedir.')
 
-same(week(20,{done:20}),0,0);same(week(20,{done:10}),10,0);same(week(20,{state:'missed'}),20,0);same(week(20,{state:'cancelled'}),20,0)
+same(week(20,{done:20}),0,0);same(week(20,{done:10}),10,0);for(const state of ['missed','cancelled']){same(week(20,{state}),0,20);same(week(40,{state}),20,20)} // AIRE-067
 same(week(20,{agreed:20,done:20}),0,0);same(week(20,{min:10,agreed:20,done:20}),0,0)
 {
  // Solo cuenta en su semana: la siguiente vuelve a partir del objetivo entero.
@@ -49,13 +49,13 @@ same(week(20,{agreed:20,done:20}),0,0);same(week(20,{min:10,agreed:20,done:20}),
  const free=structuredClone(d);delete free.sessions[0].oid;assert.equal(weekEvidence(free,now,now).agreed[4],0)
  const sung=structuredClone(d);for(const xs of ['prescription','adaptation','items'])sung.sessions[0][xs][0].practice='sing';assert.equal(weekEvidence(sung,now,now).agreed[4],0,'sin instrumento queda fuera, como siempre')
 }
-console.log('OK 2 Omitidas, canceladas, incompletas y semana siguiente: sin cambios.')
+console.log('OK 2 Omitidas y canceladas no vuelven; incompletas y semana siguiente, sin cambios.')
 
 {
- // Un recorte y una omitida la misma semana: se sigue ofreciendo la omitida entera, sin el recorte.
- const d=diary(40);session(d,days[0],{agreed:10,done:10});session(d,days[1],{state:'missed'})
- const v=adaptWeek(d,opts);assert.deepEqual([v.rows.map(r=>[r.c,r.missed,r.short,r.limit]),v.plan.goals[4].added],[[[4,20,0,20]],20])
- const receipt=applyAdaptation(d,v,v.plan.slots.filter(s=>s.plan).map(s=>s.date),{approved:true,...opts});assert.equal(read(d).added,0);undoWeek(d,receipt);assert.equal(read(d).added,20)
+ // Un recorte y una incompleta la misma semana: se ofrece lo que faltó en la incompleta, sin el recorte.
+ const d=diary(40);session(d,days[0],{agreed:10,done:10});session(d,days[1],{done:5})
+ const v=adaptWeek(d,opts);assert.deepEqual([v.rows.map(r=>[r.c,r.short,r.limit]),v.plan.goals[4].added],[[[4,15,15]],15])
+ const receipt=applyAdaptation(d,v,v.plan.slots.filter(s=>s.plan).map(s=>s.date),{approved:true,...opts});assert.equal(read(d).added,0);undoWeek(d,receipt);assert.equal(read(d).added,15)
  const p=proposeWeek(d,d.weeklyPlans[0],opts);applyWeek(d,p,p.slots.filter(s=>s.plan).map(s=>s.date),{approved:true,...opts});assert.equal(read(d).added,0);assert.equal(d.weeklyPlans[0].targets[4],40,'el objetivo guardado no cambia')
 }
 {
@@ -65,4 +65,4 @@ console.log('OK 2 Omitidas, canceladas, incompletas y semana siguiente: sin camb
  const all=diary(20);session(all,days[1],{agreed:10,done:10});const v=weeklySummary(all,all.weeklyPlans[0],[],opts),r=v.rows.find(x=>x.c===4)
  assert.equal(r.left,0);assert(!JSON.stringify(focusRows(v)).includes('Falta tiempo'),'el resumen tampoco pide lo acortado')
 }
-console.log('OK 3 Recorte y sesión omitida juntos; aplicar y deshacer funcionan igual.')
+console.log('OK 3 Recorte y sesión incompleta juntos; aplicar y deshacer funcionan igual.')

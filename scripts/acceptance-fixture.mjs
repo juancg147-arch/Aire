@@ -30,8 +30,8 @@ export function acceptanceFixture(now=ACCEPTANCE_DAY){
  record(days[3],'Aceptación · Parcial',[pieces.scale(),pieces.variant()],[{timedPlay:120,timedRest:60,rating:3,effort:5,bpm:'70'},null],{partial:true,before:3,after:6})
  setDayLabel(d,days[2],'');setDayLabel(d,days[6],'Descanso')
  for(const p of d.standalone)if(p.title==='Prueba de hoy')setAlso(p.items.find(b=>b.exerciseId==='prueba-articulacion'&&!b.practice),['dedos'])
- // Meta ficticia para que haya algo que recuperar tras la omitida y la parcial.
- d.weeklyPlans.find(w=>w.start===days[0]).targets[7]=20
+ // Meta ficticia: descontados los 8 min de la omitida, quedan los 5 que faltaron en la parcial.
+ d.weeklyPlans.find(w=>w.start===days[0]).targets[7]=24
  // Las sesiones cerradas van por fecha; la que esté en curso, al final.
  d.sessions.sort((a,b)=>(a.done?0:1)-(b.done?0:1)||a.date.localeCompare(b.date))
  return d
