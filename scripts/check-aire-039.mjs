@@ -14,12 +14,14 @@ const of=(...x)=>{const s=scope(x);return [s.name,s.screens,s.chosen.map(y=>y.sl
 // El nombre va por partes para que esta prueba no cuente como lectora.
 const paper='ficticio'+'.md';assert.deepEqual(of('docs/'+paper,paper,'.github/ISSUE_TEMPLATE/'+paper),['documentación',false,[]])
 // Un documento que lee una prueba la activa; un texto de la carpeta pública es parte de la aplicación, también si desaparece.
-{const [name,view,xs]=of('docs/ficticio-leido.md');assert.deepEqual([name,view,xs],['relacionado',false,['aire-039']])}
+{const [name,view,xs]=of('docs/ficticio-leido.md');assert.deepEqual([name,view,xs],['funcional',false,['aire-039']])}
 assert.equal(of('public/version.txt')[1],true);assert.equal(of('public/borrado.txt')[0],'completo');assert.equal(of('vendor/x.md')[0],'completo')
-{const [name,view,xs]=of('scripts/check-aire-036.mjs','docs/'+paper);assert.deepEqual([name,view],['relacionado',false],'una prueba no cambia ninguna pantalla');assert(xs.includes('aire-036')&&!xs.includes('b5'))}
+{const [name,view,xs]=of('scripts/check-aire-036.mjs','docs/'+paper);assert.deepEqual([name,view],['funcional',false],'una prueba no cambia ninguna pantalla');assert(xs.includes('aire-036')&&!xs.includes('b5'))}
 {const [,view,xs]=of('app/trainer.mjs');assert(view);for(const x of ['aire-006','aire-035','aire-036'])assert(xs.includes(x),x)}
-{const [,view,xs]=of('drizzle/0000_keen_george_stacy.sql');assert(view);for(const x of ['aire-020','aire-025','aire-031'])assert(xs.includes(x),x+' lee las migraciones con rutas construidas al vuelo')}
-for(const x of ['worker/index.ts','app/globals.css','public/aire.svg','scripts/preview-fixture.mjs','scripts/entorno/recorrido.cjs'])assert.equal(of(x)[1],true,x)
+// Datos, acceso y archivos que nadie sabe a qué afectan: siempre todo, aunque ninguna prueba los nombre.
+for(const x of ['drizzle/0000_keen_george_stacy.sql','db/schema.ts','worker/index.ts','app/api/log/route.ts','app/mcp/route.ts','app/entities/codec.mjs','app/persistence.mjs','app/chatgpt-auth.ts','postcss.config.mjs','cloudflare-env.d.ts','.gitignore','scripts/build-'+'verified.sh']){const s=scope(['app/Library.tsx',x]);assert.equal(s.name,'completo',x);assert(s.why.includes(x),x);assert.equal(s.lint,null)}
+{const [name,view,xs]=of('app/Library.tsx');assert.deepEqual([name,view],['funcional',true]);assert(xs.length<100,'un cambio funcional no lo comprueba todo')}
+for(const x of ['app/globals.css','public/aire.svg','scripts/preview-fixture.mjs','scripts/entorno/recorrido.cjs'])assert.equal(of(x)[1],true,x)
 for(const x of ['package-lock.json','eslint.config.mjs','.github/workflows/comprobar.yml','scripts/ci/alcance.mjs','app/borrado.mjs'])assert.equal(of(x)[0],'completo',x)
 assert(of('app/engine.mjs')[2].length>100);assert.equal(scope(null).name,'completo')
 // Renombrar: la orden de git que usa la automatización da los dos nombres, y el antiguo obliga a comprobarlo todo.
@@ -43,7 +45,7 @@ assert.equal(kind('FALLO entorno · No ocurrió: la frase «Guardado» · false\
 assert.deepEqual([kind('aviso: fetch failed\nAssertionError [ERR_ASSERTION]: 3 !== 4\n    at file:///x/Aire/scripts/check-aire-036.mjs:34:9'),diagnose('AssertionError: a\n at file:///x/scripts/check-aire-036.mjs:34:9').at],['funcional','scripts/check-aire-036.mjs:34'])
 assert.equal(kind('algo\nTiempo agotado: 90 s'),'ejecución')
 // Informe: qué falla, dónde y cómo repetirlo.
-const report={commit:'0123456789',scope:'relacionado',why:'cambia app/x.mjs',available:3,ran:1,skipped:['check-b1','check-b2'],results:[{name:'check-aire-036',ok:false,seconds:1,command:'node scripts/check-aire-036.mjs',...diagnose('AssertionError: esperaba 3\n at file:///x/scripts/check-aire-036.mjs:34:9')}]}
+const report={commit:'0123456789',scope:'funcional',why:'cambia app/x.mjs',available:3,ran:1,skipped:['check-b1','check-b2'],results:[{name:'check-aire-036',ok:false,seconds:1,command:'node scripts/check-aire-036.mjs',...diagnose('AssertionError: esperaba 3\n at file:///x/scripts/check-aire-036.mjs:34:9')}]}
 const text=summary({report,changed:['app/x.mjs'],titles:[]})
 for(const x of ['## Hay algo que corregir','esperaba 3','Lugar: scripts/check-aire-036.mjs:34','Repetir: node scripts/check-aire-036.mjs','Omitidas: 2'])assert(text.includes(x),x)
 const infra={name:'webkit · x',ok:false,command:'c',...diagnose('FALLO x · browserType.launch: a')},doubt={...infra,...diagnose('FALLO x · fetch failed')}
