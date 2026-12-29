@@ -63,11 +63,11 @@ export function WeekTransfer({d,view,disabled,onSave,close}){
   <span>{mins(before)}{!!delta&&<><ArrowRight size={14}/><b>{mins(after)}</b></>} / {r.target} min</span></div>
   <small>{mins(r.seconds/60)} registrados · {r.planned} en agenda{delta?' · '+(delta>0?'+':'')+delta+' propuestos':''}</small>
   {r.alert&&<small>Aviso de fatiga tras el ejercicio. No se proponen minutos adicionales.</small>}
-  <small>{r.unknown?'Faltan tiempos por registrar':after===r.target?'Objetivo cubierto':after<r.target?'Faltan '+mins(r.target-after)+' min':mins(after-r.target)+' min sobre el objetivo'}</small>
+  <small>{r.unknown?'Faltan tiempos por registrar':after===r.target?'Objetivo cubierto':after<r.target?mins(r.target-after)+' min por debajo del objetivo':mins(after-r.target)+' min sobre el objetivo'}</small>
   </div>
  })}
  <details><summary>Cómo se calcula</summary>
- <p>Se suman el tiempo registrado y los minutos en agenda. Se mueven minutos enteros de una técnica por encima de su objetivo a otra pendiente. Se mantienen los minutos de los ejercicios y técnicas prioritarios, salvo que decidas aumentarlos.</p>
+ <p>Se suman el tiempo registrado y los minutos en agenda. Se mueven minutos enteros de una técnica por encima de su objetivo a otra que no llega al suyo. Se mantienen los minutos de los ejercicios y técnicas prioritarios, salvo que decidas aumentarlos.</p>
  <p>Solo se proponen sesiones desde mañana que caben en el día, sin etiquetas ni citas. Se conserva al menos una serie en cada ejercicio y se mantienen las pausas entre tandas. Cada propuesta se confirma por separado.</p></details>
  {error&&<p role="alert">{error}</p>}
  <div className="w71footer w75footer">

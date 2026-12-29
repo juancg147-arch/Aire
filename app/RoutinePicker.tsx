@@ -9,6 +9,7 @@ import {RoutineDraft} from './RoutineDraft'
 import {routineContext} from './routine-draft.mjs'
 import {Check,Play,CalendarDays,Search,Plus} from 'lucide-react'
 import {routineSources,routineKinds,routineMatches,routineSummary} from './routines.mjs'
+import {routineDistinction} from './library-view.mjs'
 
 export function RoutinePicker({d,fields,selected,onSelect,onStudy,onPlan,update,day}){
  const [query,Q]=useState('')
@@ -32,6 +33,7 @@ export function RoutinePicker({d,fields,selected,onSelect,onStudy,onPlan,update,
  if(manager)return <SavedRoutineEditor d={d} fields={fields} {...manager} back={()=>manage(null)} finish={p=>{manage(null);finish(p)}}/>
  if(draft)return <RoutineDraft d={d} fields={fields} initial={draft} day={day||undefined} back={()=>open(null)} finish={finish}/>
  const entries=routineSources(d),visible=entries.filter(x=>routineMatches(x,query)).sort((a,b)=>Number(b.key===saved)-Number(a.key===saved))
+ const twin=x=>routineDistinction(x,entries)
  const chosen=entries.find(x=>x.key===selected)
  return <div className="routinePicker75">
  {update&&!query&&<button className="wide soft" onClick={begin}><Plus size={17}/>Crear rutina personalizada</button>}
@@ -44,7 +46,7 @@ export function RoutinePicker({d,fields,selected,onSelect,onStudy,onPlan,update,
   const rows=visible.filter(x=>x.kind===kind)
   if(!rows.length)return null
   return <div className="routineKind75" key={kind}><h3>{label}</h3>
-   {rows.map(x=>onSelect?<button key={x.key} className={'routineChoose75 '+(selected===x.key?'soft':'')} aria-pressed={selected===x.key} onClick={()=>onSelect(x.key)}><span><b>{x.p.title}</b><span>{x.ordinal?'N.º '+x.ordinal+' · ':''}{routineSummary(x.p)}</span></span>{selected===x.key&&<Check size={19}/>}</button>:<div className="routineItem75" key={x.key}><div><b>{x.p.title}</b><span>{x.ordinal?'N.º '+x.ordinal+' · ':''}{routineSummary(x.p)}</span>{update&&kind==="session"&&<RoutineDifferences d={d} template={x.p} update={update}/>}</div><div className={"routineActions75 "+(update&&kind==="session"?"manage733":"")}>{onStudy&&<button className="soft" onClick={()=>onStudy(x.p)}><Play size={16}/>Estudiar</button>}{onPlan&&<button onClick={()=>onPlan(x.key)}><CalendarDays size={16}/>Planificar</button>}
+   {rows.map(x=>onSelect?<button key={x.key} className={'routineChoose75 '+(selected===x.key?'soft':'')} aria-pressed={selected===x.key} onClick={()=>onSelect(x.key)}><span><b>{x.p.title}</b><span>{x.ordinal?'N.º '+x.ordinal+' · ':''}{routineSummary(x.p)}</span>{twin(x)&&<span>Con {twin(x)}</span>}</span>{selected===x.key&&<Check size={19}/>}</button>:<div className="routineItem75" key={x.key}><div><b>{x.p.title}</b><span>{x.ordinal?'N.º '+x.ordinal+' · ':''}{routineSummary(x.p)}</span>{twin(x)&&<span>Con {twin(x)}</span>}{update&&kind==="session"&&<RoutineDifferences d={d} template={x.p} update={update}/>}</div><div className={"routineActions75 "+(update&&kind==="session"?"manage733":"")}>{onStudy&&<button className="soft" onClick={()=>onStudy(x.p)}><Play size={16}/>Estudiar</button>}{onPlan&&<button onClick={()=>onPlan(x.key)}><CalendarDays size={16}/>Planificar</button>}
     {update&&kind==='session'&&<><button className="flat" aria-label={'Editar '+x.p.title} onClick={()=>prepare(x.p,false)}><Pencil size={15}/>Editar</button>
     <button className="flat" aria-label={'Duplicar '+x.p.title} onClick={()=>prepare(x.p,true)}><Copy size={15}/>Duplicar</button></>}
    </div></div>)}
