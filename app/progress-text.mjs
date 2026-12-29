@@ -1,0 +1,85 @@
+// Palabras de la lectura individual (docs/PROGRESION_TECNICA.md §8). Solo describe lo que ya dice `exerciseProgress`:
+// ni calcula, ni valora, ni guarda nada. Cada línea cita sus registros.
+import {compareConditions} from './progress.mjs'
+import {purposes,outcomes,returns} from './learning.mjs'
+import {dateText} from './agenda.mjs'
+import {many} from './words.mjs'
+
+const names={ref:'Referencia',variant:'Variante',fragment:'Fragmento',route:'Recorrido',tempo:'Tempo',sub:'Subdivisión',register:'Registro',articulation:'Articulación',dynamic:'Dinámica',play:'Duración',rest:'Descanso',repetitions:'Repeticiones'}
+const short=d=>dateText(d,{day:'numeric',month:'short'})
+const days=n=>many(n,'día')
+// En las notas largas hay un valor por nota: si todos coinciden, basta uno.
+const each=v=>{const xs=String(v).split(' · ');return xs.length>1&&new Set(xs).size===1?xs[0]:xs.join(' · ')}
+const seconds=v=>/^[\d.]+( · [\d.]+)*$/.test(v)?v.replaceAll('.',',')+' s':v
+// La dinámica de una nota larga es un perfil («p 0% · f 50% · p 100%»): se dicen sus niveles, «p→f→p».
+const levels=v=>/ 0%/.test(v)?each(v.split(/ · (?=\S+ 0%)/).map(x=>x.split(' · ').map(y=>y.replace(/ [\d.,]+%$/,'')).filter((y,i,ys)=>y!==ys[i-1]).join('→')).join(' · ')):each(v)
+const said={tempo:v=>v+' BPM',dynamic:levels,play:v=>'Duración '+seconds(each(v)),rest:v=>'Descanso '+seconds(each(v))}
+// La forma breve quita detalle. Si así dos valores distintos se leerían igual, se dice entero: «p 0%→f 30%→p 100%».
+const whole={dynamic:v=>each(v.split(/ · (?=\S+ 0%)/).map(x=>x.replaceAll(' · ','→')).join(' · ')),play:v=>'Duración '+seconds(v),rest:v=>'Descanso '+seconds(v)}
+const brief=(k,v)=>said[k]?said[k](v):String(v)
+const axisText=(k,v,among=[])=>whole[k]&&among.some(o=>o!==null&&o!==v&&brief(k,o)===brief(k,v))?whole[k](v):brief(k,v)
+const stated=(x,keys,all=[])=>keys.filter(k=>x.axes[k]!==null).map(k=>axisText(k,x.axes[k],all.map(y=>y.axes[k])))
+const lacking=keys=>keys.map(k=>names[k].toLowerCase()).join(', ')
+
+const refId=x=>x.sessionId+'|'+x.index+'|'+x.order
+const ratio=x=>x.ok+'/'+x.attempts
+const answer=x=>x.returned?'«'+returns[x.returned]+'»':[x.attempts===null?'':ratio(x)+' limpios',outcomes[x.outcome]?.toLowerCase()].filter(Boolean).join(', ')
+// Lo que se sabe de la condición al volver otro día. «No reevaluado» no es una pérdida.
+export function stateText({state,checks,answers}){
+ if(state==='comprobado'){const x=[...checks,...answers].sort((a,b)=>a.date.localeCompare(b.date)).at(-1);return 'Comprobado '+days(x.days)+' después: '+answer(x)}
+ return {'sin-referencia':'Aún sin resultado favorable que comprobar','no-reevaluado':'Pendiente de comprobar otro día','solo-explorado':'Pendiente de comprobar: después solo se ha explorado',
+  observado:'Comprobado el mismo día que otro trabajo relacionado: no consta el orden'}[state]
+}
+// Los últimos días, sin promediar: la regularidad se ve, no se puntúa.
+const shownDays=4
+function byDay(x,kind){
+ const xs=x.occasions.filter(o=>o.purpose===kind),last=xs.slice(-shownDays)
+ return (xs.length>shownDays?'Últimos '+shownDays+' de '+xs.length+' días · ':'')+last.map(o=>short(o.date)+': '+ratio(o)+(o.effort===null?'':', esfuerzo '+o.effort)).join(' · ')
+}
+// Dos esfuerzos seguidos invitan a compararlos: si no consta la misma carga, se avisa.
+function effortNote(x,kind,attempts,family){
+ const own=new Set(x[kind].refs.map(refId)),xs=attempts.filter(a=>a.effort!==null&&own.has(refId(a.ref)))
+ return xs.slice(1).some((a,i)=>!compareConditions(family,xs[i],a).supports.includes('effort'))?'. No consta la misma carga en todos: el esfuerzo no se puede comparar.':''
+}
+const kinds=[['explore',purposes.explore],['learn',purposes.learn],['correct',purposes.correct],['consolidate',purposes.consolidate],['check',purposes.check],
+ ['unordered','Comprobación con otro trabajo ese día'],['immediate','Comprobación tras otro trabajo del mismo registro'],['unspecified','Sin intención indicada']]
+function lines(x,attempts,family){
+ const out=[]
+ for(const [k,label] of kinds)if(x[k])out.push({key:k,label,value:ratio(x[k])+' limpios',detail:['consolidate','check','unordered','immediate'].includes(k)?byDay(x,k)+effortNote(x,k,attempts,family):days(x[k].days),refs:x[k].refs})
+ const good=x.achievements
+ if(good.length){
+  const said=good.filter(a=>a.source==='declarado').length,clean=good.length-said
+  out.push({key:'achievements',label:'Resultados favorables',value:String(good.length),detail:[said&&many(said,'anotado como conseguido','anotados como conseguido'),clean&&many(clean,'con algún intento limpio','con algún intento limpio')].filter(Boolean).join(' · ')+'. Son puntuales.',refs:good.map(a=>a.ref)})
+ }
+ if(x.uncounted.length){
+  const seen=new Map();for(const u of x.uncounted){const t=[purposes[u.purpose],outcomes[u.outcome]].filter(Boolean).join(', ')||'Sin intención ni resultado';seen.set(t,(seen.get(t)||0)+1)}
+  out.push({key:'uncounted',label:'Sin recuento válido',value:String(x.uncounted.length),detail:[...seen].map(([t,n])=>t+(n>1?' ×'+n:'')).join(' · '),refs:x.uncounted})
+ }
+ if(x.retention.answers.length)out.push({key:'answers',label:'Al volver',value:String(x.retention.answers.length),detail:x.retention.answers.slice(-shownDays).map(a=>short(a.date)+': '+returns[a.returned]).join(' · '),refs:x.retention.answers.map(a=>a.ref)})
+ return out
+}
+// Para el título: qué se ha hecho aquí, con cada intención por separado.
+const briefText=x=>['explore','learn','correct','consolidate'].filter(k=>x[k]).map(k=>purposes[k]+' '+ratio(x[k])).join(' · ')
+// Lo que no separa condiciones pero cambió entre sus registros: sin decirlo, dos esfuerzos seguidos parecerían comparables.
+const contextOf=(x,attempts)=>{
+ const own=new Set(x.exposure.refs.map(refId)),xs=attempts.filter(a=>own.has(refId(a.ref)))
+ return Object.keys(names).filter(k=>!Object.hasOwn(x.axes,k)&&new Set(xs.map(a=>a.axes[k])).size>1)
+}
+// Lo común a todas las condiciones se dice una vez; cada título lleva solo lo que la distingue.
+export function progressReading(progress,attempts){
+ const dates=new Map(attempts.map(x=>[refId(x.ref),x.date]))
+ const xs=progress.conditions,keys=xs.length?Object.keys(xs[0].axes).sort((a,b)=>(b==='tempo')-(a==='tempo')):[],one=xs.length===1
+ const varies=one?keys:keys.filter(k=>xs.some(x=>x.axes[k]!==xs[0].axes[k])),fixed=one?[]:keys.filter(k=>!varies.includes(k))
+ const conditions=xs.map((x,i)=>{
+  const missing=one?[]:varies.filter(k=>x.axes[k]===null)
+  return {key:i,title:[...stated(x,varies,xs),missing.length?'sin indicar '+lacking(missing):''].filter(Boolean).join(' · ')||'Condición sin detallar',
+   brief:briefText(x),state:stateText(x.retention),last:dates.get(refId(x.exposure.refs.at(-1))),exposure:{value:days(x.exposure.days),refs:x.exposure.refs},changes:lacking(contextOf(x,attempts)),lines:lines(x,attempts,progress.family)}
+ }).sort((a,b)=>b.last.localeCompare(a.last))
+ const absent=xs.length?xs[0].unstated.filter(k=>one||fixed.includes(k)):[]
+ const loose=[['unattributed',progress.unattributed,'Datos sin asociar a una condición','El registro tiene varias condiciones o intenciones, y la valoración o el recuento general son de todo él.'],
+  ['conflicts',progress.conflicts,'Recuentos que no cuadran','El total y las series se contradicen, o hay más limpios que intentos. No se cuentan.']]
+  .filter(([,ys])=>ys.length).map(([key,ys,label,detail])=>({key,label,detail,value:String(ys.length),refs:ys.map(y=>y.ref)}))
+ return {common:xs.length?stated(xs[0],fixed).join(' · '):'',absent:absent.length?lacking(absent):'',conditions,loose}
+}
+// ¿Hay algo que leer? Basta un recuento, un resultado o una intención en algún registro.
+export const hasReading=attempts=>attempts.some(x=>x.counts||x.conflict||x.outcome!==null||x.purpose!==null)
