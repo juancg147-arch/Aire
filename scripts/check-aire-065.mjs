@@ -14,7 +14,7 @@ import {exerciseId} from '../app/identity.mjs'
 const set=(purpose,outcome,ok=3,more={})=>({purpose,bpm:'96',ok:String(ok),attempt:'3',...(outcome?{outcome}:{}),...more})
 const day=(purpose,rating,outcome='yes',more={},ok)=>({done:true,rating,sets:[set(purpose,outcome,ok)],...more})
 const b0={c:4,sub:'Corcheas',reg:'Do4–Sol5',articulation:'Ligado',attempt:'3'}
-const build=days=>{const c={id:'transicion',title:'Transición ficticia',b:b0,days:days.map((r,i)=>['2026-12-'+(15+2*i),r])};return {d:progressDiary([c]),b:planned(c)}}
+const build=days=>{const c={id:'transicion',title:'Transición ficticia',b:b0,days:days.map((r,i)=>['2026-12-'+(14+2*i),r])};return {d:progressDiary([c]),b:planned(c)}}
 const up=['+4 BPM','Probar 4 repeticiones en lugar de 3'],down=['−4 BPM','Reducir de 3 a 2 repeticiones'],none=[]
 // [caso, días, hoy, propuesta, cambios que lo explican]
 export const cases=[
@@ -27,6 +27,7 @@ export const cases=[
  ['Un día flojo y, después, uno bueno',[day('consolidate',2),day('consolidate',5)],down,none,'C'],
  ['Un día bueno y, después, uno flojo',[day('consolidate',5),day('consolidate',2)],down,down,''],
  ['Esfuerzo alto el primer día',[day('consolidate',4,'yes',{effort:'8'}),day('consolidate',4)],down.slice(1),down.slice(1),''],
+ ['Dos días consolidando y, después, explorar con esfuerzo alto',[day('consolidate',4),day('consolidate',4),day('explore',4,'yes',{effort:'8'})],down.slice(1),none,'A'],
  ['Registros antiguos, sin intención ni resultado',[0,1].map(()=>({done:true,bpm:'96',attempt:'3',ok:'3',rating:4})),up,up,'']]
 for(const [name,days,today,next,why] of cases){
  const {d,b}=build(days),rows=logs(d.sessions),before=JSON.stringify(d)
@@ -35,6 +36,11 @@ for(const [name,days,today,next,why] of cases){
  if(why){assert.deepEqual(compare(b,rows,[why]).options,next,name+' · basta '+why);assert.notDeepEqual(compare(b,rows,Object.keys(changes).filter(k=>k!==why)).options,next,name+' · hace falta '+why)}
  assert.equal(compare(b,rows).choose,next.length>1?'una':null,name);assert.equal(JSON.stringify(d),before,'solo lee')
 }
+// El esfuerzo alto explorando impide subir, anotado en el registro o en la serie y a cualquier tempo; si es anterior a los dos días favorables, ya no.
+{const good=[day('consolidate',4),day('consolidate',4)],hard=[day('explore',4,'yes',{effort:'7'}),{done:true,rating:4,sets:[set('explore','yes',3,{effort:'8'})]},{done:true,rating:4,sets:[set('explore','yes',3,{bpm:'116',effort:'8'})]}]
+ const next=days=>{const {d,b}=build(days);return compare(b,logs(d.sessions)).options}
+ for(const x of hard){assert.deepEqual(next([...good,x]),none);assert.deepEqual(next([good[0],x,good[1]]),none);assert.deepEqual(next([x,...good]),up)}
+ assert.deepEqual(next([...good,day('explore',4,'yes',{effort:'6'})]),up)}
 // Lo de «hoy» no es una función suelta: es lo que ofrece la Revisión semanal.
 for(const [name,days,today] of cases){
  const {d,b}=build(days.map(r=>({...r,actual:{play:300,rest:0},time:5}))),empty=v=>Array(10).fill(v)

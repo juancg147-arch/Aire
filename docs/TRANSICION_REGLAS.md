@@ -26,7 +26,7 @@ Mantener sigue siendo siempre una opción.
 | +1 s por nota | Dos días con el recorrido completo, notas «Bien» y valoración de 4 o 5 | Revisión semanal |
 | +2 s de descanso por nota | Valoración floja, esfuerzo alto o una nota por revisar | Revisión semanal |
 
-La fatiga y el esfuerzo alto ya impiden subir. **Eso no cambia**, tampoco cuando el esfuerzo alto fue explorando.
+La fatiga y el esfuerzo alto ya impiden subir. **Eso no cambia:** un esfuerzo alto explorando, desde el primero de los dos días favorables, también impide subir. Lo que deja de hacer es pedir por sí solo que bajes.
 
 ## Antes y después
 Diarios ficticios, 96 BPM y 3 repeticiones, o notas de 8 s con 8 s de descanso. `scripts/check-aire-065.mjs` comprueba que la columna «Hoy» es lo que ofrece la Revisión semanal; en notas largas, lo que calcula su regla.
@@ -42,6 +42,7 @@ Diarios ficticios, 96 BPM y 3 repeticiones, o notas de 8 s con 8 s de descanso. 
 | Un día flojo y, después, uno bueno | −4 BPM y −1 repetición | Mantener |
 | Un día bueno y, después, uno flojo | −4 BPM y −1 repetición | −4 BPM y −1 repetición |
 | Esfuerzo alto el primer día | −1 repetición | −1 repetición |
+| Dos días consolidando y, después, explorar con esfuerzo alto | −1 repetición | Mantener |
 | Registros antiguos, sin intención ni resultado | +4 BPM y +1 repetición | +4 BPM o +1 repetición |
 | Notas largas: dos días consolidando, conseguido | +1 s por nota | +1 s por nota |
 | Notas largas: dos días solo explorando | +1 s por nota | Mantener |
