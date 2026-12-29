@@ -32,7 +32,7 @@ function tempoSources(r,{worked,source},from){
 }
 const practiceOf=b=>b.practice||'instrument'
 // Un código futuro podría llamarse también «instrument»: lo que decide si se toca es `offInstrument`, no el texto.
-const samePractice=(a,b)=>practiceOf(a)===practiceOf(b)&&offInstrument(a)===offInstrument(b)
+export const samePractice=(a,b)=>practiceOf(a)===practiceOf(b)&&offInstrument(a)===offInstrument(b)
 // Qué parte de lo previsto consta. Describe, no valora: ni calidad ni consolidación, y `complete` sigue aparte.
 // Las sesiones cerradas antes de esta distinción no se reinterpretan.
 const content=({session:s,b,r})=>s.coverage===1?{version:1,...contentCounts(b,r)}:{version:null,state:'no-evaluado',unit:null,done:null,total:null,discarded:null,omitted:null}
