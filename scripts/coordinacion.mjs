@@ -9,6 +9,7 @@ import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {pathToFileURL} from 'node:url'
 
+export const unstarted=message=>/^The job was not started because .*(payments have failed|spending limit)/i.test(message||'')
 export const PANEL=17,REGISTER='Autorizaciones de Juan'
 export const START='<!-- panel:inicio -->',END='<!-- panel:fin -->'
 const HOUR=36e5,QUIET=24
@@ -135,8 +136,8 @@ export function model({issues,comments,pulls,owner,now}){
   // Cuenta también lo que bloquea a su issue.
   const names=labels(p),family=origin(p),v=verdict(talk(p.number),family),waits=[...new Set([...needs(p.body),...(task?.blockedBy||[])])].filter(n=>n!==p.number&&missing(n))
   const reasons=waits.map(n=>'#'+n+(missing(n)==='abierto'?'':' ('+missing(n)+')'));if(unclear(p.body))reasons.push('un requisito sin número');if(!reasons.length&&names.includes('bloqueado'))reasons.push('etiqueta «bloqueado»')
-  const runs=p.checks||[],bad=runs.filter(r=>/failure|timed_out|cancelled|action_required|startup_failure/.test(r.conclusion||'')),busy=runs.some(r=>r.status!=='completed')
-  const ci=bad.length?'fallan':busy?'en marcha':runs.some(r=>r.conclusion==='success')?'verde':'sin resultado'
+  const runs=p.checks||[],bad=runs.filter(r=>!r.unstarted&&/failure|timed_out|cancelled|action_required|startup_failure/.test(r.conclusion||'')),idle=runs.some(r=>r.unstarted),busy=runs.some(r=>r.status!=='completed')
+  const ci=bad.length?'fallan':busy?'en marcha':idle?'no arrancaron (cuota o pago de Actions)':runs.some(r=>r.conclusion==='success')?'verde':'sin resultado'
   const files=p.files||[],auto=automatic(talk(p.number),p.head.sha,v?.settled),current=v&&same(p.head.sha,v.sha),fix=[]
   if(p.mergeable===false)fix.push('conflicto con main')
   if(bad.length)fix.push('pruebas en rojo: '+bad.map(r=>r.name).join(', '))
@@ -244,6 +245,8 @@ async function main(){
   const number=queue.shift();let p=await gh('/pulls/'+number)
   for(let i=0;i<3&&p.mergeable===null;i++){await new Promise(r=>setTimeout(r,2000));p=await gh('/pulls/'+number)}
   const files=await all('/pulls/'+number+'/files'),checks=await gh('/commits/'+p.head.sha+'/check-runs?per_page=100')
+  // Un trabajo que GitHub no llegó a arrancar por cuota o pago no es un fallo del código: tampoco cuenta como verde.
+  for(const r of checks.check_runs)if(r.conclusion==='failure'&&r.output?.annotations_count)r.unstarted=(await gh('/check-runs/'+r.id+'/annotations')).some(a=>unstarted(a.message))
   pulls.push({...p,performed_via_github_app:issues.find(x=>x.number===number)?.performed_via_github_app,files:files.map(f=>f.filename),checks:checks.check_runs})
  }}))
  pulls.sort((a,b)=>b.number-a.number)
