@@ -21,14 +21,14 @@ const total=xs=>xs.reduce((a,b)=>a+b,0)
 export function routineContext(d,day=today(),now=today()){
  const start=weekDays(day)[0],w=d.weeklyPlans?.find(w=>w.start===start)
  const choices=weekOptions(d),advice=adviceFor(d,start,now,choices),recent=recentExercises(d,now)
- const goals=activeGoals(d),{done,planned}=weekEvidence(d,start,now)
+ const goals=activeGoals(d),{done,planned,agreed}=weekEvidence(d,start,now)
  const block=w?.block??25,pause=w?.pause??5
  const rows=choices.map((entries,c)=>{
   const personal=goals.filter(g=>g.focusCategory===c)
   const linked=personal.find(g=>g.focusExercise)
   const priority=!!w?.priorities?.[c]||personal.some(g=>g.focusMode==='focus')
   const target=w?w.targets[c]:personal.find(g=>positive(g.focusMinutes))?.focusMinutes??null
-  const remaining=target==null?null:Math.max(0,Math.floor(target-done[c]/60-planned[c]+1e-8))
+  const remaining=target==null?null:Math.max(0,Math.floor(target-done[c]/60-planned[c]-agreed[c]+1e-8))
   const options=entries.filter(e=>!(e.origins.size===1&&e.origins.has('history')&&!e.pref.favorite)).map(e=>{
    const info=advice.options[c].byId.get(e.id)
    const weekly=w?.exercises[c]===e.id

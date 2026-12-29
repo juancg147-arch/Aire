@@ -44,8 +44,17 @@ export function weekSettings(d,day,choices=weekOptions(d),copyPrevious=false){
   return label?.label||agenda.events(date).length?0:30
  }),times:dates.map(()=>''),targets:[20,30,0,15,30,15,25,15,0,0],exercises:advice.options.map(x=>x.best?.id||''),priorities:categories.map(()=>false),block:25,pause:5,cycle:''}
 }
+// Minutos que Juan quitó a propósito al preparar una sesión programada, por técnica. Lo que hizo de más o de menos no es parte del acuerdo.
+export function agreedCut(s){
+ const cut=zeros()
+ if(!s.oid||!s.prescription?.length||!s.adaptation)return cut
+ const by=xs=>xs.reduce((m,b)=>{if(!offInstrument(b))m[b.c]+=+b.min;return m},zeros())
+ const actual=zeros();s.items.forEach((b,j)=>{if(!offInstrument(b))actual[b.c]+=resultTimes(s.results[j]).total/60})
+ const before=by(s.prescription),after=by(s.adaptation)
+ return cut.map((_,c)=>Math.max(0,before[c]-Math.max(after[c],actual[c])))
+}
 export function weekEvidence(d,day,now=today(),agenda=createAgendaProjection(d)){
- const done=zeros(),planned=zeros()
+ const done=zeros(),planned=zeros(),agreed=zeros()
  const days=weekDays(day).map(date=>{
   const label=agenda.label(date),events=agenda.events(date)
   let used=0,actual=0,playing=0,off=0,rest=0,unknown=0,open=false,missing=0,existing=0,hasSession=false
@@ -64,6 +73,7 @@ export function weekEvidence(d,day,now=today(),agenda=createAgendaProjection(d))
      if(time.measured)done[b.c]+=time.total
      else if(r.done)missing++
     }
+    if(s.done)for(const [c,n] of agreedCut(s).entries())agreed[c]+=n
    }else if(x.state==='scheduled'){
     const n=total(x.p)
     used+=n;existing++
@@ -73,7 +83,7 @@ export function weekEvidence(d,day,now=today(),agenda=createAgendaProjection(d))
   }
   return {date,label,events,used,actual,playing,off,rest,unknown,missing,existing,hasSession,open,windows,locked:date<now?'Día pasado':label?.label==='Descanso'?'Descanso':open?'En curso':''}
  })
- return {days,done,planned}
+ return {days,done,planned,agreed}
 }
 const toMinute=t=>Number(t.slice(0,2))*60+Number(t.slice(3))
 export function minimumMinutes(b){
@@ -124,15 +134,16 @@ export function weekExercise(config,choices,c){
 export function proposeWeek(d,config,{now=today(),minute=now===today()?localMinute():0,choices=weekOptions(d),spacing=[]}={}){
  check(validWeek(config)&&validDay(now),'Revisa las fechas, minutos y pausas.')
  check(!config.cycle||d.cycles.some(c=>c.id===config.cycle),'El microciclo ya no está disponible.')
- const {days,done,planned}=weekEvidence(d,config.start,now)
+ const {days,done,planned,agreed}=weekEvidence(d,config.start,now)
  const advice=adviceFor(d,config.start,now,choices)
  const exercises=choices.map((_,c)=>weekExercise(config,choices,c))
  const goals=config.targets.map((target,c)=>{
-  const remaining=Math.max(0,Math.floor(target-planned[c]-done[c]/60+1e-8))
+  // Lo acortado a propósito no se vuelve a pedir esta semana. El objetivo guardado no cambia.
+  const remaining=Math.max(0,Math.floor(target-planned[c]-done[c]/60-agreed[c]+1e-8))
   const minimum=exercises[c]?minimumMinutes(exercises[c]):Infinity
   const priority=!!config.priorities?.[c]
   const prior=advice.rows[c],reason=advice.options[c].byId.get(config.exercises[c])||null
-  return {c,target,priority,prior,reason,actual:done[c],planned:planned[c],remaining,minimum,added:0,missing:!exercises[c]}
+  return {c,target,priority,prior,reason,actual:done[c],planned:planned[c],agreed:agreed[c],remaining,minimum,added:0,missing:!exercises[c]}
  })
  const slots=days.map((day,i)=>({...day,time:config.times[i],available:capacity(day,config,i,now,minute),chunks:zeros(),count:0,work:0,minutes:0,plan:null}))
  check(Array.isArray(spacing)&&spacing.every(c=>Number.isInteger(c)&&c>=0&&c<goals.length),'Revisa las técnicas seleccionadas.')
@@ -199,7 +210,7 @@ export function selectedWeek(proposal,dates){
  const slots=proposal.slots.filter(s=>s.plan&&dates.includes(s.date))
  const goals=proposal.goals.map(g=>{
   const added=sum(slots.map(s=>s.chunks[g.c]))
-  return {...g,added,left:Math.max(0,g.target-g.actual/60-g.planned-added)}
+  return {...g,added,left:Math.max(0,g.target-g.actual/60-g.planned-g.agreed-added)}
  })
  return {slots,goals,work:sum(slots.map(s=>s.work)),minutes:sum(slots.map(s=>s.minutes)),left:sum(goals.map(g=>g.left))}
 }
