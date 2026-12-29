@@ -31,7 +31,7 @@ async function main(){
   for(const [clave,headers] of [['otra-Clave-ficticia-99'],[''],[lock],[key,{Origin:'https://otro.example.com'}]]){const r=await enter(clave,headers);assert.equal(r.status,401);assert(!r.headers.get('set-cookie'))}
   const opened=await enter(key),cookie=opened.headers.get('set-cookie').split(';')[0];assert.equal(opened.status,303);assert.equal(opened.headers.get('location'),'/')
   // WebKit no guarda en http://localhost una sesión que exige conexión segura: ese motor usa el modo local.
-  const locked=engine==='chromium',me=locked?{Cookie:cookie}:{};if(!locked){await stop(server);server=start('--var','AIRE_LOCAL:1');await ready()}
+  const locked=engine==='chromium',me=locked?{Cookie:cookie}:{};if(!locked){await stop(server);server=start('--var','AIRE_LOCAL:1');await ready(server)}
   const version=await (await fetch(origin+'/prueba/version',{headers:me})).json();assert(version.commit&&version.text.includes(version.commit))
   // Los ejemplos no los genera el servidor: se cargan al desplegar o al reiniciar.
   const {previewFixture}=await import('../preview-fixture.mjs'),{today}=await import('../../app/model.js'),load=body=>fetch(origin+'/prueba/reiniciar',{method:'POST',headers:{...me,'x-aire':'1'},body})
