@@ -59,6 +59,7 @@ console.log('OK 2 Dejarla, pasarla a otro día o elegir un ejercicio; caducidad 
 {
  const d=diary(),home=(day=now)=>homeSuggestion(d,day,{now:day,minute:420});assert.deepEqual([home().kind,home().title],['missed','Sesión no realizada']);assert.doesNotMatch(home().detail,/\d+ min/)
  assert.equal(home(days[3]),null,'al día siguiente Inicio no insiste');assert.equal(adaptWeek(d,{now:days[3],minute:420}).missed.length,1,'pero se puede seguir eligiendo en Planificación')
+ for(const changes of [[],[{...d.agenda[0].changes[0],at:'sin fecha'}]]){const old=structuredClone(d);old.agenda[0].changes=changes;const x=restoreDiary(JSON.parse(JSON.stringify(old)));assert.equal(homeSuggestion(x,now,opts),null,'sin fecha del cambio, Inicio abre y no lo ofrece');assert.equal(adaptWeek(x,opts).missed.length,1)}
  assert.equal(homeSuggestion(diary('cancelled'),now,opts),null);assert.equal(homeSuggestion(diary('missed',{budgets:Array(7).fill(0)}),now,opts),null,'sin días libres no se ofrece nada')
 }
 {

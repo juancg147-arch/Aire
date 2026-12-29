@@ -29,7 +29,9 @@ export function homeSuggestion(d,day,{now=today(),minute,agenda}={}){
  const slots=view.plan?.slots.filter(s=>s.plan)||[]
  if(!slots.length){
   // Se ofrece el día en que se marca como no realizada. Después sigue en «Adaptar lo que queda de semana», sin insistir en Inicio.
-  const m=view.missed.find(m=>(m.days.length||m.items.length)&&localDay(Date.parse(m.before.changes.at(-1)?.at))===now)
+  // Una copia antigua puede no traer la fecha del cambio: entonces no se ofrece aquí.
+  const marked=m=>{const at=Date.parse(m.before.changes.at(-1)?.at);return Number.isFinite(at)&&localDay(at)===now}
+  const m=view.missed.find(m=>(m.days.length||m.items.length)&&marked(m))
   return m?{kind:'missed',title:'Sesión no realizada',detail:'«'+m.p.title+'»: puedes dejarla, pasarla a otro día o elegir un ejercicio.'}:overdue
  }
  const total=slots.reduce((n,s)=>n+s.minutes,0)
