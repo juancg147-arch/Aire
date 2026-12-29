@@ -7,8 +7,8 @@ Desarrolla las decisiones P2.1 a P2.8, P3.1 a P3.8 y P4.1 a P4.10 ([decisiones](
 ## En resumen
 - **Casi todo existe ya.** Aire reparte varias técnicas por día, guarda el plan original y lo acordado, compara con lo estudiado y simula antes de aplicar.
 - **Lo que falla es el significado del tiempo que falta.** Si Juan acorta una sesión a propósito, Aire le propone después «Completar la semana» con esos mismos minutos. Contradice P2.4.
-- **«Adaptar la sesión de hoy» también falla.** Con 40 minutos disponibles prepara una sesión de 50, puede cortar una serie y aplica reducciones fijas según la fatiga.
-- **Primera entrega propuesta (T30-06):** sustituir ese cálculo por una vista previa con alternativas, en el mismo sitio y sin guardar nada nuevo. El cálculo está probado aparte, en [#114](https://github.com/juancg147-arch/Aire/issues/114).
+- **«Adaptar la sesión de hoy» también fallaba.** Con 40 minutos disponibles preparaba una sesión de 50, podía cortar una serie y aplicaba reducciones fijas según la fatiga. **Corregido en AIRE-057.**
+- **Primera entrega (T30-06), autorizada por Juan el 29/12/2026:** una vista previa con alternativas sustituye ese cálculo, en el mismo sitio y sin guardar nada nuevo.
 
 ## 1. Qué existe y qué problema resuelve
 
@@ -16,7 +16,7 @@ Desarrolla las decisiones P2.1 a P2.8, P3.1 a P3.8 y P4.1 a P4.10 ([decisiones](
 | --- | --- | --- | --- |
 | `week.mjs` `proposeWeek` | Repartir los objetivos de la semana en los días libres, con series enteras y pausas | Sí, es la base | Tener en cuenta lo que Juan acordó no hacer |
 | `week-adapt`, `home-adapt` | Qué hacer si queda semana y algo no se hizo; aplazar una sesión con aviso de fatiga | El aplazamiento | Trata lo que falta como minutos por recuperar (§2) |
-| `practice.mjs` `adapt` | Preparar hoy una sesión más corta, en Estudio | El sitio y el guardado | Contar pausas, respetar series, explicar qué se pierde |
+| `session-adjust.mjs` | Ajustar hoy la sesión, en Estudio, viendo antes el efecto. Sustituye a `practice.mjs` `adapt` (AIRE-057) | Sí | Variar tempo, repeticiones y descansos |
 | `blocks.mjs` `resize` | Cambiar la duración de un plan en Planificación | Sí | Avisar si una serie ya no cabe |
 | `week-balance` | Proponer más prioridad o un tope, según la semana anterior | Sí | «Quedó por debajo del objetivo» es otra lectura de déficit |
 | `week-spacing` | Separar en días una técnica elegida | Sí | — |
@@ -38,10 +38,10 @@ Reproducido con datos ficticios. `check-aire-050` lo fija para que nadie lo camb
 | Sesión de 40 min acortada a 20 y hecha entera | Hasta AIRE-058, «Menos tiempo» y «Completar la semana» con 20 min. Ahora, ninguna propuesta; al abrir la semana, el reparto aún llega hasta el objetivo | P2.4, en parte |
 | La misma sesión, no realizada | «Completar la semana» con 40 min | P2.4 |
 | La misma sesión, cancelada | Sin propuesta, pero al abrir la semana el reparto vuelve a pedir 40 min | P2.4 |
-| 60 min previstos y 40 disponibles | 40 de estudio y 10 de pausas: ocupa 50 | P2.4 |
-| Una serie que necesita 10 min | Se queda en 7, sin aviso. Con «Cambiar duración» puede quedar en 5 | P2.7 |
-| Fatiga inicial de 4 o más, o ensayo cerca | Sugiere reducir al 65 %, quitar Registro y cambiar las notas largas por otro recorrido | P2.6, P3.5 |
-| Fatiga inicial de 7 o más | Sugiere 15 minutos de recuperación | P2.6 |
+| 60 min previstos y 40 disponibles (hasta AIRE-057) | 40 de estudio y 10 de pausas: ocupa 50 | P2.4 |
+| Una serie que necesita 10 min | Se quedaba en 7, sin aviso (hasta AIRE-057). Con «Cambiar duración» puede quedar en 5 | P2.7 |
+| Fatiga inicial de 4 o más, o ensayo cerca (hasta AIRE-057) | Sugería reducir al 65 %, quitar Registro y cambiar las notas largas por otro recorrido | P2.6, P3.5 |
+| Fatiga inicial de 7 o más (hasta AIRE-057) | Sugería 15 minutos de recuperación | P2.6 |
 
 **De dónde sale la deuda.** `observations`, en `week-adapt.mjs`, suma lo previsto en sesiones no realizadas y la diferencia entre `prescription` y lo medido. Resta la práctica posterior y lo que ya está en la agenda, y propone el resto en los días libres. Desde AIRE-058 parte de `adaptation` cuando existe, así que un acuerdo ya no cuenta como falta.
 
@@ -188,8 +188,8 @@ Se conservan el aplazamiento por fatiga, los objetivos guardados y poder añadir
 
 | N.º | Entrega | Depende de | Necesita de Juan |
 | --- | --- | --- | --- |
-| **6A** | Vista previa en «Adaptar la sesión de hoy»: tiempo disponible y edición, sin umbrales fijos | #112 integrado; aspecto con la sesión de diseño | **Aprobar el alcance** |
-| 6B | Paso 1 de la transición: los acuerdos no son deuda | 6A | Aprobar |
+| **6A** | Vista previa en «Adaptar la sesión de hoy»: tiempo disponible y minutos por ejercicio, sin umbrales fijos ni orientación de esfuerzo | — | Autorizada el 29/12 · AIRE-057 |
+| 6B | Paso 1 de la transición: los acuerdos no son deuda | — | Autorizada el 29/12 · AIRE-058 |
 | 6C | Descanso prolongado y tiempo que queda, dentro de Estudio | 6A, diseño | Aprobar |
 | 6D | Pasos 2 a 4 de la transición | 6B | Aprobar cada uno |
 | 6E | Previsto, acordado y realizado en la comparación semanal | 6B | — |
@@ -197,7 +197,7 @@ Se conservan el aplazamiento por fatiga, los objetivos guardados y poder añadir
 | 10A | Resumen de ciclo con varias capacidades, solo lectura | Evaluación individual, entrega 5 | Alcance de T30-10 |
 | 10B | Datos nuevos del ciclo y de las decisiones | 10A y [#62](https://github.com/juancg147-arch/Aire/issues/62) | Cambio de datos |
 
-**Archivos de 6A:** `app/session-adjust.mjs` (nuevo, desde el prototipo) y el bloque `Adapt` de `practice.tsx`. `adapt` y `recommend` se conservan hasta retirar su último uso.
+**Archivos de 6A:** `app/session-adjust.mjs` (nuevo, desde el prototipo) y el bloque `Adapt` de `practice.tsx`. `adapt` y `recommend` ya no se usan en la aplicación; quedan solo para las pruebas anteriores.
 
 **Vuelta atrás de 6A:** revertir el PR. No hay datos nuevos: las sesiones ya empezadas usan `adaptation`, que Aire guarda hoy.
 
@@ -224,8 +224,8 @@ Se conservan el aplazamiento por fatiga, los objetivos guardados y poder añadir
 | T30-10 · dos semanas de descanso | Sin retroceso deducido ni trabajo doble al volver | Por escribir |
 
 ## 14. Decisiones para Juan
-1. **6A.** ¿Se cambia el cálculo de «Adaptar la sesión de hoy» por la vista previa? Incluye retirar de ahí los umbrales de 4 y 7, el 65 % y los 15 minutos.
-2. **6B.** ¿Lo que acortas a propósito deja de proponerse después?
+1. **6A. Autorizada el 29/12/2026.** Cambiar el cálculo de «Adaptar la sesión de hoy» por la vista previa, y retirar de ahí los umbrales de 4 y 7, el 65 % y los 15 minutos.
+2. **6B. Autorizada el 29/12/2026.** Lo que acortas a propósito deja de proponerse después.
 3. **Orientación de §6.** ¿Es correcta la tabla de dificultad y esfuerzo?
 4. **Al faltar tiempo,** ¿basta con ofrecer las dos alternativas, o quieres que una aparezca primero?
 

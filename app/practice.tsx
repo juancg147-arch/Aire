@@ -9,25 +9,40 @@ import {noteResults,hasNoteResults,noteRoute} from './notes.mjs'
 import {exerciseIdentity} from './presentation.mjs'
 import {useState,useEffect,useRef} from 'react'
 import {key,notes} from './engine.mjs'
-import {total,rows,sectionName} from './blocks.mjs'
+import {preview,alternatives,keyOf} from './session-adjust.mjs'
 import {today,start,timeline,categories} from './model'
-import {minutes,adapt,recommend,interval,totals,modeNames,logs,exKey} from './practice.mjs'
+import {interval,totals,logs,exKey} from './practice.mjs'
 const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+const minText=x=>x.total+' min'+(x.pauses?': '+x.work+' de estudio y '+x.pauses+' de pausas':' de estudio')
 export function Adapt({p,begin}){
- const [fat,F]=useState(''),[time,T]=useState(minutes(p)),[extra,E]=useState(false),[choice,C]=useState(null)
- const suggestion=recommend(fat,time,minutes(p),extra),mode=choice??suggestion
- const draft=adapt(p,mode,time)
- return <details className="prep"><summary>Adaptar la sesión de hoy</summary>
- <p>La plantilla queda intacta. Esta variante cuenta como una sesión al cerrarla.</p>
- <div className="grid"><label>Fatiga inicial /10<input type="number" inputMode="numeric" min="0" max="10" value={fat} onChange={e=>{if(+e.target.value>=0&&+e.target.value<=10){F(e.target.value);C(null)}}}/></label>
- <label>Tiempo de estudio disponible<input type="number" inputMode="numeric" min="1" max="1440" value={time} onChange={e=>{let n=e.target.value;if(n===""||Number.isInteger(+n)&&+n>=1&&+n<=1440){T(n===""?"":+n);C(null)}}}/></label></div>
- <label className="check"><input type="checkbox" checked={extra} onChange={e=>{E(e.target.checked);C(null)}}/>Ensayo o actuación exigente cerca</label>
- <p className="hint">Sugerencia · {modeNames[suggestion]}. {suggestion===3?'Prioriza descansar. Si hay dolor o pérdida de control, no toques.':suggestion===2?'Menos repeticiones, zona media y más pausas.':suggestion===1?'Se conserva el orden y se acortan los bloques.':'Mantén tu plan si te encuentras cómodo.'}</p>
- <label>Tu elección<select value={mode} onChange={e=>C(+e.target.value)}>{modeNames.map((x,i)=><option key={i} value={i}>{x}</option>)}</select></label>
- <b>{minutes(draft)} min de estudio {draft.groups?'· '+(total(draft)-minutes(draft))+' descanso · '+total(draft)+' total':''}</b>
- {draft.groups?.map((g,i)=><div className="adaptGroup" key={i}><small>{sectionName(draft,i)}</small><p>{rows(draft,i).map(b=>b.method+' · '+b.name+' ('+b.min+' min)').join(' / ')}</p>{i<draft.groups.length-1&&<p className="note">Descanso · {g.pause} min</p>}</div>)}
- {!!draft.items.length&&!draft.groups&&<p>{draft.items.map(b=>b.method+' · '+b.name+' ('+b.min+' min)').join(' / ')}</p>}
- <button className="wide dark" disabled={!draft.items.length||!+time} onClick={()=>begin({...start(draft),before:fat,timer:{at:0,pos:0,left:timeline(minutes(draft))[0]*60}})}>Preparar sesión sin arrancar el reloj</button>
+ const basis=JSON.stringify(p),empty={basis,choice:'mantener',edits:{}}
+ const [fat,F]=useState(''),[time,T]=useState(''),[saved,S]=useState(empty)
+ if(!p.items?.length||!p.groups?.length)return null
+ // Un ajuste preparado sobre otra versión de la sesión deja de valer.
+ const {choice,edits}=saved.basis===basis?saved:empty,available=time===''?null:+time
+ const {options,notes}=available?alternatives(p,available):{options:[],notes:[]}
+ const edit=(key,x)=>{const next={...edits,[key]:{...edits[key],...x}};S({basis,choice:'propio',edits:next})}
+ // Que no haya otra alternativa no significa que quepa: lo dice el tiempo.
+ const whole=available?preview(p,{},available):null,fits=whole?.free>=0
+ let v=null,error='';try{v=preview(p,edits,available)}catch(e){error=e.message}
+ return <details className="prep"><summary style={{minHeight:44}}>Adaptar la sesión de hoy</summary>
+ <p>Solo cambia hoy. Tu plan se conserva entero.</p>
+ <div className="grid"><label>Minutos, con pausas<input type="number" inputMode="numeric" min="1" max="1440" placeholder="Minutos" value={time} onChange={e=>{const n=e.target.value;if(n!==''&&!(Number.isInteger(+n)&&+n>=1&&+n<=1440))return;T(n===''?'':+n);if(choice!=='propio')S(empty)}}/></label>
+ <label>Fatiga inicial /10<input type="number" inputMode="numeric" min="0" max="10" value={fat} onChange={e=>{if(+e.target.value>=0&&+e.target.value<=10)F(e.target.value)}}/></label></div>
+ <p className="note">La fatiga se guarda con la sesión y no recorta nada: decides tú. Si hay dolor o pérdida de control, no toques.</p>
+ {fits&&<p role="status">Cabe entera{whole.free?'. Quedan '+whole.free+' min libres':''}.</p>}
+ {options.length>1&&<fieldset><legend>Opciones para {available} min</legend>{options.map(o=>{const x=preview(p,o.edits,available);return <label className="check" key={o.id}><input type="radio" name="fit057" checked={choice===o.id} onChange={()=>S({basis,choice:o.id,edits:o.edits})}/><span><b>{o.title}</b><small className="sub">{minText(x.after)}{x.free<0?' · sobran '+-x.free:x.free?' · '+x.free+' libres':''}</small></span></label>})}</fieldset>}
+ {notes.map(x=><p className="note" key={x}>{x}</p>)}
+ <details><summary style={{minHeight:44}}>Cambiar ejercicio a ejercicio</summary>{p.items.map((b,i)=>{const key=keyOf(b,i),x=edits[key]||{},cut=v?.items[i].cut;return <div className="adaptGroup" key={key}><b>{b.name}</b><small className="sub">{b.method} · previsto {b.min} min</small>
+ <div className="grid"><label>Minutos hoy<input type="number" inputMode="numeric" min="1" max="120" aria-label={'Minutos hoy · '+b.name} disabled={!!x.omit} value={x.omit?'':x.min??b.min} onChange={e=>edit(key,{min:e.target.value===''?'':+e.target.value})}/></label>
+ <label className="check"><input type="checkbox" aria-label={'Hoy no · '+b.name} checked={!!x.omit} onChange={e=>edit(key,{omit:e.target.checked})}/>Hoy no</label></div>
+ {cut&&<p className="hint">La serie completa necesita {cut} min. Con {v.items[i].to} quedará cortada.</p>}</div>})}</details>
+ <div role="status">{error?<p>{error}</p>:!v.draft?<p>No queda ningún ejercicio: equivale a no hacer la sesión.</p>:<><p><b>{minText(v.after)}</b>{v.changed&&' · antes '+v.before.total+' min'}</p>
+ {v.free<0&&<p className="hint">Ocupa {-v.free} min más de los que tienes.</p>}
+ {v.items.filter(x=>x.cut).map(x=><p className="note" key={x.key}>Serie cortada: {x.name}, {x.to} de {x.cut} min.</p>)}
+ {v.items.some(x=>!x.to)&&<p className="note">Hoy no: {v.items.filter(x=>!x.to).map(x=>x.name).join(', ')}.</p>}
+ {!!v.lost.length&&<p className="note">Tampoco se trabaja como secundaria: {v.lost.join(', ')}.</p>}</>}</div>
+ <button className="wide dark" disabled={!v?.draft} onClick={()=>begin({...start(v.draft),before:fat,timer:{at:0,pos:0,left:timeline(v.after.work)[0]*60}})}>Preparar sesión sin arrancar el reloj</button>
  </details>
 }
 function HistoryChart({same,show}){
