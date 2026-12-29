@@ -9,8 +9,8 @@ export const docs=x=>x.startsWith('docs/')||/^(\.github\/([^/]+\/)?)?[^/]+\.(md|
 export const changedFiles=(base,cwd='.')=>execFileSync('git',['diff','--no-renames','--name-only','-z',base+'...HEAD'],{cwd,encoding:'utf8',maxBuffer:1e8}).split('\0').filter(Boolean)
 // Un cambio en dependencias, compilación o en esta herramienta obliga a comprobarlo todo.
 const global=x=>/^(package(-lock)?\.json|tsconfig\.json|eslint\.config\.mjs|vite\.config\.ts|next\.config\.ts|\.npmrc|\.openai\/|\.github\/|scripts\/ci\/|scripts\/vite\/|vendor\/)/.test(x)
-// Guardado, copias, sincronización, identidad y consultas de ChatGPT: un fallo aquí puede costar datos. También se comprueba todo.
-export const critical=x=>/^(drizzle|db|worker|app\/(entities|api|mcp))\/|^app\/(persistence|recovery|replica|reconcile|chatgpt-auth)\.|^drizzle\.config\./.test(x)
+// Identificadores, guardado, copias, sincronización, acceso y consultas de ChatGPT: un fallo aquí puede costar datos. También se comprueba todo.
+export const critical=x=>/^(drizzle|db|worker|app\/(entities|api|mcp))\/|^app\/(identity|model|persistence|recovery|replica|reconcile|chatgpt-auth)\.|^drizzle\.config\./.test(x)
 const lists=/\breaddir(Sync)?\(/,cache=new Map()
 // Archivos y carpetas que nombra uno: importaciones y rutas que lee. Una carpeta acaba en «/».
 function needs(file){
