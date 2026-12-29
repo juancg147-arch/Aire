@@ -3,7 +3,7 @@
 AIRE-065 · Issue [#160](https://github.com/juancg147-arch/Aire/issues/160). **Propuesta: la aplicación no cambia.** Desarrolla el encargo de [DECISIONES_PEDAGOGICAS.md](DECISIONES_PEDAGOGICAS.md) §5 y de [#21](https://github.com/juancg147-arch/Aire/issues/21).
 
 ## En resumen
-Aire todavía sugiere subir o bajar con reglas anteriores a las decisiones de Juan. Nunca aplican nada solas, pero a veces contradicen lo que él anota. Se proponen cuatro correcciones que **no necesitan datos nuevos** y se pueden aprobar por separado:
+Aire todavía sugiere subir o bajar con reglas anteriores a las decisiones de Juan. Nunca aplican nada solas, pero a veces contradicen lo que él anota. Se proponen cinco correcciones que **no necesitan datos nuevos** y se pueden aprobar por separado:
 
 | | Cambio | Qué evita | Se apoya en |
 | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ Aire todavía sugiere subir o bajar con reglas anteriores a las decisiones de Ju
 | **B** | «A medias» o «No conseguido» impide proponer una subida | Subir cuando Juan ha dicho que no salió, solo por la valoración general | P1.2; «objetivo cumplido» es su respuesta |
 | **C** | Una valoración floja solo pide bajar si es del último día | Bajar cuando ya se ha recuperado | P2.2 |
 | **D** | Si caben dos subidas, se ofrece elegir una | Subir tempo y repeticiones a la vez | Variar un solo eje ([PROGRESION_TECNICA.md](PROGRESION_TECNICA.md) §7) |
+| **E** | Una comprobación habla del tempo que se comprobó | Leer «No se mantiene» a 96 porque otro día se exploró 116 | P1.5 y «Solo si compruebo» |
 
 Mantener sigue siendo siempre una opción.
 
@@ -45,6 +46,25 @@ Diarios ficticios, 96 BPM y 3 repeticiones. `scripts/check-aire-065.mjs` comprue
 
 Los registros antiguos se siguen leyendo igual: lo que no consta no se interpreta.
 
+### Comprobaciones (cambio E)
+Lo que Estudio y Evolución dicen hoy, ya con «Solo si compruebo» ([#157](https://github.com/juancg147-arch/Aire/pull/157)):
+
+| Caso | Hoy | Con E |
+| --- | --- | --- |
+| Consolidar 96, comprobar 96 y sale | Se mantiene | Se mantiene |
+| Consolidar 96, comprobar 96 y no sale | No se mantiene todavía | No se mantiene todavía |
+| Consolidar 96 y explorar 116; comprobar 96 y sale | No se mantiene todavía | Se mantiene |
+| Consolidar 96, comprobar 90 y sale | No se mantiene todavía | Por comprobar |
+| Consolidar 96, comprobar 104 y no sale | No se mantiene todavía | Por comprobar |
+| Consolidar 96, comprobar 104 y sale | Se mantiene | Se mantiene |
+| Consolidar 96, comprobar 96 con 3/3 y sin anotar resultado | Por comprobar | Se mantiene |
+| Consolidar 96, comprobar 96 con 1/3 y sin anotar resultado | Por comprobar | Por comprobar |
+| Solo explorar 116, comprobar 116 y sale | Se mantiene | Se mantiene |
+
+La respuesta «al volver» manda siempre. Con E, Estudio y el estado semanal (entrega 5, [#147](https://github.com/juancg147-arch/Aire/pull/147)) dejan de contradecirse en los casos de 90 BPM, 104 BPM sin conseguir, 3/3 sin resultado y 96 tras explorar 116.
+
+Quedan dos diferencias: con 1/3 sin resultado, la semana muestra que se comprobó y Estudio sigue preguntando si se mantiene; con 104 conseguido, Estudio da por respondido el 96 y la semana lo deja por comprobar.
+
 ## Límites
 - **Un registro que mezcla consolidar y explorar** no sirve para subir ni bajar, porque la valoración general no dice de cuál habla. A distinto tempo ya es así hoy. Quien explore siempre dentro del mismo registro verá menos propuestas.
 - **La simulación no cubre los segundos por nota ni de descanso.** A, B y C se les aplicarían igual, con pruebas propias antes de activarlos.
@@ -54,8 +74,8 @@ Los registros antiguos se siguen leyendo igual: lo que no consta no se interpret
 
 ## Si se aprueba
 1. Un PR por cambio aprobado, o uno solo si se aprueban juntos, con esta misma tabla como prueba.
-2. Zonas: `app/engine.mjs`, `app/technical-review.mjs`, `app/week-quality.mjs`, `app/series-axis.mjs` y, para D, `app/WeeklyTechnique.tsx` y `app/WeekPlanner.tsx`. Se acuerda antes con Planificación.
+2. Zonas: `app/engine.mjs`, `app/technical-review.mjs`, `app/week-quality.mjs`, `app/series-axis.mjs` para D, `app/WeeklyTechnique.tsx` y `app/WeekPlanner.tsx`, y para E, `app/learning.mjs`. Se acuerda antes con Planificación.
 3. No se toca el diario. Volver atrás es revertir el PR.
 
 ## Decisión de Juan
-¿Se aplican A, B, C y D? **Recomendación: las cuatro.** Solo hacen que las propuestas respeten lo que ya anota.
+¿Se aplican A, B, C, D y E? **Recomendación: las cinco.** Solo hacen que las propuestas respeten lo que ya anota.

@@ -2,6 +2,7 @@
 // Usa las reglas reales de la aplicación: solo cambia qué registros se les entregan, para poder comparar.
 import {tempoAdvice} from '../../app/engine.mjs'
 import {technicalReview} from '../../app/technical-review.mjs'
+import {tempos,compareLater} from '../../app/learning.mjs'
 
 // A · Un registro con series de exploración no sirve para subir ni para bajar.
 const explored=r=>(r.sets||[]).some(x=>x.purpose==='explore')
@@ -23,4 +24,19 @@ export function compare(b,rows,on=Object.keys(changes),fatigue=false){
  // D · Con dos subidas posibles, Juan elige una; hoy se ofrecen como dos ajustes independientes.
  const options=[tempo?(tempo>0?'+':'−')+Math.abs(tempo)+' BPM':null,title].filter(Boolean)
  return {options,choose:has('D')&&options.length>1?'una':null}
+}
+
+// E · Una comprobación habla del tempo que se comprobó. `first` y `later` son los registros que cita `followUps`; responde «held», «lost» o «due».
+// La referencia es lo conseguido sin explorar, si lo hay. Conseguir un tempo mayor también vale, como hoy; uno menor, o fallar uno mayor, la deja pendiente.
+export function compareCheck(first,later){
+ const today=()=>({held:'held',lost:'lost'}[compareLater(first,later)]||'due')
+ const all=first.r.sets||[],firmer=all.filter(x=>x.purpose!=='explore'),own=(later.r.sets||[]).filter(x=>x.purpose==='check')
+ if(later.r.returned||!own.length||later.session.partial||!later.r.done)return today()
+ const good=tempos(firmer.length?{...first.r,sets:firmer}:first.r).good
+ if(!good||own.some(x=>!+x.bpm))return today()
+ // Sin resultado anotado, solo un recuento completo y limpio responde: no se fija ningún porcentaje.
+ const said=x=>x.outcome==='yes'?'held':x.outcome?'lost':+x.attempt>0&&+x.ok===+x.attempt?'held':null
+ const at=own.filter(x=>+x.bpm===good).map(said).filter(Boolean)
+ if(at.includes('held')||own.some(x=>+x.bpm>good&&said(x)==='held'))return 'held'
+ return at.length?'lost':'due'
 }

@@ -2,8 +2,10 @@
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {progressDiary,planned} from './aire-037-fixture.mjs'
-import {compare,changes} from './entrenador/transicion.mjs'
+import {compare,compareCheck,changes} from './entrenador/transicion.mjs'
 import {logs} from '../app/practice.mjs'
+import {followUps} from '../app/learning.mjs'
+import {rowRef} from '../app/evolution.mjs'
 import {reviewWeek} from '../app/week-review.mjs'
 import {weekOptions} from '../app/week.mjs'
 import {validWeek} from '../app/week-config.mjs'
@@ -41,8 +43,28 @@ for(const [name,days,today] of cases){
  const r=reviewWeek(d,w,{now:'2026-12-22',choices:weekOptions(d)}),t=r.tempi[4],q=r.technical[4],n=t?t.to-t.from:0
  assert.deepEqual([n?(n>0?'+':'−')+Math.abs(n)+' BPM':null,q?.fields?q.title:null].filter(Boolean),today,'Revisión semanal · '+name)
 }
+// E · Lo que responde una comprobación, hoy (`followUps`) y con el cambio.
+const at=(purpose,bpm,outcome,ok)=>({purpose,bpm:String(bpm),...(outcome?{outcome}:{}),...(ok==null?{}:{ok:String(ok),attempt:'3'})}),base=at('consolidate',96,'yes',3)
+export const checks=[
+ ['Consolidar 96, comprobar 96 y sale',[base],[at('check',96,'yes',3)],'held','held'],
+ ['Consolidar 96, comprobar 96 y no sale',[base],[at('check',96,'no',0)],'lost','lost'],
+ ['Consolidar 96 y explorar 116; comprobar 96 y sale',[base,at('explore',116,'yes',1)],[at('check',96,'yes',3)],'lost','held'],
+ ['Consolidar 96, comprobar 90 y sale',[base],[at('check',90,'yes',3)],'lost','due'],
+ ['Consolidar 96, comprobar 104 y no sale',[base],[at('check',104,'no',0)],'lost','due'],
+ ['Consolidar 96, comprobar 104 y sale',[base],[at('check',104,'yes',3)],'held','held'],
+ ['Consolidar 96, comprobar 96 con 3/3 y sin anotar resultado',[base],[at('check',96,null,3)],'due','held'],
+ ['Consolidar 96, comprobar 96 con 1/3 y sin anotar resultado',[base],[at('check',96,null,1)],'due','due'],
+ ['Solo explorar 116, comprobar 116 y sale',[at('explore',116,'yes',1)],[at('check',116,'yes',3)],'held','held']]
+const pair=(first,later)=>{const c={id:'volver',title:'Volver ficticio',b:b0,days:[['2026-12-15',{done:true,sets:first,recheck:'2026-12-22'}],['2026-12-22',{done:true,...later}]]},d=progressDiary([c]);return {d,rows:d.sessions.map(s=>rowRef(d,s,0)),today:followUps(d,'2026-12-27',exerciseId(planned(c)))[0].status}}
+for(const [name,first,sets,today,next] of checks){
+ const x=pair(first,{sets});assert.equal(x.today,today,name+' · hoy');assert.equal(compareCheck(...x.rows),next,name+' · propuesta')
+ // La respuesta de Juan manda siempre, igual que hoy.
+ for(const [returned,expected] of [['held','held'],['hard','lost']]){const y=pair(first,{sets,returned});assert.equal(y.today,expected);assert.equal(compareCheck(...y.rows),expected,name+' · al volver')}
+}
 // La aplicación no usa la simulación, y la tabla del documento es la de esta prueba.
 for(const f of readdirSync(new URL('../app/',import.meta.url)).filter(f=>/\.(mjs|tsx?|js)$/.test(f)))assert(!readFileSync(new URL('../app/'+f,import.meta.url),'utf8').includes('entrenador/transicion'),f)
 const doc=readFileSync(new URL('../docs/TRANSICION_REGLAS.md',import.meta.url),'utf8'),short=xs=>xs.length?xs.map(x=>x.startsWith('Probar')?'+1 repetición':x.startsWith('Reducir')?'−1 repetición':x).join(' y '):'Mantener'
 for(const [name,,today,next] of cases)assert(doc.includes('| '+name+' | '+short(today)+' | '+(next.length>1&&next===up?short(next).replace(' y ',' o '):short(next))+' |'),'Falta en el documento: '+name)
-console.log('OK '+cases.length+' casos: qué proponen hoy las reglas antiguas y qué propondrían; la aplicación no cambia.')
+const said={held:'Se mantiene',lost:'No se mantiene todavía',due:'Por comprobar'}
+for(const [name,,,today,next] of checks)assert(doc.includes('| '+name+' | '+said[today]+' | '+said[next]+' |'),'Falta en el documento: '+name)
+console.log('OK '+(cases.length+checks.length)+' casos: qué proponen hoy las reglas antiguas y qué propondrían; la aplicación no cambia.')
