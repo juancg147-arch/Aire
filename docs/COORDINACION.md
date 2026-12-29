@@ -25,7 +25,18 @@ No hace falta copiar mensajes ni avisar a nadie.
    - Un hallazgo equivocado se contesta en su hilo; no se cambia el código para callarlo.
    - Lo que se descubra fuera del alcance va a otro issue, no a otra ronda.
 3. Relevo en el issue de la tarea: SHA subido, qué funciona, qué falta y el siguiente paso exacto.
-4. Actualizar el panel y elegir otro trabajo.
+4. Actualizar el panel y seguir con otro trabajo, según la regla siguiente.
+
+### Continuar sin pedir confirmación
+Encargo de Juan del 29/12/2026 ([registro](https://github.com/juancg147-arch/Aire/issues/120)). Entregada una tarea, la sesión toma la siguiente en el mismo turno. No pregunta «¿sigo?» ni espera un visto bueno.
+
+1. Primero lo propio: objeciones, hallazgos, conflictos y pruebas en rojo de sus PR.
+2. Después, en el orden de «Al empezar», una tarea **de su responsabilidad**: su área (entrenador, biblioteca, diseño y uso, planificación, coordinación) o una revisión de otra familia. Una tarea de otra área se toma solo si lleva 24 horas sin movimiento o su responsable la suelta.
+3. Solo trabajo **autorizado**: etiqueta `disponible`, sin decisión pendiente y con el alcance que dice su ficha, o lo que siempre se puede hacer sin preguntar. Autorizar una tarea no autoriza la siguiente fase.
+4. Sin duplicar: tomarla con `--tomar` antes de editar y comprobar que ningún PR abierto toca lo mismo.
+5. Sin gastar de más: una sola subida con los cambios juntos; no repetir pruebas ni revisiones ya válidas; no crear tareas ni documentos para mantenerse ocupada.
+
+Se para cuando no queda nada que cumpla lo anterior, o la cuota se agota. Entonces deja el relevo y el panel al día, y termina sin preguntar. Siguen reservados a Juan: fusionar, publicar, gastar, datos personales, migraciones y decisiones de producto o pedagógicas. Lo que necesite de él va a `decisión de Juan` y la sesión sigue con otra cosa.
 
 ### Al encontrar un bloqueo
 - **Dudas menores** (nombres, orden de pasos, detalles reversibles): decidir, anotarlo en el PR y seguir.
