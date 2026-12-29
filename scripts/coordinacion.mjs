@@ -120,10 +120,10 @@ export function requests(comments){
  }
  return open
 }
-// En un repositorio público cualquiera puede escribir: solo cuentan la cuenta de Juan (con la que trabajan los agentes) y los robots instalados.
-// De los robots, solo las aplicaciones autorizadas: en un repositorio público puede comentar cualquiera.
+// En un repositorio público cualquiera puede escribir: solo cuentan la cuenta de Juan (con la que trabajan los agentes)
+// y las aplicaciones autorizadas.
 const BOTS=['github-actions[bot]','chatgpt-codex-connector[bot]','claude[bot]','dependabot[bot]']
-export const trusted=(x,owner)=>x.user?.login===owner||x.user?.type==='Bot'&&BOTS.includes(x.user.login)&&BOTS.includes(x.user.login)
+export const trusted=(x,owner)=>x.user?.login===owner||x.user?.type==='Bot'&&BOTS.includes(x.user.login)
 export function model({issues:allIssues,comments:allComments,pulls:allPulls,owner,now}){
  const [issues,comments,pulls]=[allIssues,allComments,allPulls].map(list=>list.filter(x=>trusted(x,owner)))
  const byIssue=Map.groupBy([...comments].sort((a,b)=>a.created_at.localeCompare(b.created_at)),c=>+c.issue_url.split('/').pop())
