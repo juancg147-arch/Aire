@@ -19,7 +19,7 @@ async function journey(browser,copy,[name,device]){
   const block=p.locator('details',{has:p.locator(':scope > summary',{hasText:'Estado por ejercicio'})});await block.waitFor();assert.equal(await block.evaluate(e=>e.open),false,'plegado al llegar');assert.equal(await block.locator('article').count(),0,'plegado no calcula')
   await block.locator('summary').click();await block.getByText('Comprobado hace 5 días').waitFor();await block.getByText('En exploración').waitFor()
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'desborda');assert.deepEqual(await block.locator('li,p,small,b').evaluateAll(a=>a.filter(e=>getComputedStyle(e).display!=='inline'&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText.slice(0,40))),[],'corta texto')
-  if(shots)await block.screenshot({path:path.join(shots,name+'.png')})
+  if(shots)await p.screenshot({path:path.join(shots,name+'.png')})
   assert.deepEqual(errors,[]);console.log('OK '+name+' · estado por condición, plegado, dentro de la revisión semanal')
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,12).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
  await context.close()
