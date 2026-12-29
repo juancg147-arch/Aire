@@ -43,6 +43,49 @@ export const libraryResearch = {
   conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:'Tempo moderado en la muestra.'},
   adjustments:['Fragmento y zona del registro','Pulso y pausas, comprobando la duración de cada pasada']
  },
+ molinaFlex31: {
+  guide:['mo','Flexibilidad · ejercicios 1–2 (PDF 31)','31'], scope:'selection', kind:'method-material', evidence:'13 §2.1 y §4, 17 §4',
+  locatorStatus:'V', anchor:'Flexibilidad, ejercicios 1–2, PDF 31',
+  facetScope:'Principal según 13 §4. Secundarias de la fila conjunta de los ejercicios 1–4 en 17 §4.',
+  context:{edition:'12 rutinas para trompeta · copia de 120 páginas PDF del informe 13',
+   family:'Flexibilidad · amplitud y retorno', pattern:'Material conectado con desplazamientos de posición.', limits:'Rutina N. Inicio y final de cada ejercicio pendientes.'},
+  primary:{facet:'F2',goal:'Controlar la llegada y el regreso al cambiar de posición.'}, secondary:['F3','F4'],
+  technical:['Precisión de la transición y del retorno','Continuidad del enlace'], physical:['Amplitud','Longitud sostenida','Zona del registro'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:'Indicación moderada en la muestra.'},
+  adjustments:['Transición o grupo elegido y zona del registro','Pulso, longitud y pausas, comprobando la duración de cada pasada']
+ },
+ molinaFlex32: {
+  guide:['mo','Flexibilidad · ejercicios 3–4 (PDF 32–33)','32–33'], scope:'selection', kind:'method-material', evidence:'13 §2.1 y §4, 17 §4',
+  locatorStatus:'V', anchor:'Flexibilidad, ejercicios 3–4 y continuación, PDF 32–33',
+  facetScope:'Principal según 13 §4. Secundaria de la fila conjunta de los ejercicios 1–4 en 17 §4.',
+  context:{edition:'12 rutinas para trompeta · copia de 120 páginas PDF del informe 13',
+   family:'Flexibilidad · oscilación y densidad', pattern:'Configuración de los grupos distinta de la de PDF 31.', limits:'Rutina N. Inicio y final de cada ejercicio y de la continuación pendientes. El aumento de 4 BPM al día de PDF 32 es una indicación del autor.'},
+  primary:{facet:'F3',goal:'Conservar la regularidad y la claridad al cambiar la agrupación.'}, secondary:['F4'],
+  technical:['Regularidad de las transiciones','Pulso al cambiar la agrupación'], physical:['Densidad de las transiciones','Continuidad','Zona del registro'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Tramo y zona del registro','Pulso o subdivisión, de uno en uno','Longitud y pausas']
+ },
+ morenoBase: {
+  guide:['bm','Centro · base 1–4','36–40'], scope:'selection', kind:'method-material', evidence:'14 §2.3, 17 §5',
+  locatorStatus:'E/V', anchor:'Base 1–4, PDF 36–40',
+  context:{edition:'El centro tonal · masterclass Isla Verde 2009, copia de 233 páginas PDF',
+   family:'Colocación del centro · base (atribuida a James Thompson en la recopilación)', limits:'Página de cada ejercicio pendiente. El original de Thompson no está cotejado. Las semanas citadas en PDF 36 no son un requisito.'},
+  primary:{facet:'R1',goal:'Entrar en el centro y conservarlo al cambiar de intensidad o de altura.'}, secondary:['S','R7'],
+  technical:['Centro de la entrada','Estabilidad durante el cambio y al regresar'], physical:['Modalidad','Intensidad y sostén','Zona del registro'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Ejercicio y dificultad elegidos','Modalidad, comprobando después con la trompeta','Altura, dinámica, sostén y pausas']
+ },
+ morenoSupplement2a: {
+  guide:['bm','Centro · suplemento 2a','63'], scope:'exercise', kind:'method-material', evidence:'14 §2.3, 17 §5 y §7.1',
+  locatorStatus:'V/E', anchor:'Suplemento 2a, PDF 63',
+  facetScope:'Capacidad pendiente. 17 §5 describe juntos 2a, 5a y UB1 (R4 → S, CO).',
+  context:{edition:'El centro tonal · masterclass Isla Verde 2009, copia de 233 páginas PDF',
+   family:'Colocación del centro · suplemento de apoyo', limits:'Apoyo declarado del ejercicio 2, cuya página individual está pendiente. Autoría individual sin confirmar. Modalidad y parámetros por cotejar.'},
+  primary:{facet:null,goal:'Preparar la dificultad concreta que aparece en el ejercicio 2 y comprobarla al volver a él.'}, secondary:[],
+  technical:['Transición concreta que falla en el ejercicio 2'], physical:['Zona del registro','Duración'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Tramo y modalidad','Sostén y pausas']
+ },
  morenoB1: {
   guide:['bm','Bending · B1 cromático','19'], scope:'exercise', kind:'method-material', evidence:'14 §2.3 y §9.2, 17 §5, 22 §9',
   locatorStatus:'V', anchor:'Bending · B1 cromático, PDF 19',
@@ -124,6 +167,9 @@ export const libraryResearch = {
 // Vínculos dirigidos, con alcance y razón. Una afinidad requiere comprobar la
 // condición indicada antes de plantear un cambio de ejercicio.
 export const researchRelations = [
+ {from:'molinaFlex31',to:'molinaFlex76',type:'task-affinity',evidence:'13 §2.1 y §4, 17 §4',
+  reason:'Ambos permiten observar el enlace al cambiar de posición. PDF 76 presenta grupos breves.',
+  check:'Comparar zona, pulso, longitud y objetivo. Un grupo más breve no implica menor exigencia.'},
  {from:'friedrich',to:'cichowiczGroupA',type:'complement',evidence:'17 §5, 22 §4.2 y §9',
   reason:'Ambos permiten observar continuidad ante cambios de altura.',
   check:'Elegir una frase de registro y longitud comparables. El grupo escrito tiene otro pulso y uso complementario.'},

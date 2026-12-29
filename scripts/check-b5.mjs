@@ -12,7 +12,9 @@ const test=(name,fn)=>{fn();console.log('OK '+name)}
 const base=()=>migrate(teacher()),all={...filterDefaults(),period:'all'},now='2026-12-24'
 test('B5.01 Proyección común única por ID; no elimina variantes ni documentos ambiguos',()=>{
  const d=base(),before=JSON.stringify(d),e=catalogueEntries(d)
- const additions=[['mo','Flexibilidad · ejercicio 1 (PDF 76)','76'],['bm','Bending · B1 cromático','19'],['bm','Bending · B2 diatónico','20']]
+ const additions=[['mo','Flexibilidad · ejercicio 1 (PDF 76)','76'],['bm','Bending · B1 cromático','19'],['bm','Bending · B2 diatónico','20'],
+  ['mo','Flexibilidad · ejercicios 1–2 (PDF 31)','31'],['mo','Flexibilidad · ejercicios 3–4 (PDF 32–33)','32–33'],
+  ['bm','Centro · base 1–4','36–40'],['bm','Centro · suplemento 2a','63']]
  const addedIds=new Set()
  for(const [method,name,page] of additions){
   const matches=e.filter(x=>x.method===method&&x.b.name===name)
@@ -21,6 +23,8 @@ test('B5.01 Proyección común única por ID; no elimina variantes ni documentos
   assert.equal(matches[0].source?.exact,true)
   addedIds.add(matches[0].id)
  }
+ assert.equal(addedIds.size,7)
+ assert.equal(e.length,139)
  const previous=e.filter(x=>!addedIds.has(x.id))
  assert.equal(new Set(e.map(x=>x.id)).size,e.length)
  assert.equal(previous.length,132)
