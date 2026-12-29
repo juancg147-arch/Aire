@@ -31,13 +31,13 @@ Desarrolla las decisiones P2.1 a P2.8, P3.1 a P3.8 y P4.1 a P4.10 ([decisiones](
 Quedan fuera `trainer.mjs`, `progress.mjs` y la evaluación individual ([#100](https://github.com/juancg147-arch/Aire/issues/100)): esta especificación solo consume lo que devuelvan.
 
 ## 2. Comportamiento actual que conviene decidir
-Reproducido con datos ficticios. `check-aire-050` lo fija para que nadie lo cambie sin decidirlo.
+Reproducido con datos ficticios. `check-aire-050` lo fija para que nadie lo cambie sin decidirlo. **Las filas «no realizada» y «cancelada» describen lo anterior a AIRE-067:** ahora sus minutos no se piden, y tras una no realizada Aire ofrece dejarla, pasarla a otro día o elegir un ejercicio.
 
 | Caso | Aire hace hoy | Choca con |
 | --- | --- | --- |
 | Sesión de 40 min acortada a 20 y hecha entera | Hasta AIRE-058, «Menos tiempo» y «Completar la semana» con 20 min. Ahora, ninguna propuesta; desde AIRE-063 tampoco la pide el reparto semanal | Resuelto |
-| La misma sesión, no realizada | Hasta AIRE-067, «Completar la semana» con 40 min. Ahora Aire ofrece dejarla, pasarla a otro día o elegir un ejercicio, sin sumar minutos | Resuelto |
-| La misma sesión, cancelada | Hasta AIRE-067, el reparto volvía a pedir 40 min. Ahora no se piden | Resuelto |
+| La misma sesión, no realizada | «Completar la semana» con 40 min | P2.4 |
+| La misma sesión, cancelada | Sin propuesta, pero al abrir la semana el reparto vuelve a pedir 40 min | P2.4 |
 | 60 min previstos y 40 disponibles | 40 de estudio y 10 de pausas: ocupa 50 | P2.4 |
 | Una serie que necesita 10 min | Se queda en 7, sin aviso. Con «Cambiar duración» puede quedar en 5 | P2.7 |
 | Fatiga inicial de 4 o más, o ensayo cerca | Sugiere reducir al 65 %, quitar Registro y cambiar las notas largas por otro recorrido | P2.6, P3.5 |
