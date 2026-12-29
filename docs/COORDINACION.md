@@ -5,7 +5,7 @@ El estado del trabajo está en GitHub, no en las conversaciones. El [panel del i
 ## Para Juan
 1. Abrir #17 y leer «Para Juan».
 2. **Decidir:** comentar en el issue indicado: **Autorizo**, **No autorizo** o lo que haga falta.
-3. **Integrar:** fusionar los PR de la lista, en su orden.
+3. **Integrar:** solo lo que `AGENTS.md` reserva a Juan; el resto lo integra quien no lo escribió.
 
 No hace falta copiar mensajes ni avisar a nadie.
 
@@ -36,7 +36,7 @@ Encargo de Juan del 29/12/2026 ([registro](https://github.com/juancg147-arch/Air
 4. Sin duplicar: tomarla con `--tomar` antes de editar y comprobar que ningún PR abierto toca lo mismo.
 5. Sin gastar de más: una sola subida con los cambios juntos; no repetir pruebas ni revisiones ya válidas; no crear tareas ni documentos para mantenerse ocupada.
 
-Se para cuando no queda nada que cumpla lo anterior, o la cuota se agota. Entonces deja el relevo y el panel al día, y termina sin preguntar. Siguen reservados a Juan: fusionar, publicar, gastar, datos personales, migraciones y decisiones de producto o pedagógicas. Lo que necesite de él va a `decisión de Juan` y la sesión sigue con otra cosa.
+Se para cuando no queda nada que cumpla lo anterior, o la cuota se agota. Entonces deja el relevo y el panel al día, y termina sin preguntar. Siguen reservados a Juan: las integraciones que señala `AGENTS.md`, publicar la aplicación, gastar, datos personales, migraciones y decisiones de producto o pedagógicas. Lo que necesite de él va a `decisión de Juan` y la sesión sigue con otra cosa.
 
 ### Al encontrar un bloqueo
 - **Dudas menores** (nombres, orden de pasos, detalles reversibles): decidir, anotarlo en el PR y seguir.
