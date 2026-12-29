@@ -6,7 +6,7 @@ import {studyTrace} from './week-trace.mjs'
 import {LearningFields,ReturnField} from './LearningFields'
 import {openCheck} from './learning.mjs'
 import {dateText} from './agenda.mjs'
-import {offInstrument} from './practice-mode.mjs'
+import {offInstrument,practiceLabel} from './practice-mode.mjs'
 import {ResultSeries} from './ResultSeries'
 import {saveResult,nextStep,completeResult} from './quick-result.mjs'
 import {technicalLabel} from './week-technical.mjs'
@@ -285,7 +285,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  const weeklyLabel=paused||mode===2?'':studyTrace(d,s,b,active?s.date:(occurrence?.date||s.date))
  const core=<div className="core"><TimeSummary s={s} preview={v} compact/>{lastEdit&&<div className="noticeB1" role="status"><span>Plantillas actualizadas · {lastEdit.changes.length}</span><button onClick={reversePlans}>Deshacer en Plan</button></div>}<section className={'player '+(paused||series&&q.resting?'resting':'')}>
  <div className="row"><small className="method82">{paused?'Recuperación':presentation.method}</small>{!paused&&<button aria-label="Editar ejercicio o sustituir" onClick={()=>open('edit')}><ArrowLeftRight size={17}/>Cambiar</button>}</div>
- <h2>{paused?'Descanso completo':title}</h2><p className="reference82">{paused?'El tiempo de estudio está en pausa.':(route&&presentation.originalReference?'Referencia: '+presentation.originalReference:presentation.reference)||'Referencia no indicada'}</p>{!paused&&<small className="tech82">{route?presentation.variant:categories[b.c]}</small>}
+ <h2>{paused?'Descanso completo':title}</h2><p className="reference82">{paused?'El tiempo de estudio está en pausa.':(route&&presentation.originalReference?'Referencia: '+presentation.originalReference:presentation.reference)||'Referencia no indicada'}</p>{!paused&&<small className="tech82">{route?presentation.variant:categories[b.c]}</small>}{!paused&&practiceLabel(b)&&<small className="off746">{practiceLabel(b)} · Sin instrumento</small>}
  {!paused&&<SourceLinks b={b}/>}
  {weeklyLabel&&<small className="trace741">{weeklyLabel}</small>}
  {!paused&&<AlsoLine b={b}/>}
