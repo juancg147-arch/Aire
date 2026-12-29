@@ -69,7 +69,8 @@ export function carryReview(d,config){
 export function fitReview(d,config,{now=today(),choices=weekOptions(d),minute}={}){
  check(validWeek(config),'Completa los objetivos, tiempos y tempos antes de ajustar.')
  const preview=proposeWeek(d,config,{now,choices,minute})
- const targets=preview.goals.map(g=>Math.min(g.target,Math.floor(g.actual/60+g.planned+g.added+1e-8)))
+ // Lo acortado a propósito sigue dentro del objetivo: sin él, volver a calcular lo descontaría dos veces.
+ const targets=preview.goals.map(g=>Math.min(g.target,Math.floor(g.actual/60+g.planned+g.agreed+g.added+1e-8)))
  const changed=targets.some((x,c)=>x!==config.targets[c])
  return {base:structuredClone(config),targets,changed,minutes:sum(config.targets)-sum(targets),rows:preview.goals.map(g=>({c:g.c,from:g.target,to:targets[g.c]})).filter(x=>x.from!==x.to)}
 }

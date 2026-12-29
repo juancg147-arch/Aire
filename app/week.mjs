@@ -206,11 +206,13 @@ export function exchangeWeek(preview,dates,id){
  }
  return {...preview,slots,exchange:{...offer,dates:[...dates].sort()}}
 }
+// Lo que falta del objetivo, igual en el reparto y en el resumen: descuenta lo acortado a propósito.
+export const goalLeft=g=>Math.max(0,g.target-g.actual/60-g.planned-g.agreed-g.added)
 export function selectedWeek(proposal,dates){
  const slots=proposal.slots.filter(s=>s.plan&&dates.includes(s.date))
  const goals=proposal.goals.map(g=>{
   const added=sum(slots.map(s=>s.chunks[g.c]))
-  return {...g,added,left:Math.max(0,g.target-g.actual/60-g.planned-g.agreed-added)}
+  return {...g,added,left:goalLeft({...g,added})}
  })
  return {slots,goals,work:sum(slots.map(s=>s.work)),minutes:sum(slots.map(s=>s.minutes)),left:sum(goals.map(g=>g.left))}
 }

@@ -7,6 +7,9 @@ import {weekOptions,weekEvidence,proposeWeek,selectedWeek,applyWeek,undoWeek} fr
 import {adaptWeek,applyAdaptation} from '../app/week-adapt.mjs'
 import {weekOverview} from '../app/week-overview.mjs'
 import {transferBalance} from '../app/week-transfer.mjs'
+import {fitReview} from '../app/week-review.mjs'
+import {weeklySummary} from '../app/weekly-summary.mjs'
+import {focusRows} from '../app/week-focus.mjs'
 import {routineContext} from '../app/routine-draft.mjs'
 import {currentDiary} from '../app/persistence.mjs'
 
@@ -54,5 +57,12 @@ console.log('OK 2 Omitidas, canceladas, incompletas y semana siguiente: sin camb
  const v=adaptWeek(d,opts);assert.deepEqual([v.rows.map(r=>[r.c,r.missed,r.short,r.limit]),v.plan.goals[4].added],[[[4,20,0,20]],20])
  const receipt=applyAdaptation(d,v,v.plan.slots.filter(s=>s.plan).map(s=>s.date),{approved:true,...opts});assert.equal(read(d).added,0);undoWeek(d,receipt);assert.equal(read(d).added,20)
  const p=proposeWeek(d,d.weeklyPlans[0],opts);applyWeek(d,p,p.slots.filter(s=>s.plan).map(s=>s.date),{approved:true,...opts});assert.equal(read(d).added,0);assert.equal(d.weeklyPlans[0].targets[4],40,'el objetivo guardado no cambia')
+}
+{
+ // Ajustar los objetivos a lo que cabe no quita trabajo que sí cabe, y repetirlo no cambia nada.
+ const d=diary(40);session(d,days[1],{agreed:10,done:10});const w={...d.weeklyPlans[0],budgets:[0,0,0,10,0,0,0]};assert.equal(proposeWeek(d,w,opts).goals[4].added,10)
+ const f=fitReview(d,w,opts),next={...w,targets:f.targets};assert.equal(f.targets[4],30);assert.equal(proposeWeek(d,next,opts).goals[4].added,10);assert.equal(fitReview(d,next,opts).changed,false)
+ const all=diary(20);session(all,days[1],{agreed:10,done:10});const v=weeklySummary(all,all.weeklyPlans[0],[],opts),r=v.rows.find(x=>x.c===4)
+ assert.equal(r.left,0);assert(!JSON.stringify(focusRows(v)).includes('Falta tiempo'),'el resumen tampoco pide lo acortado')
 }
 console.log('OK 3 Recorte y sesión omitida juntos; aplicar y deshacer funcionan igual.')
