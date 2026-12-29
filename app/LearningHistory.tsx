@@ -6,7 +6,7 @@ import {Identity} from './ExerciseIdentity'
 import {tempos,sequence,stepText,followUps,checkText,registerHistory,difficulties,outcomes} from './learning.mjs'
 import {exerciseFacts,samePractice} from './trainer.mjs'
 import {attemptsOf,exerciseProgress} from './progress.mjs'
-import {progressReading,hasReading} from './progress-text.mjs'
+import {progressReading,changeReading,hasReading} from './progress-text.mjs'
 import {exerciseId} from './identity.mjs'
 import {historyKey,rowRef} from './evolution.mjs'
 const short=d=>dateText(d,{day:'numeric',month:'short'})
@@ -16,13 +16,26 @@ export function CheckList({d,now,drill}){
  return <section><h2>Por comprobar</h2><p className="sub">Fechas que elegiste para ver si una mejora se mantiene.</p>
  {rows.map((x,i)=><button className="evoSourceB4" key={i} onClick={()=>drill({title:'Registro de partida',rows:[x.row]})}><span><Identity b={x.row.b} r={x.row.r} raw meta={false}/><small>{checkText[x.status]} · {short(x.on)}</small></span><b>{tempos(x.row.r).good?tempos(x.row.r).good+' BPM':''}</b></button>)}</section>
 }
+// Qué cambia entre dos condiciones. Elegirlas es solo una forma de mirar: no se guarda.
+export function ConditionChange({progress,attempts,conditions,open}){
+ // De la anterior a la más reciente; si coinciden en el día, por orden de aparición.
+ const [b,a]=conditions,first=a.last===b.last&&a.key>b.key?[b.key,a.key]:[a.key,b.key]
+ const [pair,P]=useState(first),title=k=>conditions.find(x=>x.key===k)?.title
+ // Tras corregir un registro puede quedar una condición menos.
+ const [from,to]=pair.every(k=>title(k))?pair:first
+ const r=from!==to&&changeReading(progress,attempts,from,to)
+ return <>{[from,to].map((k,i)=><label key={i}>{i?'Con':'Comparar'}<select value={k} onChange={e=>P(i?[from,+e.target.value]:[+e.target.value,to])}>{conditions.map(x=><option key={x.key} value={x.key}>{x.title}</option>)}</select></label>)}
+ {!r?<p>Elige dos condiciones distintas.</p>:<><p className="sub">{r.note}{r.several&&' '+r.several}</p>
+ <ul>{r.changes.map(x=><li key={x.key}><b>{x.label}</b><br/>{x.detail}{x.context&&' · no define la tarea'}</li>)}</ul>
+ <div className="evoCompareB4"><table><thead><tr><th>Limpios / intentos</th><th>{title(from)}</th><th>{title(to)}</th></tr></thead><tbody>{r.rows.map(x=><tr key={x.key}><th style={{fontSize:'.78rem'}}>{x.label}</th>{x.cells.map((c,i)=><td key={i}>{c?<button aria-label={x.label+' · '+title(i?to:from)+' · '+c.text} onClick={open(x.label+' · '+title(i?to:from),c.refs)}>{c.text}</button>:<span aria-label="No consta">—</span>}</td>)}</tr>)}</tbody></table></div>{r.states.map((x,i)=><p className="sub" key={i}><b>{title(i?to:from)}</b>: {x}</p>)}</>}</>
+}
 // Las condiciones más recientes a la vista; las demás, plegadas.
 const recent=6
 // Lectura de todo el historial del ejercicio. No se guarda: corregir un registro la cambia.
 export function IndividualReading({d,b,now,drill}){
  const facts=exerciseFacts(d,b,now),attempts=attemptsOf(facts)
  if(!hasReading(attempts))return <p>Aún no hay intentos con recuento, resultado o intención.</p>
- const {common,absent,conditions,loose}=progressReading(exerciseProgress(facts),attempts)
+ const progress=exerciseProgress(facts),{common,absent,conditions,loose}=progressReading(progress,attempts)
  const open=(title,refs)=>()=>{
   const wanted=new Set(refs.map(x=>x.sessionId+'|'+x.index))
   drill({title,note:'Registros en los que se basa. Pulsa uno para verlo o corregirlo.',rows:d.sessions.flatMap(s=>{const id=historyKey(d,s);return s.items.flatMap((_,j)=>wanted.has(id+'|'+j)?[rowRef(d,s,j)]:[])})})
@@ -33,6 +46,7 @@ export function IndividualReading({d,b,now,drill}){
  {common&&<p className="sub">En todas: {common}</p>}{absent&&<p className="sub">Sin indicar: {absent}</p>}
  {conditions.slice(0,recent).map(condition)}
  {conditions.length>recent&&<details><summary>Condiciones anteriores · {conditions.length-recent}</summary>{conditions.slice(recent).map(condition)}</details>}
+ {conditions.length>1&&<details><summary>Comparar dos condiciones</summary><ConditionChange {...{progress,attempts,conditions,open}}/></details>}
  {loose.map(x=>line(x,x.label))}</>
 }
 // Basta mirar si hay algo anotado: la lectura completa solo se calcula al abrir el bloque.

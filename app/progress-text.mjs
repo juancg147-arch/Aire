@@ -1,6 +1,6 @@
 // Palabras de la lectura individual (docs/PROGRESION_TECNICA.md §8). Solo describe lo que ya dice `exerciseProgress`:
 // ni calcula, ni valora, ni guarda nada. Cada línea cita sus registros.
-import {compareConditions} from './progress.mjs'
+import {compareConditions,conditionChange} from './progress.mjs'
 import {purposes,outcomes,returns} from './learning.mjs'
 import {dateText} from './agenda.mjs'
 import {many} from './words.mjs'
@@ -83,3 +83,23 @@ export function progressReading(progress,attempts){
 }
 // ¿Hay algo que leer? Basta un recuento, un resultado o una intención en algún registro.
 export const hasReading=attempts=>attempts.some(x=>x.counts||x.conflict||x.outcome!==null||x.purpose!==null)
+
+// 2A · Dos condiciones, una junto a otra. Se nombra cada cambio; no hay un resumen de dificultad, de carga ni de mejora.
+const moved={tempo:{more:'Más rápido',less:'Más lento'},play:{more:'Más duración',less:'Menos duración'},rest:{more:'Más descanso',less:'Menos descanso'},repetitions:{more:'Más repeticiones',less:'Menos repeticiones'}}
+const feminine=['ref','variant','sub','articulation','dynamic','play']
+const valueText=(k,vs,others=[])=>vs.length>3?'varios valores':vs.map(v=>v===null?'sin indicar':axisText(k,v,[...vs,...others]).replace(/^(Duración|Descanso) /,'')).join(' o ')
+const levelText={orientativa:'Orientativo: cambia la tarea. Muestra qué se movió, no cuál es mejor.',parcial:'Parcial: algún dato consta solo en un lado, y no se sabe si la tarea era la misma.'}
+const reasonText={'sin-resultado':'Falta un resultado en una de las dos: se ve qué cambia, sin comparar cómo salió.','recuento-contradictorio':'Los recuentos de una de las dos no cuadran: se ve qué cambia, sin comparar cómo salió.'}
+export function changeReading(progress,attempts,from,to){
+ const {level,reason,changes}=conditionChange(progress,attempts,from,to),sides=[from,to].map(i=>progress.conditions[i])
+ const line=x=>({key:x.axis,label:moved[x.axis]?.[x.direction]??names[x.axis]+(x.oneSided?' · solo consta en un lado':x.from.length>1||x.to.length>1?' · cambia entre registros':' · '+(feminine.includes(x.axis)?'distinta':x.axis==='repetitions'?'distintas':'distinto')),detail:valueText(x.axis,x.from,x.to)+' → '+valueText(x.axis,x.to,x.from),context:x.role==='context'})
+ const own=sides.map(x=>{const refs=new Set(x.exposure.refs.map(refId));return attempts.filter(a=>refs.has(refId(a.ref)))})
+ const cell=x=>x?{text:ratio(x),refs:x.refs}:null,rows=kinds.map(([k,label])=>[k,label,sides.map(x=>cell(x[k]))])
+ // Lo que se valora del registro entero: el último dato de cada lado, sin media.
+ const last=xs=>xs.at(-1)??null
+ rows.push(['effort','Último esfuerzo /10',own.map(xs=>{const x=last(xs.filter(a=>a.effort!==null));return x&&{text:String(x.effort),refs:[x.ref]}})])
+ for(const [k,label] of [['quality','Último sonido /5'],['control','Último control /5']])rows.push([k,label,sides.map(x=>{const y=last(x.wholeResult.filter(o=>o[k]!==null));return y&&{text:String(y[k]),refs:[y.ref]}})])
+ rows.push(['uncounted','Sin recuento válido',sides.map(x=>x.uncounted.length?{text:String(x.uncounted.length),refs:x.uncounted}:null)])
+ return {note:reasonText[reason]??levelText[level],several:changes.length>1?'Hay varias diferencias a la vez: cómo salió no se puede atribuir a una sola.':'',
+  changes:changes.map(line),rows:rows.filter(([,,cells])=>cells.some(Boolean)).map(([key,label,cells])=>({key,label,cells})),states:sides.map(x=>stateText(x.retention))}
+}

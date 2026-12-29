@@ -284,6 +284,17 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 
 **Vuelta atrás:** revertir cada PR. Retirar 1B no afecta a 1A, y nada guardado depende de ninguno.
 
+### 2A · Qué cambia entre dos condiciones
+AIRE-057 · Lote 2A–5 autorizado por Juan el 29/12 ([#110](https://github.com/juancg147-arch/Aire/issues/110)).
+```
+conditionChange(progress, attempts, from, to) → {level, reason, changes: [{axis, role: 'task' | 'context', from: [], to: [], oneSided, direction: 'more' | 'less' | null}]}
+```
+- `from` y `to` son posiciones en `conditions`. El nivel es el de `compareConditions`.
+- Hay sentido (`direction`) solo entre números: tempo, duración, descanso y repeticiones. En las notas largas, solo si ninguna nota va al revés. Los textos son «distintos», no más ni menos.
+- El contexto puede tener varios valores dentro de una condición: se muestran todos y no se da un sentido.
+- Nunca se resume en dificultad, carga o mejora. Con varias diferencias se dice que el resultado no se puede atribuir a una sola.
+- En Evolución, dentro del bloque de 1B: «Comparar dos condiciones», plegado. Elegir la pareja no se guarda.
+
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 
