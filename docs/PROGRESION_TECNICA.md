@@ -332,6 +332,7 @@ AIRE-060. `periodProgress(facts, {from, to})` lee un periodo elegido por Juan co
 | Qué no se volvió a tocar | Condiciones anteriores sin registro en el periodo, con su última fecha. Es un hueco, no una pérdida. |
 | Qué pasó tras una pausa | Los días seguidos sin registro más largos con la vuelta dentro del periodo; antes y después, solo en la misma condición. |
 
+- Un registro es una sola vuelta: si trae recuento y respuesta «al volver», se leen juntos.
 - No hay un umbral de días para llamar pausa a un hueco, ni se dice por qué ocurrió: puede haber estudio sin anotar.
 - Un periodo pasado se lee sin lo que vino después.
 
