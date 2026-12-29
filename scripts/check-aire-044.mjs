@@ -43,6 +43,12 @@ assert.equal(one('dato-en-un-solo-lado').r.conditions[1].title,'sin indicar din�
 assert.deepEqual(['solo-valoracion','solo-descanso','largas-dos-dias','registro-antiguo','recuento-contradictorio'].map(id=>hasReading(one(id).attempts)),[false,false,false,true,true])
 console.log('OK Cada caso se lee con sus palabras, cita sus registros y no juzga.')
 
+// Cada título distingue su condición. La forma breve de la dinámica («p→f→p») se amplía si oculta lo que cambia, y solo entonces.
+const swell=(...tops)=>{const route=at=>['Do4','Mi4'].map((note,i)=>({id:'n'+i,note,on:10,off:10,dynamic:'p – f – p',profile:[{at:0,level:'p'},{at,level:'f'},{at:100,level:'p'}]}))
+ return read({id:'regulador',title:'Regulador ficticio',b:{c:1,kind:'long',bpm:'',noteRoute:route(tops[0])},days:tops.map((at,i)=>['2026-12-0'+(i*3+1),{done:true,noteRoute:route(at),sets:[{purpose:'consolidate',ok:'3',attempt:'3'}]}])}).r.conditions.map(x=>x.title)}
+assert.deepEqual(swell(30,70),['p 0%→f 70%→p 100%','p 0%→f 30%→p 100%']);assert.match(swell(30,30)[0],/p→f→p$/)
+for(const c of [...cases,...longCases]){const titles=read(c).r.conditions.map(x=>x.title);assert.equal(new Set(titles).size,titles.length,c.id+': títulos repetidos')}
+
 const dir=mkdtempSync(join(process.cwd(),'node_modules/.aire-044-'))
 try{
  const outfile=join(dir,'vista.cjs')
