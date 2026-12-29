@@ -6,6 +6,7 @@ import {names} from './week.mjs'
 import {technicalLabel} from './week-technical.mjs'
 import {isLong} from './identity.mjs'
 import {metric} from './engine.mjs'
+import {adaptGoal} from './week-words.mjs'
 import {applyAdaptation} from './week-adapt.mjs'
 
 const when=(date,time='')=>dateText(date,{weekday:'short',day:'numeric',month:'short'})+(time?' · '+time:'')
@@ -43,8 +44,7 @@ export function WeekAdapt({d,view,disabled,onSave,close}){
  <p>{[r.missed>0&&minutes(r.missed)+' min no realizados',r.short>0&&minutes(r.short)+' min menos de lo previsto',r.planned>0&&r.planned+' min en agenda'].filter(Boolean).join(' · ')}</p>
  <p>{minutes(r.done/60)} min registrados · Objetivo {r.target} min</p>
  {r.exerciseAlert?<small>Aviso de fatiga tras el ejercicio. Se mantiene la carga programada.</small>:r.unknown?<small>Hay registros sin duración. Revisa los tiempos antes de añadir minutos.</small>:
- !r.pending?<small>Lo estudiado y lo programado ya cubren el objetivo.</small>:
- !r.limit?<small>Lo estudiado después y lo programado ya lo compensan.</small>:
+ adaptGoal(r)?<small>{adaptGoal(r)}</small>:
  r.limit>extra(r.c)&&<small>Quedan {r.limit-extra(r.c)} min fuera de la selección.</small>}
  </div>)}
  {!view.rows.length&&<p role="status">No hay sesiones cortas o no realizadas que requieran una propuesta.</p>}

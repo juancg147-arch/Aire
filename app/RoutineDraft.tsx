@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {routineGoal} from './week-words.mjs'
 import {useState,useRef} from 'react'
 import {ExerciseEdit} from './Plan'
 import {ChevronLeft,Plus,X,ChevronUp,ChevronDown,Copy,GripVertical,SlidersHorizontal,Undo2} from 'lucide-react'
@@ -102,7 +103,7 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
    <button className="flat" aria-label={'Quitar '+label} onClick={()=>change({slots:active.filter(x=>x.key!==s.key)},'Ejercicio retirado')}><X size={17}/></button></div>
    <b>{o.name}</b>
    <p>{parameterText(b)}</p>
-   <small>{s.params?'Ajustes propios · ':''}{o.reason}{r.remaining==null?'':r.remaining>0?' · caben '+r.remaining+' min en el objetivo semanal':' · objetivo semanal cubierto'}</small>
+   <small>{s.params?'Ajustes propios · ':''}{o.reason}{routineGoal(r)&&' · '+routineGoal(r)}</small>
    {o.review&&<small>Repaso del {date(o.review.date)} · {o.review.why}</small>}
    {o.pending&&<small className="warn731">Referencia pendiente de verificación</small>}
    <div className="order732">
