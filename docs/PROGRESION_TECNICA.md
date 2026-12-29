@@ -1,6 +1,6 @@
 # Evaluación y progresión técnica individual
 
-AIRE-037 · Issue [#100](https://github.com/juancg147-arch/Aire/issues/100). **Especificación. No hay código de la aplicación ni reglas activas.**
+AIRE-037 · Issue [#100](https://github.com/juancg147-arch/Aire/issues/100). **Especificación. La entrega 1A está en `app/progress.mjs` ([#105](https://github.com/juancg147-arch/Aire/pull/105)); no se muestra en ninguna pantalla y no hay reglas activas.**
 
 Desarrolla las [33 decisiones](DECISIONES_PEDAGOGICAS.md) (sobre todo P1.1 a P1.7, P2.2, P3.3 y P4.8), la [investigación 26](investigacion/26-progresion-tecnica.md) y la [auditoría integral](investigacion/auditoria-integral-01-24.md). Usa los hechos compartidos de [#99](https://github.com/juancg147-arch/Aire/pull/99), que debe integrarse antes.
 
@@ -12,7 +12,7 @@ Tres capas que no se mezclan:
 | Capa | Qué contiene | Dónde |
 | --- | --- | --- |
 | **Hechos** | Lo registrado y su procedencia | `trainer.mjs`, `exerciseFacts` |
-| **Interpretación** | Lo que este documento define. Se recalcula y no se guarda | `progress.mjs`, por crear |
+| **Interpretación** | Lo que este documento define. Se recalcula y no se guarda | `progress.mjs`, solo lectura |
 | **Propuesta** | Opciones con motivo y registros citados. Juan decide | `evaluateRules`, sin reglas activas |
 
 ## 1. Qué ocurre hoy
@@ -116,7 +116,7 @@ Primero, la identidad: mismo ejercicio y misma modalidad. Después, los ejes de 
 | Nivel | Cuándo | Para qué sirve |
 | --- | --- | --- |
 | **Directa** | Coinciden y constan todos los ejes decisivos, y el contexto es el mismo | Antes y después |
-| **Parcial** | Ningún eje decisivo difiere, pero falta alguno o cambia el contexto (descanso o repeticiones previstas) | Antes y después, diciendo qué falta o cambia |
+| **Parcial** | Ningún eje decisivo difiere, pero falta alguno o cambia el contexto (cualquier otro eje, como el descanso o las repeticiones previstas) | Antes y después, diciendo qué falta o cambia |
 | **Orientativa** | Cambia algún eje decisivo, o es una variante vinculada | Describir qué se movió. No dice si es mejor |
 | **Insuficiente** | Otro ejercicio sin vínculo, otra modalidad, sin resultado o con recuentos contradictorios | No se compara |
 
@@ -129,13 +129,13 @@ Primero, la identidad: mismo ejercicio y misma modalidad. Después, los ejes de 
 | Pregunta | Se puede contrastar si | Si no |
 | --- | --- | --- |
 | **Precisión:** ¿sale igual de limpio? | Es directa o parcial y ningún eje decisivo consta solo en un lado. Es lo único que responde a una comprobación | Queda pendiente |
-| **Esfuerzo o regularidad bajo carga:** ¿cuesta menos? | Además, coinciden descanso, sostén y repeticiones previstos, y los intentos realizados | Se muestran ambos datos y qué cambió, sin decir que mejora |
+| **Esfuerzo o regularidad bajo carga:** ¿cuesta menos? | Además, coinciden lo previsto (descanso, sostén y repeticiones), los intentos realizados y la ejecución y el descanso medidos, y ambos esfuerzos constan | Se muestran ambos datos y qué cambió o qué no consta, sin decir que mejora |
 
-Descanso previsto, descanso medido e intentos realizados se muestran por separado. El descanso medido nunca decide: no hay un margen aprobado para considerarlo igual. Si el previsto no consta en ninguno, se indica.
+Descanso previsto, ejecución y descanso medidos e intentos realizados se muestran por separado. Lo medido nunca cambia el nivel ni la precisión. Sí puede retirar el respaldo al esfuerzo: solo se sostiene si coincide exactamente, porque no hay un margen aprobado para considerarlo igual. Si el previsto no consta en ninguno, se indica. Que coincida el previsto tampoco demuestra la misma carga: si lo medido difiere o no consta, se muestran los valores junto al esfuerzo (`effort`), sin concluir nada de él.
 
 | Ejemplo | Nivel | Se diría |
 | --- | --- | --- |
-| 96 3/3 con esfuerzo 7, y después 3/3 con 5 | Directa | «Mismo resultado, menor esfuerzo declarado» |
+| 96 3/3 con esfuerzo 7, y después 3/3 con 5 | Directa | «Mismo resultado, menor esfuerzo declarado»; si la carga medida no coincide o no consta, se dice |
 | 3/3 con esfuerzo 7 y 10 s de descanso, y después 5 y 30 s | Parcial | «Misma precisión. El menor esfuerzo coincide con más descanso» |
 | 3 repeticiones previstas y después 4 | Parcial | «Cambian las repeticiones previstas» |
 | Primer enlace y segundo enlace | Orientativa | «Otro fragmento»; no se suman |
@@ -187,7 +187,7 @@ Al desplegar: días, registros que se abren al tocarlos, ejes sin indicar y el c
 
 ## 9. Arquitectura
 ```
-exerciseProgress(facts, {question?}) → {
+exerciseProgress(facts, {question?: {from, to, facts?, linked?}}) → {
   version: 1, exerciseId, practice, off, family,
   conditions: [{axes, unstated, exposure: {days, refs},
     explore, learn, correct, consolidate, check, immediate, unordered, unspecified: {ok, attempts, days, refs} | null,
@@ -196,9 +196,10 @@ exerciseProgress(facts, {question?}) → {
     wholeResult: [{ref, rating, quality, control, effort, provenance, content}]}],
   unattributed, conflicts, transfer, legacy: {tempos, reliability, checks}
 }
-compareConditions(family, a, b) → {level, differs, oneSided, unstated, context, supports: ['precision', 'effort']}
+compareConditions(family, a, b, {linked?}) → {level, reason, differs, oneSided, unstated, context, material, supports: ['precision', 'effort'], effort: [a, b],
+  exposure: {attempts: [a, b], restPlanned: [a, b], playMeasured: [a, b], restMeasured: [a, b], same: true | false | null}}
 ```
-`refs` identifica cada intento con `sessionId`, `index` y `order`; sin series, `order` es `null`. Cada dato general se cita una vez, con su procedencia: un esfuerzo que sale del máximo de las series no es otra declaración.
+`linked` lo declara quien pregunta: Aire no deduce que dos ejercicios sean variantes. `reason` explica un «insuficiente» y `material` dice qué componente cambia (referencia, variante, recorrido o fragmento). `refs` identifica cada intento con `sessionId`, `index` y `order`; sin series, `order` es `null`. Cada dato general se cita una vez, con su procedencia: un esfuerzo que sale del máximo de las series no es otra declaración.
 
 | Se reutiliza | Para |
 | --- | --- |
@@ -246,7 +247,7 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 | PR | Archivo | Cambio |
 | --- | --- | --- |
 | 1A | `app/progress.mjs` (nuevo) | `exerciseProgress`, `compareConditions` y la tabla de familias de §4. Funciones puras; no recibe el diario |
-| 1A | `app/trainer.mjs` | `observe` añade `axes`, `returned`, `recheck` y `conflict`; `exerciseFacts` añade `technique` y, en cada observación, `sameDay`: referencias al trabajo relacionado de ese día. Solo campos nuevos |
+| 1A | `app/trainer.mjs` | `observe` añade `axes`, `returned`, `recheck` y `conflict`; `exerciseFacts` añade `technique` y `related`: por jornada, las referencias al trabajo relacionado. Va fuera de cada observación para que siga siendo idéntica en el ejercicio, el periodo y la semana (#99). Solo campos nuevos |
 | 1A | `app/result-data.mjs` | `measurements` devuelve además `conflict`: el total contradice las series. Hoy solo consta dentro de un texto de aviso |
 | 1A | `scripts/aire-037-fixture.mjs`, `scripts/check-aire-037.mjs` | Contrastar `expected` y añadir los casos pendientes de §12 |
 | 1A | `docs/ARQUITECTURA_ENTRENADOR.md` | Una fila en la lista de capacidades |
@@ -275,7 +276,7 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 1. **Series vacías:** sin intención, tempo, recuento, resultado ni esfuerzo, no cuentan como exposición.
 2. **Notas largas:** una condición por recorrido, con la duración, el descanso y la dinámica de cada nota. El contenido sale de `coverage`. La lectura nota a nota queda para la entrega 2.
 3. **Textos de registro, articulación y dinámica:** se comparan como están escritos, igual que hoy. Dos escrituras distintas cuentan como diferencia.
-4. **Técnica sin familia** (una futura): como Calentamiento.
+4. **Técnica desconocida** (una futura): `family` es `null` y se dice «familia desconocida». Se comparan todos los ejes porque no se sabe cuáles definen la tarea, no porque sea un calentamiento.
 
 **1B, qué se vería.** Dentro del historial de aprendizaje del ejercicio, cerrado al entrar y con el ejemplo de §8. Usa toda la historia del ejercicio y lo dice, aunque el filtro de Evolución sea más corto: una referencia anterior al filtro sigue siéndolo. Sin registros con recuento, resultado o intención, no aparece.
 
@@ -305,7 +306,7 @@ Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el ex
 | Práctica sin instrumento | `sin-instrumento` | S29-03 |
 | Reglas que leen la exploración | `subida-explorando`, `bajada-explorando` | AI-02 |
 
-Se añadirán con el módulo, porque necesitan varios ejercicios o los hechos de #99: variante vinculada, cambio de ejercicio, transferencia con y sin pregunta, facetas de registro, solo tiempo con 300 s de descanso, capacidad secundaria y contenido parcial.
+Con el módulo se añaden en `check-aire-038`, porque necesitan varios ejercicios o los hechos de #99: variante vinculada, cambio de ejercicio, transferencia con y sin pregunta, facetas de registro, solo tiempo con 300 s de descanso, capacidad secundaria y contenido parcial.
 
 **También se exige:**
 1. Los cálculos actuales dan lo mismo antes y después, y el diario no cambia.

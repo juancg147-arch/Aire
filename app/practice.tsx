@@ -58,6 +58,7 @@ export function Agenda({d,update,fields,initialDay,setDay,openPlan,history,filte
  const [localDate,Y]=useState(initialDay||today()),[filter,F]=useState(!!initialDay),day=initialDay||localDate,changeDay=setDay||Y
  const flags=date=>evolutionCalendarFlags(d,date,filters),external=!filters.cycle&&!isExerciseFilter(filters)
  const show=x=>external&&(!filter||day===x.date)
+ const next=d.ensayos.filter(x=>x.future&&show(x)).sort(byDate).reverse(),made=d.ensayos.filter(x=>!x.future&&show(x)).sort(byDate)
  const [pick,A]=useState(0),[other,B]=useState(1)
  const past=d.ensayos.filter(x=>!x.future&&x.type==='Clase').sort(byDate)
  const options=past.map((x,i)=><option key={i} value={i}>{dayText(x.date)} · {x.title||'Clase '+(past.length-i)}</option>)
@@ -69,16 +70,17 @@ export function Agenda({d,update,fields,initialDay,setDay,openPlan,history,filte
  <button onClick={()=>{if(confirm('¿Eliminar esta actividad?')){d.ensayos.splice(d.ensayos.indexOf(x),1);update()}}}>Eliminar actividad</button></details>}
  return <><MonthGrid day={day} setDay={date=>{changeDay(date);F(true)}} flags={flags}/>
  <section><div className="row"><h3>{dateText(day)}</h3>{filter&&<button className="flat" onClick={()=>F(false)}>Todas las citas</button>}</div>
- {calendarEntries(d,day,filters).map(x=><div className="agendaExerciseB2" key={x.key}><div><b>{x.p.title}</b><State state={x.state}/>{x.scopeLabel&&<small className="sub">{x.scopeLabel}</small>}</div>{x.session?.done?<button onClick={()=>history?.(x.session,filters.exercise?(x.matching[0]??null):null)}>Registro</button>:<button onClick={()=>openPlan?.(x.session?.pid||x.p.id)}>Plan</button>}</div>)}
+ {calendarEntries(d,day,filters).map(x=><div className="agendaExerciseB2" key={x.key}><div><b>{x.p.title}</b> <State state={x.state}/>{x.scopeLabel&&<small className="sub">{x.scopeLabel}</small>}</div>{x.session?.done?<button onClick={()=>history?.(x.session,filters.exercise?(x.matching[0]??null):null)}>Registro</button>:<button onClick={()=>openPlan?.(x.session?.pid||x.p.id)}>Plan</button>}</div>)}
  </section>
- {external?<><h3>Añadir · {day||today()}</h3>
+ {external?<><h3>Añadir · {dateText(day||today())}</h3>
  <div className="row">{['Clase','Ensayo','Actuación'].map(x=><button className="dark" key={x} onClick={()=>add(x)}>+ {x}</button>)}</div>
- <p>Martes de clase y viernes de ensayo. Abre la actividad para completar sus datos. Marca como pendiente cualquier cita futura.</p>
+ <p>Abre la actividad para completar sus datos. Marca como pendiente cualquier cita futura.</p>
  <Tasks d={d} update={update}/>
  <details><summary>Comparar clases</summary>{past.length<2?<p>Registra dos clases realizadas para compararlas.</p>:<><div className="grid">{[pick,other].map((k,i)=><label key={i}>Clase {i+1}<select value={k} onChange={e=>(i?B:A)(+e.target.value)}>{options}</select></label>)}</div>
- {pick===other?<p>Elige dos clases diferentes.</p>:<table><thead><tr><th>Aspecto</th>{[pick,other].map(k=><th key={k}>{past[k]?.date}</th>)}</tr></thead><tbody>{Object.entries({correction:'Corrección',task:'Tarea',checkup:'Avance',after:'Fatiga',note:'Notas'}).map(([k,v])=><tr key={k}><th>{v}</th><td>{past[pick]?.[k]||'—'}</td><td>{past[other]?.[k]||'—'}</td></tr>)}</tbody></table>}</>}</details>
- <h3>Próximas citas</h3>{d.ensayos.filter(x=>x.future&&show(x)).sort(byDate).reverse().map(card)}
- <h3>Realizadas</h3>{d.ensayos.filter(x=>!x.future&&show(x)).sort(byDate).map(card)}</>:<p className="sub">Quita los filtros para consultar y gestionar clases, ensayos y actuaciones.</p>}</>
+ {pick===other?<p>Elige dos clases diferentes.</p>:<table><thead><tr><th>Aspecto</th>{[pick,other].map(k=><th key={k}>{past[k]&&dayText(past[k].date)}</th>)}</tr></thead><tbody>{Object.entries({correction:'Corrección',task:'Tarea',checkup:'Avance',after:'Fatiga',note:'Notas'}).map(([k,v])=><tr key={k}><th>{v}</th><td>{past[pick]?.[k]||'—'}</td><td>{past[other]?.[k]||'—'}</td></tr>)}</tbody></table>}</>}</details>
+ {!!next.length&&<><h3>Próximas citas</h3>{next.map(card)}</>}
+ {!!made.length&&<><h3>Realizadas</h3>{made.map(card)}</>}
+ {!next.length&&!made.length&&<p className="sub">{filter?'Sin clases, ensayos ni actuaciones este día.':'Todavía no hay clases, ensayos ni actuaciones.'}</p>}</>:<p className="sub">Quita los filtros para consultar y gestionar clases, ensayos y actuaciones.</p>}</>
 }
 export function Goals({d,fields,update}){
  return <details><summary>Objetivos técnicos y revisión</summary><p>Elige una frase de referencia, anota tu criterio de calidad y fija cuándo revisarla.</p>

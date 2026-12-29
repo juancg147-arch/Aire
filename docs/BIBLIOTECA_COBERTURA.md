@@ -2,7 +2,7 @@
 
 Inventario del catálogo de base en `main` `4be1f86cf5565cb9cc309fd42945a88109465aa4`, con un diario vacío. El alcance son los métodos, localizadores, fichas y configuraciones que ofrece el código. Los informes de investigación aportan los cotejos editoriales citados. El inventario no requiere abrir copias privadas, partituras ni el historial de Juan. Reutiliza el análisis de los bloques [17](investigacion/17-matriz-multidimensional-metodos.md), [22](investigacion/22-integracion-funcional-metodos.md) y [24](investigacion/24-validacion-pedagogica-integrada.md).
 
-El recuento conserva la fotografía de base. La ampliación posterior de Molina y Moreno añade tres fichas y un método; los localizadores y próximos lotes se detallan en [Perfiles de Biblioteca](PERFILES_BIBLIOTECA.md).
+El recuento conserva la fotografía de base. La ampliación posterior de Molina y Moreno añade siete fichas y un método (#102 y #104); los localizadores y próximos lotes se detallan en [Perfiles de Biblioteca](PERFILES_BIBLIOTECA.md).
 
 ## Cobertura comprobada
 
