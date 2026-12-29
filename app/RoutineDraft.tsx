@@ -102,7 +102,7 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
    <button className="flat" aria-label={'Quitar '+label} onClick={()=>change({slots:active.filter(x=>x.key!==s.key)},'Ejercicio retirado')}><X size={17}/></button></div>
    <b>{o.name}</b>
    <p>{parameterText(b)}</p>
-   <small>{s.params?'Ajustes propios · ':''}{o.reason}{r.remaining!=null?' · '+r.remaining+' min pendientes':''}</small>
+   <small>{s.params?'Ajustes propios · ':''}{o.reason}{r.remaining==null?'':r.remaining>0?' · caben '+r.remaining+' min en el objetivo semanal':' · objetivo semanal cubierto'}</small>
    {o.review&&<small>Repaso del {date(o.review.date)} · {o.review.why}</small>}
    {o.pending&&<small className="warn731">Referencia pendiente de verificación</small>}
    <div className="order732">
@@ -131,7 +131,7 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
  {undo&&<div className="undo732" role="status"><span>{undo.label}</span><button className="flat" onClick={()=>{set(undo.draft);remember(null);fail('')}}><Undo2 size={16}/>Deshacer</button></div>}
  <div className="bottom731">
  {result&&<div role="status"><b>{result.minutes} min en total</b><p>{result.work} min de ejercicios · {result.minutes-result.work} min de pausas entre tandas</p></div>}
- {!!result?.over.length&&<p className="warn731">Supera los minutos pendientes de {result.over.join(', ')}.</p>}
+ {!!result?.over.length&&<p className="warn731">Con esta rutina pasas del objetivo semanal en {result.over.join(', ')}.</p>}
  {(error||problem)&&<p role="alert">{error||problem}</p>}
  <button className="wide dark" disabled={!result} onClick={save}>Guardar como rutina</button>
  <small>La sesión se programa por separado.</small></div>
