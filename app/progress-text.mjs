@@ -120,11 +120,13 @@ export function changeReading(progress,attempts,from,to){
   changes:changes.map(line),rows:rows.filter(([,,cells])=>cells.some(Boolean)).map(([key,label,cells])=>({key,label,cells})),states:sides.map(x=>stateText(x.retention))}
 }
 // 2C · Una línea por faceta anotada, con sus notas de aguda a grave.
+const once=refs=>refs.filter((r,i)=>refs.findIndex(y=>y.sessionId===r.sessionId&&y.index===r.index)===i)
 export function registerReading(facts,records){
  const {facets,absent}=registerProgress(facts,records);if(!facets.length)return null
  const note=x=>x.note+', '+many(x.days,'día')+(x.held?' (en notas largas, hasta '+seconds(String(x.held.seconds))+', '+short(x.held.date)+')':'')
  return {absent:absent.length?'Sin anotar: '+absent.map(k=>registerKinds[k][0].toLowerCase()).join(', ')+'. No significa que no salga.':'',
-  lines:facets.map(x=>({key:x.key,label:registerKinds[x.key][0],value:x.last.note,refs:x.refs,
+  // Lo que se cita se puede abrir: también la nota larga de la duración, aunque sea de otro día sin esta faceta.
+  lines:facets.map(x=>({key:x.key,label:registerKinds[x.key][0],value:x.last.note,refs:once([...x.refs,...x.notes.slice(0,5).flatMap(y=>y.held?[y.held.ref]:[])]),
    detail:registerKinds[x.key][1]+' · Última vez '+short(x.last.date)+' · '+x.notes.slice(0,5).map(note).join(' · ')+(x.notes.length>5?' · y '+many(x.notes.length-5,'nota')+' más':'')}))}
 }
 // 3 · El periodo en cuatro preguntas. «Se mantuvo» solo si Juan lo anotó; con recuentos se dan los recuentos.
