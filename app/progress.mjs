@@ -35,8 +35,8 @@ export function attemptsOf(facts){
    const wrong=count(x.ok)&&count(x.attempt)&&x.ok>x.attempt
    return {ref:{...o.ref,order:x.order},date:o.date,exerciseId:o.exerciseId,practice:o.practice,off:o.off,purpose:x.purpose,outcome:x.outcome,ok:x.ok,attempts:x.attempt,effort:x.order===null?o.effort:x.effort,
     axes:{...o.axes,tempo:x.bpm??general},wrong,counts:!o.conflict&&!wrong&&count(x.ok)&&count(x.attempt)&&x.attempt>0,conflict:!!o.conflict||wrong,
-    // El descanso del reloj es del registro entero: solo se asocia a un intento si es el único.
-    restMeasured:series.length<2&&o.provenance.rest==='medido'?o.times.rest:null}
+    // La ejecución y el descanso del reloj son del registro entero: solo se asocian a un intento si es el único.
+    ...Object.fromEntries([['playMeasured','play'],['restMeasured','rest']].map(([k,t])=>[k,series.length<2&&o.provenance[t]==='medido'?o.times[t]:null]))}
   })
  })
 }
@@ -56,15 +56,16 @@ export function compareConditions(family,a,b,{linked=false}={}){
  const reason=a.practice!==b.practice||a.off!==b.off?'otra-modalidad':other&&!linked?'otro-ejercicio':a.conflict||b.conflict?'recuento-contradictorio':!result(a)||!result(b)?'sin-resultado':null
  const level=reason?'insuficiente':other||differs.length?'orientativa':oneSided.length||unstated.length||around.length?'parcial':'directa'
  const precision=['directa','parcial'].includes(level)&&!oneSided.length&&a.counts&&b.counts
- // Con otro contexto (descanso, sostén, repeticiones…) u otro número de intentos, un esfuerzo distinto no se puede atribuir.
- const supports=precision?['precision',...(!around.length&&a.attempts===b.attempts?['effort']:[])]:[]
- return {level,reason,differs,oneSided,unstated,context:around,material:parts,supports,exposure:exposure(a,b)}
+ // El esfuerzo solo se sostiene si además consta que la carga fue la misma: distinta o desconocida, se dan los datos sin concluir.
+ const load=exposure(a,b),effort=[a.effort,b.effort],supports=precision?['precision',...(!around.length&&load.same&&effort.every(x=>x!==null)?['effort']:[])]:[]
+ return {level,reason,differs,oneSided,unstated,context:around,material:parts,supports,effort,exposure:load}
 }
-// Lo previsto igual no demuestra la misma carga: sin medir el descanso no se sabe.
+// Lo previsto igual no demuestra la misma carga: sin medir ejecución y descanso no se sabe. No hay margen aprobado:
+// solo es la misma si lo medido coincide exactamente, y los valores quedan a la vista.
 function exposure(a,b){
- const pairs={attempts:[a.attempts,b.attempts],restPlanned:[a.axes.rest,b.axes.rest],restMeasured:[a.restMeasured,b.restMeasured]}
- const known=([x,y])=>x!==null&&y!==null,changed=['rest','play','repetitions'].some(k=>a.axes[k]!==b.axes[k])||['attempts','restMeasured'].some(k=>known(pairs[k])&&pairs[k][0]!==pairs[k][1])
- return {...pairs,same:changed?false:known(pairs.attempts)&&known(pairs.restMeasured)?true:null}
+ const pairs={attempts:[a.attempts,b.attempts],restPlanned:[a.axes.rest,b.axes.rest],playMeasured:[a.playMeasured,b.playMeasured],restMeasured:[a.restMeasured,b.restMeasured]}
+ const known=([x,y])=>x!==null&&y!==null,changed=['rest','play','repetitions'].some(k=>a.axes[k]!==b.axes[k])||['attempts','playMeasured','restMeasured'].some(k=>known(pairs[k])&&pairs[k][0]!==pairs[k][1])
+ return {...pairs,same:changed?false:['attempts','playMeasured','restMeasured'].every(k=>known(pairs[k]))?true:null}
 }
 
 const sum=xs=>xs.length?{ok:xs.reduce((a,x)=>a+x.ok,0),attempts:xs.reduce((a,x)=>a+x.attempts,0),days:days(xs),refs:refs(xs)}:null

@@ -115,6 +115,17 @@ assert.deepEqual([state(firm,broken('check')).state,state(firm,broken('check')).
 assert.equal(state(firm,{...broken('check'),returned:'hard'}).state,'comprobado')
 console.log('OK Reloj desactivado, series sin recuento y contradicciones no crean evidencia.')
 
+// Revisión sobre 3290e8c: el esfuerzo solo se sostiene con la misma carga medida; si no, se dan los datos sin concluir.
+const timed=(play,rest,effort)=>({...done(set('consolidate',96,3,3,{effort:String(effort)})),timedPlay:play,timedRest:rest,elapsed:play+rest,timedOther:0}),paced={...flex,play:'10',rest:'10'}
+const load=(a,b)=>{const r=run(paced,[['2026-12-01',a],['2026-12-04',b]]),v=compareConditions(4,...r.xs);return [v.level,v.supports.join(),v.exposure.same,v.effort]}
+assert.deepEqual(load(timed(30,10,7),timed(30,30,5)),['directa','precision',false,[7,5]],'más descanso real')
+assert.deepEqual(load(timed(30,10,7),timed(60,10,5)),['directa','precision',false,[7,5]],'más ejecución real')
+assert.deepEqual(load(timed(30,10,7),timed(30,11,5)),['directa','precision',false,[7,5]],'sin margen inventado')
+assert.deepEqual(load(timed(30,10,7),done(set('consolidate',96,3,3,{effort:'5'}))),['directa','precision',null,[7,5]],'exposición desconocida')
+assert.deepEqual(load(timed(30,10,7),timed(30,10,5)),['directa','precision,effort',true,[7,5]])
+assert.deepEqual(load(timed(30,10,''),timed(30,10,5)),['directa','precision',true,[null,5]],'sin esfuerzo declarado no hay contraste')
+console.log('OK El esfuerzo no se sostiene con otra carga ni con una desconocida.')
+
 // Los hechos anteriores siguen iguales: los campos nuevos solo se añaden.
 const old=['ref','date','exerciseId','technique','practice','off','also','complete','content','condition','aim','aimMet','tempo','rating','quality','control','effort','reliability','sequence','provenance','difficulty','strategy','times','register','fatigue']
 assert.deepEqual(Object.keys(two.facts.observations[0]).filter(k=>!old.includes(k)).sort(),['axes','conflict','recheck','returned']);assert(old.every(k=>k in two.facts.observations[0]))

@@ -41,7 +41,7 @@ export const cases=[
  {id:'mas-rapido-menos-registro',title:'Sube el tempo y se reduce la amplitud',b:flex,days:[['2026-12-01',base],['2026-12-04',{...sets(set('consolidate',104,3,3,yes)),reg:'Do4–Mi5'}]],
   legacy:{good:[96,104],reliability:['3/3','3/3']},expected:{'96 · Do4–Sol5':{consolidate:[3,3,1],retention:'no-reevaluado'},'104 · Do4–Mi5':{consolidate:[3,3,1],retention:'no-reevaluado'}},compare:['orientativa','tempo','register']},
  {id:'menos-esfuerzo',title:'Mismo resultado con menos esfuerzo',b:flex,days:[['2026-12-01',sets(set('consolidate',96,3,3,{effort:'7'}))],['2026-12-04',sets(set('consolidate',96,3,3,{effort:'5'}))]],
-  legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision','effort']},
+  legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision']},
  {id:'fatiga',title:'Comprobación floja con mucha fatiga',b:flex,days:[['2026-12-01',{...base,recheck:'2026-12-04'}],['2026-12-04',sets(set('check',96,1,3,no)),{},{after:9}]],
   legacy:{good:[96,null],reliability:['3/3','1/3'],checks:['lost']},expected:{96:{consolidate:[3,3,1],check:[1,3,1],retention:'comprobado'}},compare:['directa']},
  {id:'solo-valoracion',title:'96 con valoración 4, sin sonido ni control',b:flex,days:[['2026-12-01',{done:true,bpm:'96',rating:4}]],
@@ -74,7 +74,7 @@ cases.push(
  {id:'otro-fragmento',title:'Las mismas condiciones en otro enlace',b:flex,days:[['2026-12-01',base,{fragment:'Primer enlace'}],['2026-12-04',base,{fragment:'Segundo enlace'}]],
   legacy:{good:[96,96],reliability:['3/3','3/3']},expected:{'96 · Primer enlace':{consolidate:[3,3,1],retention:'no-reevaluado'},'96 · Segundo enlace':{consolidate:[3,3,1],retention:'no-reevaluado'}},compare:['orientativa','material']},
  {id:'bloque-dividido',title:'Un bloque dividido por tiempo no es otra tarea',b:flex,days:[['2026-12-01',base,{fragment:1}],['2026-12-04',base,{fragment:2}]],
-  legacy:{good:[96,96],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision','effort']},
+  legacy:{good:[96,96],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision']},
  {id:'menos-esfuerzo-mas-pausa',title:'Menos esfuerzo, pero con más descanso',b:flex,days:[['2026-12-01',sets(set('consolidate',96,3,3,{effort:'7'})),{rest:'10'}],['2026-12-04',sets(set('consolidate',96,3,3,{effort:'5'})),{rest:'30'}]],
   legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['parcial','rest'],supports:['precision']},
  {id:'intervencion-misma-sesion',title:'Comprobar en una sesión con otra flexibilidad',b:flex,days:[['2026-12-01',base],['2026-12-04',again,{},{},[colin]]],
@@ -105,7 +105,7 @@ cases.push(
 
 // Mismo descanso previsto: solo el medido dice si la exposición fue la misma, y sin él no se sabe.
 const paused=(effort,rest)=>({...sets(set('consolidate',96,3,3,{effort})),...(rest==null?{}:{elapsed:60+rest,timedPlay:60,timedRest:rest,timedOther:0})}),rested=(id,title,rest,exposure)=>({id,title,b:{...flex,rest:'10'},days:[['2026-12-01',paused('7',30)],['2026-12-04',paused('5',rest)]],
- legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision','effort'],exposure})
+ legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:exposure?['precision','effort']:['precision'],exposure})
 cases.push(rested('misma-pausa-medida','Misma pausa prevista y medida',30,true),rested('otra-pausa-medida','Misma pausa prevista, otra medida',90,false),rested('pausa-sin-medir','Misma pausa prevista, sin medir un día',null,null))
 
 // Notas largas: la primera entrega no crea recuentos por nota, así que ninguna crea referencia.

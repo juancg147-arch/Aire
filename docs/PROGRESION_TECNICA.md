@@ -129,13 +129,13 @@ Primero, la identidad: mismo ejercicio y misma modalidad. Después, los ejes de 
 | Pregunta | Se puede contrastar si | Si no |
 | --- | --- | --- |
 | **Precisión:** ¿sale igual de limpio? | Es directa o parcial y ningún eje decisivo consta solo en un lado. Es lo único que responde a una comprobación | Queda pendiente |
-| **Esfuerzo o regularidad bajo carga:** ¿cuesta menos? | Además, coinciden descanso, sostén y repeticiones previstos, y los intentos realizados | Se muestran ambos datos y qué cambió, sin decir que mejora |
+| **Esfuerzo o regularidad bajo carga:** ¿cuesta menos? | Además, coinciden lo previsto (descanso, sostén y repeticiones), los intentos realizados y la ejecución y el descanso medidos, y ambos esfuerzos constan | Se muestran ambos datos y qué cambió o qué no consta, sin decir que mejora |
 
-Descanso previsto, descanso medido e intentos realizados se muestran por separado. El descanso medido nunca decide: no hay un margen aprobado para considerarlo igual. Si el previsto no consta en ninguno, se indica. Que coincida el previsto tampoco demuestra la misma carga: si el medido difiere o no consta, se muestran los valores junto al esfuerzo, sin decir que la exposición fue igual.
+Descanso previsto, ejecución y descanso medidos e intentos realizados se muestran por separado. Lo medido nunca cambia el nivel ni la precisión. Sí puede retirar el respaldo al esfuerzo: solo se sostiene si coincide exactamente, porque no hay un margen aprobado para considerarlo igual. Si el previsto no consta en ninguno, se indica. Que coincida el previsto tampoco demuestra la misma carga: si lo medido difiere o no consta, se muestran los valores junto al esfuerzo (`effort`), sin concluir nada de él.
 
 | Ejemplo | Nivel | Se diría |
 | --- | --- | --- |
-| 96 3/3 con esfuerzo 7, y después 3/3 con 5 | Directa | «Mismo resultado, menor esfuerzo declarado» |
+| 96 3/3 con esfuerzo 7, y después 3/3 con 5 | Directa | «Mismo resultado, menor esfuerzo declarado»; si la carga medida no coincide o no consta, se dice |
 | 3/3 con esfuerzo 7 y 10 s de descanso, y después 5 y 30 s | Parcial | «Misma precisión. El menor esfuerzo coincide con más descanso» |
 | 3 repeticiones previstas y después 4 | Parcial | «Cambian las repeticiones previstas» |
 | Primer enlace y segundo enlace | Orientativa | «Otro fragmento»; no se suman |
@@ -196,8 +196,8 @@ exerciseProgress(facts, {question?: {from, to, facts?, linked?}}) → {
     wholeResult: [{ref, rating, quality, control, effort, provenance, content}]}],
   unattributed, conflicts, transfer, legacy: {tempos, reliability, checks}
 }
-compareConditions(family, a, b, {linked?}) → {level, reason, differs, oneSided, unstated, context, material, supports: ['precision', 'effort'],
-  exposure: {attempts: [a, b], restPlanned: [a, b], restMeasured: [a, b], same: true | false | null}}
+compareConditions(family, a, b, {linked?}) → {level, reason, differs, oneSided, unstated, context, material, supports: ['precision', 'effort'], effort: [a, b],
+  exposure: {attempts: [a, b], restPlanned: [a, b], playMeasured: [a, b], restMeasured: [a, b], same: true | false | null}}
 ```
 `linked` lo declara quien pregunta: Aire no deduce que dos ejercicios sean variantes. `reason` explica un «insuficiente» y `material` dice qué componente cambia (referencia, variante, recorrido o fragmento). `refs` identifica cada intento con `sessionId`, `index` y `order`; sin series, `order` es `null`. Cada dato general se cita una vez, con su procedencia: un esfuerzo que sale del máximo de las series no es otra declaración.
 
