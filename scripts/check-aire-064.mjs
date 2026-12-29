@@ -16,6 +16,19 @@ for(const [returned,expected] of [['held','held'],['hard','lost'],['pending','du
 // En un registro mixto solo habla la serie de comprobar, no lo explorado ni el tempo general.
 assert.equal(read(['2026-12-04',day(set('explore',96,'yes'),set('check',96,'no'))]),'lost');assert.equal(read(['2026-12-04',day(set('check',96,'yes'),set('explore',120,'no'))]),'held')
 assert.equal(read(['2026-12-04',{...day(set('explore',116,'yes'),set('check',96,'no')),goodBpm:'116',bpm:'116'}]),'lost')
+// Tampoco la valoración general: sin resultado en la serie de comprobar sigue pendiente, con ella o sin ella, y con cualquier nota.
+for(const general of [{},{rating:5},{rating:1},{rating:5,goodBpm:'96',aimMet:'yes',effort:2,bpm:'96',attempt:'3',ok:'3'}])for(const own of [set('check',96),set('check',96,null,{ok:'3',attempt:'3'})]){
+ const mixed=day(set('explore',116,'yes'),own);assert.equal(read(['2026-12-04',{...mixed,...general}]),'due',JSON.stringify([general,own]))
+ for(const [returned,expected] of [['held','held'],['hard','lost'],['pending','due']])assert.equal(read(['2026-12-04',{...mixed,...general,returned}]),expected,'manda la respuesta: '+returned)
+}
+// Con resultado en la serie, la valoración general no lo cambia.
+for(const rating of [1,5])for(const [outcome,expected] of [['yes','held'],['no','lost']])assert.equal(read(['2026-12-04',{...day(set('explore',116,'yes'),set('check',96,outcome)),rating}]),expected,rating+' '+outcome)
+// Si todo el registro es comprobar, su valoración sí es de la comprobación.
+assert.equal(read(['2026-12-04',{...day(set('check',96)),rating:5}]),'held')
+// Sin tempo con el que comparar y sin valoración propia, vale el resultado anotado en la serie de comprobar.
+{const quiet=(outcome,general={},rest=[{purpose:'explore',outcome:'yes'}])=>{const d=progressDiary([{...c,b:{...c.b,bpm:''},days:[['2026-12-01',{done:true,rating:4,sets:[{purpose:'consolidate',outcome:'yes'}],recheck:'2026-12-04'}],['2026-12-04',{done:true,...general,sets:[...rest,{purpose:'check',...(outcome?{outcome}:{})}]}]]}]);return followUps(d,now,exerciseId(b))[0].status}
+ for(const general of [{},{rating:1},{rating:5}])assert.deepEqual(['yes','partly','no',''].map(x=>quiet(x,general)),['held','lost','lost','due'],JSON.stringify(general))
+ assert.deepEqual(['yes','no',''].map(x=>quiet(x,{},[])),['held','lost','due'])}
 // Explorar primero no impide que una comprobación posterior responda.
 assert.equal(read(['2026-12-04',day(set('explore',96,'yes'))],['2026-12-09',day(set('check',96,'yes'))]),'held')
 console.log('OK Explorar o practicar deja la comprobación pendiente; comprobar o responder al volver la contesta.')

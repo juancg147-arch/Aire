@@ -73,15 +73,15 @@ export function learningText(r){
 const rowsOf=(d,now)=>d.sessions.flatMap(s=>s.done&&validDay(s.date)&&s.date<=now?s.items.flatMap((b,j)=>hasResult(s.results[j])?[rowRef(d,s,j)]:[]):[]).sort((a,b)=>a.date.localeCompare(b.date))
 const sameTask=(a,b)=>exerciseId(a.b)===exerciseId(b.b)&&(a.b.practice||'')===(b.b.practice||'')
 const isCheck=x=>x.purpose==='check'
-// Con series de otra intención en el mismo registro, solo hablan las de comprobar: ni su tempo ni su recuento responden por ellas.
-const checked=r=>{const all=r.sets||[],own=all.filter(isCheck);return own.length&&own.length<all.length?{...r,sets:own,bpm:'',goodBpm:'',attempt:'',ok:''}:r}
+// Con series de otra intención en el mismo registro, solo hablan las de comprobar: ni el tempo, ni el recuento ni la valoración generales responden por ellas.
+const checked=r=>{const all=r.sets||[],own=all.filter(isCheck);return own.length&&own.length<all.length?{...r,sets:own,bpm:'',goodBpm:'',attempt:'',ok:'',rating:''}:r}
 export function compareLater(first,later){
  if(key(first.b,first.r)!==key(later.b,later.r))return 'other'
  if(later.r.returned)return {held:'held',hard:'lost'}[later.r.returned]||'unrated'
  const r=checked(later.r),before=tempos(first.r).good,now=tempos(r).good
- const judged=has(r.rating)||has(r.goodBpm)||sequence(r).some(x=>x.outcome)
+ const steps=sequence(r).filter(isCheck),judged=has(r.rating)||has(r.goodBpm)||sequence(r).some(x=>x.outcome)
  if(!later.r.done||later.session.partial||!judged)return 'unrated'
- return (before?now!=null&&now>=before:reliable({...later,r}))?'held':'lost'
+ return (before?now!=null&&now>=before:has(r.rating)||!steps.some(x=>x.outcome)?reliable({...later,r}):steps.some(x=>x.outcome==='yes'))?'held':'lost'
 }
 export const checkText={pending:'Pendiente',due:'Por comprobar',held:'Se mantiene',lost:'No se mantiene todavía'}
 // The player chooses each date. Only a later record that checks the passage answers it, before or
