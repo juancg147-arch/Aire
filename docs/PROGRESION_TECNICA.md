@@ -336,6 +336,15 @@ AIRE-060. `periodProgress(facts, {from, to})` lee un periodo elegido por Juan co
 - No hay un umbral de días para llamar pausa a un hueco, ni se dice por qué ocurrió: puede haber estudio sin anotar.
 - Un periodo pasado se lee sin lo que vino después.
 
+### 4 · Biblioteca como contexto
+AIRE-061. En «Dificultades y estrategias», si la misma dificultad consta en dos días o más, un desplegable enseña lo que documenta Biblioteca de ese material: `materialContext(libraryProfiles(d), id)` (`app/material-context.mjs`).
+
+- Muestra qué trabaja y qué exige según la hipótesis de Aire, los materiales vinculados con su razón y su aviso, lo que falta por cotejar y si la página está confirmada en la copia de Juan.
+- No interpreta el texto de la dificultad, no la explica con el material y no propone sustituirlo. Un vínculo no es una equivalencia.
+- «Repetida» es la misma, escrita igual, en días distintos y dentro del periodo elegido. No es un umbral pedagógico ni activa nada.
+- Una variante propia dice de dónde viene y no hereda lo documentado. Sin perfil, se dice que Biblioteca aún no lo describe.
+- El entrenador (`trainer.mjs`) sigue sin leer los perfiles.
+
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 

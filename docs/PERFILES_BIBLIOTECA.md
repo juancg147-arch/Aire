@@ -1,6 +1,6 @@
 # Perfiles técnicos de la Biblioteca
 
-`libraryProfiles(diary)` en `app/knowledge/library-profiles.mjs` devuelve una proyección de lectura para el catálogo existente. Cada ficha conserva el `exerciseId`, la categoría principal y los valores de «También trabaja». Los perfiles describen material que el futuro entrenador podrá consultar. Su consumo por el entrenador o la interfaz se hará en otro cambio.
+`libraryProfiles(diary)` en `app/knowledge/library-profiles.mjs` devuelve una proyección de lectura para el catálogo existente. Cada ficha conserva el `exerciseId`, la categoría principal y los valores de «También trabaja». Los perfiles describen material que el futuro entrenador podrá consultar. Evolución los muestra como contexto junto a una dificultad repetida (AIRE-061). Su consumo por el entrenador se hará en otro cambio.
 
 | Campo | Qué representa |
 | --- | --- |
