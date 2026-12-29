@@ -1,0 +1,49 @@
+// AIRE-063 · Piloto de #148: decide si un PR PODRÍA fusionarse solo. Solo calcula: no lee GitHub, no escribe y no fusiona.
+// Falla cerrado: un dato que falte o no se reconozca excluye.
+
+// Rutas exactas que describen, no deciden. Ampliarla exige revisión y el visto bueno de Juan.
+export const PATHS=['docs/BIBLIOTECA_COBERTURA.md','docs/BIBLIOTECA_PRIORIDADES.md','docs/BIBLIOTECA_SIGUIENTE_LOTE.md','docs/ENTORNO_PRUEBAS.md']
+const NEW_TEST=/^scripts\/check-aire-\d{3}\.mjs$/
+export const CHECKS=['Compilación y pruebas','Recorridos en Chromium y WebKit','Resumen en el PR']
+const DAYS=7*864e5,SHA=/^[0-9a-f]{40}$/
+const SENSITIVE=/BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|[\w.+-]+@[\w-]+\.[a-z]{2,}/
+
+export function window_(pilot,now){
+ const a=Date.parse(pilot?.start),b=Date.parse(pilot?.end),t=+now
+ if(pilot?.enabled!==true)return 'el piloto no está activado'
+ if(!(a<b)||b-a>DAYS)return 'el piloto no tiene un inicio y un fin válidos, de siete días como máximo'
+ if(pilot.stopped!==false)return 'parada activada o sin confirmar'
+ return t>=a&&t<b?'':'fuera del plazo del piloto'
+}
+export function eligible({pilot,pr,now}){
+ const out=[],no=(bad,why)=>{if(bad)out.push(why)}
+ const closed=window_(pilot,now);no(closed,closed)
+ if(!pr){return {ok:false,reasons:[...out,'sin datos del PR']}}
+ no(pr.state!=='open'||pr.draft!==false,'no está abierto y listo')
+ no(pr.base!=='main'||pr.sameRepository!==true,'no va de una rama del repositorio hacia main')
+ no(!SHA.test(pr.head)||!SHA.test(pr.baseSha),'falta el SHA')
+ no(pr.baseSha!==pr.mainSha||pr.behindBy!==0,'no está al día con main')
+ no(pr.mergeable!==true,'conflicto o sin calcular')
+ const files=pr.files
+ no(!Array.isArray(files)||!files.length||files.length!==pr.changedFiles,'lista de archivos vacía o incompleta')
+ for(const f of Array.isArray(files)?files:[]){
+  const doc=PATHS.includes(f.path)&&f.status==='modified',test=NEW_TEST.test(f.path)&&f.status==='added'
+  no(!doc&&!test,'archivo excluido: '+f.path+' ('+f.status+')')
+  no(typeof f.patch!=='string','diff sin contenido o binario: '+f.path)
+  no(typeof f.patch==='string'&&SENSITIVE.test(f.patch),'posible dato sensible: '+f.path)
+ }
+ for(const name of CHECKS){
+  const runs=(pr.checks||[]).filter(r=>r.name===name&&r.sha===pr.head)
+  // Solo los recorridos pueden omitirse: ningún archivo admitido llega a una pantalla.
+  no(!runs.length||runs.some(r=>r.status!=='completed'||!(r.conclusion==='success'||r.conclusion==='skipped'&&/Recorridos/.test(name))),'comprobación sin superar: '+name)
+ }
+ no((pr.checks||[]).some(r=>r.sha!==pr.head||r.status!=='completed'||!['success','skipped'].includes(r.conclusion)),'hay comprobaciones de otra versión, en marcha o en rojo')
+ const r=pr.review
+ no(!r||r.ok!==true||r.sha!==pr.head||r.authenticated!==true||!r.family||r.family===pr.family||!pr.family,'sin conformidad independiente y autenticada de esta versión')
+ no(pr.objections!==false,'hay objeciones o no se han comprobado')
+ no(pr.authorizedIssue!==true,'su issue no consta autorizado')
+ no(pr.pendingDecision!==false,'hay una decisión pendiente o sin comprobar')
+ no(pr.dependenciesMet!==true,'dependencias sin integrar o sin comprobar')
+ no(pr.deploys!==false,'podría publicar o desplegar')
+ return {ok:!out.length,reasons:out}
+}
