@@ -50,6 +50,8 @@ jobs:
         if: steps.vigente.outputs.si == 'si'
         with:
           node-version: 22
+          # Sin caché en el trabajo que usa la credencial.
+          package-manager-cache: false
       - name: Compilar, sin credenciales
         if: steps.vigente.outputs.si == 'si' && env.ACCION != 'cerrar'
         run: npm run install:ci && if [ "$ACCION" = actualizar ]; then npm run build; fi
