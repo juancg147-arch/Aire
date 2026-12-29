@@ -33,7 +33,9 @@ export function eligible({pilot,pr,now}){
  no(pr.mergeable!==true,'conflicto o sin calcular')
  const files=pr.files
  no(!Array.isArray(files)||!files.length||files.length!==pr.changedFiles,'lista de archivos vacía o incompleta')
- for(const f of Array.isArray(files)?files:[]){
+ const list=Array.isArray(files)?files.filter(f=>f&&typeof f.path==='string'):[]
+ no(Array.isArray(files)&&(list.length!==files.length||new Set(list.map(f=>f.path)).size!==list.length),'archivos repetidos o sin datos')
+ for(const f of list){
   // Las pruebas, aun nuevas, ejecutan código: manual mientras no haya una verificación de su diff completo.
   no(!(PATHS.includes(f.path)&&f.status==='modified'),'archivo excluido: '+f.path+' ('+f.status+')')
   no(!whole(f),'diff vacío, incompleto o binario: '+f.path)
