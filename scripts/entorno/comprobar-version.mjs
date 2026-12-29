@@ -82,7 +82,8 @@ async function main(){
    last=await diary();await start(nextDir);must(isDeepStrictEqual((await diary()).log,last.log),'no se puede volver a la nueva');return 'se conserva lo registrado con la nueva, y se puede volver a ella'
   })
   await stop()
-  if(!process.argv.includes('--sin-pantalla'))await step('Recorrido en pantalla',async()=>{const r=spawnSync(process.execPath,['scripts/entorno/recorrido.cjs'],{cwd:nextDir,encoding:'utf8',maxBuffer:1e8});const out=(r.stdout+r.stderr).trim().split('\n');must(!r.status,out.filter(x=>/FALLO|Error/.test(x))[0]||out.at(-1));return out.filter(x=>x.startsWith('OK')).length+' comprobaciones con iPhone e iPad simulados, sin conexión y recuperación de borradores'})
+  if(!process.argv.includes('--sin-pantalla'))// Siempre Chromium: el recorrido solo prueba el uso sin conexión con ese motor.
+  await step('Recorrido en pantalla',async()=>{const r=spawnSync(process.execPath,['scripts/entorno/recorrido.cjs'],{cwd:nextDir,encoding:'utf8',maxBuffer:1e8,env:{...process.env,AIRE_NAVEGADOR:'chromium'}});const out=(r.stdout+r.stderr).trim().split('\n');must(!r.status,out.filter(x=>/FALLO|Error/.test(x))[0]||out.at(-1));return out.filter(x=>x.startsWith('OK')).length+' comprobaciones con iPhone e iPad simulados, sin conexión y recuperación de borradores'})
  }catch{}finally{await stop();rmSync(data,{recursive:true,force:true})}
  const text=report({next,before,steps,migrations}),file=join(home,'informe-'+sha.slice(0,7)+'.md');write(file,text);console.log('\n'+text+'\n'+file);if(!text.startsWith('# Apta'))process.exitCode=1
 }
