@@ -322,6 +322,20 @@ AIRE-059. `registerProgress(facts, records)` lee las cinco facetas de `registerK
 
 El registro previsto, escrito como texto («Do4–Sol5»), no se interpreta ni cuenta como nota alcanzada.
 
+### 3 · A lo largo del tiempo
+AIRE-060. `periodProgress(facts, {from, to})` lee un periodo elegido por Juan con las mismas cuentas de 1A. Las 4 y 12 semanas son atajos para mirar, no plazos. El periodo no se guarda.
+
+| Pregunta | Respuesta |
+|---|---|
+| Qué se comprobó | Las vueltas otro día dentro del periodo, medidas desde su último resultado favorable, aunque sea anterior. Si ese día hubo otro trabajo relacionado y no consta el orden, no cuenta como comprobación: va aparte o, si la condición tiene además una vuelta válida, señalada en la misma línea. |
+| Qué se mantuvo | «Se mantuvo» solo si Juan anotó «Conseguido» o «Se conserva». Con recuentos se dan los recuentos. |
+| Qué no se volvió a tocar | Condiciones anteriores sin registro en el periodo, con su última fecha. Es un hueco, no una pérdida. |
+| Qué pasó tras una pausa | Los días seguidos sin registro más largos con la vuelta dentro del periodo; antes y después, solo en la misma condición. |
+
+- Un registro es una sola vuelta: si trae recuento y respuesta «al volver», se leen juntos.
+- No hay un umbral de días para llamar pausa a un hueco, ni se dice por qué ocurrió: puede haber estudio sin anotar.
+- Un periodo pasado se lee sin lo que vino después.
+
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 
