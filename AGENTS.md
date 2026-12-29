@@ -21,10 +21,10 @@ La lista de PR de GitHub es el tablero. El autor mantiene las etiquetas y el rev
 | `bloqueado` | Autor | Espera a otro PR, escrito como «Depende de #N» en la primera línea |
 | `probar en Aire Pruebas` | Autor | Hay algo que Juan puede mirar cuando se integre y se actualice el entorno |
 
-- **Preparado para integrar:** marca verde, `revisado` y sin `bloqueado`. El color y el comentario automático del PR dicen si las pruebas esperan, fallan o no terminaron.
+- **Preparado para integrar:** no es un borrador, no tiene conflictos ni `bloqueado`, y tanto la marca verde como el «Conforme en SHA» son de su última versión. Falta además la autorización de Juan. Una marca verde o una etiqueta anteriores al último cambio no valen. Si unir `main` cambia el resultado o el alcance, se vuelve a revisar. El color y el comentario automático del PR dicen si las pruebas esperan, fallan o no terminaron.
 - **Orden:** primero los PR de los que dependen otros. Antes de editar, mirar los archivos de los PR abiertos; si coinciden, acordar el orden en el issue. Cuando `main` avance, unir `main` a la rama, sin reescribirla.
 - **Relevo:** antes de agotar la cuota, subir el trabajo aunque esté incompleto, con el PR en borrador, y comentar en el issue el SHA remoto, qué funciona, qué falla y el siguiente paso exacto.
-- **Última versión estable:** el último commit de `main` en verde. La franja de Aire Pruebas muestra cuál tiene. [Volver atrás](docs/ENTORNO_PRUEBAS.md#cerrar-volver-atrás-y-recuperar).
+- **Versiones, sin confundirlas:** el último commit de `main` en verde es un *candidato comprobado en GitHub*. La franja de Aire Pruebas muestra cuál tiene ella. La versión estable es la publicada con autorización de Juan. Ninguna etiqueta publica, y los recorridos simulados no prueban un iPhone o iPad real. [Volver atrás](docs/ENTORNO_PRUEBAS.md#cerrar-volver-atrás-y-recuperar).
 
 ## Autonomía
 - Trabajar sobre una rama por tarea, con una base identificada y datos sintéticos. Proteger estable y producción; no hacer push directo a la rama estable ni auto-publicar.
