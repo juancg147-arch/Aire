@@ -60,6 +60,32 @@ export function compareConditions(family,a,b,{linked=false}={}){
  const load=exposure(a,b),effort=[a.effort,b.effort],supports=precision?['precision',...(!around.length&&load.same&&effort.every(x=>x!==null)?['effort']:[])]:[]
  return {level,reason,differs,oneSided,unstated,context:around,material:parts,supports,effort,exposure:load}
 }
+// Sentido de un cambio, solo si hay números: «8 · 8» son valores nota a nota y solo cuentan si todos van a la vez.
+// `null` es distinto sin más: una nota, una articulación o un texto no son más ni menos.
+function direction(a,b){
+ const nums=v=>typeof v==='number'?[v]:/^[\d.]+( · [\d.]+)*$/.test(v)?v.split(' · ').map(Number):null,x=nums(a),y=nums(b)
+ if(!x||!y||x.length!==y.length)return null
+ const steps=x.map((v,i)=>Math.sign(y[i]-v))
+ return steps.every(s=>s>=0)?'more':steps.every(s=>s<=0)?'less':null
+}
+// Qué cambia de una condición a otra de `conditions`, eje por eje. No lo resume en dificultad ni en carga, y no dice cuál es mejor.
+// `role`: «task» define la tarea; «context» la rodea, y puede tener varios valores en una misma condición.
+export function conditionChange(progress,attempts,from,to){
+ const id=x=>x.sessionId+'|'+x.index+'|'+x.order,sides=[from,to].map(i=>progress.conditions[i])
+ if(!sides[0]||!sides[1]||from===to)throw Error('Para comparar hacen falta dos condiciones distintas.')
+ const own=sides.map(x=>{const refs=new Set(x.exposure.refs.map(id));return attempts.filter(a=>refs.has(id(a.ref)))})
+ const typical=own.map(xs=>xs.filter(x=>result(x)&&!x.conflict).at(-1)??xs.at(-1)),{level,reason}=compareConditions(progress.family,...typical)
+ const axes=Object.keys(sides[0].axes),task=axes.filter(k=>sides[0].axes[k]!==sides[1].axes[k]).map(k=>{
+  const [a,b]=sides.map(x=>x.axes[k]);return {axis:k,role:'task',from:[a],to:[b],oneSided:a===null||b===null,direction:a===null||b===null?null:direction(a,b)}
+ })
+ const around=context.filter(k=>!axes.includes(k)).flatMap(k=>{
+  const [a,b]=own.map(xs=>[...new Set(xs.map(x=>x.axes[k]))])
+  if(a.length===b.length&&a.every(v=>b.includes(v)))return []
+  const known=a.length===1&&b.length===1,oneSided=[a,b].some(v=>v.every(z=>z===null))
+  return [{axis:k,role:'context',from:a,to:b,oneSided,direction:known&&!oneSided?direction(a[0],b[0]):null}]
+ })
+ return {level,reason,changes:[...task,...around]}
+}
 // Lo previsto igual no demuestra la misma carga: sin medir ejecución y descanso no se sabe. No hay margen aprobado:
 // solo es la misma si lo medido coincide exactamente, y los valores quedan a la vista.
 function exposure(a,b){
