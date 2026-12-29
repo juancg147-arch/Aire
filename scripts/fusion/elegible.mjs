@@ -3,7 +3,6 @@
 
 // Rutas exactas que describen, no deciden. Ampliarla exige revisión y el visto bueno de Juan.
 export const PATHS=['docs/BIBLIOTECA_COBERTURA.md','docs/BIBLIOTECA_PRIORIDADES.md','docs/BIBLIOTECA_SIGUIENTE_LOTE.md','docs/ENTORNO_PRUEBAS.md']
-const NEW_TEST=/^scripts\/check-aire-\d{3}\.mjs$/
 export const CHECKS=['Compilación y pruebas','Recorridos en Chromium y WebKit','Resumen en el PR']
 export const FAMILIES=['Claude','ChatGPT/Codex']
 const DAYS=7*864e5,SHA=/^[0-9a-f]{40}$/
@@ -28,13 +27,15 @@ export function eligible({pilot,pr,now}){
  const files=pr.files
  no(!Array.isArray(files)||!files.length||files.length!==pr.changedFiles,'lista de archivos vacía o incompleta')
  for(const f of Array.isArray(files)?files:[]){
-  const doc=PATHS.includes(f.path)&&f.status==='modified',test=NEW_TEST.test(f.path)&&f.status==='added'
-  no(!doc&&!test,'archivo excluido: '+f.path+' ('+f.status+')')
+  // Las pruebas, aun nuevas, ejecutan código: manual mientras no haya una verificación de su diff completo.
+  no(!(PATHS.includes(f.path)&&f.status==='modified'),'archivo excluido: '+f.path+' ('+f.status+')')
   no(typeof f.patch!=='string','diff sin contenido o binario: '+f.path)
   no(typeof f.patch==='string'&&SENSITIVE.test(f.patch),'posible dato sensible: '+f.path)
  }
  for(const name of CHECKS){
   const runs=(pr.checks||[]).filter(r=>r.name===name&&r.sha===pr.head)
+  // La comprobación debe ser de esta versión sobre esta base.
+  no(runs.some(r=>r.baseSha!==pr.baseSha),'comprobación hecha sobre otra base o sin constancia: '+name)
   // Solo los recorridos pueden omitirse: ningún archivo admitido llega a una pantalla.
   no(!runs.length||runs.some(r=>r.status!=='completed'||!(r.conclusion==='success'||r.conclusion==='skipped'&&/Recorridos/.test(name))),'comprobación sin superar: '+name)
  }

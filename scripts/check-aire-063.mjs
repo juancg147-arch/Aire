@@ -6,12 +6,15 @@ const head='a'.repeat(40),base='b'.repeat(40),now=new Date('2027-01-02T00:00:00Z
 const pilot={enabled:true,stopped:false,start:'2027-01-01T00:00:00Z',end:'2027-01-08T00:00:00Z'}
 const file=(path,status='modified',patch='+texto')=>({path,status,patch})
 const pr=(more={})=>({state:'open',draft:false,base:'main',sameRepository:true,head,baseSha:base,mainSha:base,behindBy:0,mergeable:true,files:[file(PATHS[0])],changedFiles:1,
- checks:CHECKS.map(name=>({name,sha:head,status:'completed',conclusion:name.startsWith('Recorridos')?'skipped':'success'})),
+ checks:CHECKS.map(name=>({name,sha:head,baseSha:base,status:'completed',conclusion:name.startsWith('Recorridos')?'skipped':'success'})),
  review:{ok:true,sha:head,authenticated:true,family:'ChatGPT/Codex'},family:'Claude',objections:false,authorizedIssue:true,pendingDecision:false,dependenciesMet:true,deploys:false,...more})
 const run=(more,p=pilot,t=now)=>eligible({pilot:p,pr:pr(more),now:t})
 
 assert.deepEqual(run(),{ok:true,reasons:[]})
-assert(run({files:[file('scripts/check-aire-999.mjs','added')]}).ok)
+// Ni una prueba nueva: ejecuta código.
+assert(!run({files:[file('scripts/check-aire-999.mjs','added',"+writeFileSync('x','y')")]}).ok)
+// Misma punta, main avanzó y la comprobación es de la base anterior.
+const moved='d'.repeat(40);assert(!run({baseSha:moved,mainSha:moved}).ok);assert(!run({checks:pr().checks.map(x=>({...x,baseSha:undefined}))}).ok)
 const other='c'.repeat(40),checks=c=>pr().checks.map((x,i)=>i?x:{...x,...c})
 for(const [why,more] of Object.entries({
  'borrador':{draft:true},'otra base':{base:'otra'},'fork':{sameRepository:false},'SHA nuevo':{head:other},'la base cambió':{mainSha:other},'atrasado':{behindBy:1},'conflicto':{mergeable:null},

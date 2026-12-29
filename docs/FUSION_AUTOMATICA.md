@@ -6,8 +6,8 @@
 Están en `scripts/fusion/elegible.mjs` y sus casos en `scripts/check-aire-063.mjs`. Ante un dato que falte, manual.
 
 - Piloto activado expresamente, con inicio y fin UTC de siete días como máximo y sin parada.
-- Solo cambios en cuatro documentos descriptivos (`PATHS`) y pruebas nuevas. Nada de roadmap, pedagogía, coordinación, permisos, flujos, dependencias ni aplicación; ningún borrado, renombrado o binario.
-- PR al día con `main`, sin conflicto, con las comprobaciones de esa versión superadas y conformidad autenticada de otra familia para ese SHA.
+- Solo cambios en cuatro documentos descriptivos (`PATHS`). Las pruebas, también las nuevas, ejecutan código y van a mano. Nada de roadmap, pedagogía, coordinación, permisos, flujos, dependencias ni aplicación; ningún borrado, renombrado o binario.
+- PR al día con `main`, sin conflicto, con las comprobaciones de esa versión, hechas sobre esa misma base, superadas y conformidad autenticada de otra familia para ese SHA.
 - Issue autorizado, sin decisión pendiente, dependencias integradas y sin posibilidad de publicar o desplegar.
 
 La lista de documentos y la de datos sensibles son una propuesta para revisar; la segunda no sustituye la lectura del diff.
