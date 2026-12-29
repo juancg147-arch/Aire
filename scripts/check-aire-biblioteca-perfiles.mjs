@@ -4,6 +4,8 @@ import {exerciseId} from '../app/identity.mjs'
 import {libraryProfiles} from '../app/knowledge/library-profiles.mjs'
 import {libraryResearch} from '../app/knowledge/library-research.mjs'
 import {reviewFixture} from './b743-fixture.mjs'
+import {proposeWeek,weekOptions,weekSettings} from '../app/week.mjs'
+import {sumsForRows} from '../app/evolution.mjs'
 
 const diary = reviewFixture()
 const entries = catalogueEntries(diary)
@@ -94,3 +96,66 @@ assert.deepEqual(byId(g.id).relations,[],'un destino sin coincidencia deja de se
 assert.deepEqual(diary.sessions,before.sessions)
 assert.deepEqual(diary.cycles,before.cycles)
 console.log('OK Biblioteca · perfiles exactos, condiciones y demandas separadas, vínculos dirigidos, Friedrich e historial.')
+
+// El lote conserva fichas legadas, separa modalidades de bending y no altera la semana predeterminada.
+const now = '2026-12-13'
+const sample = reviewFixture(now)
+const completeCatalogue = catalogueEntries(sample)
+const fresh = libraryProfiles(sample)
+const additions = [
+ ['mo','Flexibilidad · ejercicio 1 (PDF 76)','76',4,'F1',['F2']],
+ ['bm','Bending · B1 cromático','19',2,'B',['R2','S']],
+ ['bm','Bending · B2 diatónico','20',2,'B',['R2','S']]
+]
+const newIds = new Set(additions.map(([method,name,page,category,facet,secondaries]) => {
+ const p = fresh.find(x => x.methodId === method && x.name === name)
+ assert.equal(p.reference,'PDF '+page)
+ assert.equal(p.category,category)
+ assert.equal(p.source.research.kind,'method-material')
+ assert.equal(p.source.research.locatorStatus,'V')
+ assert.equal(p.source.personalVerification,'pending')
+ assert.equal(p.primaryObjective.facet,facet)
+ assert.deepEqual(p.secondaryFacets,secondaries)
+ assert.deepEqual(p.also,[],'las hipótesis no se asignan al ejercicio guardado')
+ assert.equal(p.adjustments.origin,'aire-hypothesis')
+ assert.equal(p.conditions.configured.bpm,null)
+ assert(p.source.research.edition)
+ for (const link of p.relations) {
+  assert.equal(link.type,'task-affinity')
+  assert.equal(link.origin,'aire-hypothesis')
+ }
+ return p.id
+}))
+assert.equal(newIds.size,3)
+for (const [page,name] of [['19','bending · b1 cromático'],['20','bending · b2 diatónico']]) {
+ const id = JSON.stringify(['benjamín moreno',name,'pdf '+page,''])
+ assert(newIds.has(id),'el crédito de sección no forma parte del identificador del libro')
+ const p = fresh.find(x => x.id === id)
+ assert.match(p.source.research.family,/Moreno\/Aubier/)
+}
+const molina76 = fresh.find(p => p.source.guide?.locator === '76' && newIds.has(p.id))
+assert.match(molina76.source.research.pattern,/cambios de posición/)
+assert.equal(molina76.conditions.documented.density,null)
+
+const oldMolina = fresh.find(p => p.methodId === 'mo' && p.name === 'Flexibilidad · rutina I')
+assert.equal(oldMolina.reference,'PDF 12–15')
+assert.equal(oldMolina.source.research,null)
+assert.equal(fresh.find(p => p.name === 'Bending habitual').source.research,null)
+
+for (const d of [sample,{...reviewFixture(now),sessions:[],cycles:[],agenda:[],custom:[],weeklyPlans:[],libraryPrefs:undefined}]) {
+ const choices = weekOptions(d)
+ const previousChoices = choices.map(group => group.filter(x => !newIds.has(x.id)))
+ const config = weekSettings(d,now,choices)
+ assert.deepEqual(config,weekSettings(d,now,previousChoices))
+ assert.deepEqual(proposeWeek(d,config,{now,minute:0,choices}),proposeWeek(d,config,{now,minute:0,choices:previousChoices}))
+}
+const [molina,b1,b2] = [...newIds].map(id => completeCatalogue.find(x => x.id === id).b)
+const snapshot = structuredClone(sample.sessions)
+const personalB1 = savePersonalExercise(sample,{...b1,variant:'Con pausa personal',rest:'9'},b1)
+const personalProfile = libraryProfiles(sample).find(x => x.id === personalB1.exerciseId)
+assert.equal(personalProfile.source.research,null)
+assert.deepEqual(personalProfile.relations,[{type:'personal-variant',targetId:exerciseId(b1)}])
+assert.deepEqual(sample.sessions,snapshot)
+const rows = [molina,b1,b2].map(b => ({b,r:{timedPlay:120,elapsed:120}}))
+assert.deepEqual([4,2,8,1].map(c => sumsForRows(rows.filter(r => r.b.c === c)).play),[120,240,0,0])
+console.log('OK Molina PDF 76 y Moreno B1/B2: identidad, fuentes, variante, tiempos y propuestas semanales.')

@@ -65,7 +65,7 @@ export function libraryProfiles(d) {
     guide:guide ? {origin:"guides.js",methodId:guide[0],name:guide[1],locator:guide[2],exact:entry.source.exact} : null,
     personalVerification:verificationFor(d,entry),
     research:research ? {locatorStatus:research.locatorStatus,kind:research.kind,scope:match.match === 'document' ? 'document' : research.scope,
-     evidence:research.evidence,anchor:research.anchor} : null
+     evidence:research.evidence,anchor:research.anchor,...research.context} : null
    },
    primaryObjective:research ? {...research.primary,origin:hypothesis} : null,
    facetOrigin:hypothesis, facetScope:research?.facetScope ?? research?.scope ?? null,
@@ -73,6 +73,7 @@ export function libraryProfiles(d) {
    technicalDemand:{factorOrigin:hypothesis,personalGrade:technical || null,factors:[...(research?.technical || [])]},
    physicalDemand:{factorOrigin:hypothesis,personalGrade:physical || null,factors:[...(research?.physical || [])]},
    conditions:{configured:configuredConditions(entry.b),documented:research ? {...research.conditions} : null},
+   ...(research?.adjustments ? {adjustments:{origin:hypothesis,parameters:[...research.adjustments]}} : {}),
    relations
   }
  })

@@ -2,6 +2,8 @@
 
 Inventario del catálogo de base en `main` `4be1f86cf5565cb9cc309fd42945a88109465aa4`, con un diario vacío. El alcance son los métodos, localizadores, fichas y configuraciones que ofrece el código. Los informes de investigación aportan los cotejos editoriales citados. El inventario no requiere abrir copias privadas, partituras ni el historial de Juan. Reutiliza el análisis de los bloques [17](investigacion/17-matriz-multidimensional-metodos.md), [22](investigacion/22-integracion-funcional-metodos.md) y [24](investigacion/24-validacion-pedagogica-integrada.md).
 
+El recuento conserva la fotografía de base. La ampliación posterior de Molina y Moreno añade tres fichas y un método; los localizadores y próximos lotes se detallan en [Perfiles de Biblioteca](PERFILES_BIBLIOTECA.md).
+
 ## Cobertura comprobada
 
 Hay **24 entradas de `books`, 56 fichas de guía y 132 identidades de ejercicio**. Biblioteca las agrupa bajo 25 métodos visibles, incluido el grupo de Cichowicz cuya versión queda por determinar. Entre las 132, 56 coinciden exactamente con una ficha de guía, 68 reciben una guía orientativa y 8 carecen de guía. Una coincidencia exacta indica identidad de ficha de Aire. Puede corresponder a una selección, un intervalo de páginas, material propio o una referencia sin edición verificada. El origen de catálogo es otra dimensión: hay 53 `reference`, 61 `configuration` y 18 `personal` en esta base. Las variantes guardadas por el usuario solo aparecen al consultar su propio diario.

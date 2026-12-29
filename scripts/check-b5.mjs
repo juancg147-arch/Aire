@@ -12,9 +12,20 @@ const test=(name,fn)=>{fn();console.log('OK '+name)}
 const base=()=>migrate(teacher()),all={...filterDefaults(),period:'all'},now='2026-12-24'
 test('B5.01 Proyección común única por ID; no elimina variantes ni documentos ambiguos',()=>{
  const d=base(),before=JSON.stringify(d),e=catalogueEntries(d)
- assert.equal(new Set(e.map(x=>x.id)).size,e.length);assert.equal(e.length,132)
- assert.equal(methodsFor(d,e).length,25); // AIRE-005: Cichowicz sin concretar, aparte de la hoja breve
- assert.equal(e.filter(x=>x.source?.exact).length,56)
+ const additions=[['mo','Flexibilidad · ejercicio 1 (PDF 76)','76'],['bm','Bending · B1 cromático','19'],['bm','Bending · B2 diatónico','20']]
+ const addedIds=new Set()
+ for(const [method,name,page] of additions){
+  const matches=e.filter(x=>x.method===method&&x.b.name===name)
+  assert.equal(matches.length,1,name)
+  assert.equal(matches[0].b.ref,'PDF '+page)
+  assert.equal(matches[0].source?.exact,true)
+  addedIds.add(matches[0].id)
+ }
+ const previous=e.filter(x=>!addedIds.has(x.id))
+ assert.equal(new Set(e.map(x=>x.id)).size,e.length)
+ assert.equal(previous.length,132)
+ assert.equal(methodsFor(d,e).length,26) // 25 métodos previos y El centro tonal
+ assert.equal(previous.filter(x=>x.source?.exact).length,56)
  for(const x of e)assert(catalogChoices(d,x.b.c).some(b=>exerciseId(b)===x.id))
  assert.equal(JSON.stringify(d),before)
 })
