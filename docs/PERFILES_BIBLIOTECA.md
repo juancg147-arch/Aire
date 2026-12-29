@@ -15,7 +15,7 @@ El campo `source.research.kind` identifica solo el material original o la adapta
 
 Según 17 §2.3, `aire-hypothesis` marca las propuestas de Aire en `primaryObjective.origin`, `facetOrigin` (principal y secundarias), `factorOrigin` de cada demanda y afinidades o complementos. En VC I, `facetScope` conserva el conjunto A–J aunque el ancla sea A.
 
-El piloto cubría once fichas de guía. Con Molina y Moreno, la consulta devuelve veintitrés perfiles de ficha. Friedrich breve también aporta contexto de documento a las configuraciones habituales del catálogo. La comprobación de identidad y localizador es conservadora: cambiar nombre, variante o referencia devuelve la ficha y sus valoraciones, pero deja pendiente la coincidencia del perfil documentado. Las fichas personales conservan su propio ID y configuración. Una variante personal puede navegar a su padre y recibe las valoraciones de su propia ficha.
+El piloto cubría once fichas de guía. Con Molina y Moreno, la consulta devuelve treinta y un perfiles de ficha. Friedrich breve también aporta contexto de documento a las configuraciones habituales del catálogo. La comprobación de identidad y localizador es conservadora: cambiar nombre, variante o referencia devuelve la ficha y sus valoraciones, pero deja pendiente la coincidencia del perfil documentado. Las fichas personales conservan su propio ID y configuración. Una variante personal puede navegar a su padre y recibe las valoraciones de su propia ficha.
 
 Ejemplos: la adaptación de Gekker PDF 4 se dirige a Clarke II. La afinidad de bending Sachs → Stamp pide comprobar excursión, sostén y calidad de retorno. El vínculo de Friedrich breve hacia VC describe otro recorrido y mantiene su papel complementario. La búsqueda futura puede filtrar `primaryObjective.facet` o `secondaryFacets` y presentar estas razones para revisión humana. Los vínculos no se encadenan para producir equivalencias. `libraryProfiles` no genera ni aplica una sustitución.
 
@@ -43,6 +43,10 @@ Validación específica con `node scripts/check-aire-biblioteca-perfiles.mjs` y 
 Las tres guías de #102 resumen los localizadores de los informes. La coincidencia exacta con una guía se muestra aparte de V, que en este lote procede del cotejo anterior, y de la confirmación personal de la copia, que sigue pendiente. Los campos `edition`, `family`, `pattern` (si consta) y `limits` sitúan el alcance dentro de `source.research`. `adjustments` describe dimensiones que Aire propone variar. Cuando se guarda una adaptación personal, conserva el vínculo al ejercicio de partida y su propia valoración. «Bending habitual» sigue siendo una ficha personal con atribución pendiente. Su tempo y sus recorridos no se trasladan a B1 ni B2. El crédito a Davis en PDF 69 de Molina no acredita la procedencia de PDF 76.
 
 Una reducción de BPM puede prolongar la exposición. Para elegir variantes, considerar por separado precisión, ámbito del recorrido, sostén, pausas, respuesta y sensaciones. Los códigos de faceta son hipótesis sobre oportunidades de trabajo y no asignan más minutos ni acreditan cumplimiento.
+
+## Fichas en uso (lote 3 de #123)
+
+Ocho fichas anteriores reciben perfil, sin cambiar identidad ni guía: Clarke I (PDF 7), III (PDF 12–15) y IV (PDF 16); Arban escalas (PDF 58), arpegios (PDF 142) e intervalos (PDF 125); Ost I nº 1 (PDF 3) y II nº 1 (PDF 2). El ancla puede ser más estrecha que la ficha. Los tempos y repeticiones de cada autor no se aplican. Referencias: [13 §2.3](investigacion/13-flexibilidad-molina-bai-lin-ost.md) y [17](investigacion/17-matriz-multidimensional-metodos.md).
 
 ## Próximos lotes propuestos
 
