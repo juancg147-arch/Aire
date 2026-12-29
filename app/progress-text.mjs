@@ -1,6 +1,6 @@
 // Palabras de la lectura individual (docs/PROGRESION_TECNICA.md §8). Solo describe lo que ya dice `exerciseProgress`:
 // ni calcula, ni valora, ni guarda nada. Cada línea cita sus registros.
-import {compareConditions,conditionChange,noteProgress,registerProgress} from './progress.mjs'
+import {compareConditions,conditionChange,noteProgress,registerProgress,periodProgress} from './progress.mjs'
 import {purposes,outcomes,returns,registerKinds} from './learning.mjs'
 import {dateText} from './agenda.mjs'
 import {many} from './words.mjs'
@@ -123,4 +123,20 @@ export function registerReading(facts,records){
  return {absent:absent.length?'Sin anotar: '+absent.map(k=>registerKinds[k][0].toLowerCase()).join(', ')+'. No significa que no salga.':'',
   lines:facets.map(x=>({key:x.key,label:registerKinds[x.key][0],value:x.last.note,refs:x.refs,
    detail:registerKinds[x.key][1]+' · Última vez '+short(x.last.date)+' · '+x.notes.slice(0,5).map(note).join(' · ')+(x.notes.length>5?' · y '+many(x.notes.length-5,'nota')+' más':'')}))}
+}
+// 3 · El periodo en cuatro preguntas. «Se mantuvo» solo si Juan lo anotó; con recuentos se dan los recuentos.
+export function periodReading(facts,conditions,records,range){
+ const p=periodProgress(facts,range),title=i=>conditions.find(x=>x.key===i).title,words=x=>[...kinds.filter(([k])=>x[k]).map(([k,label])=>label+' '+ratio(x[k])),...x.uncounted.filter(u=>u.outcome).map(u=>(purposes[u.purpose]?purposes[u.purpose]+' ':'')+'«'+outcomes[u.outcome]+'»')].join(', ')||noteReading(x,records)?.last||'sin recuento ni resultado'
+ const line=(x,detail,value,refs)=>({key:String(x.position),label:title(x.position),detail,value,refs}),kept=y=>y.returned==='held'||y.outcome==='yes'
+ const groups=[]
+ const add=(key,name,note,lines)=>{if(lines.length)groups.push({key,title:name,note,lines})}
+ const inside=p.conditions.filter(x=>x.inside).sort((a,b)=>b.last.localeCompare(a.last)),checked=inside.filter(x=>x.returns.length)
+ add('checked','Comprobado al volver otro día','Los días se cuentan desde el último resultado favorable anterior.',checked.map(x=>{const y=x.returns.at(-1)
+  return line(x,x.returns.slice(-4).map(z=>short(z.date)+', '+days(z.days)+' después: '+answer(z)+(z.ordered?'':' (ese día hubo otro trabajo relacionado y no consta el orden)')).join(' · '),kept(y)?'Se mantuvo':y.returned?returns[y.returned]:y.attempts===null?outcomes[y.outcome]:ratio(y),x.returns.flatMap(z=>[z.reference,z.ref]))}))
+ add('worked','Trabajado, sin comprobar otro día','',inside.filter(x=>!x.returns.length).map(x=>line(x,words(x.inside)+(x.earlier?' · Antes del periodo: '+short(x.earlier):' · Primera vez en este periodo'),days(x.inside.exposure.days),x.inside.exposure.refs)))
+ add('untouched','Sin registro en este periodo','Es un hueco: no dice si se ha perdido o si se conserva.',p.conditions.filter(x=>!x.inside).sort((a,b)=>b.last.localeCompare(a.last)).map(x=>line(x,'Última vez '+short(x.last),'Hace '+days(x.since),x.refs)))
+ const q=p.pause
+ if(q)add('pause','Al volver tras la pausa más larga',short(q.left)+' → '+short(q.back)+': '+days(q.days)+' sin registrar este ejercicio. No consta si se practicó sin anotarlo.',q.conditions.map(x=>line(x,
+  (x.before?'Antes, '+short(x.before.date)+': '+words(x.before.condition):'Sin registro anterior en esta condición')+' · Al volver: '+words(x.after),'',[...(x.before?x.before.condition.exposure.refs:[]),...x.after.exposure.refs])))
+ return {summary:p.days?days(p.days)+' con registro':'Sin registros de este ejercicio en el periodo.'+(p.last?' El último es del '+short(p.last)+'.':''),groups}
 }

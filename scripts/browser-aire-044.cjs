@@ -41,6 +41,11 @@ async function journey(browser,copy,[name,device]){
   // 2C: cada faceta anotada por separado, y lo no anotado dicho.
   const reg=block().locator('details',{has:p.locator(':scope > summary',{hasText:'Registro, por separado'})});await reg.locator('summary').click();await reg.getByText(/Sin anotar: articulado, dinámico, funcional/).waitFor();await look('Registro')
   await reg.getByRole('button',{name:/^Controlado/}).click();await p.getByRole('dialog').getByRole('heading',{name:'Registro · Controlado'}).waitFor();await p.getByRole('dialog').getByRole('button',{name:'Cerrar'}).first().click();await state.click()
+  // Entrega 3: un periodo elegido aquí, con sus huecos y su pausa. Las fechas propias se pueden cambiar.
+  const time=block().locator('details',{has:p.locator(':scope > summary',{hasText:'A lo largo del tiempo'})});await time.locator('summary').click();await time.getByText('Sin registro en este periodo').waitFor();await time.getByText(/24 días sin registrar/).waitFor();await look('Tiempo')
+  assert.deepEqual(await time.locator('.evoSourceB4 span > b').evaluateAll(a=>a.filter(e=>e.getBoundingClientRect().height>60).map(e=>e.innerText)),[],'los títulos no se aplastan')
+  if(shots)await time.screenshot({path:path.join(shots,name+'-tiempo.png')})
+  await time.getByLabel('Periodo').selectOption('own');await time.getByLabel('Desde').fill('2026-11-01');await time.getByLabel('Hasta').fill('2026-11-30');await time.getByText('6 días con registro').waitFor();await look('Fechas');await time.getByLabel('Hasta').fill('2026-10-01');await time.getByText('Revisa las fechas del periodo.').waitFor();await state.click()
   // De la línea al registro, y del registro a Historial.
   await block().getByRole('button',{name:/^Comprobación 23 dic/}).click();await p.getByText('Registros en los que se basa.',{exact:false}).waitFor();if(shots)await p.screenshot({path:path.join(shots,name+'-registro.png')})
   await p.getByRole('dialog').locator('.evoSourceB4').first().click();await p.waitForTimeout(300)

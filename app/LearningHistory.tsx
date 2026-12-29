@@ -1,12 +1,12 @@
 // @ts-nocheck
 'use client'
 import {useState} from 'react'
-import {dateText} from './agenda.mjs'
+import {dateText,addDays,validDay} from './agenda.mjs'
 import {Identity} from './ExerciseIdentity'
 import {registerKinds,tempos,sequence,stepText,followUps,checkText,registerHistory,difficulties,outcomes} from './learning.mjs'
 import {exerciseFacts,noteFacts,samePractice} from './trainer.mjs'
 import {attemptsOf,exerciseProgress} from './progress.mjs'
-import {progressReading,changeReading,registerReading,hasReading} from './progress-text.mjs'
+import {progressReading,changeReading,registerReading,periodReading,hasReading} from './progress-text.mjs'
 import {exerciseId} from './identity.mjs'
 import {hasNoteResults} from './notes.mjs'
 import {historyKey,rowRef} from './evolution.mjs'
@@ -30,6 +30,20 @@ export function ConditionChange({progress,attempts,conditions,open}){
  <ul>{r.changes.map(x=><li key={x.key}><b>{x.label}</b><br/>{x.detail}{x.context&&' · no define la tarea'}</li>)}</ul>
  <div className="evoCompareB4"><table><thead><tr><th>Limpios / intentos</th><th>{title(from)}</th><th>{title(to)}</th></tr></thead><tbody>{r.rows.map(x=><tr key={x.key}><th style={{fontSize:'.78rem'}}>{x.label}</th>{x.cells.map((c,i)=><td key={i}>{c?<button aria-label={x.label+' · '+title(i?to:from)+' · '+c.text} onClick={open(x.label+' · '+title(i?to:from),c.refs)}>{c.text}</button>:<span aria-label="No consta">—</span>}</td>)}</tr>)}</tbody></table></div>{r.states.map((x,i)=><p className="sub" key={i}><b>{title(i?to:from)}</b>: {x}</p>)}</>}</>
 }
+// Solo se calcula al abrirlo.
+function Later({title,children}){
+ const [shown,S]=useState(false)
+ return <details onToggle={e=>{if(e.target===e.currentTarget)S(e.currentTarget.open)}}><summary>{title}</summary>{shown&&children()}</details>
+}
+// Un periodo elegido por Juan: 4 y 12 semanas son atajos para mirar, no plazos. No se guarda.
+export function PeriodProgress({facts,conditions,records,now,open}){
+ const [kind,K]=useState('4'),[own,O]=useState({from:addDays(now,-27),to:now}),range=kind==='own'?own:{from:kind==='all'?'':addDays(now,1-7*kind),to:now}
+ const valid=kind!=='own'||validDay(own.from)&&validDay(own.to)&&own.from<=own.to,r=valid&&periodReading(facts,conditions,records,range)
+ return <><label>Periodo<select value={kind} onChange={e=>K(e.target.value)}><option value="4">Últimas 4 semanas</option><option value="12">Últimas 12 semanas</option><option value="all">Todo el historial</option><option value="own">Elegir fechas</option></select></label>
+ {kind==='own'&&[['from','Desde'],['to','Hasta']].map(([k,name])=><label key={k}>{name}<input type="date" value={own[k]} max={now} onChange={e=>O({...own,[k]:e.target.value})}/></label>)}
+ {!r?<p>Revisa las fechas del periodo.</p>:<><p className="sub">{r.summary}</p>{r.groups.map(g=>{const line=x=><button className="evoSourceB4" key={x.key} onClick={open(g.title+' · '+x.label,x.refs)}><span><b>{x.label}</b><small>{x.detail}</small></span><b>{x.value}</b></button>
+  return <div key={g.key}><h4>{g.title}</h4>{g.note&&<p className="sub">{g.note}</p>}{g.lines.slice(0,recent).map(line)}{g.lines.length>recent&&<details><summary>Ver {g.lines.length-recent} más</summary>{g.lines.slice(recent).map(line)}</details>}</div>})}</>}</>
+}
 // Las condiciones más recientes a la vista; las demás, plegadas.
 const recent=6
 // Lectura de todo el historial del ejercicio. No se guarda: corregir un registro la cambia.
@@ -48,16 +62,14 @@ export function IndividualReading({d,b,now,drill}){
  {conditions.slice(0,recent).map(condition)}
  {conditions.length>recent&&<details><summary>Condiciones anteriores · {conditions.length-recent}</summary>{conditions.slice(recent).map(condition)}</details>}
  {conditions.length>1&&<details><summary>Comparar dos condiciones</summary><ConditionChange {...{progress,attempts,conditions,open}}/></details>}
+ <Later title="A lo largo del tiempo">{()=><PeriodProgress {...{facts,conditions,records,now,open}}/>}</Later>
  {register&&<details><summary>Registro, por separado</summary><p className="sub">A la derecha, la última nota anotada. Cada respuesta es independiente: llegar a una nota no dice que esté controlada. {register.absent}</p>{register.lines.map(x=>line(x,'Registro · '+x.label))}</details>}
  {loose.map(x=>line(x,x.label))}</>
 }
 // Basta mirar si hay algo anotado: la lectura completa solo se calcula al abrir el bloque.
 const has=v=>v!=null&&v!=='',noted=r=>has(r?.ok)||Object.keys(registerKinds).some(k=>has(r?.[k]))||!!r&&hasNoteResults(r)||r?.sets?.some(x=>has(x.purpose)||has(x.outcome)||has(x.ok))
 const readable=(d,b,now)=>d.sessions.some(s=>s.done&&s.date<=now&&s.items.some((x,j)=>noted(s.results[j])&&exerciseId(x)===exerciseId(b)&&samePractice(x,b)))
-function IndividualBlock(props){
- const [shown,S]=useState(false)
- return <details onToggle={e=>{if(e.target===e.currentTarget)S(e.currentTarget.open)}}><summary>Por intención y condición</summary>{shown&&<IndividualReading {...props}/>}</details>
-}
+const IndividualBlock=props=><Later title="Por intención y condición">{()=><IndividualReading {...props}/>}</Later>
 export function LearningHistory({d,rows,now,id,drill}){
  const paces=rows.map(x=>({x,t:tempos(x.r)})).filter(({t})=>t.worked.length||t.good)
  const chains=rows.filter(x=>sequence(x.r).some(z=>z.purpose||z.outcome)),checks=followUps(d,now,id).filter(z=>rows.some(x=>x.r===z.row.r)),reg=registerHistory(rows),hard=difficulties(rows),aims=rows.filter(x=>x.b.aim)
