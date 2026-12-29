@@ -101,7 +101,7 @@ Generar una contraseña nueva en el gestor de contraseñas, de al menos 20 carac
 
 **C. En GitHub, una sola visita**
 
-*Settings → Secrets and variables → Actions*, pestaña *Secrets*:
+*Settings → Environments → aire-pruebas* (limitado a la rama `main`), *Environment secrets*:
 
 | Secreto | Valor |
 | --- | --- |

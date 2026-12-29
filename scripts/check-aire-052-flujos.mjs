@@ -21,5 +21,5 @@ for(const [name,text] of Object.entries(flows)){
 assert.deepEqual(all.match(/[\w-]+: write\b/g),['pull-requests: write'])
 const check=flows['comprobar.yml'],deploy=flows['entorno-pruebas.yml']
 assert(check.includes('github.event.pull_request.head.repo.full_name == github.repository'),'el comentario no se escribe desde forks')
-for(const guard of ["github.ref == 'refs/heads/main'","vars.AIRE_PRUEBAS_ACTIVO == 'si'","github.event.workflow_run.event == 'push'",'github.event.workflow_run.head_repository.full_name == github.repository',"github.event.workflow_run.conclusion == 'success'",'package-manager-cache: false'])assert(deploy.includes(guard),guard)
+for(const guard of ["github.ref == 'refs/heads/main'","vars.AIRE_PRUEBAS_ACTIVO == 'si'","github.event.workflow_run.event == 'push'",'github.event.workflow_run.head_repository.full_name == github.repository',"github.event.workflow_run.conclusion == 'success'",'package-manager-cache: false','environment: aire-pruebas'])assert(deploy.includes(guard),guard)
 console.log('OK AIRE-052: flujos aptos para un repositorio público')
