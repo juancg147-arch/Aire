@@ -317,7 +317,7 @@ AIRE-059. `registerProgress(facts, records)` lee las cinco facetas de `registerK
 |---|---|
 | Llegar | La nota anotada en cada faceta. La última y la más aguda se muestran por separado. |
 | Repetir | En cuántos días se anotó esa nota en esa faceta. |
-| Permanecer | La vez más larga que consta en notas largas a esa altura, sin intentos descartados. No dice cómo sonó. |
+| Permanecer | La vez más larga que consta en notas largas a esa altura, sin intentos descartados. No dice cómo sonó. Su registro se abre desde la misma línea, aunque sea de otro día. |
 | Regresar | **No se registra.** «Al volver» habla de retomar un pasaje, no de bajar del agudo. Añadirlo sería un dato nuevo y lo decide Juan. |
 
 El registro previsto, escrito como texto («Do4–Sol5»), no se interpreta ni cuenta como nota alcanzada.
@@ -327,7 +327,7 @@ AIRE-060. `periodProgress(facts, {from, to})` lee un periodo elegido por Juan co
 
 | Pregunta | Respuesta |
 |---|---|
-| Qué se comprobó | Las vueltas otro día dentro del periodo, medidas desde su último resultado favorable, aunque sea anterior. |
+| Qué se comprobó | Las vueltas otro día dentro del periodo, medidas desde su último resultado favorable, aunque sea anterior. Si ese día hubo otro trabajo relacionado y no consta el orden, va aparte y no cuenta como comprobación. |
 | Qué se mantuvo | «Se mantuvo» solo si Juan anotó «Conseguido» o «Se conserva». Con recuentos se dan los recuentos. |
 | Qué no se volvió a tocar | Condiciones anteriores sin registro en el periodo, con su última fecha. Es un hueco, no una pérdida. |
 | Qué pasó tras una pausa | Los días seguidos sin registro más largos con la vuelta dentro del periodo; antes y después, solo en la misma condición. |

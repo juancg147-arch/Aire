@@ -120,11 +120,13 @@ export function changeReading(progress,attempts,from,to){
   changes:changes.map(line),rows:rows.filter(([,,cells])=>cells.some(Boolean)).map(([key,label,cells])=>({key,label,cells})),states:sides.map(x=>stateText(x.retention))}
 }
 // 2C · Una línea por faceta anotada, con sus notas de aguda a grave.
+const once=refs=>refs.filter((r,i)=>refs.findIndex(y=>y.sessionId===r.sessionId&&y.index===r.index)===i)
 export function registerReading(facts,records){
  const {facets,absent}=registerProgress(facts,records);if(!facets.length)return null
  const note=x=>x.note+', '+many(x.days,'día')+(x.held?' (en notas largas, hasta '+seconds(String(x.held.seconds))+', '+short(x.held.date)+')':'')
  return {absent:absent.length?'Sin anotar: '+absent.map(k=>registerKinds[k][0].toLowerCase()).join(', ')+'. No significa que no salga.':'',
-  lines:facets.map(x=>({key:x.key,label:registerKinds[x.key][0],value:x.last.note,refs:x.refs,
+  // Lo que se cita se puede abrir: también la nota larga de la duración, aunque sea de otro día sin esta faceta.
+  lines:facets.map(x=>({key:x.key,label:registerKinds[x.key][0],value:x.last.note,refs:once([...x.refs,...x.notes.slice(0,5).flatMap(y=>y.held?[y.held.ref]:[])]),
    detail:registerKinds[x.key][1]+' · Última vez '+short(x.last.date)+' · '+x.notes.slice(0,5).map(note).join(' · ')+(x.notes.length>5?' · y '+many(x.notes.length-5,'nota')+' más':'')}))}
 }
 // 3 · El periodo en cuatro preguntas. «Se mantuvo» solo si Juan lo anotó; con recuentos se dan los recuentos.
@@ -133,9 +135,10 @@ export function periodReading(facts,conditions,records,range){
  const line=(x,detail,value,refs)=>({key:String(x.position),label:title(x.position),detail,value,refs}),kept=y=>y.returned==='held'||y.outcome==='yes'
  const groups=[]
  const add=(key,name,note,lines)=>{if(lines.length)groups.push({key,title:name,note,lines})}
- const inside=p.conditions.filter(x=>x.inside).sort((a,b)=>b.last.localeCompare(a.last)),checked=inside.filter(x=>x.returns.length)
- add('checked','Comprobado al volver otro día','Los días se cuentan desde el último resultado favorable anterior.',checked.map(x=>{const y=x.returns.at(-1)
-  return line(x,x.returns.slice(-4).map(z=>short(z.date)+', '+days(z.days)+' después: '+answer(z)+(z.ordered?'':' (ese día hubo otro trabajo relacionado y no consta el orden)')).join(' · '),kept(y)?'Se mantuvo':y.returned?returns[y.returned]:y.attempts===null?outcomes[y.outcome]:ratio(y),x.returns.flatMap(z=>[z.reference,z.ref]))}))
+ const inside=p.conditions.filter(x=>x.inside).sort((a,b)=>b.last.localeCompare(a.last)),back=ordered=>inside.filter(x=>x.returns.some(y=>y.ordered===ordered)),told=x=>x.returns.slice(-4).map(z=>short(z.date)+', '+days(z.days)+' después: '+answer(z)).join(' · '),cited=x=>x.returns.flatMap(z=>[z.reference,z.ref]),noted=y=>y.attempts===null?outcomes[y.outcome]:ratio(y)
+ add('checked','Comprobado al volver otro día','Los días se cuentan desde el último resultado favorable anterior.',back(true).map(x=>{const y=x.returns.at(-1);return line(x,told(x),kept(y)?'Se mantuvo':y.returned?returns[y.returned]:noted(y),cited(x))}))
+ // Sin orden conocido no es una comprobación: se cita lo anotado, sin decir que se mantuvo.
+ add('unordered','Repetido otro día, sin orden conocido','Ese día hubo otro trabajo relacionado y no consta cuál fue antes. No cuenta como comprobación.',back(false).map(x=>line(x,told(x),noted(x.returns.at(-1)),cited(x))))
  add('worked','Trabajado, sin comprobar otro día','',inside.filter(x=>!x.returns.length).map(x=>line(x,words(x.inside)+(x.earlier?' · Antes del periodo: '+short(x.earlier):' · Primera vez en este periodo'),days(x.inside.exposure.days),x.inside.exposure.refs)))
  add('untouched','Sin registro en este periodo','Es un hueco: no dice si se ha perdido o si se conserva.',p.conditions.filter(x=>!x.inside).sort((a,b)=>b.last.localeCompare(a.last)).map(x=>line(x,'Última vez '+short(x.last),'Hace '+days(x.since),x.refs)))
  const q=p.pause

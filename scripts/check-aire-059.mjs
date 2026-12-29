@@ -19,6 +19,11 @@ assert.equal(run(high,[['2026-12-01',done({rating:5})]]).t,null)
 const route=['Do5','Sol5'].map((note,i)=>({id:'n'+i,note,on:10,off:10,dynamic:'mf'})),notes=f=>route.map((x,i)=>({...x,...f[i]})),long={c:1,kind:'long',bpm:'',noteRoute:route}
 const held=run(long,[['2026-12-01',done({regReached:'Sol5',noteRoute:notes([{actualOn:10},{actualOn:6}])})],['2026-12-03',done({regReached:'Sol5',regControlled:'La5',noteRoute:notes([{actualOn:10},{actualOn:10,mark:'Descartada'}])})]])
 assert.deepEqual(held.r.facets.map(f=>f.notes[0].held&&[f.notes[0].held.seconds,f.notes[0].held.date]),[[6,'2026-12-01'],null]);assert.match(held.t.lines[0].detail,/en notas largas, hasta 6 s, 1 dic/)
+// La duración puede venir de otro día sin la faceta: su registro también se abre, y la faceta sigue contando un día.
+const apart=run(long,[['2026-12-01',done({regReached:'Sol5',noteRoute:notes([{actualOn:10},{actualOn:6}])})],['2026-12-03',done({noteRoute:notes([{actualOn:10},{actualOn:10}])})]]),shown=apart.r.facets[0].notes[0]
+assert.match(apart.t.lines[0].detail,/Sol5, 1 día \(en notas largas, hasta 10 s, 3 dic\)/);assert.deepEqual([shown.days,shown.refs.length],[1,1])
+assert.equal(new Set(apart.t.lines[0].refs.map(x=>x.sessionId)).size,2);assert(apart.t.lines[0].refs.some(x=>x.sessionId===shown.held.ref.sessionId&&x.index===shown.held.ref.index))
+assert.equal(held.t.lines[0].refs.length,2,'sin repetir registros')
 // Muchas notas no llenan la pantalla, y ninguna frase juzga.
 const many=run(high,['Do5','Re5','Mi5','Fa5','Sol5','La5','Si5'].map((n,i)=>['2026-12-0'+(i+1),done({regReached:n})]));assert.match(many.t.lines[0].detail,/y 2 notas más$/)
 for(const x of [t,held.t,many.t])assert.doesNotMatch(JSON.stringify(x,(k,v)=>k==='refs'?undefined:v),/undefined|NaN|null|\[object|%|domin|perdid|regres/i)

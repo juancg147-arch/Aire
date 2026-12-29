@@ -33,6 +33,11 @@ assert.equal(x.at('','2026-09-01')[1].summary,'Sin registros de este ejercicio e
 assert(x.at('')[0].conditions.every(c=>c.inside));assert.equal(run(flex,[['2026-12-01',day(set('explore',96,1,2))],['2026-12-02',day(set('explore',96,2,2))]]).at('')[0].pause,null)
 // «Sigue costando» se cita tal cual.
 const hard=run(flex,[['2026-12-01',day(set('consolidate',96,3,3))],['2026-12-10',{...day(set('explore',96,1,2)),returned:'hard'}]]);assert.equal(group(hard.at('2026-12-02')[1],'checked').lines[0].value,'Sigue costando')
+// Con otro trabajo relacionado ese día y sin orden conocido no hay comprobación, aunque se anotara «Conseguido».
+const said=id=>{const c=structuredClone(cases.find(c=>c.id===id));c.days.at(-1)[1].sets[0].outcome='yes';const y=run(c);return {state:exerciseProgress(y.facts).conditions[0].retention.state,groups:y.at('2026-12-01')[1]}}
+const loose=said('intervencion-misma-sesion'),seen=group(loose.groups,'unordered').lines[0];assert.equal(loose.state,'observado');assert.equal(group(loose.groups,'checked'),undefined);assert.doesNotMatch(JSON.stringify(loose.groups),/Se mantuvo/)
+assert.equal(seen.value,'4/5');assert.match(seen.detail,/^4 dic, 3 días después: 4\/5 limpios, conseguido$/);assert.equal(seen.refs.length,2)
+const firm=said('otra-tecnica-misma-sesion');assert.equal(firm.state,'comprobado');assert.equal(group(firm.groups,'checked').lines[0].value,'Se mantuvo');assert.equal(group(firm.groups,'unordered'),undefined)
 let n=0
 for(const c of [...cases,...longCases]){const y=run(c);for(const [from,to] of [['',now],['2026-12-01',now],['2026-12-03','2026-12-10'],['2026-12-27',now]]){n++
  const [q,r]=y.at(from,to),known=new Set(y.facts.observations.map(o=>o.ref.sessionId+'|'+o.ref.index))
