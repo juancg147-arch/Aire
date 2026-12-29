@@ -35,7 +35,7 @@ Reproducido con datos ficticios. `check-aire-050` lo fija para que nadie lo camb
 
 | Caso | Aire hace hoy | Choca con |
 | --- | --- | --- |
-| Sesión de 40 min acortada a 20 y hecha entera | «Menos tiempo» y «Completar la semana» con 20 min | P2.4 |
+| Sesión de 40 min acortada a 20 y hecha entera | Hasta AIRE-058, «Menos tiempo» y «Completar la semana» con 20 min. Ahora, ninguna propuesta; al abrir la semana, el reparto aún llega hasta el objetivo | P2.4, en parte |
 | La misma sesión, no realizada | «Completar la semana» con 40 min | P2.4 |
 | La misma sesión, cancelada | Sin propuesta, pero al abrir la semana el reparto vuelve a pedir 40 min | P2.4 |
 | 60 min previstos y 40 disponibles | 40 de estudio y 10 de pausas: ocupa 50 | P2.4 |
@@ -43,7 +43,7 @@ Reproducido con datos ficticios. `check-aire-050` lo fija para que nadie lo camb
 | Fatiga inicial de 4 o más, o ensayo cerca | Sugiere reducir al 65 %, quitar Registro y cambiar las notas largas por otro recorrido | P2.6, P3.5 |
 | Fatiga inicial de 7 o más | Sugiere 15 minutos de recuperación | P2.6 |
 
-**De dónde sale la deuda.** `observations`, en `week-adapt.mjs`, suma lo previsto en sesiones no realizadas y la diferencia entre `prescription` y lo medido. Resta la práctica posterior y lo que ya está en la agenda, y propone el resto en los días libres. No mira `adaptation`, así que no distingue un acuerdo de un olvido.
+**De dónde sale la deuda.** `observations`, en `week-adapt.mjs`, suma lo previsto en sesiones no realizadas y la diferencia entre `prescription` y lo medido. Resta la práctica posterior y lo que ya está en la agenda, y propone el resto en los días libres. Desde AIRE-058 parte de `adaptation` cuando existe, así que un acuerdo ya no cuenta como falta.
 
 ## 3. Distribución semanal
 **Principal y secundarias.** Cada minuto pertenece a la técnica principal. «También trabaja» son ocasiones, sin minutos y sin dar nada por cumplido. `periodFacts` ya lo hace así; la planificación usará lo mismo para lo previsto.
