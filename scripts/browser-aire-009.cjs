@@ -1,7 +1,7 @@
 // AIRE-009 · Recorrido en pantalla con datos ficticios, en tamaños de iPhone, iPad y ordenador.
 // Necesita Playwright instalado en el equipo; no es una dependencia de Aire.
 // Uso: npm run aceptacion && node scripts/browser-aire-009.cjs [carpeta de capturas]
-const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{failure}=require('./entorno/arranque.cjs')
 const page='file://'+path.resolve('outputs/aire-aceptacion.html'),shots=process.argv[2]
 const sizes=[['iPhone',devices['iPhone 13']],['iPad',devices['iPad (gen 7)']],['Ordenador',{viewport:{width:1280,height:850}}]]
 async function journey(browser,[name,device]){
@@ -44,7 +44,7 @@ async function journey(browser,[name,device]){
   await p.getByLabel('Restaurar una copia de Aire').setInputFiles(saved.at);await p.waitForTimeout(800)
   assert.deepEqual((await copy()).log,saved.log,'restaurar recupera la copia');await p.reload();assert.deepEqual((await copy()).log,saved.log,'recargar la conserva')
   assert.deepEqual(errors,[]);console.log('OK '+name+' · adaptar, deshacer, estudiar, Evolución, Biblioteca, copia, restauración y recarga · abre en '+opened+' s')
- }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,30).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
+ }catch(e){process.exitCode=1;console.log(failure(name,e),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
  await context.close()
 }
 // WebKit, de uno en uno: varias ventanas a la vez en un equipo pequeño tardan hasta diez veces más en abrir.

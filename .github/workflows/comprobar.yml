@@ -78,6 +78,7 @@ jobs:
         with:
           name: demostraciones
           path: outputs/*.html
+          if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v7
         if: steps.cambios.outputs.codigo == 'si'
@@ -85,6 +86,7 @@ jobs:
           name: entorno
           path: outputs/entorno
           retention-days: 1
+          if-no-files-found: error
   pantallas:
     name: Recorridos en Chromium y WebKit
     needs: comprobar
@@ -162,24 +164,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
+          COMPROBAR: ${{ needs.comprobar.result }}
           PANTALLAS: ${{ needs.pantallas.result }}
           MOTIVO: ${{ needs.comprobar.outputs.motivo }}
           NECESARIOS: ${{ needs.comprobar.outputs.pantallas }}
           EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           marca='<!-- aire-resumen -->'
-          # El titular cuenta también los recorridos en pantalla.
+          # Solo es verde si terminaron bien los dos trabajos y están sus informes. Lo que falta nunca parece aprobado.
           titular=$(head -1 pantallas/resumen.md 2>/dev/null || true)
-          if [ "$PANTALLAS" = failure ] && [ ! -s pantallas/resumen.md ]; then titular='No se pudo comprobar del todo: los recorridos en pantalla no llegaron a ejecutarse'; fi
-          if [ -n "$titular" ] && grep -q '^## Todo correcto' informe/resumen.md 2>/dev/null; then { echo "## $titular"; tail -n +2 informe/resumen.md; } > nuevo && mv nuevo informe/resumen.md; fi
+          if [ -z "$titular" ]; then
+            if [ "$COMPROBAR" != success ]; then titular='No se pudo comprobar del todo: las pruebas pasaron, pero falló un paso posterior'
+            elif [ "$NECESARIOS" != no ] && { [ "$PANTALLAS" != success ] || [ ! -s pantallas/resumen.md ]; }; then titular='No se pudo comprobar del todo: los recorridos en pantalla no terminaron'; fi
+          fi
+          if [ -n "$titular" ] && grep -Eq '^## (Todo correcto|Solo cambia la documentación)' informe/resumen.md 2>/dev/null; then { echo "## $titular"; tail -n +2 informe/resumen.md; } > nuevo && mv nuevo informe/resumen.md; fi
           {
             echo "$marca"
-            if [ -f informe/resumen.md ]; then cat informe/resumen.md; else echo '## La comprobación no llegó a terminar'; fi
+            if [ -s informe/resumen.md ]; then cat informe/resumen.md; else echo '## La comprobación no llegó a terminar'; fi
             echo
             if [ -s pantallas/resumen.md ]; then tail -n +2 pantallas/resumen.md
             elif [ "$NECESARIOS" = no ]; then echo "**Recorridos en pantalla:** no hacían falta ($MOTIVO)."
-            elif [ "$PANTALLAS" = skipped ]; then echo '**Recorridos en pantalla:** no se hicieron, porque antes hay que corregir lo anterior.'
-            else echo '**Recorridos en pantalla:** no terminaron. Es un problema de la ejecución, no de Aire.'; fi
+            elif [ "$PANTALLAS" = skipped ]; then echo '**Recorridos en pantalla:** no se hicieron, porque la comprobación anterior no terminó bien.'
+            else echo '**Recorridos en pantalla:** no terminaron o no dejaron informe. La causa no consta.'; fi
             printf '\n[Informe, demostraciones y capturas](%s)\n' "$EJECUCION"
           } > comentario.md
           id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[]|select(.user.login==\"github-actions[bot]\" and (.body|startswith(\"$marca\")))][0].id // empty")

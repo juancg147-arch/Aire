@@ -1,5 +1,5 @@
 // Recorre la aplicación en Chromium y WebKit, de dos en dos. Uso: node scripts/ci/recorridos.mjs [--navegadores=chromium] [--a-la-vez=2]
-// Un fallo del servidor de pruebas o de la red se repite una vez y se dice. Un fallo de Aire nunca se repite.
+// Se repite una vez, y se dice, solo si Aire no llegó a ejecutarse. Un fallo de Aire o sin causa confirmada no se repite.
 import {spawn} from 'node:child_process'
 import {mkdirSync,writeFileSync as write} from 'node:fs'
 import {basename} from 'node:path'

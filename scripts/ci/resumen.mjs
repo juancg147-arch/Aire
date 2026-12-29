@@ -31,7 +31,7 @@ export const headline=xs=>!xs.length?'Todo correcto':only(xs)?'No se pudo compro
 export function screens(results){
  const failed=results.filter(x=>!x.ok),again=results.filter(x=>x.ok&&x.retried)
  return [failed.length?headline(failed):'','**Recorridos en pantalla:** '+(results.length-failed.length)+' de '+results.length+' correctos en Chromium y WebKit, el motor de Safari.',
-  ...(failed.length?['',...failed.flatMap(failure)]:[]),...again.map(x=>'- '+x.name+': correcto al segundo intento, tras un fallo del servidor de pruebas ('+plain(x.retried)+').')].join('\n')+'\n'
+  ...(failed.length?['',...failed.flatMap(failure)]:[]),...again.map(x=>'- '+x.name+': correcto al segundo intento, porque la primera vez no llegó a ejecutarse ('+plain(x.retried)+').')].join('\n')+'\n'
 }
 export function summary({report,changed,titles}){
  const failed=report.results.filter(x=>!x.ok),names=[...new Set(changed.map(f=>areas.find(([r])=>r.test(f))?.[1]||'Configuración'))]

@@ -2,7 +2,7 @@
 // Las páginas usan la persona del ensayo por una cabecera; la aplicación es la misma que se publica.
 // node scripts/browser-aire-026.cjs [carpeta de capturas]
 const {spawn}=require('node:child_process'),{mkdtempSync,rmSync}=require('node:fs'),{tmpdir}=require('node:os'),path=require('node:path'),assert=require('node:assert/strict')
-const engines=require('playwright'),{devices}=engines,engine=process.env.AIRE_NAVEGADOR||'chromium',shots=process.argv[2]
+const {serverReady,failure}=require('./entorno/arranque.cjs'),engines=require('playwright'),{devices}=engines,engine=process.env.AIRE_NAVEGADOR||'chromium',shots=process.argv[2]
 // Puerto por debajo de 32768: por encima, Linux los presta a conexiones salientes y el servidor puede no arrancar.
 const root=path.resolve(__dirname,'..'),state=mkdtempSync(path.join(tmpdir(),'aire-ampliado-')),port=26000+Math.floor(Math.random()*6000),origin='http://localhost:'+port
 const server=spawn(process.execPath,[root+'/node_modules/wrangler/bin/wrangler.js','dev','--config','wrangler.json','--local','--persist-to',state,'--ip','127.0.0.1','--port',String(port),'--inspector-port','0','--var','AIRE_LOCAL:1'],{cwd:root+'/outputs/entorno',env:{...process.env,WRANGLER_SEND_METRICS:'false',CI:'1'}})
@@ -11,7 +11,7 @@ const wait=async(f,what,ms=20000)=>{const end=Date.now()+ms;let last;for(;;){try
 const mine={'x-aire-ensayo':'1'},head=async()=>{const r=await fetch(origin+'/api/v2/diary?action=head',{headers:mine});return r.ok?r.json():null},old=async()=>(await (await fetch(origin+'/api/log',{headers:mine})).json())
 ;(async()=>{
  await new Promise((done,no)=>{const p=spawn(process.execPath,[root+'/node_modules/wrangler/bin/wrangler.js','d1','migrations','apply','aire-pruebas','--config','wrangler.json','--local','--persist-to',state],{cwd:root+'/outputs/entorno',env:{...process.env,WRANGLER_SEND_METRICS:'false',CI:'1'}});p.on('close',c=>c?no(Error('No se preparó la base de datos')):done())})
- await wait(async()=>(await fetch(origin+'/prueba/version')).ok,'arranque',60000)
+ await serverReady(server,origin+'/prueba/version',{log:()=>log})
  browser=await engines[engine].launch();const errors=[]
  const open=async(name,url='/')=>{const {defaultBrowserType,...options}=devices[name],context=await browser.newContext({...options,extraHTTPHeaders:mine}),p=await context.newPage();p.setDefaultTimeout(20000)
   p.on('pageerror',e=>{if(!/due to access control checks\.$/.test(e.message))errors.push(e.message)});p.on('dialog',d=>{notes.push(d.message().slice(0,300));d.accept()});await p.goto(origin+url,{waitUntil:'domcontentloaded'});return {p,context,tab:n=>p.getByRole('navigation',{name:'Navegación principal'}).getByRole('button',{name:n}).click(),status:t=>p.locator('header .status').filter({hasText:t}).waitFor()}}
@@ -46,5 +46,5 @@ const mine={'x-aire-ensayo':'1'},head=async()=>{const r=await fetch(origin+'/api
  await p.reload();await phone.status('Al día');assert.equal(await p.getByText('Estudio en curso').count(),0)
  console.log('OK Una copia se restaura desde Ajustes y llega al otro dispositivo')
  assert.deepEqual(errors,[])
-})().catch(async e=>{console.log('FALLO diario ampliado · '+e.message.slice(0,1500));if(process.env.AIRE_DETALLE)console.log(log.slice(-3000));if(shots&&browser)for(const [i,c] of browser.contexts().entries())await c.pages()[0]?.screenshot({path:shots+'/ampliado-fallo-'+i+'.png'}).catch(()=>{});process.exitCode=1})
+})().catch(async e=>{console.log(failure('diario ampliado',e));if(process.env.AIRE_DETALLE)console.log(log.slice(-3000));if(shots&&browser)for(const [i,c] of browser.contexts().entries())await c.pages()[0]?.screenshot({path:shots+'/ampliado-fallo-'+i+'.png'}).catch(()=>{});process.exitCode=1})
  .finally(async()=>{await browser?.close();const closed=new Promise(r=>server.on('close',r));server.kill('SIGTERM');await closed;rmSync(state,{recursive:true,force:true})})

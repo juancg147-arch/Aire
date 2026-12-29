@@ -9,13 +9,13 @@ import {spawn,execFileSync} from 'node:child_process'
 import {availableParallelism} from 'node:os'
 import {relative} from 'node:path'
 import {summary} from './resumen.mjs'
-import {scope} from './alcance.mjs'
+import {scope,changedFiles} from './alcance.mjs'
 import {diagnose} from './diagnostico.mjs'
 const args=process.argv.slice(2),base=args.find(x=>x.startsWith('--base='))?.slice(7),debtFile='scripts/ci/deuda-lint.json'
 const out='outputs/informe';mkdirSync(out+'/registros',{recursive:true})
 const git=(...x)=>execFileSync('git',x,{encoding:'utf8',maxBuffer:1e8}).trim()
 const files=args.find(x=>x.startsWith('--archivos='))?.slice(11)
-const changed=files?files.split(','):base?git('diff','--name-only',base+'...HEAD').split('\n').filter(Boolean):null
+const changed=files?files.split(','):base?changedFiles(base):null
 const plan=scope(changed),{checks,chosen}=plan,none=plan.name==='documentación',all=plan.name==='completo'
 if(args.includes('--alcance')){
  const line=k=>v=>process.env.GITHUB_OUTPUT?append(process.env.GITHUB_OUTPUT,k+'='+v+'\n'):console.log(k+'='+v)
