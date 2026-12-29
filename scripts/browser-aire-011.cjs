@@ -1,7 +1,7 @@
 // AIRE-011 · La versión de prueba dentro de un marco que bloquea avisos y descargas, como una
 // página privada. Datos ficticios; tamaños de iPhone, iPad y ordenador. Necesita Playwright.
 // Uso: npm run aceptacion && node scripts/browser-aire-011.cjs [carpeta de capturas]
-const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path')
+const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path'),{failure}=require('./entorno/arranque.cjs')
 const shots=process.argv[2],html=fs.readFileSync('outputs/aire-aceptacion.html')
 const frame='<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:0}iframe{border:0;width:100vw;height:100vh;display:block}</style><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups" src="/aire"></iframe>'
 const sizes=[['iPhone',devices['iPhone 13']],['iPhone pequeño',devices['iPhone SE']],['iPad',devices['iPad (gen 7)']],['iPad horizontal',devices['iPad (gen 7) landscape']],['Ordenador',{viewport:{width:1280,height:850}}]]
@@ -41,7 +41,7 @@ async function journey(browser,origin,[name,device]){
   await q.getByText('Estudio en curso').waitFor()
   assert.deepEqual([...new Set(calls)].sort(),['/','/aire'],'sin conexiones propias');assert.deepEqual(errors,[])
   console.log('OK '+name+' · pantallas, cancelar, aceptar, copia, restauración, estudio y recarga sin red')
- }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,6).join(' '),errors,calls);if(shots)await page.screenshot({path:path.join(shots,name+'-fallo.png')})}
+ }catch(e){process.exitCode=1;console.log(failure(name,e),errors,calls);if(shots)await page.screenshot({path:path.join(shots,name+'-fallo.png')})}
  await context.close()
 }
 ;(async()=>{
