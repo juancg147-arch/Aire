@@ -48,7 +48,7 @@ try{
  const button=(ui,label)=>ui.nodes().find(x=>x.type==='button'&&text(x)===label)
  let ui=open()
  assert.match(text(ui.nodes()),/Objetivo cubierto/)
- assert.match(text(ui.nodes()),/Faltan 4 min/)
+ assert.match(text(ui.nodes()),/4 min por debajo del objetivo/)
  set(ui,'input',5)
  assert(button(ui,'Revisar cambio').props.disabled)
  set(ui,'input',3)
