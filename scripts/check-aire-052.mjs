@@ -121,6 +121,8 @@ assert.equal(field('Responsable: uno\n\n**Ficha**\n- Responsable: dos','Responsa
 {
  const task=issue(8,['bloqueado']),no=say(8,'','No autorizo'),at=(c,files)=>build([pr(9,'a',{body:'Issue #8 · Depende de: ninguno',...(files?{files}:{})})],[say(9,'gpt','Conforme en aaaaaaa'),...c],[task]).prs[0]
  assert.equal(at([no]).state,'pendiente de autorización');assert(!at([no]).ready);assert(at([no],['docs/x.md']).ready)
+ const maybe=say(8,'','Autorizo si se corrige la prueba'),yes=say(8,'','Autorizo')
+ assert.equal(at([no,maybe]).state,'pendiente de autorización','una condición no abre la puerta');assert.equal(at([maybe]).state,'pendiente de autorización');assert(at([no,maybe,yes]).ready)
  assert(at([no,say(8,'','Autorizo')]).ready);assert(at([say(8,'claude','No autorizo')]).ready,'la negativa de un agente no es de Juan')
 }
 // Una tarea cuyo requisito ya se cumplió aparece como pendiente, para desbloquearla.

@@ -127,9 +127,9 @@ export function model({issues,comments,pulls,owner,now}){
  // Responder no es autorizar: la puerta sigue cerrada hasta que alguien interprete la respuesta y quite la etiqueta.
  const pendingDecision=x=>x&&x.state==='open'&&labels(x).includes('decisión de Juan')
  const answer=x=>talk(x.number).filter(c=>author(c)==='Juan'&&c.user?.login===owner&&x.askedAt&&c.created_at>x.askedAt).at(-1)?.html_url||''
- // Una negativa de Juan sigue valiendo aunque ya se haya aplicado y retirado la etiqueta: solo la cambia otra respuesta suya.
+ // Una negativa o una respuesta con condiciones sigue cerrando aunque se retire la etiqueta: solo abre una autorización clara posterior.
  const said=authorizations(comments,register,owner).filter(a=>a.direct).sort((a,b)=>a.date.localeCompare(b.date))
- const refused=x=>!!x&&x.state==='open'&&!!said.filter(a=>a.targets.includes(x.number)).at(-1)?.no
+ const refused=x=>!!x&&x.state==='open'&&said.filter(a=>a.targets.includes(x.number)).at(-1)?.yes===false
  const prs=pulls.map(p=>{
   const issue=refs(plain(p.body).match(/^.*\bIssue\s+#\d+/im)?.[0]||'')[0]||null,task=issues.find(x=>x.number===issue&&!x.pull_request)
   // Cuenta también lo que bloquea a su issue.
