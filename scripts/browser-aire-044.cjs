@@ -9,7 +9,7 @@ async function diary(){
  const b={c:4,sub:'Corcheas',reg:'Do4–Sol5',articulation:'Ligado'},route=['Do4','Re4','Mi4','Fa4','Sol4','La4','Si4','Do5'].map((note,i)=>({id:'n'+i,note,on:8,off:8,dynamic:'mf'}))
  return progressDiary([{id:'flex',title:'Flexibilidad ficticia',b,days:[
    ...[60,64,68,72,76,80].map((bpm,i)=>['2026-11-0'+(i+1),day(set('explore',bpm,1,2))]),
-   ['2026-12-01',day(set('consolidate',96,3,3,{outcome:'yes',effort:'7'}),set('explore',116,1,2))],['2026-12-23',{...day(set('check',96,2,3,{effort:'5'})),rest:'30'}]]},
+   ['2026-12-01',day(set('consolidate',96,3,3,{outcome:'yes',effort:'7'}),set('explore',116,1,2))],['2026-12-23',{...day(set('check',96,2,3,{effort:'5'})),rest:'30',regReached:'Do6',regControlled:'La5'}]]},
   {id:'largas',title:'Notas largas ficticias',b:{c:1,kind:'long',bpm:'',noteRoute:route},days:[['2026-12-22',{done:true,ok:'2',attempt:'3',noteRoute:route.map((x,i)=>({...x,...[{actualOn:8,actualOff:0,mark:'Bien'},{actualOn:3}][i]}))}]]},
   {id:'tiempo',title:'Solo tiempo ficticio',b,days:[['2026-12-22',{done:true,elapsed:60,timedPlay:60,timedRest:0,timedOther:0}]]}])
 }
@@ -38,6 +38,9 @@ async function journey(browser,copy,[name,device]){
   const compare=block().locator('details',{has:p.locator(':scope > summary',{hasText:'Comparar dos condiciones'})});await compare.locator('summary').click();await compare.getByText('Más lento').waitFor();await look('Comparar')
   await compare.getByLabel('Comparar').selectOption({label:'60 BPM'});await compare.getByText('Más rápido').waitFor();await compare.getByRole('button',{name:'Comprobación · 96 BPM · 2/3'}).click();await p.getByRole('dialog').getByRole('heading',{name:'Comprobación · 96 BPM'}).waitFor();await p.getByRole('dialog').getByRole('button',{name:'Cerrar'}).first().click()
   await state.click()
+  // 2C: cada faceta anotada por separado, y lo no anotado dicho.
+  const reg=block().locator('details',{has:p.locator(':scope > summary',{hasText:'Registro, por separado'})});await reg.locator('summary').click();await reg.getByText(/Sin anotar: articulado, dinámico, funcional/).waitFor();await look('Registro')
+  await reg.getByRole('button',{name:/^Controlado/}).click();await p.getByRole('dialog').getByRole('heading',{name:'Registro · Controlado'}).waitFor();await p.getByRole('dialog').getByRole('button',{name:'Cerrar'}).first().click();await state.click()
   // De la línea al registro, y del registro a Historial.
   await block().getByRole('button',{name:/^Comprobación 23 dic/}).click();await p.getByText('Registros en los que se basa.',{exact:false}).waitFor();if(shots)await p.screenshot({path:path.join(shots,name+'-registro.png')})
   await p.getByRole('dialog').locator('.evoSourceB4').first().click();await p.waitForTimeout(300)

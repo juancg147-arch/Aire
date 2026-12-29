@@ -1,5 +1,6 @@
 // Lectura individual de un ejercicio (docs/PROGRESION_TECNICA.md). Interpreta los hechos de `exerciseFacts`: no recibe el diario,
 // no escribe, no propone nada y no la usa ninguna regla. Recuentos y registros citados; sin nota global ni umbrales.
+import {registerKinds,semitone} from './learning.mjs'
 
 // Ejes que definen la tarea en cada técnica. La referencia, la variante, el fragmento y el recorrido son decisivos en todas.
 // En Calentamiento (0) no hay una tarea común: decide todo lo que conste.
@@ -150,6 +151,19 @@ export function noteProgress(condition,records){
    return {position:i+1,note:n.note,states:Object.fromEntries(noteStates.map(s=>[s,each.filter(x=>x.state===s).length])),
     planned:[...new Map(each.map(x=>[x.on+'|'+x.off,{on:x.on,off:x.off}])).values()],last:each.filter(x=>x.attempts.length).at(-1)??null,refs:each.filter(x=>x.attempts.length).map(x=>x.ref)}
   })}
+}
+// 2C · Registro: cinco respuestas distintas. Anotar una no dice nada de las otras, y una sin anotar no es un fallo.
+// `days` es repetir: en cuántos días se anotó esa nota. `held` es permanecer: la vez más larga que consta en notas largas a esa altura,
+// sin decir cómo sonó. Volver del agudo no se registra, así que no aparece. El registro escrito como texto no se interpreta.
+export function registerProgress(facts,records=[]){
+ const held=height=>records.flatMap(x=>x.notes.flatMap(n=>semitone(n.note)===height?n.attempts.filter(a=>a.on>0&&!['Descartada','Omitida'].includes(a.mark)).map(a=>({seconds:a.on,date:x.date,ref:{...x.ref}})):[])).reduce((a,b)=>a&&a.seconds>=b.seconds?a:b,null)
+ const facets=Object.keys(registerKinds).map(key=>{
+  const points=facts.observations.flatMap(o=>semitone(o.register[key])!==null?[{note:o.register[key],height:semitone(o.register[key]),date:o.date,ref:{...o.ref}}]:[])
+  const notes=[...new Set(points.map(x=>x.height))].sort((a,b)=>b-a).map(height=>{const own=points.filter(x=>x.height===height)
+   return {note:own.at(-1).note,height,days:new Set(own.map(x=>x.date)).size,held:held(height),refs:own.map(x=>x.ref)}})
+  return {key,last:points.at(-1)??null,notes,refs:points.map(x=>x.ref)}
+ })
+ return {facets:facets.filter(x=>x.last),absent:facets.filter(x=>!x.last).map(x=>x.key)}
 }
 export function exerciseProgress(facts,{question=null}={}){
  const family=familyOf(facts.technique),axes=decisive(family),keys=[...material(axes),...axes],attempts=attemptsOf(facts),kind=buckets(attempts,facts.related)
