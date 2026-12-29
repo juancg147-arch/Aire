@@ -120,7 +120,10 @@ export function requests(comments){
  }
  return open
 }
-export function model({issues,comments,pulls,owner,now}){
+// En un repositorio público cualquiera puede escribir: solo cuentan la cuenta de Juan (con la que trabajan los agentes) y los robots instalados.
+export const trusted=(x,owner)=>x.user?.login===owner||x.user?.type==='Bot'
+export function model({issues:allIssues,comments:allComments,pulls:allPulls,owner,now}){
+ const [issues,comments,pulls]=[allIssues,allComments,allPulls].map(list=>list.filter(x=>trusted(x,owner)))
  const byIssue=Map.groupBy([...comments].sort((a,b)=>a.created_at.localeCompare(b.created_at)),c=>+c.issue_url.split('/').pop())
  const talk=n=>byIssue.get(n)||[],openNumbers=new Set(issues.filter(x=>x.state==='open').map(x=>x.number))
  const register=issues.find(x=>!x.pull_request&&x.title===REGISTER)?.number||0
