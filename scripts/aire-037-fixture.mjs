@@ -1,6 +1,6 @@
-// AIRE-037 · Casos ficticios de evaluación individual (docs/PROGRESION_TECNICA.md). Sirven para dos cosas:
+// AIRE-037 · Casos ficticios de evaluación individual (docs/PROGRESION_TECNICA.md). `content`: qué parte de lo previsto consta en cada registro. Sirven para dos cosas:
 // `legacy` es lo que Aire calcula hoy y no debe cambiar sin autorización;
-// `expected` es lo que deberá decir la lectura nueva, aún sin construir. Recuentos: [limpios, intentos, días].
+// `expected` es lo que debe decir `app/progress.mjs` (`check-aire-038`). Recuentos: [limpios, intentos, días].
 // `compare`: nivel entre el primer y el último intento, y qué cambia. `supports`: qué permite concluir.
 import {reviewFixture} from './b743-fixture.mjs'
 import {addScheduledPlan} from '../app/agenda.mjs'
@@ -41,7 +41,7 @@ export const cases=[
  {id:'mas-rapido-menos-registro',title:'Sube el tempo y se reduce la amplitud',b:flex,days:[['2026-12-01',base],['2026-12-04',{...sets(set('consolidate',104,3,3,yes)),reg:'Do4–Mi5'}]],
   legacy:{good:[96,104],reliability:['3/3','3/3']},expected:{'96 · Do4–Sol5':{consolidate:[3,3,1],retention:'no-reevaluado'},'104 · Do4–Mi5':{consolidate:[3,3,1],retention:'no-reevaluado'}},compare:['orientativa','tempo','register']},
  {id:'menos-esfuerzo',title:'Mismo resultado con menos esfuerzo',b:flex,days:[['2026-12-01',sets(set('consolidate',96,3,3,{effort:'7'}))],['2026-12-04',sets(set('consolidate',96,3,3,{effort:'5'}))]],
-  legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision','effort']},
+  legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision']},
  {id:'fatiga',title:'Comprobación floja con mucha fatiga',b:flex,days:[['2026-12-01',{...base,recheck:'2026-12-04'}],['2026-12-04',sets(set('check',96,1,3,no)),{},{after:9}]],
   legacy:{good:[96,null],reliability:['3/3','1/3'],checks:['lost']},expected:{96:{consolidate:[3,3,1],check:[1,3,1],retention:'comprobado'}},compare:['directa']},
  {id:'solo-valoracion',title:'96 con valoración 4, sin sonido ni control',b:flex,days:[['2026-12-01',{done:true,bpm:'96',rating:4}]],
@@ -74,7 +74,7 @@ cases.push(
  {id:'otro-fragmento',title:'Las mismas condiciones en otro enlace',b:flex,days:[['2026-12-01',base,{fragment:'Primer enlace'}],['2026-12-04',base,{fragment:'Segundo enlace'}]],
   legacy:{good:[96,96],reliability:['3/3','3/3']},expected:{'96 · Primer enlace':{consolidate:[3,3,1],retention:'no-reevaluado'},'96 · Segundo enlace':{consolidate:[3,3,1],retention:'no-reevaluado'}},compare:['orientativa','material']},
  {id:'bloque-dividido',title:'Un bloque dividido por tiempo no es otra tarea',b:flex,days:[['2026-12-01',base,{fragment:1}],['2026-12-04',base,{fragment:2}]],
-  legacy:{good:[96,96],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision','effort']},
+  legacy:{good:[96,96],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:['precision']},
  {id:'menos-esfuerzo-mas-pausa',title:'Menos esfuerzo, pero con más descanso',b:flex,days:[['2026-12-01',sets(set('consolidate',96,3,3,{effort:'7'})),{rest:'10'}],['2026-12-04',sets(set('consolidate',96,3,3,{effort:'5'})),{rest:'30'}]],
   legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['parcial','rest'],supports:['precision']},
  {id:'intervencion-misma-sesion',title:'Comprobar en una sesión con otra flexibilidad',b:flex,days:[['2026-12-01',base],['2026-12-04',again,{},{},[colin]]],
@@ -86,12 +86,34 @@ cases.push(
  {id:'volver-con-dos-tempos',title:'Una respuesta general tras explorar dos tempos',b:flex,days:[['2026-12-01',two('consolidate')],['2026-12-04',{...two('explore'),returned:'held'}]],
   legacy:{good:[104,104],reliability:['6/6','6/6']},expected:{96:{consolidate:[3,3,1],explore:[3,3,1],retention:'solo-explorado'},104:{consolidate:[3,3,1],explore:[3,3,1],retention:'solo-explorado'}},unattributed:1})
 
-// Notas largas: la primera entrega no crea recuentos por nota, así que solo se fija el cálculo actual.
+// §12 · Casos que necesitaban los hechos de #99. Una faceta, un tiempo o una capacidad secundaria no son un logro.
+const lift=[{c:5,name:'Digitación con cambios',exerciseId:'otro-secundaria',bpm:'80',also:'flexibilidad'},sets(set('consolidate',80,4,4,yes))]
+const rounds={play:'10',rest:'10',attempt:'4'},round=(n,on)=>({id:'v'+n,complete:true,round:n,plannedOn:10,plannedOff:10,on,off:10,mark:'valid'})
+cases.push(
+ {id:'registro-alcanzado',title:'Una nota alcanzada no afirma nada más',b:{c:8,sub:'',reg:'Do5–Mi6',articulation:'Ligado',dynamic:'mf',bpm:''},days:[['2026-12-01',{...sets(set('explore','',0,2,no)),regReached:'Mi6'}]],
+  legacy:{good:[null],reliability:['0/2']},expected:{'Mi6':{explore:[0,2,1],retention:'sin-referencia'}}},
+ {id:'solo-descanso',title:'Trescientos segundos, todos de descanso',b:{...flex,bpm:''},days:[['2026-12-01',{done:true,elapsed:300,timedPlay:0,timedRest:300,timedOther:0},{},{coverage:1}]],
+  legacy:{good:[null],reliability:[null]},expected:{'sin tempo':{uncounted:1,retention:'sin-referencia'}},content:['solo-tiempo']},
+ {id:'capacidad-secundaria',title:'Otro ejercicio declara que también trabaja flexibilidad',b:flex,days:[['2026-12-01',base],['2026-12-04',again,{},{},[lift]]],
+  legacy:{good:[96,null],reliability:['3/3','4/5']},expected:{96:{consolidate:[3,3,1],unordered:[4,5,1],retention:'observado'}}},
+ {id:'contenido-parcial',title:'Dos de cuatro vueltas, y las dos limpias',b:{...flex,...rounds},days:[['2026-12-01',{...sets(set('consolidate',96,2,2,yes)),roundAttempts:[round(1,10),round(2,10)]},{},{coverage:1}]],
+  legacy:{good:[96],reliability:['2/2']},expected:{96:{consolidate:[2,2,1],retention:'no-reevaluado'}},content:['parcial']},
+ {id:'serie-vacia',title:'Una serie añadida y sin rellenar',b:flex,days:[['2026-12-01',sets(set('consolidate',96,3,3,yes),{})]],
+  legacy:{good:[96],reliability:['3/3']},expected:{96:{consolidate:[3,3,1],retention:'no-reevaluado'}}},
+ {id:'dos-sesiones-un-dia',title:'El mismo ejercicio en dos sesiones del mismo día',b:flex,days:[['2026-12-01',base],['2026-12-04',sets(set('correct',96,1,2))],['2026-12-04',again]],
+  legacy:{good:[96,null,null],reliability:['3/3','1/2','4/5']},expected:{96:{consolidate:[3,3,1],correct:[1,2,1],unordered:[4,5,1],retention:'observado'}}})
+
+// Mismo descanso previsto: solo el medido dice si la exposición fue la misma, y sin él no se sabe.
+const paused=(effort,rest)=>({...sets(set('consolidate',96,3,3,{effort})),...(rest==null?{}:{elapsed:60+rest,timedPlay:60,timedRest:rest,timedOther:0})}),rested=(id,title,rest,exposure)=>({id,title,b:{...flex,rest:'10'},days:[['2026-12-01',paused('7',30)],['2026-12-04',paused('5',rest)]],
+ legacy:{good:[null,null],reliability:['3/3','3/3']},expected:{96:{consolidate:[6,6,2],retention:'no-reevaluado'}},compare:['directa'],supports:exposure?['precision','effort']:['precision'],exposure})
+cases.push(rested('misma-pausa-medida','Misma pausa prevista y medida',30,true),rested('otra-pausa-medida','Misma pausa prevista, otra medida',90,false),rested('pausa-sin-medir','Misma pausa prevista, sin medir un día',null,null))
+
+// Notas largas: la primera entrega no crea recuentos por nota, así que ninguna crea referencia.
 const route=['Do4','Mi4','Sol4'].map((note,i)=>({id:'n'+i,note,on:8,off:8,dynamic:'mf'})),long={c:1,kind:'long',bpm:'',noteRoute:route}
 const held=(rating,marks=[])=>({done:true,rating,noteRoute:route.map((x,i)=>({...x,actualOn:8,actualOff:8,mark:marks[i]||'Bien'}))})
 export const longCases=[
- {id:'largas-dos-dias',title:'Notas largas completas dos días',b:long,days:[['2026-12-01',held(5)],['2026-12-03',held(4)]],legacy:{good:[null,null],reliability:[null,null],review:'Probar 1 s más por nota'}},
- {id:'largas-revisar',title:'Notas largas con una nota por revisar',b:long,days:[['2026-12-01',held(3,['Bien','Revisar'])]],legacy:{good:[null],reliability:[null],review:'Añadir 2 s de descanso por nota'}}
+ {id:'largas-dos-dias',title:'Notas largas completas dos días',b:long,days:[['2026-12-01',held(5)],['2026-12-03',held(4)]],legacy:{good:[null,null],reliability:[null,null],review:'Probar 1 s más por nota'},expected:{'tres notas':{uncounted:2,retention:'sin-referencia'}},content:['no-evaluado','no-evaluado']},
+ {id:'largas-revisar',title:'Notas largas con una nota por revisar',b:long,days:[['2026-12-01',held(3,['Bien','Revisar'])]],legacy:{good:[null],reliability:[null],review:'Añadir 2 s de descanso por nota'},expected:{'tres notas':{uncounted:1,retention:'sin-referencia'}},content:['no-evaluado']}
 ]
 
 export const planned=c=>({method:'Método ficticio',name:c.title,min:6,bpm:'96',play:'',rest:'',attempt:'',ref:'',variant:'',group:0,exerciseId:'caso-'+c.id,...c.b})
