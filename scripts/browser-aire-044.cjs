@@ -19,31 +19,34 @@ async function journey(browser,copy,[name,device]){
  const tab=x=>p.locator('nav').getByRole('button',{name:x}).first().click(),block=()=>p.locator('details',{has:p.locator(':scope > summary',{hasText:title})})
  let n=0;const look=async what=>{
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),what+' desborda')
-  assert.deepEqual(await block().evaluateAll(a=>a.flatMap(e=>[...e.querySelectorAll('button,button span,p,small')]).filter(e=>e.checkVisibility()&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.innerText.slice(0,40))),[],what+' corta texto')
-  if(device.hasTouch)assert.deepEqual(await block().evaluateAll(a=>a.flatMap(e=>[...e.querySelectorAll('button,summary')]).filter(e=>e.checkVisibility()&&e.getBoundingClientRect().height<43.5).map(e=>e.innerText.slice(0,40))),[],what+' tiene zonas pequeñas')
-  if(shots)await p.screenshot({path:path.join(shots,name+'-'+(++n)+'.png'),fullPage:true})}
+  assert.deepEqual(await block().evaluateAll(a=>a.flatMap(e=>[...e.querySelectorAll('button,button span,p,small')]).filter(e=>window.shown044(e)&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.innerText.slice(0,40))),[],what+' corta texto')
+  if(device.hasTouch)assert.deepEqual(await block().evaluateAll(a=>a.flatMap(e=>[...e.querySelectorAll('button,summary')]).filter(e=>window.shown044(e)&&e.getBoundingClientRect().height<43.5).map(e=>e.innerText.slice(0,40)+' '+Math.round(e.getBoundingClientRect().height)+' px, dedo '+matchMedia('(pointer:coarse)').matches)),[],what+' tiene zonas pequeñas')
+  if(shots){await block().evaluate(e=>e.scrollIntoView());await p.screenshot({path:path.join(shots,name+'-'+(++n)+'.png')})}}
  const exercise=async label=>{await p.getByLabel('Agrupar distribución').selectOption('exercise');const s=p.getByLabel('Analizar un ejercicio');await s.selectOption(await s.locator('option',{hasText:label}).getAttribute('value'))}
  try{
+  // Lo plegado no está a la vista. Se mira aquí porque cada navegador responde distinto sobre lo que hay en un desplegable cerrado.
+  await p.addInitScript(()=>{window.shown044=e=>{for(let d=e.parentElement?.closest('details');d;d=d.parentElement?.closest('details'))if(!d.open&&!d.querySelector(':scope > summary').contains(e))return false;return e.checkVisibility()}})
   await p.goto(page);await tab('Ajustes');await p.getByLabel('Restaurar una copia de Aire').setInputFiles({name:'copia.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(copy))});await p.waitForTimeout(800)
   await tab('Evolución');await exercise('Flexibilidad ficticia');await block().waitFor()
   assert.equal(await block().evaluate(e=>e.open),false,'plegado al llegar')
   await block().locator('summary').first().click();await p.getByText('Usa todo el historial de este ejercicio').waitFor()
   // El periodo es esta semana, pero la lectura llega a noviembre.
-  const state=p.getByText('Comprobado 22 días después: 2/3 limpios');await state.waitFor();await p.getByText('116 BPM').first().waitFor();assert.equal(await p.getByText('60 BPM',{exact:false}).filter({visible:true}).count(),0)
-  await look('Abierto');await p.getByText('Condiciones anteriores · 2').click();await p.getByText(/^60 BPM/).first().waitFor();await state.click();await p.getByText('Comprobación',{exact:true}).filter({visible:true}).first().waitFor();await look('Condición')
+  const state=p.getByText('Comprobado 22 días después: 2/3 limpios');await state.waitFor();await p.getByText('116 BPM').first().waitFor();const older=block().locator('details',{has:p.locator(':scope > summary',{hasText:'Condiciones anteriores · 2'})});assert.equal(await older.evaluate(e=>e.open),false)
+  await look('Abierto');await older.locator('summary').first().click();await look('Anteriores');assert.deepEqual(await older.locator('details > summary').evaluateAll(a=>a.map(e=>e.innerText.split('\n')[0])),['64 BPM','60 BPM'])
+  await state.click();await block().locator('details[open]').getByText('Comprobación',{exact:true}).waitFor();await look('Condición')
   // De la línea al registro, y del registro a Historial.
   await block().getByRole('button',{name:/^Comprobación 23 dic/}).click();await p.getByText('Registros en los que se basa.',{exact:false}).waitFor();if(shots)await p.screenshot({path:path.join(shots,name+'-registro.png')})
   await p.getByRole('dialog').locator('.evoSourceB4').first().click();await p.waitForTimeout(300)
   assert(await p.locator('details[id^="history-"][open]').count(),'abre el registro en Historial')
   // Corregirlo allí cambia la lectura al volver.
-  await p.getByRole('button',{name:'Corregir resultado',exact:true}).filter({visible:true}).first().click();const sheet=p.getByRole('dialog');await sheet.getByText(/^Series e intentos/).click();await sheet.locator('.hint').getByLabel(/limpi/i).first().fill('1');await sheet.getByRole('button',{name:'Guardar corrección'}).click()
+  await p.locator('details[id^="record-"][open]').getByRole('button',{name:'Corregir resultado',exact:true}).click();const sheet=p.getByRole('dialog');await sheet.getByText(/^Series e intentos/).click();await sheet.locator('.hint').getByLabel(/limpi/i).first().fill('1');await sheet.getByRole('button',{name:'Guardar corrección'}).click()
   await p.getByRole('button',{name:'Resumen',exact:true}).click();await block().locator('summary').first().click();await p.getByText('Comprobado 22 días después: 1/3 limpios').waitFor();await look('Corregido')
   assert.deepEqual(errors,[])
   // Sin intentos anotados no aparece; un recorrido largo cabe.
   await p.locator('summary',{hasText:'Filtros'}).click();await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('')
   await exercise('Solo tiempo ficticio');await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();assert.equal(await block().count(),0,'sin intentos no aparece')
   console.log('OK '+name+' · plegado, todo el historial, origen, corrección y lectura al día')
- }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,20).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png'),fullPage:true})}
+ }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,20).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
  await context.close()
 }
 (async()=>{const engine=process.env.AIRE_NAVEGADOR||'chromium',browser=await engines[engine].launch(),copy=await diary();if(engine==='webkit')for(const x of sizes)await journey(browser,copy,x);else await Promise.all(sizes.map(x=>journey(browser,copy,x)));await browser.close()})()
