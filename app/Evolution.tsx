@@ -96,14 +96,19 @@ function Daily({p,drill}){
  return <section><h2>Tiempo por día</h2>{show(p.daily.slice(-7))}{p.daily.length>7&&<details><summary>Ver los {p.daily.length-7} días anteriores</summary>{show(p.daily.slice(0,-7))}</details>}</section>
 }
 // Cada medida cuenta solo los registros de su modalidad: el tiempo sin instrumento no respalda una ejecución vacía.
-function timeDetail(rows,measure){
+export function timeDetail(rows,measure){
  const own=measure==='total'?rows:rows.filter(x=>offInstrument(x.b)===(measure==='off'))
  if(!own.length)return measure==='off'?'Solo práctica con instrumento':'Solo práctica sin instrumento'
  return own.filter(x=>measure==='total'?rowTimes(x.r).measured:timeCoverage(x.r).play).length+' de '+own.length+(own.length===1?' registro':' registros')+' con tiempo'
 }
+// Un cero anotado es un dato; `null` es que no consta.
+export function timeValue(x,measure){
+ if(measure==='total')return x.time.measured?x.time.total:null
+ return x.rows.some(r=>offInstrument(r.b)===(measure==='off')&&timeCoverage(r.r).play)?x.time[measure]:null
+}
 function Distribution({p,drill,setExercise}){
  const [dimension,D]=useState('category'),[measure,M]=useState('play')
- const groups=p.distribution[dimension],value=x=>measure==='play'?x.rows.some(r=>!offInstrument(r.b)&&timeCoverage(r.r).play)?x.time.play:null:measure==='off'?x.time.off||null:x.time.measured?x.time.total:null
+ const groups=p.distribution[dimension],value=x=>timeValue(x,measure)
  if(!groups.length)return null
  return <section><div className="row"><h2>Distribución</h2><select aria-label="Agrupar distribución" value={dimension} onChange={e=>D(e.target.value)}><option value="category">Categoría</option><option value="method">Método</option><option value="exercise">Ejercicio</option></select></div>
  <label>Tiempo<select value={measure} onChange={e=>M(e.target.value)}><option value="play">Ejecución</option>{p.coverage.off>0&&<option value="off">Sin instrumento</option>}<option value="total">Total del ejercicio</option></select></label>
