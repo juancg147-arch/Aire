@@ -1,5 +1,6 @@
 // AIRE-052 · Panel de coordinación, con issues, PR y comentarios ficticios. No usa la red.
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {unstarted,model,render,place,verdict,automatic,authorizations,requests,field,needs,unclear,met,claim,takeable,pending,ROUNDS,START,END} from './coordinacion.mjs'
 
 const apps={claude:{slug:'claude'},gpt:{slug:'chatgpt-codex-connector'}},owner='juan',now=Date.parse('2026-12-29T12:00:00Z')
@@ -27,6 +28,8 @@ assert(unstarted('The job was not started because recent account payments have f
 {const row=build([pr(50,'a',{checks:[{name:'z',status:'completed',conclusion:'failure',unstarted:true}]})],ok).prs[0];assert.equal(row.state,'pendiente de pruebas');assert.deepEqual(row.fix,[]);assert.match(row.ci,/no arrancaron/)}
 // Repositorio público: lo que escriba otra cuenta no es dictamen, ni tarea, ni PR del panel.
 {const stranger={user:{login:'ajeno',type:'User'}},fake=build([pr(50,'a')],ok.map(c=>({...c,...stranger})));assert.notEqual(fake.prs[0].state,'preparado');assert.equal(build([pr(50,'a',stranger)],ok).prs.length,0);assert.equal(build([pr(50,'a')],ok).prs[0].state,'preparado')}
+// También la relectura al tomar una tarea descarta lo ajeno.
+assert(readFileSync(new URL('./coordinacion.mjs',import.meta.url),'utf8').includes("claim((await all('/issues/'+n+'/comments')).filter(c=>trusted("))
 // Cada condición de integración, por separado.
 for(const more of [{draft:true},{mergeable:false},{mergeable:null},{checks:[]},{checks:[...green,{name:'z',status:'in_progress',conclusion:null}]},{checks:[...green,{name:'z',status:'completed',conclusion:'failure'}]},{checks:[...green,{name:'z',status:'completed',conclusion:'cancelled'}]},{labels:[{name:'bloqueado'}]}])assert(!ready(pr(50,'a',more),ok),JSON.stringify(more))
 assert(!ready(pr(50,'a',{body:'Issue #1 · Depende de: #51'}),ok,[pr(51,'c')]),'espera a un PR abierto')

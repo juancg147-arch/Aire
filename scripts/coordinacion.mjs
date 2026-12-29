@@ -263,7 +263,7 @@ async function main(){
   const why=takeable(m.tasks.find(t=>t.number===n));if(why)throw Error('No se puede tomar #'+n+': '+why)
   const mine=await write('POST','/issues/'+n+'/comments',{body:'La tomo · '+who+' · `'+branch+'`'})
   // Se vuelve a leer: si dos la piden a la vez, vale la primera.
-  const held=claim(await all('/issues/'+n+'/comments'));if(held?.id!==mine.id)throw Error('Otro la tomó antes: '+held?.url+'. No se cambia nada.')
+  const held=claim((await all('/issues/'+n+'/comments')).filter(c=>trusted(c,repo.split('/')[0])));if(held?.id!==mine.id)throw Error('Otro la tomó antes: '+held?.url+'. No se cambia nada.')
   const names=labels(issues.find(x=>x.number===n)).filter(x=>x!=='disponible');await write('PUT','/issues/'+n+'/labels',{labels:[...names,'en curso']})
   console.log('Tomada #'+n+' · '+who);return
  }
