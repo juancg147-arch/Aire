@@ -1,6 +1,6 @@
 # Molina y Moreno · preparación del siguiente lote de Biblioteca
 
-Juan autorizó el lote. Su implementación parte de `main` una vez integrado #102. Este documento prepara referencias y criterios a partir de los informes existentes. V corresponde a un localizador comprobado en el informe. E/V combina estructura comprobada y muestra visual. N indica información pendiente. La confirmación personal del ejemplar se registra por separado.
+Juan autorizó el lote. Está implementado en #104 con alcance de selección; los datos que aquí figuran como pendientes siguen pendientes. Este documento prepara referencias y criterios a partir de los informes existentes. V corresponde a un localizador comprobado en el informe. E/V combina estructura comprobada y muestra visual. N indica información pendiente. La confirmación personal del ejemplar se registra por separado.
 
 ## Toni Molina · flexibilidad en PDF 31–33
 
