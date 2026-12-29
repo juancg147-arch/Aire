@@ -1,0 +1,61 @@
+# Transición de las reglas antiguas de progresión
+
+AIRE-065 · Issue [#160](https://github.com/juancg147-arch/Aire/issues/160). **Propuesta: la aplicación no cambia.** Desarrolla el encargo de [DECISIONES_PEDAGOGICAS.md](DECISIONES_PEDAGOGICAS.md) §5 y de [#21](https://github.com/juancg147-arch/Aire/issues/21).
+
+## En resumen
+Aire todavía sugiere subir o bajar con reglas anteriores a las decisiones de Juan. Nunca aplican nada solas, pero a veces contradicen lo que él anota. Se proponen cuatro correcciones que **no necesitan datos nuevos** y se pueden aprobar por separado:
+
+| | Cambio | Qué evita | Se apoya en |
+| --- | --- | --- | --- |
+| **A** | Explorar no cuenta, ni para subir ni para bajar | Subir por haber probado; bajar porque un reto no salió | P1.5 y «Solo si compruebo» |
+| **B** | «A medias» o «No conseguido» impide proponer una subida | Subir cuando Juan ha dicho que no salió, solo por la valoración general | P1.2; «objetivo cumplido» es su respuesta |
+| **C** | Una valoración floja solo pide bajar si es del último día | Bajar cuando ya se ha recuperado | P2.2 |
+| **D** | Si caben dos subidas, se ofrece elegir una | Subir tempo y repeticiones a la vez | Variar un solo eje ([PROGRESION_TECNICA.md](PROGRESION_TECNICA.md) §7) |
+
+Mantener sigue siendo siempre una opción.
+
+## Qué hace hoy cada regla
+
+| Regla | Condición | Dónde se ve |
+| --- | --- | --- |
+| +4 BPM | Dos días al mismo tempo con valoración de 4 o 5. Solo en Flexibilidad, Digitación, Picado y Arban | Revisión semanal, sugerencias del plan y series de semanas |
+| −4 BPM | Valoración de 1 o 2 en alguno de los dos últimos días | Los mismos sitios |
+| +1 repetición | Dos días favorables con todas las repeticiones limpias. Las mismas cuatro técnicas | Revisión semanal y series de semanas |
+| −1 repetición | Valoración de 1 o 2, o esfuerzo de 7 o más, en alguno de los dos últimos días. Las mismas cuatro técnicas | Los mismos sitios |
+| +1 s por nota | Dos días con el recorrido completo, notas «Bien» y valoración de 4 o 5 | Revisión semanal |
+| +2 s de descanso por nota | Valoración floja, esfuerzo alto o una nota por revisar | Revisión semanal |
+
+La fatiga y el esfuerzo alto ya impiden subir. **Eso no cambia**, tampoco cuando el esfuerzo alto fue explorando.
+
+## Antes y después
+Diarios ficticios, 96 BPM y 3 repeticiones. `scripts/check-aire-065.mjs` comprueba que la columna «Hoy» es lo que ofrece la Revisión semanal.
+
+| Caso | Hoy | Con A–D |
+| --- | --- | --- |
+| Dos días consolidando, conseguido | +4 BPM y +1 repetición | +4 BPM o +1 repetición |
+| Dos días solo explorando | +4 BPM y +1 repetición | Mantener |
+| Un día consolidando y otro explorando | +4 BPM y +1 repetición | Mantener |
+| Una exploración que sale mal tras un buen día | −4 BPM y −1 repetición | Mantener |
+| Dos días con la serie «No conseguido» | +4 BPM y +1 repetición | Mantener |
+| Dos días con el objetivo «A medias» | +4 BPM y +1 repetición | Mantener |
+| Un día flojo y, después, uno bueno | −4 BPM y −1 repetición | Mantener |
+| Un día bueno y, después, uno flojo | −4 BPM y −1 repetición | −4 BPM y −1 repetición |
+| Esfuerzo alto el primer día | −1 repetición | −1 repetición |
+| Registros antiguos, sin intención ni resultado | +4 BPM y +1 repetición | +4 BPM o +1 repetición |
+
+Los registros antiguos se siguen leyendo igual: lo que no consta no se interpreta.
+
+## Límites
+- **Un registro que mezcla consolidar y explorar** no sirve para subir ni bajar, porque la valoración general no dice de cuál habla. A distinto tempo ya es así hoy. Quien explore siempre dentro del mismo registro verá menos propuestas.
+- **La simulación no cubre los segundos por nota ni de descanso.** A, B y C se les aplicarían igual, con pruebas propias antes de activarlos.
+- **El tamaño del paso sigue siendo 4 BPM, 1 repetición, 1 s o 2 s.** Elegirlo por ejercicio (P1.3) exige guardar un dato nuevo y va aparte. En las series de semanas Juan ya elige el paso; la propuesta inicial allí es de 2 BPM.
+- **Los minutos por técnica** (`recommendLoad`) también cuentan como favorables los días explorados. Queda fuera: es carga, no dificultad, y se decide aparte.
+- Dos días favorables siguen sin demostrar que algo se conserva. Exigir antes una comprobación haría a Aire mucho más lento en proponer; no se recomienda ahora.
+
+## Si se aprueba
+1. Un PR por cambio aprobado, o uno solo si se aprueban juntos, con esta misma tabla como prueba.
+2. Zonas: `app/engine.mjs`, `app/technical-review.mjs`, `app/week-quality.mjs`, `app/series-axis.mjs` y, para D, `app/WeeklyTechnique.tsx` y `app/WeekPlanner.tsx`. Se acuerda antes con Planificación.
+3. No se toca el diario. Volver atrás es revertir el PR.
+
+## Decisión de Juan
+¿Se aplican A, B, C y D? **Recomendación: las cuatro.** Solo hacen que las propuestas respeten lo que ya anota.
