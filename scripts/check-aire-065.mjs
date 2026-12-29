@@ -75,11 +75,15 @@ export const checks=[
  ['Consolidar 96, comprobar 96 con 3/3 y sin anotar resultado',[base],[at('check',96,null,3)],'due','held'],
  ['Consolidar 96, comprobar 96 con 1/3 y sin anotar resultado',[base],[at('check',96,null,1)],'due','due'],
  ['Solo explorar 116, comprobar 116 y sale',[at('explore',116,'yes',1)],[at('check',116,'yes',3)],'held','held']]
-const reply=(first,later)=>followUps(progressDiary([{id:'volver',title:'Volver ficticio',b:b0,days:[['2026-12-15',{done:true,sets:first,recheck:'2026-12-22'}],['2026-12-22',{done:true,...later}]]}]),'2026-12-27')[0].status
+const reply=(first,later,general={})=>followUps(progressDiary([{id:'volver',title:'Volver ficticio',b:b0,days:[['2026-12-15',{done:true,sets:first,...general,recheck:'2026-12-22'}],['2026-12-22',{done:true,...later}]]}]),'2026-12-27')[0].status
 for(const [name,first,sets,,next] of checks){
  assert.equal(reply(first,{sets}),next,name)
  for(const [returned,expected] of [['held','held'],['hard','lost'],['pending','due']])if(returned!=='pending'||next==='due')assert.equal(reply(first,{sets,returned}),expected,name+' · al volver '+returned)
 }
+// En la partida mixta, un tempo satisfactorio general no sustituye a lo consolidado; si no se consiguió nada sin explorar, sí es la única referencia.
+for(const goodBpm of ['','96','116'])for(const [bpm,outcome,expected] of [[96,'yes','held'],[96,'no','lost'],[90,'yes','due'],[116,'no','due']])assert.equal(reply([base,at('explore',116,'yes',1)],{sets:[at('check',bpm,outcome,outcome==='yes'?3:0)]},{goodBpm}),expected,[goodBpm,bpm,outcome].join(' '))
+assert.equal(reply([at('consolidate',96,'no',0),at('explore',116,'yes',1)],{sets:[at('check',100,'yes',3)]},{goodBpm:'100'}),'held')
+assert.equal(reply([base],{sets:[at('check',96,'yes',3)]},{goodBpm:'100'}),'due','sin exploración, manda el tempo que escribió Juan')
 // Sin resultado ni recuento, la valoración de un registro solo de comprobar habla de su tempo, y un tempo satisfactorio escrito por Juan también vale.
 for(const [n,rating,expected] of [[96,5,'held'],[96,2,'lost'],[104,5,'held'],[104,2,'due'],[90,5,'due']])assert.equal(reply([base],{sets:[at('check',n)],rating}),expected,n+' '+rating)
 assert.equal(reply([base],{sets:[at('check',104,'no',0)],goodBpm:'96'}),'held')
