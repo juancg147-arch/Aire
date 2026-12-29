@@ -12,6 +12,7 @@ import {measuredValue,measurements} from './result-data.mjs'
 import {offInstrument} from './practice-mode.mjs'
 import {validDay,weekDays} from './agenda.mjs'
 import {tempos,sequence,reliability,followUps,registerKinds} from './learning.mjs'
+import {exerciseParameters} from './parameters.mjs'
 
 const text=v=>typeof v==='string'&&v.trim()!==''
 // De dónde sale cada dato. «medido»: reloj de Aire; «declarado»: escrito en el ejercicio; «mixto»: suma de ambos;
@@ -35,6 +36,17 @@ const samePractice=(a,b)=>practiceOf(a)===practiceOf(b)&&offInstrument(a)===offI
 // Qué parte de lo previsto consta. Describe, no valora: ni calidad ni consolidación, y `complete` sigue aparte.
 // Las sesiones cerradas antes de esta distinción no se reinterpretan.
 const content=({session:s,b,r})=>s.coverage===1?{version:1,...contentCounts(b,r)}:{version:null,state:'no-evaluado',unit:null,done:null,total:null,discarded:null,omitted:null}
+// Los ejes de la tarea, cada uno por su cuenta. Lo realizado prevalece sobre lo previsto y lo que no consta es `null`.
+// `fragment` numérico es el corte de un bloque por tiempo, no otro pasaje. En las notas largas, un valor por nota.
+const word=v=>v==null?null:String(v).normalize('NFC').trim()||null
+const amount=v=>word(v)===null?null:Number.isFinite(+v)?+v:word(v)
+function axesOf(b,r){
+ const p=exerciseParameters(b,r),notes=p.route?.entries,each=f=>notes?.length?notes.map(f).join(' · '):null,pick=k=>word(r[k])??word(b[k])
+ return {ref:pick('ref'),variant:pick('variant'),fragment:[r.fragment,b.fragment].filter(x=>typeof x==='string').map(word).find(Boolean)??null,
+  route:notes?each(x=>x.note):pick('route'),tempo:metricValue(r.bpm,'bpm'),sub:pick('sub'),register:pick('reg'),
+  articulation:word(r.articulationReal)??word(b.articulation),dynamic:word(r.dynamicReal)??(notes?each(x=>x.profile):word(b.dynamic)),
+  play:notes?each(x=>x.on):p.timed?p.on:amount(b.play),rest:notes?each(x=>x.off):p.timed?p.off:amount(b.rest),repetitions:notes?null:p.count??null}
+}
 // La única lectura de un ejercicio realizado. Técnica y semana citan su `ref`; no la copian.
 function observe(row){
  const {session:s,b:x,r,j}=row,tempo=tempos(r),num=k=>metricValue(measuredValue(r,k),k)
@@ -42,9 +54,20 @@ function observe(row){
   complete:!!r.done&&!s.partial,content:content(row),condition:key(x,r),aim:x.aim||null,aimMet:r.aimMet||null,
   tempo,rating:num('rating'),quality:num('quality'),control:num('control'),effort:num('effort'),reliability:reliability(r),
   sequence:sequence(r),provenance:provenance(x,r,tempo),difficulty:r.difficulty||null,strategy:r.strategy||null,times:itemTimes(row),
+  axes:axesOf(x,r),returned:r.returned||null,recheck:validDay(r.recheck)?r.recheck:null,conflict:measurements(r).conflict,
   register:Object.fromEntries(Object.keys(registerKinds).flatMap(k=>r[k]?[[k,r[k]]]:[])),fatigue:{before:metricValue(s.before,'before'),after:metricValue(s.after,'after')}}
 }
 const byDate=(a,z)=>(a.date||'').localeCompare(z.date||'')
+// Trabajo relacionado de cada jornada: mismo ejercicio, misma técnica principal o declarada en «También trabaja», con o sin instrumento.
+// Aire no guarda la hora, así que solo consta que ocurrió ese día, no si fue antes o después.
+// Va aparte para que cada observación siga siendo la misma en el ejercicio, el periodo y la semana.
+function relatedWork(d,b,days){
+ const id=exerciseId(b),out=new Map([...days].map(day=>[day,[]]))
+ for(const s of d.sessions)if(s.done&&out.has(s.date))s.items.forEach((x,index)=>{
+  if(hasResult(s.results[index])&&(exerciseId(x)===id||x.c===b.c||alsoOf(x).some(k=>allowed(x,k)&&capacities[k][1]===b.c)))out.get(s.date).push({sessionId:historyKey(d,s),index})
+ })
+ return [...out].map(([date,refs])=>({date,refs}))
+}
 export function exerciseFacts(d,b,now){
  const id=exerciseId(b),observations=[]
  for(const s of d.sessions){
@@ -52,7 +75,7 @@ export function exerciseFacts(d,b,now){
   s.items.forEach((x,j)=>{if(exerciseId(x)===id&&samePractice(x,b)&&hasResult(s.results[j]))observations.push(observe(rowRef(d,s,j)))})
  }
  observations.sort(byDate)
- return {now,exerciseId:id,practice:practiceOf(b),off:offInstrument(b),condition:key(b),observations,
+ return {now,exerciseId:id,technique:b.c??null,practice:practiceOf(b),off:offInstrument(b),condition:key(b),observations,related:relatedWork(d,b,new Set(observations.map(x=>x.date))),
   checks:followUps(d,now,id).filter(x=>samePractice(x.row.b,b)).map(x=>({ref:{sessionId:x.row.id,index:x.row.j},on:x.on,status:x.status,later:x.later&&{sessionId:x.later.id,index:x.later.j}}))}
 }
 // Cuántos tiempos hay de cada procedencia. Tocar y practicar sin instrumento se cuentan por separado.

@@ -29,3 +29,61 @@ for(const c of all){
 }
 assert.equal(Object.keys(families).length,10);assert.equal(defaultRules.length,0)
 console.log('OK '+all.length+' casos dan la lectura exigida, citan cada intento una vez y no cambian nada.')
+
+// Casos de §12 que necesitan varios ejercicios o una pregunta.
+const run=(b,days,opt)=>{const c={id:'suelto',title:'Caso suelto',b,days},d=progressDiary([c]),facts=exerciseFacts(d,planned(c),now);return {d,facts,xs:attemptsOf(facts),p:exerciseProgress(facts,opt)}}
+const set=(purpose,bpm,ok,attempt,more={})=>({purpose,bpm:String(bpm),ok:String(ok),attempt:String(attempt),...more}),done=(...sets)=>({done:true,sets})
+const flex={c:4,sub:'Corcheas',reg:'Do4–Sol5',articulation:'Ligado'},firm=done(set('consolidate',96,3,3,{outcome:'yes'}))
+const ends=v=>[v.level,v.reason,...v.differs,...v.oneSided]
+
+// Transferencia: solo con pregunta, sin cerrar la comprobación original y sin deducir vínculos.
+const two=run(flex,[['2026-12-01',firm],['2026-12-04',{...done(set('check',96,2,3)),articulationReal:'Simple'}]]),[from,to]=two.xs.map(x=>x.ref)
+assert.equal(two.p.transfer,null)
+const asked=exerciseProgress(two.facts,{question:{from,to}})
+assert.deepEqual([asked.transfer.state,asked.transfer.to.ok,asked.transfer.to.attempts,...asked.transfer.comparison.differs],['observada',2,3,'articulation'])
+assert.deepEqual(asked.conditions,two.p.conditions,'preguntar no cierra nada');assert.equal(asked.conditions[0].retention.state,'no-reevaluado')
+assert.throws(()=>exerciseProgress(two.facts,{question:{from,to:{...to,index:9}}}),/no existe/)
+const again=run(flex,[['2026-12-01',firm],['2026-12-04',firm]]);assert.equal(exerciseProgress(again.facts,{question:{from:again.xs[0].ref,to:again.xs[1].ref}}).transfer.state,'misma-tarea')
+const failed=run(flex,[['2026-12-01',done(set('consolidate',96,0,3))],['2026-12-04',done(set('explore',80,3,3))]]);assert.equal(exerciseProgress(failed.facts,{question:{from:failed.xs[0].ref,to:failed.xs[1].ref}}).transfer.state,'sin-referencia')
+const variant=run({...flex,exerciseId:'variante-ficticia',variant:'Una octava'},[['2026-12-05',firm]]),ask={from,to:variant.xs[0].ref,facts:variant.facts}
+assert.deepEqual([exerciseProgress(two.facts,{question:ask}).transfer.state,exerciseProgress(two.facts,{question:{...ask,linked:true}}).transfer.state],['no-evaluable','observada'])
+assert.deepEqual(ends(compareConditions(4,two.xs[0],variant.xs[0])),['insuficiente','otro-ejercicio','material'],'cambiar de ejercicio no se compara')
+const linked=compareConditions(4,two.xs[0],variant.xs[0],{linked:true});assert.deepEqual([linked.level,linked.supports.length],['orientativa',0])
+console.log('OK La transferencia necesita una pregunta y un vínculo declarado, y no cierra la comprobación original.')
+
+// Con y sin instrumento, historias aparte; el trabajo silencioso del mismo día sí impide saber el orden.
+const mute={...flex,practice:'finger'},mixed={id:'mezcla',title:'Mezcla',b:flex,days:[['2026-12-01',firm],['2026-12-04',done(set('check',96,3,3)),{},{},[[{...mute,exerciseId:'caso-mezcla'},done(set('correct',96,9,9))]]]]}
+const md=progressDiary([mixed]),played=exerciseProgress(exerciseFacts(md,planned(mixed),now)),silent=exerciseProgress(exerciseFacts(md,{...planned(mixed),...mute},now))
+assert.deepEqual([played.off,played.conditions.length,played.conditions[0].correct,played.conditions[0].unordered.ok,played.conditions[0].retention.state],[false,1,null,3,'observado'])
+assert.deepEqual([silent.off,silent.practice,silent.conditions[0].correct.ok,silent.conditions[0].consolidate],[true,'finger',9,null])
+const [a]=attemptsOf(exerciseFacts(md,planned(mixed),now)),[z]=attemptsOf(exerciseFacts(md,{...planned(mixed),...mute},now));assert.equal(compareConditions(4,a,z,{linked:true}).reason,'otra-modalidad')
+
+// Las diez técnicas y una que Aire aún no conoce.
+for(let c=0;c<10;c++){const {p}=run({...flex,c},[['2026-12-01',firm]]);assert.deepEqual([p.family,p.conditions.length,p.conditions[0].retention.state],[c,1,'no-reevaluado'])}
+const strange=run({...flex,c:12},[['2026-12-01',firm],['2026-12-04',{...firm,dynamicReal:'pp'}]]),warm=run({...flex,c:0},[['2026-12-01',firm]])
+assert.deepEqual([strange.p.family,strange.p.technique,strange.p.conditions.length],[null,12,2]);assert.deepEqual(strange.p.conditions[0].unstated,['route','dynamic','play','rest'])
+assert.deepEqual([warm.p.family,...warm.p.conditions[0].unstated],[0],'un calentamiento solo decide por lo que consta')
+assert.deepEqual([compareConditions(null,strange.xs[0],strange.xs[0]).level,compareConditions(0,warm.xs[0],warm.xs[0]).level],['parcial','directa'],'desconocida no es calentamiento')
+console.log('OK La modalidad no se mezcla y una técnica desconocida sigue siendo desconocida.')
+
+// Texto literal, notas largas por recorrido y facetas de registro independientes.
+const text=run(flex,[['2026-12-01',firm],['2026-12-04',{...firm,reg:'Do4 a Sol5'}]]);assert.deepEqual(ends(compareConditions(4,...text.xs)),['orientativa',null,'register'])
+const notes=['Do4','Mi4'].map((note,i)=>({id:'n'+i,note,on:8,off:8,dynamic:'mf'})),longer=notes.map((x,i)=>i?{...x,on:12}:x),long=run({c:1,kind:'long',bpm:'',noteRoute:notes},[['2026-12-01',{done:true,noteRoute:notes}],['2026-12-04',{done:true,noteRoute:longer}]])
+assert.equal(long.p.conditions.length,2);assert.deepEqual([long.p.conditions[0].axes.route,long.p.conditions[1].axes.play],['Do4 · Mi4','8 · 12'])
+const high=run({c:8,reg:'Do5–Mi6'},[['2026-12-01',{done:true,regReached:'Mi6',regControlled:'Re6'}]]);assert.deepEqual(high.facts.observations[0].register,{regReached:'Mi6',regControlled:'Re6'});assert.deepEqual([high.p.conditions[0].achievements.length,high.p.conditions[0].retention.state],[0,'sin-referencia'])
+
+// Datos ausentes, contradictorios y generales: se muestran, no se rellenan ni se reparten.
+const odd=run(flex,[['2026-12-01',{...done(set('consolidate',96,3,3),{purpose:'explore',bpm:'116'}),attempt:'2',ok:'2',rating:4}],['2026-12-04',done(set('consolidate',96,5,3))]])
+assert.deepEqual(odd.p.conflicts.map(x=>[x.total,x.series]),[[{ok:2,attempts:2},{ok:3,attempts:3}],[null,{ok:5,attempts:3}]],'un total menor que sus series y más limpios que intentos')
+assert.deepEqual(odd.p.unattributed.map(x=>[x.rating,x.reason]),[[4,'varias-condiciones']]);assert(odd.p.conditions.every(x=>x.consolidate===null&&!x.wholeResult.some(y=>y.rating!==null)))
+const bare=run(flex,[['2026-12-01',firm],['2026-12-04',done({purpose:'check',bpm:'96'})]]);assert.equal(bare.p.conditions[0].retention.state,'no-reevaluado','comprobar sin resultado no comprueba')
+const said=run(flex,[['2026-12-01',firm],['2026-12-04',done({purpose:'check',bpm:'96',outcome:'no'})]]).p.conditions[0];assert.deepEqual([said.retention.state,said.retention.checks[0].outcome,said.retention.checks[0].ok,said.check],['comprobado','no',null,null])
+const spread=run(flex,[['2026-12-01',{...done({bpm:''},set('explore',112,1,2)),bpm:'96'}]]);assert.equal(spread.p.conditions[0].axes.tempo,112,'el tempo general no se reparte entre series')
+const back=run(flex,[['2026-12-01',firm],['2026-12-03',done(set('learn',96,0,2))],['2026-12-06',done(set('check',96,3,3))]]).p.conditions[0].retention.checks[0];assert.deepEqual([back.days,back.lastPractice],[5,'2026-12-03'])
+console.log('OK Lo ausente, lo contradictorio y lo general quedan a la vista sin repartirse.')
+
+// Los hechos anteriores siguen iguales: los campos nuevos solo se añaden.
+const old=['ref','date','exerciseId','technique','practice','off','also','complete','content','condition','aim','aimMet','tempo','rating','quality','control','effort','reliability','sequence','provenance','difficulty','strategy','times','register','fatigue']
+assert.deepEqual(Object.keys(two.facts.observations[0]).filter(k=>!old.includes(k)).sort(),['axes','conflict','recheck','returned']);assert(old.every(k=>k in two.facts.observations[0]))
+const everything=JSON.stringify([...all.map(c=>exerciseProgress(exerciseFacts(progressDiary([c]),planned(c),now))),asked,odd.p,strange.p]);assert.doesNotMatch(everything,/perdid|dominad|puntuaci|score/i)
+console.log('OK Los hechos compartidos conservan sus campos y ningún texto juzga.')

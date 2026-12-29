@@ -1,6 +1,6 @@
 // AIRE-037 · Casos ficticios de evaluación individual (docs/PROGRESION_TECNICA.md). `content`: qué parte de lo previsto consta en cada registro. Sirven para dos cosas:
 // `legacy` es lo que Aire calcula hoy y no debe cambiar sin autorización;
-// `expected` es lo que deberá decir la lectura nueva, aún sin construir. Recuentos: [limpios, intentos, días].
+// `expected` es lo que debe decir `app/progress.mjs` (`check-aire-038`). Recuentos: [limpios, intentos, días].
 // `compare`: nivel entre el primer y el último intento, y qué cambia. `supports`: qué permite concluir.
 import {reviewFixture} from './b743-fixture.mjs'
 import {addScheduledPlan} from '../app/agenda.mjs'
