@@ -1,6 +1,6 @@
 // AIRE-052 · Panel de coordinación, con issues, PR y comentarios ficticios. No usa la red.
 import assert from 'node:assert/strict'
-import {model,render,place,verdict,authorizations,requests,field,needs,START,END} from './coordinacion.mjs'
+import {model,render,place,verdict,automatic,authorizations,requests,field,needs,START,END} from './coordinacion.mjs'
 
 const apps={claude:{slug:'claude'},gpt:{slug:'chatgpt-codex-connector'}},owner='juan',now=Date.parse('2026-12-29T12:00:00Z')
 const user={login:owner,type:'User'},base='https://api.github.com/repos/x/y/issues/'
@@ -27,8 +27,16 @@ for(const more of [{draft:true},{mergeable:false},{mergeable:null},{checks:[]},{
 assert(!ready(pr(50,'a',{body:'Issue #1 · Depende de: #51'}),ok,[pr(51,'c')]),'espera a un PR abierto')
 assert(ready(pr(50,'a',{body:'Issue #1 · Depende de: #49'}),ok),'el requisito ya no está abierto')
 assert.deepEqual(needs('Issue #107 · Depende de: ninguno\nRelacionado con #3'),[])
+assert.equal(build([pr(50,'a')],ok,[issue(1,['en curso'],'',{blockedBy:[2]}),issue(2,['en curso'])]).ready.length,0,'lo que bloquea al issue bloquea su PR')
+assert.equal(build([pr(50,'a')],ok,[issue(1,['en curso'],'',{blockedBy:[2]})]).ready.length,1)
+assert(render(build([pr(50,'a')],ok,[issue(1,['decisión de Juan'],'- Decide: ¿sí?')]),now).includes('decisión pendiente, #1'))
 // Orden: antes el PR del que depende otro.
 {const m=build([pr(60,'a'),pr(61,'b'),pr(62,'c',{body:'Issue #1 · Depende de: #61'})],[say(60,'gpt','Conforme en aaaaaaa'),say(61,'gpt','Conforme en bbbbbbb')]);assert.deepEqual(m.ready.map(p=>p.number),[61,60])}
+// La revisión automática informa, pero no vale como conformidad; solo cuenta la de la última versión.
+{
+ const bot=(state,sha='a'.repeat(40))=>({...say(50,'gpt','<!-- codex-review-state:v1 '+JSON.stringify({code_review:{commit_sha:sha,status:'completed',has_unresolved_findings:state}})+' -->'),user:{login:'chatgpt-codex-connector[bot]',type:'Bot'}})
+ assert(!ready(pr(50,'a'),[bot(false)]));assert.equal(automatic([bot(false)],'a'.repeat(40)),'sin hallazgos');assert.equal(automatic([bot(true)],'a'.repeat(40)),'con hallazgos');assert.equal(automatic([bot(true)],'b'.repeat(40)),'')
+}
 // Cruces de archivos, con y sin orden declarado.
 {const m=build([pr(60,'a',{files:['app/x.css']}),pr(61,'b',{files:['app/x.css'],body:'Issue #1 · Depende de: #60'}),pr(62,'c',{files:['app/x.css']})]);assert.deepEqual(m.overlaps.map(o=>[o.a,o.b,o.ordered]),[[60,61,true],[60,62,false],[61,62,false]])}
 
@@ -61,8 +69,9 @@ assert.equal(field('Responsable: uno\n\n**Ficha**\n- Responsable: dos','Responsa
 }
 // Una respuesta de Juan saca la decisión de su lista y avisa a los agentes; la de un agente, no.
 {
- const one=[issue(4,['decisión de Juan','bloqueado'],'- Decide: ¿sí?')],decide=c=>render(build([],c,one),now).split('## Para los agentes')
- assert(decide([])[0].includes('#4'));assert(decide([say(4,'claude','Sí, adelante')])[0].includes('#4'))
+ const asked=new Date(Date.parse('2026-12-29T08:00:00Z')+tick*6e4).toISOString(),old={...say(4,'','Investiga esto'),created_at:'2026-12-28T00:00:00Z'}
+ const one=[issue(4,['decisión de Juan','bloqueado'],'- Decide: ¿sí?',{askedAt:asked})],decide=c=>render(build([],c,one),now).split('## Para los agentes')
+ assert(decide([])[0].includes('#4'));assert(decide([old])[0].includes('#4'),'un comentario anterior a la pregunta no la responde');assert(decide([say(4,'claude','Sí, adelante')])[0].includes('#4'))
  const [juan,agents]=decide([say(4,'','Sí, pero solo la primera')]);assert(!juan.includes('#4')&&agents.includes('Juan ha respondido'))
 }
 // El panel se escribe solo entre sus marcas y ningún título puede romperlas ni avisar a nadie.

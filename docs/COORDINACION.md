@@ -20,8 +20,9 @@ No hace falta copiar mensajes ni avisar a nadie.
 
 ### Al terminar una entrega
 1. PR con «Issue #N · Depende de: ninguno» (o los números de los PR previos) en la primera línea.
-2. Relevo en el issue de la tarea: SHA subido, qué funciona, qué falta y el siguiente paso exacto.
-3. Actualizar el panel y elegir otro trabajo.
+2. En un PR de Claude, comentar `@codex review`: Codex lo revisa en unos minutos. Resolver lo que encuentre antes de pedir la conformidad, y no repetirlo en cada cambio pequeño: tiene un límite de uso.
+3. Relevo en el issue de la tarea: SHA subido, qué funciona, qué falta y el siguiente paso exacto.
+4. Actualizar el panel y elegir otro trabajo.
 
 ### Al encontrar un bloqueo
 - **Dudas menores** (nombres, orden de pasos, detalles reversibles): decidir, anotarlo en el PR y seguir.
@@ -61,7 +62,7 @@ Las dependencias entre issues se registran con «Blocked by», de GitHub. Entre 
 | `disponible` | Autorizada y sin responsable |
 | `en curso` | Con responsable |
 | `bloqueado` | Espera a un issue, un PR o una decisión |
-| `decisión de Juan` | Aparece en «Decidir» hasta que Juan comente. Quitarla al aplicar la respuesta; una pregunta nueva va en otro issue |
+| `decisión de Juan` | Aparece en «Decidir» hasta que Juan comente. Quitarla al aplicar la respuesta. Para preguntar de nuevo, volver a ponerla: solo cuentan los comentarios posteriores |
 | `aplazado` | Sin prisa |
 | `referencia` | Contexto, no es una tarea |
 | Cerrado | Terminada, con el SHA integrado |
@@ -75,7 +76,7 @@ Una autorización transmitida permite trabajar en una rama. No permite fusionar,
 ```bash
 node scripts/coordinacion.mjs --publicar
 ```
-Lo actualiza cualquier agente al terminar. Todo se deduce de GitHub, así que repetirlo no puede estropear nada. Solo escribe entre las dos marcas de #17. «Integrar» exige: sin borrador ni conflicto, pruebas en verde y conformidad de otra familia, ambas de la última versión, y ningún requisito abierto. No detecta si un cambio es acertado: eso es la revisión.
+Lo actualiza cualquier agente al terminar. Todo se deduce de GitHub, así que repetirlo no puede estropear nada. Solo escribe entre las dos marcas de #17. «Integrar» exige: sin borrador ni conflicto, pruebas en verde y conformidad de otra familia, ambas de la última versión, y ningún requisito abierto, ni suyo ni de su issue. Si la tarea tiene una decisión pendiente, lo avisa junto al PR. No detecta si un cambio es acertado: eso es la revisión.
 
 Un agente sin terminal puede seguir el procedimiento completo leyendo #17 y comentando; el panel se pondrá al día en la siguiente actualización.
 
@@ -87,7 +88,7 @@ Consultado el 29/12/2026.
 | [Tareas programadas de Claude Code](https://code.claude.com/docs/en/routines) | Una sesión se reanuda o empieza a una hora, como mucho cada hora | Nada, si la crea una sesión | Gasta la cuota del plan |
 | Las mismas, por eventos de GitHub | Empezar una sesión nueva al cambiar un PR o un issue, también por una etiqueta | Crearla en la web | No figura entre los eventos el comentario en un issue |
 | [Corrección automática de PR](https://code.claude.com/docs/en/claude-code-on-the-web) de Claude Code | La sesión recibe revisiones y fallos de pruebas, y corrige | Nada, o activarla en la sesión | No avisa si `main` avanza |
-| [Revisión de Codex](https://learn.chatgpt.com/docs/third-party/github) | Revisar cada PR, o al comentar `@codex review` | Activarla en los ajustes de Codex | Tiene su propio límite de uso. No sustituye el «Conforme en SHA» |
+| [Revisión de Codex](https://learn.chatgpt.com/docs/third-party/github) | Revisar un PR al comentar `@codex review`, también si lo escribe un agente. **Comprobado en #125** | Nada. Para que revise todos los PR al abrirse, activarlo en los ajustes de Codex | Tiene su propio límite de uso. No sustituye el «Conforme en SHA» |
 | [Tareas programadas de ChatGPT y Codex](https://learn.chatgpt.com/docs/automations) | Volver a una conversación a una hora; por actividad de un PR, en web y móvil | Crearlas en cada cuenta | Con proyecto local, el ordenador debe estar encendido |
 | [Dependencias de issues](https://docs.github.com/en/rest/issues/issue-dependencies) | Mostrar qué bloquea a qué | Nada | Solo entre issues |
 | GitHub Actions | Podría refrescar el panel | — | Descartado: gasta los minutos que necesitan las pruebas |

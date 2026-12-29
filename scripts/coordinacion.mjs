@@ -52,6 +52,17 @@ export function authorizations(comments,register,owner){
  }
  return out
 }
+// La revisión automática de Codex orienta, pero no es la conformidad que exige AGENTS.md.
+export function automatic(comments,sha){
+ for(const c of [...comments].reverse()){
+  if(!/^chatgpt-codex-connector/.test(c.user?.login||''))continue
+  const m=c.body?.match(/<!-- codex-review-state:v1 (\{.*?\}) -->/);if(!m)continue
+  let x;try{x=JSON.parse(m[1]).code_review}catch{continue}
+  if(x?.commit_sha!==sha)return ''
+  return x.status!=='completed'?'en marcha':x.has_unresolved_findings?'con hallazgos':'sin hallazgos'
+ }
+ return ''
+}
 export function requests(comments){
  const open=[]
  for(const c of comments){
@@ -66,7 +77,9 @@ export function model({issues,comments,pulls,owner,now}){
  const talk=n=>byIssue.get(n)||[],openNumbers=new Set(issues.filter(x=>x.state==='open').map(x=>x.number))
  const register=issues.find(x=>!x.pull_request&&x.title===REGISTER)?.number||0
  const prs=pulls.map(p=>{
-  const names=labels(p),family=origin(p),v=verdict(talk(p.number),family),waits=needs(p.body).filter(n=>n!==p.number&&openNumbers.has(n))
+  const issue=refs(plain(p.body).match(/^.*\bIssue\s+#\d+/im)?.[0]||'')[0]||null,task=issues.find(x=>x.number===issue&&!x.pull_request)
+  // Cuenta también lo que bloquea a su issue.
+  const names=labels(p),family=origin(p),v=verdict(talk(p.number),family),waits=[...new Set([...needs(p.body),...(task?.blockedBy||[])])].filter(n=>n!==p.number&&openNumbers.has(n))
   const runs=p.checks||[],bad=runs.filter(r=>/failure|timed_out|cancelled|action_required|startup_failure/.test(r.conclusion||'')),busy=runs.some(r=>r.status!=='completed')
   const ci=bad.length?'fallan':busy?'en marcha':runs.some(r=>r.conclusion==='success')?'verde':'sin resultado'
   const current=v&&same(p.head.sha,v.sha),fix=[]
@@ -76,7 +89,7 @@ export function model({issues,comments,pulls,owner,now}){
   const blocked=waits.length>0||names.includes('bloqueado')
   const ready=!p.draft&&p.mergeable===true&&ci==='verde'&&!!current&&v.ok&&!blocked
   return {number:p.number,title:p.title,draft:p.draft,sha:p.head.sha.slice(0,7),branch:p.head.ref,files:p.files||[],updated:p.updated_at,family,ci,fix,blocked,waits,ready,
-   review:!p.draft&&!current?(v?'cambió desde '+v.sha.slice(0,7):'sin dictamen'):'',issue:refs(plain(p.body).match(/^.*\bIssue\s+#\d+/im)?.[0]||'')[0]||null}
+   review:!p.draft&&!current?(v?'cambió desde '+v.sha.slice(0,7):'sin dictamen'):'',issue,auto:automatic(talk(p.number),p.head.sha)}
  })
  const tasks=issues.filter(x=>!x.pull_request&&x.state==='open'&&x.number!==PANEL&&x.number!==register).map(x=>{
   const names=labels(x),mine=prs.filter(p=>p.issue===x.number),waits=[...new Set([...(x.blockedBy||[]),...needs(x.body)])].filter(n=>openNumbers.has(n))
@@ -84,8 +97,8 @@ export function model({issues,comments,pulls,owner,now}){
   if(state==='disponible'&&waits.length)state='bloqueado'
   const moved=[x.updated_at,...mine.map(p=>p.updated)].sort().at(-1)
   return {number:x.number,title:x.title,state,decide:names.includes('decisión de Juan')?field(x.body,'Decide')||'ver el issue':'',
-   // Lo que Juan escriba a mano cuenta como respuesta, con las palabras que sean.
-   answer:names.includes('decisión de Juan')?talk(x.number).filter(c=>author(c)==='Juan'&&c.user?.login===owner).at(-1)?.html_url||'':'',owner:field(x.body,'Responsable'),zones:field(x.body,'Zonas(?: de escritura| reservadas)?'),
+   // Cuenta como respuesta lo que Juan escriba a mano después de hacerle la pregunta, con las palabras que sean.
+   answer:names.includes('decisión de Juan')?talk(x.number).filter(c=>author(c)==='Juan'&&c.user?.login===owner&&x.askedAt&&c.created_at>x.askedAt).at(-1)?.html_url||'':'',owner:field(x.body,'Responsable'),zones:field(x.body,'Zonas(?: de escritura| reservadas)?'),
    branch:field(x.body,'Rama'),prs:mine.map(p=>p.number),waits,moved,quiet:state==='en curso'&&now-new Date(moved)>QUIET*HOUR}
  })
  const overlaps=[]
@@ -106,12 +119,12 @@ export function render(m,now){
  const out=[],add=(...x)=>out.push(...x),section=(title,rows,none)=>add('','**'+title+'**','',...(rows.length?rows:[none]))
  const decide=m.tasks.filter(t=>t.decide&&!t.answer).sort((a,b)=>a.number-b.number),answered=m.tasks.filter(t=>t.answer),work=m.tasks.filter(t=>['en curso','disponible','bloqueado'].includes(t.state)),rank={'disponible':0,'en curso':1,'bloqueado':2}
  add('## Para Juan')
- section('Integrar, en este orden',m.ready.map((p,i)=>`${i+1}. #${p.number} · ${cut(p.title,90)}`),'Nada preparado ahora.')
+ section('Integrar, en este orden',m.ready.map((p,i)=>`${i+1}. #${p.number} · ${cut(p.title,90)}${decide.some(t=>t.number===p.issue)?` · su tarea tiene una decisión pendiente, #${p.issue}`:''}`),'Nada preparado ahora.')
  section('Decidir',decide.map(t=>`- #${t.number} · ${cut(t.title,70)} — ${cut(t.decide,320)}`),'Nada pendiente.')
  add('','Para responder, comenta en ese mismo issue: **Autorizo**, **No autorizo** o lo que haga falta.')
  add('','## Para los agentes')
  if(answered.length)section('Juan ha respondido: aplicarlo y quitar la etiqueta',answered.map(t=>`- #${t.number} · ${cut(t.title,70)} · [respuesta](${t.answer})`))
- section('Revisar (trabajo siempre autorizado), por orden de utilidad',m.prs.filter(p=>p.review).sort((a,b)=>(b.ci==='verde')-(a.ci==='verde')||m.weight(b)-m.weight(a)||a.number-b.number).map(p=>`- #${p.number} \`${p.sha}\` · revisa ${other(p.family)} · ${p.review} · pruebas: ${p.ci}${p.waits.length?' · espera a '+list(p.waits):''}`),'Ninguna revisión pendiente.')
+ section('Revisar (trabajo siempre autorizado), por orden de utilidad',m.prs.filter(p=>p.review).sort((a,b)=>(b.ci==='verde')-(a.ci==='verde')||m.weight(b)-m.weight(a)||a.number-b.number).map(p=>`- #${p.number} \`${p.sha}\` · revisa ${other(p.family)} · ${p.review} · pruebas: ${p.ci}${p.auto?' · Codex automático: '+p.auto:''}${p.waits.length?' · espera a '+list(p.waits):''}`),'Ninguna revisión pendiente.')
  section('Corregir, por su autor',m.prs.filter(p=>p.fix.length).map(p=>`- #${p.number} · ${cell(p.fix.join('; '))}`),'Nada.')
  section('Tareas',work.length?['| Issue | Estado | Responsable | PR o rama | Zonas de escritura | Espera a |','| --- | --- | --- | --- | --- | --- |',...work.sort((a,b)=>rank[a.state]-rank[b.state]||a.number-b.number).map(t=>
   `| #${t.number} ${cut(t.title,60)} | ${t.state}${t.quiet?' · sin movimiento desde '+day(t.moved)+', se puede relevar':''} | ${cut(t.owner,50)||'—'} | ${list(t.prs)||cut(t.branch,60)||'—'} | ${cut(t.zones,140)||'—'} | ${list(t.waits)||(t.decide&&!t.answer?'Juan':'—')} |`)]:[],'Ninguna.')
@@ -144,6 +157,8 @@ async function main(){
   pulls.push({...p,performed_via_github_app:issues.find(x=>x.number===number)?.performed_via_github_app,files:files.map(f=>f.filename),checks:checks.check_runs})
  }
  for(const x of issues)if(x.state==='open'&&x.issue_dependencies_summary?.blocked_by)x.blockedBy=(await all('/issues/'+x.number+'/dependencies/blocked_by')).filter(y=>y.state==='open').map(y=>y.number)
+ // Cuándo se hizo cada pregunta: la última vez que se puso la etiqueta.
+ for(const x of issues)if(x.state==='open'&&labels(x).includes('decisión de Juan'))x.askedAt=(await all('/issues/'+x.number+'/events')).filter(e=>e.event==='labeled'&&e.label?.name==='decisión de Juan').at(-1)?.created_at||''
  const now=Date.now(),panel=render(model({issues,comments,pulls,owner:repo.split('/')[0],now}),now)
  if(!process.argv.includes('--publicar')){console.log(panel);return}
  // Se vuelve a leer el cuerpo justo antes de escribir, para no pisar otro cambio.
