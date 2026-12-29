@@ -317,7 +317,7 @@ AIRE-059. `registerProgress(facts, records)` lee las cinco facetas de `registerK
 |---|---|
 | Llegar | La nota anotada en cada faceta. La última y la más aguda se muestran por separado. |
 | Repetir | En cuántos días se anotó esa nota en esa faceta. |
-| Permanecer | La vez más larga que consta en notas largas a esa altura, sin intentos descartados. No dice cómo sonó. |
+| Permanecer | La vez más larga que consta en notas largas a esa altura, sin intentos descartados. No dice cómo sonó. Su registro se abre desde la misma línea, aunque sea de otro día. |
 | Regresar | **No se registra.** «Al volver» habla de retomar un pasaje, no de bajar del agudo. Añadirlo sería un dato nuevo y lo decide Juan. |
 
 El registro previsto, escrito como texto («Do4–Sol5»), no se interpreta ni cuenta como nota alcanzada.
