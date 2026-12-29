@@ -10,7 +10,7 @@ async function diary(){
  return progressDiary([{id:'flex',title:'Flexibilidad ficticia',b,days:[
    ...[60,64,68,72,76,80].map((bpm,i)=>['2026-11-0'+(i+1),day(set('explore',bpm,1,2))]),
    ['2026-12-01',day(set('consolidate',96,3,3,{outcome:'yes',effort:'7'}),set('explore',116,1,2))],['2026-12-23',{...day(set('check',96,2,3,{effort:'5'})),rest:'30'}]]},
-  {id:'largas',title:'Notas largas ficticias',b:{c:1,kind:'long',bpm:'',noteRoute:route},days:[['2026-12-22',{done:true,ok:'2',attempt:'3',noteRoute:route}]]},
+  {id:'largas',title:'Notas largas ficticias',b:{c:1,kind:'long',bpm:'',noteRoute:route},days:[['2026-12-22',{done:true,ok:'2',attempt:'3',noteRoute:route.map((x,i)=>({...x,...[{actualOn:8,actualOff:0,mark:'Bien'},{actualOn:3}][i]}))}]]},
   {id:'tiempo',title:'Solo tiempo ficticio',b,days:[['2026-12-22',{done:true,elapsed:60,timedPlay:60,timedRest:0,timedOther:0}]]}])
 }
 async function journey(browser,copy,[name,device]){
@@ -31,19 +31,28 @@ async function journey(browser,copy,[name,device]){
   assert.equal(await block().evaluate(e=>e.open),false,'plegado al llegar')
   await block().locator('summary').first().click();await p.getByText('Usa todo el historial de este ejercicio').waitFor()
   // El periodo es esta semana, pero la lectura llega a noviembre.
-  const state=p.getByText('Comprobado 22 días después: 2/3 limpios');await state.waitFor();await p.getByText('116 BPM').first().waitFor();const older=block().locator('details',{has:p.locator(':scope > summary',{hasText:'Condiciones anteriores · 2'})});assert.equal(await older.evaluate(e=>e.open),false)
+  const state=block().locator('summary small',{hasText:'Comprobado 22 días después: 2/3 limpios'});await state.waitFor();await p.getByText('116 BPM').first().waitFor();const older=block().locator('details',{has:p.locator(':scope > summary',{hasText:'Condiciones anteriores · 2'})});assert.equal(await older.evaluate(e=>e.open),false)
   await look('Abierto');await older.locator('summary').first().click();await look('Anteriores');assert.deepEqual(await older.locator('details > summary').evaluateAll(a=>a.map(e=>e.innerText.split('\n')[0])),['64 BPM','60 BPM'])
   await state.click();await block().locator('details[open]').getByText('Comprobación',{exact:true}).waitFor();await look('Condición')
+  // 2A: dos condiciones, una junto a otra, y cada dato abre su registro.
+  const compare=block().locator('details',{has:p.locator(':scope > summary',{hasText:'Comparar dos condiciones'})});await compare.locator('summary').click();await compare.getByText('Más lento').waitFor();await look('Comparar')
+  await compare.getByLabel('Comparar').selectOption({label:'60 BPM'});await compare.getByText('Más rápido').waitFor();await compare.getByRole('button',{name:'Comprobación · 96 BPM · 2/3'}).click();await p.getByRole('dialog').getByRole('heading',{name:'Comprobación · 96 BPM'}).waitFor();await p.getByRole('dialog').getByRole('button',{name:'Cerrar'}).first().click()
+  await state.click()
   // De la línea al registro, y del registro a Historial.
   await block().getByRole('button',{name:/^Comprobación 23 dic/}).click();await p.getByText('Registros en los que se basa.',{exact:false}).waitFor();if(shots)await p.screenshot({path:path.join(shots,name+'-registro.png')})
   await p.getByRole('dialog').locator('.evoSourceB4').first().click();await p.waitForTimeout(300)
   assert(await p.locator('details[id^="history-"][open]').count(),'abre el registro en Historial')
   // Corregirlo allí cambia la lectura al volver.
   await p.locator('details[id^="record-"][open]').getByRole('button',{name:'Corregir resultado',exact:true}).click();const sheet=p.getByRole('dialog');await sheet.getByText(/^Series e intentos/).click();await sheet.locator('.hint').getByLabel(/limpi/i).first().fill('1');await sheet.getByRole('button',{name:'Guardar corrección'}).click()
-  await p.getByRole('button',{name:'Resumen',exact:true}).click();await block().locator('summary').first().click();await p.getByText('Comprobado 22 días después: 1/3 limpios').waitFor();await look('Corregido')
+  await p.getByRole('button',{name:'Resumen',exact:true}).click();await block().locator('summary').first().click();await block().locator('summary small',{hasText:'Comprobado 22 días después: 1/3 limpios'}).waitFor();await look('Corregido')
+  // 2B: notas largas, nota a nota, con lo no anotado a la vista y sin botón que abra nada.
+  await p.locator('summary',{hasText:'Filtros'}).click();await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('')
+  await exercise('Notas largas ficticias');await block().locator('summary').first().click();await block().locator('summary').nth(1).click()
+  await block().locator('summary',{hasText:'Nota a nota'}).click();await block().getByText(/tocada 8 s, descanso 0 s/).waitFor();await look('Notas')
+  await block().getByRole('button',{name:/^1\. /}).click();await p.getByRole('dialog').getByText('Registros en los que se basa.',{exact:false}).waitFor();await p.getByRole('dialog').getByRole('button',{name:'Cerrar'}).first().click()
   assert.deepEqual(errors,[])
   // Sin intentos anotados no aparece; un recorrido largo cabe.
-  await p.locator('summary',{hasText:'Filtros'}).click();await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('')
+  await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('')
   await exercise('Solo tiempo ficticio');await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();assert.equal(await block().count(),0,'sin intentos no aparece')
   console.log('OK '+name+' · plegado, todo el historial, origen, corrección y lectura al día')
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,20).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}

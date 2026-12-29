@@ -284,6 +284,32 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 
 **Vuelta atrás:** revertir cada PR. Retirar 1B no afecta a 1A, y nada guardado depende de ninguno.
 
+### 2A · Qué cambia entre dos condiciones
+AIRE-057 · Lote 2A–5 autorizado por Juan el 29/12 ([#110](https://github.com/juancg147-arch/Aire/issues/110)).
+```
+conditionChange(progress, attempts, from, to) → {level, reason, changes: [{axis, role: 'task' | 'context', from: [], to: [], oneSided, direction: 'more' | 'less' | null}]}
+```
+- `from` y `to` son posiciones en `conditions`. El nivel es el de `compareConditions`.
+- Hay sentido (`direction`) solo entre números: tempo, duración, descanso y repeticiones. En las notas largas, solo si ninguna nota va al revés. Los textos son «distintos», no más ni menos.
+- El contexto puede tener varios valores dentro de una condición: se muestran todos y no se da un sentido.
+- Nunca se resume en dificultad, carga o mejora. Con varias diferencias se dice que el resultado no se puede atribuir a una sola.
+- En Evolución, dentro del bloque de 1B: «Comparar dos condiciones», plegado. Elegir la pareja no se guarda.
+
+### 2B · Notas largas, nota a nota
+AIRE-058. `noteFacts(d, b, now)` (`trainer.mjs`) da cada nota de cada registro con sus intentos; `noteProgress(condition, records)` (`progress.mjs`) los reúne por condición y lugar en el recorrido.
+
+| Estado de una nota en un registro | Cuándo |
+|---|---|
+| `hecha` | Algún intento no descartado llegó a la duración prevista. Mismo criterio que `coverage.mjs`. |
+| `corta` | Hay tiempo de un intento no descartado, pero ninguno llegó. |
+| `sin-tiempo` | Solo una marca, como «Revisar», sin tiempo. |
+| `descartada` / `omitida` | Todos los intentos se descartaron, o la nota se saltó. |
+| `no-consta` | Nada anotado. No es una nota fallada. |
+
+- Un descanso de 0 s es un dato; uno sin anotar es `null`. Lo previsto se muestra aparte y nunca se da por hecho.
+- El tiempo total del registro no se reparte entre notas. Los tiempos suman solo lo anotado nota a nota, con los intentos repetidos y descartados, e indican en cuántas notas consta.
+- La misma nota dos veces en el recorrido son dos notas.
+
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 

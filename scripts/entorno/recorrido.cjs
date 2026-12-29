@@ -1,13 +1,14 @@
 // AIRE-014 · Recorrido del entorno con servidor: dos dispositivos, base de datos y sin conexión.
 // Uso: npm run build && npm run entorno:preparar && node scripts/entorno/recorrido.cjs [capturas]
-const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),{spawn,spawnSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path')
+const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),{spawn,spawnSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{serverReady,failure}=require('./arranque.cjs')
 const root=path.resolve(__dirname,'../..'),dir=path.join(root,'outputs/entorno'),wrangler=path.join(root,'node_modules/wrangler/bin/wrangler.js'),engine=process.env.AIRE_NAVEGADOR||'chromium',shots=process.argv[2]
-const data=fs.mkdtempSync(path.join(os.tmpdir(),'aire-pruebas-')),port=8900+Math.floor(Math.random()*90),origin='http://localhost:'+port,env={...process.env,CI:'1',WRANGLER_SEND_METRICS:'false'}
+const data=fs.mkdtempSync(path.join(os.tmpdir(),'aire-pruebas-')),port=11000+Math.floor(Math.random()*9000),origin='http://localhost:'+port,env={...process.env,CI:'1',WRANGLER_SEND_METRICS:'false'}
 // Así nombra WebKit una petición propia interrumpida al recargar la página.
 const cancelled=/localhost:\d+\/(api\/\S+|version\.json) due to access control checks\.$/
 const start=(...vars)=>{const p=spawn(process.execPath,[wrangler,'dev','--config','wrangler.json','--local','--persist-to',data,'--ip','127.0.0.1','--port',String(port),'--inspector-port','0',...vars],{cwd:dir,env,stdio:['ignore','pipe','pipe']});p.log='';for(const s of [p.stdout,p.stderr])s.on('data',x=>p.log+=x);return p}
 const stop=p=>new Promise(r=>{p.on('close',r);p.kill('SIGTERM')})
-const ready=async()=>{for(let i=0;i<60;i++){try{return await fetch(origin+'/prueba/version')}catch{await new Promise(r=>setTimeout(r,500))}}throw Error('El servidor no arranca')}
+// Sin acceso configurado responde 503 a propósito: aquí basta con que conteste.
+const ready=server=>serverReady(server,origin+'/prueba/version',{log:()=>server.log,ok:()=>true,ms:30000})
 async function main(){
  const migrated=spawnSync(process.execPath,[wrangler,'d1','migrations','apply','DB','--config','wrangler.json','--local','--persist-to',data],{cwd:dir,env,encoding:'utf8'})
  assert.equal(migrated.status,0,migrated.stderr)
@@ -15,13 +16,13 @@ async function main(){
  const built=/data-aire-shell="([0-9a-f]{12})"/.exec(fs.readFileSync(path.join(dir,'cliente/offline.html'),'utf8'))?.[1];assert(built,'falta la copia sin red de esta versión')
  let server=start(),browser
  try{
-  await ready()
+  await ready(server)
   const {PATHS}=await import('./cloudflare.mjs'),{derive,COOKIE}=await import('./acceso.mjs'),key='clave-Ficticia-solo-9417',lock=await derive(key)
   const shut=async(status,headers)=>{for(const x of [...PATHS,'/aire.svg','/local/aire.html','/signin-with-chatgpt'])for(const method of ['GET','POST','HEAD','OPTIONS']){const r=await fetch(origin+x,{method,headers,redirect:'manual'});assert.equal(r.status,status,method+' '+x+' debe estar cerrado');assert(!r.headers.get('set-cookie'));assert(!/aire-|sessions/i.test((await r.text()).replaceAll(COOKIE,'')),x+' no revela nada')}}
   const shutPaths=async xs=>{for(const x of xs)assert.equal((await fetch(origin+x,{redirect:'manual'})).status,401,x)}
   await shut(503,{});assert.equal((await fetch(origin+'/icono-180.png')).status,503);await stop(server)
   // Con cerradura: sin sesión, con una inventada y con identidades de fuera.
-  server=start('--var','CERRADURA:'+lock);await ready()
+  server=start('--var','CERRADURA:'+lock);await ready(server)
   const later=Math.floor(Date.now()/1000)+3600;await shut(401,{});await shut(401,{Accept:'text/html',Cookie:COOKIE+'='+later+'.'+lock,'Cf-Access-Authenticated-User-Email':'persona@example.com','oai-authenticated-user-id':'persona-ficticia'})
   // Sin entrar solo se ven el nombre y los iconos, y no abren ninguna otra ruta.
   assert.equal((await (await fetch(origin+'/manifest.webmanifest')).json()).name,'Aire Pruebas');for(const n of [180,192,512])assert.equal((await fetch(origin+'/icono-'+n+'.png')).headers.get('content-type'),'image/png')
@@ -30,7 +31,7 @@ async function main(){
   for(const [clave,headers] of [['otra-Clave-ficticia-99'],[''],[lock],[key,{Origin:'https://otro.example.com'}]]){const r=await enter(clave,headers);assert.equal(r.status,401);assert(!r.headers.get('set-cookie'))}
   const opened=await enter(key),cookie=opened.headers.get('set-cookie').split(';')[0];assert.equal(opened.status,303);assert.equal(opened.headers.get('location'),'/')
   // WebKit no guarda en http://localhost una sesión que exige conexión segura: ese motor usa el modo local.
-  const locked=engine==='chromium',me=locked?{Cookie:cookie}:{};if(!locked){await stop(server);server=start('--var','AIRE_LOCAL:1');await ready()}
+  const locked=engine==='chromium',me=locked?{Cookie:cookie}:{};if(!locked){await stop(server);server=start('--var','AIRE_LOCAL:1');await ready(server)}
   const version=await (await fetch(origin+'/prueba/version',{headers:me})).json();assert(version.commit&&version.text.includes(version.commit))
   // Los ejemplos no los genera el servidor: se cargan al desplegar o al reiniciar.
   const {previewFixture}=await import('../preview-fixture.mjs'),{today}=await import('../../app/model.js'),load=body=>fetch(origin+'/prueba/reiniciar',{method:'POST',headers:{...me,'x-aire':'1'},body})
@@ -121,4 +122,4 @@ async function main(){
   assert.deepEqual(errors,[])
  }finally{await browser?.close();await stop(server);fs.rmSync(data,{recursive:true,force:true})}
 }
-main().catch(e=>{console.log("FALLO entorno · "+(process.env.DETALLE?e.stack:e.message));process.exitCode=1})
+main().catch(e=>{console.log(failure('entorno',e));process.exitCode=1})

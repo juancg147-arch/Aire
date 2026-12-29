@@ -8,7 +8,7 @@ export function WeekBalance({result,calculate,apply,valid}){
  {result&&<><p role="status">{result.message}</p>
  {result.offers.map(o=><section key={o.c}>
  <h3>{names[o.c]} · {o.kind==='flag'?'Dar prioridad':'Limitar a '+o.value+' min'}</h3>
- <p className="note">{result.rows.find(r=>r.c===o.c).reason} {o.kind==='flag'?'Hay al menos dos días con buen resultado y aún faltan minutos en el reparto actual.':'El ajuste respeta las sesiones que ya tienes programadas.'}</p>
+ <p className="note">{result.rows.find(r=>r.c===o.c).reason} {o.kind==='flag'?'Hay al menos dos días con buen resultado y el reparto actual no llega a tu objetivo.':'El ajuste respeta las sesiones que ya tienes programadas.'}</p>
  <small>Minutos nuevos en el reparto</small>
  {o.after.map((v,i)=>v!==result.before[i]&&<div className="w71task" key={i}><span>{names[i]}</span><b>{result.before[i]} → {v} min</b></div>)}
  <button className="wide dark" onClick={()=>apply(o)}>Probar en el borrador</button>

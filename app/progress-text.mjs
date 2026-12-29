@@ -1,6 +1,6 @@
 // Palabras de la lectura individual (docs/PROGRESION_TECNICA.md §8). Solo describe lo que ya dice `exerciseProgress`:
 // ni calcula, ni valora, ni guarda nada. Cada línea cita sus registros.
-import {compareConditions} from './progress.mjs'
+import {compareConditions,conditionChange,noteProgress} from './progress.mjs'
 import {purposes,outcomes,returns} from './learning.mjs'
 import {dateText} from './agenda.mjs'
 import {many} from './words.mjs'
@@ -65,15 +65,31 @@ const contextOf=(x,attempts)=>{
  const own=new Set(x.exposure.refs.map(refId)),xs=attempts.filter(a=>own.has(refId(a.ref)))
  return Object.keys(names).filter(k=>!Object.hasOwn(x.axes,k)&&new Set(xs.map(a=>a.axes[k])).size>1)
 }
+// 2B · Una nota por línea: lo previsto, lo último que se anotó y en cuántos registros llegó a su duración.
+const noteWords={corta:['más corta','más cortas'],'sin-tiempo':['marcada sin tiempo','marcadas sin tiempo'],descartada:['solo descartada','solo descartadas'],omitida:['omitida','omitidas'],'no-consta':['sin anotar','sin anotar']}
+const others=states=>Object.entries(noteWords).filter(([k])=>states[k]).map(([k,w])=>many(states[k],...w))
+const time=v=>v===null?'sin anotar':seconds(String(v))
+const attemptText=a=>[a.on===null&&a.off===null?'':'tocada '+time(a.on)+', descanso '+time(a.off),a.mark?a.mark.toLowerCase():''].filter(Boolean).join(', ')
+export function noteReading(condition,records){
+ const p=noteProgress(condition,records);if(!p)return null
+ const last=p.records.filter(x=>x.states['no-consta']<x.total).at(-1),n=p.records.length
+ return {last:short(last.date)+': '+last.states.hecha+' de '+many(last.total,'nota')+' con la duración prevista'+others(last.states).map(x=>' · '+x).join(''),
+  times:'Tiempo anotado nota a nota: '+(last.played===null?'ninguno':time(last.played)+' tocados en '+many(last.withTime,'nota'))+(last.rested===null?'':' y '+time(last.rested)+' de descanso en '+many(last.withRest,'nota'))+'. Incluye los intentos repetidos y descartados.',
+  notes:p.notes.map(x=>({key:'note'+x.position,label:x.position+'. '+x.note,value:x.states.hecha+' de '+n,refs:x.refs,
+   detail:['Previsto '+x.planned.map(y=>time(y.on)+' y '+time(y.off)+' de descanso').join(', o '),x.last?short(x.last.date)+': '+x.last.attempts.map(attemptText).join(' / '):'',others(x.states).length?'Por registros: '+others(x.states).join(', '):''].filter(Boolean).join(' · ')}))}
+}
+// Sin recuentos, intenciones ni resultados, unas notas largas se leen nota a nota, no por aciertos.
+const onlyNotes=(x,records)=>x.uncounted.length===x.exposure.refs.length&&x.uncounted.every(u=>!u.purpose&&!u.outcome)&&!!noteProgress(x,records)
+const ownWords=(x,notes)=>({brief:briefText(x)||notes?.last||'',state:notes&&!briefText(x)&&x.retention.state==='sin-referencia'?'Se lee nota a nota':stateText(x.retention),...(notes?{notes}:{})})
 // Lo común a todas las condiciones se dice una vez; cada título lleva solo lo que la distingue.
-export function progressReading(progress,attempts){
+export function progressReading(progress,attempts,records=[]){
  const dates=new Map(attempts.map(x=>[refId(x.ref),x.date]))
  const xs=progress.conditions,keys=xs.length?Object.keys(xs[0].axes).sort((a,b)=>(b==='tempo')-(a==='tempo')):[],one=xs.length===1
  const varies=one?keys:keys.filter(k=>xs.some(x=>x.axes[k]!==xs[0].axes[k])),fixed=one?[]:keys.filter(k=>!varies.includes(k))
  const conditions=xs.map((x,i)=>{
   const missing=one?[]:varies.filter(k=>x.axes[k]===null)
   return {key:i,title:[...stated(x,varies,xs),missing.length?'sin indicar '+lacking(missing):''].filter(Boolean).join(' · ')||'Condición sin detallar',
-   brief:briefText(x),state:stateText(x.retention),last:dates.get(refId(x.exposure.refs.at(-1))),exposure:{value:days(x.exposure.days),refs:x.exposure.refs},changes:lacking(contextOf(x,attempts)),lines:lines(x,attempts,progress.family)}
+   ...ownWords(x,noteReading(x,records)),last:dates.get(refId(x.exposure.refs.at(-1))),exposure:{value:days(x.exposure.days),refs:x.exposure.refs},changes:lacking(contextOf(x,attempts)),lines:lines(x,attempts,progress.family).filter(y=>y.key!=='uncounted'||!onlyNotes(x,records))}
  }).sort((a,b)=>b.last.localeCompare(a.last))
  const absent=xs.length?xs[0].unstated.filter(k=>one||fixed.includes(k)):[]
  const loose=[['unattributed',progress.unattributed,'Datos sin asociar a una condición','El registro tiene varias condiciones o intenciones, y la valoración o el recuento general son de todo él.'],
@@ -81,5 +97,25 @@ export function progressReading(progress,attempts){
   .filter(([,ys])=>ys.length).map(([key,ys,label,detail])=>({key,label,detail,value:String(ys.length),refs:ys.map(y=>y.ref)}))
  return {common:xs.length?stated(xs[0],fixed).join(' · '):'',absent:absent.length?lacking(absent):'',conditions,loose}
 }
-// ¿Hay algo que leer? Basta un recuento, un resultado o una intención en algún registro.
-export const hasReading=attempts=>attempts.some(x=>x.counts||x.conflict||x.outcome!==null||x.purpose!==null)
+// ¿Hay algo que leer? Basta un recuento, un resultado, una intención o una nota larga anotada en algún registro.
+export const hasReading=(attempts,records=[])=>attempts.some(x=>x.counts||x.conflict||x.outcome!==null||x.purpose!==null)||records.some(x=>x.notes.some(n=>n.attempts.length))
+
+// 2A · Dos condiciones, una junto a otra. Se nombra cada cambio; no hay un resumen de dificultad, de carga ni de mejora.
+const moved={tempo:{more:'Más rápido',less:'Más lento'},play:{more:'Más duración',less:'Menos duración'},rest:{more:'Más descanso',less:'Menos descanso'},repetitions:{more:'Más repeticiones',less:'Menos repeticiones'}}
+const feminine=['ref','variant','sub','articulation','dynamic','play']
+const valueText=(k,vs,others=[])=>vs.length>3?'varios valores':vs.map(v=>v===null?'sin indicar':axisText(k,v,[...vs,...others]).replace(/^(Duración|Descanso) /,'')).join(' o ')
+const levelText={orientativa:'Orientativo: cambia la tarea. Muestra qué se movió, no cuál es mejor.',parcial:'Parcial: algún dato consta solo en un lado, y no se sabe si la tarea era la misma.'}
+const reasonText={'sin-resultado':'Falta un resultado en una de las dos: se ve qué cambia, sin comparar cómo salió.','recuento-contradictorio':'Los recuentos de una de las dos no cuadran: se ve qué cambia, sin comparar cómo salió.'}
+export function changeReading(progress,attempts,from,to){
+ const {level,reason,changes}=conditionChange(progress,attempts,from,to),sides=[from,to].map(i=>progress.conditions[i])
+ const line=x=>({key:x.axis,label:moved[x.axis]?.[x.direction]??names[x.axis]+(x.oneSided?' · solo consta en un lado':x.from.length>1||x.to.length>1?' · cambia entre registros':' · '+(feminine.includes(x.axis)?'distinta':x.axis==='repetitions'?'distintas':'distinto')),detail:valueText(x.axis,x.from,x.to)+' → '+valueText(x.axis,x.to,x.from),context:x.role==='context'})
+ const own=sides.map(x=>{const refs=new Set(x.exposure.refs.map(refId));return attempts.filter(a=>refs.has(refId(a.ref)))})
+ const cell=x=>x?{text:ratio(x),refs:x.refs}:null,rows=kinds.map(([k,label])=>[k,label,sides.map(x=>cell(x[k]))])
+ // Lo que se valora del registro entero: el último dato de cada lado, sin media.
+ const last=xs=>xs.at(-1)??null
+ rows.push(['effort','Último esfuerzo /10',own.map(xs=>{const x=last(xs.filter(a=>a.effort!==null));return x&&{text:String(x.effort),refs:[x.ref]}})])
+ for(const [k,label] of [['quality','Último sonido /5'],['control','Último control /5']])rows.push([k,label,sides.map(x=>{const y=last(x.wholeResult.filter(o=>o[k]!==null));return y&&{text:String(y[k]),refs:[y.ref]}})])
+ rows.push(['uncounted','Sin recuento válido',sides.map(x=>x.uncounted.length?{text:String(x.uncounted.length),refs:x.uncounted}:null)])
+ return {note:reasonText[reason]??levelText[level],several:changes.length>1?'Hay varias diferencias a la vez: cómo salió no se puede atribuir a una sola.':'',
+  changes:changes.map(line),rows:rows.filter(([,,cells])=>cells.some(Boolean)).map(([key,label,cells])=>({key,label,cells})),states:sides.map(x=>stateText(x.retention))}
+}
