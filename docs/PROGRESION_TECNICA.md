@@ -1,6 +1,6 @@
 # Evaluación y progresión técnica individual
 
-AIRE-037 · Issue [#100](https://github.com/juancg147-arch/Aire/issues/100). **Especificación. La entrega 1A está en `app/progress.mjs` ([#105](https://github.com/juancg147-arch/Aire/pull/105)); no se muestra en ninguna pantalla y no hay reglas activas.**
+AIRE-037 · Issue [#100](https://github.com/juancg147-arch/Aire/issues/100). **Especificación. La entrega 1A está en `app/progress.mjs` ([#105](https://github.com/juancg147-arch/Aire/pull/105)) y se lee en Evolución, plegada (1B): `app/progress-text.mjs` y `app/LearningHistory.tsx`. No hay reglas activas.**
 
 Desarrolla las [33 decisiones](DECISIONES_PEDAGOGICAS.md) (sobre todo P1.1 a P1.7, P2.2, P3.3 y P4.8), la [investigación 26](investigacion/26-progresion-tecnica.md) y la [auditoría integral](investigacion/auditoria-integral-01-24.md). Usa los hechos compartidos de [#99](https://github.com/juancg147-arch/Aire/pull/99), que debe integrarse antes.
 
@@ -251,7 +251,9 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 | 1A | `app/result-data.mjs` | `measurements` devuelve además `conflict`: el total contradice las series. Hoy solo consta dentro de un texto de aviso |
 | 1A | `scripts/aire-037-fixture.mjs`, `scripts/check-aire-037.mjs` | Contrastar `expected` y añadir los casos pendientes de §12 |
 | 1A | `docs/ARQUITECTURA_ENTRENADOR.md` | Una fila en la lista de capacidades |
-| 1B | `app/LearningHistory.tsx` | Un bloque plegado, «Por intención y condición» |
+| 1B | `app/LearningHistory.tsx` | Un bloque plegado, «Por intención y condición». Solo se calcula al abrirlo |
+| 1B | `app/progress-text.mjs` (nuevo) | Las palabras de cada estado y recuento, con sus referencias. No calcula ni valora. Avisa si dos esfuerzos no son comparables y nombra el contexto que cambia |
+| 1B | `app/trainer.mjs` | Exporta `samePractice`; no cambia nada más |
 | 1B | Recorridos | Abrir el bloque y un registro citado, en iPhone y iPad |
 
 **Funciones que se reutilizan**
@@ -281,6 +283,44 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 **1B, qué se vería.** Dentro del historial de aprendizaje del ejercicio, cerrado al entrar y con el ejemplo de §8. Usa toda la historia del ejercicio y lo dice, aunque el filtro de Evolución sea más corto: una referencia anterior al filtro sigue siéndolo. Sin registros con recuento, resultado o intención, no aparece.
 
 **Vuelta atrás:** revertir cada PR. Retirar 1B no afecta a 1A, y nada guardado depende de ninguno.
+
+### 2A · Qué cambia entre dos condiciones
+AIRE-057 · Lote 2A–5 autorizado por Juan el 29/12 ([#110](https://github.com/juancg147-arch/Aire/issues/110)).
+```
+conditionChange(progress, attempts, from, to) → {level, reason, changes: [{axis, role: 'task' | 'context', from: [], to: [], oneSided, direction: 'more' | 'less' | null}]}
+```
+- `from` y `to` son posiciones en `conditions`. El nivel es el de `compareConditions`.
+- Hay sentido (`direction`) solo entre números: tempo, duración, descanso y repeticiones. En las notas largas, solo si ninguna nota va al revés. Los textos son «distintos», no más ni menos.
+- El contexto puede tener varios valores dentro de una condición: se muestran todos y no se da un sentido.
+- Nunca se resume en dificultad, carga o mejora. Con varias diferencias se dice que el resultado no se puede atribuir a una sola.
+- En Evolución, dentro del bloque de 1B: «Comparar dos condiciones», plegado. Elegir la pareja no se guarda.
+
+### 2B · Notas largas, nota a nota
+AIRE-058. `noteFacts(d, b, now)` (`trainer.mjs`) da cada nota de cada registro con sus intentos; `noteProgress(condition, records)` (`progress.mjs`) los reúne por condición y lugar en el recorrido.
+
+| Estado de una nota en un registro | Cuándo |
+|---|---|
+| `hecha` | Algún intento no descartado llegó a la duración prevista. Mismo criterio que `coverage.mjs`. |
+| `corta` | Hay tiempo de un intento no descartado, pero ninguno llegó. |
+| `sin-tiempo` | Solo una marca, como «Revisar», sin tiempo. |
+| `descartada` / `omitida` | Todos los intentos se descartaron, o la nota se saltó. |
+| `no-consta` | Nada anotado. No es una nota fallada. |
+
+- Un descanso de 0 s es un dato; uno sin anotar es `null`. Lo previsto se muestra aparte y nunca se da por hecho.
+- El tiempo total del registro no se reparte entre notas. Los tiempos suman solo lo anotado nota a nota, con los intentos repetidos y descartados, e indican en cuántas notas consta.
+- La misma nota dos veces en el recorrido son dos notas.
+
+### 2C · Registro, por separado
+AIRE-059. `registerProgress(facts, records)` lee las cinco facetas de `registerKinds`. Anotar una no dice nada de las otras, y una sin anotar no es un fallo.
+
+| Información | De dónde sale |
+|---|---|
+| Llegar | La nota anotada en cada faceta. La última y la más aguda se muestran por separado. |
+| Repetir | En cuántos días se anotó esa nota en esa faceta. |
+| Permanecer | La vez más larga que consta en notas largas a esa altura, sin intentos descartados. No dice cómo sonó. Su registro se abre desde la misma línea, aunque sea de otro día. |
+| Regresar | **No se registra.** «Al volver» habla de retomar un pasaje, no de bajar del agudo. Añadirlo sería un dato nuevo y lo decide Juan. |
+
+El registro previsto, escrito como texto («Do4–Sol5»), no se interpreta ni cuenta como nota alcanzada.
 
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
