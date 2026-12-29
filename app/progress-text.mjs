@@ -130,12 +130,14 @@ export function registerReading(facts,records){
    detail:registerKinds[x.key][1]+' · Última vez '+short(x.last.date)+' · '+x.notes.slice(0,5).map(note).join(' · ')+(x.notes.length>5?' · y '+many(x.notes.length-5,'nota')+' más':'')}))}
 }
 // 3 · El periodo en cuatro preguntas. «Se mantuvo» solo si Juan lo anotó; con recuentos se dan los recuentos.
+// Un registro es una sola vuelta, aunque traiga series y además una respuesta «al volver».
+const byRecord=ys=>ys.reduce((all,y)=>{const own=all.find(([z])=>z.ref.sessionId===y.ref.sessionId&&z.ref.index===y.ref.index);if(own)own.push(y);else all.push([y]);return all},[])
 export function periodReading(facts,conditions,records,range){
  const p=periodProgress(facts,range),title=i=>conditions.find(x=>x.key===i).title,words=x=>[...kinds.filter(([k])=>x[k]).map(([k,label])=>label+' '+ratio(x[k])),...x.uncounted.filter(u=>u.outcome).map(u=>(purposes[u.purpose]?purposes[u.purpose]+' ':'')+'«'+outcomes[u.outcome]+'»')].join(', ')||noteReading(x,records)?.last||'sin recuento ni resultado'
  const line=(x,detail,value,refs)=>({key:String(x.position),label:title(x.position),detail,value,refs}),kept=y=>y.returned==='held'||y.outcome==='yes'
  const groups=[]
  const add=(key,name,note,lines)=>{if(lines.length)groups.push({key,title:name,note,lines})}
- const inside=p.conditions.filter(x=>x.inside).sort((a,b)=>b.last.localeCompare(a.last)),valid=x=>x.returns.filter(y=>y.ordered).at(-1),back=inside.filter(x=>x.returns.length),told=x=>x.returns.filter((z,i,all)=>i>=all.length-4||z===valid(x)).map(z=>short(z.date)+', '+days(z.days)+' después: '+answer(z)+(z.ordered||!valid(x)?'':' (sin orden conocido: no cuenta)')).join(' · '),cited=x=>x.returns.flatMap(z=>[z.reference,z.ref]),noted=y=>y.attempts===null?outcomes[y.outcome]:ratio(y)
+ const inside=p.conditions.filter(x=>x.inside).sort((a,b)=>b.last.localeCompare(a.last)),valid=x=>x.returns.filter(y=>y.ordered).at(-1),back=inside.filter(x=>x.returns.length),told=x=>byRecord(x.returns).filter((zs,i,all)=>i>=all.length-4||zs.includes(valid(x))).map(zs=>short(zs[0].date)+', '+days(zs[0].days)+' después: '+zs.map(z=>answer(z)+(z.ordered||!valid(x)?'':' (sin orden conocido: no cuenta)')).join(' y ')).join(' · '),cited=x=>x.returns.flatMap(z=>[z.reference,z.ref]),noted=y=>y.attempts===null?outcomes[y.outcome]:ratio(y)
  add('checked','Comprobado al volver otro día','Los días se cuentan desde el último resultado favorable anterior.',back.filter(valid).map(x=>{const y=valid(x);return line(x,told(x),kept(y)?'Se mantuvo':y.returned?returns[y.returned]:noted(y),cited(x))}))
  // Sin orden conocido no es una comprobación: se cita lo anotado, sin decir que se mantuvo.
  add('unordered','Repetido otro día, sin orden conocido','Ese día hubo otro trabajo relacionado y no consta cuál fue antes. No cuenta como comprobación.',back.filter(x=>!valid(x)).map(x=>line(x,told(x),noted(x.returns.at(-1)),cited(x))))
