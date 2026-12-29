@@ -5,7 +5,7 @@ El estado del trabajo está en GitHub, no en las conversaciones. El [panel del i
 ## Para Juan
 1. Abrir #17 y leer «Para Juan».
 2. **Decidir:** comentar en el issue indicado: **Autorizo**, **No autorizo** o lo que haga falta.
-3. **Integrar:** solo lo que `AGENTS.md` reserva a Juan; el resto lo integra quien no lo escribió.
+3. **Integrar:** solo lo que `AGENTS.md` reserva a Juan; el resto lo integra Claude · Coordinación.
 
 No hace falta copiar mensajes ni avisar a nadie.
 
@@ -90,7 +90,7 @@ Todos los agentes escriben con la cuenta de Juan. GitHub registra qué aplicaci�
 
 Ni una etiqueta, ni una propuesta, ni una revisión favorable son una autorización.
 
-Una autorización transmitida permite trabajar en una rama. No permite fusionar, publicar, tocar datos reales, gastar, conceder permisos ni activar reglas pedagógicas: eso exige un comentario del propio Juan.
+Una autorización transmitida permite trabajar en una rama. No permite fusionar (salvo la integración que describe `AGENTS.md`), publicar, tocar datos reales, gastar, conceder permisos ni activar reglas pedagógicas: eso exige un comentario del propio Juan.
 
 ## El panel
 ```bash
