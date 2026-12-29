@@ -302,6 +302,8 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 .libHistoryB5 button{padding:9px 5px}
 .libItemB5{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;background:transparent;border:0;border-bottom:1px solid #dae4e0;border-radius:0;padding:12px 0}
 .libItemB5>span{min-width:0;overflow-wrap:anywhere}
+/* AIRE-046 · Lo que distingue a ejercicios con el mismo título. */
+.mark46{display:block;color:var(--ink);font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
 .libDocumentB5{display:flex;align-items:center;gap:7px;color:#24736a;text-decoration:underline;padding:10px 0;overflow-wrap:anywhere}
 .source747{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin:2px 0 6px}.source747 a,.source747 button{min-height:44px;padding:0;display:inline-flex;align-items:center;gap:6px}
 .libFiltersB5{margin:0;background:white;border-radius:12px;padding:10px 13px;border:1px solid #dce5e1}
@@ -844,6 +846,3 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 @media(max-width:720px){.pageSheet{padding-top:0}.pageSheet .sheethead{padding-top:max(14px,env(safe-area-inset-top))}}
 .appointmentB2:not(.heroAppointmentB2) .direct717 button{margin:0;padding-inline:8px;font-size:.88rem}
 @media(min-width:361px){.planningActions75 .w71entry,.appointmentB2:not(.heroAppointmentB2) .direct717 button{white-space:nowrap}.planningActions75 .w71entry{padding-inline:8px}}
-
-/* AIRE-046 · Lo que distingue a ejercicios con el mismo título. */
-.mark46{display:block;color:var(--ink);font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
