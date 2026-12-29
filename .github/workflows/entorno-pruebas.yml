@@ -25,6 +25,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       ((github.event_name == 'workflow_dispatch' && (inputs.accion == 'cerrar' || vars.AIRE_PRUEBAS_ACTIVO == 'si')) ||
       (github.event_name == 'workflow_run' && vars.AIRE_PRUEBAS_ACTIVO == 'si' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -49,6 +50,8 @@ jobs:
         if: steps.vigente.outputs.si == 'si'
         with:
           node-version: 22
+          # Sin caché en el trabajo que usa la credencial.
+          package-manager-cache: false
       - name: Compilar, sin credenciales
         if: steps.vigente.outputs.si == 'si' && env.ACCION != 'cerrar'
         run: npm run install:ci && if [ "$ACCION" = actualizar ]; then npm run build; fi
