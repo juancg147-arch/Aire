@@ -137,7 +137,7 @@ function Why({rows,choices}){
   const pending=Math.max(0,g.target-g.planned-g.actual/60-g.agreed)
   return <div key={g.c} className="w72choice">
    <b>{names[g.c]}{g.priority?' · Prioridad':''}</b>
-   <p className="note">{pending>0?n(pending)+' min por cubrir · '+g.added+' min seleccionados':g.agreed>0?'Nada más que añadir: el resto lo acortaste a propósito.':'Objetivo cubierto por lo registrado o previsto.'}
+   <p className="note">{pending>0?n(pending)+' min por cubrir · '+g.added+' min seleccionados':g.agreed>0&&g.target>g.planned+g.actual/60?'Nada más que añadir: el resto lo acortaste a propósito.':'Objetivo cubierto por lo registrado o previsto.'}
    {g.prior.gap>0&&pending>0&&' Recibe algo más de peso por el registro anterior de '+n(g.prior.seconds/60)+' de '+g.prior.priorTarget+' min.'}</p>
    {pending>0&&(e?<><span>{name(e.b)}</span><p className="note">{facts(g.reason)}</p></>:<p className="note">El ejercicio guardado ya no está disponible.</p>)}
   </div>
@@ -155,7 +155,7 @@ function Balance({rows,review=false}){
  {rows.filter(x=>x.target>0||x.actual>0||x.planned>0).map(g=><div key={g.c} className="w71stat">
   <div><b>{names[g.c]}{g.priority&&<Flag size={14} className="w72mark" aria-label="Prioridad" fill="currentColor"/>}</b><span>{n(g.actual/60)} + {g.planned}{review&&' + '+g.added} / {g.target||'—'} min</span></div>
   <Meter row={g}/>
-  {g.agreed>0&&g.target>0&&<p className="note">{n(g.agreed)} min acortados a propósito. No se vuelven a pedir.</p>}
+  {g.agreed>0&&g.target>g.planned+g.actual/60&&<p className="note">{n(g.agreed)} min acortados a propósito. No se vuelven a pedir.</p>}
   {g.left>0&&<p className="note">{n(g.left)} min sin repartir{g.missing?' · elige un ejercicio':g.minimum>1?' · serie de '+g.minimum+' min como mínimo':''}</p>}
  </div>)}</div>
 }
