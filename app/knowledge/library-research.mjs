@@ -86,6 +86,56 @@ export const libraryResearch = {
   conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
   adjustments:['Tramo y modalidad','Sostén y pausas']
  },
+ morenoA13: {
+  guide:['bm','Bending · A1–A3','18'], scope:'selection', kind:'method-material', evidence:'14 §2.3, 17 §5',
+  locatorStatus:'V', anchor:'Bending · A, ejercicios 1–3, PDF 18',
+  context:{edition:'El centro tonal · masterclass Isla Verde 2009, copia de 233 páginas PDF',
+   family:'Bending · sección A (Moreno/Aubier)', limits:'Recorrido de cada ejercicio sin describir en los informes. Unidad distinta de A–D (PDF 21).'},
+  primary:{facet:'B',goal:'Desviar la altura y recuperar el centro.'}, secondary:['R2','S'],
+  technical:['Precisión de la desviación y del regreso'], physical:['Amplitud de excursión','Zona y duración del sostén'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Ejercicio elegido y zona del registro','Duración del sostén, repeticiones y pausas']
+ },
+ morenoAD: {
+  guide:['bm','Bending · A–D (PDF 21)','21'], scope:'selection', kind:'method-material', evidence:'14 §2.3, 17 §5',
+  locatorStatus:'V', anchor:'Bending · A–D, PDF 21',
+  context:{edition:'El centro tonal · masterclass Isla Verde 2009, copia de 233 páginas PDF',
+   family:'Bending · A–D (Aubier/Moreno)', limits:'Recorrido de cada letra sin describir en los informes. Unidad distinta de A1–A3 (PDF 18).'},
+  primary:{facet:'B',goal:'Desviar la altura y recuperar el centro.'}, secondary:['R2','S'],
+  technical:['Precisión de la desviación y del regreso'], physical:['Amplitud de excursión','Zona y duración del sostén'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Letra elegida y zona del registro','Duración del sostén, repeticiones y pausas']
+ },
+ morenoBase58: {
+  guide:['bm','Centro · base 5–8','41–45'], scope:'selection', kind:'method-material', evidence:'14 §2.3, 17 §5',
+  locatorStatus:'E/V', anchor:'Base 5–8, PDF 41–45',
+  context:{edition:'El centro tonal · masterclass Isla Verde 2009, copia de 233 páginas PDF',
+   family:'Colocación del centro · transiciones', limits:'Página de cada ejercicio pendiente. La numeración es del autor y no indica un nivel.'},
+  primary:{facet:'R4',goal:'Cruzar la transición elegida y volver conservando la calidad.'}, secondary:['R3','R6'],
+  technical:['Ida y vuelta por la transición'], physical:['Modalidad','Zona del registro','Sostén'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Ejercicio, modalidad y transición elegidos','Altura, sostén, dinámica y pausas']
+ },
+ molinaRoutine1: {
+  guide:['mo','Flexibilidad · rutina I','12–15'], scope:'selection', kind:'method-material', evidence:'13 §2.1, 17 §4',
+  locatorStatus:'E', anchor:'Flexibilidad, rutina I, PDF 12–15',
+  context:{edition:'12 rutinas para trompeta · copia de 120 páginas PDF del informe 13',
+   family:'Flexibilidad · enlaces y retorno', limits:'Localización general, sin cotejo de cada ejercicio. La cabecera indica 72 a 84 y 4 más al día: es indicación del autor y Aire no la aplica. Al cierre (PDF 15) se cita a Bob McChesney, sin correspondencia exacta comprobada.'},
+  primary:{facet:'F1',goal:'Enlazar y regresar con la misma calidad.'}, secondary:['F2','FL'],
+  technical:['Precisión de la transición y del retorno'], physical:['Amplitud','Exposición acumulada'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Tramo, posición y longitud elegidos','Pulso y pausas']
+ },
+ molinaExtension1: {
+  guide:['mo','Extensión · rutina I','15–16'], scope:'selection', kind:'method-material', evidence:'13 §2.1, 17 §4',
+  locatorStatus:'E', anchor:'Expansión de la rutina I, desde PDF 15',
+  context:{edition:'12 rutinas para trompeta · copia de 120 páginas PDF del informe 13',
+   family:'Registro · expansión y retorno', limits:'Solo consta el comienzo, en PDF 15. La cabecera indica empezar en 72 y sumar 4 al día: es indicación del autor y Aire no la aplica.'},
+  primary:{facet:'R4',goal:'Subir un tramo elegido y volver con control.'}, secondary:['INT','F2'],
+  technical:['Precisión de la altura al llegar y al volver'], physical:['Zona del registro','Exposición alta posible'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Altura máxima del tramo, longitud y pausas','Dinámica']
+ },
  morenoB1: {
   guide:['bm','Bending · B1 cromático','19'], scope:'exercise', kind:'method-material', evidence:'14 §2.3 y §9.2, 17 §5, 22 §9',
   locatorStatus:'V', anchor:'Bending · B1 cromático, PDF 19',
