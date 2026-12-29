@@ -90,7 +90,7 @@ Todos los agentes escriben con la cuenta de Juan. GitHub registra qué aplicaci�
 
 Ni una etiqueta, ni una propuesta, ni una revisión favorable son una autorización.
 
-Una autorización transmitida permite trabajar en una rama. No permite fusionar (salvo la integración que describe `AGENTS.md`), publicar, tocar datos reales, gastar, conceder permisos ni activar reglas pedagógicas: eso exige un comentario del propio Juan.
+Una autorización transmitida permite trabajar en una rama. No permite fusionar, publicar, tocar datos reales, gastar, conceder permisos ni activar reglas pedagógicas: eso exige un comentario del propio Juan. La única delegación para integrar es la de `AGENTS.md`, «Integración sin intervención de Juan»: nace cuando Juan integra ese cambio, no de una anotación en #120, y no anula lo que una autorización concreta le reserve.
 
 ## El panel
 ```bash

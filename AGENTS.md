@@ -20,12 +20,23 @@ ChatGPT se encarga de la investigación científica, pedagógica y funcional y d
 - Las propuestas de ChatGPT a Aire requieren revisión/aprobación explícita de Juan; sin IA interna de momento.
 
 ## Integración sin intervención de Juan
-Encargo de Juan del 29/12/2026. Vale desde que Juan integra el cambio que añade esta sección: esa integración es su autorización. **Un único integrador:** la sesión principal de Claude · Coordinación. Ni la ronda programada, ni ChatGPT, ni Codex, ni las demás sesiones integran; si no está disponible, integra Juan. No integra un PR que haya escrito. Solo si se cumple todo:
-- revisión independiente «Conforme en SHA» sobre la punta exacta, sin hallazgos abiertos;
-- las dos comprobaciones obligatorias en verde en esa punta, sin conflictos y con sus dependencias integradas;
-- alcance ya autorizado (su issue o el registro #120), sin etiqueta `decisión de Juan`.
+Encargo de Juan del 29/12/2026. Nace cuando Juan integra el cambio que añade esta sección: antes no rige, y una autorización transmitida no la sustituye. Es una integración hecha por un agente, no una fusión desatendida: no activa el piloto de #148/#150 ni añade flujos, permisos o automatismos.
 
-Integra siempre Juan lo que toque `.github/`, `scripts/entorno/`, `scripts/coordinacion.mjs`, `AGENTS.md`, `CLAUDE.md`, dependencias (`package.json`, `package-lock.json`), migraciones o el esquema de datos, acceso y secretos, gastos, o cambie decisiones de producto o pedagógicas. Integrar uno a uno, anotando antes en el issue de la tarea «Integro #N en SHA»: esperar a que las pruebas de `main` y el despliegue de Aire Pruebas salgan bien antes del siguiente; si algo falla, parar y avisar. Aire Pruebas se actualiza solo; publicar la aplicación real sigue siendo de Juan.
+**Integrador exclusivo:** la sesión principal de Claude · Coordinación, y solo en PR que no haya escrito. La ronda programada, ChatGPT, Codex y las demás sesiones no integran. Solo se sustituye con un relevo explícito anotado en #121, sin solapamiento; sin relevo, integra Juan.
+
+Justo antes de fusionar comprueba de nuevo que:
+- hay «Conforme en SHA» independiente sobre la punta exacta y ningún hallazgo abierto;
+- las dos comprobaciones obligatorias están en verde en esa punta, no es borrador y une limpio con el `main` actual (si `main` cambió desde sus pruebas, la unión se comprueba en local);
+- sus dependencias están integradas, el alcance está aprobado (su issue o #120) y no hay bloqueos ni etiqueta `decisión de Juan`.
+
+**Siguen siendo de Juan:**
+- lo que su autorización específica le reserve («integración por Juan»);
+- controles y coordinación (`.github/`, `scripts/ci/`, `scripts/entorno/`, `scripts/coordinacion.mjs`, `AGENTS.md`, `CLAUDE.md`, `docs/COORDINACION.md`), o quitar o debilitar pruebas;
+- credenciales, seguridad, acceso, permisos, gastos, dependencias, migraciones y datos o su esquema;
+- activar o cambiar reglas pedagógicas y cambios importantes de producto;
+- publicar la aplicación real.
+
+Integra de uno en uno: anota «Integro #N en SHA» en el issue y, tras fusionar, espera a las pruebas de `main` y al despliegue de Aire Pruebas sobre el commit integrado. Si algo falla, para y avisa a Juan.
 
 ## Calidad transversal
 - Una identidad común de ejercicio, parámetros compartidos, instantánea histórica y origen del registro. Toda modificación relevante debe contemplar Biblioteca, Planificación, Inicio, Estudio, Evolución, rutinas y persistencia/API si aplican.
