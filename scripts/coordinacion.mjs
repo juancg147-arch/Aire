@@ -121,7 +121,9 @@ export function requests(comments){
  return open
 }
 // En un repositorio público cualquiera puede escribir: solo cuentan la cuenta de Juan (con la que trabajan los agentes) y los robots instalados.
-export const trusted=(x,owner)=>x.user?.login===owner||x.user?.type==='Bot'
+// De los robots, solo las aplicaciones autorizadas: en un repositorio público puede comentar cualquiera.
+const BOTS=['github-actions[bot]','chatgpt-codex-connector[bot]','claude[bot]','dependabot[bot]']
+export const trusted=(x,owner)=>x.user?.login===owner||x.user?.type==='Bot'&&BOTS.includes(x.user.login)&&BOTS.includes(x.user.login)
 export function model({issues:allIssues,comments:allComments,pulls:allPulls,owner,now}){
  const [issues,comments,pulls]=[allIssues,allComments,allPulls].map(list=>list.filter(x=>trusted(x,owner)))
  const byIssue=Map.groupBy([...comments].sort((a,b)=>a.created_at.localeCompare(b.created_at)),c=>+c.issue_url.split('/').pop())
@@ -242,7 +244,7 @@ async function main(){
  const all=async path=>(await gh(path+(path.includes('?')?'&':'?')+'per_page=100','--paginate','--slurp')).flat()
  const write=(method,path,body)=>new Promise((done,fail)=>{const p=execFile('gh',['api','-X',method,'repos/'+repo+path,'--input','-'],{maxBuffer:1e8},(e,out)=>e?fail(Error('GitHub no lo aceptó: '+e.message)):done(out?JSON.parse(out):null));p.stdin.end(JSON.stringify(body))})
  const [issues,comments,open]=await Promise.all([all('/issues?state=all'),all('/issues/comments'),all('/pulls?state=open')])
- const pulls=[],queue=open.map(p=>p.number)
+ const pulls=[],queue=open.filter(p=>trusted(p,repo.split('/')[0])).map(p=>p.number)
  // De cuatro en cuatro: GitHub limita las peticiones simultáneas.
  await Promise.all([1,2,3,4].map(async()=>{while(queue.length){
   const number=queue.shift();let p=await gh('/pulls/'+number)

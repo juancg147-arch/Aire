@@ -27,7 +27,7 @@ assert.equal(verdict([say(50,'gpt','### No conforme en aaaaaaa')],'Claude').ok,f
 assert(unstarted('The job was not started because recent account payments have failed or your spending limit needs to be increased.'));assert(!unstarted('Process completed with exit code 1.'))
 {const row=build([pr(50,'a',{checks:[{name:'z',status:'completed',conclusion:'failure',unstarted:true}]})],ok).prs[0];assert.equal(row.state,'pendiente de pruebas');assert.deepEqual(row.fix,[]);assert.match(row.ci,/no arrancaron/)}
 // Repositorio público: lo que escriba otra cuenta no es dictamen, ni tarea, ni PR del panel.
-{const stranger={user:{login:'ajeno',type:'User'}},fake=build([pr(50,'a')],ok.map(c=>({...c,...stranger})));assert.notEqual(fake.prs[0].state,'preparado');assert.equal(build([pr(50,'a',stranger)],ok).prs.length,0);assert.equal(build([pr(50,'a')],ok).prs[0].state,'preparado')}
+{const stranger={user:{login:'ajeno',type:'User'}},fake=build([pr(50,'a')],ok.map(c=>({...c,...stranger})));assert.notEqual(fake.prs[0].state,'preparado');assert.equal(build([pr(50,'a',stranger)],ok).prs.length,0);assert.equal(build([pr(50,'a')],ok).prs[0].state,'preparado');const robot={user:{login:'externo[bot]',type:'Bot'}};assert.equal(build([pr(50,'a',robot)],ok).prs.length,0,'un robot externo tampoco');assert.notEqual(build([pr(50,'a')],ok.map(c=>({...c,...robot}))).prs[0].state,'preparado');assert.equal(build([pr(50,'a',{user:{login:'dependabot[bot]',type:'Bot'}})],ok).prs.length,1)}
 // También la relectura al tomar una tarea descarta lo ajeno.
 assert(readFileSync(new URL('./coordinacion.mjs',import.meta.url),'utf8').includes("claim((await all('/issues/'+n+'/comments')).filter(c=>trusted("))
 // Cada condición de integración, por separado.
