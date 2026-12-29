@@ -8,6 +8,13 @@ export const FAMILIES=['Claude','ChatGPT/Codex']
 const DAYS=7*864e5,SHA=/^[0-9a-f]{40}$/
 const SENSITIVE=/BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|[\w.+-]+@[\w-]+\.[a-z]{2,}/
 
+// El parche entero: tantas líneas añadidas y quitadas como declara GitHub para el archivo.
+const whole=f=>{if(typeof f.patch!=='string')return false
+ const n=s=>f.patch.split('\n').filter(l=>l.startsWith(s)).length
+ return f.additions+f.deletions>0&&n('+')===f.additions&&n('-')===f.deletions}
+// Solo los recorridos pueden omitirse, y con su motivo: ningún archivo admitido llega a una pantalla.
+const passed=r=>r.status==='completed'&&(r.conclusion==='success'||r.conclusion==='skipped'&&r.name===CHECKS[1]&&r.skipReason==='sin pantalla')
+
 export function window_(pilot,now){
  const a=Date.parse(pilot?.start),b=Date.parse(pilot?.end),t=+now
  if(pilot?.enabled!==true)return 'el piloto no está activado'
@@ -29,19 +36,20 @@ export function eligible({pilot,pr,now}){
  for(const f of Array.isArray(files)?files:[]){
   // Las pruebas, aun nuevas, ejecutan código: manual mientras no haya una verificación de su diff completo.
   no(!(PATHS.includes(f.path)&&f.status==='modified'),'archivo excluido: '+f.path+' ('+f.status+')')
-  no(typeof f.patch!=='string','diff sin contenido o binario: '+f.path)
+  no(!whole(f),'diff vacío, incompleto o binario: '+f.path)
   no(typeof f.patch==='string'&&SENSITIVE.test(f.patch),'posible dato sensible: '+f.path)
  }
  for(const name of CHECKS){
   const runs=(pr.checks||[]).filter(r=>r.name===name&&r.sha===pr.head)
   // La comprobación debe ser de esta versión sobre esta base.
   no(runs.some(r=>r.baseSha!==pr.baseSha),'comprobación hecha sobre otra base o sin constancia: '+name)
-  // Solo los recorridos pueden omitirse: ningún archivo admitido llega a una pantalla.
-  no(!runs.length||runs.some(r=>r.status!=='completed'||!(r.conclusion==='success'||r.conclusion==='skipped'&&/Recorridos/.test(name))),'comprobación sin superar: '+name)
+  no(!runs.length||!runs.every(passed),'comprobación sin superar: '+name)
  }
- no((pr.checks||[]).some(r=>r.sha!==pr.head||r.status!=='completed'||!['success','skipped'].includes(r.conclusion)),'hay comprobaciones de otra versión, en marcha o en rojo')
+ no((pr.checks||[]).some(r=>r.sha!==pr.head||!passed(r)),'hay comprobaciones de otra versión, en marcha o en rojo')
  const r=pr.review
  no(!r||r.ok!==true||r.sha!==pr.head||r.authenticated!==true||!FAMILIES.includes(r.family)||!FAMILIES.includes(pr.family)||r.family===pr.family,'sin conformidad independiente y autenticada de esta versión')
+ // Quien revisa declara que leyó el diff entero y que no cambia decisiones ni instrucciones.
+ no(r?.fullDiff!==true,'sin revisión semántica del diff completo')
  no(pr.objections!==false,'hay objeciones o no se han comprobado')
  no(pr.authorizedIssue!==true,'su issue no consta autorizado')
  no(pr.pendingDecision!==false,'hay una decisión pendiente o sin comprobar')
