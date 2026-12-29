@@ -1,8 +1,9 @@
 // Foundation for a future trainer. It holds no pedagogical rule: facts are derived
 // from the diary, and a rule must arrive with its own reviewed source and parameters.
-// Nothing here writes to the diary or is called from a screen.
+// Nothing here writes to the diary. Evolución only reads these facts.
 import {key} from './engine.mjs'
-import {exerciseId} from './identity.mjs'
+import {exerciseId,isLong} from './identity.mjs'
+import {noteRoute} from './notes.mjs'
 import {hasResult,timeSources,sessionTimes,configuredExercise} from './clock.mjs'
 import {itemTimes,rowRef,resultRows,sumsForRows,historyKey,metricValue} from './evolution.mjs'
 import {contentCounts} from './coverage.mjs'
@@ -32,7 +33,7 @@ function tempoSources(r,{worked,source},from){
 }
 const practiceOf=b=>b.practice||'instrument'
 // Un código futuro podría llamarse también «instrument»: lo que decide si se toca es `offInstrument`, no el texto.
-const samePractice=(a,b)=>practiceOf(a)===practiceOf(b)&&offInstrument(a)===offInstrument(b)
+export const samePractice=(a,b)=>practiceOf(a)===practiceOf(b)&&offInstrument(a)===offInstrument(b)
 // Qué parte de lo previsto consta. Describe, no valora: ni calidad ni consolidación, y `complete` sigue aparte.
 // Las sesiones cerradas antes de esta distinción no se reinterpretan.
 const content=({session:s,b,r})=>s.coverage===1?{version:1,...contentCounts(b,r)}:{version:null,state:'no-evaluado',unit:null,done:null,total:null,discarded:null,omitted:null}
@@ -69,13 +70,27 @@ function relatedWork(d,b,days){
  })
  return [...out].map(([date,refs])=>({date,refs}))
 }
-export function exerciseFacts(d,b,now){
- const id=exerciseId(b),observations=[]
+function rowsOf(d,b,now){
+ const id=exerciseId(b),rows=[]
  for(const s of d.sessions){
   if(!s.done||!validDay(s.date)||s.date>now)continue
-  s.items.forEach((x,j)=>{if(exerciseId(x)===id&&samePractice(x,b)&&hasResult(s.results[j]))observations.push(observe(rowRef(d,s,j)))})
+  s.items.forEach((x,j)=>{if(exerciseId(x)===id&&samePractice(x,b)&&hasResult(s.results[j]))rows.push(rowRef(d,s,j))})
  }
- observations.sort(byDate)
+ return rows.sort(byDate)
+}
+// Cada nota larga con lo previsto y lo anotado, intento por intento. Un cero escrito es un cero; lo que falta es `null`.
+// `state` sigue el criterio de `coverage.mjs`: hecha si algún intento no descartado llegó a la duración prevista de la nota.
+// El tiempo total del registro no se reparte entre notas.
+function noteOf(x){
+ const {attempts=[],...latest}=x,noted=a=>a.actualOn!=null||a.actualOff!=null||!!a.mark,num=v=>v==null?null:v
+ const xs=[...attempts,latest].filter(noted).map((a,i)=>({order:i+1,on:num(a.actualOn),off:num(a.actualOff),plannedOn:a.on,plannedOff:a.off,mark:a.mark||null}))
+ const valid=xs.filter(a=>!['Descartada','Omitida'].includes(a.mark)),reached=a=>a.on!==null&&a.on>=x.on
+ const state=valid.some(reached)?'hecha':valid.some(a=>a.on!==null)?'corta':valid.length?'sin-tiempo':xs.some(a=>a.mark==='Descartada')?'descartada':xs.length?'omitida':'no-consta'
+ return {note:x.note,on:x.on,off:x.off,state,attempts:xs}
+}
+export const noteFacts=(d,b,now)=>isLong(b)?rowsOf(d,b,now).map(({id,j,b:x,r,date})=>({ref:{sessionId:id,index:j},date,notes:noteRoute(x,r).map(noteOf)})):[]
+export function exerciseFacts(d,b,now){
+ const id=exerciseId(b),observations=rowsOf(d,b,now).map(observe)
  return {now,exerciseId:id,technique:b.c??null,practice:practiceOf(b),off:offInstrument(b),condition:key(b),observations,related:relatedWork(d,b,new Set(observations.map(x=>x.date))),
   checks:followUps(d,now,id).filter(x=>samePractice(x.row.b,b)).map(x=>({ref:{sessionId:x.row.id,index:x.row.j},on:x.on,status:x.status,later:x.later&&{sessionId:x.later.id,index:x.later.j}}))}
 }
