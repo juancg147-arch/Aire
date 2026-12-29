@@ -101,6 +101,20 @@ const spread=run(flex,[['2026-12-01',{...done({bpm:''},set('explore',112,1,2)),b
 const back=run(flex,[['2026-12-01',firm],['2026-12-03',done(set('learn',96,0,2))],['2026-12-06',done(set('check',96,3,3))]]).p.conditions[0].retention.checks[0];assert.deepEqual([back.days,back.lastPractice],[5,'2026-12-03'])
 console.log('OK Lo ausente, lo contradictorio y lo general quedan a la vista sin repartirse.')
 
+// Revisión de Codex sobre b41db9f. Un reloj desactivado en la sesión no conserva la duración ni la pausa previstas.
+const clock={c:8,reg:'Do5',play:'10',rest:'10',attempt:'3'},off=run(clock,[['2026-12-01',done(set('consolidate',96,3,3))],['2026-12-04',{...done(set('consolidate',96,3,3)),q:{enabled:false}}],['2026-12-05',{...done(set('consolidate',96,3,3)),q:{enabled:true,on:12,off:20,count:2}}]])
+assert.deepEqual(off.facts.observations.map(x=>[x.axes.play,x.axes.rest,x.axes.repetitions]),[[10,10,3],[null,null,null],[12,20,2]]);assert.equal(off.p.conditions.length,3)
+// Una serie sin recuento puede explicar la diferencia con el total: solo es contradicción lo que ya es imposible.
+const total=(ok,attempt,...sets)=>run(flex,[['2026-12-01',{...done(...sets),ok:String(ok),attempt:String(attempt)}]]).p,two3=set('consolidate',96,2,3)
+for(const extra of [{bpm:'96'},{effort:'5'},{purpose:'explore'},{outcome:'partly'}]){const p=total(4,6,two3,extra);assert.equal(p.conflicts.length,0,JSON.stringify(extra));assert.equal(p.conditions.reduce((a,x)=>a+(x.consolidate?.ok||0),0),2)}
+for(const [ok,n] of [[1,6],[2,2],[4,4]])assert.equal(total(ok,n,two3,{bpm:'96'}).conflicts.length,1,ok+'/'+n+' no puede contener 2/3')
+assert.equal(total(4,6,two3,{}).conflicts.length,1,'una serie vacía no explica nada')
+// Un recuento contradictorio no comprueba ni sirve de referencia, aunque se anotara «Conseguido». La respuesta expresa sí vale.
+const broken=p=>({...done(set(p,96,3,3,{outcome:'yes'})),ok:'1',attempt:'3'}),state=(...xs)=>run(flex,xs.map((x,i)=>['2026-12-0'+(i+1),x])).p.conditions[0].retention
+assert.deepEqual([state(firm,broken('check')).state,state(firm,broken('check')).checks,state(broken('consolidate')).state,state(broken('consolidate'),done(set('check',96,3,3))).reference.date],['no-reevaluado',[],'sin-referencia','2026-12-02'])
+assert.equal(state(firm,{...broken('check'),returned:'hard'}).state,'comprobado')
+console.log('OK Reloj desactivado, series sin recuento y contradicciones no crean evidencia.')
+
 // Los hechos anteriores siguen iguales: los campos nuevos solo se añaden.
 const old=['ref','date','exerciseId','technique','practice','off','also','complete','content','condition','aim','aimMet','tempo','rating','quality','control','effort','reliability','sequence','provenance','difficulty','strategy','times','register','fatigue']
 assert.deepEqual(Object.keys(two.facts.observations[0]).filter(k=>!old.includes(k)).sort(),['axes','conflict','recheck','returned']);assert(old.every(k=>k in two.facts.observations[0]))

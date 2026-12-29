@@ -80,11 +80,12 @@ function buckets(attempts,related){
 }
 // `answered`: respuestas «al volver» de registros con esta única condición.
 function retention(xs,kind,answered){
- const firm=x=>achieved(x)||x.purpose==='consolidate'&&clean(x),first=xs.find(firm)
+ // Un recuento contradictorio no se puede comparar: ni sirve de referencia ni comprueba, aunque se anotara «Conseguido».
+ const firm=x=>!x.conflict&&(achieved(x)||x.purpose==='consolidate'&&clean(x)),first=xs.find(firm)
  if(!first)return {state:'sin-referencia',reference:null,answers:[],checks:[],refs:[]}
  // Cada vuelta se mide desde la referencia más reciente de un día anterior, y dice cuándo se había practicado por última vez.
  const since=date=>{const old=xs.filter(x=>x.date<date),from=old.filter(firm).at(-1);return {reference:{...from.ref},days:elapsed(from.date,date),lastPractice:old.at(-1).date}}
- const later=xs.filter(x=>x.date>first.date),checked=k=>later.filter(x=>kind.get(x)===k&&result(x))
+ const later=xs.filter(x=>x.date>first.date),checked=k=>later.filter(x=>kind.get(x)===k&&!x.conflict&&result(x))
  const line=x=>({date:x.date,ok:x.counts?x.ok:null,attempts:x.counts?x.attempts:null,outcome:x.outcome,ref:{...x.ref},...since(x.date)})
  const answers=answered.filter(o=>o.date>first.date&&['held','hard'].includes(o.returned)).map(o=>({returned:o.returned,date:o.date,ref:{...o.ref},...since(o.date)}))
  const checks=checked('check'),near=checked('unordered')

@@ -3,7 +3,7 @@
 // Nothing here writes to the diary or is called from a screen.
 import {key} from './engine.mjs'
 import {exerciseId} from './identity.mjs'
-import {hasResult,timeSources,sessionTimes} from './clock.mjs'
+import {hasResult,timeSources,sessionTimes,configuredExercise} from './clock.mjs'
 import {itemTimes,rowRef,resultRows,sumsForRows,historyKey,metricValue} from './evolution.mjs'
 import {contentCounts} from './coverage.mjs'
 import {capacities,alsoOf,allowed} from './capacities.mjs'
@@ -41,11 +41,12 @@ const content=({session:s,b,r})=>s.coverage===1?{version:1,...contentCounts(b,r)
 const word=v=>v==null?null:String(v).normalize('NFC').trim()||null
 const amount=v=>word(v)===null?null:Number.isFinite(+v)?+v:word(v)
 function axesOf(b,r){
- const p=exerciseParameters(b,r),notes=p.route?.entries,each=f=>notes?.length?notes.map(f).join(' · '):null,pick=k=>word(r[k])??word(b[k])
+ // Lo configurado en la sesión manda: un reloj desactivado no conserva la duración ni la pausa previstas.
+ const c=configuredExercise(b,r),p=exerciseParameters(b,r),notes=p.route?.entries,each=f=>notes?.length?notes.map(f).join(' · '):null,pick=k=>word(r[k])??word(b[k])
  return {ref:pick('ref'),variant:pick('variant'),fragment:[r.fragment,b.fragment].filter(x=>typeof x==='string').map(word).find(Boolean)??null,
   route:notes?each(x=>x.note):pick('route'),tempo:metricValue(r.bpm,'bpm'),sub:pick('sub'),register:pick('reg'),
   articulation:word(r.articulationReal)??word(b.articulation),dynamic:word(r.dynamicReal)??(notes?each(x=>x.profile):word(b.dynamic)),
-  play:notes?each(x=>x.on):p.timed?p.on:amount(b.play),rest:notes?each(x=>x.off):p.timed?p.off:amount(b.rest),repetitions:notes?null:p.count??null}
+  play:notes?each(x=>x.on):p.timed?p.on:amount(c.play),rest:notes?each(x=>x.off):p.timed?p.off:amount(c.rest),repetitions:notes?null:p.count??null}
 }
 // La única lectura de un ejercicio realizado. Técnica y semana citan su `ref`; no la copian.
 function observe(row){

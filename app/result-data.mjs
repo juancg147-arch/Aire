@@ -18,11 +18,13 @@ export function measurementError(r){
 }
 
 // El total escrito y las series no pueden ser ciertos a la vez. Se devuelven los dos, sin elegir uno.
-function contradiction(r,counted){
- const total={ok:count(r.ok)?+r.ok:null,attempts:count(r.attempt)?+r.attempt:null},xs=counted.filter(complete),all=xs.length===counted.length
+// Una serie anotada sin recuento puede explicar lo que falta: entonces solo cuenta lo que ya es imposible.
+function contradiction(r){
+ const total={ok:count(r.ok)?+r.ok:null,attempts:count(r.attempt)?+r.attempt:null},noted=(r.sets||[]).filter(s=>['purpose','outcome','bpm','attempt','ok','effort'].some(k=>has(s[k]))),xs=noted.filter(complete),all=xs.length===noted.length
  const series=xs.length?{ok:xs.reduce((a,s)=>a+ +s.ok,0),attempts:xs.reduce((a,s)=>a+ +s.attempt,0)}:null
  const differs=k=>series&&total[k]!==null&&(all?total[k]!==series[k]:total[k]<series[k])
- return total.ok!==null&&total.attempts!==null&&total.ok>total.attempts||differs('ok')||differs('attempts')?{total,series}:null
+ const both=total.ok!==null&&total.attempts!==null,misses=x=>x.attempts-x.ok
+ return both&&(total.ok>total.attempts||series&&misses(total)<misses(series))||differs('ok')||differs('attempts')?{total,series}:null
 }
 export function measurements(r){
  const sets=(r.sets||[]).filter(s=>['bpm','attempt','ok','effort'].some(k=>has(s[k])))
@@ -58,6 +60,6 @@ export function measurements(r){
  }else if(!has(r.bpm)&&tempos.size===1&&sets.every(s=>pulse(s.bpm))){
   values.bpm=[...tempos][0];info.push('Tempo de las series · '+values.bpm+' BPM')
  }
- return {values,peak,info,warnings,mixed:tempos.size>1,conflict:contradiction(r,counted),blocked:warnings.length>0||peak>5}
+ return {values,peak,info,warnings,mixed:tempos.size>1,conflict:contradiction(r),blocked:warnings.length>0||peak>5}
 }
 export const measuredValue=(r,k)=>['bpm','effort','attempt','ok'].includes(k)?measurements(r).values[k]:r[k]
