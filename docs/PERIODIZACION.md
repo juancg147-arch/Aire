@@ -189,7 +189,7 @@ Se conservan el aplazamiento por fatiga, los objetivos guardados y poder añadir
 | N.º | Entrega | Depende de | Necesita de Juan |
 | --- | --- | --- | --- |
 | **6A** | Vista previa en «Adaptar la sesión de hoy»: tiempo disponible y edición, sin umbrales fijos | #112 integrado; aspecto con la sesión de diseño | **Aprobar el alcance** |
-| 6B | Paso 1 de la transición: los acuerdos no son deuda | — | Autorizada el 29/12 · AIRE-058 |
+| 6B | Paso 1 de la transición: los acuerdos no son deuda | 6A | Aprobar |
 | 6C | Descanso prolongado y tiempo que queda, dentro de Estudio | 6A, diseño | Aprobar |
 | 6D | Pasos 2 a 4 de la transición | 6B | Aprobar cada uno |
 | 6E | Previsto, acordado y realizado en la comparación semanal | 6B | — |
@@ -225,7 +225,7 @@ Se conservan el aplazamiento por fatiga, los objetivos guardados y poder añadir
 
 ## 14. Decisiones para Juan
 1. **6A.** ¿Se cambia el cálculo de «Adaptar la sesión de hoy» por la vista previa? Incluye retirar de ahí los umbrales de 4 y 7, el 65 % y los 15 minutos.
-2. **6B. Autorizada el 29/12/2026.** Lo que acortas a propósito deja de proponerse después.
+2. **6B.** ¿Lo que acortas a propósito deja de proponerse después?
 3. **Orientación de §6.** ¿Es correcta la tabla de dificultad y esfuerzo?
 4. **Al faltar tiempo,** ¿basta con ofrecer las dos alternativas, o quieres que una aparezca primero?
 
