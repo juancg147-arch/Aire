@@ -95,13 +95,19 @@ function Daily({p,drill}){
  const scale=Math.max(1,...p.daily.map(x=>x.time.total));const show=rows=><BarRows rows={rows} scale={scale} value={x=>x.time.measured?x.time.total:null} label={x=>short(x.date)} detail={x=>x.sessions.length+' '+(x.sessions.length===1?'sesión':'sesiones')} onClick={x=>drill({title:shortDate(x.date),...(p.whole?{sessions:x.sessions}:{rows:x.rows})})}/>
  return <section><h2>Tiempo por día</h2>{show(p.daily.slice(-7))}{p.daily.length>7&&<details><summary>Ver los {p.daily.length-7} días anteriores</summary>{show(p.daily.slice(0,-7))}</details>}</section>
 }
+// Cada medida cuenta solo los registros de su modalidad: el tiempo sin instrumento no respalda una ejecución vacía.
+function timeDetail(rows,measure){
+ const own=measure==='total'?rows:rows.filter(x=>offInstrument(x.b)===(measure==='off'))
+ if(!own.length)return measure==='off'?'Solo práctica con instrumento':'Solo práctica sin instrumento'
+ return own.filter(x=>measure==='total'?rowTimes(x.r).measured:timeCoverage(x.r).play).length+' de '+own.length+(own.length===1?' registro':' registros')+' con tiempo'
+}
 function Distribution({p,drill,setExercise}){
  const [dimension,D]=useState('category'),[measure,M]=useState('play')
  const groups=p.distribution[dimension],value=x=>measure==='play'?x.rows.some(r=>!offInstrument(r.b)&&timeCoverage(r.r).play)?x.time.play:null:measure==='off'?x.time.off||null:x.time.measured?x.time.total:null
  if(!groups.length)return null
  return <section><div className="row"><h2>Distribución</h2><select aria-label="Agrupar distribución" value={dimension} onChange={e=>D(e.target.value)}><option value="category">Categoría</option><option value="method">Método</option><option value="exercise">Ejercicio</option></select></div>
  <label>Tiempo<select value={measure} onChange={e=>M(e.target.value)}><option value="play">Ejecución</option>{p.coverage.off>0&&<option value="off">Sin instrumento</option>}<option value="total">Total del ejercicio</option></select></label>
- <BarRows rows={groups} value={value} label={x=>x.label} detail={x=>x.coverage+'/'+x.rows.length+' registros con tiempo'} onClick={x=>drill({title:x.label,rows:x.rows.map(r=>({...r,display:duration(measure!=='total'?(offInstrument(r.b)===(measure==='off')&&timeCoverage(r.r).play?rowTimes(r.r).play:null):rowTimes(r.r).measured?rowTimes(r.r).total:null)})),note:'Tiempo atribuido a los ejercicios, sin imputar preparación general ni descansos entre tandas.'})}/>
+ <BarRows rows={groups} value={value} label={x=>x.label} detail={x=>timeDetail(x.rows,measure)} onClick={x=>drill({title:x.label,rows:x.rows.map(r=>({...r,display:duration(measure!=='total'?(offInstrument(r.b)===(measure==='off')&&timeCoverage(r.r).play?rowTimes(r.r).play:null):rowTimes(r.r).measured?rowTimes(r.r).total:null)})),note:'Tiempo atribuido a los ejercicios, sin imputar preparación general ni descansos entre tandas.'})}/>
  {dimension==='exercise'&&<label>Analizar un ejercicio<select value="" onChange={e=>setExercise(e.target.value)}><option value="">Elegir ejercicio</option>{groups.map(g=><option value={g.key} key={g.key}>{g.label}</option>)}</select></label>}
  </section>
 }
@@ -203,16 +209,18 @@ export function GoalHistory({d,p,f,set,drill}){
  <h2>Objetivos técnicos</h2>
  <p className="sub">Del {short(from)} al {short(to)} · {from>now?'Semana futura':to>=now?'En curso':'Semana finalizada'}</p>
  {groups.map(g=>{
- const label=g.seconds==null?'Sin tiempo registrado':duration(g.seconds)
+ const apart=!g.rows.length&&p.rows.some(x=>+x.b.c===g.c&&offInstrument(x.b)&&x.date<=now)
+ const label=g.seconds==null?apart?'Sin tiempo con instrumento':'Sin tiempo registrado':duration(g.seconds)
  const target=g.target>0?' de '+duration(g.target*60):''
  const status=g.open?'Sesión abierta fuera del cálculo':g.missing?g.missing+' sin duración':g.target==null?'Sin plan semanal guardado':g.target===0?'Sin minutos asignados':g.delta==null?'Sin datos para comparar':g.delta===0?'Tiempo previsto alcanzado':duration(Math.abs(g.delta))+(g.delta>0?' por encima del plan':to>=now?' pendientes':' por debajo del plan')
  return <div key={g.c} className="goalRow712">
  <button disabled={!g.rows.length} onClick={()=>drill({title:g.name+' · '+short(from),note:'Duración total por ejercicio, incluidos sus descansos internos.',rows:g.rows.map(x=>({...x,display:rowTimes(x.r).measured?duration(rowTimes(x.r).total):'Sin duración'}))})}>
  <span><b>{g.title}</b><small>{g.title===g.name?'Plan semanal':g.name}{g.reference>0&&g.reference!==g.target?' · Meta actual '+g.reference+' min':''}</small></span>
  <span>{g.rows.length>0&&<>{g.rows.length} {g.rows.length===1?'registro':'registros'} <ChevronRight size={16}/></>}</span></button>
- <strong>{g.seconds==null&&g.target>0?'Plan de '+duration(g.target*60)+' · Sin tiempo registrado':label+target}</strong>
+ <strong>{g.seconds==null&&g.target>0?'Plan de '+duration(g.target*60)+' · '+label:label+target}</strong>
  {g.target>0&&g.seconds!=null&&<progress aria-label={g.name} max={g.target*60} value={Math.min(g.seconds,g.target*60)}/>}
  <small>{status}</small>
+ {apart&&<small>La práctica sin instrumento de esta técnica se cuenta aparte.</small>}
  {g.unavailable&&<small>El ejercicio semanal ya no está disponible en Biblioteca.</small>}
  {!!g.parts.length&&<details className="split741"><summary>Tiempo por ejercicio · {g.parts.length}</summary>
  {g.parts.map(part=><button className="wide flat" key={part.id} disabled={!part.rows.length} onClick={()=>drill({title:part.label,note:'Registros de este ejercicio durante la semana.',rows:part.rows.map(x=>({...x,display:rowTimes(x.r).measured?duration(rowTimes(x.r).total):'Sin duración'}))})}>
