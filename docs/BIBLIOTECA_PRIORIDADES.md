@@ -146,7 +146,7 @@ La copia recorta el margen derecho de algunas páginas en un lector normal. Conv
 
 ## 5. Lotes propuestos
 
-Un PR por lote, con revisión de Codex. Los lotes 2 y 3 están autorizados (29/12, #120 y #123). Los lotes 4 a 6 **no están autorizados**.
+Un PR por lote, con revisión de Codex. Los lotes 2 y 3 están autorizados (29/12, #120 y #123). El lote 4 está autorizado; los lotes 5 y 6 **no**.
 
 | Lote | Contenido | Fichas nuevas | Perfiles sobre fichas existentes | Depende de |
 | --- | --- | ---: | ---: | --- |
