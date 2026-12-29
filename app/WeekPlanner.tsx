@@ -113,6 +113,7 @@ function ReviewPanel({review:r,w,choices,onCarry,onTempo,onResetTempo,edit}){
    <div className="w73change"><strong>{t.from} bpm</strong>{t.to!==t.from&&<><ChevronRight size={17}/><strong>{t.to} bpm</strong></>}</div>
    <p className="note">{t.reason}</p><QualityEvidence quality={t.quality}/>
    <p className="note">{t.days.map(short).join(' · ')}</p>
+   {t.or&&<p className="note">Elige una: esto o «{t.or}».</p>}
    {t.to!==t.from&&<button className="soft" onClick={()=>onTempo(t)}>Probar {t.to} bpm esta semana</button>}</div>
  })}</details>}
  {r.closed&&!r.tempi.some(Boolean)&&!w.tempi?.some(x=>x!=null)&&<p className="note">Sin registros de tempo comparables para los ejercicios seleccionados.</p>}
@@ -398,7 +399,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  const issues=[w.budgets.some(v=>!inRange(v,0,1440))||w.targets.some(v=>!inRange(v,0,10080)),
   w.tempi?.some(v=>v!=null&&!inRange(v,1,1000))||w.settings?.some((v,c)=>v&&(!validTechnical(v,w.exercises[c])||!!v.noteRoute!==isLong(choices[c].find(e=>e.id===w.exercises[c])?.b||{}))),
   !inRange(w.block,5,120)||!inRange(w.pause,0,60)]
- const proposalCount=(review.technical||[]).filter(t=>t?.fields).length+(review.tempi||[]).filter(t=>t&&t.to!==t.from).length
+ const proposalCount=(review.technical||[]).filter(t=>t?.fields).length+(review.tempi||[]).filter(t=>t&&t.to!==t.from&&!t.or).length
  const notice=trial&&!reviewing&&<div className="w71notice" role="status"><span>{trial.label?trial.label:trial.group?'Revisión semanal · '+trial.group+(trial.group===1?' cambio':' cambios')+' en el borrador':names[trial.c]+' · Cambio en el borrador'}</span><button className="flat" onClick={()=>{origin.current=trial.prior||null;W(trial.original);if(trial.group||trial.label)D(trial.dirty);TRY(null);E('');FIT(null);BAL(null)}}>Deshacer</button></div>
  const allowSeries=!reviewing&&!dirty&&valid&&w.start>=weekDays(today())[0]&&w.targets.some(Boolean)&&d.weeklyPlans?.some(x=>x.start===w.start)
  const allowTransfer=!reviewing&&!dirty&&valid&&w.start>=weekDays(today())[0]&&d.weeklyPlans?.some(x=>x.start===w.start)&&hasTransfer(transferBalance(w,evidence))

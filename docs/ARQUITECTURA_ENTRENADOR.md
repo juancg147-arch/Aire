@@ -22,13 +22,13 @@ No hace falta empezar de cero. Aire ya registra, compara, simula y pide confirma
 | Buzón de propuestas externas revisables, separado del diario | `entities/proposals.mjs` | Preparado, sin activar |
 
 ## Reglas que ya existen en el código
-Son anteriores a la investigación. Siguen funcionando igual; aquí solo se localizan para poder decidir.
+Son anteriores a la investigación. Las de tempo, segundos y repeticiones respetan desde AIRE-065 lo que Juan anota ([TRANSICION_REGLAS.md](TRANSICION_REGLAS.md)); aquí solo se localizan para poder decidir.
 
 | Regla actual | Dónde |
 | --- | --- |
 | «Favorable»: valoración 4–5, sonido y control 4–5 si constan, esfuerzo de 5 o menos, todos los intentos limpios y ninguno descartado | `engine.mjs` `strongTake` |
 | Aviso: esfuerzo de 7 o más, valoración de 2 o menos | `goal-quality.mjs` `loadCaution`, `technical-review.mjs` |
-| +4 BPM tras dos días favorables al mismo tempo; −4 BPM con valoración de 1–2 | `engine.mjs` `tempoAdvice` |
+| +4 BPM tras dos días favorables al mismo tempo; −4 BPM con valoración de 1–2 el último día | `engine.mjs` `tempoAdvice` |
 | Notas largas: +1 s tras dos días favorables; +2 s de descanso si hay dificultad. Otros: ±1 repetición | `technical-review.mjs` |
 | Más minutos de una técnica: dos semanas con el objetivo cubierto, dos días favorables en cada una y sin avisos | `load-trend.mjs` `recommendLoad` |
 | La fatiga alcanzada esta semana o la anterior impide aumentar. El límite lo elige Juan | `fatigue.mjs` |

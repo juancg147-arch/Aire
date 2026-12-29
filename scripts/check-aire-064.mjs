@@ -16,9 +16,9 @@ for(const [returned,expected] of [['held','held'],['hard','lost'],['pending','du
 // En un registro mixto solo habla la serie de comprobar, no lo explorado ni el tempo general.
 assert.equal(read(['2026-12-04',day(set('explore',96,'yes'),set('check',96,'no'))]),'lost');assert.equal(read(['2026-12-04',day(set('check',96,'yes'),set('explore',120,'no'))]),'held')
 assert.equal(read(['2026-12-04',{...day(set('explore',116,'yes'),set('check',96,'no')),goodBpm:'116',bpm:'116'}]),'lost')
-// Tampoco la valoración general: sin resultado en la serie de comprobar sigue pendiente, con ella o sin ella, y con cualquier nota.
-for(const general of [{},{rating:5},{rating:1},{rating:5,goodBpm:'96',aimMet:'yes',effort:2,bpm:'96',attempt:'3',ok:'3'}])for(const own of [set('check',96),set('check',96,null,{ok:'3',attempt:'3'})]){
- const mixed=day(set('explore',116,'yes'),own);assert.equal(read(['2026-12-04',{...mixed,...general}]),'due',JSON.stringify([general,own]))
+// Tampoco la valoración general: sin resultado ni recuento en la serie de comprobar sigue pendiente, con ella o sin ella, y con cualquier nota. Un 3/3 sí responde (AIRE-065).
+for(const general of [{},{rating:5},{rating:1},{rating:5,goodBpm:'96',aimMet:'yes',effort:2,bpm:'96',attempt:'3',ok:'3'}])for(const [own,alone] of [[set('check',96),'due'],[set('check',96,null,{ok:'1',attempt:'3'}),'due'],[set('check',96,null,{ok:'3',attempt:'3'}),'held']]){
+ const mixed=day(set('explore',116,'yes'),own);assert.equal(read(['2026-12-04',{...mixed,...general}]),alone,JSON.stringify([general,own]))
  for(const [returned,expected] of [['held','held'],['hard','lost'],['pending','due']])assert.equal(read(['2026-12-04',{...mixed,...general,returned}]),expected,'manda la respuesta: '+returned)
 }
 // Con resultado en la serie, la valoración general no lo cambia.

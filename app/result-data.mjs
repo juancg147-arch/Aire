@@ -63,3 +63,12 @@ export function measurements(r){
  return {values,peak,info,warnings,mixed:tempos.size>1,conflict:contradiction(r),blocked:warnings.length>0||peak>5}
 }
 export const measuredValue=(r,k)=>['bpm','effort','attempt','ok'].includes(k)?measurements(r).values[k]:r[k]
+// Lo que un registro dice sobre progresar (Juan, 29/12/2026; docs/TRANSICION_REGLAS.md). Lo usan las propuestas de subir o bajar, no los minutos.
+// A · Un registro con series de exploración no es evidencia para subir ni bajar. B · «A medias» o «No conseguido», en una serie o en el objetivo, no es un día favorable.
+const missed=v=>v==='no'||v==='partly'
+export const exploring=r=>(r.sets||[]).some(x=>x.purpose==='explore')
+export const notAchieved=r=>missed(r.aimMet)||(r.sets||[]).some(x=>missed(x.outcome))
+export const lowRating=r=>+r.rating>0&&+r.rating<=2
+export const highEffort=r=>measurements(r).peak>=7||+r.effort>=7&&+r.effort<=10
+// El esfuerzo alto explorando sigue impidiendo subir. `rows`: los registros del mismo ejercicio, a cualquier tempo.
+export const strainExploring=(rows,since)=>!!since&&rows.some(x=>x.date>=since&&exploring(x.r)&&highEffort(x.r))

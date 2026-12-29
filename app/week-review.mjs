@@ -22,12 +22,12 @@ export function reviewWeek(d,config,{now=today(),choices=weekOptions(d)}={}){
  const warning=fatigueWindow(d,until<now?until:now)?.alert
  const localAlerts=exerciseAlerts(d,until<now?until:now)
  const rows=closed?logs(closedSessions.filter(s=>!s.partial)):[]
- const evidenceFor=(b)=>qualityWindow(sessions,b,previous,end)
+ const evidenceFor=(b)=>qualityWindow(sessions,b,previous,end,{progress:true})
  const blockIncrease=(c,q,b)=>{
   if(fatigue||warning)return fatigueReason
   if(localAlerts.has(c))return exerciseAlertReason
   if(prior?.targets?.[c]>0&&config.targets[c]>prior.targets[c])return 'Ya han subido los minutos. Consolida este cambio antes de subir la dificultad.'
-  const recent=qualityWindow(d.sessions,b,config.start,now)
+  const recent=qualityWindow(d.sessions,b,config.start,now,{progress:true})
   if(recent.warning||recent.partial||recent.missingTempo||recent.days.some(x=>!x.good))return 'Revisa primero el resultado de esta semana antes de aumentar la dificultad.'
   return q.warning||q.partial||q.missingTempo?qualityReason(q):''
  }
@@ -50,6 +50,8 @@ export function reviewWeek(d,config,{now=today(),choices=weekOptions(d)}={}){
   if(!b)return null
   return technicalReview(b,rows,!!blockIncrease(c,evidenceFor(b),b))
  })
+ // Una sola subida a la vez: si caben dos, cada una dice cuál es la otra. Al usar una, el ejercicio ya no es el mismo y la otra deja de ofrecerse.
+ tempi.forEach((t,c)=>{const q=technical[c];if(t&&t.to>t.from&&q?.fields?.attempt>+weekExercise(config,choices,c).attempt){t.or=q.title;q.or='Probar '+t.to+' bpm'}})
  const targets=prior?.targets??null
  const work=sum(evidence.done),missing=sum(evidence.days.map(s=>s.missing)),available=!!prior||sessions.length>0
  return {previous,end,closed,prior,available,work,missing,days:evidence.days.filter(s=>s.actual>0).length,

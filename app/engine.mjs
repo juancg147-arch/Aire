@@ -1,5 +1,5 @@
 import {fatigueWindow,finalFatigue,reachesLimit,fatigueReason} from './fatigue.mjs'
-import {measurements,measurementError,measuredValue} from './result-data.mjs'
+import {measurements,measurementError,measuredValue,exploring,notAchieved,lowRating,strainExploring} from './result-data.mjs'
 import {STUDY_SCHEMA,upgradeStudy,clockDefaults,emptyClockStats,configuredExercise} from './clock.mjs'
 import {SCHEMA_VERSION,upgradeAgenda,planEntries,occurrenceFor,canStartOccurrence} from './agenda.mjs'
 import {freshId,archiveAttempt,defaultNotes,noteRoute,routeSignature,duration} from './notes.mjs'
@@ -10,7 +10,7 @@ import {minutes,logs,exKey,interval} from './practice.mjs'
 export const id=freshId, clone=x=>structuredClone(x)
 export const clock=n=>[Math.floor(Math.max(0,n)/60),Math.floor(Math.max(0,n)%60)].map(x=>String(x).padStart(2,'0')).join(':')
 export const priority=b=>b.priority||([1,3,4,5].includes(b.c)?'Prioritario':[2,9].includes(b.c)?'Mantenimiento':'Complementario')
-import {isLong,upgradeIdentity,attachSlots,replaceSlot} from './identity.mjs'
+import {isLong,exerciseId,upgradeIdentity,attachSlots,replaceSlot} from './identity.mjs'
 export const long=isLong
 export const notes=(b,r)=>noteRoute(b,r).map(x=>x.note)
 export const metric=b=>b.tempo??(!!b.bpm||[2,3,4,5,6,7].includes(b.c))
@@ -131,12 +131,14 @@ export function strongTake(r){
 export function tempoAdvice(b,rows){
  const k=key(b)
  if(!+b.bpm||long(b)||!metric(b))return null
- const list=rows.filter(x=>x.r.done&&key(x.b,x.r)===k&&+measuredValue(x.r,'bpm')===+b.bpm)
+ const list=rows.filter(x=>x.r.done&&!exploring(x.r)&&key(x.b,x.r)===k&&+measuredValue(x.r,'bpm')===+b.bpm)
  const pair=list.filter((x,i)=>list.findIndex(y=>y.date===x.date)===i).slice(0,2)
- const low=pair.some(({r})=>+r.rating>0&&+r.rating<=2)
- const good=pair.length===2&&pair.every(({r})=>strongTake(r))
+ // Solo el último día pide bajar: un día flojo anterior ya se ha recuperado.
+ const low=!!pair.length&&lowRating(pair[0].r)
+ const strain=strainExploring(rows.filter(x=>exerciseId(x.b)===exerciseId(b)),pair[1]?.date),missed=pair.some(({r})=>notAchieved(r))
+ const good=pair.length===2&&!strain&&!missed&&pair.every(({r})=>strongTake(r))
  const delta=low?-4:good&&[4,5,6,7].includes(b.c)?4:0
- return {k,token:k+'@'+b.bpm,b,tempo:Math.max(1,+b.bpm+delta),delta,days:pair.map(x=>x.date),reason:low?'Valoración de 1–2. Prueba más despacio.':delta?'Dos días a este pulso con valoración ≥ 4. Prueba solo si sigues cómodo.':pair.length<2?'Faltan dos días comparables.':'Consolida el mismo pulso.'}
+ return {k,token:k+'@'+b.bpm,b,tempo:Math.max(1,+b.bpm+delta),delta,days:pair.map(x=>x.date),reason:low?'Valoración de 1–2. Prueba más despacio.':delta?'Dos días a este pulso con valoración ≥ 4. Prueba solo si sigues cómodo.':pair.length<2?'Faltan dos días comparables.':missed?'Anotaste «A medias» o «No conseguido». Consolida el mismo pulso.':strain?'Hubo esfuerzo alto al explorar. Consolida el mismo pulso.':'Consolida el mismo pulso.'}
 }
 export function suggestions(d,c,now=today()){
  const seen=new Set(),{rows,blocked}=cycleEvidence(d,c,now)
