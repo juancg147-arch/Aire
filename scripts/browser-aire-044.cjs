@@ -5,12 +5,14 @@ const page='file://'+path.resolve('outputs/aire-aceptacion.html'),shots=process.
 const sizes=[['iPhone pequeño',devices['iPhone SE']],['iPhone',devices['iPhone 13']],['iPad',devices['iPad (gen 7)']],['Ordenador',{viewport:{width:1280,height:850}}]]
 const title='Por intención y condición'
 async function diary(){
- const {progressDiary}=await import('./aire-037-fixture.mjs'),set=(purpose,bpm,ok,attempt,more={})=>({purpose,bpm:String(bpm),ok:String(ok),attempt:String(attempt),...more}),day=(...sets)=>({done:true,sets})
+ const {progressDiary}=await import('./aire-037-fixture.mjs'),{guideItem}=await import('../app/catalogue.mjs'),{units}=await import('../app/guides.js'),set=(purpose,bpm,ok,attempt,more={})=>({purpose,bpm:String(bpm),ok:String(ok),attempt:String(attempt),...more}),day=(...sets)=>({done:true,sets})
  const b={c:4,sub:'Corcheas',reg:'Do4–Sol5',articulation:'Ligado'},route=['Do4','Re4','Mi4','Fa4','Sol4','La4','Si4','Do5'].map((note,i)=>({id:'n'+i,note,on:8,off:8,dynamic:'mf'}))
  return progressDiary([{id:'flex',title:'Flexibilidad ficticia',b,days:[
    ...[60,64,68,72,76,80].map((bpm,i)=>['2026-11-0'+(i+1),day(set('explore',bpm,1,2))]),
    ['2026-12-01',day(set('consolidate',96,3,3,{outcome:'yes',effort:'7'}),set('explore',116,1,2))],['2026-12-23',{...day(set('check',96,2,3,{effort:'5'})),rest:'30',regReached:'Do6',regControlled:'La5'}]]},
   {id:'largas',title:'Notas largas ficticias',b:{c:1,kind:'long',bpm:'',noteRoute:route},days:[['2026-12-22',{done:true,ok:'2',attempt:'3',noteRoute:route.map((x,i)=>({...x,...[{actualOn:8,actualOff:0,mark:'Bien'},{actualOn:3}][i]}))}]]},
+  // Una ficha real del catálogo, con la misma dificultad en dos días de la semana.
+  {id:'molina',title:'Molina ficticio',b:{...guideItem(units.find(u=>u[0]==='mo'&&u[2]==='31')),exerciseId:undefined},days:['2026-12-22','2026-12-24'].map(d=>[d,{done:true,difficulty:'Vuelta al grave'}])},
   {id:'tiempo',title:'Solo tiempo ficticio',b,days:[['2026-12-22',{done:true,elapsed:60,timedPlay:60,timedRest:0,timedOther:0}]]}])
 }
 async function journey(browser,copy,[name,device]){
@@ -61,7 +63,9 @@ async function journey(browser,copy,[name,device]){
   assert.deepEqual(errors,[])
   // Sin intentos anotados no aparece; un recorrido largo cabe.
   await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('')
-  await exercise('Solo tiempo ficticio');await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();assert.equal(await block().count(),0,'sin intentos no aparece')
+  await exercise('Flexibilidad · ejercicios 1–2 (PDF 31)');const hard=p.locator('details',{has:p.locator(':scope > summary',{hasText:'Dificultades y estrategias'})});await hard.locator('summary').first().click();await hard.locator('summary',{hasText:'Qué documenta Biblioteca'}).click()
+  await hard.getByText('Controlar la llegada y el regreso al cambiar de posición.').waitFor();await hard.getByText(/Falta confirmar la página en tu copia/).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Biblioteca desborda');if(shots)await hard.screenshot({path:path.join(shots,name+'-material.png')})
+  await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('');await exercise('Solo tiempo ficticio');await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();assert.equal(await block().count(),0,'sin intentos no aparece')
   console.log('OK '+name+' · plegado, todo el historial, origen, corrección y lectura al día')
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,20).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}
  await context.close()
