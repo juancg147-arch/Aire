@@ -310,6 +310,18 @@ AIRE-058. `noteFacts(d, b, now)` (`trainer.mjs`) da cada nota de cada registro c
 - El tiempo total del registro no se reparte entre notas. Los tiempos suman solo lo anotado nota a nota, con los intentos repetidos y descartados, e indican en cuántas notas consta.
 - La misma nota dos veces en el recorrido son dos notas.
 
+### 2C · Registro, por separado
+AIRE-059. `registerProgress(facts, records)` lee las cinco facetas de `registerKinds`. Anotar una no dice nada de las otras, y una sin anotar no es un fallo.
+
+| Información | De dónde sale |
+|---|---|
+| Llegar | La nota anotada en cada faceta. La última y la más aguda se muestran por separado. |
+| Repetir | En cuántos días se anotó esa nota en esa faceta. |
+| Permanecer | La vez más larga que consta en notas largas a esa altura, sin intentos descartados. No dice cómo sonó. |
+| Regresar | **No se registra.** «Al volver» habla de retomar un pasaje, no de bajar del agudo. Añadirlo sería un dato nuevo y lo decide Juan. |
+
+El registro previsto, escrito como texto («Do4–Sol5»), no se interpreta ni cuenta como nota alcanzada.
+
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 

@@ -1,7 +1,7 @@
 // Palabras de la lectura individual (docs/PROGRESION_TECNICA.md §8). Solo describe lo que ya dice `exerciseProgress`:
 // ni calcula, ni valora, ni guarda nada. Cada línea cita sus registros.
-import {compareConditions,conditionChange,noteProgress} from './progress.mjs'
-import {purposes,outcomes,returns} from './learning.mjs'
+import {compareConditions,conditionChange,noteProgress,registerProgress} from './progress.mjs'
+import {purposes,outcomes,returns,registerKinds} from './learning.mjs'
 import {dateText} from './agenda.mjs'
 import {many} from './words.mjs'
 
@@ -115,4 +115,12 @@ export function changeReading(progress,attempts,from,to){
  rows.push(['uncounted','Sin recuento válido',sides.map(x=>x.uncounted.length?{text:String(x.uncounted.length),refs:x.uncounted}:null)])
  return {note:reasonText[reason]??levelText[level],several:changes.length>1?'Hay varias diferencias a la vez: cómo salió no se puede atribuir a una sola.':'',
   changes:changes.map(line),rows:rows.filter(([,,cells])=>cells.some(Boolean)).map(([key,label,cells])=>({key,label,cells})),states:sides.map(x=>stateText(x.retention))}
+}
+// 2C · Una línea por faceta anotada, con sus notas de aguda a grave.
+export function registerReading(facts,records){
+ const {facets,absent}=registerProgress(facts,records);if(!facets.length)return null
+ const note=x=>x.note+', '+many(x.days,'día')+(x.held?' (en notas largas, hasta '+seconds(String(x.held.seconds))+', '+short(x.held.date)+')':'')
+ return {absent:absent.length?'Sin anotar: '+absent.map(k=>registerKinds[k][0].toLowerCase()).join(', ')+'. No significa que no salga.':'',
+  lines:facets.map(x=>({key:x.key,label:registerKinds[x.key][0],value:x.last.note,refs:x.refs,
+   detail:registerKinds[x.key][1]+' · Última vez '+short(x.last.date)+' · '+x.notes.slice(0,5).map(note).join(' · ')+(x.notes.length>5?' · y '+many(x.notes.length-5,'nota')+' más':'')}))}
 }

@@ -3,10 +3,10 @@
 import {useState} from 'react'
 import {dateText} from './agenda.mjs'
 import {Identity} from './ExerciseIdentity'
-import {tempos,sequence,stepText,followUps,checkText,registerHistory,difficulties,outcomes} from './learning.mjs'
+import {registerKinds,tempos,sequence,stepText,followUps,checkText,registerHistory,difficulties,outcomes} from './learning.mjs'
 import {exerciseFacts,noteFacts,samePractice} from './trainer.mjs'
 import {attemptsOf,exerciseProgress} from './progress.mjs'
-import {progressReading,changeReading,hasReading} from './progress-text.mjs'
+import {progressReading,changeReading,registerReading,hasReading} from './progress-text.mjs'
 import {exerciseId} from './identity.mjs'
 import {hasNoteResults} from './notes.mjs'
 import {historyKey,rowRef} from './evolution.mjs'
@@ -34,8 +34,8 @@ export function ConditionChange({progress,attempts,conditions,open}){
 const recent=6
 // Lectura de todo el historial del ejercicio. No se guarda: corregir un registro la cambia.
 export function IndividualReading({d,b,now,drill}){
- const facts=exerciseFacts(d,b,now),attempts=attemptsOf(facts),records=noteFacts(d,b,now)
- if(!hasReading(attempts,records))return <p>Aún no hay intentos con recuento, resultado o intención.</p>
+ const facts=exerciseFacts(d,b,now),attempts=attemptsOf(facts),records=noteFacts(d,b,now),register=registerReading(facts,records)
+ if(!register&&!hasReading(attempts,records))return <p>Aún no hay intentos con recuento, resultado o intención.</p>
  const progress=exerciseProgress(facts),{common,absent,conditions,loose}=progressReading(progress,attempts,records)
  const open=(title,refs)=>()=>{
   const wanted=new Set(refs.map(x=>x.sessionId+'|'+x.index))
@@ -48,10 +48,11 @@ export function IndividualReading({d,b,now,drill}){
  {conditions.slice(0,recent).map(condition)}
  {conditions.length>recent&&<details><summary>Condiciones anteriores · {conditions.length-recent}</summary>{conditions.slice(recent).map(condition)}</details>}
  {conditions.length>1&&<details><summary>Comparar dos condiciones</summary><ConditionChange {...{progress,attempts,conditions,open}}/></details>}
+ {register&&<details><summary>Registro, por separado</summary><p className="sub">A la derecha, la última nota anotada. Cada respuesta es independiente: llegar a una nota no dice que esté controlada. {register.absent}</p>{register.lines.map(x=>line(x,'Registro · '+x.label))}</details>}
  {loose.map(x=>line(x,x.label))}</>
 }
 // Basta mirar si hay algo anotado: la lectura completa solo se calcula al abrir el bloque.
-const has=v=>v!=null&&v!=='',noted=r=>has(r?.ok)||!!r&&hasNoteResults(r)||r?.sets?.some(x=>has(x.purpose)||has(x.outcome)||has(x.ok))
+const has=v=>v!=null&&v!=='',noted=r=>has(r?.ok)||Object.keys(registerKinds).some(k=>has(r?.[k]))||!!r&&hasNoteResults(r)||r?.sets?.some(x=>has(x.purpose)||has(x.outcome)||has(x.ok))
 const readable=(d,b,now)=>d.sessions.some(s=>s.done&&s.date<=now&&s.items.some((x,j)=>noted(s.results[j])&&exerciseId(x)===exerciseId(b)&&samePractice(x,b)))
 function IndividualBlock(props){
  const [shown,S]=useState(false)
