@@ -44,6 +44,9 @@ const firm=said('otra-tecnica-misma-sesion');assert.equal(firm.state,'comprobado
  const row=group(both,'checked').lines[0];assert.equal(row.value,'4/5');assert.match(row.detail,/^4 dic, 3 días después: 4\/5 limpios · 9 dic, 5 días después: 4\/5 limpios, conseguido \(sin orden conocido: no cuenta\)$/);assert.equal(new Set(row.refs.map(z=>z.sessionId)).size,3);assert.equal(group(both,'unordered'),undefined)
  assert.deepEqual(only.conditions[0].returns.map(z=>[z.date,z.ordered]),[['2026-12-09',false]]);assert.equal(group(alone,'worked'),undefined);assert.match(group(alone,'unordered').lines[0].detail,/^9 dic, 5 días después: 4\/5 limpios, conseguido$/);assert.equal(new Set(group(alone,'unordered').lines[0].refs.map(z=>z.sessionId)).size,2)
  assert.doesNotMatch(JSON.stringify([both,alone]),/Se mantuvo/)}
+// Recuento y respuesta del mismo registro son una sola vuelta, con las dos evidencias; dos registros siguen siendo dos.
+{const c=structuredClone(cases.find(c=>c.id==='retorno-explorando')),back=c.days.at(-1)[1];back.sets[0].purpose='check';back.returned='held'
+ const [q,r]=run(c).at('2026-12-01'),row=group(r,'checked').lines[0];assert.equal(q.conditions[0].returns.length,2);assert.equal(row.detail.match(/después/g).length,1);assert.match(row.detail,/^4 dic, 3 días después: \d+\/\d+ limpios.* y «Se conserva»$/);assert.equal(row.value,'Se mantuvo')}
 let n=0
 for(const c of [...cases,...longCases]){const y=run(c);for(const [from,to] of [['',now],['2026-12-01',now],['2026-12-03','2026-12-10'],['2026-12-27',now]]){n++
  const [q,r]=y.at(from,to),known=new Set(y.facts.observations.map(o=>o.ref.sessionId+'|'+o.ref.index))
