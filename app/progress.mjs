@@ -108,19 +108,20 @@ function buckets(attempts,related){
 }
 // Lo que sirve de referencia. Un recuento contradictorio no se puede comparar: ni sirve de referencia ni comprueba, aunque se anotara «Conseguido».
 export const firm=x=>!x.conflict&&(achieved(x)||x.purpose==='consolidate'&&clean(x))
+// Cada vuelta se mide desde la referencia más reciente de un día anterior, y dice cuándo se había practicado por última vez.
+const since=(xs,date)=>{const old=xs.filter(x=>x.date<date),from=old.filter(firm).at(-1);return {reference:{...from.ref},days:elapsed(from.date,date),lastPractice:old.at(-1).date}}
+const visits=(xs,kind,k)=>{const first=xs.find(firm);return first?xs.filter(x=>x.date>first.date&&kind.get(x)===k&&!x.conflict&&result(x)):[]}
+const visit=(xs,x)=>({date:x.date,ok:x.counts?x.ok:null,attempts:x.counts?x.attempts:null,outcome:x.outcome,ref:{...x.ref},...since(xs,x.date)})
 // `answered`: respuestas «al volver» de registros con esta única condición.
 function retention(xs,kind,answered){
  const first=xs.find(firm)
  if(!first)return {state:'sin-referencia',reference:null,answers:[],checks:[],refs:[]}
- // Cada vuelta se mide desde la referencia más reciente de un día anterior, y dice cuándo se había practicado por última vez.
- const since=date=>{const old=xs.filter(x=>x.date<date),from=old.filter(firm).at(-1);return {reference:{...from.ref},days:elapsed(from.date,date),lastPractice:old.at(-1).date}}
- const later=xs.filter(x=>x.date>first.date),checked=k=>later.filter(x=>kind.get(x)===k&&!x.conflict&&result(x))
- const line=x=>({date:x.date,ok:x.counts?x.ok:null,attempts:x.counts?x.attempts:null,outcome:x.outcome,ref:{...x.ref},...since(x.date)})
- const answers=answered.filter(o=>o.date>first.date&&['held','hard'].includes(o.returned)).map(o=>({returned:o.returned,date:o.date,ref:{...o.ref},...since(o.date)}))
- const checks=checked('check'),near=checked('unordered')
+ const later=xs.filter(x=>x.date>first.date)
+ const answers=answered.filter(o=>o.date>first.date&&['held','hard'].includes(o.returned)).map(o=>({returned:o.returned,date:o.date,ref:{...o.ref},...since(xs,o.date)}))
+ const checks=visits(xs,kind,'check'),near=visits(xs,kind,'unordered')
  const state=checks.length||answers.length?'comprobado':near.length?'observado':later.length&&later.every(x=>x.purpose==='explore')?'solo-explorado':'no-reevaluado'
  const shown=state==='comprobado'?checks:near
- return {state,reference:{ref:{...first.ref},date:first.date},answers,checks:shown.map(line),refs:[...refs(shown),...answers.map(x=>({...x.ref,order:null}))]}
+ return {state,reference:{ref:{...first.ref},date:first.date},answers,checks:shown.map(x=>visit(xs,x)),refs:[...refs(shown),...answers.map(x=>({...x.ref,order:null}))]}
 }
 // Un día por línea y por intención, para ver la regularidad sin promediar porcentajes.
 function occasions(xs,kind){
@@ -208,9 +209,11 @@ export function periodProgress(facts,{from,to}){
  const read=(a,b)=>exerciseProgress({...facts,observations:facts.observations.filter(o=>o.date>=a&&o.date<=b)}).conditions,id=x=>JSON.stringify(Object.entries(x.axes).sort())
  const all=read('','9999-12-31').map(id),until=read('',to),inside=new Map(read(from,to).map(x=>[id(x),x])),dates=new Map(facts.observations.map(o=>[o.ref.sessionId+'|'+o.ref.index,o.date]))
  const when=x=>x.exposure.refs.map(r=>dates.get(r.sessionId+'|'+r.index)).sort()
- const conditions=until.map(x=>{const own=when(x),earlier=own.filter(d=>d<from).at(-1)??null
+ // `retention` resume: con una vuelta ordenada calla las demás. Aquí se leen todas, cada una con su orden.
+ const tried=attemptsOf({...facts,observations:facts.observations.filter(o=>o.date<=to)}),kind=buckets(tried,facts.related),key=r=>r.sessionId+'|'+r.index+'|'+r.order
+ const conditions=until.map(x=>{const own=when(x),mine=new Set(x.exposure.refs.map(key)),xs=tried.filter(y=>mine.has(key(y.ref))),earlier=own.filter(d=>d<from).at(-1)??null
   return {position:all.indexOf(id(x)),inside:inside.get(id(x))??null,earlier,last:own.at(-1),since:elapsed(own.at(-1),to),refs:x.exposure.refs,
-   returns:[...x.retention.checks.map(y=>({...y,returned:null})),...x.retention.answers].filter(y=>y.date>=from).sort((a,b)=>a.date.localeCompare(b.date)).map(y=>({...y,ordered:x.retention.state==='comprobado'}))}
+   returns:[...['check','unordered'].flatMap(k=>visits(xs,kind,k).map(y=>({...visit(xs,y),returned:null,ordered:k==='check'}))),...x.retention.answers.map(y=>({...y,ordered:true}))].filter(y=>y.date>=from).sort((a,b)=>a.date.localeCompare(b.date))}
  })
  const practised=[...new Set(facts.observations.filter(o=>o.date<=to).map(o=>o.date))].sort()
  const pause=practised.slice(1).map((back,i)=>({left:practised[i],back,days:elapsed(practised[i],back)-1})).filter(x=>x.back>=from&&x.days>0).reduce((a,b)=>a&&a.days>b.days?a:b,null)
