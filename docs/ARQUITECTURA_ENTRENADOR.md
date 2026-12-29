@@ -10,6 +10,7 @@ No hace falta empezar de cero. Aire ya registra, compara, simula y pide confirma
 | Pieza | Dónde | Estado |
 | --- | --- | --- |
 | Hechos de un ejercicio: tempos, calidad, control, esfuerzo, fiabilidad, registro, tiempos y fatiga, con la referencia del registro | `trainer.mjs` `exerciseFacts` | Lista. Sin reglas ni pantalla |
+| Lectura individual de un ejercicio por intención y condición: exposición, logros, consolidación, comprobaciones, retención y comparación de dos intentos | `progress.mjs` `exerciseProgress`, `compareConditions` | Lista (AIRE-038). Interpreta los hechos sin guardarlos. Sin reglas ni pantalla |
 | Hechos de un periodo y de una semana, por técnica: citan las observaciones del ejercicio, sin copiarlas. Incluyen el contenido observado, el origen de los tiempos, lo previsto y lo que no consta. Las capacidades secundarias son contexto, sin minutos. Quien consulta debe tener cargado el periodo completo | `trainer.mjs` `periodFacts`, `weekFacts` | Lista. Sin reglas ni pantalla |
 | Evaluador que exige fuente, revisor, fecha y parámetros, y que cada propuesta cite registros | `trainer.mjs` `evaluateRules` | Lista. Lista de reglas vacía |
 | Lectura única del historial y de los tiempos | `evolution.mjs`, `clock.mjs` | En uso |
