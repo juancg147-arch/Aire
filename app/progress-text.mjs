@@ -14,8 +14,11 @@ const seconds=v=>/^[\d.]+( · [\d.]+)*$/.test(v)?v.replaceAll('.',',')+' s':v
 // La dinámica de una nota larga es un perfil («p 0% · f 50% · p 100%»): se dicen sus niveles, «p→f→p».
 const levels=v=>/ 0%/.test(v)?each(v.split(/ · (?=\S+ 0%)/).map(x=>x.split(' · ').map(y=>y.replace(/ [\d.,]+%$/,'')).filter((y,i,ys)=>y!==ys[i-1]).join('→')).join(' · ')):each(v)
 const said={tempo:v=>v+' BPM',dynamic:levels,play:v=>'Duración '+seconds(each(v)),rest:v=>'Descanso '+seconds(each(v))}
-const axisText=(k,v)=>said[k]?said[k](v):String(v)
-const stated=(x,keys)=>keys.filter(k=>x.axes[k]!==null).map(k=>axisText(k,x.axes[k]))
+// La forma breve quita detalle. Si así dos valores distintos se leerían igual, se dice entero: «p 0%→f 30%→p 100%».
+const whole={dynamic:v=>each(v.split(/ · (?=\S+ 0%)/).map(x=>x.replaceAll(' · ','→')).join(' · ')),play:v=>'Duración '+seconds(v),rest:v=>'Descanso '+seconds(v)}
+const brief=(k,v)=>said[k]?said[k](v):String(v)
+const axisText=(k,v,among=[])=>whole[k]&&among.some(o=>o!==null&&o!==v&&brief(k,o)===brief(k,v))?whole[k](v):brief(k,v)
+const stated=(x,keys,all=[])=>keys.filter(k=>x.axes[k]!==null).map(k=>axisText(k,x.axes[k],all.map(y=>y.axes[k])))
 const lacking=keys=>keys.map(k=>names[k].toLowerCase()).join(', ')
 
 const refId=x=>x.sessionId+'|'+x.index+'|'+x.order
@@ -69,7 +72,7 @@ export function progressReading(progress,attempts){
  const varies=one?keys:keys.filter(k=>xs.some(x=>x.axes[k]!==xs[0].axes[k])),fixed=one?[]:keys.filter(k=>!varies.includes(k))
  const conditions=xs.map((x,i)=>{
   const missing=one?[]:varies.filter(k=>x.axes[k]===null)
-  return {key:i,title:[...stated(x,varies),missing.length?'sin indicar '+lacking(missing):''].filter(Boolean).join(' · ')||'Condición sin detallar',
+  return {key:i,title:[...stated(x,varies,xs),missing.length?'sin indicar '+lacking(missing):''].filter(Boolean).join(' · ')||'Condición sin detallar',
    brief:briefText(x),state:stateText(x.retention),last:dates.get(refId(x.exposure.refs.at(-1))),exposure:{value:days(x.exposure.days),refs:x.exposure.refs},changes:lacking(contextOf(x,attempts)),lines:lines(x,attempts,progress.family)}
  }).sort((a,b)=>b.last.localeCompare(a.last))
  const absent=xs.length?xs[0].unstated.filter(k=>one||fixed.includes(k)):[]
