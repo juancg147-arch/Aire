@@ -844,3 +844,6 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 @media(max-width:720px){.pageSheet{padding-top:0}.pageSheet .sheethead{padding-top:max(14px,env(safe-area-inset-top))}}
 .appointmentB2:not(.heroAppointmentB2) .direct717 button{margin:0;padding-inline:8px;font-size:.88rem}
 @media(min-width:361px){.planningActions75 .w71entry,.appointmentB2:not(.heroAppointmentB2) .direct717 button{white-space:nowrap}.planningActions75 .w71entry{padding-inline:8px}}
+
+/* AIRE-046 · Lo que distingue a ejercicios con el mismo título. */
+.mark46{display:block;color:var(--ink);font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
