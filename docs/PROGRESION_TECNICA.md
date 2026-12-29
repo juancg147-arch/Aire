@@ -327,7 +327,7 @@ AIRE-060. `periodProgress(facts, {from, to})` lee un periodo elegido por Juan co
 
 | Pregunta | Respuesta |
 |---|---|
-| Qué se comprobó | Las vueltas otro día dentro del periodo, medidas desde su último resultado favorable, aunque sea anterior. Si ese día hubo otro trabajo relacionado y no consta el orden, va aparte y no cuenta como comprobación. |
+| Qué se comprobó | Las vueltas otro día dentro del periodo, medidas desde su último resultado favorable, aunque sea anterior. Si ese día hubo otro trabajo relacionado y no consta el orden, no cuenta como comprobación: va aparte o, si la condición tiene además una vuelta válida, señalada en la misma línea. |
 | Qué se mantuvo | «Se mantuvo» solo si Juan anotó «Conseguido» o «Se conserva». Con recuentos se dan los recuentos. |
 | Qué no se volvió a tocar | Condiciones anteriores sin registro en el periodo, con su última fecha. Es un hueco, no una pérdida. |
 | Qué pasó tras una pausa | Los días seguidos sin registro más largos con la vuelta dentro del periodo; antes y después, solo en la misma condición. |

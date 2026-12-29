@@ -38,6 +38,12 @@ const said=id=>{const c=structuredClone(cases.find(c=>c.id===id));c.days.at(-1)[
 const loose=said('intervencion-misma-sesion'),seen=group(loose.groups,'unordered').lines[0];assert.equal(loose.state,'observado');assert.equal(group(loose.groups,'checked'),undefined);assert.doesNotMatch(JSON.stringify(loose.groups),/Se mantuvo/)
 assert.equal(seen.value,'4/5');assert.match(seen.detail,/^4 dic, 3 días después: 4\/5 limpios, conseguido$/);assert.equal(seen.refs.length,2)
 const firm=said('otra-tecnica-misma-sesion');assert.equal(firm.state,'comprobado');assert.equal(group(firm.groups,'checked').lines[0].value,'Se mantuvo');assert.equal(group(firm.groups,'unordered'),undefined)
+// Una vuelta ordenada no tapa otra sin orden conocido, ni en el mismo periodo ni si la ordenada quedó fuera.
+{const c=structuredClone(cases.find(c=>c.id==='intervencion-misma-sesion')),[base,near]=c.days,late=structuredClone(near);late[0]='2026-12-09';late[1].sets[0].outcome='yes';c.days=[base,near.slice(0,2),late]
+ const y=run(c),[all,both]=y.at('2026-12-01'),[only,alone]=y.at('2026-12-06');assert.deepEqual(all.conditions[0].returns.map(z=>[z.date,z.ordered]),[['2026-12-04',true],['2026-12-09',false]])
+ const row=group(both,'checked').lines[0];assert.equal(row.value,'4/5');assert.match(row.detail,/^4 dic, 3 días después: 4\/5 limpios · 9 dic, 5 días después: 4\/5 limpios, conseguido \(sin orden conocido: no cuenta\)$/);assert.equal(new Set(row.refs.map(z=>z.sessionId)).size,3);assert.equal(group(both,'unordered'),undefined)
+ assert.deepEqual(only.conditions[0].returns.map(z=>[z.date,z.ordered]),[['2026-12-09',false]]);assert.equal(group(alone,'worked'),undefined);assert.match(group(alone,'unordered').lines[0].detail,/^9 dic, 5 días después: 4\/5 limpios, conseguido$/);assert.equal(new Set(group(alone,'unordered').lines[0].refs.map(z=>z.sessionId)).size,2)
+ assert.doesNotMatch(JSON.stringify([both,alone]),/Se mantuvo/)}
 let n=0
 for(const c of [...cases,...longCases]){const y=run(c);for(const [from,to] of [['',now],['2026-12-01',now],['2026-12-03','2026-12-10'],['2026-12-27',now]]){n++
  const [q,r]=y.at(from,to),known=new Set(y.facts.observations.map(o=>o.ref.sessionId+'|'+o.ref.index))
