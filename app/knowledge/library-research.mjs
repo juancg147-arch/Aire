@@ -172,6 +172,86 @@ export const libraryResearch = {
   technical:['Precisión de excursión y regreso'], physical:['Sostén','Repeticiones'],
   conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null}
  },
+ clarkeFirst: {
+  guide:['cl','I · cromatismos','7'], scope:'section', kind:'method-material', evidence:'17 §6',
+  locatorStatus:'E/V', anchor:'Estudio I, PDF 7',
+  context:{edition:'Technical Studies for the Cornet · copia citada en los informes 15 y 17',
+   family:'Cromatismos', limits:'El autor limita la intensidad y propone muchas repeticiones por respiración: es indicación suya y Aire no la aplica.'},
+  primary:{facet:'ESC',goal:'Mantener un cromatismo suave y continuo.'}, secondary:['DIG','FL'],
+  technical:['Regularidad de los enlaces digitales'], physical:['Número de repeticiones por respiración','Longitud de la pasada'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Tramo, tempo y longitud','Dinámica y pausas']
+ },
+ clarkeThird: {
+  guide:['cl','III · ligado y digitación','12–15 · nº 46–63'], scope:'section', kind:'method-material', evidence:'17 §6 y §7.1',
+  locatorStatus:'V/E', anchor:'Estudio III, PDF 12–15',
+  context:{edition:'Technical Studies for the Cornet · copia citada en los informes 15 y 17',
+   family:'Ligado y digitación', limits:'El autor pide aprender la digitación antes de repetir y después cambiar la articulación. La modalidad de articulación trabajada se anota: aquí no se fija ninguna.'},
+  primary:{facet:'CO',goal:'Asegurar la digitación de un grupo antes de encadenarlo.'}, secondary:['ARP','DIG'],
+  technical:['Patrón armónico y cambio de pistones'], physical:['Intervalos','Longitud de la pasada'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Grupo, tempo y articulación','Longitud']
+ },
+ clarkeFourth: {
+  guide:['cl','IV · trino de tono','16 · nº 71 y 72'], scope:'section', kind:'method-material', evidence:'17 §6',
+  locatorStatus:'E/V', anchor:'Estudio IV, PDF 16',
+  context:{edition:'Technical Studies for the Cornet · copia citada en los informes 15 y 17',
+   family:'Trino digital de tono entero', limits:'Es un trino de pistones, no un trino de labios. Solo se ancla la página 16.'},
+  primary:{facet:'DIG',goal:'Igualar los dos sentidos del cambio de pistones.'}, secondary:['CO'],
+  technical:['Sincronía de válvulas'], physical:['Densidad'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Combinación de pistones y tempo','Longitud']
+ },
+ arbanScales: {
+  guide:['ar','Escalas mayores','58–59 · nº 1'], scope:'section', kind:'method-material', evidence:'17 §6',
+  locatorStatus:'V/E', anchor:'Escalas mayores, desde PDF 58',
+  context:{edition:'Complete Conservatory Method · edición Goldman/Smith, copia de 347 páginas PDF',
+   family:'Escalas mayores', limits:'Los tempos de la cabecera son indicación del autor y Aire no los aplica.'},
+  primary:{facet:'ESC',goal:'Conservar la igualdad del recorrido en cada tonalidad.'}, secondary:['DIG','CO'],
+  technical:['Digitación en distintas tonalidades'], physical:['Densidad','Zona del registro'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Tonalidad y tempo','Articulación']
+ },
+ arbanArpeggios: {
+  guide:['ar','Arpegios mayores','123, 142 y 144 · nº 48 y 50'], scope:'section', kind:'method-material', evidence:'17 §6',
+  locatorStatus:'V/E', anchor:'Acordes, desde PDF 142',
+  context:{edition:'Complete Conservatory Method · edición Goldman/Smith, copia de 347 páginas PDF',
+   family:'Arpegios', limits:'Solo se ancla PDF 142. PDF 123 y 144 figuran en la ficha y los informes no cotejan la 144. Los tempos son indicación del autor.'},
+  primary:{facet:'ARP',goal:'Mantener claro el acorde en todo el recorrido.'}, secondary:['DIG','R6'],
+  technical:['Coordinación de dedos y altura'], physical:['Amplitud','Densidad'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Tonalidad y tempo','Articulación']
+ },
+ arbanIntervals: {
+  guide:['ar','Intervalos','123, 125 · nº 1 y 2'], scope:'section', kind:'method-material', evidence:'17 §6',
+  locatorStatus:'V/E', anchor:'Intervalos, PDF 125',
+  context:{edition:'Complete Conservatory Method · edición Goldman/Smith, copia de 347 páginas PDF',
+   family:'Intervalos', limits:'La página 125 remite a la 123. Los tempos son indicación del autor.'},
+  primary:{facet:'INT',goal:'Controlar la salida, la llegada y el retorno del intervalo.'}, secondary:['R4','CO'],
+  technical:['Precisión de la llegada'], physical:['Amplitud del salto','Zona del registro'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Intervalo, dirección y tempo','Articulación']
+ },
+ ostFirst: {
+  guide:['os','Volumen I · primera melodía','2–3'], scope:'exercise', kind:'method-material', evidence:'13 §2.3, 17 §4',
+  locatorStatus:'V', anchor:'Volumen I, nº 1, PDF 3',
+  context:{edition:'21 Lip Flexibilities for Trumpet · volumen I (2022)',
+   family:'Flexibilidad en frase', limits:'Complementa el material tradicional de flexibilidad, según el autor.'},
+  primary:{facet:'F5',goal:'Enlazar dentro de la frase sin perder el pulso.'}, secondary:['F3','FL'],
+  technical:['Enlace en contexto métrico'], physical:['Densidad'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Tramo, tempo y subdivisión','Longitud']
+ },
+ ostSecond: {
+  guide:['ot','Volumen II · primer diseño','2'], scope:'exercise', kind:'method-material', evidence:'13 §2.3, 17 §4',
+  locatorStatus:'V', anchor:'Volumen II, nº 1, PDF 2',
+  context:{edition:'21 Lip Flexibilities for Trumpet · volumen II (2023)',
+   family:'Flexibilidad en frase', limits:'Línea extensa con cambio expresivo de velocidad.'},
+  primary:{facet:'F4',goal:'Sostener una línea larga conservando el enlace.'}, secondary:['F5','RES'],
+  technical:['Continuidad de la frase'], physical:['Duración'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Fragmento y tempo','Pausas']
+ },
  clarkeSecond: {
   locatorStatus:'V',
   guide:['cl','II · ligado y articulación','10'], scope:'section', kind:'method-material', evidence:'15 §5, 17 §6, 22 §7.1',
@@ -226,6 +306,9 @@ export const researchRelations = [
  {from:'sachsBending',to:'stampBending',type:'task-affinity',evidence:'14 §3, 17 §5, 22 §9',
   reason:'Comparten la desviación y el retorno controlado.',
   check:'No son sustitutos indistintos. Comparar excursión, sostén y calidad del retorno en una zona conocida.'},
+ {from:'clarkeThird',to:'arbanArpeggios',type:'task-affinity',evidence:'17 §6 y §7',
+  reason:'Ambos trabajan patrones de arpegio con articulación.',
+  check:'La transferencia es parcial. Comparar tonalidad, articulación, tempo y longitud antes de elegir.'},
  {from:'morenoB1',to:'stampBending',type:'task-affinity',evidence:'17 §5 y §7.1',
   reason:'Ambos permiten observar la recuperación del centro tras la desviación.',
   check:'Comparar un tramo, la excursión y el sostén. Stamp aporta una referencia digitada y el recorrido cromático responde a otra configuración.'},

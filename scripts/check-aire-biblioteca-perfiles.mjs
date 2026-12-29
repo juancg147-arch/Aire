@@ -23,7 +23,9 @@ const statuses = {
  morenoB1:'V',morenoB2:'V',morenoBase:'E/V',morenoSupplement2a:'V/E',
  stampBending:'V',sachsBending:'V',clarkeSecond:'V',gekkerClarke:'V',gekkerMinute:'V',
  arbanDouble:'E/V',arbanTriple:'E/V',
- morenoA13:'V',morenoAD:'V',morenoBase58:'E/V',molinaRoutine1:'E',molinaExtension1:'E'
+ morenoA13:'V',morenoAD:'V',morenoBase58:'E/V',molinaRoutine1:'E',molinaExtension1:'E',
+ clarkeFirst:'E/V',clarkeThird:'V/E',clarkeFourth:'E/V',arbanScales:'V/E',arbanArpeggios:'V/E',arbanIntervals:'V/E',
+ ostFirst:'V',ostSecond:'V'
 }
 assert.deepEqual(Object.keys(libraryResearch).sort(),Object.keys(statuses).sort(),'cada perfil declara su estado esperado')
 for (const [key,research] of Object.entries(libraryResearch)) {
@@ -207,6 +209,27 @@ for (const [p,facet,ref] of [[oldMolina,'F1','12–15'],[fresh.find(p => p.metho
  assert.equal(p.conditions.configured.bpm,null)
 }
 assert.equal(fresh.find(p => p.name === 'Bending habitual').source.research,null)
+
+// Lote 3 (#123): perfil sobre ocho fichas que ya existían, sin identidades ni parámetros nuevos.
+const usadas = [
+ ['cl','I · cromatismos','ESC',['DIG','FL']],['cl','III · ligado y digitación','CO',['ARP','DIG']],['cl','IV · trino de tono','DIG',['CO']],
+ ['ar','Escalas mayores','ESC',['DIG','CO']],['ar','Arpegios mayores','ARP',['DIG','R6']],['ar','Intervalos','INT',['R4','CO']],
+ ['os','Volumen I · primera melodía','F5',['F3','FL']],['ot','Volumen II · primer diseño','F4',['F5','RES']]
+].map(([method,name,facet,secondaries]) => {
+ const p = fresh.find(x => x.methodId === method && x.name === name && x.source.research)
+ const [,idName,idReference,idVariant] = JSON.parse(p.id)
+ assert.deepEqual([idName,idReference,idVariant],[name.toLowerCase(),p.reference.toLowerCase(),''],'la ficha conserva su identidad')
+ assert(!newIds.has(p.id))
+ assert.equal(p.primaryObjective.facet,facet)
+ assert.deepEqual(p.secondaryFacets,secondaries)
+ assert.equal(p.source.personalVerification,'pending')
+ for (const field of ['register','articulation','dynamics','density','pulse']) assert.equal(p.conditions.documented[field],null,name+' '+field)
+ assert.equal(p.conditions.configured.bpm,null)
+ return p
+})
+assert.deepEqual(usadas[1].relations.map(r => [r.type,r.targetId]),[['task-affinity',usadas[4].id]])
+assert.match(usadas[2].source.research.limits,/no un trino de labios/)
+assert.match(usadas[4].source.research.limits,/no cotejan la 144/)
 
 for (const d of [sample,{...reviewFixture(now),sessions:[],cycles:[],agenda:[],custom:[],weeklyPlans:[],libraryPrefs:undefined}]) {
  const choices = weekOptions(d)
