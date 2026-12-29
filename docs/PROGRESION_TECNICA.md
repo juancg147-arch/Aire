@@ -350,7 +350,7 @@ AIRE-062. `weekStates(d, {start, end}, now)` (`app/week-states.mjs`) da el estad
 | Estado | Cuándo, en este orden |
 |---|---|
 | Comprobado hace *n* días | Consta una vuelta otro día. El resultado se muestra: «Sigue costando» también es una comprobación. |
-| Por comprobar | Se consolidó con algún intento limpio y no consta una vuelta otro día. |
+| Por comprobar | Al consolidar quedó un resultado que sirve de referencia, y no consta una vuelta otro día. Un recuento contradictorio no sirve. |
 | En exploración, en aprendizaje, en consolidación | La última intención anotada. Corregir forma parte del aprendizaje; un logro explorando sigue siendo exploración. |
 | Comprobación sin resultado anterior | Se anotó «comprobar» sin nada previo con lo que medirlo. |
 | Sin intención indicada | No consta para qué se hizo. |

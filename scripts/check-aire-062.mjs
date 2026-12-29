@@ -21,6 +21,10 @@ const empty={start:'2026-12-14',end:'2026-12-20'};assert.equal(hasWeekStates(d,e
 const state=(...sets)=>read(diary([['2026-12-01',day(...sets)]]),first)[0][0][1]
 assert.equal(state(set('explore',96,2,2,{outcome:'yes'})),'En exploración','un logro explorando sigue siendo exploración')
 assert.equal(state(set('consolidate',96,0,3)),'En consolidación');assert.equal(state(set('correct',96,1,2)),'En aprendizaje');assert.equal(state(set('check',96,2,2)),'Comprobación sin resultado anterior');assert.equal(state(set('',96,2,2)),'Sin intención indicada')
+// Un recuento contradictorio no deja referencia: se ve la intención y que no cuadra, no «Por comprobar».
+const total=(...r)=>{const x=weekStates(diary([['2026-12-01',{...day(set('consolidate',96,2,3,{outcome:'yes'})),...r[0]}]]),first,now)[0].conditions[0];return [x.label,x.detail]}
+assert.deepEqual(total({ok:'1',attempt:'3'}),['En consolidación','El recuento no cuadra']);assert.equal(total({ok:'2',attempt:'3'})[0],'Por comprobar');assert.equal(total({})[0],'Por comprobar')
+assert.equal(state(set('consolidate',96,null,null,{outcome:'yes'})),'Por comprobar','un logro declarado sin recuento sí es referencia')
 // Diario completo de casos: textos legibles, estados conocidos y ninguna orden.
 const all=progressDiary(),list=weekStates(all,first,now);assert(list.length>30)
 for(const x of list)for(const c of x.conditions){assert(Object.hasOwn(stateNames,c.state));assert.doesNotMatch(c.title+c.label+c.detail,/undefined|NaN|null|\[object|%|domin|perdid|deuda|falta|debe/i,x.b.name)}

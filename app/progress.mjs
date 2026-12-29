@@ -106,10 +106,11 @@ function buckets(attempts,related){
   return [x,before?'immediate':related.find(y=>y.date===x.date).refs.some(ref=>!at(x,ref))?'unordered':'check']
  }))
 }
+// Lo que sirve de referencia. Un recuento contradictorio no se puede comparar: ni sirve de referencia ni comprueba, aunque se anotara «Conseguido».
+export const firm=x=>!x.conflict&&(achieved(x)||x.purpose==='consolidate'&&clean(x))
 // `answered`: respuestas «al volver» de registros con esta única condición.
 function retention(xs,kind,answered){
- // Un recuento contradictorio no se puede comparar: ni sirve de referencia ni comprueba, aunque se anotara «Conseguido».
- const firm=x=>!x.conflict&&(achieved(x)||x.purpose==='consolidate'&&clean(x)),first=xs.find(firm)
+ const first=xs.find(firm)
  if(!first)return {state:'sin-referencia',reference:null,answers:[],checks:[],refs:[]}
  // Cada vuelta se mide desde la referencia más reciente de un día anterior, y dice cuándo se había practicado por última vez.
  const since=date=>{const old=xs.filter(x=>x.date<date),from=old.filter(firm).at(-1);return {reference:{...from.ref},days:elapsed(from.date,date),lastPractice:old.at(-1).date}}
