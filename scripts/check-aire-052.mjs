@@ -117,6 +117,12 @@ assert.equal(field('Responsable: uno\n\n**Ficha**\n- Responsable: dos','Responsa
  const m=build([pr(50,'a',{body:'Issue #4 · Depende de: ninguno'})],[...ok,say(4,'','No autorizo')],[task])
  assert.equal(m.prs[0].state,'pendiente de autorización');assert(!m.prs[0].ready);assert.match(takeable(build([],[say(4,'','No autorizo')],[issue(4,['disponible','decisión de Juan'],'- Decide: ¿sí?',{askedAt:asked})]).tasks[0]),/decisión de Juan/)
 }
+// Una negativa aplicada, sin la etiqueta, sigue cerrando la integración; lo preparatorio y una autorización posterior, no.
+{
+ const task=issue(8,['bloqueado']),no=say(8,'','No autorizo'),at=(c,files)=>build([pr(9,'a',{body:'Issue #8 · Depende de: ninguno',...(files?{files}:{})})],[say(9,'gpt','Conforme en aaaaaaa'),...c],[task]).prs[0]
+ assert.equal(at([no]).state,'pendiente de autorización');assert(!at([no]).ready);assert(at([no],['docs/x.md']).ready)
+ assert(at([no,say(8,'','Autorizo')]).ready);assert(at([say(8,'claude','No autorizo')]).ready,'la negativa de un agente no es de Juan')
+}
 // Una tarea cuyo requisito ya se cumplió aparece como pendiente, para desbloquearla.
 {
  const done=issue(1,[],'',{state:'closed',state_reason:'completed'}),list=extra=>pending(build([],[],[done,issue(2,['bloqueado',...extra],'- Decide: ¿sí?',{blockedBy:[1]}),issue(3,['bloqueado'])]),'Claude')

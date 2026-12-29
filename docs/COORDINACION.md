@@ -101,7 +101,7 @@ Lo actualiza el agente que toma, entrega, revisa o desbloquea algo. Todo se dedu
 | Estado de un PR | Cuándo |
 | --- | --- |
 | Preparado | Sin borrador ni conflicto, pruebas en verde y conformidad de otra familia, ambas de la última versión, sin objeciones ni requisitos pendientes |
-| Pendiente de autorización | Lo anterior, pero su tarea espera una decisión de Juan y el PR no es solo preparatorio. Uno que cambie la aplicación nunca lo es |
+| Pendiente de autorización | Lo anterior, pero su tarea espera una decisión de Juan o él la ha negado y el PR no es solo preparatorio. Uno que cambie la aplicación nunca lo es |
 | Por corregir | Conflicto, pruebas en rojo, objeción o hallazgos de Codex en la última versión |
 | Pendiente de revisión | Falta la conformidad de la última versión |
 | Pendiente de pruebas | No han terminado, o GitHub aún no sabe si se une sin conflicto |

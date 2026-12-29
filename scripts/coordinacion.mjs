@@ -69,7 +69,7 @@ export function authorizations(comments,register,owner){
    // Vale una lista clara, «#1, #2 y #3», y después el alcance. Con peros, condiciones u otros números antes del «·», alguien debe leerlo.
    const head=m[2].split('·')[0],lead=head.match(/^\s*#\d+(?:(?:\s*,\s*|\s+[ye]\s+)#\d+)*/)?.[0]||'',rest=head.slice(lead.length),listed=refs(head),targets=listed.length?listed:at===register?[]:[at]
    const positive=/^autoriz/i.test(m[1]),doubtful=/#\d/.test(rest)||/(^|[\s,;(])(pero|salvo|excepto|menos)(?=[\s,;:.)]|$)/i.test(rest)||positive&&/\?|(^|[\s,;(])(no|ni|si|cuando|hasta|aunque|solo|sólo|solamente|sin|todavía|aún)(?=[\s,;:.)]|$)/i.test(rest)
-   if(targets.length)out.push({targets,yes:positive&&!doubtful,doubtful,text:m[2],direct,who,date:c.created_at,url:c.html_url})
+   if(targets.length)out.push({targets,no:!positive,yes:positive&&!doubtful,doubtful,text:m[2],direct,who,date:c.created_at,url:c.html_url})
   }
  }
  return out
@@ -127,6 +127,9 @@ export function model({issues,comments,pulls,owner,now}){
  // Responder no es autorizar: la puerta sigue cerrada hasta que alguien interprete la respuesta y quite la etiqueta.
  const pendingDecision=x=>x&&x.state==='open'&&labels(x).includes('decisión de Juan')
  const answer=x=>talk(x.number).filter(c=>author(c)==='Juan'&&c.user?.login===owner&&x.askedAt&&c.created_at>x.askedAt).at(-1)?.html_url||''
+ // Una negativa de Juan sigue valiendo aunque ya se haya aplicado y retirado la etiqueta: solo la cambia otra respuesta suya.
+ const said=authorizations(comments,register,owner).filter(a=>a.direct).sort((a,b)=>a.date.localeCompare(b.date))
+ const refused=x=>!!x&&x.state==='open'&&!!said.filter(a=>a.targets.includes(x.number)).at(-1)?.no
  const prs=pulls.map(p=>{
   const issue=refs(plain(p.body).match(/^.*\bIssue\s+#\d+/im)?.[0]||'')[0]||null,task=issues.find(x=>x.number===issue&&!x.pull_request)
   // Cuenta también lo que bloquea a su issue.
@@ -141,7 +144,7 @@ export function model({issues,comments,pulls,owner,now}){
   if(auto==='con hallazgos')fix.push('hallazgos de Codex')
   // Con la decisión de su tarea pendiente solo se integra lo preparatorio: documentos con su prueba, o herramientas si el PR lo declara. Nunca la aplicación.
   const onlyDocs=files.length>0&&files.every(f=>/^docs\/|^[^/]+\.md$|^scripts\/check-[^/]+\.mjs$/.test(f)),tools=files.length>0&&files.every(f=>/^(docs|scripts)\//.test(f)||/^[^/]+\.md$/.test(f))
-  const open=pendingDecision(task),preparatory=onlyDocs||tools&&/\bAlcance\s*:\**\s*preparatorio\b/i.test(plain(p.body))
+  const open=pendingDecision(task)||refused(task),preparatory=onlyDocs||tools&&/\bAlcance\s*:\**\s*preparatorio\b/i.test(plain(p.body))
   const state=p.draft?'borrador':fix.length>(bad.length&&reasons.length?1:0)?'por corregir':reasons.length?'bloqueado por dependencias':ci!=='verde'||p.mergeable!==true?'pendiente de pruebas':!current?'pendiente de revisión':open&&!preparatory?'pendiente de autorización':'preparado'
   const asks=talk(p.number).filter(c=>/^\s*@codex review\b/im.test(plain(c.body))),lastAsk=asks.at(-1)
   const row={number:p.number,title:p.title,draft:p.draft,sha:p.head.sha.slice(0,7),branch:p.head.ref,files,updated:p.updated_at,family,ci,fix,state,reasons,waits,ready:state==='preparado',warn:open?issue:0,
