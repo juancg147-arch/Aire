@@ -4,10 +4,11 @@ import {useState} from 'react'
 import {dateText} from './agenda.mjs'
 import {Identity} from './ExerciseIdentity'
 import {tempos,sequence,stepText,followUps,checkText,registerHistory,difficulties,outcomes} from './learning.mjs'
-import {exerciseFacts,samePractice} from './trainer.mjs'
+import {exerciseFacts,noteFacts,samePractice} from './trainer.mjs'
 import {attemptsOf,exerciseProgress} from './progress.mjs'
 import {progressReading,changeReading,hasReading} from './progress-text.mjs'
 import {exerciseId} from './identity.mjs'
+import {hasNoteResults} from './notes.mjs'
 import {historyKey,rowRef} from './evolution.mjs'
 const short=d=>dateText(d,{day:'numeric',month:'short'})
 export function CheckList({d,now,drill}){
@@ -33,15 +34,15 @@ export function ConditionChange({progress,attempts,conditions,open}){
 const recent=6
 // Lectura de todo el historial del ejercicio. No se guarda: corregir un registro la cambia.
 export function IndividualReading({d,b,now,drill}){
- const facts=exerciseFacts(d,b,now),attempts=attemptsOf(facts)
- if(!hasReading(attempts))return <p>Aún no hay intentos con recuento, resultado o intención.</p>
- const progress=exerciseProgress(facts),{common,absent,conditions,loose}=progressReading(progress,attempts)
+ const facts=exerciseFacts(d,b,now),attempts=attemptsOf(facts),records=noteFacts(d,b,now)
+ if(!hasReading(attempts,records))return <p>Aún no hay intentos con recuento, resultado o intención.</p>
+ const progress=exerciseProgress(facts),{common,absent,conditions,loose}=progressReading(progress,attempts,records)
  const open=(title,refs)=>()=>{
   const wanted=new Set(refs.map(x=>x.sessionId+'|'+x.index))
   drill({title,note:'Registros en los que se basa. Pulsa uno para verlo o corregirlo.',rows:d.sessions.flatMap(s=>{const id=historyKey(d,s);return s.items.flatMap((_,j)=>wanted.has(id+'|'+j)?[rowRef(d,s,j)]:[])})})
  }
  const line=(x,title)=><button className="evoSourceB4" key={x.key} onClick={open(title,x.refs)}><span><b>{x.label}</b><small>{x.detail}</small></span><b>{x.value}</b></button>
- const condition=x=><details key={x.key}><summary>{x.title}<small className="sub" style={{display:'block',fontWeight:400}}>{x.brief&&<>{x.brief}<br/></>}{x.state}</small></summary>{x.changes&&<p className="sub">Entre sus registros cambia: {x.changes}</p>}{x.lines.map(y=>line(y,y.label+' · '+x.title))}{line({key:'all',label:'Todos los registros',detail:'Último: '+short(x.last),value:x.exposure.value,refs:x.exposure.refs},x.title)}</details>
+ const condition=x=><details key={x.key}><summary>{x.title}<small className="sub" style={{display:'block',fontWeight:400}}>{x.brief&&<>{x.brief}<br/></>}{x.state}</small></summary>{x.changes&&<p className="sub">Entre sus registros cambia: {x.changes}</p>}{x.lines.map(y=>line(y,y.label+' · '+x.title))}{x.notes&&<details><summary>Nota a nota</summary><p className="sub">{x.notes.last!==x.brief&&x.notes.last+'. '}{x.notes.times} El tiempo total del registro no se reparte entre notas. A la derecha, en cuántos registros llegó a la duración prevista.</p>{x.notes.notes.map(y=>y.refs.length?line(y,y.label):<div className="evoSourceB4" key={y.key}><span><b>{y.label}</b><small>{y.detail}</small></span><b>{y.value}</b></div>)}</details>}{line({key:'all',label:'Todos los registros',detail:'Último: '+short(x.last),value:x.exposure.value,refs:x.exposure.refs},x.title)}</details>
  return <><p className="sub">Usa todo el historial de este ejercicio, aunque el periodo elegido sea más corto. Describe lo anotado: no es una nota ni una propuesta.</p>
  {common&&<p className="sub">En todas: {common}</p>}{absent&&<p className="sub">Sin indicar: {absent}</p>}
  {conditions.slice(0,recent).map(condition)}
@@ -50,7 +51,7 @@ export function IndividualReading({d,b,now,drill}){
  {loose.map(x=>line(x,x.label))}</>
 }
 // Basta mirar si hay algo anotado: la lectura completa solo se calcula al abrir el bloque.
-const has=v=>v!=null&&v!=='',noted=r=>has(r?.ok)||r?.sets?.some(x=>has(x.purpose)||has(x.outcome)||has(x.ok))
+const has=v=>v!=null&&v!=='',noted=r=>has(r?.ok)||!!r&&hasNoteResults(r)||r?.sets?.some(x=>has(x.purpose)||has(x.outcome)||has(x.ok))
 const readable=(d,b,now)=>d.sessions.some(s=>s.done&&s.date<=now&&s.items.some((x,j)=>noted(s.results[j])&&exerciseId(x)===exerciseId(b)&&samePractice(x,b)))
 function IndividualBlock(props){
  const [shown,S]=useState(false)
