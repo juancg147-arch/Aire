@@ -30,12 +30,12 @@ export function StudyEntry({d,active,startNow,start,openPlan,history,planDay,qui
  </div>
 }
 // Reúne accesos que ya existen; las decisiones se siguen tomando en sus editores.
-export function Coach({d,active,update,planDay,setDay,visit,proposals,proposalsDisabled}:{d:Diary;active:boolean;update:()=>void;planDay:(day:string)=>void;setDay:(day:string)=>void;visit:Visit;proposals:(()=>void)|null;proposalsDisabled:boolean}){
+export function Coach({d,day,active,update,planDay,setDay,visit,proposals,proposalsDisabled}:{d:Diary;day:string;active:boolean;update:()=>void;planDay:(day:string)=>void;setDay:(day:string)=>void;visit:Visit;proposals:(()=>void)|null;proposalsDisabled:boolean}){
  return <div className="narrow entry184"><h1>Entrenador</h1>
  <section><h2>Preparar la semana</h2><p>Revisa la semana anterior y la propuesta antes de guardar nada.</p>
- <WeeklyPlanner d={d} day={today()} setDay={setDay} update={update} disabled={active} planDay={planDay} closeExternal={undefined} reviewSession={undefined}/>
+ <WeeklyPlanner d={d} day={day} setDay={setDay} update={update} disabled={active} planDay={planDay} closeExternal={undefined} reviewSession={undefined}/>
  {active&&<p className="note">Termina el estudio abierto para planificar la semana.</p>}
- <button className="wide flat" onClick={()=>planDay(today())}>Ver calendario<ChevronRight size={17}/></button></section>
+ <button className="wide flat" onClick={()=>planDay(day)}>Ver calendario<ChevronRight size={17}/></button></section>
  {proposals&&<section><h2>Propuestas</h2><p>Solo cambian el plan si las aceptas.</p><button className="wide soft" disabled={proposalsDisabled} onClick={proposals}>Propuestas de ChatGPT</button></section>}
  <button className="wide" onClick={()=>visit('evolucion')}>Ver Evolución<ChevronRight size={17}/></button>
  </div>

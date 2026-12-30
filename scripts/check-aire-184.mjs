@@ -42,6 +42,9 @@ try{
   for(let i=0;i<100&&!button('Plan');i++)await new Promise(r=>setTimeout(r,5))
   button('Plan').props.onClick();const plan=button('Propuestas de ChatGPT');assert(plan,'Plan ofrece las propuestas')
   button('Entrenador').props.onClick();const coach=find(e=>'proposalsDisabled' in e.props);assert(coach?.props.proposals,'Entrenador ofrece las propuestas')
+  // Tras guardar una semana futura, Entrenador sigue en ella y el calendario se abre ahí.
+  coach.props.setDay('2027-02-01');const later=find(e=>'proposalsDisabled' in e.props);assert.equal(later.props.day,'2027-02-01')
+  later.props.planDay(later.props.day);assert.equal(find(e=>e.props.day&&e.props.manage)?.props.day,'2027-02-01','el calendario conserva la semana')
   return [!!plan.props.disabled,!!coach.props.proposalsDisabled]
  }
  assert.deepEqual(await parity(true),[true,true],'con cambios por revisar');assert.deepEqual(await parity(false),[false,false],'sin nada pendiente')
