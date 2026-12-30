@@ -186,7 +186,7 @@ try{
  await test('Interfaz real del App: estados de revisión y selección desde Ajustes, sin tocar API anterior',async()=>{
   const repo=createDiaryRepository(replica,grant),app=mount(repo)
   app.render();await waitFor(()=>app.status().includes('Copia confirmada'))
-  app.click('Biblioteca')
+  app.click('Métodos')
   const lib=app.props(x=>x.props.d&&x.props.add&&x.props.variant)
   lib.d.ensayos.find(a=>a.id==='activity-7').title='UI local';lib.update()
   await waitFor(()=>app.status().includes('pendientes'))
