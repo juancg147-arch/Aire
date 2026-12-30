@@ -33,7 +33,7 @@ export const cases=[
  {id:'comprobar-antes-de-corregir',title:'Comprobar al empezar y corregir después',b:tongue,days:[['2026-12-01',sets(set('consolidate',100,4,5))],['2026-12-03',sets(set('check',100,3,5),set('correct',100,4,4))]],
   legacy:{good:[null,null],reliability:['4/5','7/9']},expected:{100:{consolidate:[4,5,1],check:[3,5,1],correct:[4,4,1],retention:'comprobado'}}},
  {id:'otra-articulacion',title:'96 ligado y otro día 96 articulado',b:flex,days:[['2026-12-01',{...base,recheck:'2026-12-04'}],['2026-12-04',{...sets(set('check',96,2,2,yes)),articulationReal:'Simple'}]],
-  legacy:{good:[96,96],reliability:['3/3','2/2'],checks:['held']},expected:{'96 · Ligado':{consolidate:[3,3,1],retention:'no-reevaluado'},'96 · Simple':{check:[2,2,1],retention:'no-reevaluado'}},compare:['orientativa','articulation']},
+  legacy:{good:[96,96],reliability:['3/3','2/2'],checks:['due']},expected:{'96 · Ligado':{consolidate:[3,3,1],retention:'no-reevaluado'},'96 · Simple':{check:[2,2,1],retention:'no-reevaluado'}},compare:['orientativa','articulation']},
  {id:'otras-repeticiones',title:'La misma tarea, con otras repeticiones previstas',b:{...flex,attempt:'3'},days:[['2026-12-01',{...base,recheck:'2026-12-04'}],['2026-12-04',sets(set('check',96,4,4,yes)),{attempt:'4'}]],
   legacy:{good:[96,96],reliability:['3/3','4/4'],checks:['due']},expected:{96:{consolidate:[3,3,1],check:[4,4,1],retention:'comprobado'}},compare:['parcial','repetitions'],supports:['precision']},
  {id:'dato-en-un-solo-lado',title:'La dinámica solo consta un día',b:{...tongue,dynamic:''},days:[['2026-12-01',sets(set('consolidate',100,3,3))],['2026-12-04',{...sets(set('check',100,3,3)),dynamicReal:'pp'}]],

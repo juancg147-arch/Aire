@@ -1,16 +1,10 @@
 // Lectura individual de un ejercicio (docs/PROGRESION_TECNICA.md). Interpreta los hechos de `exerciseFacts`: no recibe el diario,
 // no escribe, no propone nada y no la usa ninguna regla. Recuentos y registros citados; sin nota global ni umbrales.
 import {registerKinds,semitone} from './learning.mjs'
+import {families,familyOf,decisive} from './task-axes.mjs'
 
-// Ejes que definen la tarea en cada técnica. La referencia, la variante, el fragmento y el recorrido son decisivos en todas.
-// En Calentamiento (0) no hay una tarea común: decide todo lo que conste.
-const every=['route','tempo','sub','register','articulation','dynamic','play','rest']
-export const families=Object.freeze({0:every,1:['route','play','rest','dynamic'],2:['tempo','register','play','rest'],3:['tempo','register','articulation','dynamic'],
- 4:['tempo','sub','register','articulation'],5:['tempo','sub','register','articulation'],6:['tempo','sub','register','articulation','dynamic'],7:['tempo','sub','register','articulation'],
- 8:['register','articulation','dynamic','play','rest'],9:['register','articulation','dynamic','play','rest']})
-const familyOf=technique=>Object.hasOwn(families,String(technique))?Number(technique):null
-// Sin familia conocida se comparan todos los ejes porque no se sabe cuáles deciden, no porque sea un calentamiento.
-const decisive=family=>family===null||family===undefined?every:families[family]
+export {families}
+
 const material=axes=>['ref','variant','fragment','route'].filter(k=>!axes.includes(k))
 // Lo que no define la tarea es contexto: no la separa, pero siempre se dice si cambia.
 const context=['rest','repetitions','play','dynamic','tempo','sub','register','articulation']
