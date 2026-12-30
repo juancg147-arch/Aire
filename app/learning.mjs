@@ -110,8 +110,8 @@ export function compareLater(first,later){
 export const checkText={pending:'Pendiente',due:'Por comprobar',held:'Se mantiene',lost:'No se mantiene todavía'}
 // The player chooses each date. Only a later record that checks the passage answers it, before or
 // after that date: a step whose purpose is «Comprobación», or the player's answer «al volver».
-// Exploring or practising it, another passage, another realised articulation or dynamic, or an unrated record
-// leaves it open (Juan, 29/12/2026).
+// Exploring or practising it, another passage or an unrated record leaves it open (Juan, 29/12/2026).
+// So does another realised articulation or dynamic (#172).
 export function followUps(d,now,id=null){
  const rows=rowsOf(d,now)
  return rows.flatMap((x,i)=>{
