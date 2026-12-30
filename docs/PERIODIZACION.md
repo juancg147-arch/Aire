@@ -35,7 +35,7 @@ Reproducido con datos ficticios. `check-aire-050` lo fija para que nadie lo camb
 
 | Caso | Aire hace hoy | Choca con |
 | --- | --- | --- |
-| Sesión de 40 min acortada a 20 y hecha entera | Hasta AIRE-058, «Menos tiempo» y «Completar la semana» con 20 min. Ahora, ninguna propuesta; al abrir la semana, el reparto aún llega hasta el objetivo | P2.4, en parte |
+| Sesión de 40 min acortada a 20 y hecha entera | Hasta AIRE-058, «Menos tiempo» y «Completar la semana» con 20 min. Ahora, ninguna propuesta; desde AIRE-063 tampoco la pide el reparto semanal | Resuelto |
 | La misma sesión, no realizada | «Completar la semana» con 40 min | P2.4 |
 | La misma sesión, cancelada | Sin propuesta, pero al abrir la semana el reparto vuelve a pedir 40 min | P2.4 |
 | 60 min previstos y 40 disponibles (hasta AIRE-057) | 40 de estudio y 10 de pausas: ocupa 50 | P2.4 |
@@ -180,7 +180,7 @@ Nada de esto cambia sin aprobación. Orden propuesto, un paso por PR y cada uno 
 | **1. Acuerdos** | Lo acortado a propósito deja de contar como «Menos tiempo» | Bajo: solo desaparece esa propuesta |
 | **2. Omitidas** | «Completar la semana» pasa a «Sesión no realizada»: dejarla, pasarla a otro día o elegir un ejercicio. Sin minutos sumados | Medio: cambia Inicio y Planificación |
 | **3. Textos** | Retirar «min pendientes», «minutos por recuperar» y similares | Bajo |
-| **4. Reparto** | Que la semana no vuelva a llenarse hasta el objetivo tras cancelar u omitir, salvo que Juan lo pida | Medio: revisar `week-balance`, `load-trend` y `weekly-summary` |
+| **4. Reparto** | Lo acortado a propósito, hecho en AIRE-063. Queda por decidir que la semana tampoco vuelva a llenarse tras cancelar u omitir, salvo que Juan lo pida | Medio: revisar `week-balance`, `load-trend` y `weekly-summary` |
 
 Se conservan el aplazamiento por fatiga, los objetivos guardados y poder añadir minutos a mano.
 

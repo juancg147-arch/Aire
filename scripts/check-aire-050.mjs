@@ -55,8 +55,8 @@ function week(kind){
 }
 const get=k=>{const {added,kinds,home,fill}=week(k);return [added,kinds.join(),home?.title||null,fill]}
 assert.deepEqual(get('completa'),[0,'',null,0])
-// Desde AIRE-058, decisión de Juan. El reparto que se abre a mano sigue llegando hasta el objetivo (paso 4 de §11, sin decidir).
-assert.deepEqual(get('acordada'),[0,'',null,20],'lo acortado a propósito no se vuelve a proponer')
+// Decisión de Juan: ni como propuesta (AIRE-058) ni en el reparto semanal (AIRE-063).
+assert.deepEqual(get('acordada'),[0,'',null,0],'lo acortado a propósito no se vuelve a proponer')
 assert.deepEqual(get('omitida'),[40,'No realizada','Completar la semana',40])
 assert.deepEqual(get('cancelada'),[0,'',null,40],'cancelar no genera propuesta, pero el objetivo semanal sigue pidiendo los minutos')
 {
