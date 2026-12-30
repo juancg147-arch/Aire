@@ -15,7 +15,7 @@ El campo `source.research.kind` identifica solo el material original o la adapta
 
 Según 17 §2.3, `aire-hypothesis` marca las propuestas de Aire en `primaryObjective.origin`, `facetOrigin` (principal y secundarias), `factorOrigin` de cada demanda y afinidades o complementos. En VC I, `facetScope` conserva el conjunto A–J aunque el ancla sea A.
 
-El piloto cubría once fichas de guía. Con Molina y Moreno, la consulta devuelve treinta y un perfiles de ficha. Friedrich breve también aporta contexto de documento a las configuraciones habituales del catálogo. La comprobación de identidad y localizador es conservadora: cambiar nombre, variante o referencia devuelve la ficha y sus valoraciones, pero deja pendiente la coincidencia del perfil documentado. Las fichas personales conservan su propio ID y configuración. Una variante personal puede navegar a su padre y recibe las valoraciones de su propia ficha.
+El piloto cubría once fichas de guía. Con Molina y Moreno, la consulta devuelve treinta y seis perfiles de ficha. Friedrich breve también aporta contexto de documento a las configuraciones habituales del catálogo. La comprobación de identidad y localizador es conservadora: cambiar nombre, variante o referencia devuelve la ficha y sus valoraciones, pero deja pendiente la coincidencia del perfil documentado. Las fichas personales conservan su propio ID y configuración. Una variante personal puede navegar a su padre y recibe las valoraciones de su propia ficha.
 
 Ejemplos: la adaptación de Gekker PDF 4 se dirige a Clarke II. La afinidad de bending Sachs → Stamp pide comprobar excursión, sostén y calidad de retorno. El vínculo de Friedrich breve hacia VC describe otro recorrido y mantiene su papel complementario. La búsqueda futura puede filtrar `primaryObjective.facet` o `secondaryFacets` y presentar estas razones para revisión humana. Los vínculos no se encadenan para producir equivalencias. `libraryProfiles` no genera ni aplica una sustitución.
 
@@ -47,6 +47,10 @@ Una reducción de BPM puede prolongar la exposición. Para elegir variantes, con
 ## Fichas en uso (lote 3 de #123)
 
 Ocho fichas anteriores reciben perfil, sin cambiar identidad ni guía: Clarke I (PDF 7), III (PDF 12–15) y IV (PDF 16); Arban escalas (PDF 58), arpegios (PDF 142) e intervalos (PDF 125); Ost I nº 1 (PDF 3) y II nº 1 (PDF 2). El ancla puede ser más estrecha que la ficha. Los tempos y repeticiones de cada autor no se aplican. Referencias: [13 §2.3](investigacion/13-flexibilidad-molina-bai-lin-ost.md) y [17](investigacion/17-matriz-multidimensional-metodos.md).
+
+## Flexibilidad (lote 4)
+
+Cinco fichas nuevas: Bai Lin I nº 1 (PDF 6, E/V), Bai Lin con variaciones de Moreno, sesión I (PDF 131, V), Colin I Étude I (PDF 3, V/E) y Étude IV (PDF 13, E), y Stamp, ligaduras (PDF 19, V). Las respiraciones y digitaciones que pide cada autor no se aplican. La variación de Moreno queda descrita, sin vínculo de identidad con Bai Lin. Referencias: [13](investigacion/13-flexibilidad-molina-bai-lin-ost.md), [13 bis](investigacion/13bis-flexibilidad-charles-colin.md) y [14](investigacion/14-registro-bending-eficiencia-stamp-schlossberg-moreno.md).
 
 ## Próximos lotes propuestos
 

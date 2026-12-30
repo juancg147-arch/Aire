@@ -25,7 +25,8 @@ const statuses = {
  arbanDouble:'E/V',arbanTriple:'E/V',
  morenoA13:'V',morenoAD:'V',morenoBase58:'E/V',molinaRoutine1:'E',molinaExtension1:'E',
  clarkeFirst:'E/V',clarkeThird:'V/E',clarkeFourth:'E/V',arbanScales:'V/E',arbanArpeggios:'V/E',arbanIntervals:'V/E',
- ostFirst:'V',ostSecond:'V'
+ ostFirst:'V',ostSecond:'V',
+ baiLinFirst:'E/V',morenoBaiLin:'V',colinEtude1:'V/E',colinEtude4:'E',stampSlur:'V'
 }
 assert.deepEqual(Object.keys(libraryResearch).sort(),Object.keys(statuses).sort(),'cada perfil declara su estado esperado')
 for (const [key,research] of Object.entries(libraryResearch)) {
@@ -124,7 +125,12 @@ const additions = [
  ['bm','Centro · suplemento 2a','63',1,null,[],'V/E','exercise'],
  ['bm','Bending · A1–A3','18',2,'B',['R2','S'],'V','selection'],
  ['bm','Bending · A–D (PDF 21)','21',2,'B',['R2','S'],'V','selection'],
- ['bm','Centro · base 5–8','41–45',1,'R4',['R3','R6'],'E/V','selection']
+ ['bm','Centro · base 5–8','41–45',1,'R4',['R3','R6'],'E/V','selection'],
+ ['bai','I · nº 1','6',4,'F1',['S','FL'],'E/V'],
+ ['bm','Flexibilidad Bai Lin · sesión I','131',4,'FL',['R4'],'V','selection'],
+ ['col','I · Étude I','3 · impresa 1',4,'F1',['S','FL'],'V/E'],
+ ['col','I · Étude IV','13 · impresa 11',4,'F4',['F2','RES'],'E'],
+ ['st','Ligaduras · slur exercises','19',4,'F1',['F2','FL'],'V','selection']
 ]
 const newIds = new Set(additions.map(([method,name,page,category,facet,secondaries,status = 'V',scope = 'exercise']) => {
  const p = fresh.find(x => x.methodId === method && x.name === name)
@@ -146,7 +152,7 @@ const newIds = new Set(additions.map(([method,name,page,category,facet,secondari
  }
  return p.id
 }))
-assert.equal(newIds.size,10)
+assert.equal(newIds.size,15)
 for (const [page,name] of [['19','bending · b1 cromático'],['20','bending · b2 diatónico']]) {
  const id = JSON.stringify(['benjamín moreno',name,'pdf '+page,''])
  assert(newIds.has(id),'el crédito de sección no forma parte del identificador del libro')
@@ -209,6 +215,14 @@ for (const [p,facet,ref] of [[oldMolina,'F1','12–15'],[fresh.find(p => p.metho
  assert.equal(p.conditions.configured.bpm,null)
 }
 assert.equal(fresh.find(p => p.name === 'Bending habitual').source.research,null)
+
+// Lote 4: flexibilidad. La variación declarada de Bai Lin no se convierte en vínculo de identidad.
+const bl = lote('I · nº 1'),blm = lote('Flexibilidad Bai Lin · sesión I')
+assert.match(blm.source.research.limits,/sin igualdad nota a nota/)
+assert.deepEqual(blm.relations,[])
+assert.deepEqual(bl.relations.map(r => [r.type,r.targetId]),[['task-affinity',molina76.id]])
+assert.deepEqual(lote('I · Étude I').relations.map(r => r.targetId),[bl.id])
+assert.match(lote('I · Étude IV').source.research.limits,/adaptación de Aire/)
 
 // Lote 3 (#123): perfil sobre ocho fichas que ya existían, sin identidades ni parámetros nuevos.
 const usadas = [
