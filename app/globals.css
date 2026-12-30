@@ -329,7 +329,7 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 .libOpenB5>.tone185-1{background:#142f2a}.libOpenB5>.tone185-2{background:#85582a}.libOpenB5>.tone185-3{background:#3b5a78}
 .libOpenB5>.cover185+span{flex:1}
 .purpose185{display:block;margin:0}.purpose185 select{font-size:16px;min-height:44px;width:100%;max-width:100%;min-width:0}
-.indexGroup185{margin-top:16px}.indexGroup185 h4{margin:0;padding-bottom:4px;border-bottom:1px solid #b9cdc5}
+.libDetailB5 .libSearchB5{margin-top:10px}.indexGroup185{margin-top:16px}.indexGroup185 h4{margin:0;padding-bottom:4px;border-bottom:1px solid #b9cdc5}
 .libItemB5 .status185{display:block;margin-top:4px;color:#526c69;font-size:.82rem;font-weight:400}
 
 /* B5 validation: compact catalogue rows (retain 44px touch targets). */
