@@ -24,7 +24,7 @@ import {libraryPush,libraryBack,exerciseTarget,methodTarget} from './library-nav
 const match=(u,key)=>u[5].split(' ').includes(key)
 import {MAIN_METHOD,isMain,isComplement} from './main-reference.mjs'
 import {isRepertoire,orderMethods,distinctions,surname} from './library-view.mjs'
-import {methodIndex,purposes,purposesOf,rowNote,several,cover} from './method-index.mjs'
+import {methodIndex,methodMatches,purposes,purposesOf,rowNote,several,cover} from './method-index.mjs'
 import {libraryProfiles} from './knowledge/library-profiles.mjs'
 import {materialContext} from './material-context.mjs'
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -191,13 +191,12 @@ export function Library({d,add,study,variant,create,state,setState,update,histor
  const selected=entries.find(e=>e.id===v.exercise),found=findExercises(entries,{query:search,category:v.category??'',method:v.method??'',favorite:!!v.favorite,origin:v.origin??'',technicalDemand:v.technicalDemand,physicalDemand:v.physicalDemand})
  const queryTokens=normalize(search).split(/\s+/).filter(Boolean)
  const category=v.category??'',inCategory=m=>category===''?m.entries:findExercises(m.entries,{category})
- const matching=methods.filter(m=>(!v.favorite||m.pref.favorite)&&inCategory(m).length>0&&(queryTokens.every(t=>normalize([m.author,m.title,m.summary,mpText(m.pref)].join(' ')).includes(t))||findExercises(m.entries,{query:search}).length))
+ const matching=methods.filter(m=>(!v.favorite||m.pref.favorite)&&methodMatches(m,{query:search,category}))
  // El repertorio sigue en el catálogo: se ve al buscarlo, en favoritos, al elegir su método o al pedirlo.
  const technical=!v.repertoire&&!queryTokens.length&&!v.favorite&&!v.method,keep=id=>!technical||!isRepertoire(id)||v.opened===id
  const foundMethods=orderMethods(matching.filter(m=>keep(m.id)),search),filtered=found.filter(e=>keep(e.method))
  const hidden=technical?tab===0?matching.length-foundMethods.length:found.length-filtered.length:0
  const repertoireButton=(hidden>0||v.repertoire&&!queryTokens.length)&&<button className="wide flat" aria-pressed={!!v.repertoire} onClick={()=>put({repertoire:!v.repertoire,opened:'',exercise:'',limit:24,trail:[]})}>{v.repertoire?'Ocultar repertorio':'Ver también repertorio · '+many(hidden,tab===0?'método':'ejercicio')}</button>
- function mpText(p){return [p.edition,p.documentName].filter(Boolean).join(' ')}
  return <div className="libraryB5">
  {v.returnTab!=null&&returnTo&&<button className="flat" onClick={()=>returnTo(v.returnTab)}>Volver a {v.returnTab===0?'Estudio':v.returnTab===1?'Planificación':v.returnTab===3?'Evolución':'Inicio'}</button>}
  {v.trail?.length>0&&!selected&&tab!==3&&<button className="flat" onClick={back}>Volver a {lastName}</button>}

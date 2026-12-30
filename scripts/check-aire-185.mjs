@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {acceptanceFixture} from './acceptance-fixture.mjs'
 import {catalogueEntries,methodsFor,findExercises,savePersonalExercise,setCatalogPref,verificationSignature} from '../app/catalogue.mjs'
 import {libraryProfiles} from '../app/knowledge/library-profiles.mjs'
-import {methodIndex,rowNote,several,purposesOf,cover} from '../app/method-index.mjs'
+import {methodIndex,rowNote,several,purposesOf,cover,methodMatches} from '../app/method-index.mjs'
 import {exerciseTarget,methodTarget,libraryPush,libraryBack} from '../app/library-navigation.mjs'
 import {surname} from '../app/library-view.mjs'
 const d=acceptanceFixture(),raw=JSON.stringify(d),entries=catalogueEntries(d),methods=methodsFor(d,entries),profiles=x=>new Map(libraryProfiles(x).map(p=>[p.id,p]))
@@ -26,6 +26,9 @@ console.log('OK Molina: cinco referencias con su alcance y estado, y lo pendient
 assert.deepEqual(flat(methodIndex(mo.entries,{query:'32'})).map(e=>e.b.ref),['PDF 32–33']);assert.deepEqual(methodIndex(mo.entries,{query:'inexistente'}),[])
 assert.deepEqual(methodIndex(mo.entries,{category:'8'}).map(g=>g.title),['Agudo']);assert(purposesOf(mo.entries).includes('Flexibilidad'))
 assert(findExercises(entries,{origin:'mine'}).every(e=>['personal','variant'].includes(e.origin))&&findExercises(entries,{origin:'mine'}).some(e=>e.origin==='variant'))
+const listed=o=>methods.filter(m=>methodMatches(m,o)).map(m=>m.id)
+assert(!listed({query:'PDF 76',category:'8'}).includes('mo'),'PDF 76 es de flexibilidad, no de agudo');assert(listed({query:'PDF 76',category:'4'}).includes('mo'));assert(listed({query:'PDF 76'}).includes('mo'))
+assert(listed({query:'molina',category:'8'}).includes('mo'),'por autor se encuentra si tiene esa técnica');assert(!listed({query:'molina',category:'2'}).includes('mo'));assert.deepEqual(listed({}),methods.map(m=>m.id))
 console.log('OK Buscar dentro del método, por técnica y entre lo propio.')
 assert.equal(JSON.stringify(d),raw,'consultar no cambia el diario')
 // Un ajuste personal es otra ficha: ni la referencia original ni lo ya estudiado cambian.

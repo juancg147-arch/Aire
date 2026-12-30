@@ -12,7 +12,10 @@ async function journey(browser,[name,device]){
  try{
   await p.goto(page);await p.locator('nav').getByRole('button',{name:'Biblioteca'}).first().click({timeout:20000});await purpose.waitFor();await look('Métodos')
   const all=(await cards()).length;await purpose.selectOption({label:'Bending'});const some=await cards();assert(some.length>0&&some.length<all);assert(some.some(x=>/Moreno/.test(x))&&!some.some(x=>/Clarke/.test(x)));await look('Por técnica')
-  await purpose.selectOption({label:'Flexibilidad'});await book.locator('.libOpenB5').click();await book.getByRole('heading',{name:'Índice · 6 de 14 ejercicios'}).waitFor()
+  // La búsqueda general y la técnica se cumplen a la vez, en el mismo ejercicio.
+  const search=p.getByLabel('Buscar en Biblioteca');await purpose.selectOption({label:'Agudo'});await search.fill('PDF 76');assert.equal(await book.count(),0,'no ofrece un método sin coincidencias en esa técnica')
+  await purpose.selectOption({label:'Flexibilidad'});await book.waitFor();await search.fill('')
+  await book.locator('.libOpenB5').click();await book.getByRole('heading',{name:'Índice · 6 de 14 ejercicios'}).waitFor()
   assert.deepEqual(await book.locator('.indexGroup185 h4').allInnerTexts(),['Flexibilidad']);await book.getByRole('button',{name:'Ver todas las técnicas de este método'}).click();assert((await book.locator('.indexGroup185').count())>3)
   await inside.fill('no existe');await book.getByText('Ningún ejercicio catalogado de este método coincide.').waitFor()
   await inside.fill('31');assert.equal(await book.locator('.libItemB5').count(),1);await book.locator('.libItemB5').scrollIntoViewIfNeeded();await look('Índice')

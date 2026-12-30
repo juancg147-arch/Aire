@@ -1,7 +1,7 @@
 // Índice de un método para la Biblioteca (#185). Solo presentación: ordena y rotula lo que ya consta en el catálogo
 // y en los perfiles documentados. No añade referencias, no deduce páginas y no cambia fichas ni historial.
 import {categories} from './model.js'
-import {findExercises} from './catalogue.mjs'
+import {findExercises,normalize} from './catalogue.mjs'
 import {alsoText} from './capacities.mjs'
 // La técnica 7 se guarda como «Arban»; aquí se dice qué se trabaja, porque otros autores también la usan.
 export const purposes=categories.map((x,i)=>i===7?'Escalas, arpegios e intervalos':x)
@@ -25,6 +25,12 @@ export const rowNote=(e,profile)=>{
 // Primera página citada, solo para ordenar. Sin página, detrás de las que sí la tienen.
 const page=e=>{const n=String(e.b.ref??'').match(/PDF\s*(\d+)/i)?.[1];return n?+n:e.b.ref?.trim()?1e6:1e7}
 export const purposesOf=entries=>[...new Set(entries.map(e=>+e.b.c))].filter(c=>purposes[c]).sort((a,b)=>a-b).map(c=>purposes[c])
+// Un método aparece si él mismo coincide con la búsqueda o si coincide un ejercicio de la técnica elegida, no de otra.
+export function methodMatches(m,{query='',category=''}={}){
+ if(!findExercises(m.entries,{category}).length)return false
+ const own=normalize([m.author,m.title,m.summary,m.pref.edition,m.pref.documentName].filter(Boolean).join(' '))
+ return normalize(query).split(/\s+/).filter(Boolean).every(t=>own.includes(t))||findExercises(m.entries,{query,category}).length>0
+}
 // Agrupado por lo que se trabaja. Es una ayuda para encontrar, no el índice impreso del método.
 export function methodIndex(entries,{query='',category=''}={}){
  const groups=new Map()
