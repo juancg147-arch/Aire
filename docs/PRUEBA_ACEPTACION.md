@@ -34,9 +34,11 @@ En Aire Pruebas, **fuera de la Demo**. Aquí la fecha es la real. Todo es 📱.
 
 | Paso | Qué hacer | Qué debe pasar |
 | --- | --- | --- |
-| 13 | Añade Aire Pruebas a la pantalla de inicio y ábrela desde el icono | Icono marrón. Puede pedir la clave una vez |
-| 14 | Registra algo en el iPhone y abre Aire en el iPad | Aparece en el iPad |
-| 15 | Con una sesión en marcha, activa el modo avión, pausa, reanuda y quítalo | No se pierde el tiempo ni lo anotado |
+| 13 | Añade Aire Pruebas a la pantalla de inicio y ábrela desde el icono | Icono marrón y márgenes correctos. Puede pedir la clave una vez |
+| 14 | Pon en marcha una sesión, bloquea el iPhone un minuto y vuelve | El reloj sigue siendo correcto. El aviso suena, también después de una llamada |
+| 15 | Escribe una nota en el resultado | El teclado no tapa el campo ni los botones |
+| 16 | Activa el modo avión, pausa, reanuda, registra y vuelve a conectar | No se pierde nada y termina en «Al día» |
+| 17 | Abre Aire en el iPad | Aparece lo que registraste en el iPhone |
 
 ## Cómo responder
 En [#27](https://github.com/juancg147-arch/Aire/issues/27), un comentario con el número del paso y lo que pasó. Por ejemplo: «iPad, versión X. 4: el reloj se ve pequeño. El resto, bien». Anota también lo que te hizo dudar, aunque funcione. No hace falta abrir un issue por cada cosa: lo hacen los agentes.
