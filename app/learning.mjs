@@ -10,6 +10,7 @@ import {reliable} from './goal-quality.mjs'
 import {rowRef,metricValue} from './evolution.mjs'
 import {validDay} from './agenda.mjs'
 import {pitch} from './notes.mjs'
+import {familyOf,decisive} from './task-axes.mjs'
 
 export const purposes=Object.freeze({explore:'Exploración',learn:'Aprendizaje',correct:'Corrección',consolidate:'Consolidación',check:'Comprobación'})
 export const outcomes=Object.freeze({yes:'Conseguido',partly:'A medias',no:'No conseguido'})
@@ -81,9 +82,18 @@ const counted=r=>measurements(r).conflict?{...r,attempt:'',ok:'',sets:(r.sets||[
 const basis=r=>{const all=r.sets||[],own=all.filter(x=>x.purpose!=='explore');return !own.length||own.length===all.length?r:{...r,sets:own,goodBpm:own.some(x=>x.outcome==='yes'&&has(x.bpm))?'':r.goodBpm}}
 // Sin resultado anotado, solo un recuento completo y limpio responde: no se fija ningún porcentaje.
 const said=x=>x.outcome==='yes'?'held':x.outcome?'lost':x.attempt>0&&x.ok===x.attempt?'held':null
+// Lo realizado manda sobre lo previsto, que ya compara `key`. Solo separa si consta en los dos lados y el eje define la tarea en esa técnica.
+const played=(x,axis)=>(String(x.r[axis+'Real']??'').trim()||String(x.b[axis]??'').trim()).normalize('NFC').toLowerCase()
+const playedOtherwise=(first,later)=>['articulation','dynamic'].some(axis=>{
+ if(!decisive(familyOf(first.b.c)).includes(axis))return false
+ const before=played(first,axis),now=played(later,axis)
+ return !!before&&!!now&&before!==now
+})
 export function compareLater(first,later){
  if(key(first.b,first.r)!==key(later.b,later.r))return 'other'
  if(later.r.returned)return {held:'held',hard:'lost'}[later.r.returned]||'unrated'
+ // Comprobar con otra articulación o dinámica realizada es otra condición: la comprobación sigue pendiente.
+ if(playedOtherwise(first,later))return 'other'
  if(!later.r.done||later.session.partial)return 'unrated'
  const r=checked(counted(later.r)),before=tempos(basis(first.r)).good,{good:now,source}=tempos(r),steps=sequence(r).filter(isCheck)
  if(before&&steps.length&&steps.every(x=>x.bpm)){
@@ -100,7 +110,8 @@ export function compareLater(first,later){
 export const checkText={pending:'Pendiente',due:'Por comprobar',held:'Se mantiene',lost:'No se mantiene todavía'}
 // The player chooses each date. Only a later record that checks the passage answers it, before or
 // after that date: a step whose purpose is «Comprobación», or the player's answer «al volver».
-// Exploring or practising it, another passage or an unrated record leaves it open (Juan, 29/12/2026).
+// Exploring or practising it, another passage, another realised articulation or dynamic, or an unrated record
+// leaves it open (Juan, 29/12/2026).
 export function followUps(d,now,id=null){
  const rows=rowsOf(d,now)
  return rows.flatMap((x,i)=>{

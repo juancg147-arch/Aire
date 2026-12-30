@@ -24,7 +24,7 @@ Reproducido con los casos de `scripts/aire-037-fixture.mjs`. La prueba `check-ai
 | Lo anterior y otro día comprobar 96, 3/3 | Se mantiene | Corregido en AIRE-065: antes se comparaba 96 con el 116 explorado |
 | 96 consolidado y otro día solo explorar 96 | Sigue por comprobar | Corregido en AIRE-064: antes cualquier intención respondía |
 | 96 consolidado y otro día fallar 112 | Sigue por comprobar | Corregido en AIRE-064: antes se leía como pérdida |
-| 96 ligado y otro día 96 articulado | «held» | `key` usa la articulación prevista, no la realizada |
+| 96 ligado y otro día comprobar 96 con otra articulación realizada | Sigue por comprobar | Corregido en #172: antes se daba por mantenido. El orden del trabajo del mismo día sigue sin contar para el aviso |
 | Comprobar 96 con 4 repeticiones previstas en vez de 3 | Sigue pendiente | Para `key` es otra tarea |
 | Dos días solo explorando 96, 3/3 y valoración 4 | No propone cambio | Corregido en AIRE-065: antes, +4 BPM o una repetición más |
 | Una exploración difícil, valoración 2 | No propone cambio | Corregido en AIRE-065: antes, −4 BPM o una repetición menos |

@@ -29,6 +29,15 @@ assert.equal(read(['2026-12-04',{...day(set('check',96)),rating:5}]),'held')
 {const quiet=(outcome,general={},rest=[{purpose:'explore',outcome:'yes'}])=>{const d=progressDiary([{...c,b:{...c.b,bpm:''},days:[['2026-12-01',{done:true,rating:4,sets:[{purpose:'consolidate',outcome:'yes'}],recheck:'2026-12-04'}],['2026-12-04',{done:true,...general,sets:[...rest,{purpose:'check',...(outcome?{outcome}:{})}]}]]}]);return followUps(d,now,exerciseId(b))[0].status}
  for(const general of [{},{rating:1},{rating:5}])assert.deepEqual(['yes','partly','no',''].map(x=>quiet(x,general)),['held','lost','lost','due'],JSON.stringify(general))
  assert.deepEqual(['yes','no',''].map(x=>quiet(x,{},[])),['held','lost','due'])}
+// #172 · Con otra articulación realizada es otra condición: ni la mantiene ni la pierde. La respuesta «al volver» sigue mandando.
+const staccato={articulationReal:'Picado'}
+for(const outcome of ['yes','no'])assert.equal(read(['2026-12-04',{...day(set('check',96,outcome)),...staccato}]),'due',outcome)
+for(const [returned,expected] of [['held','held'],['hard','lost']])assert.equal(read(['2026-12-04',{...day(set('check',96,'yes')),...staccato,returned}]),expected,returned)
+// Anotar lo mismo que estaba previsto, o una dinámica donde no define la tarea (flexibilidad) o sin nada con qué compararla, no la separa.
+for(const same of [{articulationReal:'Ligado'},{articulationReal:' ligado '},{articulationReal:''},{dynamicReal:'pp'}])assert.equal(read(['2026-12-04',{...day(set('check',96,'yes')),...same}]),'held',JSON.stringify(same))
+// Donde la dinámica sí define la tarea (técnica 6), otra dinámica la deja pendiente.
+{const b6={...c.b,c:6,dynamic:'mf'},status=dynamicReal=>followUps(progressDiary([{...c,b:b6,days:[start,['2026-12-04',{...day(set('check',96,'yes')),dynamicReal}]]}]),now,exerciseId(planned({...c,b:b6})))[0].status
+ assert.deepEqual(['pp','mf','MF',''].map(status),['due','held','held','held'])}
 // Explorar primero no impide que una comprobación posterior responda.
 assert.equal(read(['2026-12-04',day(set('explore',96,'yes'))],['2026-12-09',day(set('check',96,'yes'))]),'held')
 console.log('OK Explorar o practicar deja la comprobación pendiente; comprobar o responder al volver la contesta.')
