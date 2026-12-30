@@ -1,5 +1,5 @@
 # Aire · Diseño de experiencia de estudio
-**Propuesta para Juan y revisión independiente · 30/12/2026 · #179.** Base de lectura: `6c8a5b735501805099ea92f2d3a5cf612e6a41d8` (`main`, #175 integrado). Diseño preparatorio, no arquitectura aprobada ni implementación. Complementa [ESPECIFICACION_FUNCIONAL](ESPECIFICACION_FUNCIONAL.md) (F1–F8), [CRITERIOS](CRITERIOS.md), #111, #176 y #177. No altera sus responsabilidades ni la semántica pedagógica. La intención es conservar la funcionalidad construida y hacerla encontrable: no un cambio de colores, no una reescritura, no una copia de otra aplicación.
+**Aire V3 · 30/12/2026 · #179.** Base de lectura `6c8a5b735501805099ea92f2d3a5cf612e6a41d8` (main, #175). [Juan encarga desarrollar la V3 por entregas](https://github.com/juancg147-arch/Aire/issues/120#issuecomment-8231583933). El apartado 10 actualiza las propuestas visuales anteriores. Este PR es documental. Los cambios funcionales van por separado con revisión independiente. Se mantienen los contratos de [ESPECIFICACION_FUNCIONAL](ESPECIFICACION_FUNCIONAL.md) y [CRITERIOS](CRITERIOS.md).
 
 ## 1. Qué problema estamos resolviendo
 
@@ -128,7 +128,7 @@ Una sola fuente de verdad: catálogo/identidad/variante, rutina o plantilla, ses
 
 ## 6. Entrega por cortes, no por una reescritura
 
-No comenzar código hasta decisión de Juan sobre el alcance importante y revisión independiente. El trabajo autorizado anterior (p.ej. #171, #177 y #178) sigue sin solaparse. Coordinación crea/reserva issues de cada lote, revalida main, SHA y zonas; no abrir ocho PR a la vez sobre page.tsx/globals.css. Orden sugerido, cada corte reversible y usable.
+La dirección y los recorridos acordados están autorizados para desarrollo en ramas. Cada entrega requiere su propia revisión y las pruebas correspondientes. Coordinar las zonas antes de editar. #171, #177 y #178 conservan su propio alcance. El orden permite trabajar en paralelo en archivos independientes.
 
 | Corte | Alcance / zona candidata (revalidar al tomar) | Criterio y precedencia |
 |---|---|---|
@@ -173,7 +173,7 @@ Ya decidió diversificar y mostrar barra deslizable, métodos primero con técni
 4. **Rutinas:** quedan dentro de Plan con acceso directo desde Inicio/Estudio. Si al probar es difícil encontrarlas, valorar un noveno destino; no añadirlo de partida.
 5. **Más tiempo y material:** selección por candidato verificado y contenido, sin llenar obligatoriamente. Falta criterio específico de extensión y repertorio metodológico (#178/#33); no bloquear la reorganización por esa investigación, ni inventar carga.
 
-No se necesita decidir color exacto, orden de cada icono ni todos los detalles técnicos para revisar D0. Juan ha distinguido explícitamente arquitectura (dirección aceptada) e identidad estética (todavía no aprobada). Claude Diseño debe contrastar alternativas y desacuerdos concretos; Codex puede comprobar que la arquitectura preserva contratos y pruebas. Después, Juan valida los recorridos y autoriza el corte correspondiente. No publicar, fusionar ni modificar datos reales aquí.
+Se autoriza trabajar sobre la dirección visual de la V3. Contrastar las diferencias con Claude Diseño y verificar en pantalla la adecuación de las soluciones. La prueba personal sigue pendiente. Los colores y controles de las versiones anteriores son antecedentes.
 
 ## 9. Segunda iteración visual y profundidad de Métodos (feedback de Juan)
 
@@ -191,4 +191,31 @@ No se necesita decidir color exacto, orden de cada icono ni todos los detalles t
 | Flexibilidad | Rutina I, PDF 12–15 | Localización general E; no cotejo individual |
 | Extensión y registro | Rutina I, PDF 15–16 | E, solo consta el comienzo de la sección PDF 15 |
 
-La confirmación personal de la copia sigue pendiente; no usar V para acreditar todos sus estudios. En todos los casos los campos de práctica del prototipo son ficticios. El prototipo v2 muestra estas fichas y permite especificar un fragmento personal y los parámetros, añadirlo solo a sesión o guardar una variante ficticia vinculada. Conserva los 8 destinos, registro y Foco. Validación del prototipo: 44 aserciones de estado/HTML mediante DOM simulado en Node, incluidas las cinco referencias, secciones, favorito, variante temporal que no entra al catálogo, variante guardada con linaje y los recorridos anteriores; sintaxis JS y recursos externos comprobados. No se ha certificado renderizado real ni dispositivos físicos; la estética debe validarla Juan. Esta es una orientación para D0, no autorización D1–D6.
+La confirmación personal de la copia sigue pendiente; no usar V para acreditar todos sus estudios. En todos los casos los campos de práctica del prototipo son ficticios. El prototipo v2 muestra estas fichas y permite especificar un fragmento personal y los parámetros, añadirlo solo a sesión o guardar una variante ficticia vinculada. Conserva los 8 destinos, registro y Foco. Validación del prototipo: 44 aserciones de estado/HTML mediante DOM simulado en Node, incluidas las cinco referencias, secciones, favorito, variante temporal que no entra al catálogo, variante guardada con linaje y los recorridos anteriores; sintaxis JS y recursos externos comprobados. No se ha certificado renderizado real ni dispositivos físicos; la segunda maqueta queda como antecedente.
+
+## 10. Candidata V3 y traslado a la aplicación
+
+Juan pide avanzar con el diseño y las funcionalidades acordadas tras revisar la tercera maqueta. [Autorización transmitida](https://github.com/juancg147-arch/Aire/issues/120#issuecomment-8231583933). Se sustituye la restricción anterior a la preparación del diseño. Siguen reservadas las decisiones de integración, publicación, datos, permisos, gasto y pedagogía de AGENTS.md.
+
+### Identidad visual
+
+- Fondo marfil `#FAF9F5`, tinta `#142F2A`, verde de acción `#155D50`, portada `#0B3C35`, verde de Foco `#0B3831`. Latón `#F5C979` para la nota y el transporte sobre oscuro. Coral `#F48154` como acento gráfico, nunca como único indicador.
+- Títulos editoriales con serif de sistema de 24 a 36 px y texto funcional de 15 a 17 px, cifras tabulares en reloj, sin recursos de red. La maqueta emplea Fraunces y DM Sans. Evitar dependencias nuevas. Separación lateral de 18 a 24 px, áreas táctiles de 44 px cuando sea posible. Tamaño flexible con zoom y texto largo. Ningún texto esencial horneado en imágenes.
+- Inicio sitúa la sesión real tras la semana compacta, con portada ilustrada de trompeta y una acción principal en crema. La información tiene prioridad sobre el dibujo. Mantener el aviso de sincronización, recuperación de sesión y los estados sin plan e historial. Accesos a Estudio libre y Rutinas antes de informes y contenido secundario.
+- Navegación con Inicio, Plan, Estudio, Métodos, Diario, Evolución, Entrenador y Herramientas, más Todas y acceso a Perfil. Al estudiar, salida inequívoca que conserva la sesión. Evitar cambios de contexto al volver de una ficha. No renderizar la maqueta como una imagen con botones encima.
+- Estudio distingue cambiar de nota, terminar ejercicio y finalizar sesión. Foco en verde oscuro con nota escrita y reloj grandes, pentagrama solo cuando haya información real. Guiado conserva las indicaciones y Lista sirve para consultar la sesión. El registro rápido permite indicar resultado o seguir sin valorar. Sin marcar éxito por defecto ni deducirlo de completar. Cuando existan varias condiciones, se conserva la comprobación específica y su acceso detallado.
+- Métodos usa cubiertas originales diferenciables, autor y técnica. Índice, ficha y variante separan lo documentado, lo pendiente y el ajuste personal. Ver apartado 9. Diario permite encontrar y corregir una sesión. Evolución destaca observaciones comparables y enlaza su fuente. Entrenador presenta propuestas editables y su motivo. Dos observaciones no prueban consolidación.
+- Tiempo disponible y contenido son diferentes. El ejemplo de 210 minutos disponibles y 70 planificados ilustra que se puede ampliar el material dejando tiempo libre. Ninguna duración, regla de carga o dato de la maqueta constituye una prescripción.
+
+### Trabajo por zonas
+
+| Corte | Primer trabajo | Criterio de continuidad |
+|---|---|---|
+| D1 | #181 Inicio y #184 navegación | Enlazar las vistas existentes sin perder avisos ni retornos. |
+| D2 | #182 elección de vista | Después, cola libre y registro, manteniendo comprobaciones y pausas. |
+| D3 | #183 límite y margen, #186 orden personal | Después, día o semana con vista previa y propuesta de contenido reversible. |
+| D4 | #185 Métodos | Compartir la identidad con estudio y plan, sin inferir localizadores. |
+| D5 | Diario, Evolución y Entrenador | Coordinar con #171 y la navegación de #184 antes de tocar zonas comunes. |
+| D6 | Accesibilidad y recorrido integral | Reusar #27, #173 y #177, sin dar por probados dispositivos físicos. |
+
+La prueba privada de concepto usó datos inventados. Se revisaron las representaciones de 19 vistas y 51 comprobaciones de estado con DOM simulado. No son pruebas de la aplicación ni de Safari. No copiar los gráficos de demostración, el histórico ficticio ni los valores de ejemplo a la aplicación.
