@@ -102,7 +102,9 @@ Dificultad técnica y esfuerzo físico se leen por separado y eje a eje. No se s
 | Más descanso | Igual | Menos |
 | Registro, articulación o dinámica | Solo si Juan lo indica | Solo si Juan lo indica |
 
-- **Es una orientación previa**, no una medida. El esfuerzo real se conoce después, si Juan lo anota. La tabla necesita su aprobación (§14).
+- **Aprobada por Juan el 30/12/2026 como orientación contextual** ([#167](https://github.com/juancg147-arch/Aire/issues/167)). No es una medida objetiva ni una regla automática: no calcula, no propone y no cambia ningún plan. El esfuerzo real se conoce después, si Juan lo anota.
+- **La fatiga acumulada también puede aumentar la dificultad de ejecución**, incluso donde la tabla dice «Igual». Aire lo recuerda junto a cada cambio, sin deducir cuánto.
+- **Dónde se ve:** en «Adaptar la sesión de hoy», al cambiar tempo, duración, repeticiones o descanso de un ejercicio. Los minutos y las notas largas quedan fuera de la tabla.
 - **Bajar el tempo no es descargar.** Puede alargar cada nota.
 - **Más tempo y menos registro** se muestra como dos cambios. Si van en sentidos opuestos: «mixta».
 - **Densidad:** minutos tocando y descansando de la serie prevista. No es una cuenta de ataques.
@@ -226,12 +228,12 @@ Se conservan el aplazamiento por fatiga, los objetivos guardados y poder añadir
 ## 14. Decisiones para Juan
 1. **6A. Autorizada el 29/12/2026.** Cambiar el cálculo de «Adaptar la sesión de hoy» por la vista previa, y retirar de ahí los umbrales de 4 y 7, el 65 % y los 15 minutos.
 2. **6B. Autorizada el 29/12/2026.** Lo que acortas a propósito deja de proponerse después.
-3. **Orientación de §6.** ¿Es correcta la tabla de dificultad y esfuerzo?
+3. **Orientación de §6.** ¿Es correcta la tabla de dificultad y esfuerzo? **Aprobada el 30/12/2026**, como contexto.
 4. **Al faltar tiempo,** ¿basta con ofrecer las dos alternativas, o quieres que una aparezca primero?
 
 Recomendación: aprobar 1 y 2 juntas. Sin la segunda, cada ajuste aceptado seguiría generando una propuesta de recuperarlo.
 
 ## 15. Sin comprobar
 - iPhone e iPad reales, y el diario de Juan.
-- Que la orientación de §6 coincida con su experiencia: es una hipótesis apoyada en los informes 14 a 18.
+- Que la orientación de §6 coincida con cada ejercicio concreto: Juan la ha aprobado como contexto, no como medida.
 - La mayoría de ejercicios no tiene esfuerzo valorado. La opción de menor recuperación será útil a medida que los valore.

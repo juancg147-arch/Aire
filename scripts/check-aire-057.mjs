@@ -73,6 +73,6 @@ assert.equal(JSON.stringify(P),raw)
 {
  const code=['../app/session-adjust.mjs','../app/practice.tsx'].map(f=>readFileSync(new URL(f,import.meta.url),'utf8')),ui=code[1].slice(code[1].indexOf('export function Adapt('),code[1].indexOf('function HistoryChart('))
  assert(!/fatig/i.test(code[0]),'la fatiga no entra en el cálculo');assert(ui.includes('Si hay dolor o pérdida de control, no toques.'))
- assert(!/deuda|recuperar|pendiente|esfuerzo|dificultad/i.test(ui),'sin deuda ni la orientación de §6, aún sin aprobar')
+ assert(!/deuda|recuperar|pendiente/i.test(ui),'sin deuda')
 }
 console.log('OK 3 Al preparar: plan intacto, original y acordado guardados, y la fatiga no recorta nada.')
