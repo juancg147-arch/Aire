@@ -36,7 +36,7 @@ Fuentes de decisión: [bloque 1](https://github.com/juancg147-arch/Aire/issues/4
 
 | ID | Preferencia confirmada |
 |---|---|
-| F2.1 | Orden habitual: notas largas → bending → Cichowicz/Friedrich corto → notas pedales o trabajo similar → flexibilidad → Clarke → resto flexible. Los primeros bloques son la base fundamental habitual; en días cortos se aplica F1. |
+| F2.1 | Orden habitual: notas largas → bending → Cichowicz/Friedrich corto → notas pedales o trabajo similar → flexibilidad → Clarke → resto flexible. Los primeros bloques son la base fundamental habitual. En días normales, cobertura diaria amplia de las capacidades, con una base estable y extensa cuya función y presencia se conservan; adaptar tiempo y, cuando convenga, ejercicios de cada capacidad, especialmente articulación, registro y digitación. No fijar dosis, intensidad ni rotación obligatoria. En días cortos se aplica F1. |
 | F2.2 | Respetar ese orden y repartir según lo que quepa en cada tanda. 30 min es un ejemplo de referencia, no un valor obligatorio. |
 | F2.3 | Si el contenido de un ejercicio sale satisfactoriamente antes del tiempo previsto, terminar y avanzar; depende del ejercicio y del contenido previsto ese día. No exigir consumir minutos ni repetir por repetir. |
 | F2.4 | Si acaba el tiempo pero no se consigue el objetivo, ofrecer continuar, simplificar, descansar o retomar después según contexto. |
@@ -46,7 +46,7 @@ Fuentes de decisión: [bloque 1](https://github.com/juancg147-arch/Aire/issues/4
 
 **Por especificar:** interacción para distinguir tiempo orientativo de duración inherente a un recorrido/serie; resolver finalización temprana conservando objetivo y tiempos; modificación de cola/session sin perder resultados; orientación de recuperación y sustituciones sin inferir diagnósticos. No automatizar cambios de dificultad o ejecución sin decisión.
 
-**Aceptación sintética:** completar temprano una serie, avanzar sin repetir; ejercicio no conseguido al acabar tiempo, escoger una alternativa; cambiar una tanda solo hoy con ejercicio previo registrado; registrar sesión incompleta o reanudarla en otro momento sin perder estado. Revisar iPhone/iPad y teclado/sonido con pruebas físicas cuando corresponda.
+**Aceptación sintética:** completar temprano una serie, avanzar sin repetir; ejercicio no conseguido al acabar tiempo, escoger una alternativa; cambiar una tanda solo hoy con ejercicio previo registrado; registrar sesión incompleta o reanudarla en otro momento sin perder estado. Comparar dos días normales: conservar orden y función de la base amplia, poder adaptar tiempos y ejercicios de articulación, registro y digitación sin imponer cuotas ni sustituir fundamentos por un énfasis diario. Revisar iPhone/iPad y teclado/sonido con pruebas físicas cuando corresponda.
 
 Fuente: [bloque 2](https://github.com/juancg147-arch/Aire/issues/4#issuecomment-8214427274).
 
@@ -111,7 +111,7 @@ Fuentes: [bloque 5](https://github.com/juancg147-arch/Aire/issues/4#issuecomment
 | ID | Preferencia confirmada |
 |---|---|
 | F6.1 | Revisión completa semanal por defecto; consultas/ajustes diarios solo cuando se soliciten o sean necesarios, sin imponer revisión diaria. |
-| F6.2 | Plan resultante con cambios y motivos visibles; aceptar todos o por partes, modificar o proponer cambios propios y recibir ayuda a partir de ellos. |
+| F6.2 | Plan resultante con cambios y motivos visibles; aceptar todos o por partes, modificar o proponer cambios propios y recibir ayuda a partir de ellos. El objetivo no amplía el contrato vigente de revisión v2 (DECISIONES_PEDAGOGICAS §4): solo minutos, BPM y fecha u hora se aplican con confirmación; sustituir un ejercicio requiere revisión manual. |
 | F6.3 | Aire sigue funcionando con criterios previamente validados y ajustes manuales; recomendaciones complejas en ChatGPT externo. |
 | F6.4 | Indicaciones del profesor generales o vinculadas a ejercicios, tenidas en cuenta en propuestas posteriores. |
 | F6.5 | Mantener lo que funciona; variaciones opcionales únicamente con finalidad pedagógica. |
@@ -168,7 +168,7 @@ Observaciones sobre código y documentación de la base, no verificaciones de la
 | F4 | `ResultPanel`, `learning.mjs`, `result-data.mjs`, `coverage.mjs`; evaluación y series. #172/#174 abiertos al corte. | Revisar coherencia por condiciones, registro rápido/manual y semántica desconocida. No reinterpretar historial. |
 | F5 | `progress.mjs`, `technical-review.mjs`, `load-trend.mjs`, `week-balance.mjs`, `fatigue.mjs`; reglas legadas. | Inventario y matriz de evidencia #33/#21, simulaciones adversariales y decisiones explícitas antes de alterar reglas. |
 | F6 | `trainer.mjs`, `mcp/route.ts`, `ProposalInbox.tsx`, `entities/proposals.mjs`. | Contrastar contrato y recorrido de aceptar/editar/rechazar, vigencia y trabajo sin entrenador. |
-| F7 | `Home.tsx`, `AgendaViews.tsx`, `WeekPlanner.tsx`, `Study.tsx`, `Evolution.tsx`; Plan abre calendario mensual y Study inicializa Guiado en base inspeccionada anteriormente. | Verificar estado actual, diseñar vista semanal principal y modo recordado, revisión móvil compacta con #111. |
+| F7 | `Home.tsx`, `AgendaViews.tsx`, `WeekPlanner.tsx`, `Study.tsx`, `Evolution.tsx`; Plan abre calendario mensual y Study inicializa Guiado en la base `ac376a0` indicada en la cabecera. | Verificar estado actual, diseñar vista semanal principal y modo recordado, revisión móvil compacta con #111. |
 | F8 | `PRUEBA_ACEPTACION.md`, #27/#173 y entorno de pruebas; revisiones de PR. | Aceptación integral ampliada, revisiones independientes y pruebas físicas, sin publicar por defecto. |
 
 ## 10. Orden de trabajo propuesto y preguntas reservadas
