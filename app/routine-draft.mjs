@@ -54,8 +54,18 @@ export function routineContext(d,day=today(),now=today()){
  return {start,now,block,pause,rows,alert:!!advice.fatigue?.alert,stored:!!w}
 }
 
+// A daily availability is an upper bound including pauses, not a target.
+export const maxRoutineMinutes=24*60
+function checkBudget(budget){
+ check(positive(budget)&&budget<=maxRoutineMinutes,'Indica entre 1 y '+maxRoutineMinutes+' minutos.')
+}
+export function routineBalance(ctx,draft,budget){
+ if(!positive(budget)||budget>maxRoutineMinutes||!draft.slots.every(s=>positive(s.min)&&s.min<=ctx.block))return null
+ const shape=chunkLayout(draft.slots.map(s=>s.min),ctx)
+ return {...shape,free:budget-shape.minutes}
+}
 export function proposeRoutine(ctx,budget=15){
- check(positive(budget)&&budget<=180,'Indica entre 1 y 180 minutos.')
+ checkBudget(budget)
  const chunks=ctx.rows.map(()=>0)
  const rows=ctx.rows.filter(r=>r.eligible).sort((a,b)=>Number(b.priority)-Number(a.priority)||
   Number(!!b.goal)-Number(!!a.goal)||Number(b.review)-Number(a.review)||(b.remaining??0)-(a.remaining??0)||a.c-b.c)
@@ -118,7 +128,7 @@ export function checkExercise(b,index,minimum){
 }
 
 export function reviewRoutine(ctx,draft,budget,title){
- check(positive(budget)&&budget<=180,'Indica entre 1 y 180 minutos.')
+ checkBudget(budget)
  check(typeof title==='string'&&title.trim()&&title.trim().length<=100,'Escribe un nombre de hasta 100 caracteres.')
  if(Array.isArray(draft)){
   check(draft.length===ctx.rows.length&&Array.from(draft).every(s=>s&&Number.isInteger(s.min)&&s.min>=0),'Revisa las técnicas.')

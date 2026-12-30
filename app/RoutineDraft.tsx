@@ -9,16 +9,16 @@ import {names,minimumMinutes} from './week.mjs'
 import {technicalLabel} from './week-technical.mjs'
 import {metric} from './engine.mjs'
 import {isLong} from './identity.mjs'
-import {orderedRoutine,moveRoutineRow,routineEdit,routineExercise,proposeRoutine,reviewRoutine,routineContext,saveRoutineDraft} from './routine-draft.mjs'
+import {maxRoutineMinutes,routineBalance,orderedRoutine,moveRoutineRow,routineEdit,routineExercise,proposeRoutine,reviewRoutine,routineContext,saveRoutineDraft} from './routine-draft.mjs'
 
 const date=d=>dateText(d,{day:'numeric',month:'short'})
 const parameterText=b=>[technicalLabel(b),!isLong(b)&&metric(b)&&b.bpm&&b.bpm+' BPM'].filter(Boolean).join(' · ')
 const number=v=>v===''?'':Number(v)
-export function AddRoutineExercise({rows,add,fixed=false,empty=false}){
+export function AddRoutineExercise({rows,add,fixed=false,empty=false,panel=null}){
  const [category,pick]=useState(''),[id,choose]=useState('')
  const r=fixed?rows[0]:rows.find(r=>String(r.c)===category)
  const selected=r?.options.find(x=>x.id===id)
- const root=useRef(null)
+ const local=useRef(null),root=panel||local
  function accept(){
   if(!selected)return
   add(r,selected);choose('');pick('')
@@ -42,6 +42,15 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
  const [title,name]=useState('Mi rutina'),[budget,limit]=useState(15),[error,fail]=useState(''),[edited,edit]=useState(false)
  const lock=useRef(false),drag=useRef(null),counter=useRef(100)
  const [editing,configure]=useState(null),[undo,remember]=useState(null)
+ const extra=useRef(null)
+ const balance=routineBalance(ctx,draft,budget)
+ function chooseExtra(){
+  const panel=extra.current
+  if(!panel)return
+  panel.open=true
+  panel.querySelector('select')?.focus({preventScroll:true})
+  panel.scrollIntoView({block:'center'})
+ }
  const active=draft.slots,more=ctx.rows.filter(r=>r.options.length)
  const sum=c=>active.filter(x=>x.c===c).reduce((n,x)=>n+(Number(x.min)||0),0)
  const current=active.find(x=>x.key===editing)
@@ -87,8 +96,13 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
  <p>{ctx.stored?'Objetivos del '+date(ctx.start)+' al '+date(addDays(ctx.start,6)):'Metas personales y repasos recientes'} · Tandas de hasta {ctx.block} min</p>
  {ctx.alert&&<p className="warn731">Aviso de fatiga activo. Guardar la rutina no añade tiempo a la agenda.</p>}
  <label>Nombre de la rutina<input type="text" maxLength={100} value={title} onChange={e=>{name(e.target.value);fail('')}}/></label>
- <div className="budget731"><label>Límite en minutos<input aria-label="Límite en minutos" type="number" inputMode="numeric" min="1" max="180" value={budget} onChange={e=>{limit(number(e.target.value));fail('')}}/></label>
+ <div className="budget731"><label>Límite en minutos<input aria-label="Límite en minutos" type="number" inputMode="numeric" min="1" max={maxRoutineMinutes} step="1" value={budget} onChange={e=>{limit(number(e.target.value));fail('')}}/></label>
  <button className="soft" onClick={reset}>Actualizar propuesta</button></div>
+ {balance&&<div className="routineBalance">
+  <p role="status" aria-atomic="true"><b>{balance.minutes} de {budget} min</b> con pausas · {balance.free<0?'Faltan '+(-balance.free)+' min':balance.free?balance.free+' min libres':'Tiempo ajustado'}</p>
+  {balance.free>0&&active.length>0&&more.length>0&&<button className="soft wide" type="button" onClick={chooseExtra}><Plus size={16}/>Elegir otro ejercicio</button>}
+  <small>Cambiar el límite conserva tu selección. «Actualizar propuesta» vuelve a calcular ejercicios y minutos.</small>
+ </div>}
  {!active.length&&<p>No hay ejercicios que encajen automáticamente. Elige una técnica o aumenta el tiempo.</p>}
  {active.map((s,index)=>{
   const c=s.c,r=ctx.rows[c],o=r.options.find(x=>x.id===s.id),other=r.options.find(x=>x.review&&x.id!==s.id)
@@ -125,7 +139,7 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
    <AddRoutineExercise fixed rows={[r]} add={(row,o)=>insert(row,index+1,null,o)}/>
   </div>
  })}
- {more.length>0&&<AddRoutineExercise rows={more} empty={!active.length} add={(row,o)=>insert(row,active.length,null,o)}/>}
+ {more.length>0&&<AddRoutineExercise panel={extra} rows={more} empty={!active.length} add={(row,o)=>insert(row,active.length,null,o)}/>}
  {current&&<ExerciseEdit d={d} fields={fields} routine locked allowReplace={false} original={routineExercise(ctx,current)}
    actionLabel="Aplicar a este ejercicio" close={()=>configure(null)}
    save={b=>{patch(current.key,routineEdit(b),'Parámetros actualizados');configure(null)}}/>}
