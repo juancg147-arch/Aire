@@ -29,7 +29,7 @@ En **Aire Pruebas** (franja marrón «Prueba · datos ficticios»), nunca en la 
 1. **Inicio:** hoy figura «Hoy ficticio», 50 min y 3 ejercicios.
 2. **Adaptar:** Preparar → Adaptar la sesión de hoy → 35 minutos. Ofrece mantener (sobran 15), menos ejercicios (30 min) o todos más cortos (35). Elegir «Todos, más cortos» y preparar.
 3. **Estudio:** iniciar el reloj, dejarlo un minuto, bloquear la pantalla y volver. Registrar resultado → 4 de 5 → Completar ejercicio. Cerrar como incompleta.
-4. **Semana:** Inicio → Completar la semana. Para Agudo propone 23 min (15 no hechos el martes y 8 acordados hoy); los 7 acortados no vuelven. Añadir y «Deshacer».
+4. **Semana:** Inicio → Completar la semana. La sesión sin hacer del martes (si la prueba es miércoles o después) se ofrece aparte, para dejarla o pasarla a otro día; sus minutos no se suman. Para Agudo propone 8 min, los acordados hoy y no hechos: los 7 acortados no vuelven. Añadir y «Deshacer».
 5. **Revisión:** Plan → Planificar semana → Revisión semanal → Semana anterior · Estado por ejercicio. «Flexibilidad ficticia»: 96 comprobado y 116 en exploración. Cerrar con ✕.
 6. **Evolución:** Distribución → agrupar por ejercicio → Flexibilidad ficticia → Por intención y condición. Probar «Comparar dos condiciones» y «A lo largo del tiempo».
 7. **Biblioteca:** en «Ejemplo», cambiar la edición y guardar. Debe decir «Páginas por revisar», también tras recargar.
