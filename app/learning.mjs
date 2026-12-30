@@ -72,23 +72,40 @@ export function learningText(r){
 
 const rowsOf=(d,now)=>d.sessions.flatMap(s=>s.done&&validDay(s.date)&&s.date<=now?s.items.flatMap((b,j)=>hasResult(s.results[j])?[rowRef(d,s,j)]:[]):[]).sort((a,b)=>a.date.localeCompare(b.date))
 const sameTask=(a,b)=>exerciseId(a.b)===exerciseId(b.b)&&(a.b.practice||'')===(b.b.practice||'')
+const isCheck=x=>x.purpose==='check'
+// Con series de otra intención en el mismo registro, solo hablan las de comprobar: ni el tempo, ni el recuento ni la valoración generales responden por ellas.
+const checked=r=>{const all=r.sets||[],own=all.filter(isCheck);return own.length&&own.length<all.length?{...r,sets:own,bpm:'',goodBpm:'',attempt:'',ok:'',rating:''}:r}
+// Un recuento que contradice el total no dice nada: quedan el resultado, el tempo satisfactorio y la valoración que anotó Juan.
+const counted=r=>measurements(r).conflict?{...r,attempt:'',ok:'',sets:(r.sets||[]).map(x=>({...x,attempt:'',ok:''}))}:r
+// La referencia es lo conseguido sin explorar, si lo hay. En un registro mixto, un tempo satisfactorio general puede ser el explorado: no la sustituye.
+const basis=r=>{const all=r.sets||[],own=all.filter(x=>x.purpose!=='explore');return !own.length||own.length===all.length?r:{...r,sets:own,goodBpm:own.some(x=>x.outcome==='yes'&&has(x.bpm))?'':r.goodBpm}}
+// Sin resultado anotado, solo un recuento completo y limpio responde: no se fija ningún porcentaje.
+const said=x=>x.outcome==='yes'?'held':x.outcome?'lost':x.attempt>0&&x.ok===x.attempt?'held':null
 export function compareLater(first,later){
  if(key(first.b,first.r)!==key(later.b,later.r))return 'other'
  if(later.r.returned)return {held:'held',hard:'lost'}[later.r.returned]||'unrated'
- const before=tempos(first.r).good,now=tempos(later.r).good
- const judged=has(later.r.rating)||has(later.r.goodBpm)||sequence(later.r).some(x=>x.outcome)
- if(!later.r.done||later.session.partial||!judged)return 'unrated'
- return (before?now!=null&&now>=before:reliable(later))?'held':'lost'
+ if(!later.r.done||later.session.partial)return 'unrated'
+ const r=checked(counted(later.r)),before=tempos(basis(first.r)).good,{good:now,source}=tempos(r),steps=sequence(r).filter(isCheck)
+ if(before&&steps.length&&steps.every(x=>x.bpm)){
+  // Habla del tempo que se comprobó. Conseguir uno mayor también vale; uno menor, o fallar uno mayor, la deja pendiente.
+  const own=steps.map(x=>({bpm:x.bpm,said:said(x)})).filter(x=>x.said),at=own.filter(x=>x.bpm===before)
+  if(source==='explicit'&&now>=before||own.some(x=>x.said==='held'&&x.bpm>=before))return 'held'
+  if(own.length)return at.length?'lost':'unrated'
+  if(!has(r.rating)&&!has(r.goodBpm))return 'unrated'
+  return now>=before?'held':steps.some(x=>x.bpm===before)?'lost':'unrated'
+ }
+ if(!has(r.rating)&&!has(r.goodBpm)&&!sequence(r).some(x=>x.outcome))return 'unrated'
+ return (before?now!=null&&now>=before:has(r.rating)||!steps.some(x=>x.outcome)?reliable({...later,r}):steps.some(x=>x.outcome==='yes'))?'held':'lost'
 }
 export const checkText={pending:'Pendiente',due:'Por comprobar',held:'Se mantiene',lost:'No se mantiene todavía'}
-// The player chooses each date. A later record answers it from that date onwards,
-// or earlier when one of its steps was explicitly a check or the player answered.
-// Another passage or an unrated record leaves it open.
+// The player chooses each date. Only a later record that checks the passage answers it, before or
+// after that date: a step whose purpose is «Comprobación», or the player's answer «al volver».
+// Exploring or practising it, another passage or an unrated record leaves it open (Juan, 29/12/2026).
 export function followUps(d,now,id=null){
  const rows=rowsOf(d,now)
  return rows.flatMap((x,i)=>{
   if(!validDay(x.r.recheck)||id&&exerciseId(x.b)!==id)return []
-  const later=rows.slice(i+1).find(y=>y.date>x.date&&sameTask(x,y)&&(y.date>=x.r.recheck||y.r.returned||(y.r.sets||[]).some(z=>z.purpose==='check'))&&['held','lost'].includes(compareLater(x,y)))||null
+  const later=rows.slice(i+1).find(y=>y.date>x.date&&sameTask(x,y)&&(y.r.returned||(y.r.sets||[]).some(isCheck))&&['held','lost'].includes(compareLater(x,y)))||null
   return [{row:x,on:x.r.recheck,later,status:later?compareLater(x,later):x.r.recheck<=now?'due':'pending'}]
  })
 }

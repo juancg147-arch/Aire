@@ -45,6 +45,7 @@ export function TechniqueReview({r,w,edit,choices}){
    <b>{names[t.c]} · {choices[t.c].find(x=>x.id===t.id)?.b.name}</b>
    <p>{t.title}</p><p className="note">{t.reason}</p>
    <p className="note">{t.days.map(x=>dateText(x,{day:'numeric',month:'short'})).join(' · ')}</p>
+   {t.or&&<p className="note">Elige una: esto o «{t.or}».</p>}
    {t.fields&&<button className="soft" onClick={()=>edit(t.c,t.fields)}>Usar propuesta de {names[t.c].toLowerCase()}</button>}
   </div>)}
   {configured.map(c=>{

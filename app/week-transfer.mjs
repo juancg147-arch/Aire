@@ -19,7 +19,7 @@ const stale='Ha cambiado la semana. Vuelve a revisar el reparto antes de confirm
 export function transferBalance(w,evidence){
  return w.targets.map((target,c)=>{
   const seconds=evidence.done[c],planned=evidence.planned[c],delta=seconds+60*(planned-target)
-  return {c,target,seconds,planned,priority:!!w.priorities?.[c],spare:target?Math.max(0,Math.floor(delta/60)):0,need:Math.max(0,Math.floor(-delta/60))}
+  return {c,target,seconds,planned,priority:!!w.priorities?.[c],spare:target?Math.max(0,Math.floor(delta/60)):0,need:Math.max(0,Math.floor(-delta/60-evidence.agreed[c]))}
  })
 }
 export const hasTransfer=rows=>rows.some(r=>r.spare>0)&&rows.some(r=>r.need>0)

@@ -21,13 +21,13 @@ Reproducido con los casos de `scripts/aire-037-fixture.mjs`. La prueba `check-ai
 | Caso | Aire calcula hoy | Motivo |
 | --- | --- | --- |
 | 96 consolidar 3/3 y 116 explorar 1/2 | Satisfactorio 116, fiabilidad 4/5 | `tempos` y `reliability` no miran la intención |
-| Lo anterior y otro día comprobar 96, 3/3 | «lost»: no se mantiene | Se compara 96 con el 116 explorado |
-| 96 consolidado y otro día solo explorar 96 | «held», y cierra la comprobación | `followUps` acepta cualquier intención |
-| 96 consolidado y otro día fallar 112 | «lost» | Un reto distinto se lee como pérdida |
+| Lo anterior y otro día comprobar 96, 3/3 | Se mantiene | Corregido en AIRE-065: antes se comparaba 96 con el 116 explorado |
+| 96 consolidado y otro día solo explorar 96 | Sigue por comprobar | Corregido en AIRE-064: antes cualquier intención respondía |
+| 96 consolidado y otro día fallar 112 | Sigue por comprobar | Corregido en AIRE-064: antes se leía como pérdida |
 | 96 ligado y otro día 96 articulado | «held» | `key` usa la articulación prevista, no la realizada |
 | Comprobar 96 con 4 repeticiones previstas en vez de 3 | Sigue pendiente | Para `key` es otra tarea |
-| Dos días solo explorando 96, 3/3 y valoración 4 | Propone +4 BPM o una repetición más | `tempoAdvice` y `technicalReview` no miran la intención |
-| Una exploración difícil, valoración 2 | Propone −4 BPM o una repetición menos | Ídem |
+| Dos días solo explorando 96, 3/3 y valoración 4 | No propone cambio | Corregido en AIRE-065: antes, +4 BPM o una repetición más |
+| Una exploración difícil, valoración 2 | No propone cambio | Corregido en AIRE-065: antes, −4 BPM o una repetición menos |
 
 ## 2. Intenciones y evidencia
 Las cinco intenciones (explorar, aprender, corregir, consolidar y comprobar) dicen **para qué** se hizo un intento, no cómo salió. Son opcionales. Lo que no la tiene queda «sin indicar» y no se clasifica después.
@@ -218,12 +218,12 @@ A cada observación se le añaden, solo en lectura: ejes separados, `returned`, 
 | --- | --- | --- |
 | `tempos` | Historial de aprendizaje, hechos | Si un logro explorado puede ser «satisfactorio» |
 | `reliability` | Hechos | Separarla por intención |
-| `compareLater`, `followUps`, `openCheck` | «Por comprobar», Estudio | Que explorar no cierre ni indique pérdida |
-| `tempoAdvice` (±4 BPM) | Revisión semanal, series de semanas, sugerencias del plan | Paso por ejercicio; excluir exploración |
-| `technicalReview` (+1 s, +2 s, ±1 repetición) | Revisión semanal, series de semanas | Paso por ejercicio |
+| `compareLater`, `followUps`, `openCheck` | «Por comprobar», Estudio | **Decidido el 29/12/2026 (AIRE-064):** solo responde comprobar o contestar «al volver» |
+| `tempoAdvice` (±4 BPM) | Revisión semanal, series de semanas, sugerencias del plan | **Decidido el 29/12/2026 (AIRE-065):** explorar no cuenta y manda lo anotado; ver [TRANSICION_REGLAS.md](TRANSICION_REGLAS.md). Falta el paso por ejercicio |
+| `technicalReview` (+1 s, +2 s, ±1 repetición) | Revisión semanal, series de semanas | Ídem |
 | `strongTake`, `reliable`, `loadCaution` | Calidad, carga y semana | Si basta la valoración general cuando hay varias condiciones |
 
-Ninguno cambia con esta especificación. Cada cambio futuro llevará comparación antes y después, versión, motivo y vuelta atrás.
+Ninguno cambió con esta especificación. Cada cambio futuro llevará comparación antes y después, versión, motivo y vuelta atrás.
 
 ## 11. Entregas
 
@@ -270,7 +270,7 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 - **Diario:** ni campos nuevos ni escrituras. Nada de lo calculado se guarda ni se exporta.
 - **Hechos de #99:** ningún campo existente cambia de nombre, valor o significado. `condition` sigue siendo `key`.
 - **`measurements`:** `values`, `warnings`, `info`, `peak`, `mixed` y `blocked`, idénticos.
-- **Cálculos actuales:** `key`, `tempos`, `reliability`, `followUps`, `compareLater`, `tempoAdvice`, `technicalReview` y `strongTake`, sin cambios. Los 34 `legacy` son la prueba.
+- **Cálculos actuales:** `key`, `tempos`, `reliability`, `followUps`, `compareLater`, `tempoAdvice`, `technicalReview` y `strongTake`, sin cambios. Los 34 `legacy` son la prueba. Después, AIRE-064 cambió `followUps` y `compareLater` por decisión de Juan.
 - **Reglas:** `defaultRules` sigue vacío y `evaluateRules` no recibe la lectura nueva.
 - **Ajeno:** `app/knowledge/`, la biblioteca, Estudio, la planificación y las notas de la semana.
 
@@ -283,6 +283,81 @@ Se recomienda aprobar 1A y 1B juntas: 1A sola no se ve, y 1B permite a Juan comp
 **1B, qué se vería.** Dentro del historial de aprendizaje del ejercicio, cerrado al entrar y con el ejemplo de §8. Usa toda la historia del ejercicio y lo dice, aunque el filtro de Evolución sea más corto: una referencia anterior al filtro sigue siéndolo. Sin registros con recuento, resultado o intención, no aparece.
 
 **Vuelta atrás:** revertir cada PR. Retirar 1B no afecta a 1A, y nada guardado depende de ninguno.
+
+### 2A · Qué cambia entre dos condiciones
+AIRE-057 · Lote 2A–5 autorizado por Juan el 29/12 ([#110](https://github.com/juancg147-arch/Aire/issues/110)).
+```
+conditionChange(progress, attempts, from, to) → {level, reason, changes: [{axis, role: 'task' | 'context', from: [], to: [], oneSided, direction: 'more' | 'less' | null}]}
+```
+- `from` y `to` son posiciones en `conditions`. El nivel es el de `compareConditions`.
+- Hay sentido (`direction`) solo entre números: tempo, duración, descanso y repeticiones. En las notas largas, solo si ninguna nota va al revés. Los textos son «distintos», no más ni menos.
+- El contexto puede tener varios valores dentro de una condición: se muestran todos y no se da un sentido.
+- Nunca se resume en dificultad, carga o mejora. Con varias diferencias se dice que el resultado no se puede atribuir a una sola.
+- En Evolución, dentro del bloque de 1B: «Comparar dos condiciones», plegado. Elegir la pareja no se guarda.
+
+### 2B · Notas largas, nota a nota
+AIRE-058. `noteFacts(d, b, now)` (`trainer.mjs`) da cada nota de cada registro con sus intentos; `noteProgress(condition, records)` (`progress.mjs`) los reúne por condición y lugar en el recorrido.
+
+| Estado de una nota en un registro | Cuándo |
+|---|---|
+| `hecha` | Algún intento no descartado llegó a la duración prevista. Mismo criterio que `coverage.mjs`. |
+| `corta` | Hay tiempo de un intento no descartado, pero ninguno llegó. |
+| `sin-tiempo` | Solo una marca, como «Revisar», sin tiempo. |
+| `descartada` / `omitida` | Todos los intentos se descartaron, o la nota se saltó. |
+| `no-consta` | Nada anotado. No es una nota fallada. |
+
+- Un descanso de 0 s es un dato; uno sin anotar es `null`. Lo previsto se muestra aparte y nunca se da por hecho.
+- El tiempo total del registro no se reparte entre notas. Los tiempos suman solo lo anotado nota a nota, con los intentos repetidos y descartados, e indican en cuántas notas consta.
+- La misma nota dos veces en el recorrido son dos notas.
+
+### 2C · Registro, por separado
+AIRE-059. `registerProgress(facts, records)` lee las cinco facetas de `registerKinds`. Anotar una no dice nada de las otras, y una sin anotar no es un fallo.
+
+| Información | De dónde sale |
+|---|---|
+| Llegar | La nota anotada en cada faceta. La última y la más aguda se muestran por separado. |
+| Repetir | En cuántos días se anotó esa nota en esa faceta. |
+| Permanecer | La vez más larga que consta en notas largas a esa altura, sin intentos descartados. No dice cómo sonó. Su registro se abre desde la misma línea, aunque sea de otro día. |
+| Regresar | **No se registra.** «Al volver» habla de retomar un pasaje, no de bajar del agudo. Añadirlo sería un dato nuevo y lo decide Juan. |
+
+El registro previsto, escrito como texto («Do4–Sol5»), no se interpreta ni cuenta como nota alcanzada.
+
+### 3 · A lo largo del tiempo
+AIRE-060. `periodProgress(facts, {from, to})` lee un periodo elegido por Juan con las mismas cuentas de 1A. Las 4 y 12 semanas son atajos para mirar, no plazos. El periodo no se guarda.
+
+| Pregunta | Respuesta |
+|---|---|
+| Qué se comprobó | Las vueltas otro día dentro del periodo, medidas desde su último resultado favorable, aunque sea anterior. Si ese día hubo otro trabajo relacionado y no consta el orden, no cuenta como comprobación: va aparte o, si la condición tiene además una vuelta válida, señalada en la misma línea. |
+| Qué se mantuvo | «Se mantuvo» solo si Juan anotó «Conseguido» o «Se conserva». Con recuentos se dan los recuentos. |
+| Qué no se volvió a tocar | Condiciones anteriores sin registro en el periodo, con su última fecha. Es un hueco, no una pérdida. |
+| Qué pasó tras una pausa | Los días seguidos sin registro más largos con la vuelta dentro del periodo; antes y después, solo en la misma condición. |
+
+- Un registro es una sola vuelta: si trae recuento y respuesta «al volver», se leen juntos.
+- No hay un umbral de días para llamar pausa a un hueco, ni se dice por qué ocurrió: puede haber estudio sin anotar.
+- Un periodo pasado se lee sin lo que vino después.
+
+### 4 · Biblioteca como contexto
+AIRE-061. En «Dificultades y estrategias», si la misma dificultad consta en dos días o más, un desplegable enseña lo que documenta Biblioteca de ese material: `materialContext(libraryProfiles(d), id)` (`app/material-context.mjs`).
+
+- Muestra qué trabaja y qué exige según la hipótesis de Aire, los materiales vinculados con su razón y su aviso, lo que falta por cotejar y si la página está confirmada en la copia de Juan.
+- No interpreta el texto de la dificultad, no la explica con el material y no propone sustituirlo. Un vínculo no es una equivalencia.
+- «Repetida» es la misma, escrita igual, en días distintos y dentro del periodo elegido. No es un umbral pedagógico ni activa nada.
+- Una variante propia dice de dónde viene y no hereda lo documentado. Sin perfil, se dice que Biblioteca aún no lo describe.
+- El entrenador (`trainer.mjs`) sigue sin leer los perfiles.
+
+### 5 · Estado de cada ejercicio en la semana
+AIRE-062. `weekStates(d, {start, end}, now)` (`app/week-states.mjs`) da el estado de cada condición trabajada en una semana. Se lee a fecha del final de esa semana: una semana pasada no sabe lo que vino después. En la revisión semanal, plegado: `app/WeekStates.tsx`.
+
+| Estado | Cuándo, en este orden |
+|---|---|
+| Comprobado hace *n* días | Consta una vuelta otro día. El resultado se muestra: «Sigue costando» también es una comprobación. |
+| Por comprobar | Al consolidar quedó un resultado que sirve de referencia, y no consta una vuelta otro día. Un recuento contradictorio no sirve. |
+| En exploración, en aprendizaje, en consolidación | La última intención anotada. Corregir forma parte del aprendizaje; un logro explorando sigue siendo exploración. |
+| Comprobación sin resultado anterior | Se anotó «comprobar» sin nada previo con lo que medirlo. |
+| Sin intención indicada | No consta para qué se hizo. |
+
+- Es por condición, sin una fase única del ejercicio.
+- Solo aparecen ejercicios con registro esa semana. Lo que no se tocó no se convierte en deuda, y nada entra en el reparto ni en las propuestas.
 
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).

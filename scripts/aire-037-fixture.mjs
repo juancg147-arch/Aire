@@ -15,11 +15,11 @@ export const cases=[
  {id:'exploracion-lograda',title:'Consolidar 96 y explorar 116 con un acierto',b:flex,days:[['2026-12-01',sets(set('consolidate',96,3,3,yes),set('explore',116,1,2,yes))]],
   legacy:{good:[116],reliability:['4/5']},expected:{96:{consolidate:[3,3,1],retention:'no-reevaluado'},116:{explore:[1,2,1],retention:'no-reevaluado'}}},
  {id:'comprobado-tras-explorar',title:'Comprobar 96 después de haber explorado 116',b:flex,days:[['2026-12-01',{...sets(set('consolidate',96,3,3,yes),set('explore',116,1,2,yes)),recheck:'2026-12-04'}],['2026-12-04',sets(set('check',96,3,3,yes))]],
-  legacy:{good:[116,96],reliability:['4/5','3/3'],checks:['lost']},expected:{96:{consolidate:[3,3,1],check:[3,3,1],retention:'comprobado'},116:{explore:[1,2,1],retention:'no-reevaluado'}}},
+  legacy:{good:[116,96],reliability:['4/5','3/3'],checks:['held']},expected:{96:{consolidate:[3,3,1],check:[3,3,1],retention:'comprobado'},116:{explore:[1,2,1],retention:'no-reevaluado'}}},
  {id:'exploracion-fallida',title:'Un reto más rápido que no sale',b:flex,days:[['2026-12-01',{...base,recheck:'2026-12-04'}],['2026-12-04',sets(set('explore',112,0,2,no),{purpose:'explore',bpm:'116'})]],
-  legacy:{good:[96,null],reliability:['3/3',null],checks:['lost']},expected:{96:{consolidate:[3,3,1],retention:'no-reevaluado'},112:{explore:[0,2,1],retention:'sin-referencia'},116:{uncounted:1,retention:'sin-referencia'}}},
+  legacy:{good:[96,null],reliability:['3/3',null],checks:['due']},expected:{96:{consolidate:[3,3,1],retention:'no-reevaluado'},112:{explore:[0,2,1],retention:'sin-referencia'},116:{uncounted:1,retention:'sin-referencia'}}},
  {id:'retorno-explorando',title:'Volver a 96 solo para explorar',b:flex,days:[['2026-12-01',{...base,recheck:'2026-12-04'}],['2026-12-04',sets(set('explore',96,2,2,yes))]],
-  legacy:{good:[96,96],reliability:['3/3','2/2'],checks:['held']},expected:{96:{consolidate:[3,3,1],explore:[2,2,1],retention:'solo-explorado'}}},
+  legacy:{good:[96,96],reliability:['3/3','2/2'],checks:['due']},expected:{96:{consolidate:[3,3,1],explore:[2,2,1],retention:'solo-explorado'}}},
  {id:'respuesta-al-volver',title:'Explorar 96 y responder que sigue costando',b:flex,days:[['2026-12-01',{...base,recheck:'2026-12-04'}],['2026-12-04',{...sets(set('explore',96,2,2,yes)),returned:'hard'}]],
   legacy:{good:[96,96],reliability:['3/3','2/2'],checks:['lost']},expected:{96:{consolidate:[3,3,1],explore:[2,2,1],answers:['hard'],retention:'comprobado'}}},
  {id:'sin-reevaluar',title:'No se ha vuelto a probar',b:flex,days:[['2026-12-01',{...base,recheck:'2026-12-04'}]],
@@ -54,11 +54,11 @@ export const cases=[
   legacy:{good:[null],reliability:[null]},expected:{'sin tempo':{uncounted:1,retention:'sin-referencia'}}},
  {id:'sin-instrumento',title:'Digitación silenciosa',b:{...tongue,practice:'finger'},days:[['2026-12-01',sets(set('correct',100,3,3))]],
   legacy:{good:[null],reliability:['3/3']},expected:{100:{correct:[3,3,1],retention:'no-reevaluado'}},off:true},
- // Las reglas actuales también leen la exploración: se fija aquí para que no cambie sin decidirlo.
+ // Explorar no propone subir ni bajar (AIRE-065, decisión de Juan del 29/12/2026). Los tempos y la fiabilidad heredados siguen igual.
  {id:'subida-explorando',title:'Dos días solo explorando',b:{...flex,attempt:'3'},days:[1,3].map(k=>['2026-12-0'+k,{...sets(set('explore',96,3,3,yes)),rating:4}]),
-  legacy:{good:[96,96],reliability:['3/3','3/3'],tempo:4,review:'Probar 4 repeticiones en lugar de 3'},expected:{96:{explore:[6,6,2],retention:'solo-explorado'}},compare:['directa']},
+  legacy:{good:[96,96],reliability:['3/3','3/3']},expected:{96:{explore:[6,6,2],retention:'solo-explorado'}},compare:['directa']},
  {id:'bajada-explorando',title:'Una exploración difícil',b:{...flex,attempt:'3'},days:[['2026-12-01',{...sets(set('explore',96,0,3,no)),rating:2}]],
-  legacy:{good:[null],reliability:['0/3'],tempo:-4,review:'Reducir de 3 a 2 repeticiones'},expected:{96:{explore:[0,3,1],retention:'sin-referencia'}}}
+  legacy:{good:[null],reliability:['0/3']},expected:{96:{explore:[0,3,1],retention:'sin-referencia'}}}
 ]
 // Caso L96 de la investigación 29: doce semanas con el mismo ejercicio.
 const weeks=[['01-05','consolidate',3,3],['01-12','consolidate',4,5],['01-19','check',4,4],['02-09','check',1,3],['02-23','check',2,3],['03-02','check',3,3],['03-16','check',4,5],['03-23','check',3,3],['03-24','consolidate',1,2]]

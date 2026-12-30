@@ -17,7 +17,7 @@ const sumBy=(items,c)=>items.reduce((n,b)=>n+(b.c===c&&!offInstrument(b)?Number(
 // Only closed work with a known prescription, and explicit missed dates,
 // can create a deficit. Later work and scheduled minutes get first credit.
 function observations(d,base,now,agenda){
- const rows=base.goals.map(g=>({c:g.c,target:g.target,done:g.actual,planned:g.planned,missed:0,short:0,debt:0,unknown:false}))
+ const rows=base.goals.map(g=>({c:g.c,target:g.target,done:g.actual,planned:g.planned,agreed:g.agreed,missed:0,short:0,debt:0,unknown:false}))
  const incidents=[],overdue=[],upcoming=[]
  for(const day of base.slots){
   const losses=rows.map(()=>0),recorded=rows.map(()=>0)
@@ -56,7 +56,7 @@ function observations(d,base,now,agenda){
   for(const r of rows)r.debt=Math.max(0,r.debt-recorded[r.c])+losses[r.c]
  }
  for(const r of rows){
-  r.pending=Math.max(0,Math.floor(r.target-r.done/60-r.planned+1e-8))
+  r.pending=Math.max(0,Math.floor(r.target-r.done/60-r.planned-r.agreed+1e-8))
   r.limit=r.unknown?0:Math.min(r.pending,Math.max(0,Math.floor(r.debt-r.planned+1e-8)))
  }
  return {rows,incidents,overdue,upcoming}
@@ -69,9 +69,9 @@ export function adaptWeek(d,{now=today(),minute,agenda=createAgendaProjection(d)
  check(validWeek(w),'Revisa los ajustes de la semana.')
  check(!w.cycle||d.cycles.some(c=>c.id===w.cycle),'El microciclo ya no está disponible.')
  // Assess existing work first. Build exercises only when there is time to recover.
- const {days,done,planned}=weekEvidence(d,start,now,agenda)
+ const {days,done,planned,agreed}=weekEvidence(d,start,now,agenda)
  const slots=days.map((s,i)=>({...s,time:w.times[i],available:capacity(s,w,i,now,minute)}))
- const goals=w.targets.map((target,c)=>({c,target,actual:done[c],planned:planned[c]}))
+ const goals=w.targets.map((target,c)=>({c,target,actual:done[c],planned:planned[c],agreed:agreed[c]}))
  const {rows,incidents,overdue,upcoming}=observations(d,{slots,goals},now,agenda)
  const alert=!!fatigueWindow(d,now)?.alert
  const alerts=exerciseAlerts(d,now)
@@ -88,7 +88,7 @@ export function adaptWeek(d,{now=today(),minute,agenda=createAgendaProjection(d)
  }else if(rows.some(r=>r.limit>0)){
   // Temporary limits only. applyAdaptation never writes them to the diary.
   const budgets=slots.map((s,i)=>free(s)?w.budgets[i]:0)
-  const targets=rows.map(r=>r.limit?Math.ceil(r.done/60)+r.planned+r.limit:0)
+  const targets=rows.map(r=>r.limit?Math.ceil(r.done/60+r.agreed)+r.planned+r.limit:0)
   view.plan=proposeWeek(d,{...w,budgets,targets},{now,minute})
  }
  return view

@@ -1,5 +1,6 @@
 // Lectura individual de un ejercicio (docs/PROGRESION_TECNICA.md). Interpreta los hechos de `exerciseFacts`: no recibe el diario,
 // no escribe, no propone nada y no la usa ninguna regla. Recuentos y registros citados; sin nota global ni umbrales.
+import {registerKinds,semitone} from './learning.mjs'
 
 // Ejes que definen la tarea en cada técnica. La referencia, la variante, el fragmento y el recorrido son decisivos en todas.
 // En Calentamiento (0) no hay una tarea común: decide todo lo que conste.
@@ -60,6 +61,32 @@ export function compareConditions(family,a,b,{linked=false}={}){
  const load=exposure(a,b),effort=[a.effort,b.effort],supports=precision?['precision',...(!around.length&&load.same&&effort.every(x=>x!==null)?['effort']:[])]:[]
  return {level,reason,differs,oneSided,unstated,context:around,material:parts,supports,effort,exposure:load}
 }
+// Sentido de un cambio, solo si hay números: «8 · 8» son valores nota a nota y solo cuentan si todos van a la vez.
+// `null` es distinto sin más: una nota, una articulación o un texto no son más ni menos.
+function direction(a,b){
+ const nums=v=>typeof v==='number'?[v]:/^[\d.]+( · [\d.]+)*$/.test(v)?v.split(' · ').map(Number):null,x=nums(a),y=nums(b)
+ if(!x||!y||x.length!==y.length)return null
+ const steps=x.map((v,i)=>Math.sign(y[i]-v))
+ return steps.every(s=>s>=0)?'more':steps.every(s=>s<=0)?'less':null
+}
+// Qué cambia de una condición a otra de `conditions`, eje por eje. No lo resume en dificultad ni en carga, y no dice cuál es mejor.
+// `role`: «task» define la tarea; «context» la rodea, y puede tener varios valores en una misma condición.
+export function conditionChange(progress,attempts,from,to){
+ const id=x=>x.sessionId+'|'+x.index+'|'+x.order,sides=[from,to].map(i=>progress.conditions[i])
+ if(!sides[0]||!sides[1]||from===to)throw Error('Para comparar hacen falta dos condiciones distintas.')
+ const own=sides.map(x=>{const refs=new Set(x.exposure.refs.map(id));return attempts.filter(a=>refs.has(id(a.ref)))})
+ const typical=own.map(xs=>xs.filter(x=>result(x)&&!x.conflict).at(-1)??xs.at(-1)),{level,reason}=compareConditions(progress.family,...typical)
+ const axes=Object.keys(sides[0].axes),task=axes.filter(k=>sides[0].axes[k]!==sides[1].axes[k]).map(k=>{
+  const [a,b]=sides.map(x=>x.axes[k]);return {axis:k,role:'task',from:[a],to:[b],oneSided:a===null||b===null,direction:a===null||b===null?null:direction(a,b)}
+ })
+ const around=context.filter(k=>!axes.includes(k)).flatMap(k=>{
+  const [a,b]=own.map(xs=>[...new Set(xs.map(x=>x.axes[k]))])
+  if(a.length===b.length&&a.every(v=>b.includes(v)))return []
+  const known=a.length===1&&b.length===1,oneSided=[a,b].some(v=>v.every(z=>z===null))
+  return [{axis:k,role:'context',from:a,to:b,oneSided,direction:known&&!oneSided?direction(a[0],b[0]):null}]
+ })
+ return {level,reason,changes:[...task,...around]}
+}
 // Lo previsto igual no demuestra la misma carga: sin medir ejecución y descanso no se sabe. No hay margen aprobado:
 // solo es la misma si lo medido coincide exactamente, y los valores quedan a la vista.
 function exposure(a,b){
@@ -79,20 +106,22 @@ function buckets(attempts,related){
   return [x,before?'immediate':related.find(y=>y.date===x.date).refs.some(ref=>!at(x,ref))?'unordered':'check']
  }))
 }
+// Lo que sirve de referencia. Un recuento contradictorio no se puede comparar: ni sirve de referencia ni comprueba, aunque se anotara «Conseguido».
+export const firm=x=>!x.conflict&&(achieved(x)||x.purpose==='consolidate'&&clean(x))
+// Cada vuelta se mide desde la referencia más reciente de un día anterior, y dice cuándo se había practicado por última vez.
+const since=(xs,date)=>{const old=xs.filter(x=>x.date<date),from=old.filter(firm).at(-1);return {reference:{...from.ref},days:elapsed(from.date,date),lastPractice:old.at(-1).date}}
+const visits=(xs,kind,k)=>{const first=xs.find(firm);return first?xs.filter(x=>x.date>first.date&&kind.get(x)===k&&!x.conflict&&result(x)):[]}
+const visit=(xs,x)=>({date:x.date,ok:x.counts?x.ok:null,attempts:x.counts?x.attempts:null,outcome:x.outcome,ref:{...x.ref},...since(xs,x.date)})
 // `answered`: respuestas «al volver» de registros con esta única condición.
 function retention(xs,kind,answered){
- // Un recuento contradictorio no se puede comparar: ni sirve de referencia ni comprueba, aunque se anotara «Conseguido».
- const firm=x=>!x.conflict&&(achieved(x)||x.purpose==='consolidate'&&clean(x)),first=xs.find(firm)
+ const first=xs.find(firm)
  if(!first)return {state:'sin-referencia',reference:null,answers:[],checks:[],refs:[]}
- // Cada vuelta se mide desde la referencia más reciente de un día anterior, y dice cuándo se había practicado por última vez.
- const since=date=>{const old=xs.filter(x=>x.date<date),from=old.filter(firm).at(-1);return {reference:{...from.ref},days:elapsed(from.date,date),lastPractice:old.at(-1).date}}
- const later=xs.filter(x=>x.date>first.date),checked=k=>later.filter(x=>kind.get(x)===k&&!x.conflict&&result(x))
- const line=x=>({date:x.date,ok:x.counts?x.ok:null,attempts:x.counts?x.attempts:null,outcome:x.outcome,ref:{...x.ref},...since(x.date)})
- const answers=answered.filter(o=>o.date>first.date&&['held','hard'].includes(o.returned)).map(o=>({returned:o.returned,date:o.date,ref:{...o.ref},...since(o.date)}))
- const checks=checked('check'),near=checked('unordered')
+ const later=xs.filter(x=>x.date>first.date)
+ const answers=answered.filter(o=>o.date>first.date&&['held','hard'].includes(o.returned)).map(o=>({returned:o.returned,date:o.date,ref:{...o.ref},...since(xs,o.date)}))
+ const checks=visits(xs,kind,'check'),near=visits(xs,kind,'unordered')
  const state=checks.length||answers.length?'comprobado':near.length?'observado':later.length&&later.every(x=>x.purpose==='explore')?'solo-explorado':'no-reevaluado'
  const shown=state==='comprobado'?checks:near
- return {state,reference:{ref:{...first.ref},date:first.date},answers,checks:shown.map(line),refs:[...refs(shown),...answers.map(x=>({...x.ref,order:null}))]}
+ return {state,reference:{ref:{...first.ref},date:first.date},answers,checks:shown.map(x=>visit(xs,x)),refs:[...refs(shown),...answers.map(x=>({...x.ref,order:null}))]}
 }
 // Un día por línea y por intención, para ver la regularidad sin promediar porcentajes.
 function occasions(xs,kind){
@@ -109,6 +138,35 @@ function general(o,own){
 }
 const says=x=>generalKeys.some(k=>x[k]!==null)||x.provenance.effort==='declarado'||x.total!==null
 
+// 2B · Las notas largas de una condición, por su lugar en el recorrido: el mismo Do4 dos veces son dos notas.
+// `records` son los de `noteFacts`. Cuenta registros, no intentos, y no suma ni promedia lo que falta.
+export const noteStates=Object.freeze(['hecha','corta','sin-tiempo','descartada','omitida','no-consta'])
+export function noteProgress(condition,records){
+ const ids=new Set(condition.exposure.refs.map(x=>x.sessionId+'|'+x.index)),own=records.filter(x=>ids.has(x.ref.sessionId+'|'+x.ref.index)),noted=own.filter(x=>x.notes.some(n=>n.attempts.length))
+ if(!noted.length)return null
+ const sum=xs=>xs.length?xs.reduce((a,v)=>a+v,0):null,known=(x,k)=>x.notes.flatMap(n=>n.attempts.map(a=>a[k]).filter(v=>v!==null))
+ return {records:own.map(x=>{const count=s=>x.notes.filter(n=>n.state===s).length
+   return {ref:{...x.ref},date:x.date,total:x.notes.length,states:Object.fromEntries(noteStates.map(s=>[s,count(s)])),
+    played:sum(known(x,'on')),rested:sum(known(x,'off')),withTime:x.notes.filter(n=>n.attempts.some(a=>a.on!==null)).length,withRest:x.notes.filter(n=>n.attempts.some(a=>a.off!==null)).length}}),
+  notes:own.at(-1).notes.map((n,i)=>{
+   const each=own.filter(x=>x.notes[i]?.note===n.note).map(x=>({ref:{...x.ref},date:x.date,...x.notes[i]}))
+   return {position:i+1,note:n.note,states:Object.fromEntries(noteStates.map(s=>[s,each.filter(x=>x.state===s).length])),
+    planned:[...new Map(each.map(x=>[x.on+'|'+x.off,{on:x.on,off:x.off}])).values()],last:each.filter(x=>x.attempts.length).at(-1)??null,refs:each.filter(x=>x.attempts.length).map(x=>x.ref)}
+  })}
+}
+// 2C · Registro: cinco respuestas distintas. Anotar una no dice nada de las otras, y una sin anotar no es un fallo.
+// `days` es repetir: en cuántos días se anotó esa nota. `held` es permanecer: la vez más larga que consta en notas largas a esa altura,
+// sin decir cómo sonó. Volver del agudo no se registra, así que no aparece. El registro escrito como texto no se interpreta.
+export function registerProgress(facts,records=[]){
+ const held=height=>records.flatMap(x=>x.notes.flatMap(n=>semitone(n.note)===height?n.attempts.filter(a=>a.on>0&&!['Descartada','Omitida'].includes(a.mark)).map(a=>({seconds:a.on,date:x.date,ref:{...x.ref}})):[])).reduce((a,b)=>a&&a.seconds>=b.seconds?a:b,null)
+ const facets=Object.keys(registerKinds).map(key=>{
+  const points=facts.observations.flatMap(o=>semitone(o.register[key])!==null?[{note:o.register[key],height:semitone(o.register[key]),date:o.date,ref:{...o.ref}}]:[])
+  const notes=[...new Set(points.map(x=>x.height))].sort((a,b)=>b-a).map(height=>{const own=points.filter(x=>x.height===height)
+   return {note:own.at(-1).note,height,days:new Set(own.map(x=>x.date)).size,held:held(height),refs:own.map(x=>x.ref)}})
+  return {key,last:points.at(-1)??null,notes,refs:points.map(x=>x.ref)}
+ })
+ return {facets:facets.filter(x=>x.last),absent:facets.filter(x=>!x.last).map(x=>x.key)}
+}
 export function exerciseProgress(facts,{question=null}={}){
  const family=familyOf(facts.technique),axes=decisive(family),keys=[...material(axes),...axes],attempts=attemptsOf(facts),kind=buckets(attempts,facts.related)
  const idOf=x=>JSON.stringify(keys.map(k=>x.axes[k])),groups=new Map()
@@ -143,4 +201,25 @@ function transfer(family,attempts,{from,to,facts=null,linked=false}){
  const comparison=compareConditions(family,a,b,{linked}),side=x=>({ref:{...x.ref},date:x.date,axes:{...x.axes},purpose:x.purpose,ok:x.counts?x.ok:null,attempts:x.counts?x.attempts:null,outcome:x.outcome})
  const state=comparison.level==='insuficiente'?'no-evaluable':comparison.level!=='orientativa'?'misma-tarea':!achieved(a)||b.date<a.date?'sin-referencia':'observada'
  return {state,from:side(a),to:side(b),comparison}
+}
+// 3 · Un periodo elegido por Juan, leído con las mismas cuentas de arriba. `position` es el lugar en `conditions` de todo el historial.
+// `inside`: lo registrado en el periodo; `null` es un hueco, no un retroceso. `returns`: comprobaciones y respuestas al volver, medidas
+// desde su referencia aunque sea anterior al periodo. `pause`: los días seguidos sin registro más largos entre dos registros, si se volvió dentro del periodo.
+export function periodProgress(facts,{from,to}){
+ const read=(a,b)=>exerciseProgress({...facts,observations:facts.observations.filter(o=>o.date>=a&&o.date<=b)}).conditions,id=x=>JSON.stringify(Object.entries(x.axes).sort())
+ const all=read('','9999-12-31').map(id),until=read('',to),inside=new Map(read(from,to).map(x=>[id(x),x])),dates=new Map(facts.observations.map(o=>[o.ref.sessionId+'|'+o.ref.index,o.date]))
+ const when=x=>x.exposure.refs.map(r=>dates.get(r.sessionId+'|'+r.index)).sort()
+ // `retention` resume: con una vuelta ordenada calla las demás. Aquí se leen todas, cada una con su orden.
+ const tried=attemptsOf({...facts,observations:facts.observations.filter(o=>o.date<=to)}),kind=buckets(tried,facts.related),key=r=>r.sessionId+'|'+r.index+'|'+r.order
+ const conditions=until.map(x=>{const own=when(x),mine=new Set(x.exposure.refs.map(key)),xs=tried.filter(y=>mine.has(key(y.ref))),earlier=own.filter(d=>d<from).at(-1)??null
+  return {position:all.indexOf(id(x)),inside:inside.get(id(x))??null,earlier,last:own.at(-1),since:elapsed(own.at(-1),to),refs:x.exposure.refs,
+   returns:[...['check','unordered'].flatMap(k=>visits(xs,kind,k).map(y=>({...visit(xs,y),returned:null,ordered:k==='check'}))),...x.retention.answers.map(y=>({...y,ordered:true}))].filter(y=>y.date>=from).sort((a,b)=>a.date.localeCompare(b.date))}
+ })
+ const practised=[...new Set(facts.observations.filter(o=>o.date<=to).map(o=>o.date))].sort()
+ const pause=practised.slice(1).map((back,i)=>({left:practised[i],back,days:elapsed(practised[i],back)-1})).filter(x=>x.back>=from&&x.days>0).reduce((a,b)=>a&&a.days>b.days?a:b,null)
+ if(pause)pause.conditions=read(pause.back,pause.back).map(x=>{
+  const before=until.find(y=>id(y)===id(x)),day=when(before).filter(d=>d<pause.back).at(-1)
+  return {position:all.indexOf(id(x)),after:x,before:day?{date:day,condition:read(day,day).find(y=>id(y)===id(x))}:null}
+ })
+ return {from,to,days:practised.filter(d=>d>=from).length,last:practised.at(-1)??null,conditions,pause}
 }

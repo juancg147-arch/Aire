@@ -3,7 +3,7 @@ import {revisitOptions} from './weekly-revisit.mjs'
 import {resultTimes} from './clock.mjs'
 import {today} from './model.js'
 import {weekDays} from './agenda.mjs'
-import {weekOptions,weekExercise,proposeWeek,selectedWeek,names} from './week.mjs'
+import {weekOptions,weekExercise,proposeWeek,selectedWeek,goalLeft,names} from './week.mjs'
 import {reviewWeek} from './week-review.mjs'
 import {weeklyBalance,balancePatch} from './week-balance.mjs'
 import {recipe} from './week-technical.mjs'
@@ -37,7 +37,7 @@ function calculate(d,w,opts,previousChoices){
   if(!g.target&&!review.targets?.[c]&&!review.actual[c]&&!personal.length&&!g.actual&&!g.planned)continue
   const b=weekExercise(w,opts.choices,c)
   const row={c,previous:review.targets?.[c]??null,seconds:review.actual[c],missing:insufficient.has(c),target:g.target,
-   actual:g.actual,planned:g.planned,added:g.added,left:Math.max(0,g.target-g.actual/60-g.planned-g.added),
+   actual:g.actual,planned:g.planned,added:g.added,left:goalLeft(g),
    exercise:b?exerciseName(b):'',priority:g.priority,options:[],notes:[],chosen:previousChoices.find(x=>x.c===c)}
   rows.push(row)
   if(row.chosen||!future)continue

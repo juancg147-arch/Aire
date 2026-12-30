@@ -113,6 +113,7 @@ function ReviewPanel({review:r,w,choices,onCarry,onTempo,onResetTempo,edit}){
    <div className="w73change"><strong>{t.from} bpm</strong>{t.to!==t.from&&<><ChevronRight size={17}/><strong>{t.to} bpm</strong></>}</div>
    <p className="note">{t.reason}</p><QualityEvidence quality={t.quality}/>
    <p className="note">{t.days.map(short).join(' · ')}</p>
+   {t.or&&<p className="note">Elige una: esto o «{t.or}».</p>}
    {t.to!==t.from&&<button className="soft" onClick={()=>onTempo(t)}>Probar {t.to} bpm esta semana</button>}</div>
  })}</details>}
  {r.closed&&!r.tempi.some(Boolean)&&!w.tempi?.some(x=>x!=null)&&<p className="note">Sin registros de tempo comparables para los ejercicios seleccionados.</p>}
@@ -134,10 +135,10 @@ function Why({rows,choices}){
  <p className="note">Aire compara la proporción que falta para cada objetivo y da más peso a tus prioridades. Los registros de los últimos 28 días y tus favoritos ayudan a elegir ejercicios. La fatiga solo genera avisos.</p>
  {rows.filter(g=>g.target>0).map(g=>{
   const e=choices[g.c].find(x=>x.id===g.reason?.id)
-  const pending=Math.max(0,g.target-g.planned-g.actual/60)
+  const pending=Math.max(0,g.target-g.planned-g.actual/60-g.agreed)
   return <div key={g.c} className="w72choice">
    <b>{names[g.c]}{g.priority?' · Prioridad':''}</b>
-   <p className="note">{pending>0?n(pending)+' min por cubrir · '+g.added+' min seleccionados':'Objetivo cubierto por lo registrado o previsto.'}
+   <p className="note">{pending>0?n(pending)+' min por cubrir · '+g.added+' min seleccionados':g.agreed>0&&g.target>g.planned+g.actual/60?'Nada más que añadir: el resto lo acortaste a propósito.':'Objetivo cubierto por lo registrado o previsto.'}
    {g.prior.gap>0&&pending>0&&' Recibe algo más de peso por el registro anterior de '+n(g.prior.seconds/60)+' de '+g.prior.priorTarget+' min.'}</p>
    {pending>0&&(e?<><span>{name(e.b)}</span><p className="note">{facts(g.reason)}</p></>:<p className="note">El ejercicio guardado ya no está disponible.</p>)}
   </div>
@@ -155,6 +156,7 @@ function Balance({rows,review=false}){
  {rows.filter(x=>x.target>0||x.actual>0||x.planned>0).map(g=><div key={g.c} className="w71stat">
   <div><b>{names[g.c]}{g.priority&&<Flag size={14} className="w72mark" aria-label="Prioridad" fill="currentColor"/>}</b><span>{n(g.actual/60)} + {g.planned}{review&&' + '+g.added} / {g.target||'—'} min</span></div>
   <Meter row={g}/>
+  {g.agreed>0&&g.target>g.planned+g.actual/60&&<p className="note">{n(g.agreed)} min acortados a propósito. No se vuelven a pedir.</p>}
   {g.left>0&&<p className="note">{n(g.left)} min sin repartir{g.missing?' · elige un ejercicio':g.minimum>1?' · serie de '+g.minimum+' min como mínimo':''}</p>}
  </div>)}</div>
 }
@@ -167,7 +169,7 @@ export function WeekProgress({d,day,open,next}){
  const start=weekDays(day)[0],w=d.weeklyPlans?.find(w=>w.start===start)
  if(!w)return null
  const v=weekEvidence(d,day)
- const rows=w.targets.map((target,c)=>({target,c,priority:target>0&&!!w.priorities?.[c],actual:v.done[c],planned:v.planned[c],added:0}))
+ const rows=w.targets.map((target,c)=>({target,c,priority:target>0&&!!w.priorities?.[c],actual:v.done[c],planned:v.planned[c],agreed:v.agreed[c],added:0}))
  return <details className="w71history"><summary>Objetivos de la semana <span className="w75progress">{n(v.done.reduce((a,b)=>a+b,0)/60)} / {w.targets.reduce((a,b)=>a+b,0)} min registrados</span></summary>
  <Recorded days={v.days}/><Balance rows={rows}/><CompareWeeks context={recentPractice(d,start,today())} w={w}/><p className="note">Tiempo de ejercicio registrado, incluidas las pausas internas. Las pausas entre tandas quedan fuera del objetivo técnico.</p>
  {open&&<button className="wide soft" onClick={()=>open(start)}>Revisar semana</button>}
@@ -398,7 +400,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  const issues=[w.budgets.some(v=>!inRange(v,0,1440))||w.targets.some(v=>!inRange(v,0,10080)),
   w.tempi?.some(v=>v!=null&&!inRange(v,1,1000))||w.settings?.some((v,c)=>v&&(!validTechnical(v,w.exercises[c])||!!v.noteRoute!==isLong(choices[c].find(e=>e.id===w.exercises[c])?.b||{}))),
   !inRange(w.block,5,120)||!inRange(w.pause,0,60)]
- const proposalCount=(review.technical||[]).filter(t=>t?.fields).length+(review.tempi||[]).filter(t=>t&&t.to!==t.from).length
+ const proposalCount=(review.technical||[]).filter(t=>t?.fields).length+(review.tempi||[]).filter(t=>t&&t.to!==t.from&&!t.or).length
  const notice=trial&&!reviewing&&<div className="w71notice" role="status"><span>{trial.label?trial.label:trial.group?'Revisión semanal · '+trial.group+(trial.group===1?' cambio':' cambios')+' en el borrador':names[trial.c]+' · Cambio en el borrador'}</span><button className="flat" onClick={()=>{origin.current=trial.prior||null;W(trial.original);if(trial.group||trial.label)D(trial.dirty);TRY(null);E('');FIT(null);BAL(null)}}>Deshacer</button></div>
  const allowSeries=!reviewing&&!dirty&&valid&&w.start>=weekDays(today())[0]&&w.targets.some(Boolean)&&d.weeklyPlans?.some(x=>x.start===w.start)
  const allowTransfer=!reviewing&&!dirty&&valid&&w.start>=weekDays(today())[0]&&d.weeklyPlans?.some(x=>x.start===w.start)&&hasTransfer(transferBalance(w,evidence))

@@ -9,7 +9,7 @@ export function weekOverview(w,evidence,now=today(),minute){
  const valid=w.budgets.every(v=>minutes(v))&&w.times.every(validTime)&&w.targets.every(v=>minutes(v,10080))
  if(!valid)return null
  const room=evidence.days.map((day,i)=>capacity(day,w,i,now,minute))
- const pending=w.targets.reduce((n,t,c)=>n+Math.max(0,t-evidence.planned[c]-evidence.done[c]/60),0)
+ const pending=w.targets.reduce((n,t,c)=>n+Math.max(0,t-evidence.planned[c]-evidence.done[c]/60-evidence.agreed[c]),0)
  const total=xs=>xs.reduce((a,b)=>a+b,0)
  return {room,free:total(room),target:total(w.targets),pending}
 }

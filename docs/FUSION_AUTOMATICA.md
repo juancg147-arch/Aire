@@ -3,7 +3,7 @@
 **Estado: no hay piloto activo y nada puede fusionar.** Esta entrega solo decide, sobre datos que se le den, si un PR cumpliría los criterios. No lee GitHub, no escribe y no tiene ningún flujo de Actions.
 
 ## Criterios
-Están en `scripts/fusion/elegible.mjs` y sus casos en `scripts/check-aire-063.mjs`. Ante un dato que falte, manual.
+Están en `scripts/fusion/elegible.mjs` y sus casos en `scripts/check-aire-063-fusion.mjs`. Ante un dato que falte, manual.
 
 - Piloto activado expresamente, con inicio y fin UTC de siete días como máximo y sin parada.
 - Solo cambios en cuatro documentos descriptivos (`PATHS`). Las pruebas, también las nuevas, ejecutan código y van a mano. Nada de roadmap, pedagogía, coordinación, permisos, flujos, dependencias ni aplicación; ningún borrado, renombrado o binario.
