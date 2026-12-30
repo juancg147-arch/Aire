@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {reviewFixture} from './b729-fixture.mjs'
+import {routineFixture as reviewFixture} from './b729-fixture.mjs'
 import {routineContext,proposeRoutine,reviewRoutine,saveRoutineDraft} from '../app/routine-draft.mjs'
 import {currentDiary,restoreDiary} from '../app/persistence.mjs'
 import {routineSources} from '../app/routines.mjs'

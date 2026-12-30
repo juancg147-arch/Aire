@@ -102,7 +102,7 @@ assert.equal(fatigueValue('0'),0);assert.equal(fatigueValue(10),10)
  const day='2026-12-26',r=recovery(day),entry=r.sessions.find(s=>s.date===day&&s.items.some(b=>b.c===6))
  entry.results[entry.items.findIndex(b=>b.c===6)].after=7
  const adapt=adaptWeek(r,{now:day,minute:0})
- assert(adapt.rows.find(x=>x.c===6)?.exerciseAlert)
+ assert(!adapt.rows.some(x=>x.c===6));for(const m of adapt.missed.filter(m=>m.p.items.some(b=>b.c===6)))assert(m.alert&&!m.days.length&&!m.items.some(x=>m.p.items[x.index].c===6))
  assert(!adapt.plan?.slots.some(s=>s.chunks[6]))
  console.log('OK Recuperación y redistribución sin añadir minutos a la técnica con aviso.')
 }

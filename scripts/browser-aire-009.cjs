@@ -27,9 +27,9 @@ async function journey(browser,[name,device]){
   await tab('Evolución');for(const x of ['Tiempo por día','Distribución'])await p.locator('.fold53>details').filter({has:p.getByRole('heading',{name:x})}).locator(':scope>summary').click();await p.locator('.evoTrackB4:visible').first().waitFor();assert.equal(new Set(await p.locator('.evoTrackB4:visible').evaluateAll(a=>a.map(e=>Math.round(e.getBoundingClientRect().width)))).size,1,'barras de distinto ancho')
   // Adaptar, deshacer y volver a aplicar.
   await tab('Inicio');await button(/^Completar la semana/).click();await p.getByText('Adaptar lo que queda de semana').waitFor();await look('Adaptar')
-  await button(/^Añadir 9 min/).click();await button('Deshacer').click();await button(/^Completar la semana/).waitFor()
+  await button(/^Añadir 5 min/).click();await button('Deshacer').click();await button(/^Completar la semana/).waitFor()
   assert.deepEqual((await copy()).log.agenda.map(x=>x.id),first.log.agenda.map(x=>x.id),'deshacer retira solo lo añadido')
-  await tab('Inicio');await button(/^Completar la semana/).click();await button(/^Añadir 9 min/).click();await p.getByLabel(/^sábado, 26 de diciembre, estudio planificado/).first().waitFor()
+  await tab('Inicio');await button(/^Completar la semana/).click();await button(/^Añadir 5 min/).click();await p.getByLabel(/^sábado, 26 de diciembre, estudio planificado/).first().waitFor()
   // Estudiar la sesión prevista y registrar el ejercicio con comprobación pendiente.
   await button(/^Empezar ahora/).click();await p.locator('.player').getByText('Canto · Sin instrumento').waitFor();await button(/^Siguiente/).click();await p.getByText('También trabaja · Clarke · dedos').first().waitFor();await look('Estudio')
   await button('Registrar resultado').click();await button(/^4 de 5/).click();await button('Se conserva').click();await look('Resultado')

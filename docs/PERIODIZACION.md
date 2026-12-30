@@ -31,7 +31,7 @@ Desarrolla las decisiones P2.1 a P2.8, P3.1 a P3.8 y P4.1 a P4.10 ([decisiones](
 Quedan fuera `trainer.mjs`, `progress.mjs` y la evaluación individual ([#100](https://github.com/juancg147-arch/Aire/issues/100)): esta especificación solo consume lo que devuelvan.
 
 ## 2. Comportamiento actual que conviene decidir
-Reproducido con datos ficticios. `check-aire-050` lo fija para que nadie lo cambie sin decidirlo.
+Reproducido con datos ficticios. `check-aire-050` lo fija para que nadie lo cambie sin decidirlo. **Las filas «no realizada» y «cancelada» describen lo anterior a AIRE-067:** ahora sus minutos no se piden, y tras una no realizada Aire ofrece dejarla, pasarla a otro día o elegir un ejercicio.
 
 | Caso | Aire hace hoy | Choca con |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Reproducido con datos ficticios. `check-aire-050` lo fija para que nadie lo camb
 | Fatiga inicial de 4 o más, o ensayo cerca (hasta AIRE-057) | Sugería reducir al 65 %, quitar Registro y cambiar las notas largas por otro recorrido | P2.6, P3.5 |
 | Fatiga inicial de 7 o más (hasta AIRE-057) | Sugería 15 minutos de recuperación | P2.6 |
 
-**De dónde sale la deuda.** `observations`, en `week-adapt.mjs`, suma lo previsto en sesiones no realizadas y la diferencia entre `prescription` y lo medido. Resta la práctica posterior y lo que ya está en la agenda, y propone el resto en los días libres. Desde AIRE-058 parte de `adaptation` cuando existe, así que un acuerdo ya no cuenta como falta.
+**De dónde sale la propuesta.** `observations`, en `week-adapt.mjs`, suma la diferencia entre lo acordado y lo medido en sesiones hechas a medias. Resta la práctica posterior y lo que ya está en la agenda, y propone el resto en los días libres. Lo acortado a propósito (AIRE-058), lo omitido y lo cancelado (AIRE-067) no cuentan. En el reparto, `weekEvidence` los descuenta con `agreed`.
 
 ## 3. Distribución semanal
 **Principal y secundarias.** Cada minuto pertenece a la técnica principal. «También trabaja» son ocasiones, sin minutos y sin dar nada por cumplido. `periodFacts` ya lo hace así; la planificación usará lo mismo para lo previsto.
@@ -178,9 +178,9 @@ Nada de esto cambia sin aprobación. Orden propuesto, un paso por PR y cada uno 
 | --- | --- | --- |
 | **0. Ver** | Comparar la lectura actual y la nueva, con datos ficticios | Ninguno |
 | **1. Acuerdos** | Lo acortado a propósito deja de contar como «Menos tiempo» | Bajo: solo desaparece esa propuesta |
-| **2. Omitidas** | «Completar la semana» pasa a «Sesión no realizada»: dejarla, pasarla a otro día o elegir un ejercicio. Sin minutos sumados | Medio: cambia Inicio y Planificación |
+| **2. Omitidas** · hecho en AIRE-067 | «Completar la semana» pasa a «Sesión no realizada»: dejarla, pasarla a otro día o elegir un ejercicio. Sin minutos sumados. Inicio lo ofrece solo el día en que se marca; después, en «Adaptar lo que queda de semana» | Medio: cambia Inicio y Planificación |
 | **3. Textos** | Retirar «min pendientes», «minutos por recuperar» y similares | Bajo |
-| **4. Reparto** | Lo acortado a propósito, hecho en AIRE-063. Queda por decidir que la semana tampoco vuelva a llenarse tras cancelar u omitir, salvo que Juan lo pida | Medio: revisar `week-balance`, `load-trend` y `weekly-summary` |
+| **4. Reparto** · hecho en AIRE-063 y AIRE-067 | La semana no vuelve a llenarse hasta el objetivo con lo acortado a propósito, omitido o cancelado, salvo que Juan suba el objetivo o añada minutos | Medio. `load-trend` sigue comparando con el objetivo completo |
 
 Se conservan el aplazamiento por fatiga, los objetivos guardados y poder añadir minutos a mano.
 
@@ -212,7 +212,7 @@ Se conservan el aplazamiento por fatiga, los objetivos guardados y poder añadir
 | Descanso 5 → 12 min | 420 s de más, a la vista; lo empezado no se toca | Probado |
 | Secundaria sin evidencia | Terminar con un 5 no acredita nada; sin minutos | Probado |
 | Sustitución funcional | «Sin equivalencia acreditada»; pérdidas a la vista; tempo no heredado | Probado |
-| Sesión omitida | Cero minutos añadidos; tres opciones | Probado |
+| Sesión omitida | Cero minutos añadidos; tres opciones | Probado; en la aplicación, AIRE-067 |
 | Recorte acordado, hecho entero | 60 / 40 / 40, sin propuesta posterior | Probado; en la aplicación, 6B |
 | **T30-07** · propuesta de quitar un ejercicio | Texto y vista previa; no se aplica por v2 | Por escribir |
 | T30-07 · la sesión cambió tras proponer | Caducada; no se aplica ni se repite | Por escribir |

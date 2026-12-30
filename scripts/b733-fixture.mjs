@@ -1,4 +1,4 @@
-import {reviewFixture as previous} from './b729-fixture.mjs'
+import {routineFixture as previous} from './b729-fixture.mjs'
 import {routineContext,proposeRoutine,saveRoutineDraft} from '../app/routine-draft.mjs'
 import {addDays,addScheduledPlan} from '../app/agenda.mjs'
 import {today} from '../app/model.js'

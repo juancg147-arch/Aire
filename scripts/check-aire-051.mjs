@@ -157,7 +157,7 @@ console.log('OK 7 Sustitución: relación, pérdidas y motivo; nunca equivalenci
  assert(currentDiary(d),'el recorrido actual de Estudio admite el ajuste');const before=JSON.stringify(d)
  const t=threeViews(s);assert.deepEqual([t.original.total,t.agreed.total,t.done.total,t.adapted],[60,40,40,true])
  const w=withoutDebt(d,adaptWeek(d,{now,minute:420}));assert.equal(w.added,0);assert.equal(w.missed.length,1);assert.equal(w.agreed.length,1)
- assert(w.today.added>0,'el cálculo actual sí añade minutos: se muestra para compararlo, no se cambia')
+ assert.equal(w.today.added,0,'la aplicación ya coincide con la simulación (AIRE-067)')
  assert.equal(JSON.stringify(d),before);assert(p.items.length===6)
 }
 console.log('OK 8 Sesión omitida y recorte acordado: original, vigente y realizado, sin minutos pendientes.')

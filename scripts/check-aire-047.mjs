@@ -14,7 +14,8 @@ console.log('OK Rutina, adaptación, reparto y traspaso hablan del objetivo, no 
 // Con el cálculo real: objetivo exacto, a 30 segundos y sin objetivo, a partir de lo registrado en la semana.
 const now='2026-12-26',start=weekDays(now)[0]
 const at=(c,left)=>{ // Deja la técnica c a «left» segundos de su objetivo.
- const d=reviewFixture(now),w=d.weeklyPlans.find(w=>w.start===start),row=()=>routineContext(d,now,now).rows[c]
+ const d=reviewFixture(now);d.agenda=d.agenda.filter(o=>o.state!=='missed') // Lo no realizado se descuenta aparte (AIRE-067).
+ const w=d.weeklyPlans.find(w=>w.start===start),row=()=>routineContext(d,now,now).rows[c]
  const s=d.sessions.find(s=>s.done&&s.date>=start&&s.date<=now&&s.items.some((b,i)=>b.c===c&&s.results[i].done)),r=s.results[s.items.findIndex((b,i)=>b.c===c&&s.results[i].done)]
  const base=row(),goal=Math.ceil(base.done/60)+base.planned+2,extra=goal*60-left-base.planned*60-base.done
  for(const k of ['play','rest','timedPlay','timedRest','timedOther','min'])delete r[k]

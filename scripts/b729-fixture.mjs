@@ -12,3 +12,9 @@ export function reviewFixture(now=today(),fatigue=false){
  if(fatigue)d.sessions.find(s=>s.date===now&&s.partial).after=8
  return d
 }
+// Los 5 min de la articulación no realizada ya no vuelven solos (AIRE-067). Los ejemplos de rutinas los piden en el objetivo.
+export function routineFixture(now=today(),fatigue=false){
+ const d=reviewFixture(now,fatigue)
+ d.weeklyPlans.find(w=>w.start===weekDays(now)[0]).targets[6]+=5
+ return d
+}

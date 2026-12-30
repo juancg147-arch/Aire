@@ -6,7 +6,7 @@ import {currentDiary,restoreDiary} from '../app/persistence.mjs'
 const now='2026-12-26',next=addDays(now,1),opts={now,minute:420},approve={...opts,approved:true}
 const d=reviewFixture(now),snapshot=structuredClone(d)
 const view=x=>adaptWeek(x,opts),v=view(d),row=(v,c)=>v.rows.find(x=>x.c===c)
-assert.equal(row(v,4).limit,3);assert.equal(row(v,6).limit,0)
+assert.equal(row(v,4).limit,3);assert(!row(v,6));assert.equal(v.missed.length,1) // Lo no realizado se ofrece aparte (AIRE-067).
 assert.equal(v.plan.slots[6].work,3);assert.equal(v.plan.slots[6].chunks[4],3)
 assert.equal(v.plan.slots[5].plan,null);assert.deepEqual(d,snapshot)
 assert.throws(()=>applyAdaptation(d,v,[next],opts))
@@ -16,7 +16,7 @@ assert.deepEqual(d,snapshot)
 console.log('OK Sesión parcial, minutos previstos y práctica posterior, selección y confirmación obligatoria.')
 const alt=structuredClone(d),earlier=alt.sessions.find(s=>s.date===now&&!s.partial)
 earlier.results[0]={done:true,elapsed:120}
-assert.equal(row(view(alt),6).limit,7)
+assert.equal(row(view(alt),6).limit,3)
 earlier.results[0]={done:true}
 assert.equal(row(view(alt),6).limit,0);assert(row(view(alt),6).unknown)
 const overdue=structuredClone(d)

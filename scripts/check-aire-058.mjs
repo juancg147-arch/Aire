@@ -35,5 +35,5 @@ console.log('OK 1 Una sesión acortada a propósito y hecha entera no genera nin
 assert.deepEqual(week({done:[10,20]}),[[[4,10]],['Menos tiempo'],add])
 assert.deepEqual(week({agreed:[15,15],done:[15,5]}),[[[6,10]],['Menos tiempo'],add],'por debajo de lo acordado: solo esa diferencia')
 assert.deepEqual(week({agreed:[30,20],done:[20,20]}),none,'acordar más que el plan nunca pide más que antes')
-assert.deepEqual(week({state:'missed'}),[[[4,20],[6,20]],['No realizada'],add])
-console.log('OK 2 Omitidas y hechas por debajo de lo acordado: sin cambios.')
+assert.deepEqual(week({state:'missed'}),[[],['No realizada'],null],'lo omitido se ofrece aparte, sin minutos (AIRE-067)')
+console.log('OK 2 Hechas por debajo de lo acordado: sin cambios. Omitidas: sin minutos por recuperar.')
