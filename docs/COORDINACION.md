@@ -23,7 +23,7 @@ Vale al volver la cuota, tras un corte o en una sesión nueva que hereda el trab
 
 1. **Releer el estado**, no recordarlo: `git fetch`, #17, el issue de la tarea con su último relevo y sus PR (¿integrado o cerrado?, punta actual, conflictos, pruebas, hallazgos, dictámenes).
 2. **Rematar lo que quedó a medias sin repetirlo.** Antes de comentar, subir, pedir revisión o integrar, mirar si ya se hizo. Una conformidad vale solo para su SHA.
-3. **Revisar lo posterior a la última integración:** si las pruebas de `main` o el despliegue de Aire Pruebas fallaron o no terminaron, no integrar nada; avisar en #17 con la ejecución. Los trabajos fallidos se relanzan una sola vez.
+3. **Revisar lo posterior a la última integración.** Si las pruebas de `main` o un despliegue de Aire Pruebas fallaron o siguen en curso, no integrar nada; si fallaron, avisar en #17 con la ejecución. Un despliegue omitido porque está desactivado o porque no correspondía no es un fallo ni bloquea. Solo las comprobaciones se pueden relanzar, una vez; lanzar o relanzar un despliegue exige la autorización vigente de Juan.
 4. **Trabajo sin subir:** si la copia de la sesión aún existe, comprobar `git status`, unir con la punta remota sin reescribirla y subirlo. Si no existe, se da por perdido.
 5. **Tarea ajena:** no tocarla salvo que la regla de las 24 horas permita relevarla (ver «Antes de agotar la cuota»). El integrador no cambia sin relevo explícito.
 6. **Reponer los avisos** que la sesión usara (seguimiento del PR, comprobación programada), desactivar los que ya no sirvan y seguir según «Al empezar».
