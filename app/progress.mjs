@@ -106,20 +106,22 @@ function buckets(attempts,related){
   return [x,before?'immediate':related.find(y=>y.date===x.date).refs.some(ref=>!at(x,ref))?'unordered':'check']
  }))
 }
+// Lo que sirve de referencia. Un recuento contradictorio no se puede comparar: ni sirve de referencia ni comprueba, aunque se anotara «Conseguido».
+export const firm=x=>!x.conflict&&(achieved(x)||x.purpose==='consolidate'&&clean(x))
+// Cada vuelta se mide desde la referencia más reciente de un día anterior, y dice cuándo se había practicado por última vez.
+const since=(xs,date)=>{const old=xs.filter(x=>x.date<date),from=old.filter(firm).at(-1);return {reference:{...from.ref},days:elapsed(from.date,date),lastPractice:old.at(-1).date}}
+const visits=(xs,kind,k)=>{const first=xs.find(firm);return first?xs.filter(x=>x.date>first.date&&kind.get(x)===k&&!x.conflict&&result(x)):[]}
+const visit=(xs,x)=>({date:x.date,ok:x.counts?x.ok:null,attempts:x.counts?x.attempts:null,outcome:x.outcome,ref:{...x.ref},...since(xs,x.date)})
 // `answered`: respuestas «al volver» de registros con esta única condición.
 function retention(xs,kind,answered){
- // Un recuento contradictorio no se puede comparar: ni sirve de referencia ni comprueba, aunque se anotara «Conseguido».
- const firm=x=>!x.conflict&&(achieved(x)||x.purpose==='consolidate'&&clean(x)),first=xs.find(firm)
+ const first=xs.find(firm)
  if(!first)return {state:'sin-referencia',reference:null,answers:[],checks:[],refs:[]}
- // Cada vuelta se mide desde la referencia más reciente de un día anterior, y dice cuándo se había practicado por última vez.
- const since=date=>{const old=xs.filter(x=>x.date<date),from=old.filter(firm).at(-1);return {reference:{...from.ref},days:elapsed(from.date,date),lastPractice:old.at(-1).date}}
- const later=xs.filter(x=>x.date>first.date),checked=k=>later.filter(x=>kind.get(x)===k&&!x.conflict&&result(x))
- const line=x=>({date:x.date,ok:x.counts?x.ok:null,attempts:x.counts?x.attempts:null,outcome:x.outcome,ref:{...x.ref},...since(x.date)})
- const answers=answered.filter(o=>o.date>first.date&&['held','hard'].includes(o.returned)).map(o=>({returned:o.returned,date:o.date,ref:{...o.ref},...since(o.date)}))
- const checks=checked('check'),near=checked('unordered')
+ const later=xs.filter(x=>x.date>first.date)
+ const answers=answered.filter(o=>o.date>first.date&&['held','hard'].includes(o.returned)).map(o=>({returned:o.returned,date:o.date,ref:{...o.ref},...since(xs,o.date)}))
+ const checks=visits(xs,kind,'check'),near=visits(xs,kind,'unordered')
  const state=checks.length||answers.length?'comprobado':near.length?'observado':later.length&&later.every(x=>x.purpose==='explore')?'solo-explorado':'no-reevaluado'
  const shown=state==='comprobado'?checks:near
- return {state,reference:{ref:{...first.ref},date:first.date},answers,checks:shown.map(line),refs:[...refs(shown),...answers.map(x=>({...x.ref,order:null}))]}
+ return {state,reference:{ref:{...first.ref},date:first.date},answers,checks:shown.map(x=>visit(xs,x)),refs:[...refs(shown),...answers.map(x=>({...x.ref,order:null}))]}
 }
 // Un día por línea y por intención, para ver la regularidad sin promediar porcentajes.
 function occasions(xs,kind){
@@ -199,4 +201,25 @@ function transfer(family,attempts,{from,to,facts=null,linked=false}){
  const comparison=compareConditions(family,a,b,{linked}),side=x=>({ref:{...x.ref},date:x.date,axes:{...x.axes},purpose:x.purpose,ok:x.counts?x.ok:null,attempts:x.counts?x.attempts:null,outcome:x.outcome})
  const state=comparison.level==='insuficiente'?'no-evaluable':comparison.level!=='orientativa'?'misma-tarea':!achieved(a)||b.date<a.date?'sin-referencia':'observada'
  return {state,from:side(a),to:side(b),comparison}
+}
+// 3 · Un periodo elegido por Juan, leído con las mismas cuentas de arriba. `position` es el lugar en `conditions` de todo el historial.
+// `inside`: lo registrado en el periodo; `null` es un hueco, no un retroceso. `returns`: comprobaciones y respuestas al volver, medidas
+// desde su referencia aunque sea anterior al periodo. `pause`: los días seguidos sin registro más largos entre dos registros, si se volvió dentro del periodo.
+export function periodProgress(facts,{from,to}){
+ const read=(a,b)=>exerciseProgress({...facts,observations:facts.observations.filter(o=>o.date>=a&&o.date<=b)}).conditions,id=x=>JSON.stringify(Object.entries(x.axes).sort())
+ const all=read('','9999-12-31').map(id),until=read('',to),inside=new Map(read(from,to).map(x=>[id(x),x])),dates=new Map(facts.observations.map(o=>[o.ref.sessionId+'|'+o.ref.index,o.date]))
+ const when=x=>x.exposure.refs.map(r=>dates.get(r.sessionId+'|'+r.index)).sort()
+ // `retention` resume: con una vuelta ordenada calla las demás. Aquí se leen todas, cada una con su orden.
+ const tried=attemptsOf({...facts,observations:facts.observations.filter(o=>o.date<=to)}),kind=buckets(tried,facts.related),key=r=>r.sessionId+'|'+r.index+'|'+r.order
+ const conditions=until.map(x=>{const own=when(x),mine=new Set(x.exposure.refs.map(key)),xs=tried.filter(y=>mine.has(key(y.ref))),earlier=own.filter(d=>d<from).at(-1)??null
+  return {position:all.indexOf(id(x)),inside:inside.get(id(x))??null,earlier,last:own.at(-1),since:elapsed(own.at(-1),to),refs:x.exposure.refs,
+   returns:[...['check','unordered'].flatMap(k=>visits(xs,kind,k).map(y=>({...visit(xs,y),returned:null,ordered:k==='check'}))),...x.retention.answers.map(y=>({...y,ordered:true}))].filter(y=>y.date>=from).sort((a,b)=>a.date.localeCompare(b.date))}
+ })
+ const practised=[...new Set(facts.observations.filter(o=>o.date<=to).map(o=>o.date))].sort()
+ const pause=practised.slice(1).map((back,i)=>({left:practised[i],back,days:elapsed(practised[i],back)-1})).filter(x=>x.back>=from&&x.days>0).reduce((a,b)=>a&&a.days>b.days?a:b,null)
+ if(pause)pause.conditions=read(pause.back,pause.back).map(x=>{
+  const before=until.find(y=>id(y)===id(x)),day=when(before).filter(d=>d<pause.back).at(-1)
+  return {position:all.indexOf(id(x)),after:x,before:day?{date:day,condition:read(day,day).find(y=>id(y)===id(x))}:null}
+ })
+ return {from,to,days:practised.filter(d=>d>=from).length,last:practised.at(-1)??null,conditions,pause}
 }

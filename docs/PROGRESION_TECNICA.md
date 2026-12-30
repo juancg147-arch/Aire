@@ -322,6 +322,43 @@ AIRE-059. `registerProgress(facts, records)` lee las cinco facetas de `registerK
 
 El registro previsto, escrito como texto («Do4–Sol5»), no se interpreta ni cuenta como nota alcanzada.
 
+### 3 · A lo largo del tiempo
+AIRE-060. `periodProgress(facts, {from, to})` lee un periodo elegido por Juan con las mismas cuentas de 1A. Las 4 y 12 semanas son atajos para mirar, no plazos. El periodo no se guarda.
+
+| Pregunta | Respuesta |
+|---|---|
+| Qué se comprobó | Las vueltas otro día dentro del periodo, medidas desde su último resultado favorable, aunque sea anterior. Si ese día hubo otro trabajo relacionado y no consta el orden, no cuenta como comprobación: va aparte o, si la condición tiene además una vuelta válida, señalada en la misma línea. |
+| Qué se mantuvo | «Se mantuvo» solo si Juan anotó «Conseguido» o «Se conserva». Con recuentos se dan los recuentos. |
+| Qué no se volvió a tocar | Condiciones anteriores sin registro en el periodo, con su última fecha. Es un hueco, no una pérdida. |
+| Qué pasó tras una pausa | Los días seguidos sin registro más largos con la vuelta dentro del periodo; antes y después, solo en la misma condición. |
+
+- Un registro es una sola vuelta: si trae recuento y respuesta «al volver», se leen juntos.
+- No hay un umbral de días para llamar pausa a un hueco, ni se dice por qué ocurrió: puede haber estudio sin anotar.
+- Un periodo pasado se lee sin lo que vino después.
+
+### 4 · Biblioteca como contexto
+AIRE-061. En «Dificultades y estrategias», si la misma dificultad consta en dos días o más, un desplegable enseña lo que documenta Biblioteca de ese material: `materialContext(libraryProfiles(d), id)` (`app/material-context.mjs`).
+
+- Muestra qué trabaja y qué exige según la hipótesis de Aire, los materiales vinculados con su razón y su aviso, lo que falta por cotejar y si la página está confirmada en la copia de Juan.
+- No interpreta el texto de la dificultad, no la explica con el material y no propone sustituirlo. Un vínculo no es una equivalencia.
+- «Repetida» es la misma, escrita igual, en días distintos y dentro del periodo elegido. No es un umbral pedagógico ni activa nada.
+- Una variante propia dice de dónde viene y no hereda lo documentado. Sin perfil, se dice que Biblioteca aún no lo describe.
+- El entrenador (`trainer.mjs`) sigue sin leer los perfiles.
+
+### 5 · Estado de cada ejercicio en la semana
+AIRE-062. `weekStates(d, {start, end}, now)` (`app/week-states.mjs`) da el estado de cada condición trabajada en una semana. Se lee a fecha del final de esa semana: una semana pasada no sabe lo que vino después. En la revisión semanal, plegado: `app/WeekStates.tsx`.
+
+| Estado | Cuándo, en este orden |
+|---|---|
+| Comprobado hace *n* días | Consta una vuelta otro día. El resultado se muestra: «Sigue costando» también es una comprobación. |
+| Por comprobar | Al consolidar quedó un resultado que sirve de referencia, y no consta una vuelta otro día. Un recuento contradictorio no sirve. |
+| En exploración, en aprendizaje, en consolidación | La última intención anotada. Corregir forma parte del aprendizaje; un logro explorando sigue siendo exploración. |
+| Comprobación sin resultado anterior | Se anotó «comprobar» sin nada previo con lo que medirlo. |
+| Sin intención indicada | No consta para qué se hizo. |
+
+- Es por condición, sin una fase única del ejercicio.
+- Solo aparecen ejercicios con registro esa semana. Lo que no se tocó no se convierte en deuda, y nada entra en el reparto ni en las propuestas.
+
 ## 12. Aceptación de la primera entrega
 Cada caso de `aire-037-fixture.mjs` lleva su resultado actual (`legacy`) y el exigido (`expected`). Los 32 se han validado con un prototipo desechable, que no está en el repositorio. Otros dos casos de notas largas fijan solo el cálculo actual (+1 s y +2 s).
 

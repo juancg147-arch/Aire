@@ -1,6 +1,6 @@
 // Palabras de la lectura individual (docs/PROGRESION_TECNICA.md §8). Solo describe lo que ya dice `exerciseProgress`:
 // ni calcula, ni valora, ni guarda nada. Cada línea cita sus registros.
-import {compareConditions,conditionChange,noteProgress,registerProgress} from './progress.mjs'
+import {compareConditions,conditionChange,noteProgress,registerProgress,periodProgress} from './progress.mjs'
 import {purposes,outcomes,returns,registerKinds} from './learning.mjs'
 import {dateText} from './agenda.mjs'
 import {many} from './words.mjs'
@@ -128,4 +128,23 @@ export function registerReading(facts,records){
   // Lo que se cita se puede abrir: también la nota larga de la duración, aunque sea de otro día sin esta faceta.
   lines:facets.map(x=>({key:x.key,label:registerKinds[x.key][0],value:x.last.note,refs:once([...x.refs,...x.notes.slice(0,5).flatMap(y=>y.held?[y.held.ref]:[])]),
    detail:registerKinds[x.key][1]+' · Última vez '+short(x.last.date)+' · '+x.notes.slice(0,5).map(note).join(' · ')+(x.notes.length>5?' · y '+many(x.notes.length-5,'nota')+' más':'')}))}
+}
+// 3 · El periodo en cuatro preguntas. «Se mantuvo» solo si Juan lo anotó; con recuentos se dan los recuentos.
+// Un registro es una sola vuelta, aunque traiga series y además una respuesta «al volver».
+const byRecord=ys=>ys.reduce((all,y)=>{const own=all.find(([z])=>z.ref.sessionId===y.ref.sessionId&&z.ref.index===y.ref.index);if(own)own.push(y);else all.push([y]);return all},[])
+export function periodReading(facts,conditions,records,range){
+ const p=periodProgress(facts,range),title=i=>conditions.find(x=>x.key===i).title,words=x=>[...kinds.filter(([k])=>x[k]).map(([k,label])=>label+' '+ratio(x[k])),...x.uncounted.filter(u=>u.outcome).map(u=>(purposes[u.purpose]?purposes[u.purpose]+' ':'')+'«'+outcomes[u.outcome]+'»')].join(', ')||noteReading(x,records)?.last||'sin recuento ni resultado'
+ const line=(x,detail,value,refs)=>({key:String(x.position),label:title(x.position),detail,value,refs}),kept=y=>y.returned==='held'||y.outcome==='yes'
+ const groups=[]
+ const add=(key,name,note,lines)=>{if(lines.length)groups.push({key,title:name,note,lines})}
+ const inside=p.conditions.filter(x=>x.inside).sort((a,b)=>b.last.localeCompare(a.last)),valid=x=>x.returns.filter(y=>y.ordered).at(-1),back=inside.filter(x=>x.returns.length),told=x=>byRecord(x.returns).filter((zs,i,all)=>i>=all.length-4||zs.includes(valid(x))).map(zs=>short(zs[0].date)+', '+days(zs[0].days)+' después: '+zs.map(z=>answer(z)+(z.ordered||!valid(x)?'':' (sin orden conocido: no cuenta)')).join(' y ')).join(' · '),cited=x=>x.returns.flatMap(z=>[z.reference,z.ref]),noted=y=>y.attempts===null?outcomes[y.outcome]:ratio(y)
+ add('checked','Comprobado al volver otro día','Los días se cuentan desde el último resultado favorable anterior.',back.filter(valid).map(x=>{const y=valid(x);return line(x,told(x),kept(y)?'Se mantuvo':y.returned?returns[y.returned]:noted(y),cited(x))}))
+ // Sin orden conocido no es una comprobación: se cita lo anotado, sin decir que se mantuvo.
+ add('unordered','Repetido otro día, sin orden conocido','Ese día hubo otro trabajo relacionado y no consta cuál fue antes. No cuenta como comprobación.',back.filter(x=>!valid(x)).map(x=>line(x,told(x),noted(x.returns.at(-1)),cited(x))))
+ add('worked','Trabajado, sin comprobar otro día','',inside.filter(x=>!x.returns.length).map(x=>line(x,words(x.inside)+(x.earlier?' · Antes del periodo: '+short(x.earlier):' · Primera vez en este periodo'),days(x.inside.exposure.days),x.inside.exposure.refs)))
+ add('untouched','Sin registro en este periodo','Es un hueco: no dice si se ha perdido o si se conserva.',p.conditions.filter(x=>!x.inside).sort((a,b)=>b.last.localeCompare(a.last)).map(x=>line(x,'Última vez '+short(x.last),'Hace '+days(x.since),x.refs)))
+ const q=p.pause
+ if(q)add('pause','Al volver tras la pausa más larga',short(q.left)+' → '+short(q.back)+': '+days(q.days)+' sin registrar este ejercicio. No consta si se practicó sin anotarlo.',q.conditions.map(x=>line(x,
+  (x.before?'Antes, '+short(x.before.date)+': '+words(x.before.condition):'Sin registro anterior en esta condición')+' · Al volver: '+words(x.after),'',[...(x.before?x.before.condition.exposure.refs:[]),...x.after.exposure.refs])))
+ return {summary:p.days?days(p.days)+' con registro':'Sin registros de este ejercicio en el periodo.'+(p.last?' El último es del '+short(p.last)+'.':''),groups}
 }

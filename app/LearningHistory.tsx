@@ -1,15 +1,17 @@
 // @ts-nocheck
 'use client'
 import {useState} from 'react'
-import {dateText} from './agenda.mjs'
+import {dateText,addDays,validDay} from './agenda.mjs'
 import {Identity} from './ExerciseIdentity'
 import {registerKinds,tempos,sequence,stepText,followUps,checkText,registerHistory,difficulties,outcomes} from './learning.mjs'
 import {exerciseFacts,noteFacts,samePractice} from './trainer.mjs'
 import {attemptsOf,exerciseProgress} from './progress.mjs'
-import {progressReading,changeReading,registerReading,hasReading} from './progress-text.mjs'
+import {progressReading,changeReading,registerReading,periodReading,hasReading} from './progress-text.mjs'
 import {exerciseId} from './identity.mjs'
 import {hasNoteResults} from './notes.mjs'
 import {historyKey,rowRef} from './evolution.mjs'
+import {libraryProfiles} from './knowledge/library-profiles.mjs'
+import {materialContext,repeatedDifficulties} from './material-context.mjs'
 const short=d=>dateText(d,{day:'numeric',month:'short'})
 export function CheckList({d,now,drill}){
  const rows=followUps(d,now).filter(x=>['due','pending'].includes(x.status)).sort((a,b)=>a.on.localeCompare(b.on))
@@ -30,6 +32,20 @@ export function ConditionChange({progress,attempts,conditions,open}){
  <ul>{r.changes.map(x=><li key={x.key}><b>{x.label}</b><br/>{x.detail}{x.context&&' · no define la tarea'}</li>)}</ul>
  <div className="evoCompareB4"><table><thead><tr><th>Limpios / intentos</th><th>{title(from)}</th><th>{title(to)}</th></tr></thead><tbody>{r.rows.map(x=><tr key={x.key}><th style={{fontSize:'.78rem'}}>{x.label}</th>{x.cells.map((c,i)=><td key={i}>{c?<button aria-label={x.label+' · '+title(i?to:from)+' · '+c.text} onClick={open(x.label+' · '+title(i?to:from),c.refs)}>{c.text}</button>:<span aria-label="No consta">—</span>}</td>)}</tr>)}</tbody></table></div>{r.states.map((x,i)=><p className="sub" key={i}><b>{title(i?to:from)}</b>: {x}</p>)}</>}</>
 }
+// Solo se calcula al abrirlo.
+function Later({title,children}){
+ const [shown,S]=useState(false)
+ return <details onToggle={e=>{if(e.target===e.currentTarget)S(e.currentTarget.open)}}><summary>{title}</summary>{shown&&children()}</details>
+}
+// Un periodo elegido por Juan: 4 y 12 semanas son atajos para mirar, no plazos. No se guarda.
+export function PeriodProgress({facts,conditions,records,now,open}){
+ const [kind,K]=useState('4'),[own,O]=useState({from:addDays(now,-27),to:now}),range=kind==='own'?own:{from:kind==='all'?'':addDays(now,1-7*kind),to:now}
+ const valid=kind!=='own'||validDay(own.from)&&validDay(own.to)&&own.from<=own.to,r=valid&&periodReading(facts,conditions,records,range)
+ return <><label>Periodo<select value={kind} onChange={e=>K(e.target.value)}><option value="4">Últimas 4 semanas</option><option value="12">Últimas 12 semanas</option><option value="all">Todo el historial</option><option value="own">Elegir fechas</option></select></label>
+ {kind==='own'&&[['from','Desde'],['to','Hasta']].map(([k,name])=><label key={k}>{name}<input type="date" value={own[k]} max={now} onChange={e=>O({...own,[k]:e.target.value})}/></label>)}
+ {!r?<p>Revisa las fechas del periodo.</p>:<><p className="sub">{r.summary}</p>{r.groups.map(g=>{const line=x=><button className="evoSourceB4" key={x.key} onClick={open(g.title+' · '+x.label,x.refs)}><span><b>{x.label}</b><small>{x.detail}</small></span><b>{x.value}</b></button>
+  return <div key={g.key}><h4>{g.title}</h4>{g.note&&<p className="sub">{g.note}</p>}{g.lines.slice(0,recent).map(line)}{g.lines.length>recent&&<details><summary>Ver {g.lines.length-recent} más</summary>{g.lines.slice(recent).map(line)}</details>}</div>})}</>}</>
+}
 // Las condiciones más recientes a la vista; las demás, plegadas.
 const recent=6
 // Lectura de todo el historial del ejercicio. No se guarda: corregir un registro la cambia.
@@ -48,15 +64,18 @@ export function IndividualReading({d,b,now,drill}){
  {conditions.slice(0,recent).map(condition)}
  {conditions.length>recent&&<details><summary>Condiciones anteriores · {conditions.length-recent}</summary>{conditions.slice(recent).map(condition)}</details>}
  {conditions.length>1&&<details><summary>Comparar dos condiciones</summary><ConditionChange {...{progress,attempts,conditions,open}}/></details>}
+ <Later title="A lo largo del tiempo">{()=><PeriodProgress {...{facts,conditions,records,now,open}}/>}</Later>
  {register&&<details><summary>Registro, por separado</summary><p className="sub">A la derecha, la última nota anotada. Cada respuesta es independiente: llegar a una nota no dice que esté controlada. {register.absent}</p>{register.lines.map(x=>line(x,'Registro · '+x.label))}</details>}
  {loose.map(x=>line(x,x.label))}</>
 }
 // Basta mirar si hay algo anotado: la lectura completa solo se calcula al abrir el bloque.
 const has=v=>v!=null&&v!=='',noted=r=>has(r?.ok)||Object.keys(registerKinds).some(k=>has(r?.[k]))||!!r&&hasNoteResults(r)||r?.sets?.some(x=>has(x.purpose)||has(x.outcome)||has(x.ok))
 const readable=(d,b,now)=>d.sessions.some(s=>s.done&&s.date<=now&&s.items.some((x,j)=>noted(s.results[j])&&exerciseId(x)===exerciseId(b)&&samePractice(x,b)))
-function IndividualBlock(props){
- const [shown,S]=useState(false)
- return <details onToggle={e=>{if(e.target===e.currentTarget)S(e.currentTarget.open)}}><summary>Por intención y condición</summary>{shown&&<IndividualReading {...props}/>}</details>
+const IndividualBlock=props=><Later title="Por intención y condición">{()=><IndividualReading {...props}/>}</Later>
+// Junto a una dificultad repetida, nunca como su explicación.
+function Material({d,id}){
+ const x=materialContext(libraryProfiles(d),id)
+ return !x?<p>Biblioteca aún no describe este material.</p>:<><p className="sub">Contexto del material. No explica la dificultad ni propone cambiar de ejercicio.</p><ul>{x.lines.map(([label,text])=><li key={label}><b>{label}</b><br/>{text}</li>)}</ul>{x.status&&<p className="sub">{x.status}</p>}</>
 }
 export function LearningHistory({d,rows,now,id,drill}){
  const paces=rows.map(x=>({x,t:tempos(x.r)})).filter(({t})=>t.worked.length||t.good)
@@ -68,7 +87,7 @@ export function LearningHistory({d,rows,now,id,drill}){
  {aims.length>0&&<details><summary>Objetivos del ejercicio</summary>{aims.map((x,i)=><button className="evoSourceB4" key={i} onClick={open('Objetivo',x)}><span><b>{x.b.aim}</b><small>{short(x.date)}</small></span><b>{outcomes[x.r.aimMet]||'Sin valorar'}</b></button>)}</details>}
  {chains.length>0&&<details><summary>Secuencias de intentos</summary>{chains.map((x,i)=><button className="evoSourceB4" key={i} onClick={open('Secuencia',x)}><span><b>{short(x.date)}</b>{sequence(x.r).map(z=><small key={z.order}>{z.order}. {stepText(z)}</small>)}</span></button>)}</details>}
  {checks.length>0&&<details><summary>¿Se mantiene la mejora?</summary>{checks.map((z,i)=><button className="evoSourceB4" key={i} onClick={()=>drill({title:'Comprobación',rows:[z.row,...(z.later?[z.later]:[])]})}><span><b>{checkText[z.status]}</b><small>{short(z.row.date)} → {z.later?short(z.later.date):'prevista '+short(z.on)}</small></span></button>)}</details>}
- {hard.length>0&&<details><summary>Dificultades y estrategias</summary>{hard.map(g=><button className="evoSourceB4" key={g.id} onClick={()=>drill({title:g.label,rows:g.rows})}><span><b>{g.label} · {g.rows.length}</b>{g.strategies.map(t=><small key={t}>{t}</small>)}</span></button>)}</details>}
+ {hard.length>0&&<details><summary>Dificultades y estrategias</summary>{hard.map(g=><button className="evoSourceB4" key={g.id} onClick={()=>drill({title:g.label,rows:g.rows})}><span><b>{g.label} · {g.rows.length}</b>{g.strategies.map(t=><small key={t}>{t}</small>)}</span></button>)}{repeatedDifficulties(rows).length>0&&<Later title="Qué documenta Biblioteca de este material">{()=><Material d={d} id={id}/>}</Later>}</details>}
  {reg.length>0&&<details><summary>Registro agudo por situación</summary>{reg.map(g=><button className="evoSourceB4" key={g.k} onClick={()=>drill({title:'Registro '+g.label.toLowerCase(),rows:g.points.map(p=>({...p.row,display:p.note}))})}><span><b>{g.label}</b><small>{g.meaning}</small></span><b>{g.last.note}<small>Último · más agudo {g.highest.note}</small></b></button>)}</details>}
  </>
 }
