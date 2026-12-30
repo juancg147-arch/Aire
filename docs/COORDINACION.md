@@ -18,6 +18,18 @@ No hace falta copiar mensajes ni avisar a nadie.
 4. Antes de editar, comparar las zonas con las tareas en curso y los archivos de los PR abiertos. Si coinciden, acordar el orden en el issue o elegir otra.
 5. Tomar la tarea. Con terminal: `node scripts/coordinacion.mjs --tomar=N --como="Claude · Tema" --rama=claude/tema`. Se niega si ya tiene dueño, espera a algo o falta una decisión de Juan. Sin terminal: comentar `La tomo · quién · rama`, volver a leer los comentarios y cambiar `disponible` por `en curso`. **Si dos la toman a la vez, es del primer comentario**; el otro no toca nada. Después, completar la ficha.
 
+### Recuperar tras una interrupción
+Vale al volver la cuota, tras un corte o en una sesión nueva que hereda el trabajo. Antes de seguir por donde se iba, comprobar qué es cierto ahora:
+
+1. **Releer el estado**, no recordarlo: `git fetch`, #17, el issue de la tarea con su último relevo y sus PR (¿integrado o cerrado?, punta actual, conflictos, pruebas, hallazgos, dictámenes).
+2. **Rematar lo que quedó a medias sin repetirlo.** Antes de comentar, subir, pedir revisión o integrar, mirar si ya se hizo. Una conformidad vale solo para su SHA.
+3. **Revisar lo posterior a la última integración:** si las pruebas de `main` o el despliegue de Aire Pruebas fallaron o no terminaron, no integrar nada; avisar en #17 con la ejecución. Los trabajos fallidos se relanzan una sola vez.
+4. **Trabajo sin subir:** si la copia de la sesión aún existe, comprobar `git status`, unir con la punta remota sin reescribirla y subirlo. Si no existe, se da por perdido.
+5. **Tarea ajena:** no tocarla salvo que la regla de las 24 horas permita relevarla (ver «Antes de agotar la cuota»). El integrador no cambia sin relevo explícito.
+6. **Reponer los avisos** que la sesión usara (seguimiento del PR, comprobación programada), desactivar los que ya no sirvan y seguir según «Al empezar».
+
+Ningún agente se despierta solo al recuperar la cuota: lo retoma su siguiente aviso, su ronda programada o la siguiente sesión que se abra.
+
 ### Al terminar una entrega
 1. PR con «Issue #N · Depende de: ninguno» (o los números de los PR previos) en la primera línea. Si solo prepara una decisión pendiente, añadir «· Alcance: preparatorio».
 2. En un PR de Claude, con las pruebas en verde: `node scripts/coordinacion.mjs --revisar=N`. Pide `@codex review` una sola vez por versión y tres como máximo por PR; después decide una revisión a mano. Sin terminal, comentar `@codex review` con las mismas reglas.
