@@ -904,3 +904,4 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  .shell81 nav.navProfile184{position:static;order:3;background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}.shell81 nav.navProfile184 button{min-height:44px;padding:4px 8px}
  .shell81 header{flex-wrap:nowrap}.shell81 header .status{min-width:0;max-width:none;flex:0 1 auto}
 }
+@media(min-width:961px) and (max-width:1150px){.shell81 .navRail184{gap:2px}.shell81 .navRail184 button{padding-inline:10px;gap:6px}}

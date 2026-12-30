@@ -3,7 +3,7 @@
 const {devices,...engines}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const page='file://'+path.resolve('outputs/aire-aceptacion.html'),shots=process.argv[2]
 const phone=(width,height)=>({viewport:{width,height},hasTouch:true,isMobile:true})
-const sizes=[['320',phone(320,568)],['390',phone(390,844)],['iPad',devices['iPad (gen 7)']],['iPad horizontal',devices['iPad (gen 7) landscape']],['Ordenador',{viewport:{width:1280,height:850}}]]
+const sizes=[['320',phone(320,568)],['390',phone(390,844)],['iPad',devices['iPad (gen 7)']],['961',{viewport:{width:961,height:768},hasTouch:true}],['1024',{viewport:{width:1024,height:768},hasTouch:true}],['iPad horizontal',devices['iPad (gen 7) landscape']],['Ordenador',{viewport:{width:1280,height:850}}]]
 const names=['Inicio','Plan','Estudio','Métodos','Diario','Evolución','Entrenador','Herramientas'],heading={Plan:'Planificación'}
 async function journey(browser,[name,device]){
  const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,deviceScaleFactor:1}),p=await context.newPage(),errors=[]
@@ -14,6 +14,7 @@ async function journey(browser,[name,device]){
  const centred=async()=>assert(await p.evaluate(()=>{const b=document.querySelector('.navRail184'),r=b.getBoundingClientRect(),a=b.querySelector('[aria-current]').getBoundingClientRect();return a.left>=r.left-1&&a.right<=r.right+1}),'destino activo fuera de la barra')
  try{
   await p.goto(page);await tab('Inicio').waitFor({timeout:20000})
+  if(!mobile)assert(await p.evaluate(()=>{const b=document.querySelector('.navRail184');return b.scrollWidth<=b.clientWidth}),'los ocho destinos no caben')
   for(const x of names){
    await tab(x).click();await title(heading[x]||x);await look(x);await centred()
    assert.equal(await rail.locator('[aria-current]').count(),1);assert.equal((await rail.locator('[aria-current]').innerText()).trim(),x)

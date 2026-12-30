@@ -897,6 +897,8 @@ function restoreFile(file){
   travel(0,{pid})
  }
  function choose(a,b){start(b.id)}
+ // Plan y Entrenador abren la misma bandeja: comparten cuándo no se puede.
+ const proposalsClosed=()=>busy||save.busy||save.entityBlocked||!!active
  const here=destinationAt(tab,view),quickDay=tab===5?homeDay:tab==='estudio'?today():planDate
  // Un solo camino para la barra, «Todas» y los accesos: abrir Estudio con una sesión en marcha vuelve a ella, en pausa.
  function visit(id){
@@ -1004,9 +1006,9 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {tab===5&&<Home adaptDisabled={!!(save.locked||save.entityBlocked||busy)} resumeNow={resumeNow} update={update} startNow={startNow} d={d} day={homeDay} setDay={HD} syncMarks={dayMarks?.serial===save.serial&&dayMarks.day===homeDay?dayMarks.marks:null} {...{openPlan,start,history,planDay,quick,manage}}/>}
  {tab===0&&(studyP?<Study studySound={studySound} key={studyP.id} d={d} c={studyC} p={studyP} occurrence={occurrenceFor(d,studyP.id)} onFinished={finishStudy} onLeave={()=>contextBack(5)} returnLabel={sectionLabel(returnRoute?.tab??5,returnRoute?.view)} {...{update,fields,desc,go,copy,report,change,exerciseEvolution}} editPlan={()=>openPlan(studyP.id)}/>:<section><h2>Sin sesión seleccionada</h2><button onClick={()=>contextBack(5)}>Volver</button></section>)}
  {tab==='estudio'&&<StudyEntry active={active} startNow={active?null:startNow} {...{d,start,openPlan,history,planDay,quick}}/>}
- {tab==='entrenador'&&<Coach active={!!active} setDay={PD} proposals={entityRepository?.listProposals?()=>PO(true):null} proposalsDisabled={busy||!!active} {...{d,update,planDay,visit}}/>}
+ {tab==='entrenador'&&<Coach active={!!active} setDay={PD} proposals={entityRepository?.listProposals?()=>PO(true):null} proposalsDisabled={proposalsClosed()} {...{d,update,planDay,visit}}/>}
  {tab==='herramientas'&&<Tools visit={visit}/>}
- {tab===1&&<>{!p&&entityRepository?.listProposals&&<button className="wide soft" disabled={busy||save.busy||save.entityBlocked||!!active} onClick={()=>PO(true)}>Propuestas de ChatGPT</button>}{!p&&<>{returnRoute&&<ContextBack route={returnRoute} onBack={()=>contextBack(5)}/>}<div className="row"><h1>Planificación</h1>{planView!==0&&<button className="soft" onClick={()=>create(null)}><Plus size={18}/>Sesión</button>}</div><Tabs values={['Calendario','Ciclos','Rutinas']} index={planView} set={i=>{TR([]);PV(i)}}/></>}
+ {tab===1&&<>{!p&&entityRepository?.listProposals&&<button className="wide soft" disabled={proposalsClosed()} onClick={()=>PO(true)}>Propuestas de ChatGPT</button>}{!p&&<>{returnRoute&&<ContextBack route={returnRoute} onBack={()=>contextBack(5)}/>}<div className="row"><h1>Planificación</h1>{planView!==0&&<button className="soft" onClick={()=>create(null)}><Plus size={18}/>Sesión</button>}</div><Tabs values={['Calendario','Ciclos','Rutinas']} index={planView} set={i=>{TR([]);PV(i)}}/></>}
  {p||planView!==0?<Plan key={p?.id||'cycle-'+planView} d={d} c={p?c:c||d.cycles[0]} p={p} {...{select,go,update,fields,msg,choose,planDay,create,quick}} view={planView===2?1:0} back={backPlan} initialDay={planDate} history={history} backLabel={returnRoute?sectionLabel(returnRoute.tab,returnRoute.view):'Planificación'}/>:<PlanningCalendar startNow={startNow} resumeNow={resumeNow} d={d} day={planDate} setDay={PD} syncMarks={dayMarks?.serial===save.serial&&dayMarks.day===planDate?dayMarks.marks:null} {...{openPlan,start,history,update,create,manage}}/>}</>}
  {tab===2&&<div className="narrow"><h1>Métodos</h1><p className="sub">Biblioteca de métodos y ejercicios</p>
  <Library {...{d,add,history,update}} study={libraryStudy} variant={libraryVariant} create={libraryNew} evolution={exerciseEvolution} state={libUI} setState={LU} returnTo={leaveLibrary}/>
