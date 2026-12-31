@@ -29,7 +29,7 @@ import {learningText} from './learning.mjs'
 import {LearningFields,ReturnField} from './LearningFields'
 import {ResultSeries} from './ResultSeries'
 import {Sheet} from './Plan'
-import {useEffect,useRef,useState,useLayoutEffect} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {mark,land} from './glide.mjs'
 import {Previous,Agenda} from './practice'
 import {EvolutionFilters,EvolutionSummary,EvolutionCompare} from './Evolution'
@@ -123,9 +123,9 @@ export function Diary({local=false,fixture=null,entityRepository=null,onEnlarged
  const [historyShown,HN]=useState(HISTORY_STEP),[draft,configure]=useState(null),[draftMode,DM]=useState('plan'),[draftParent,DP]=useState(null),[newLibrary,NL]=useState(false),[homeDay,HD]=useState(today()),[planDate,PD]=useState(initialPlanDay||today()),[planView,PV]=useState(0),[newSession,NS]=useState(null),[quickMode,QM]=useState(''),[libraryPick,LP]=useState({}),[libUI,LU]=useState({tab:0,search:'',opened:'',exercise:'',category:'',method:'',favorite:false,origin:'',limit:24}),[historyFocus,HF]=useState(''),[historyDay,HY]=useState(''),[routineSave,RS]=useState(null)
  const [evoFilter,EF]=useState(filterDefaults),[evoSecond,ES]=useState(()=>({...filterDefaults(),period:'custom',from:addDays(weekDays(today())[0],-7),to:addDays(weekDays(today())[6],-7)})),[historyItem,HI]=useState(null)
  const scrollPositions=useRef({}),planScroll=useRef(0),restoreRecordScroll=useRef(false),[trail,TR]=useState([]),[dir,DR]=useState(1)
- useEffect(()=>{window.scrollTo(0,scrollPositions.current[tab]||0)},[tab])
+ // Primero el sitio de la pantalla nueva; después, lo que comparte con la anterior se desliza hasta él.
+ useEffect(()=>{window.scrollTo(0,scrollPositions.current[tab]||0);land()},[tab])
  useEffect(()=>{document.addEventListener('click',mark,true);return()=>document.removeEventListener('click',mark,true)},[])
- useLayoutEffect(()=>{land()},[tab])
  useEffect(()=>{const restore=restoreRecordScroll.current;restoreRecordScroll.current=false;if(tab===3&&view===1&&historyFocus){requestAnimationFrame(()=>{const parent=document.getElementById('history-'+historyFocus);if(parent)parent.open=true;const el=historyItem==null?parent:document.getElementById('record-'+historyFocus+'-'+historyItem);if(el){el.open=true;if(!restore)el.scrollIntoView({block:'start'})}})}},[tab,view,historyFocus,historyItem])
 
  const [remote,R]=useState(false),[historyEdit,HE]=useState(null),[recoveries,REC]=useState([]),[badLocal,BL]=useState(null),[checkpoint,CP]=useState(false)

@@ -61,11 +61,9 @@ try{
  occurrenceFor(d,later.id).date=addDays(day,1)
  assert.match(home(),/Ver registro/)
  assert.match(home(),/class="sessionRecord"/)
- const urls=[...main.matchAll(/url\('([^']+)'\)/g)].map(x=>x[1])
- assert.equal(urls.length,1,'una sola ilustración sin peticiones independientes')
- assert(urls[0].startsWith('data:image/webp;base64,'))
- const data=Buffer.from(urls[0].split(',')[1],'base64')
- assert.equal(data.toString('ascii',8,12),'WEBP')
- assert(data.length<100*1024)
+ // Propuesta B (#202): la portada es la propia sesión en un trazo, sin fotografías ni peticiones; un tramo por ejercicio.
+ assert.doesNotMatch(main,/url\(|<img|https?:\/\/(?!www\.w3\.org)/)
+ const line=main.slice(main.indexOf('class="phrase'),main.indexOf('class="go"'))
+ assert.equal((line.match(/<i[ >]/g)||[]).length,p.items.length,'un tramo por ejercicio')
  console.log('OK Inicio V3 · cita y conflicto, sin plan, varias sesiones, vuelta desde otra fecha, reanudar y registro.')
 }finally{rmSync(dir,{recursive:true,force:true})}

@@ -34,16 +34,18 @@ try{
  console.log('OK Evolución distingue la práctica sin instrumento de un hueco y el calendario no deja títulos vacíos.')
 }finally{rmSync(dir,{recursive:true,force:true})}
 
-const css=readFileSync('app/globals.css','utf8'),root=css.match(/:root\{--ink:#142f2a[^}]+/)[0],token=k=>root.match(new RegExp('--'+k+':(#[0-9a-f]{6})'))[1]
+const css=readFileSync('app/globals.css','utf8'),root=css.match(/:root\{--ink:[^}]+/g).at(-1),token=k=>root.match(new RegExp('--'+k+':(#[0-9a-f]{6})'))[1]
 const light=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)
 const contrast=(a,b)=>{const [x,y]=[light(a),light(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)}
-for(const [a,b] of [['green','sage'],['green','paper'],['muted','paper'],['muted','fog'],['muted','sage'],['ink','paper'],['amber','paper'],['brass','night'],['paper','night']])assert(contrast(token(a),token(b))>=4.5,a+' sobre '+b+' '+contrast(token(a),token(b)).toFixed(2))
+for(const [a,b] of [['green','sage'],['green','paper'],['muted','paper'],['muted','fog'],['muted','sage'],['ink','paper'],['amber','paper'],['ink','field'],['field-text','field'],['ink','key'],['field-text','sage'],['paper','ink'],['ink','track']])assert(contrast(token(a),token(b))>=4.5,a+' sobre '+b+' '+contrast(token(a),token(b)).toFixed(2))
 assert(contrast(token('green'),'#ffffff')>=4.5)
 console.log('OK El verde y los textos secundarios se leen sobre los fondos de Aire (4,5 o más).')
-// Foco: textos cómodos durante horas, en marcha y en descanso (#202).
-for(const [name,find] of [['en marcha',/\.study81\.lean43,\.study81\.lean43\.calm200\{([^}]+)\}/],['en descanso',/\n\.study81\.lean43\.calm200\{([^}]+)\}/]]){
- const base=css.match(/\.study81\.lean43,\.study81\.lean43\.calm200\{([^}]+)\}/)[1],own=css.match(find)[1],foco=k=>(own.match(new RegExp('--focus-'+k+':(#[0-9a-f]{6})'))||base.match(new RegExp('--focus-'+k+':(#[0-9a-f]{6})')))[1]
- for(const [a,b] of [['text','bg'],['text','surface'],['sub','bg'],['sub','surface'],['accent','surface'],['accent','bg']])assert(contrast(foco(a),foco(b))>=4.5,'Foco '+name+': '+a+' sobre '+b+' '+contrast(foco(a),foco(b)).toFixed(2))
- assert(contrast(foco('go'),'#1d2a26')>=4.5&&contrast(foco('paper'),'#26332f')>=4.5)
+// Foco: textos cómodos durante horas, en marcha y en descanso (#202, propuesta B). El descanso solo cambia el campo y el trazo.
+const base=css.match(/\n\.lean43\{([^}]+)\}/)[1],rest=css.match(/\n\.lean43\.calm200\{([^}]+)\}/)[1]
+for(const [name,own] of [['en marcha',''],['en descanso',rest]]){
+ const foco=k=>[own,base,root].map(x=>x.match(new RegExp('--'+k+':(#[0-9a-f]{6})'))?.[1]).find(Boolean)
+ for(const [a,b] of [['ink','focus'],['field-text','focus'],['ink','key'],['field-text','key'],['paper','ink']])assert(contrast(foco(a),foco(b))>=4.5,'Foco '+name+': '+a+' sobre '+b+' '+contrast(foco(a),foco(b)).toFixed(2))
+ // El trazo lleno se distingue del que falta también sin color.
+ assert(contrast(foco('ink'),foco('track'))>=3,'Foco '+name+': trazo '+contrast(foco('ink'),foco('track')).toFixed(2))
 }
 console.log('OK Foco se lee en marcha y en descanso con sus tonos apagados.')

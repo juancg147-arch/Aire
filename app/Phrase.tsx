@@ -23,5 +23,5 @@ export function Phrase({body,at=-1,part=0,resting=-1,icons=false,glide}:{body:Bo
 }
 // El mismo trazo, visto de cerca: el tramo que se está tocando.
 export function Stroke({part,live=false}:{part:number;live?:boolean}){
- return <span className={'stroke'+(live?' strokeLive':'')} style={{'--part':within(part)} as CSSProperties} aria-hidden="true"><i/></span>
+ return <span className={'stroke'+(live?' strokeLive':'')} data-glide="stroke" style={{'--part':within(part)} as CSSProperties} aria-hidden="true"><i/></span>
 }

@@ -6,7 +6,7 @@ import {qualityGroups} from './goal-quality.mjs'
 import {LearningHistory,CheckList} from './LearningHistory'
 import {goalHistory} from './goal-history.mjs'
 import {useState} from 'react'
-import {ArrowRight,ChartSpline,ChevronRight,Clock3,Filter} from 'lucide-react'
+import {ArrowRight,ChartSpline,ChevronRight,Clock3,Filter,ChevronDown} from 'lucide-react'
 import {TechIcon} from './TechIcon'
 import {sessionTimes,timeCoverage} from './clock.mjs'
 import {Sheet} from './Plan'
@@ -45,7 +45,7 @@ export function EvolutionFilters({d,f,set,p,calendar=false}){
  const choices=exerciseOptions(d),active=[f.cycle,f.category!==''?f.category:'',f.method,f.exercise].filter(Boolean).length
  const change=(k,v)=>set({...f,[k]:v,...(['category','method'].includes(k)?{exercise:''}:{})})
  const available=filteredExerciseOptions(d,f)
- return <section className="evoFilterB4">{!calendar&&<div className="evoFilterTopB4"><PeriodFields d={d} f={f} set={set}/><div className="evoRangeB4">{p.range?p.range.from?short(p.range.from)+(p.range.to===p.range.from?'':' – '+(['week','month'].includes(f.period)?short:shortDate)(p.range.to)):'Todas las fechas':'Selecciona fechas válidas'}</div></div>}
+ return <section className="evoFilterB4">{!calendar&&<div className="evoFilterTopB4"><PeriodFields d={d} f={f} set={set}/><div className="evoRangeB4">{p.range?p.range.from?(p.range.to!==p.range.from&&['week','month'].includes(f.period)&&p.range.to.slice(0,7)===p.range.from.slice(0,7)?+p.range.from.slice(8):short(p.range.from))+(p.range.to===p.range.from?'':' – '+(['week','month'].includes(f.period)?short:shortDate)(p.range.to)):'Todas las fechas':'Selecciona fechas válidas'}</div></div>}
  <details><summary><Filter size={17}/> Filtros{active?' · '+active:''}</summary>
  <div className="grid"><label>Ciclo<CycleSelect d={d} value={f.cycle} onChange={v=>change('cycle',v)}/></label><label>Categoría<select value={f.category} onChange={e=>change('category',e.target.value)}><option value="">Todas</option>{categories.map((x,i)=><option value={i} key={i}>{x}</option>)}</select></label></div>
  <label>Método<select value={f.method} onChange={e=>change('method',e.target.value)}><option value="">Todos</option>{choices.methods.map(m=><option key={m}>{m}</option>)}</select></label>
@@ -191,7 +191,7 @@ export function EvolutionSummary({d,p,f,set,week,history,openPlan,copy,download,
  const t=p.times,practised=(f.exercise?projection(d,{...f,exercise:''},today()):p).distribution.exercise
  const stat=(label,key,value,sub)=> <Stat label={label} value={value} sub={sub} onClick={()=>drill(sourcesFor(p,key))}/>
  return <>
- {practised.length>0&&<label className="pick203"><span><ChartSpline size={20} aria-hidden="true"/>Progreso de un ejercicio</span><select aria-label="Ver el progreso de un ejercicio" value={practised.some(x=>x.key===f.exercise)?f.exercise:''} onChange={e=>set({...f,exercise:e.target.value})}><option value="">Elige un ejercicio</option>{practised.map(x=><option value={x.key} key={x.key}>{x.label}</option>)}</select></label>}
+ {practised.length>0&&<label className="pick203"><span><ChartSpline size={20} aria-hidden="true"/>Progreso de un ejercicio</span><b aria-hidden="true">{practised.find(x=>x.key===f.exercise)?.label||'Elige un ejercicio'}</b><ChevronDown size={24} aria-hidden="true"/><select aria-label="Ver el progreso de un ejercicio" value={practised.some(x=>x.key===f.exercise)?f.exercise:''} onChange={e=>set({...f,exercise:e.target.value})}><option value="">Elige un ejercicio</option>{practised.map(x=><option value={x.key} key={x.key}>{x.label}</option>)}</select></label>}
  {f.exercise&&<ExerciseProgress key={f.exercise} d={d} p={p} drill={drill}/>}
  <RecentResults rows={p.rows} history={history} drill={drill}/>
  <CheckList d={d} now={today()} drill={drill}/>
