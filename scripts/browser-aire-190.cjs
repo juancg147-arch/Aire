@@ -6,7 +6,7 @@ const sizes=[['320',{viewport:{width:320,height:568},hasTouch:true,isMobile:true
 async function journey(browser,[name,device]){
  const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,deviceScaleFactor:1}),p=await context.newPage(),errors=[]
  p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',x=>x.dismiss())
- const box=p.locator('.free190'),button=x=>box.getByRole('button',{name:x}).first(),row=i=>box.locator('.pickList81 button').nth(i),list=()=>box.locator('.item190 .identity82>b').allInnerTexts()
+ const box=p.locator('.free190'),button=x=>box.getByRole('button',{name:x}).first(),row=i=>box.locator('.pickList81 button').nth(i),list=()=>box.locator('.item190 .identity82>b').allTextContents()
  // La versión de prueba sustituye las preguntas del navegador por un cuadro propio.
  const reply=async x=>{const ask=p.locator('dialog[data-prueba]');await ask.getByRole('button',{name:x}).click();await ask.waitFor({state:'detached'})}
  let n=0;const look=async x=>{
@@ -20,16 +20,16 @@ async function journey(browser,[name,device]){
   // Descartar no deja nada preparado.
   await open();await row(0).click();await p.getByRole('button',{name:'Cerrar'}).first().click();await reply('Aceptar');await box.waitFor({state:'detached'})
   // Lo marcado entra junto con un ejercicio propio; volver sin añadirlo lo dice y no lo guarda.
-  await open();const marked=await row(0).locator('.identity82>b').innerText();await row(0).click();await button(/^Configurar un ejercicio/).click();await p.locator('dialog[open]').last().getByRole('button',{name:'Añadir a la sesión'}).click()
+  await open();const marked=await row(0).locator('.identity82>b').textContent();await row(0).click();await button(/^Configurar un ejercicio/).click();await p.locator('dialog[open]').last().getByRole('button',{name:'Añadir a la sesión'}).click()
   let both=await list();assert.equal(both.length,2);assert.equal(both[0],marked)
   await button('Añadir ejercicios').click();assert.equal(await box.locator('.pickList81 [aria-pressed=true]').count(),0);await row(1).click();await button('Volver sin añadir lo marcado').click();assert.deepEqual(await list(),both)
   await button('Añadir ejercicios').click();assert.equal(await box.locator('.pickList81 [aria-pressed=true]').count(),0);await button(/^Volver a la sesión/).click()
   await p.getByRole('button',{name:'Cerrar'}).first().click();await reply('Aceptar');await box.waitFor({state:'detached'})
   // Tres ejercicios en una sola apertura, con filtros distintos; la selección no se pierde al buscar.
   await open();await box.waitFor();assert(await button('Marca uno o varios').isDisabled());await look('Elegir')
-  await box.getByLabel('Técnica').selectOption({label:'Flexibilidad'});const first=await row(0).locator('.identity82>b').innerText();await row(0).click()
-  await box.getByLabel('Técnica').selectOption('');await box.getByLabel('Buscar ejercicio').fill('clarke');const second=await row(0).locator('.identity82>b').innerText();await row(0).click()
-  await box.getByLabel('Buscar ejercicio').fill('');await button('Recientes').click();const third=await row(0).locator('.identity82>b').innerText();await row(0).click()
+  await box.getByLabel('Técnica').selectOption({label:'Flexibilidad'});const first=await row(0).locator('.identity82>b').textContent();await row(0).click()
+  await box.getByLabel('Técnica').selectOption('');await box.getByLabel('Buscar ejercicio').fill('clarke');const second=await row(0).locator('.identity82>b').textContent();await row(0).click()
+  await box.getByLabel('Buscar ejercicio').fill('');await button('Recientes').click();const third=await row(0).locator('.identity82>b').textContent();await row(0).click()
   assert.equal(await row(0).getAttribute('aria-pressed'),'true');await look('Marcados');await button('Añadir 3 ejercicios').click()
   assert.deepEqual(await list(),[first,second,third]);assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Tu sesión','el foco pasa a la sesión')
   // Ordenar con botones, descanso editable y ajuste con el editor de siempre.
@@ -43,10 +43,10 @@ async function journey(browser,[name,device]){
   // Cerrar pregunta antes de perder la selección.
   await p.getByRole('button',{name:'Cerrar'}).first().click();await reply('Cancelar');assert.equal((await list()).length,3);await p.keyboard.press('Escape');await reply('Cancelar');assert.equal((await list()).length,3)
   await button('Preparar estudio libre').click();await p.locator('.player').waitFor();assert.equal(await cont().innerText(),'Estudio libre')
-  await p.getByText('0/3 hechos').first().waitFor();await p.getByRole('button',{name:/^Iniciar/}).first().waitFor();assert.equal(await p.locator('.player h2').first().innerText(),first)
+  await p.getByText('0/3 hechos').first().waitFor();await p.getByRole('button',{name:/^Iniciar/}).first().waitFor();assert.equal(await p.locator('.player h2').first().textContent(),first)
   if(shots)await p.screenshot({path:path.join(shots,'libre-'+name.replace(' ','-')+'-estudio.png')})
   // Con el reloj en marcha hay una sola sesión abierta; «Estudio libre» ofrece continuarla.
-  await p.getByRole('button',{name:/^Iniciar/}).first().click();await p.getByRole('button',{name:/^Volver a Inicio/}).click();await open();await reply('Aceptar');await p.locator('.player').waitFor();assert.equal(await p.locator('.player h2').first().innerText(),first)
+  await p.getByRole('button',{name:/^Iniciar/}).first().click();await p.getByRole('button',{name:/^Volver a Inicio/}).click();await open();await reply('Aceptar');await p.locator('.player').waitFor();assert.equal(await p.locator('.player h2').first().textContent(),first)
   assert.deepEqual(errors,[]);console.log('OK '+name+' · tres ejercicios de una vez, orden, descanso, ajuste y una sola sesión')
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,14).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,'libre-'+name.replace(' ','-')+'-fallo.png')})}
  await context.close()

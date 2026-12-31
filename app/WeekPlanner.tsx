@@ -179,7 +179,7 @@ function Balance({rows,review=false}){
 function Recorded({days}){
  const minutes=key=>days.reduce((a,s)=>a+s[key],0)/60
  const total=minutes('actual'),play=minutes('playing'),rest=minutes('rest'),unknown=minutes('unknown'),off=minutes('off')
- return total>0?<p className="note">Total registrado · {n(total)} min<br/>Tocando {n(play)}{off>0?' · Sin instrumento '+n(off):''} · Descanso {n(rest)} · Otros {n(Math.max(0,total-play-off-rest-unknown))}{unknown>0?' · Sin clasificar '+n(unknown):''} min</p>:null
+ return total>0?<p className="note">Total registrado · {n(total)} min<br/>Tocando {n(play)}{off>0?' · Sin instrumento '+n(off):''} · Descanso {n(rest)} · Otros {n(Math.max(0,total-play-off-rest-unknown))}{unknown>0?' · Sin clasificar '+n(unknown):''}{'\u00a0'}min</p>:null
 }
 // La semana en una línea: cada técnica ocupa sus minutos, y la tinta es lo ya registrado. Los números van en «Objetivos de la semana».
 export function WeekGlance({d,day}){
@@ -535,7 +535,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  </div>)}</div><div><h3>Balance semanal</h3><Recorded days={evidence.days}/><Balance review rows={current.goals}/><Why rows={current.goals} choices={choices}/></div></div>
  {error&&<p className="hint" role="alert">{error}</p>}
  <div className="w71footer w75footer"><button className="wide flat" onClick={()=>{compare(null);P(null);E('');jump()}}>Volver a ajustar</button>
- <button className="wide dark" disabled={!selected.length||disabled} onClick={()=>save(true)}><Check size={18}/>{selected.length?'Añadir '+selected.length+(selected.length===1?' sesión':' sesiones')+' al calendario':'Sin sesiones seleccionadas'}</button></div>
+ <button className="wide dark" disabled={!selected.length||disabled} onClick={()=>save(true)}>{!!selected.length&&<Check size={18}/>}{selected.length?'Añadir '+selected.length+(selected.length===1?' sesión':' sesiones')+' al calendario':'Sin sesiones seleccionadas'}</button></div>
  </>}
  </div>
 }

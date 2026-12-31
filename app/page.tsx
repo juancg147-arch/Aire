@@ -1033,7 +1033,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  <div className="row historyHeading82"><h2 className={targetHistory?undefined:'srOnly203'}>{targetHistory?'Registro de sesión':'Sesiones registradas'}</h2>{targetHistory&&<button className="flat" onClick={()=>{HF('');HI(null)}}>Ver historial del periodo</button>}</div>
  {targetHistory&&!evo.sessions.includes(targetHistory)&&<p className="note">Este registro está fuera de los filtros actuales.</p>}
  <div className="plain202 diary202">{(targetHistory?[targetHistory]:filteredHistory.slice(0,historyShown)).map((a,i)=>{
- const mc=d.cycles.find(x=>x.id===a.cid),idx=mc?.plans.findIndex(p=>p.id===a.pid)
+ const mc=d.cycles.find(x=>x.id===a.cid),idx=mc?.plans.findIndex(p=>p.id===a.pid),split=a.baseline&&<p>Distribución inicial · {a.baseline.join(' / ')} min</p>
  return <details key={historyKey(a)} id={'history-'+historyKey(a)} open={historyFocus===historyKey(a)||undefined}><summary><span className="date203" aria-hidden="true">{validDay(a.date)&&<><small>{dateText(a.date,{weekday:'short'}).replace('.','')}</small><b>{dateText(a.date,{day:'numeric'})}</b></>}</span><span className="diaryRow202"><b>{a.title}</b><small><span className="srOnly203">{dayText(a.date)} · </span>{[evoFilter.period!=='week'&&validDay(a.date)&&dateText(a.date,{month:'short',year:'numeric'}),a.partial?'Incompleta':'Completada',sessionTimes(a).measured&&Math.round(sessionTimes(a).total/60)+' min',idx>=0?'MC '+(d.cycles.indexOf(mc)+1)+' · S'+(idx+1):a.cid!==null&&'Sesión archivada'].filter(Boolean).join(' · ')}</small><SessionLine body={a} high={30}/></span></summary>
  {!validDay(a.date)&&<p className="hint">Registro sin fecha verificable. Se conserva fuera de las estadísticas de periodos.</p>}{a.mode&&<p>{a.mode}</p>}<SessionReview d={d} s={a} record={j=>history(a,j)} brief/>
  <div className="records203">{a.items.map((b,j)=><details key={j} id={'record-'+historyKey(a)+'-'+j} open={historyFocus===historyKey(a)&&historyItem===j||undefined}><summary><TechIcon c={b.c}/><Identity b={b} r={a.results[j]} meta={false}/><small>{a.results[j].done?'Hecho':'Sin completar'}</small></summary>{a.groups&&<p className="sub">{sectionName(a,b.group)}</p>}{b.planIndex===-1?<p className="note">Añadido durante la sesión.</p>:<><ParameterSummary b={a.prescription?.[b.planIndex]||b} label={a.sessionId?'Plan original':'Previsión guardada'} expanded source/></>}
@@ -1044,12 +1044,12 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {targetHistory===a&&historyItem==null&&<NextToday record={a} {...{d,startNow,start,openPlan}}/>}
  {targetHistory===a&&<ReviewNextWeek d={d} session={a} update={update} planDay={planDay}/>}
  {a.scheduledDate&&(a.scheduledDate!==a.date||a.scheduledTime)&&<p className="sub">Programada: {dateText(a.scheduledDate)}{a.scheduledTime?' · '+a.scheduledTime:''} · Real: {dateText(a.date)}</p>}
- <div className="cta">{findPlan(d,a.pid)&&<button onClick={()=>openPlan(a.pid)}>Ver planificación</button>}<button onClick={()=>RS(a)}>Guardar como rutina</button></div>
- <details><summary>Sensaciones y apuntes</summary>{fields(a,'before after next feel note')}</details><button onClick={()=>copy(report(a))}>Copiar para el chat</button>
+ <div className="cta">{findPlan(d,a.pid)&&<button onClick={()=>openPlan(a.pid)}>Ver planificación</button>}<button onClick={()=>RS(a)}>Guardar como rutina</button><button onClick={()=>copy(report(a))}>Copiar para el chat</button></div>
+ <details><summary>Sensaciones y apuntes</summary>{fields(a,'before after next feel note')}</details>
  {(a.intention||a.takeaway)&&<p>{[a.intention,a.takeaway].filter(Boolean).join(' · ')}</p>}
- {a.sessionId&&<details><summary>Plan original · {minutesOf(a.prescription)} min{a.adaptation?' · Adaptación '+minutesOf(a.adaptation)+' min':''}</summary>
+ {a.sessionId&&<details><summary>Plan original · {minutesOf(a.prescription)} min{a.adaptation?' · Adaptación '+minutesOf(a.adaptation)+' min':''}</summary>{split}
  {a.prescription.map((x,k)=><p key={k}><Identity b={x} raw/>{x.min} min</p>)}</details>}
- {a.baseline&&<p>Distribución inicial · {a.baseline.join(' / ')} min</p>}
+ {!a.sessionId&&split}
 </details>})}</div>
  {!targetHistory&&filteredHistory.length>historyShown&&<button className="wide" onClick={()=>HN(historyShown+HISTORY_STEP)}>Ver {Math.min(HISTORY_STEP,filteredHistory.length-historyShown)} sesiones anteriores · quedan {filteredHistory.length-historyShown}</button>}
  {!filteredHistory.length&&<div className="blank205"><Breath/><p>{d.sessions.some(s=>s.done)?'No hay sesiones registradas para estos filtros.':'Aquí quedará cada sesión que estudies.'}</p>{d.sessions.some(s=>s.done)&&<button className="soft" onClick={()=>EF({...filterDefaults(),period:'all'})}>Ver todo el historial</button>}</div>}
