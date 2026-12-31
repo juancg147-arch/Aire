@@ -29,6 +29,10 @@ async function journey(browser,name){
   for(const x of ['Diario','Evolución']){await nav(x);await seen(p.locator('.evoFilterB4 select').first(),'periodo');await seen(p.locator('.evoFilterB4 summary'),'filtros')}
   // Evolución: el progreso de un ejercicio se elige arriba. Diario: sin el archivo del diario anterior, que está en Ajustes.
   const pick=p.getByLabel('Ver el progreso de un ejercicio');await seen(pick,'elegir ejercicio');await pick.selectOption({index:1});await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();await look('progreso');await pick.selectOption('')
+  // Mientras una pantalla entra, la página no se ensancha en ningún fotograma.
+  await p.evaluate(()=>{let end=performance.now()+4000;window.peak203=0;const f=()=>{window.peak203=Math.max(window.peak203,document.documentElement.scrollWidth-innerWidth);if(performance.now()<end)requestAnimationFrame(f)};f()})
+  for(const x of ['Inicio','Plan','Métodos','Diario','Evolución']){await nav(x);await settle()}
+  assert.equal(await p.evaluate(()=>window.peak203),0,'la transición ensancha la página')
   await nav('Diario');const record=p.locator('.diary202>details').first();await record.locator(':scope>summary').click();assert(await record.locator('[id^="record-"]').count()>1);await look('diario');assert.equal(await p.getByText(/Trompeta\.html|Diario anterior/).count(),0)
   await record.locator('[id^="record-"]>summary').first().click();assert.equal(await p.getByText(/Cómo estudiarlo/).count(),0,'el Diario no explica cómo estudiar')
   await nav('Ajustes');await p.getByRole('heading',{name:'Diario anterior a Aire'}).waitFor()
