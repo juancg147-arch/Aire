@@ -3,7 +3,7 @@
 import {useMemo} from 'react'
 import {homeStyles} from './HomeStyles'
 import {HomeAdapt} from './HomeAdapt'
-import {Play,Layers,CalendarDays,Plus} from 'lucide-react'
+import {ListMusic,Layers,CalendarDays,Plus} from 'lucide-react'
 import {nextPending} from './quick-study.mjs'
 import {running} from './engine.mjs'
 import {today} from './model'
@@ -24,10 +24,10 @@ export function Home({resumeNow,update,startNow,d,day,setDay,openPlan,start,hist
  <div className="homeDayHeadingB2"><DayTag d={d} day={day} agenda={agenda} syncMarks={syncMarks}/></div>
  {activeElsewhere&&<ResumeStudy s={active} resume={start}/>}
  <div className="homeDayGridB2"><div><div className={singleToday?'row oneTodayV3':'row'}><h2>{primary?.state==='active'?'Estudio en curso':pending.length?'Sesión de '+(day===today()?'hoy':dateText(day,{weekday:'short',day:'numeric',month:'short'})):closed.length?(primary?.session?.date===day?'Estudio registrado':'Sesión programada'):'Estudio del día'}</h2>{!!pending.length&&<span className="sub">{pending.length} pendiente{pending.length!==1?'s':''}</span>}</div>
- {primary?<div className={primary.state==='active'||pending.includes(primary)?'sessionCover':'sessionRecord'}><Appointment d={d} entry={primary} resumeNow={resumeNow} update={update} planDay={planDay} startNow={!active&&day===today()?startNow:null} syncMarks={syncMarks} hero {...{openPlan,start,history}}/></div>:<section className="emptyDayB2"><CalendarDays size={30}/><h3>{rows.length?"Sin sesiones pendientes":"Sin sesiones planificadas"}</h3><button className="dark wide" onClick={()=>planDay(day)}><Plus size={17}/>Planificar el día</button></section>}
+ {primary?<div className={primary.state==='active'||pending.includes(primary)?'sessionCover':'sessionRecord'}><Appointment d={d} entry={primary} resumeNow={resumeNow} update={update} planDay={planDay} startNow={!active&&day===today()?startNow:null} syncMarks={syncMarks} hero {...{openPlan,start,history}}/></div>:<section className="emptyDayB2 field cover"><i className="fieldBg" data-glide="field"/><h3>{rows.length?"Sin sesiones pendientes":"Sin sesiones planificadas"}</h3><button className="go" onClick={()=>planDay(day)}><span className="disc"><Plus/></span>Planificar el día</button></section>}
  <div className="studyShortcuts">
- <button className="flat" onClick={()=>quick('free')}><Play size={17}/>Estudio libre</button>
- <button className="flat" onClick={()=>quick('routine')}><Layers size={18}/>Rutinas rápidas</button>
+ <button className="flat" onClick={()=>quick('free')}><ListMusic size={20}/>Estudio libre</button>
+ <button className="flat" onClick={()=>quick('routine')}><Layers size={20}/>Rutinas rápidas</button>
  </div>
  {!active&&update&&planDay&&<HomeAdapt d={d} day={day} agenda={agenda} setDay={setDay} planDay={planDay} update={update} disabled={adaptDisabled}/>}
  </div><div className="homeSecondaryB2">{rest.length>0&&<><h3>Otras sesiones del día</h3>{rest.map(e=><Appointment key={e.key} d={d} entry={e} startNow={!active&&day===today()?startNow:null} syncMarks={syncMarks} compact {...{openPlan,start,history}}/>)}</>}

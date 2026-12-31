@@ -38,8 +38,8 @@ async function journey(browser,[name,device],file){
   // Guiado: una frase dice qué hacer ahora y, después, cómo ha salido la nota.
   assert.match(await p.locator('.guide203').innerText(),/^(Prepárate|Toca|Descansa|En pausa|\d+ notas)/);assert.match(await p.locator('.ask203').innerText(),/^¿Cómo ha salido .+\?$/)
   await button('Foco').click();await visible('Notas largas en Foco',...note,'.transport81','.currentNoteActions')
-  // Foco es oscuro de borde a borde y ningún botón queda sin decir qué mueve.
-  assert.equal(await p.locator('.study81').evaluate(e=>{const x=getComputedStyle(e,'::before');return x.position+' '+x.backgroundColor}),'fixed rgb(32, 45, 42)')
+  // Foco es un solo campo verde, de borde a borde, y ningún botón queda sin decir qué mueve.
+  assert.deepEqual(await p.locator('.focusBg').evaluate(async e=>{await Promise.all(e.getAnimations().map(x=>x.finished));const x=getComputedStyle(e),r=e.getBoundingClientRect();return [x.position,x.backgroundColor,r.left<=0&&r.top<=0&&r.right>=innerWidth&&r.bottom>=innerHeight]}),['fixed','rgb(183, 205, 191)',true])
   assert.deepEqual((await p.locator('.transport81 button:visible').allInnerTexts()).map(x=>x.trim()),['Nota anterior','Siguiente nota'])
   assert.deepEqual((await p.locator('.studyDock81 button').allInnerTexts()).map(x=>x.split('\n')[0].trim()),['Finalizar sesión','Pausar','Terminar ejercicio'])
   for(const x of ['.tabset','.metrics82','.playerMore','.tools','#result','.times43','.studyContext43','.guide203','.more203'])assert.equal(await p.locator(x).count(),0,'Foco no muestra '+x)
