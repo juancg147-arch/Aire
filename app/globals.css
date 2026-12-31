@@ -1163,7 +1163,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .off746{letter-spacing:0;font-weight:600}
 
 /* Campo: la superficie de lo que toca ahora. Va en un elemento propio para poder deslizarse entre pantallas. */
-.field{position:relative;isolation:isolate;border:0;color:var(--ink);background:none}
+.field{position:relative;isolation:isolate;border:0;color:var(--ink);background:none}.field,.cyclelist button.chosen{--muted:var(--field-text)}
 .fieldBg{position:absolute;inset:0;z-index:-1;border-radius:32px;background:var(--field);transition:background-color 1s ease}
 .cover{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,5.5vw,36px)}
 .cover{--col:calc(100cqi - 2*clamp(20px,5.5vw,36px))}
@@ -1235,6 +1235,12 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .draw205{-webkit-mask:linear-gradient(90deg,#000 46%,transparent 54%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 46%,transparent 54%) 100% 0/220% 100% no-repeat;animation:draw205 1.15s cubic-bezier(.35,.1,.25,1) .12s both}
 @keyframes draw205{to{-webkit-mask-position:0 0;mask-position:0 0}}
 @media(prefers-reduced-motion:reduce){.draw205{-webkit-mask:none;mask:none;animation:none}}
+/* Alto contraste del sistema: los campos de color desaparecen, así que lo elegido y la acción llevan contorno. */
+@media(forced-colors:active){
+ :is([aria-pressed=true],[aria-current]:not([aria-current=false]),.chosen,input:checked+span){outline:2px solid Highlight;outline-offset:1px}
+ .shell81 nav button{outline-offset:-2px!important}
+ .field,.cover,.primary,.go,.play205,.studyDock81 button{border:1px solid CanvasText!important}
+}
 
 /* Un dibujo por técnica: basta por sí solo, sin recuadros de colores. */
 .tech203.tech203{width:42px;height:42px;border-radius:50%;background:none;color:var(--green)}.tech203>svg{width:100%;height:100%;fill:currentColor}
