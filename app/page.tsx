@@ -31,6 +31,7 @@ import {ResultSeries} from './ResultSeries'
 import {Sheet} from './Plan'
 import {useEffect,useRef,useState} from 'react'
 import {mark,land} from './glide.mjs'
+import {Brand,Landed,Opening} from './Opening'
 import {Previous,Agenda} from './practice'
 import {EvolutionFilters,EvolutionSummary,EvolutionCompare} from './Evolution'
 import {projection,filterDefaults,historyKey as evidenceKey,matchesExercise,cycleMatches} from './evolution.mjs'
@@ -46,7 +47,7 @@ import {capacityInfo,sizeText,checkedHistory,checkedRevision,RECENT_REVISIONS,DA
 import {deviceStore,deviceRecord,openDevice,prepareShell} from './replica.mjs'
 import {reconcile,compareText} from './reconcile.mjs'
 import {SyncError} from './persistence.mjs'
-import {Timer,NotebookPen,BookOpen,CalendarDays,History,Plus,Play,Pause,Check,Settings2,Trash2,RotateCcw,Grip,Copy} from 'lucide-react'
+import {Timer,NotebookPen,BookOpen,CalendarDays,History,Plus,Play,Pause,Check,Settings2,Trash2,RotateCcw,RotateCw,Grip,Copy} from 'lucide-react'
 import {teacher,initial,start as startLegacy,today,timeline,moveClock,categories,catalog,titles,phases,item} from './model'
 
 import {migrate,running,completed,freeze,recommendPlan,clone,notes,long,key,makeMeso,copies,id} from './engine.mjs'
@@ -108,14 +109,13 @@ function Account(){
  useEffect(()=>{let known=false;try{known=localStorage.getItem(FORMAT)==='piezas'}catch{}Promise.resolve(known).then(yes=>yes?enlarged():A({}));return ()=>close.current?.()},[])
  if(at?.repository)return <Diary key={at.grant.token} entityRepository={at.repository}/>
  const enter=async draft=>{E(true);try{return await enlarged(draft)}finally{E(false)}}
- if(at&&!at.error)return <><div hidden={entering}><Diary onEnlarged={enter}/></div>{entering&&<Opening/>}</>
- return <Opening error={at?.error}/>
+ if(at&&!at.error)return <><div hidden={entering}><Diary onEnlarged={enter}/></div>{entering&&<Opening waiting>{waiting}</Opening>}</>
+ return at?.error?<Opening>{said(at.error)}<div className="coverGo">{again()}</div></Opening>:<Opening waiting>{waiting}</Opening>
 }
-// Antes de tener el diario delante: la marca, qué pasa y qué se puede hacer.
-function Threshold({children}){return <main className="narrow loading"><img src="/aire.svg" width="76" height="76" alt=""/><h1>Aire</h1>{children}</main>}
-function Opening({error=''}){
- return <Threshold><p>{error||'Cargando…'}</p>{error&&<button className="dark" onClick={()=>location.reload()}>Volver a cargar</button>}</Threshold>
-}
+// La primera frase, en grande; lo demás, debajo.
+const said=text=>{const [title,...rest]=text.split(/\.\s+| · /),more=rest.join('. ');return <><h1>{title.replace(/\.$/,'')}</h1>{more&&<p>{more[0].toUpperCase()+more.slice(1).replace(/\.?$/,'.')}</p>}</>}
+const again=(label='Volver a cargar')=><button className="go" onClick={()=>location.reload()}><span className="disc"><RotateCw/></span><span>{label}</span></button>
+const waiting=<p role="status">Cargando…</p>
 export function Diary({local=false,fixture=null,entityRepository=null,onEnlarged=null,initialPlanDay=null,demoVersion=71}={}){
  // The entity repository is injected only by the isolated integration harness.
  // No real-account switch or hidden URL activation.
@@ -813,9 +813,9 @@ function restoreFile(file){
  }).catch(e=>{if(!local&&[401,403].includes(e.status))lockAccount();else alert((e.message||'Copia inválida.')+' No se aplicaron cambios.')}).finally(finishRecoveryAction)
 }
 
- if(locked)return <Threshold><p>El acceso a este diario está bloqueado. Vuelve a entrar con la cuenta original.</p><button className="dark" onClick={()=>location.reload()}>Volver a comprobar la cuenta</button></Threshold>
- if(!d)return <Threshold><p>{status}</p>{status!=='Cargando…'&&<><button className="dark" onClick={()=>location.reload()}>Volver a cargar</button>{badLocal!=null?<><button className="wide" onClick={()=>downloadRaw(badLocal,'Aire-memoria-local-recuperacion-'+today()+'.json')}>Descargar memoria sin modificar</button>{oversizedMemory(badLocal)&&<button className="wide" onClick={()=>download(oversizedMemory(badLocal),'Aire-diario-completo-'+today()+'.json')}>Descargar diario completo</button>}</>:!local&&<a href="/local/aire.html">Abrir versión local</a>}</>}</Threshold>
- if(proposalRefreshNeeded)return <Threshold><h2>{proposalRefreshNeeded==='applied'?'Propuesta confirmada en la cuenta':'Resultado pendiente de comprobar'}</h2><p>Actualiza la copia de este dispositivo antes de seguir editando. Podrás consultar el estado de la propuesta en Planificación. Tu copia local no se ha sustituido.</p><button className="wide dark" disabled={busy} onClick={refreshEntities}>Actualizar copia confirmada</button><button className="wide" onClick={()=>download(d)}>Descargar copia local</button></Threshold>
+ if(locked)return <Opening>{said('El acceso a este diario está bloqueado. Vuelve a entrar con la cuenta original.')}<div className="coverGo">{again('Volver a comprobar la cuenta')}</div></Opening>
+ if(!d)return status==='Cargando…'?<Opening waiting>{waiting}</Opening>:<Opening>{said(status)}<div className="coverGo">{again()}{badLocal!=null?<><button className="also205" onClick={()=>downloadRaw(badLocal,'Aire-memoria-local-recuperacion-'+today()+'.json')}>Descargar memoria sin modificar</button>{oversizedMemory(badLocal)&&<button className="also205" onClick={()=>download(oversizedMemory(badLocal),'Aire-diario-completo-'+today()+'.json')}>Descargar diario completo</button>}</>:!local&&<a className="also205" href="/local/aire.html">Abrir versión local</a>}</div></Opening>
+ if(proposalRefreshNeeded)return <Opening><h1>{proposalRefreshNeeded==='applied'?'Propuesta confirmada en la cuenta':'Resultado pendiente de comprobar'}</h1><p>Actualiza la copia de este dispositivo antes de seguir editando. Podrás consultar el estado de la propuesta en Planificación. Tu copia local no se ha sustituido.</p><div className="coverGo"><button className="go" disabled={busy} onClick={refreshEntities}><span className="disc"><RotateCw/></span><span>Actualizar copia confirmada</span></button><button className="also205" onClick={()=>download(d)}>Descargar copia local</button></div></Opening>
  const active=running(d),studyInfo=startInfo(d,active?.pid||d.chosen),studyEntry=studyInfo.error?null:studyInfo.entry,studyP=studyEntry?.p,studyC=studyEntry?.c
  const selectedEntry=findPlan(d,selected.p),c=selectedEntry?selectedEntry.c:d.cycles.find(x=>x.id===selected.c)||d.cycles[0],p=selectedEntry?.p
  const all=planEntries(d),libraryTargets=all.filter(({p})=>!d.sessions.some(s=>s.pid===p.id)),{entry:destination,group:destGroup}=libraryDestination(libraryTargets,libraryPick)
@@ -1004,7 +1004,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  const decision=review?reconcile(review.base,review.local,review.remote.diary,choices,{restore:review.restore}):null
  const warn=status.includes('exporta ahora')||save.entityBlocked||save.conflict||save.localConflict||status.includes('espacio')||status.includes('sin copia local')||status.includes('sin copia de estos cambios')||status.startsWith('Diario')||status.includes('Cuenta cambió')
  return <CatalogProvider value={{d,openExercise,browseLibrary}}><main className={tab===0?'shell81 studying81':'shell81'} style={{'--dir':dir}}><div inert={busy||undefined}><header>
- <div className="brand"><img src="/aire.svg" width="36" height="36" alt=""/><strong>Aire</strong></div>
+ <Brand>Aire</Brand>
  {tab!==0&&<><MainNav current={here} visit={visit}>{destinations.map(x=><button key={x.id} aria-label={x.name} aria-current={here===x.id?'page':undefined} className={here===x.id?'sel':''} onClick={()=>visit(x.id)}><NavIcon id={x.id}/>{x.label}</button>)}</MainNav><nav className="navProfile184" aria-label="Cuenta y ajustes"><button aria-current={here==='ajustes'?'page':undefined} className={here==='ajustes'?'sel':''} onClick={()=>visit('ajustes')}><NavIcon id="ajustes"/>Ajustes</button></nav></>}
  <button className="status" onClick={()=>entityRepository&&!save.entityBlocked&&save.localDurable!==false?syncEntities():local||warn||offline?go(4):save.pending?flush():go(4)}>{local&&!entityRepository?.account?<HardDrive size={17}/>:save.pending||warn||offline?<CloudOff size={17}/>:<CloudCheck size={18}/>} {status}</button></header>
  {remote&&!save.conflict&&<section className="notice205">Hay cambios de otro dispositivo.<button disabled={busy||save.busy||!!save.pending||!!active?.timer.at||!!entityRepository&&!!active} onClick={()=>entityRepository?refreshEntities():location.reload()}>Cargar cambios guardados</button></section>}
@@ -1131,5 +1131,5 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {routineSave&&<Sheet title="Guardar como rutina" close={()=>RS(null)}>{routineSave.prescription&&<button className="wide" onClick={()=>{d.templates.push(routineFromSession(routineSave,'original'));update();RS(null)}}>Plan original</button>}<button className="wide dark" onClick={()=>{d.templates.push(routineFromSession(routineSave,'final'));update();RS(null)}}>Configuración final de estudio</button></Sheet>}
  {historyEdit&&historyEdit.mode==='notes'&&<NoteEditor b={historyEdit.a.items[historyEdit.j]} r={historyEdit.r} history close={()=>HE(null)} save={xs=>{const {a,j,r}=historyEdit;setRoute(a.items[j],r,xs,{correction:true});correctResult(a,j,r);update();HE(null)}}/>}
  {historyEdit&&historyEdit.mode==='result'&&<Sheet title="Corregir resultado real" close={()=>HE(null)}><p>Los datos previstos y el resto de la sesión no cambian.</p>{fields(historyEdit.r,'bpm rating min play rest before after note',()=>HE({...historyEdit}))}<details><summary>Detalles opcionales</summary>{fields(historyEdit.r,'last sub reg keys quality control effort attempt ok',()=>HE({...historyEdit}))}</details><ResultSeries r={historyEdit.r} fields={fields} update={()=>HE({...historyEdit})}/><ReturnField r={historyEdit.r} update={()=>HE({...historyEdit})}/><LearningFields b={historyEdit.a.items[historyEdit.j]} r={historyEdit.r} update={()=>HE({...historyEdit})}/><button className="dark wide" onClick={()=>{const {a,j,r}=historyEdit;const error=resultError(a.items[j],r);if(error)return alert(error);correctResult(a,j,r);update();HE(null)}}>Guardar corrección</button></Sheet>}
- </div></main></CatalogProvider>
+ </div><Landed/></main></CatalogProvider>
 }
