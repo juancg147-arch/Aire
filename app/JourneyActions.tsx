@@ -6,7 +6,7 @@ import {sectionLabel} from './journey.mjs'
 import {dateText,validDay} from './agenda.mjs'
 
 export function ContextBack({route,onBack,label}){
- return <button className="flat contextBack76" onClick={onBack}><ChevronLeft size={20}/>{label||'Volver a '+sectionLabel(route?.tab??5)}</button>
+ return <button className="flat contextBack76" onClick={onBack}><ChevronLeft size={20}/>{label||'Volver a '+sectionLabel(route?.tab??5,route?.view)}</button>
 }
 export function ResumeStudy({s,resume}){
  if(!s||s.done)return null

@@ -77,7 +77,7 @@ try{
   assert.equal(legacyCalls,0);assert.equal(requests,0)
  })
  await test('Biblioteca → Plan: el ejercicio y su identidad llegan por los callbacks de la aplicación',async()=>{
-  app.click('Biblioteca');const lib=library()
+  app.click('Métodos');const lib=library()
   exercise=cleanCatalogueExercise(catalogueEntries(lib.d).find(e=>e.b.kind==='long').b)
   lib.add(exercise)
   const editor=app.props(x=>x.props.original&&x.props.save&&x.props.addingTo)
@@ -119,7 +119,7 @@ try{
   assert.equal(v.oid,s.oid)
  })
  await test('Corrección bibliográfica se refleja en Evolución sin reescribir sesión anterior',async()=>{
-  app.click('Biblioteca');const lib=library()
+  app.click('Métodos');const lib=library()
   const old=canonicalJSON(JSON.parse(JSON.stringify(lib.d.sessions.find(s=>s.sessionId===sessionId))))
   setCatalogPref(lib.d,'exercise',exerciseId(exercise),{name:'Identidad de prueba corregida'})
   lib.update();await saved()

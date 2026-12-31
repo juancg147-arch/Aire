@@ -14,7 +14,7 @@ const mine={'x-aire-ensayo':'1'},head=async()=>{const r=await fetch(origin+'/api
  await serverReady(server,origin+'/prueba/version',{log:()=>log})
  browser=await engines[engine].launch();const errors=[]
  const open=async(name,url='/')=>{const {defaultBrowserType,...options}=devices[name],context=await browser.newContext({...options,extraHTTPHeaders:mine}),p=await context.newPage();p.setDefaultTimeout(20000)
-  p.on('pageerror',e=>{if(!/due to access control checks\.$/.test(e.message))errors.push(e.message)});p.on('dialog',d=>{notes.push(d.message().slice(0,300));d.accept()});await p.goto(origin+url,{waitUntil:'domcontentloaded'});return {p,context,tab:n=>p.getByRole('navigation',{name:'Navegación principal'}).getByRole('button',{name:n}).click(),status:t=>p.locator('header .status').filter({hasText:t}).waitFor()}}
+  p.on('pageerror',e=>{if(!/due to access control checks\.$/.test(e.message))errors.push(e.message)});p.on('dialog',d=>{notes.push(d.message().slice(0,300));d.accept()});await p.goto(origin+url,{waitUntil:'domcontentloaded'});return {p,context,tab:n=>p.locator('header nav').getByRole('button',{name:n}).click(),status:t=>p.locator('header .status').filter({hasText:t}).waitFor()}}
  const notes=[];
  const offline=engine!=='webkit' // Playwright no simula la falta de red para los service workers de WebKit.
  const maker=await open('iPad Pro 11','/ensayo');await maker.p.getByRole('button',{name:'Crear diario de ejemplo'}).click();await maker.p.getByText('de 1,5 MB').waitFor();const before=await old()
