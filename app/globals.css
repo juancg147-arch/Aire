@@ -1973,3 +1973,5 @@ input[type=radio]:not(#x){-webkit-appearance:none;appearance:none;flex:none;box-
 .pair206>i{font-style:normal;white-space:nowrap}
 /* Una acción que todavía no se puede hacer dice por qué, y se tiene que poder leer. */
 .dark.dark:disabled{opacity:1;background:var(--fog);color:var(--muted)}
+/* La fecha y «Filtros» respiran cuando hay sitio. */
+@media(min-width:381px){.evolutionB4>.evoFilterB4{column-gap:14px}}
