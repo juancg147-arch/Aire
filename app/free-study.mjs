@@ -1,6 +1,7 @@
 // Cola de un estudio libre antes de crear la sesión. No lee resultados, no elige ejercicios ni cambia el diario.
 // `rests[i]` es el descanso entre el ejercicio i y el siguiente: null, o minutos si empieza otra tanda.
 import {catalogueEntries,cleanCatalogueExercise,findExercises,methodsFor} from './catalogue.mjs'
+import {finalExercise} from './agenda.mjs'
 import {exerciseId} from './identity.mjs'
 import {exKey} from './practice.mjs'
 import {freshId} from './notes.mjs'
@@ -18,7 +19,9 @@ function fresh(b){
 }
 export function freeCatalogue(d){
  const entries=catalogueEntries(d),byId=new Map(entries.map(e=>[e.id,e])),recent=new Map()
- for(let i=d.sessions.length-1;i>=0&&recent.size<RECENT;i--)for(const b of d.sessions[i].items){
+ for(let i=d.sessions.length-1;i>=0&&recent.size<RECENT;i--)for(const [j,row] of d.sessions[i].items.entries()){
+  // Lo ajustado en Ciclos o en el recorrido de esa sesión está en su resultado.
+  const b=finalExercise(row,d.sessions[i].results?.[j])
   const key='reciente:'+JSON.stringify([exKey(b),b.fragment||'',b.practice||'']),e=byId.get(exerciseId(b))
   // Cada parte, y la práctica sin instrumento, son opciones distintas.
   // Conserva los parámetros con los que se estudió, no los de la ficha.

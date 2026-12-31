@@ -1,7 +1,7 @@
 // #190 · Cola del estudio libre. Datos ficticios. Uso: node scripts/check-aire-190.mjs
 import assert from 'node:assert/strict'
 import {fixture} from './b4-fixture.mjs'
-import {addPlan,startInfo} from '../app/agenda.mjs'
+import {addPlan,startInfo,routineFromSession} from '../app/agenda.mjs'
 import {begin,key} from '../app/engine.mjs'
 import {total,ready,groupPlan} from '../app/blocks.mjs'
 import {exKey} from '../app/practice.mjs'
@@ -37,6 +37,15 @@ const hc=freeCatalogue(split);for(const half of halves.items){
  assert.equal(row.fragment,half.fragment);assert.equal(key(row),key(half),'misma condición de comparación');assert.notEqual(row.slotId,half.slotId);assert.equal(row.group,0)
 }
 for(const e of hc.recent)assert.equal(key(pickedExercises(hc,[e.key])[0]),key(e.b),'lo elegido es lo que se mostraba')
+// Recientes usa la configuración final: series de Ciclos y recorrido de la sesión, sin medidas ni marcas.
+const tuned=structuredClone(d),two=addPlan(tuned,{title:'Ajustada',groups:[{title:'',pause:0}],items:[{...ex('Series ficticias'),group:0},{method:'Ficticio',name:'Notas largas ficticias',c:1,kind:'long',min:5,group:0}]},null).p,ts=begin(null,two)
+Object.assign(ts.results[0].q??={},{enabled:true,on:20,off:12,count:4,countdownSeconds:5,auto:false,autoRest:false})
+ts.results[1].noteRoute=[{id:'n1',note:'Sol4',on:9,off:11,dynamic:'p',mark:'Bien',actualOn:8,attemptId:'a'}];ts.done=true;tuned.sessions.push(ts)
+const tc=freeCatalogue(tuned),pick=n=>pickedExercises(tc,[tc.recent.find(e=>e.b.name===n).key])[0],a=pick('Series ficticias'),l=pick('Notas largas ficticias')
+assert.deepEqual([a.play,a.rest,a.attempt,a.countdownSeconds,a.autoNext,a.autoRest],[20,12,4,5,false,false])
+assert.deepEqual([l.noteRoute.length,l.noteRoute[0].note,l.noteRoute[0].on,l.noteRoute[0].off],[1,'Sol4',9,11]);for(const k of ['mark','actualOn','attemptId'])assert(!l.noteRoute[0][k],k)
+assert.deepEqual([a,l].map(b=>key(b)),routineFromSession(ts,'final').items.map(b=>key(b)),'igual que al guardar la sesión como rutina')
+assert.equal(two.items[0].play,undefined,'el plan de origen no cambia')
 // Ordenar no mueve los descansos; fuera de rango no hace nada.
 const q=make([null,5,null],'A','B','C','D'),up=moveExercise(q,2,1)
 assert.equal(names(up),'ACBD');assert.deepEqual(up.rests,[null,5,null]);assert.equal(moveExercise(q,0,-1),q);assert.equal(moveExercise(q,3,4),q)
