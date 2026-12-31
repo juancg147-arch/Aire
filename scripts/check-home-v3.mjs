@@ -61,9 +61,15 @@ try{
  occurrenceFor(d,later.id).date=addDays(day,1)
  assert.match(home(),/Ver registro/)
  assert.match(home(),/class="sessionRecord"/)
- // Propuesta B (#202): la portada es la propia sesión en un trazo, sin fotografías ni peticiones; un tramo por ejercicio.
+ // #202: la portada es la propia sesión dibujada, sin fotografías ni peticiones: un trazo por ejercicio y una línea por tanda.
  assert.doesNotMatch(main,/url\(|<img|https?:\/\/(?!www\.w3\.org)/)
- const line=main.slice(main.indexOf('class="phrase'),main.indexOf('class="go"'))
- assert.equal((line.match(/<i[ >]/g)||[]).length,p.items.length,'un tramo por ejercicio')
+ const score=main.slice(main.indexOf('class="score205"'),main.indexOf('class="go"'))
+ assert.equal((score.match(/data-i=/g)||[]).length,p.items.length,'un trazo por ejercicio')
+ assert.equal((score.match(/<g /g)||[]).length,p.groups.length,'una línea por tanda')
+ // Por tocar, todos llevan tinta; en marcha, el punto dice dónde se está y lo que falta queda en claro.
+ assert.equal((score.match(/class="ink205"/g)||[]).length,p.items.length)
+ assert.doesNotMatch(main,/here205/)
+ assert.equal((paused.match(/class="here205"/g)||[]).length,1)
+ assert.match(paused,/class="next205"/)
  console.log('OK Inicio V3 · cita y conflicto, sin plan, varias sesiones, vuelta desde otra fecha, reanudar y registro.')
 }finally{rmSync(dir,{recursive:true,force:true})}

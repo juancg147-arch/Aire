@@ -29,7 +29,6 @@ export const homeStyles = `
 [data-aire-home] .homeDayGridB2>div>.row {flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 2px 10px}
 [data-aire-home] .homeDayGridB2>div>.row h2 {margin:0;font-size:1.12rem;letter-spacing:-.015em}
 [data-aire-home] .homeDayGridB2 .sub {color:var(--muted)}
-[data-aire-home] .todayTitle202 {font-size:1.2rem}
 [data-aire-home] .studyShortcuts {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0;padding:0;border:0}
 [data-aire-home] .studyShortcuts button {justify-content:flex-start;gap:10px;min-height:60px;margin:0;padding:10px 16px;border-radius:20px;background:var(--fog);color:var(--ink);font-size:1rem;text-align:left}
 [data-aire-home] .studyShortcuts svg {flex:none;color:var(--green)}
