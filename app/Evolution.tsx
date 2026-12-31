@@ -13,7 +13,9 @@ import {Sheet} from './Plan'
 import {categories,today} from './model'
 import {dateText,addDays} from './agenda.mjs'
 import {sectionName} from './blocks.mjs'
-import {offInstrument} from './practice-mode.mjs'
+import {offInstrument,practiceLabel} from './practice-mode.mjs'
+import {recentResults} from './evolution-highlights.mjs'
+import {exerciseIdentity} from './presentation.mjs'
 import {Identity} from './ExerciseIdentity'
 import {secondsText,dynamicsText} from './parameters.mjs'
 import {projection,filterDefaults,exerciseOptions,filteredExerciseOptions,periodExport,conditions,noteEvidence,metricEvidence,satisfactory,number,metricValue,rowTimes,isExerciseFilter,historyKey} from './evolution.mjs'
@@ -163,21 +165,40 @@ function ExerciseProgress({d,p,drill}){
  {filtered.map((x,i)=><button key={i} className="evoSourceB4" onClick={()=>drill({title:'Intento · '+x.note,rows:[x.row]})}><span><b>{x.note} · {x.mark}</b><small>{shortDate(x.row.date)} · Previsto {x.plannedOn} s / {x.plannedOff} s · {x.referenceTempo} BPM de referencia</small><small>Dinámica prescrita: {dynamicsText(x)}</small></span><b>{secondsText(x.on)}<small>Descanso real {secondsText(x.off)}</small></b></button>)}</>}
  </section>
 }
+export function RecentResults({rows,history}){
+ const highlights=recentResults(rows)
+ if(!highlights.length)return <section><h2>Resultados del periodo</h2>
+ <p className="sub">{rows.length?'Para ver aquí un resultado, anota una valoración o cómo ha salido una serie.':'Aún no hay resultados para esta selección. Prueba otro periodo o cambia los filtros.'}</p></section>
+ return <section><h2>Resultados del periodo</h2>
+ {highlights.map(({row,lines})=>{
+  const identity=exerciseIdentity(row.b,row.r)
+  return <button type="button" className="evoSourceB4" key={row.id+'-'+row.j} onClick={()=>history(row.session,row.j)}>
+   <span><small>{[shortDate(row.date),identity.method,practiceLabel(row.b)].filter(Boolean).join(' · ')}</small>
+   <b>{identity.title}</b>
+   {lines.map((line,i)=><small key={i}>{line}</small>)}</span>
+   <ChevronRight size={17} aria-hidden="true"/>
+  </button>
+ })}
+ </section>
+}
 export function EvolutionSummary({d,p,f,set,history,openPlan,copy,download,update}){
  const [source,S]=useState(null),drill=x=>S(x)
  const t=p.times
  const stat=(label,key,value,sub)=> <Stat label={label} value={value} sub={sub} onClick={()=>drill(sourcesFor(p,key))}/>
  return <>
- <section className="evoPrimaryB4"><h2>Estudio registrado</h2><div className="evoStatsB4">
+ <RecentResults rows={p.rows} history={history}/>
+ <CheckList d={d} now={today()} drill={drill}/>
+ {f.exercise&&<ExerciseProgress key={f.exercise} d={d} p={p} drill={drill}/>}
+ <Fold title="Sesiones y tiempos" note={sessionCount(p.sessions.length)}>
+ <div className="evoPrimaryB4"><div className="evoStatsB4">
  {stat('Ejecución','play',p.coverage.play?duration(t.play):'—',p.coverage.play+'/'+p.rows.filter(x=>!offInstrument(x.b)).length+' ejercicios con dato')}
  {p.coverage.off>0&&stat('Sin instrumento','off',duration(t.off),'Tiempo separado de la ejecución')}{stat('Total registrado','total',t.measured?duration(t.total):'—')}{stat('Sesiones','session',p.sessions.length,p.sessions.filter(s=>s.partial).length+' '+(p.sessions.filter(s=>s.partial).length===1?'incompleta':'incompletas'))}
  </div><details className="detail53"><summary>Descansos y detalle del tiempo</summary><div className="evoMetaB4"><button className="flat" onClick={()=>drill(sourcesFor(p,'rest'))}>Descansos: {p.coverage.rest||p.coverage.blockRest?duration(t.rest):'—'}</button><button className="flat" onClick={()=>drill(sourcesFor(p,'other'))}>Otros: {p.coverage.other||p.coverage.countdown?duration(t.other):'—'}</button><button className="flat" onClick={()=>drill(sourcesFor(p,'unknown'))}>Sin clasificar: {t.measured?duration(t.unknown):'—'}</button></div>
  <p className="sub">{p.coverage.measured} de {p.coverage.registered} ejercicios con tiempo registrado. {many(p.activeDays,'día')} con registros{p.days!=null?' de '+p.days+' transcurridos':''}.{p.restDays.length?' '+many(p.restDays.length,'día etiquetado','días etiquetados')+' de descanso.':''}</p></details>
- {!p.sessions.length&&<p>Aún no hay registros en esta selección. Puedes consultar la planificación más abajo.</p>}
- {p.external.length>0&&<button className="evoSourceB4" onClick={()=>drill(sourcesFor(p,'external'))}><span><b>Actividades externas</b><small>Separadas de Estudio · {p.externalCoverage}/{p.external.length} con duración</small></span><b>{p.externalCoverage?duration(p.externalMinutes*60):'—'}<ChevronRight size={17}/></b></button>}</section>
- <CheckList d={d} now={today()} drill={drill}/>
+
+ {p.external.length>0&&<button className="evoSourceB4" onClick={()=>drill(sourcesFor(p,'external'))}><span><b>Actividades externas</b><small>Separadas de Estudio · {p.externalCoverage}/{p.external.length} con duración</small></span><b>{p.externalCoverage?duration(p.externalMinutes*60):'—'}<ChevronRight size={17}/></b></button>}</div>
+ </Fold>
  <GoalHistory {...{d,p,f,set,drill}}/>
- {f.exercise&&<ExerciseProgress key={f.exercise} d={d} p={p} drill={drill}/>}
  <Daily p={p} drill={drill}/><Distribution p={p} drill={drill} setExercise={exercise=>set({...f,exercise})}/><Compliance p={p} drill={drill}/>
  <Fatigue p={p} drill={drill} limit={d.fatigueLimit} changeLimit={v=>{if(v===null)delete d.fatigueLimit;else d.fatigueLimit=v;update()}}/>
  <Fold title="Compartir datos"><div className="grid"><button onClick={()=>copy(JSON.stringify(periodExport(p),null,2))}>Copiar para ChatGPT</button><button onClick={()=>download(periodExport(p))}>Exportar selección</button></div></Fold>
