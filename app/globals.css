@@ -274,10 +274,6 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 @media(min-width:700px){.libActionsB5{grid-template-columns:repeat(3,minmax(0,1fr))}.libActionsB5 button:last-child{grid-column:auto}.libCardB5{padding:14px 18px}}
 
 /* V3 · #185 · Métodos: cubiertas tipográficas propias, filtro por técnica e índice. */
-.libOpenB5>.cover185{flex:none;display:grid;place-items:center;width:42px;height:54px;margin-right:6px;border-radius:4px 9px 9px 4px;border-left:4px solid #0003;color:#faf9f5;font:600 1.15rem/1 Georgia,"Times New Roman",serif;background:#155d50}
-.libOpenB5>.tone185-1{background:#142f2a}.libOpenB5>.tone185-2{background:#85582a}.libOpenB5>.tone185-3{background:#3b5a78}
-.libOpenB5>.cover185+span{flex:1}
-.purpose185{display:block;margin:0}.purpose185 select{font-size:16px;min-height:44px;width:100%;max-width:100%;min-width:0}
 .libDetailB5 .libSearchB5{margin-top:10px}.indexGroup185{margin-top:16px}.indexGroup185 h4{margin:0;padding-bottom:4px;border-bottom:1px solid #b9cdc5}
 .libItemB5 .status185{display:block;margin-top:4px;color:var(--muted);font-size:.82rem;font-weight:400}
 
@@ -883,15 +879,12 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 @media(min-width:721px){.choices202{grid-template-columns:1fr 1fr}.choice202+.choice202{border-top:0;border-left:1px solid var(--line)}}
 
 /* Número, ejercicio y minutos: la misma fila en Inicio y en Lista. */
-.num202{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--fog);color:var(--green);font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
-.done202{background:var(--green);color:white}
 .min202{flex:none;color:var(--muted);font-size:.86rem;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 .today202 ol{list-style:none;margin:0;padding:0}
 .today202 li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 .today202 li .identity82{flex:1}
 .today202 li .identity82>b{font-size:.98rem}
 .today202 li .identity82 .method82{margin:0;font-size:.8rem;font-weight:600}
-.today202 li[aria-current] .num202{background:var(--green);color:white}
 .today202 .trackHead{margin:14px 0 6px}
 .today202 .trackHead span{background:none;padding:0;text-align:left}
 .sessionCover .heroAppointmentB2.heroAppointmentB2{box-shadow:none}
@@ -914,22 +907,17 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 .plain202>.w71history>summary>.w75progress{grid-column:1;margin-top:0}
 
 /* Métodos: buscar en una línea y una fila por método. */
-.find202{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:8px 0 4px}
-.find202 .purpose185>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.find202>button{min-height:44px;margin:0;font-size:.9rem;padding-inline:12px}
 .libLinks202{display:flex;align-items:center;gap:2px;min-height:44px;margin:0}
 .libLinks202>:first-child{margin-right:auto}
 @media(max-width:360px){.libLinks202{gap:0;margin-inline:0}.libLinks202>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.libLinks202>button:nth-child(2){margin-right:auto}.libLinks202>button{padding-inline:6px}.libLinks202>span+button{padding-left:0}}
 .libLinks202>span{color:var(--muted);font-size:.88rem}
 .libLinks202>button{gap:5px;margin:0;padding:8px;font-size:.88rem;min-height:44px;white-space:nowrap}
 .libLinks202>button:first-child{padding-inline:0 8px}.libLinks202>button:last-child{margin-right:-8px}
-.libraryB5>.tabset{margin:0}.libraryB5>:is(.libSearchB5,.find202,.libLinks202),.libraryB5>.plain202{margin-block:0}.find202 .purpose185 select{margin:0}
+.libraryB5>.tabset{margin:0}.libraryB5>:is(.libSearchB5,.libLinks202),.libraryB5>.plain202{margin-block:0}
 .plain202>.libCardB5.libCardB5{padding:2px 6px 2px 14px!important}
 .libCardB5 .libOpenB5{gap:10px;min-height:68px}
 .libCardB5 .uses202.uses202{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .libCardB5:has(>.libDetailB5) .uses202.uses202{display:none}
-.libOpenB5>.cover185{width:36px;height:46px;font-size:1rem;margin-right:2px}
-.libOpenB5>.tone185-3{background:#28626d}
 .libCardB5:has(>.libDetailB5) .libOpenB5>svg{transform:rotate(-90deg)}
 .libDetailB5>p:first-child{margin-top:12px}
 .libDetailB5 .indexGroup185 h4{font-size:.86rem;color:var(--muted);margin:18px 0 0;padding-bottom:6px;border-color:var(--line)}
@@ -951,8 +939,6 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 .diaryRow202{display:grid;gap:1px;min-width:0}
 .diaryRow202 small{color:var(--muted);font-weight:400;font-size:.86rem}
 .diary202>details>summary{min-height:58px}
-.quiet202{background:transparent;border-color:transparent;box-shadow:none;padding-inline:16px}
-.quiet202>summary{color:var(--muted);font-size:.9rem;font-weight:500}
 
 /* Lista de la sesión: una fila por ejercicio; tocar abre, «Registrar» apunta. */
 .list202 .item202{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line)}
@@ -964,16 +950,14 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 .itemActions202{display:flex;gap:8px;margin:0}
 .itemActions202>button{min-height:44px;margin:0;font-size:.88rem;padding:8px 0 8px 14px}
 .now202{grid-template-columns:minmax(0,1fr)!important;background:white;border:1px solid var(--line)!important;border-radius:16px;padding:2px 14px 14px;box-shadow:0 2px 14px #142f2a08}
-.now202 .num202:not(.done202){background:var(--green);color:white}
 .now202 .itemActions202>button{flex:1;padding-inline:10px}
 .list202 div:has(>.now202)+div>.item202,.list202>div:first-child>.item202:first-child{border-top:0}.list202:has(>div:first-child>.item202:first-child){margin-top:14px}
 
 /* Registrar y finalizar: decidir sin desplazarse; el detalle queda debajo. */
-.foot202{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--line);margin:12px -16px 0;padding:10px 16px max(14px,env(safe-area-inset-bottom));display:grid;gap:8px}
+.foot202{position:sticky;bottom:0;z-index:2;background:var(--paper);margin:12px 0 0;padding:10px 0 max(14px,env(safe-area-inset-bottom));display:grid;gap:8px;box-shadow:0 -10px 10px -4px var(--paper)}
 .foot202>*{margin:0!important}.foot202 [role=alert]{color:#923511}
-.foot202 .next725{border:0;padding:0;display:flex;align-items:baseline;gap:6px;font-size:.88rem}
-.foot202 .next725 b{font-size:.92rem}
-dialog:has(.foot202){max-height:94dvh;padding-bottom:0}
+.foot202 .next725{border:0;padding:0;display:flex;align-items:baseline;gap:6px;font-size:1rem}.foot202 .next725 b{font-size:1rem}
+dialog:has(.foot202){max-height:94dvh}
 .result718>small{margin:2px 0 10px}
 .result718 .ratings{margin-block:8px 10px}
 .end202>h3:first-child{margin-top:4px}
@@ -1129,7 +1113,7 @@ input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding
 .navList184.navList184 button{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:92px;margin:0;padding:12px 14px;border-radius:16px}
 .navList184 button>svg{width:26px;height:26px;color:var(--green)}.navList184 small{margin-top:1px;line-height:1.3;font-weight:400;color:var(--muted)}
 @media(max-height:600px){.navList184.navList184 button{min-height:62px;padding:8px 12px;gap:4px}.navList184 small{display:none!important}}
-.appointmentB2:not(.heroAppointmentB2) .direct717{display:grid}.other202.now204{margin-top:0;font-size:.92rem;color:var(--muted);letter-spacing:0}
+.appointmentB2:not(.heroAppointmentB2) .direct717{display:grid}
 .next204 button{white-space:nowrap;padding-inline:8px;font-size:.94rem}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
@@ -1138,7 +1122,7 @@ input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding
 .progress203>details:not(#x){background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0;margin:0;padding-inline:0!important}
 .progress203>details>summary{min-height:48px;margin:0;padding-block:11px;font-size:.96rem}
 .records203{margin:8px 0;border-bottom:1px solid var(--line)}
-.records203>details>summary.summary203,.diary202 .records203>details>summary{display:flex;align-items:center;gap:12px;min-height:62px;padding-block:9px}
+.diary202 .records203>details>summary{display:flex;align-items:center;gap:12px;min-height:62px;padding-block:9px}
 .records203>details>summary .identity82{flex:1;min-width:0}.records203>details>summary .identity82 .method82{margin:0;font-size:.8rem}
 .records203>details>summary>small{color:var(--muted);font-weight:400;font-size:.84rem}.records203>details>summary::before{order:9;margin:0;float:none}
 
@@ -1240,7 +1224,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 @media(forced-colors:active){
  :is([aria-pressed=true],[aria-current]:not([aria-current=false]),.chosen,input:checked+span){outline:2px solid Highlight;outline-offset:1px}
  .shell81 nav button{outline-offset:-2px!important}
- .field,.cover,.primary,.go,.play205,.studyDock81 button{border:1px solid CanvasText!important}
+ .field,.cover,.primary,.go,.studyDock81 button{border:1px solid CanvasText!important}
 }
 
 /* Un dibujo por técnica: basta por sí solo, sin recuadros de colores. */
@@ -1469,10 +1453,8 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 .recap719 p,.recap719 .totals719 span{font-size:1rem}.recap719 .totals719 span{color:var(--muted);font-weight:450}.end202 .totals719 span{display:block}
 .end202 :is(.totals719 b,.time719){color:var(--muted);font-size:1rem;font-weight:450;line-height:1.3}.end202 :is(.totals719,.time719) strong{display:block;margin-bottom:4px;color:var(--ink);font:600 3.1rem/.95 var(--digits);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .end202>.grid{align-items:end}.identity82>.sub{text-wrap:balance}
-.foot202 .next725{font-size:1rem}.foot202 .next725 b{font-size:1rem}
 /* El pie de una hoja llega hasta abajo del todo, y lo que pasa por detrás se desvanece, como en la barra de Estudio. */
-.foot202.foot202{margin-inline:0;padding-inline:0;border-top:0;box-shadow:0 -10px 10px -4px var(--paper)}
-dialog:not(.pageSheet):has(.foot202,.save205,.w75footer){padding-bottom:0}
+dialog:not(#x):has(.foot202,.save205,.w75footer,.adjustFoot){padding-bottom:0}
 
 /* Evolución: un campo para el ejercicio elegido, y cifras que se leen de lejos. */
 .pick203{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;min-height:0;margin:10px 0 0;padding:20px 20px 22px 22px;border-radius:32px;background:var(--field);color:var(--ink)}
@@ -1499,7 +1481,7 @@ section{border-color:transparent;background:var(--fog)}.study section.solo{paddi
 .entry184>h2,.other202{font-size:1.2rem}
 @media(max-width:720px){.shell81 nav:not(.navProfile184){background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}}
 /* El pie fijo llega hasta el borde de la hoja: no asoma texto por debajo. */
-dialog:has(.w75footer){padding-bottom:0}.w75footer{bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.w75footer{bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
 .pickList81{gap:0;padding:0}.pickList81 button{min-height:64px;padding:12px 4px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}.pickList81 button:first-child{border-top-color:transparent}.pickList81.pickList81 .chosen{margin-block:2px;padding-inline:14px;border-color:transparent;border-radius:20px;background:var(--sage)}.pickList81 .chosen+button{border-top-color:transparent}
 .navList184.navList184{gap:8px}.navList184.navList184 button{gap:4px;min-height:84px;padding:10px 14px;border:0;border-radius:20px;background:var(--fog)}.navList184 button.sel.sel{background:var(--field)}.navList184 small{font-size:.92rem;line-height:1.22}.navList184 button>svg{color:var(--ink)}
 
@@ -1508,7 +1490,7 @@ dialog:has(.w75footer){padding-bottom:0}.w75footer{bottom:0;padding-bottom:max(1
  .cover .count205{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.sessionCover .cover>h2{font-size:min(2.2rem,calc(var(--col)/var(--long,5)))}
  .sessionCover .go{gap:10px;min-height:58px;padding-right:0;font-size:1.2rem}.sessionCover .go>.disc{width:58px;height:58px}.sessionCover .go>.disc svg{width:25px;height:25px}.also205{padding:0 14px;font-size:1rem}.coverGo{gap:8px}
   .planHead200{flex-wrap:nowrap}main.shell81 .planHead200.planHead200>h1{font-size:min(1.9rem,9.4vw);overflow-wrap:normal}.planHead200 .w71entry{padding-inline:12px}
- .find202{gap:6px}.find202 .purpose185 select{padding:0 28px 0 12px;background-position:right 9px center;letter-spacing:-.02em}.find202>button{padding-inline:10px;gap:5px}
+ 
  .end202 .recap719{column-gap:16px}.end202 :is(.totals719,.time719) strong{font-size:2.7rem}
  .evolutionB4>.evoFilterB4 .evoFilterTopB4{gap:6px}.evolutionB4>.evoFilterB4>details>summary{padding-inline:2px}.evolutionB4>.evoFilterB4>details>summary>svg{display:none}.evoRangeB4{font-size:.86rem}.evolutionB4>.evoFilterB4 .evoPeriodB4 select{padding:0 26px 0 12px;background-position:right 9px center}
 }
@@ -1696,7 +1678,7 @@ main.shell81 .planCover205 h1{margin:0;font-size:clamp(2.2rem,9.6vw,3.7rem);font
 .about204 :is(.line205,.row205){max-width:320px;margin-top:10px}.about204 .row205{display:block;width:calc(var(--n)*46px - 10px);height:22px}
 .play204.play204{background:var(--sage);color:var(--ink)}.routine204:has(details[open])>.play204{background:var(--now);color:#0d3931}
 @media(max-width:365px){
- .planBar202.planBar202{flex-wrap:nowrap;gap:6px}.planBar202>.tabset.tabset{flex:1 1 0}.planBar202 .tabset.tabset button{padding-inline:2px;font-size:.92rem}.planBar202>button,.planBar202 .w71entry{padding-inline:11px;font-size:.92rem}
+ .planBar202.planBar202{gap:6px}.planBar202>.tabset.tabset{flex:1 1 6.2rem}.planBar202 .tabset.tabset button{padding-inline:2px;font-size:.92rem}.planBar202>button,.planBar202 .w71entry{padding-inline:11px;font-size:.92rem}
  .calendarB2:not(.weekB2) .calendarHeadB2 h2{font-size:1.14rem}.calendarB2:not(.weekB2) .calendarActionsB2 button{min-width:40px}
 }
 
@@ -1739,7 +1721,7 @@ dialog details>.note:first-of-type,dialog summary+.note{margin:0 0 6px}
 dialog button:not(.dark,.soft,.flat,[aria-pressed],[aria-label],.tabset *,.pickList81 *,.navList184 *,.chosen){border:0;background:var(--fog)}
 dialog .dark.wide.wide{min-height:58px;margin:24px 0 0;font-size:1.14rem}dialog .dark.wide.wide+.wide{margin:8px 0 0}dialog .wide.flat{min-height:50px;font-weight:550}
 dialog :is(.wide.soft,.grid>button,.cta>button){min-height:50px;font-size:1.04rem}
-.save205{position:sticky;bottom:0;z-index:2;display:grid;gap:8px;margin:24px 0 0;padding:12px 0 max(14px,env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -10px 10px -4px var(--paper)}dialog:has(.save205){padding-bottom:0}
+.save205{position:sticky;bottom:0;z-index:2;display:grid;gap:8px;margin:24px 0 0;padding:12px 0 max(14px,env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -10px 10px -4px var(--paper)}
 dialog .save205>.wide.wide.wide{margin:0}.save205:has(.soft){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
 @media(max-width:380px){.save205 .wide.wide{font-size:1rem;padding-inline:10px}}
 
@@ -1803,7 +1785,7 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 /* En el teléfono, las hojas suben desde abajo: todo el ancho y la acción junto al pulgar. */
 @media(max-width:720px){
  dialog:not(.pageSheet){width:100%;max-width:100%;max-height:min(94dvh,calc(100dvh - 24px));margin:auto 0 0;padding:0 20px max(20px,env(safe-area-inset-bottom));border-radius:32px 32px 0 0}
- dialog.pageSheet{padding-inline:20px}dialog:not(#x):has(.foot202){padding-bottom:0}.foot202.foot202{margin-inline:-20px;padding-inline:20px}
+ dialog.pageSheet{padding-inline:20px}.foot202{margin-inline:-20px;padding-inline:20px}
 }
 /* iPhone pequeño: las mismas cifras, un punto más juntas. */
 @media(max-width:380px){
@@ -1875,8 +1857,7 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 @media(min-width:721px){.choices202 .choice202{padding-right:16px}.choices202 .choice202:nth-child(even){padding-left:20px}.choice202:nth-child(odd){border-left:0}.choice202:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(min-width:681px){dialog .w71 .w71grid>div>h3:first-child{margin-top:12px}}dialog :is(.series737,.transfer735){max-width:none;margin-inline:0}
 :root dialog .grid:has(input[type=date]){grid-template-columns:repeat(auto-fit,minmax(min(100%,8.1rem),1fr))}
-/* El pie de Resultado y Resumen, como en las demás hojas. */
-.foot202{margin-inline:-22px;padding-inline:22px;border-top:0;box-shadow:0 -10px 10px -4px var(--paper)}.recap719 p{text-wrap:balance}
+.recap719 p{text-wrap:balance}
 /* Organizar sesión: una fila por ejercicio; tocarla abre sus opciones. */
 section.queueGroup.queueGroup{margin:26px 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}.queueGroup>.row{align-items:baseline;margin:0;padding-bottom:10px}.queueGroup>.row>b{font-size:1.3rem;font-weight:640;letter-spacing:-.03em}.queueGroup>.row>span{color:var(--muted)}
 .queueRow.queueRow{position:relative;padding:14px 0;border-top:1px solid var(--line)}.queueRow>:is(b,small){display:block;padding-right:40px}.queueRow>b{font-size:1.1rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}.queueRow>small{margin:3px 0 0;font-size:.95rem;line-height:1.35}
@@ -1885,7 +1866,7 @@ section.queueGroup.queueGroup{margin:26px 0 0;padding:0;border:0;border-radius:0
 /* Un nombre con partes se lee seguido también dentro de una fila. */
 .evoSourceB4 b :is(.glue,.rest).rest,.evoSourceB4 b .glue.glue{display:inline}
 /* Los campos con forma de tecla: el periodo y las técnicas. */
-:root :is(.evoFilterTopB4 .evoPeriodB4>label:first-child,.find202 .purpose185) select:not(#x){min-height:46px;margin:0;padding:0 34px 0 18px;border:0;border-radius:23px;background-color:var(--fog);background-position:right 14px center;box-shadow:none;font-size:1.02rem!important;font-weight:600;letter-spacing:-.01em}
+:root .evoFilterTopB4 .evoPeriodB4>label:first-child select:not(#x){min-height:46px;margin:0;padding:0 34px 0 18px;border:0;border-radius:23px;background-color:var(--fog);background-position:right 14px center;box-shadow:none;font-size:1.02rem!important;font-weight:600;letter-spacing:-.01em}
 :root .tanda204 .blockTitle:not(#x)::placeholder{color:var(--ink);font-weight:640}:root .tanda204 .blockTitle:not(#x){border:0;font-size:1.34rem!important;font-weight:640;letter-spacing:-.03em}
 .libSearchB5.libSearchB5{position:relative;gap:0;padding:0;border:0;border-radius:27px;background:none;color:var(--muted)}.libSearchB5.libSearchB5>svg{position:absolute;left:20px;pointer-events:none}:root .libSearchB5>input[type=search]:not(#x){padding:4px 14px 4px 50px;text-overflow:ellipsis}:root .libSearchB5>input[type=search]:placeholder-shown:not(#x){font-size:1rem!important}
 main :is(details,.progress203,.compare205) :is(.grid,.trio){gap:0 20px;margin:0;align-items:end}main :is(details,.progress203,.compare205) .grid.grid:has(>button){gap:8px;margin:16px 0 0}main details .grid>button{margin:0}main details .grid:has(>button)+.wide{margin-top:8px}
@@ -1918,7 +1899,7 @@ main :is(details,.progress203,.compare205) :is(.grid,.trio){gap:0 20px;margin:0;
 /* Ajustar solo hoy: el ejercicio y sus minutos, entre cuatro teclas redondas. */
 dialog section:has(.counter){margin:22px 0 0;padding:0;border:0;border-radius:0;background:none}dialog section:has(.counter)>small{display:block;margin:0 0 8px;color:var(--ink);font-size:1.3rem;font-weight:640;letter-spacing:-.03em}dialog section:has(.counter)>div:not(.counter){padding:14px 0 16px;border-top:1px solid var(--line)}
 dialog section:has(.counter)>div>p{margin:0 0 10px;color:var(--ink);font-size:1.08rem;font-weight:600;letter-spacing:-.02em}.counter.counter{grid-template-columns:48px 48px 1fr 48px 48px;gap:6px;margin:0}.counter.counter>button{min-width:0;min-height:48px;padding:0;border-radius:50%;font-variant-numeric:tabular-nums}.counter.counter>b{font-size:1.3rem;font-weight:640;letter-spacing:-.03em}
-.adjustFoot.adjustFoot{margin:20px 0 0;padding:12px 0 max(14px,env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -10px 10px -4px var(--paper)}.adjustFoot>b{font-size:1rem;font-weight:500;color:var(--muted)}.adjustFoot>.grid.grid{margin:0}dialog:not(#x):has(.adjustFoot){padding-bottom:0}
+.adjustFoot.adjustFoot{margin:20px 0 0;padding:12px 0 max(14px,env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -10px 10px -4px var(--paper)}.adjustFoot>b{font-size:1rem;font-weight:500;color:var(--muted)}.adjustFoot>.grid.grid{margin:0}
 /* Adaptar la sesión: una fila más, como sus vecinas. */
 :root .prep>details:not(#x){margin:18px 0 0;padding:0;border:0;border-block:1px solid var(--line);border-radius:0;background:none}:root .prep>details>summary:not(#x){min-height:56px;margin:0;padding:8px 0;display:flex;align-items:center;font-size:1.04rem}.prep>details>summary::before{order:9;margin:0 0 0 auto}.adaptGroup{padding:16px 0}.adaptGroup>b{font-size:1.06rem;font-weight:600;letter-spacing:-.02em}:root .prep .adaptGroup .grid label:not(#x){margin-top:8px}.prep>[role=status]{margin:16px 0 0}.prep>.wide.dark{min-height:56px;margin:14px 0 0;font-size:1.08rem}
 .core:has(+.accordion81>.more203:first-child)>.more203{margin-bottom:0;border-bottom:0}.core+.accordion81:has(>.more203:first-child),.accordion81>.more203:first-child{margin-top:0}
@@ -1956,3 +1937,5 @@ input[type=radio]:not(#x){-webkit-appearance:none;appearance:none;flex:none;box-
 .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:100dvh;padding:0 28px 12vh;text-align:center}.loading>img{border-radius:20px}.loading>:is(h1,h2,p){margin:0}.loading>h1{font-size:2.5rem}.loading>h2{font-size:1.4rem;text-wrap:balance}.loading>p{max-width:34ch;color:var(--muted);font-size:1.1rem;line-height:1.4;text-wrap:balance}
 .loading>button{width:min(100%,340px);min-height:56px;margin:8px 0 0}.loading>p+button{margin-top:20px}.loading>a{margin-top:12px}
 @media(prefers-reduced-motion:no-preference){.loading:not(:has(button))>img{animation:lung205 3.6s ease-in-out infinite}}@keyframes lung205{50%{transform:scale(1.08)}}
+/* Con el texto grande del sistema, lo que no cabe baja de línea en vez de cortarse. */
+@media(max-width:600px){.evolutionB4>.evoFilterB4 .evoFilterTopB4:not(:has(.evoDatesB4)){display:flex;flex-wrap:wrap;justify-content:space-between}.evoFilterTopB4>.evoPeriodB4{flex:1 1 7.8rem}.evoFilterTopB4>:not(.evoPeriodB4){flex:none}}
