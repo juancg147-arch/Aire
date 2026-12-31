@@ -3,7 +3,10 @@
 import {routineGoal} from './week-words.mjs'
 import {useState,useRef} from 'react'
 import {ExerciseEdit} from './Plan'
-import {ChevronLeft,Plus,X,ChevronUp,ChevronDown,Copy,GripVertical,SlidersHorizontal,Undo2} from 'lucide-react'
+import {Identity} from './ExerciseIdentity'
+import {TechIcon,TechRail} from './TechIcon'
+import {Breath,SessionLine} from './Trazo'
+import {ChevronLeft,Plus,Trash2,ChevronUp,ChevronDown,Copy,SlidersHorizontal,RotateCcw,Undo2} from 'lucide-react'
 import {dateText,addDays} from './agenda.mjs'
 import {names,minimumMinutes} from './week.mjs'
 import {technicalLabel} from './week-technical.mjs'
@@ -24,17 +27,20 @@ export function AddRoutineExercise({rows,add,fixed=false,empty=false}){
   add(r,selected);choose('');pick('')
   if(root.current)root.current.open=false
  }
- return <details className="more731" ref={root} open={empty||undefined}>
- <summary>{fixed?'Añadir ejercicio de la misma técnica':'Añadir ejercicio'}</summary>
- {!fixed&&<label>Técnica<select value={category} onChange={e=>{pick(e.target.value);choose('')}}>
- <option value="">Elige una técnica</option>
- {rows.map(x=><option key={x.c} value={x.c}>{names[x.c]}</option>)}</select></label>}
- {r&&<><label>Ejercicio de Biblioteca<select value={id} onChange={e=>choose(e.target.value)}>
+ if(!fixed)return <details className="more731" ref={root} open={empty||undefined}>
+ <summary>Añadir ejercicio</summary>
+ <TechRail label="Técnica" names={names} value={category} choose={pick}/>
+ {r&&<div className="pickList81">{r.options.map(x=><button key={x.id} onClick={()=>{add(r,x);pick('');if(root.current)root.current.open=false}}><Identity b={x.b} mark={x.pending?'Referencia pendiente de verificación':''}/><Plus size={18}/></button>)}</div>}
+ {category!==''&&!r&&<p>No hay ejercicios de esta técnica en Biblioteca.</p>}
+ </details>
+ return <details className="more731" ref={root}>
+ <summary>Añadir ejercicio de la misma técnica</summary>
+ <label>Ejercicio de Biblioteca<select value={id} onChange={e=>choose(e.target.value)}>
  <option value="">Elige un ejercicio</option>
  {r.options.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
  {selected&&<><p>{selected.name} · Mínimo {selected.minimum} min</p>
  {selected.pending&&<small className="warn731">Referencia pendiente de verificación</small>}</>}
- <button className="wide soft" disabled={!selected} onClick={accept}><Plus size={16}/>Añadir a la rutina</button></>}
+ <button className="wide soft" disabled={!selected} onClick={accept}><Plus size={16}/>Añadir a la rutina</button>
  </details>
 }
 export function RoutineDraft({d,initial,day,back,finish,fields}){
@@ -49,7 +55,7 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
   const panel=extra.current?.querySelector('details')
   if(!panel)return
   panel.open=true
-  panel.querySelector('select')?.focus({preventScroll:true})
+  panel.querySelector('.rail205 button')?.focus({preventScroll:true})
   panel.scrollIntoView({block:'center'})
  }
  const active=draft.slots,more=ctx.rows.filter(r=>r.options.length)
@@ -91,20 +97,23 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
    finish(plan)
   }catch(e){lock.current=false;fail(e.message)}
  }
- return <div className="draft731">
- <button className="flat" onClick={back}><ChevronLeft size={17}/>Volver a rutinas</button>
- <h3>Rutina personalizada</h3>
+ const line={items:active.map((s,i)=>({c:s.c,min:Number(s.min)||1,group:result?.plan.items[i].group??0})),groups:result?.plan.groups??[{pause:0}]}
+ return <div className="draft731 form205">
+ <div className="lead205">
+ <button className="flat back205" onClick={back}><ChevronLeft size={19}/>Volver a rutinas</button>
+ <div className="field routine205"><i className="fieldBg"/>
+ <label className="title205">Nombre de la rutina<input type="text" maxLength={100} value={title} onChange={e=>{name(e.target.value);fail('')}}/></label>
+ {!!active.length&&<SessionLine body={line} high={34}/>}
+ <div className="budget731"><label>Límite en minutos<input aria-label="Límite en minutos" aria-invalid={invalidBudget} aria-describedby={invalidBudget?"routine-budget-hint":undefined} type="number" inputMode="numeric" min="1" max={maxRoutineMinutes} step="1" value={budget} onChange={e=>{limit(number(e.target.value));fail('')}}/></label>
+ {balance&&<p role="status" aria-atomic="true"><span>{result?.groups>1?'En total, con pausas':'En total'}</span><b>{balance.minutes}<small> min</small></b></p>}</div>
+ {invalidBudget&&<p id="routine-budget-hint" role="status">Indica entre 1 y {maxRoutineMinutes} minutos.</p>}
+ {balance&&balance.free!==0&&<p className="free205">{balance.free<0?'Sobran '+(-balance.free)+' min.':balance.free+' min libres.'} Cambiar el límite conserva tu selección; «Actualizar propuesta» vuelve a calcularla.</p>}
+ <button className="wide flat" onClick={reset}>Actualizar propuesta<RotateCcw size={18}/></button>
+ </div>
  <p>{ctx.stored?'Objetivos del '+date(ctx.start)+' al '+date(addDays(ctx.start,6)):'Metas personales y repasos recientes'} · Tandas de hasta {ctx.block} min</p>
  {ctx.alert&&<p className="warn731">Aviso de fatiga activo. Guardar la rutina no añade tiempo a la agenda.</p>}
- <label>Nombre de la rutina<input type="text" maxLength={100} value={title} onChange={e=>{name(e.target.value);fail('')}}/></label>
- <div className="budget731"><label>Límite en minutos<input aria-label="Límite en minutos" aria-invalid={invalidBudget} aria-describedby={invalidBudget?"routine-budget-hint":undefined} type="number" inputMode="numeric" min="1" max={maxRoutineMinutes} step="1" value={budget} onChange={e=>{limit(number(e.target.value));fail('')}}/></label>
- <button className="soft" onClick={reset}>Actualizar propuesta</button></div>
- {invalidBudget&&<p id="routine-budget-hint" role="status">Indica entre 1 y {maxRoutineMinutes} minutos.</p>}
- {balance&&<div className="routineBalance">
-  <p role="status" aria-atomic="true"><b>{balance.minutes} de {budget} min</b> con pausas · {balance.free<0?'Sobran '+(-balance.free)+' min':balance.free?balance.free+' min libres':'Tiempo ajustado'}</p>
-  {balance.free>0&&active.length>0&&more.length>0&&<button className="soft wide" type="button" onClick={chooseExtra}><Plus size={16}/>Elegir otro ejercicio</button>}
-  <small>Cambiar el límite conserva tu selección. «Actualizar propuesta» vuelve a calcular ejercicios y minutos.</small>
- </div>}
+ </div>
+ <div className="rows205">
  {!active.length&&<p>No hay ejercicios que encajen automáticamente. Elige una técnica o aumenta el tiempo.</p>}
  {active.map((s,index)=>{
   const c=s.c,r=ctx.rows[c],o=r.options.find(x=>x.id===s.id),other=r.options.find(x=>x.review&&x.id!==s.id)
@@ -113,32 +122,30 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
   return <div className="row731" key={s.key} data-row={s.key}
    onDragOver={e=>{if(drag.current!==null)e.preventDefault()}}
    onDrop={e=>{if(drag.current===null)return;e.preventDefault();move(active.findIndex(v=>v.key===drag.current),index);drag.current=null}}>
-   {result?.groups>1&&(index===0||result.plan.items[index-1].group!==group)&&<div className="group731">{group>0&&ctx.pause>0?'Pausa de '+ctx.pause+' min · ':''}Tanda {group+1}</div>}
-   <div className="head731"><strong>{index+1}. {names[c]}</strong>
-   <label><input aria-label={'Minutos de '+label} type="number" inputMode="numeric" min="1" max={ctx.block} value={s.min} onChange={e=>patch(s.key,{min:number(e.target.value)})}/> min</label>
-   <button className="flat" aria-label={'Quitar '+label} onClick={()=>change({slots:active.filter(x=>x.key!==s.key)},'Ejercicio retirado')}><X size={17}/></button></div>
-   <b>{o.name}</b>
-   <p>{parameterText(b)}</p>
-   <small>{s.params?'Ajustes propios · ':''}{o.reason}{routineGoal(r)&&' · '+routineGoal(r)}</small>
-   {o.review&&<small>Repaso del {date(o.review.date)} · {o.review.why}</small>}
-   {o.pending&&<small className="warn731">Referencia pendiente de verificación</small>}
+   {result?.groups>1&&(index===0||result.plan.items[index-1].group!==group)&&<div className="trackHead">{group>0&&ctx.pause>0&&<span><Breath/>Descanso · {ctx.pause} min</span>}<small>Tanda {group+1}</small></div>}
+   <div className="entry205">
+   <span className="grip732" title="Arrastrar para ordenar" draggable onDragStart={e=>{drag.current=s.key;e.dataTransfer.setData('text/plain',String(s.key));e.dataTransfer.effectAllowed='move'}} onDragEnd={()=>drag.current=null}><TechIcon c={c}/></span>
+   <label className="min205"><input aria-label={'Minutos de '+label} type="number" inputMode="numeric" min="1" max={ctx.block} value={s.min} onChange={e=>patch(s.key,{min:number(e.target.value)})}/> min</label>
+   <details><summary><span className="identity82"><small className="method82">{names[c]}</small><b>{o.name}</b><span className="sub">{parameterText(b)}</span>
+    {o.review&&<span className="sub">Repaso del {date(o.review.date)} · {o.review.why}</span>}
+    {o.pending&&<span className="sub warn731">Referencia pendiente de verificación</span>}</span></summary>
    <div className="order732">
-   <span className="grip732" title="Arrastrar para ordenar" draggable onDragStart={e=>{drag.current=s.key;e.dataTransfer.setData('text/plain',String(s.key));e.dataTransfer.effectAllowed='move'}} onDragEnd={()=>drag.current=null}><GripVertical size={18}/></span>
-   <button className="flat" aria-label={'Subir '+label} disabled={!index} onClick={()=>move(index,index-1)}><ChevronUp size={19}/></button>
-   <button className="flat" aria-label={'Bajar '+label} disabled={index===active.length-1} onClick={()=>move(index,index+1)}><ChevronDown size={19}/></button>
-   <button className="flat" aria-label={'Duplicar '+label} title="Duplicar ejercicio" onClick={()=>insert(r,index+1,s)}><Copy size={17}/></button>
-   <button className="soft" aria-label={'Ajustar '+label} onClick={()=>configure(s.key)}><SlidersHorizontal size={16}/>Ajustar</button>
+   <button aria-label={'Subir '+label} disabled={!index} onClick={()=>move(index,index-1)}><ChevronUp size={20}/></button>
+   <button aria-label={'Bajar '+label} disabled={index===active.length-1} onClick={()=>move(index,index+1)}><ChevronDown size={20}/></button>
+   <button aria-label={'Duplicar '+label} title="Duplicar ejercicio" onClick={()=>insert(r,index+1,s)}><Copy size={18}/></button>
+   <button aria-label={'Ajustar '+label} onClick={()=>configure(s.key)}><SlidersHorizontal size={17}/>Ajustar</button>
+   <button className="remove205" aria-label={'Quitar '+label} onClick={()=>change({slots:active.filter(x=>x.key!==s.key)},'Ejercicio retirado')}><Trash2 size={18}/></button>
    </div>
-   <details><summary>Ejercicio y motivos</summary>
+   <label>Cambiar ejercicio<select aria-label={'Ejercicio de '+label} value={s.id} onChange={e=>replace(s,e.target.value)}>
+   {r.options.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+   {other&&<><p>{other.name} · {other.review.why}</p><button className="wide soft" onClick={()=>replace(s,other.id)}>Usar para repasar</button></>}
+   <p>{s.params?'Ajustes propios · ':''}{o.reason}{routineGoal(r)&&' · '+routineGoal(r)}</p>
    {r.goal&&<p>Objetivo · {r.goal}</p>}
    {r.target!=null&&<p>Meta de {r.target} min · {Number((r.done/60).toFixed(1)).toLocaleString('es-ES')} registrados · {r.planned} previstos · {sum(c)} en esta rutina</p>}
    <p>{s.params?'Ajustes de esta entrada.':o.weekly?'Parámetros de la semana guardada.':'Parámetros de Biblioteca.'} Serie mínima de {minimumMinutes(b)} min.</p>
    {s.params&&<button className="flat" onClick={()=>patch(s.key,{params:undefined},'Ajustes restablecidos')}>Restablecer parámetros</button>}
-   <label>Cambiar ejercicio<select aria-label={'Ejercicio de '+label} value={s.id} onChange={e=>replace(s,e.target.value)}>
-   {r.options.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-   {other&&<div><p>{other.name} · {other.review.why}</p><button className="wide soft" onClick={()=>replace(s,other.id)}>Usar para repasar</button></div>}
-   </details>
    <AddRoutineExercise fixed rows={[r]} add={(row,o)=>insert(row,index+1,null,o)}/>
+   </details></div>
   </div>
  })}
  {more.length>0&&<div ref={extra}><AddRoutineExercise rows={more} empty={!active.length} add={(row,o)=>insert(row,active.length,null,o)}/></div>}
@@ -147,10 +154,10 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
    save={b=>{patch(current.key,routineEdit(b),'Parámetros actualizados');configure(null)}}/>}
  {undo&&<div className="undo732" role="status"><span>{undo.label}</span><button className="flat" onClick={()=>{set(undo.draft);remember(null);fail('')}}><Undo2 size={16}/>Deshacer</button></div>}
  <div className="bottom731">
- {result&&<div role="status"><b>{result.minutes} min en total</b><p>{result.work} min de ejercicios · {result.minutes-result.work} min de pausas entre tandas</p></div>}
  {!!result?.over.length&&<p className="warn731">Con esta rutina pasas del objetivo semanal en {result.over.join(', ')}.</p>}
  {(error||problem)&&<p role="alert">{error||problem}</p>}
+ {result&&<div role="status"><b>{result.minutes} min en total</b>{result.minutes>result.work&&<p>{result.work} min de ejercicios · {result.minutes-result.work} min de pausas entre tandas</p>}</div>}
  <button className="wide dark" disabled={!result} onClick={save}>Guardar como rutina</button>
  <small>La sesión se programa por separado.</small></div>
- </div>
+ </div></div>
 }

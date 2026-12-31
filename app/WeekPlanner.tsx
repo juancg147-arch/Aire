@@ -31,6 +31,8 @@ import {TechniqueEditor,TechniqueReview} from './WeeklyTechnique'
 import {recipe,technicalLabel,validTechnical} from './week-technical.mjs'
 import {Flag,CalendarRange,ChevronRight,ChevronLeft,Check,Undo2} from 'lucide-react'
 import {Sheet} from './Plan'
+import {TechIcon} from './TechIcon'
+import {SessionLine} from './Trazo'
 import {addDays,weekDays,dateText} from './agenda.mjs'
 import {today} from './model.js'
 import {names,weekOptions,weekEvidence,weekSettings,proposeWeek,selectedWeek,applyWeek,storeWeek} from './week.mjs'
@@ -66,6 +68,20 @@ function CompareWeeks({context,w}){
  {delta!=null&&<p className="note">{delta===0?'Mismo objetivo total.':Math.abs(delta)+' min '+(delta>0?'más':'menos')+' que el objetivo anterior.'}</p>}
  </details>
 }
+// Cifras de un campo: el número manda y la unidad acompaña.
+function Figures({rows}){
+ return <div className="w71summary">{rows.map(([value,unit,label])=><div key={label}><strong>{value}{unit&&<small> {unit}</small>}</strong><span>{label}</span></div>)}</div>
+}
+// Los días seguidos sin sesión y por el mismo motivo ocupan una sola fila.
+function slotRows(slots,reason){
+ const rows=[]
+ for(const s of slots){
+  const why=s.plan?null:reason(s),last=rows.at(-1)
+  if(why&&last?.why===why)last.to=s
+  else rows.push({s,why,to:null})
+ }
+ return rows
+}
 const sourceLabel=x=>x?.source==='user'?'Referencia verificada por ti':x?.source==='pending'?'Referencia pendiente de verificar':'Ejercicio propio'
 function facts(x){
  if(!x)return 'Elige un ejercicio disponible.'
@@ -78,7 +94,7 @@ function Choice({xs,c,w,advice,change,edit,openReplacement,canReplace}){
  const suggested=xs.find(e=>e.id===a.best?.id),base=xs.find(e=>e.id===selected?.id)?.b
  const tempoEditable=base&&!isLong(base)&&metric(base)
  return <details className="choice716">
- <summary><span><b>{names[c]}</b><small>{base?name(base):'Elige un ejercicio'}</small></span><span>{w.targets[c]} min{tempoEditable&&!!(w.tempi?.[c]??base.bpm)&&<small>{w.tempi?.[c]??base.bpm} BPM</small>}</span></summary>
+ <summary><TechIcon c={c}/><span><b>{names[c]}</b><small>{base?name(base):'Elige un ejercicio'}</small></span><span>{w.targets[c]} min{tempoEditable&&!!(w.tempi?.[c]??base.bpm)&&<small>{w.tempi?.[c]??base.bpm} BPM</small>}</span></summary>
  <div className="w72choice">
  <label>Ejercicio<select aria-label={'Ejercicio de '+names[c]} value={selected?.id||''} onChange={e=>change('exercises',c,e.target.value)}>
  {!selected&&<option value="">Elige un ejercicio</option>}
@@ -405,9 +421,10 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  const allowSeries=!reviewing&&!dirty&&valid&&w.start>=weekDays(today())[0]&&w.targets.some(Boolean)&&d.weeklyPlans?.some(x=>x.start===w.start)
  const allowTransfer=!reviewing&&!dirty&&valid&&w.start>=weekDays(today())[0]&&d.weeklyPlans?.some(x=>x.start===w.start)&&hasTransfer(transferBalance(w,evidence))
  const allowAdapt=!reviewing&&!dirty&&w.start===weekDays(today())[0]&&d.weeklyPlans?.some(x=>x.start===w.start)
- const targetRow=c=><div key={c} className="w71day w72goal">
- <button className="w72flag" aria-pressed={priorities[c]} aria-label={'Priorizar '+names[c]} disabled={!w.targets[c]&&!priorities[c]} onClick={()=>mark(c)}><Flag size={17} fill={priorities[c]?'currentColor':'none'}/></button>
- <div><b>{names[c]}</b>{(evidence.done[c]>0||evidence.planned[c]>0)&&<span>{n(evidence.done[c]/60)} registrados · {evidence.planned[c]} previstos</span>}</div><label>{number(w.targets[c],10080,v=>change('targets',c,v),'Objetivo de '+names[c])} min</label></div>
+ const targetRow=c=><div key={c} className="w71day w72goal"><TechIcon c={c}/>
+ <div><b>{names[c]}</b>{(evidence.done[c]>0||evidence.planned[c]>0)&&<span>{n(evidence.done[c]/60)} registrados · {evidence.planned[c]} previstos</span>}</div>
+ <button className="w72flag" aria-pressed={priorities[c]} aria-label={'Priorizar '+names[c]} disabled={!w.targets[c]&&!priorities[c]} onClick={()=>mark(c)}><Flag size={18} fill={priorities[c]?'currentColor':'none'}/></button>
+ <label>{number(w.targets[c],10080,v=>change('targets',c,v),'Objetivo de '+names[c])} min</label></div>
  if(personal)return <div ref={top}><PersonalReview d={d} w={w} initial={personal} disabled={disabled} close={()=>{showPersonal(null);jump()}} accept={v=>{showPersonal(null);generate(v.next,v.changes,v.guards)}}/></div>
  if(replacement)return <div ref={top}><WeekReplacement d={d} w={w} view={replacement} confirm={useReplacement} close={backFromReplacement} disabled={disabled}/></div>
  if(series)return <div ref={top}><WeekSeries d={d} {...series} disabled={disabled} onSave={onSave} close={()=>{planSeries(null);jump()}} go={start=>{planSeries(null);move(Math.round((Date.parse(start)-Date.parse(w.start))/86400000));jump()}}/></div>
@@ -416,24 +433,16 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  return <div className="w71" ref={top}>
  <div className="w71head">
  {!preview&&!reviewing&&<button aria-label="Semana anterior" onClick={()=>move(-7)}><ChevronLeft size={18}/></button>}
- <div className="weekHeading75"><small>{preview?'Confirmar sesiones':reviewing?'Revisión semanal':'Configurar semana'}</small><h3>{weekText(w.start)}</h3>{savedLine&&<small>{savedLine.phase} · Objetivos guardados</small>}</div>
+ <div className="weekHeading75"><small className={preview||reviewing?undefined:'srOnly203'}>{preview?'Confirmar sesiones':reviewing?'Revisión semanal':'Configurar semana'}</small><h3>{weekText(w.start)}</h3>{savedLine&&<small>{savedLine.phase} · Objetivos guardados</small>}</div>
  {!preview&&!reviewing&&<button aria-label="Semana siguiente" onClick={()=>move(7)}><ChevronRight size={18}/></button>}
  </div>
- {!preview?<>{!reviewing&&(overview?<div className="overview726" role="status">
- <div className="w71summary"><div><strong>{overview.free} min</strong><span>Hueco libre</span></div><div><strong>{overview.target} min</strong><span>Objetivo</span></div><div><strong>{n(overview.pending)} min</strong><span>Pendiente</span></div></div>
+ {!preview?<>{!reviewing&&<div className="field week205Field"><i className="fieldBg"/>{overview?<div className="overview726" role="status">
+ <Figures rows={[[overview.free,'min','Hueco libre'],[overview.target,'min','Objetivo'],[n(overview.pending),'min','Pendiente']]}/>
  {overview.pending>overview.free&&<p className="note">Faltan al menos {n(overview.pending-overview.free)} min, sin contar las pausas entre tandas.</p>}
- </div>:<p className="note" role="status">Revisa los minutos y las horas para ver el balance.</p>)}
- {savedLine&&(savedLine.changes.length?savedLine.changes:savedLine.parameters).map(change=><p key={change} className="note">{change}</p>)}
+ </div>:<p className="note" role="status">Revisa los minutos y las horas para ver el balance.</p>}
+ {w.start>=weekDays(today())[0]&&w.targets.some(Boolean)&&<button className="wide flat" disabled={!valid||disabled} onClick={preparePersonal}>Preparar semana personalizada<ChevronRight size={20}/></button>}</div>}
  {advice.fatigue?.alert&&<FatigueHint fatigue={advice.fatigue}/>}
  {(!trial?.label||panel!==0)&&notice}
- {!reviewing&&w.start>=weekDays(today())[0]&&w.targets.some(Boolean)&&<button className="wide dark" disabled={!valid||disabled} onClick={preparePersonal}>Preparar semana personalizada<ChevronRight size={18}/></button>}
- {(allowSeries||allowTransfer||allowAdapt)&&<details key={'tools'+w.start} className="tools744">
- <summary>Ajustar o ampliar la semana</summary>
- {allowSeries&&<button className="wide soft" disabled={disabled} onClick={openSeries}>Planificar varias semanas<ChevronRight size={18}/></button>}
- {allowTransfer&&<button className="wide soft" disabled={disabled} onClick={openTransfer}>Redistribuir minutos<ChevronRight size={18}/></button>}
- {allowAdapt&&<button className="wide soft" disabled={disabled} onClick={openAdapt}>Adaptar lo que queda de semana<ChevronRight size={18}/></button>}
- </details>}
- <WeeklySummary key={w.start} initial={reviewing?initialReview:null} focusSession={reviewSession} d={d} w={w} valid={valid&&!disabled} accept={generate} mode={v=>{reviewMode(v);E('');jump()}}/>
  {reviewing?(error&&<p role="alert">{error}</p>):<>
  <div className="tabs716" role="group" aria-label="Configurar semana">
  {['Tiempo','Ejercicios','Ajustes'].map((title,i)=><button key={title} aria-pressed={i===panel} onClick={()=>pickPanel(i)}>{title}{issues[i]&&<span aria-label="Revisar"> !</span>}</button>)}
@@ -490,26 +499,36 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  </details>
 
  </div>
-  {!valid&&<p role="alert">Revisa {['Tiempo','Ejercicios','Ajustes'].filter((_,i)=>issues[i]).join(' y ')||'los valores de la semana'}. {issues[0]&&'Usa minutos enteros y positivos o cero.'} {issues[1]&&'Comprueba el ejercicio y su tempo, de 1 a 1000 BPM.'} {issues[2]&&'Las tandas admiten de 5 a 120 min y las pausas de 0 a 60 min.'}</p>}
+  {!valid&&<p className="hint" role="alert">Revisa {['Tiempo','Ejercicios','Ajustes'].filter((_,i)=>issues[i]).join(' y ')||'los valores de la semana'}. {issues[0]&&'Usa minutos enteros y positivos o cero.'} {issues[1]&&'Comprueba el ejercicio y su tempo, de 1 a 1000 BPM.'} {issues[2]&&'Las tandas admiten de 5 a 120 min y las pausas de 0 a 60 min.'}</p>}
  {error&&<p className="hint" role="alert">{error}</p>}
- <div className="w71footer w75footer"><button className="wide dark" disabled={!valid||disabled} onClick={()=>generate()}>Ver reparto semanal<ChevronRight size={17}/></button><button className="wide flat" disabled={!valid||disabled} onClick={()=>save(false)}>Guardar solo los ajustes</button></div>
  </>}
+ <div className="also205Week">
+ {!reviewing&&savedLine&&(savedLine.changes.length?savedLine.changes:savedLine.parameters).length>0&&<details><summary>{savedLine.changes.length?'Cambios de la semana':'Parámetros de la semana'}</summary>{(savedLine.changes.length?savedLine.changes:savedLine.parameters).map(change=><p key={change} className="note">{change}</p>)}</details>}
+ {!reviewing&&(allowSeries||allowTransfer||allowAdapt)&&<details key={'tools'+w.start} className="tools744">
+ <summary>Ajustar o ampliar la semana</summary>
+ {allowSeries&&<button className="wide soft" disabled={disabled} onClick={openSeries}>Planificar varias semanas<ChevronRight size={18}/></button>}
+ {allowTransfer&&<button className="wide soft" disabled={disabled} onClick={openTransfer}>Redistribuir minutos<ChevronRight size={18}/></button>}
+ {allowAdapt&&<button className="wide soft" disabled={disabled} onClick={openAdapt}>Adaptar lo que queda de semana<ChevronRight size={18}/></button>}
+ </details>}
+ <WeeklySummary key={w.start} initial={reviewing?initialReview:null} focusSession={reviewSession} d={d} w={w} valid={valid&&!disabled} accept={generate} mode={v=>{reviewMode(v);E('');jump()}}/>
+ </div>
+ {!reviewing&&<div className="w71footer w75footer"><button className="wide flat" disabled={!valid||disabled} onClick={()=>save(false)}>Guardar solo los ajustes</button><button className="wide dark" disabled={!valid||disabled} onClick={()=>generate()}>Ver reparto semanal<ChevronRight size={17}/></button></div>}
  </>:<>
  <FatigueHint fatigue={preview.fatigue}/>
- <div className="w71summary"><div><strong>{current.slots.length}</strong><span>sesiones nuevas</span></div><div><strong>{current.work} min</strong><span>de ejercicios</span></div><div><strong>{current.minutes-current.work} min</strong><span>entre tandas</span></div></div>
+ <div className="field week205Field"><i className="fieldBg"/><Figures rows={[[current.slots.length,'','sesiones nuevas'],[current.work,'min','de ejercicios'],[current.minutes-current.work,'min','entre tandas']]}/></div>
  <WeekRhythm preview={preview} selected={selected} options={comparison?.options} personal={comparison?.personal} compare={compareDays} choose={chooseDays} reset={resetDays}/>
  <WeekDistribution preview={preview} selected={selected} toggle={toggleSpacing} baseline={original79.current}/>
  {preview.spacing.length>0&&<p role="status" className="note">Separación activa · {preview.spacing.map(c=>names[c]).join(', ')}. Revisa las fechas seleccionadas. Al volver a ajustar se restablece el reparto.</p>}
  {current.left>0&&<p className="note">Quedan {n(current.left)} min de objetivos sin cubrir. Puedes ajustar el tiempo, las tandas o las técnicas.</p>}
  {evidence.days.some(s=>s.missing>0)&&<p className="note">Hay ejercicios terminados sin duración registrada. No se han descontado minutos por ellos.</p>}
  <div className="w71grid"><div><div className="w75selection"><h3>Sesiones propuestas</h3><button className="flat" onClick={()=>selectDays(selected.length===preview.slots.filter(s=>s.plan).length?[]:preview.slots.filter(s=>s.plan).map(s=>s.date))}>{selected.length===preview.slots.filter(s=>s.plan).length?'Quitar selección':'Seleccionar todas'}</button></div>
- {preview.slots.map(s=><div key={s.date} className="w71slot">
- {s.plan?<><label className="check"><input type="checkbox" checked={selected.includes(s.date)} onChange={e=>selectDays(e.target.checked?[...selected,s.date]:selected.filter(d=>d!==s.date))}/><b>{dayText(s.date)} {s.time}</b><span>{s.minutes} min</span></label>
- <details><summary>{s.plan.title} · {s.count} ej.</summary>{s.plan.groups.map((g,i)=><div key={i}>{i>0&&<p className="note">Pausa · {w.pause} min</p>}<small>Tanda {i+1}</small>{s.plan.items.filter(b=>b.group===i).map(b=><div className="w71task" key={b.c}><span>{name(b)}{technicalLabel(b)&&<span className="w72source">{technicalLabel(b)}</span>}{b.bpm&&!isLong(b)&&<span className="w72source">{b.bpm} BPM previstos</span>}{preview.goals[b.c].reason?.source==='pending'&&<span className="w72source">Referencia pendiente de verificar</span>}</span><b>{b.min} min</b></div>)}</div>)}</details></>:<div className="w71task"><b>{dayText(s.date)}</b><span>{s.locked||(!w.budgets[preview.slots.indexOf(s)]?'Libre':!s.available?'Sin hueco':'Sin nueva sesión')}</span></div>}
+ {slotRows(preview.slots,s=>s.locked||(!w.budgets[preview.slots.indexOf(s)]?'Libre':!s.available?'Sin hueco':'Sin nueva sesión')).map(({s,to,why})=><div key={s.date} className={'w71slot'+(s.plan?'':' none205')}>
+ {s.plan?<><label className="check"><input type="checkbox" checked={selected.includes(s.date)} onChange={e=>selectDays(e.target.checked?[...selected,s.date]:selected.filter(d=>d!==s.date))}/><b>{dayText(s.date)} {s.time}</b><span>{s.minutes} min</span></label><SessionLine body={s.plan}/>
+ <details><summary>{s.plan.title} · {s.count} ej.</summary>{s.plan.groups.map((g,i)=><div key={i}>{i>0&&<p className="note">Pausa · {w.pause} min</p>}<small>Tanda {i+1}</small>{s.plan.items.filter(b=>b.group===i).map(b=><div className="w71task" key={b.c}><span>{name(b)}{technicalLabel(b)&&<span className="w72source">{technicalLabel(b)}</span>}{b.bpm&&!isLong(b)&&<span className="w72source">{b.bpm} BPM previstos</span>}{preview.goals[b.c].reason?.source==='pending'&&<span className="w72source">Referencia pendiente de verificar</span>}</span><b>{b.min} min</b></div>)}</div>)}</details></>:<div className="w71task"><b>{dayText(s.date)}{to&&' – '+dayText(to.date)}</b><span>{why}</span></div>}
  </div>)}</div><div><h3>Balance semanal</h3><Recorded days={evidence.days}/><Balance review rows={current.goals}/><Why rows={current.goals} choices={choices}/></div></div>
  {error&&<p className="hint" role="alert">{error}</p>}
- <div className="w71footer w75footer"><button className="wide dark" disabled={!selected.length||disabled} onClick={()=>save(true)}><Check size={18}/>{selected.length?'Añadir '+selected.length+(selected.length===1?' sesión':' sesiones')+' al calendario':'Sin sesiones seleccionadas'}</button>
- <button className="wide flat" onClick={()=>{compare(null);P(null);E('');jump()}}>Volver a ajustar</button></div>
+ <div className="w71footer w75footer"><button className="wide flat" onClick={()=>{compare(null);P(null);E('');jump()}}>Volver a ajustar</button>
+ <button className="wide dark" disabled={!selected.length||disabled} onClick={()=>save(true)}><Check size={18}/>{selected.length?'Añadir '+selected.length+(selected.length===1?' sesión':' sesiones')+' al calendario':'Sin sesiones seleccionadas'}</button></div>
  </>}
  </div>
 }
