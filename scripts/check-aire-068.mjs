@@ -24,12 +24,18 @@ assert.deepEqual(preview(P,{0:{bpm:104}}).items[0].changes[0].beats,[96,104]);as
 for(const edit of [{min:10},{omit:true},{bpm:96,play:60}])assert.deepEqual(read(0,edit),[]);assert.equal(preview(P,{0:{bpm:96}}).changed,false)
 assert.deepEqual(read(3,{bpm:90}),[],'las notas largas no se cambian desde aquí');assert.equal(preview(P,{3:{bpm:90}}).draft.items[3].bpm,'60')
 assert.deepEqual(orientation(P.items[0],P.items[0]),[])
+{
+ // Mismo intervalo que Planificación y Rutinas: un tempo que Aire ya admite se puede ajustar hoy.
+ const fast={...P,items:[{...P.items[0],bpm:'320'},{...P.items[1],bpm:'1000'}]},at=(i,bpm)=>preview(fast,{[i]:{bpm}})
+ assert.equal(at(0,321).draft.items[0].bpm,'321');assert.equal(at(0,1000).draft.items[0].bpm,'1000');assert.equal(at(1,999).draft.items[1].bpm,'999')
+ assert.throws(()=>at(1,1001),/números enteros/)
+}
 console.log('OK 1 La orientación aprobada, eje por eje, y nada donde la tabla no dice nada.')
 
 {
  const v=preview(P,{0:{attempt:8}});assert.equal(v.items[0].cut,16,'más repeticiones piden más minutos: se avisa');assert.equal(v.after.total,v.before.total,'los minutos no cambian solos')
  const q=setup(preview(P,{4:{play:30}}).draft.items[4]);assert.deepEqual([q.on,q.off,q.count],[30,setup(P.items[4]).off,3],'alargar no cambia el descanso por detrás')
- for(const bad of [{bpm:''},{bpm:0},{bpm:301},{play:0},{attempt:1.5},{rest:-1},{rest:'x'}])assert.throws(()=>preview(P,{0:bad}),/números enteros/)
+ for(const bad of [{bpm:''},{bpm:0},{bpm:1001},{play:0},{attempt:1.5},{rest:-1},{rest:'x'}])assert.throws(()=>preview(P,{0:bad}),/números enteros/)
  for(const {edits} of alternatives(P,30).options)assert(preview(P,edits,30).items.every(x=>!x.changes.length),'ninguna alternativa toca tempo ni series')
 }
 {

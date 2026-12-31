@@ -17,7 +17,8 @@ const main=b=>isMain({method:methodId(b),b})
 const occasions=xs=>new Set(xs.flatMap(b=>alsoOf(b).filter(k=>allowed(b,k))))
 
 // Lo que se puede cambiar hoy además de los minutos. Las notas largas llevan su propio recorrido y no entran aquí.
-export const limits={bpm:[1,300],play:[1,999],attempt:[1,999],rest:[0,999]}
+// El tempo llega a 1000, como en Planificación y Rutinas para los ejercicios ordinarios.
+export const limits={bpm:[1,1000],play:[1,999],attempt:[1,999],rest:[0,999]}
 export function parameters(b){
  if(isLong(b))return {}
  const q=setup(b)

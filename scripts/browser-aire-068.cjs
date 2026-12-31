@@ -25,6 +25,8 @@ async function journey(browser,[name,device],file){
   await set('Tempo','Ligados ficticios','104');await box.getByText('Tempo 96 → 104 BPM',{exact:true}).waitFor()
   assert.match(await text(),/Dificultad técnica: más\. Esfuerzo físico: no se sabe\. Cada repetición pasa de 96 a 104 pulsos\./);assert.match(await text(),/La fatiga acumulada también puede hacer más difícil la ejecución/);await shot()
   await set('Tempo','Ligados ficticios','88');assert.match(await text(),/Dificultad técnica: menos\..*Ir más lento no es descargar/)
+  // Los tempos altos valen aquí igual que en Planificación, y el campo no los marca como erróneos.
+  const fast=box.getByLabel('Tempo hoy · Tempo ficticio');await fast.fill('321');await box.getByText('Tempo 72 → 321 BPM',{exact:true}).waitFor();assert(await fast.evaluate(e=>e.checkValidity()));await fast.fill('72')
   await set('Descanso','Ligados ficticios','90');assert.match(await text(),/Dificultad técnica: igual\. Esfuerzo físico: menos\./)
   await set('Repeticiones','Ligados ficticios','9');await box.getByText(/La serie completa necesita \d+ min\. Con 15 quedará cortada\./).waitFor();await set('Repeticiones','Ligados ficticios','5')
   const go=box.getByRole('button',{name:'Preparar sesión sin arrancar el reloj'});await set('Tempo','Tempo ficticio','');await box.getByText('Revisa el tempo o la serie: usa números enteros.').waitFor();assert(await go.isDisabled());await set('Tempo','Tempo ficticio','72')
