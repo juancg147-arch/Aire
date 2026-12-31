@@ -19,8 +19,10 @@ import {useState,useRef,useEffect} from 'react'
 import {groupPlan,sum,rows,total,ready,sortItems,resize,moveGroup,label,sectionName} from './blocks.mjs'
 import {MoreHorizontal,Undo2,GripVertical,Coffee,Plus,Copy,ChevronUp,ChevronDown,X,Check,SlidersHorizontal,Clock3,Layers,Music2,Pencil,CalendarDays,Trash2,Play,BookOpen} from 'lucide-react'
 import {categories,catalog,item,teacher} from './model'
-import {RoutinePicker} from './RoutinePicker'
-import {TechIcon,TechStrip} from './TechIcon'
+import {RoutinePicker,SessionMark} from './RoutinePicker'
+import {TechIcon} from './TechIcon'
+import {SessionScore} from './Trazo'
+import {Title} from './Title'
 import {ContextBack} from './JourneyActions'
 import {alternatives,guideItem} from './Library'
 import {units,unitFor} from './guides'
@@ -30,7 +32,7 @@ import {toggleAlso} from './capacities.mjs'
 import {catalogChoices,catalogueEntries,findExercises,displayExercise,cleanCatalogueExercise} from './catalogue.mjs'
 import {minutes,exKey} from './practice.mjs'
 import {Goals} from './practice'
-import {clone,id,completed,running,nextPlan,periods,priority,long,metric,key,makeMeso,copies,suggestions,duplicate,proposeForExisting,applyFuture,progressNotes} from './engine.mjs'
+import {clone,id,completed,running,nextPlan,priority,long,metric,key,makeMeso,copies,suggestions,duplicate,proposeForExisting,applyFuture,progressNotes} from './engine.mjs'
 export function Sheet({title,close,children,page=false}){
  const ref=useRef(null)
  useEffect(()=>{const el=ref.current;el.showModal();return ()=>el.close()},[])
@@ -124,7 +126,6 @@ function Blocks({d,p,c,update,select,go,fields,choose,closed,active}){
  function drop(e,g,b){e.preventDefault();e.stopPropagation();move(drag.current,g,b);drag.current=null}
  function append(a){mutate(()=>{const i=p.groups.length;p.groups.push({title:a.title,pause:a.pause});p.items.push(...clone(a.items).map(b=>({...b,slotId:id(),group:i})))})}
  return <><section className="budget204"><div className="row"><p><b>{all} min</b>{all>work?' · '+(all-work)+' de descanso':' de estudio'}</p><button className="flat" aria-label="Cambiar duración" onClick={()=>dialog(-1)}><Clock3 size={17}/>Cambiar</button></div>
- <div className="timeRibbon">{periods(p).map((n,i)=>n>0&&<span key={i} title={(i%2?"Descanso":"Tanda "+(1+i/2))+" · "+n+" min"} className={i%2?"restSegment":""} style={{flex:n}}>{n}′</span>)}</div>
  {!!p.target&&<p className="hint">Objetivo · {p.target} min. {p.target===work?'Tiempo asignado.':p.target>work?'Quedan '+(p.target-work)+' min por asignar.':'Sobran '+(work-p.target)+' min.'}</p>}
  {hist.length>0&&<button className="wide soft" onClick={undo}><Undo2 size={17}/>Deshacer</button>}
  </section>
@@ -203,11 +204,12 @@ export function Plan({d,c,p,select,go,update,fields,msg,choose,view=0,back,planD
  }
  if(p)return <div className="narrow">
  <ContextBack label={'Volver a '+backLabel} onBack={back||(()=>focus(c,null))}/>
- <h1>{p.title}</h1>
+ <div className="field planCover205"><i className="fieldBg" data-glide="field"/><h1><Title text={p.title}/></h1>
  <p className="planMeta204">{planLabel(d,p,c)} · {many(p.items.length,'ejercicio')}</p>
+ {!!p.items.length&&<SessionScore body={p}/>}
  <section className="planScheduleB2"><div><small className="srOnly203">Programación</small><h3>{o?dateText(o.date):'Sin fecha'}{o?.time?' · '+o.time:''}</h3>{o&&<State state={state}/>}</div><div className="cta">{canSchedule(d,p.id)&&<button className="soft" onClick={()=>SE(true)}><CalendarDays size={17}/>{o?'Cambiar fecha':'Programar'}</button>}{o&&<button className="flat" onClick={()=>planDay(o.date)}>Ver día</button>}</div></section>
+ {(!closed||active?.pid===p.id)&&<button className="wide dark planStudy76" disabled={!ready(p)&&active?.pid!==p.id} onClick={()=>choose(c,p)}><Play size={18}/>{active?.pid===p.id?'Continuar estudio':'Preparar estudio'}</button>}</div>
  {p.routineId&&<RoutineDifferences d={d} plan={p} update={update}/>}
- {(!closed||active?.pid===p.id)&&<button className="wide dark planStudy76" disabled={!ready(p)&&active?.pid!==p.id} onClick={()=>choose(c,p)}><Play size={18}/>{active?.pid===p.id?'Continuar estudio':'Preparar estudio'}</button>}
  {registered.length>0&&<div className="planRecord76"><div><b>Último registro</b><span>{validDay(registered[0].date)?dateText(registered[0].date):'Sin fecha verificable'} · {registered[0].partial?'Incompleto':'Completado'}</span></div><button className="soft" onClick={()=>history?.(registered[0])}>Ver registro</button></div>}
  {registered.length>1&&<details><summary>Otros registros · {registered.length-1}</summary>{registered.slice(1).map((s,i)=><div className="planRecord76" key={s.sessionId||i}><div><b>{validDay(s.date)?dateText(s.date):'Sin fecha verificable'}</b><span>{s.partial?'Incompleto':'Completado'}</span></div><button onClick={()=>history?.(s)}>Ver registro</button></div>)}</details>}
  {closed&&<p className="hint">{state==='cancelled'||state==='missed'?'Esta programación no está activa. Cambia la fecha o reactívala para estudiar.':'Sesión registrada. Los cambios de plantilla no alteran su ejecución.'}</p>}
@@ -226,16 +228,15 @@ export function Plan({d,c,p,select,go,update,fields,msg,choose,view=0,back,planD
  <section className="cyclelist"><div className="row"><b>Sin ciclo</b><button aria-label="Nueva sesión sin ciclo" onClick={()=>create(null,null)}><Plus size={16}/></button></div>{d.standalone.map(a=><button key={a.id} onClick={()=>focus(null,a)}>{a.title}</button>)}</section>
  <button className="wide" onClick={()=>M('macro')}>Macrociclos y mesociclos</button>
  <Goals d={d} fields={fields} update={update}/></aside>
- <article>{view===2&&m&&<section><small>Mesociclo</small><h2>{m.title}</h2><p>{m.goal}</p>{d.cycles.filter(a=>a.meso===m.id).map(a=><button className={"wide "+(a===c?"soft":"")} key={a.id} onClick={()=>focus(a,null)}>MC {d.cycles.indexOf(a)+1} · {a.title} · {a.plans.filter(p=>completed(d,p)).length}/{a.plans.length}</button>)}</section>}<div className="mobileOnly"><CycleSelect d={d} c={c} select={a=>focus(a,null)}/></div>
- {msg&&<section><b>Propuesta de ChatGPT</b><p className="pre">{msg}</p></section>}
- <div className="row"><h2>MC {num} · {c.title}</h2><button onClick={()=>M('names')} aria-label="Editar ciclo"><Pencil size={17}/></button></div>
+ <article>{view===2&&m&&<section><small>Mesociclo</small><h2>{m.title}</h2><p>{m.goal}</p>{d.cycles.filter(a=>a.meso===m.id).map(a=><button className={"wide "+(a===c?"soft":"")} key={a.id} onClick={()=>focus(a,null)}>MC {d.cycles.indexOf(a)+1} · {a.title} · {a.plans.filter(p=>completed(d,p)).length}/{a.plans.length}</button>)}</section>} {msg&&<section><b>Propuesta de ChatGPT</b><p className="pre">{msg}</p></section>}
+ <div className="field cycleCover205"><i className="fieldBg"/><div className="row"><div className="cyclePick205"><h2><Title text={'MC '+num+' · '+c.title}/></h2><span className="mobileOnly"><ChevronDown size={22}/><CycleSelect d={d} c={c} select={a=>focus(a,null)}/></span></div><button onClick={()=>M('names')} aria-label="Editar ciclo"><Pencil size={18}/></button></div>
  <p>{c.goal}</p><small>{c.durationWeeks??1} {c.durationWeeks===1||!c.durationWeeks?"semana":"semanas"} · {m?m.title:"Sin mesociclo"}</small>
- <div className="cycleSummary"><b>{c.plans.filter(p=>completed(d,p)).length}/{c.plans.length} sesiones completas</b><span>{c.plans.reduce((s,p)=>s+total(p),0)} min previstos</span><progress aria-hidden="true" value={c.plans.filter(p=>completed(d,p)).length} max={c.plans.length||1}/></div>
+ <div className="cycleSummary" style={{'--n':c.plans.length||1}}><b><strong>{c.plans.filter(p=>completed(d,p)).length}/{c.plans.length}</strong> sesiones completas</b><span>{c.plans.reduce((s,p)=>s+total(p),0)} min previstos</span><progress aria-hidden="true" value={c.plans.filter(p=>completed(d,p)).length} max={c.plans.length||1}/></div></div>
  <div className="row"><h3>Sesiones</h3><button className="flat" onClick={()=>create(null,c?.id||null)}><Plus size={18}/>Añadir sesión</button></div>
  <div className="plain202 rows204">{c.plans.map((a,i)=>{
  const done=completed(d,a),live=active?.pid===a.id,next=!done&&a===nextPlan(d,c),appointment=occurrenceFor(d,a.id),state=appointment&&occurrenceStatus(d,appointment)
  const when=[state?statusText[state]:done?'Completada':live?'En curso':'',appointment&&dateText(appointment.date,{day:'numeric',month:'short'})+(appointment.time?' · '+appointment.time:'')].filter(Boolean).join(' · ')
- return <details key={a.id} className="planRow204" open={live||next||undefined}><summary><span className="date203"><small className="srOnly203">Sesión</small><b>S{i+1}</b></span><span className="about204"><b>{a.title}</b><small>{total(a)} min · {many(a.items.length,'ejercicio')}</small>{when&&<small>{when}</small>}<TechStrip cs={a.items.map(b=>b.c)}/></span></summary>
+ return <details key={a.id} className="planRow204" open={live||next||undefined}><summary><span className="date203"><small className="srOnly203">Sesión</small><b>S{i+1}</b></span><span className="about204"><b>{a.title}</b><small>{total(a)} min · {many(a.items.length,'ejercicio')}</small>{when&&<small>{when}</small>}<SessionMark body={a}/></span></summary>
  <p className="sub">{minutes(a)} estudio · {total(a)-minutes(a)} descanso · {many(a.groups.length,'tanda')}</p><div className="prioritybar" aria-label="Distribución de prioridades">{['Prioritario','Complementario','Mantenimiento'].map((k,i)=>{const n=a.items.filter(b=>priority(b)===k).reduce((s,b)=>s+ +b.min,0);return n?<span key={k} className={'pr-'+i} style={{flex:n}} title={k+': '+n+' min'}/>:null})}</div><p className="note">{a.items.filter(b=>priority(b)==='Prioritario').slice(0,3).map(b=>b.name).join(' · ')||'Sin prioridades asignadas'}</p>{a.task&&<p className="note">{a.task}</p>}
  <div className="cta"><button onClick={()=>focus(c,a)}><Pencil size={16}/>Editar</button>{!done&&!['cancelled','missed','partial','done'].includes(state)&&<button className="dark" disabled={!ready(a)} onClick={()=>choose(c,a)}><Play size={15}/>{live?'Continuar':'Preparar'}</button>}</div></details>})}</div>
  <h3 className="group202">Este ciclo</h3>

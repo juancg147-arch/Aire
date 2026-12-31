@@ -1511,3 +1511,99 @@ dialog:has(.w75footer){padding-bottom:0}.w75footer{bottom:0;padding-bottom:max(1
  .end202 .recap719{column-gap:16px}.end202 .recap719>.totals719{flex-basis:130px}.end202 :is(.totals719,.time719) strong{font-size:2.7rem}
  .evolutionB4>.evoFilterB4 .evoFilterTopB4{gap:6px}.evolutionB4>.evoFilterB4>details>summary{padding-inline:2px}.evolutionB4>.evoFilterB4>details>summary>svg{display:none}.evoRangeB4{font-size:.86rem}.evolutionB4>.evoFilterB4 .evoPeriodB4 select{padding:0 26px 0 12px;background-position:right 9px center}
 }
+
+/* Diseño · Plan y secundarias (#202). Las mismas piezas: un campo por pantalla, filas abiertas y tinta para lo elegido. */
+/* Plan: las tres vistas son palabras; la raya corta dice en cuál estás. */
+.planHead200.planHead200{margin-bottom:0}
+.planHead200+.tabset.tabset{gap:clamp(18px,6vw,30px);width:max-content;max-width:100%;margin:0 0 12px;padding:0;border-radius:0;background:none}.planHead200+.slide203::before{display:none}
+.planHead200+.tabset.tabset button{position:relative;flex:none;min-height:50px;padding:0 0 4px;border-radius:8px;font-size:min(1.24rem,5.4vw);font-weight:550;letter-spacing:-.025em}.planHead200+.tabset.tabset .current{font-weight:640}
+.planHead200+.tabset button::after{content:"";position:absolute;left:0;bottom:4px;width:26px;height:4px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:0;transition:transform .3s cubic-bezier(.3,.8,.25,1)}.planHead200+.tabset .current::after{transform:none}
+.planBar202.planBar202{margin:0;gap:8px}.planBar202>.tabset.tabset{flex:1 1 150px}
+.planBar202>button,.planBar202 .w71entry{border-radius:22px;padding-inline:14px;font-size:1rem}
+
+/* Semana y mes: el día elegido se abre en el campo. */
+.scheduleGridB2 .calendarHeadB2.calendarHeadB2{flex-wrap:nowrap;margin:16px 0 8px;min-height:52px}
+.scheduleGridB2 .calendarHeadB2 h2{font-size:1.42rem;font-weight:640;letter-spacing:-.035em;line-height:1.1}.scheduleGridB2 .calendarHeadB2 small{display:block;margin-top:3px;font-size:.98rem}
+.scheduleGridB2 .calendarActionsB2 button{min-width:44px;border:0;background:transparent;color:var(--ink)}.scheduleGridB2 .calendarActionsB2 .flat{padding-inline:8px;color:var(--green)}
+.weekPlan192{overflow-anchor:none}
+.weekDay192.weekDay192{gap:12px;min-height:60px;padding:9px 12px 9px 6px}
+.weekDate192{flex-basis:46px}.weekDate192 small.weekDate192 small{font-size:.94rem}.weekDate192 b{font-size:1.42rem;font-weight:640;letter-spacing:-.045em;line-height:1.05}
+.weekBody192 b{font-size:1.06rem;letter-spacing:-.012em}.weekDay192 .weekBody192 small{font-size:.96rem}
+.weekDay192.weekDay192.chosen{background:var(--field);border-top-color:transparent}.weekDay192.chosen :is(small,.weekBody192 small){color:var(--field-text)}
+.dayPaneB2.dayPaneB2{margin:0;padding:18px;border-radius:28px;background:var(--field);color:var(--ink)}
+.dayPaneB2 .dayTitleB2{margin:0 0 10px}.dayPaneB2 .dayTitleB2 h2{font-size:1.06rem;font-weight:550;letter-spacing:-.01em;color:var(--field-text)}
+.dayPaneB2 .dayTagB2{color:var(--field-text)}
+.daySession205{display:flex;flex-direction:column}.daySession205+.daySession205{margin-top:18px;padding-top:18px;border-top:1px solid var(--track)}
+.daySession205>.appointmentB2.appointmentB2{display:contents}
+.daySession205>.line205{order:-1;margin:16px 0 6px}
+.daySession205 :is(.appointmentTopB2,.appointmentB2>h2,.appointmentB2>small,.appointmentMetaB2){order:-2}
+.daySession205 .appointmentTopB2{justify-content:flex-start;margin:0 0 8px}.daySession205 .appointmentTimeB2{color:var(--field-text);font-size:1rem}.daySession205 .stateB2{background:var(--key);color:var(--ink);font-size:.92rem}
+.daySession205 .appointmentB2.appointmentB2>h2{margin:0;font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:640;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.daySession205 .appointmentB2>small{color:var(--field-text);font-size:1rem}
+.daySession205 .appointmentMetaB2{margin:8px 0 0;color:var(--field-text);font-size:1.02rem}
+.dayPaneB2 .direct717{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}.dayPaneB2 .appointmentB2 .direct717.direct717 button,.dayPaneB2 .resume725 button,.dayPaneB2 .appointmentActionsB2 button{min-height:48px;margin:0;font-size:1.02rem}.dayPaneB2 .appointmentB2 .direct717.direct717 .dark{min-height:56px;font-size:1.12rem}.dayPaneB2 .dark svg{color:white}
+.dayPaneB2 button:is(.soft,:not([class])){border:0;background:var(--key)}.dayPaneB2 button.flat{color:var(--ink)}
+.dayPaneB2 .appointmentActionsB2{gap:8px;margin:12px 0 0}.dayPaneB2 .appointmentActionsB2:empty{display:none}.dayPaneB2 .appointmentActionsB2 .flat,.dayTag205{padding-inline:0;font-weight:550}
+.dayPaneB2 .appointmentB2 .outline744{margin:10px 0 0}.dayPaneB2 .appointmentB2 .outline744>summary{min-height:50px;border-block:1px solid var(--track);font-size:1.02rem;color:var(--ink)}.dayPaneB2 .agendaExerciseB2{border-top-color:var(--track)}.dayPaneB2 .outline744>div:first-of-type .agendaExerciseB2{border-top:0}
+.dayPaneB2 .emptyDayB2.emptyDayB2{display:block;margin:0;padding:0;border:0;background:none;text-align:left}.dayPaneB2 .emptyDayB2 h3{margin:0;font-size:1.5rem;font-weight:640;letter-spacing:-.035em;line-height:1.1}.dayPaneB2 .emptyDayB2 button{width:100%;min-height:54px;margin:18px 0 0;font-size:1.06rem}
+.dayTag205{display:flex;gap:8px;min-height:44px;margin:8px 0 -8px}
+/* Con una sola sesión, sus acciones menores comparten fila con la etiqueta del día. */
+.one205{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px}.one205 .daySession205{display:contents}.one205>*,.one205 .appointmentB2>*,.one205 .line205{flex:1 0 100%;min-width:0}
+.one205 .dayTitleB2{order:-3}.one205 .dayActivitiesB2{order:2}.one205 :is(.dayTag205,.appointmentActionsB2:has(>.flat:only-child)){flex:0 1 auto;margin:8px 0 -8px}
+@keyframes open205{from{clip-path:inset(0 0 100% 0)}}
+@media(max-width:720px){
+ .week205 .weekDay192.chosen{min-height:0;padding:18px 18px 0 12px;border-radius:28px 28px 0 0}.week205 .weekDay192.chosen .weekBody192{gap:4px}
+ .week205 .weekDay192.chosen .weekBody192 b{font-size:1.62rem;font-weight:640;letter-spacing:-.04em;line-height:1.05}.week205 .weekDay192.chosen .weekBody192 small{margin-top:4px;font-size:1rem}
+ .week205 .dayPaneB2{padding-top:0;border-radius:0 0 28px 28px}.week205 .dayPaneB2+.weekDay192{border-top-color:transparent}
+ .week205 .dayTitleB2{margin:0}.week205 .dayTitleB2 h2,.week205 .one205 :is(.appointmentB2>h2,.appointmentMetaB2),.week205 .emptyDayB2 h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.week205 .one205 .stateB2{display:none}
+ .scheduleGridB2:not(.week205) .dayPaneB2{margin-top:14px}.week205 .dayPaneB2{animation:open205 .36s cubic-bezier(.3,.8,.25,1)}.dayPaneB2{scroll-margin-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(min-width:721px){
+ .planHead200+.tabset.tabset{margin-bottom:16px}.planBar202>.tabset.tabset{flex:0 1 250px}
+ .scheduleGridB2.scheduleGridB2{gap:32px;margin-top:4px}.scheduleGridB2.week205{display:block}
+ .week205 .weekPlan192{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:repeat(8,max-content) minmax(32px,1fr);margin:0}
+ .week205 .weekPlan192>*{grid-column:1;margin-right:28px}.week205 .weekPlan192>.weekDay192{width:auto}
+ .week205 .weekPlan192>.weekDay192.chosen{margin-right:0;padding-right:28px;border-radius:22px 0 0 22px}
+ .week205 .weekPlan192>.dayPaneB2{grid-column:2;grid-row:1/-1;align-content:flex-start;margin:12px 0 0}.dayPaneB2>*{animation:come202 .3s ease}
+ .dayPaneB2.dayPaneB2{padding:26px 28px;border-radius:32px}
+}
+
+/* Una sesión: qué es, cuándo y su dibujo, en un campo; debajo, las tandas como lista abierta. */
+.planCover205{margin:4px 0 20px;padding:clamp(20px,5.5vw,34px)}
+main.shell81 .planCover205 h1{margin:0;font-size:clamp(2.2rem,9.6vw,3.7rem);font-weight:640;line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.planCover205 .planMeta204{margin:10px 0 0;color:var(--field-text);font-size:1.04rem}
+.planCover205>.score205,.planCover205>.line205{margin:20px 0 12px}
+.planCover205 .planScheduleB2.planScheduleB2{margin:14px 0 0}.planCover205 .planScheduleB2.planScheduleB2 h3{font-size:1.08rem;font-weight:640}.planCover205 .stateB2{background:var(--key);color:var(--ink);font-size:.92rem}.planCover205 .planScheduleB2.planScheduleB2 .cta :is(.soft,.flat){min-height:44px;padding-inline:0;background:none;color:var(--ink);font-size:1rem;font-weight:550}.planCover205 .planScheduleB2.planScheduleB2 .cta{gap:18px}
+.planCover205>.planStudy76{min-height:58px;margin:12px 0 0;font-size:1.14rem}
+.budget204.budget204{margin:0;padding:0;background:none}.budget204 .row p{font-size:1.06rem}.budget204 .row button{font-size:1rem}
+.tanda204.tanda204{margin:0;padding:0;border:0;border-radius:0;background:none}
+.tanda204.tanda204 .blockTitle.blockTitle{border:0;background:transparent;font-size:1.34rem!important;font-weight:640;letter-spacing:-.03em}.tanda204 .blockTitle::placeholder{color:var(--ink);opacity:1}.tanda204>.row button{font-size:1rem;font-variant-numeric:tabular-nums}
+.tanda204 .track .entry{align-items:flex-start;min-height:72px;padding-block:14px}.tanda204 .track .entry>:is(.tech203,.grip204){margin-top:4px}.tanda204 .track .entry>.grip204{margin-top:15px}.tanda204 .min202{margin-top:13px;font-size:1.02rem;font-weight:550;line-height:22px;font-variant-numeric:tabular-nums}.tanda204 .arrangeDetails>summary{top:16px}
+.tanda204 .add204 button{min-height:50px;font-size:1.02rem}.tanda204 .add204{margin-top:12px}.tanda204>details{margin:4px 0 14px!important}.tanda204>details>summary{min-height:50px;font-size:1rem}
+.tanda204+.intermission{margin:8px 0;padding:10px 0;border-block:1px solid var(--line)}
+
+/* Ciclos: el nombre es el selector y cada sesión, un tramo de la barra. */
+.cycleCover205{margin:8px 0 22px;padding:clamp(20px,5.5vw,30px)}
+.cycleCover205>.row{flex-wrap:nowrap;align-items:flex-start;margin:0}.cycleCover205>.row>button{flex:none;width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:var(--key)}
+.cyclePick205{position:relative;display:flex;flex:1;align-items:center;gap:8px;min-width:0;min-height:44px;border-radius:14px}.cyclePick205 h2{max-width:none!important;margin:0;font-size:clamp(1.8rem,7.6vw,2.6rem)!important;font-weight:640;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}.cyclePick205 .mobileOnly{flex:none;line-height:0}
+.cyclePick205 select{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;opacity:0;cursor:pointer}.cyclePick205:has(select:focus-visible){outline:3px solid #4c8f7f;outline-offset:4px}
+.cycleCover205>p{margin:12px 0 0;max-width:56ch;font-size:1.04rem;line-height:1.4}.cycleCover205>small{display:block;margin-top:8px;color:var(--field-text);font-size:1rem}
+.cycleCover205 .cycleSummary{align-items:baseline;margin:20px 0 0;font-size:1rem}.cycleCover205 .cycleSummary>*{color:var(--field-text);font-weight:450}.cycleCover205 .cycleSummary strong{margin-right:4px;color:var(--ink);font:600 2.6rem/.9 var(--digits);letter-spacing:-.02em}
+.cycleCover205 .cycleSummary progress{height:10px;border-radius:0;background:var(--track);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 4px),#0000 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 4px),#0000 0 calc(100%/var(--n)))}
+.cycleCover205 .cycleSummary progress::-webkit-progress-bar{background:var(--track)}.cycleCover205 .cycleSummary progress::-webkit-progress-value{background:var(--ink)}.cycleCover205 .cycleSummary progress::-moz-progress-bar{background:var(--ink)}
+.plain202>.series737{max-width:none}.planLayout.planLayout h3{font-size:1.2rem;letter-spacing:-.025em}.planLayout .row>.flat{padding-inline:0}
+.rows204.rows204>details[open]{margin:4px 0;padding:0 14px 14px!important;border-color:transparent;border-radius:24px!important}.rows204>details[open]+details{border-top-color:transparent}.rows204.rows204>details:not([open]){padding-inline:0!important}
+.prioritybar{height:8px;border-radius:4px}.pr-0{background:var(--ink)}.pr-1{background:var(--track)}.pr-2{background:var(--sage)}
+.planLayout aside .cyclelist{margin:0 0 18px;padding:0;background:none}.cyclelist>b,.cyclelist>.row b{padding:6px 12px 8px;font-size:1rem;letter-spacing:-.01em}.cyclelist>.row{margin:0}.cyclelist>.row b{padding-left:0}
+.cyclelist button{min-height:44px;margin:0;padding:9px 12px;border-radius:14px;background:transparent;color:var(--ink);font-size:.98rem;font-weight:450}.cyclelist button.chosen{background:var(--field);font-weight:640}.cyclelist button span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+
+@media(min-width:721px){:is(.rows204,.routine204) .about204{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px}:is(.rows204,.routine204) .about204>:is(b,small){grid-column:1}:is(.rows204,.routine204) .about204>:is(.line205,.row205){grid-area:1/2/span 3;align-self:center;justify-self:end;margin:0}:is(.rows204,.routine204) .about204>.line205{width:clamp(150px,22vw,260px)}.narrow:has(>.routinePicker75){max-width:none}.rows204>details>summary{min-height:66px}
+ .planLayout aside :is(.wide,details){margin:0 0 8px;border:0;background:var(--fog)}}
+
+/* Rutinas: cada una se reconoce por su línea; tocarla queda a la vista sin gritar en cada fila. */
+.about204 :is(.line205,.row205){max-width:320px;margin-top:10px}.about204 .row205{display:block;width:calc(var(--n)*46px - 10px);height:22px}
+.play204.play204{background:var(--sage);color:var(--ink)}.routine204:has(details[open])>.play204{background:var(--ink);color:white}
+@media(max-width:365px){
+ .planBar202.planBar202{flex-wrap:nowrap;gap:6px}.planBar202>.tabset.tabset{flex:1 1 0}.planBar202 .tabset.tabset button{padding-inline:2px;font-size:.92rem}.planBar202>button,.planBar202 .w71entry{padding-inline:11px;font-size:.92rem}
+ .scheduleGridB2 .calendarHeadB2 h2{font-size:1.14rem}.scheduleGridB2 .calendarActionsB2 button{min-width:40px}
+}

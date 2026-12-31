@@ -6,7 +6,7 @@ const sizes=[['320',{viewport:{width:320,height:568},hasTouch:true,isMobile:true
 async function journey(browser,[name,device]){
  const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,deviceScaleFactor:1}),p=await context.newPage(),errors=[]
  p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message))
- const nav=x=>p.locator('nav').getByRole('button',{name:x}).first(),exact=x=>p.getByRole('button',{name:x,exact:true}),days=p.locator('.weekPlan192>button'),title=p.locator('.weekPlan192 h2')
+ const nav=x=>p.locator('nav').getByRole('button',{name:x}).first(),exact=x=>p.getByRole('button',{name:x,exact:true}),days=p.locator('.weekPlan192>button'),title=p.locator('.weekPlan192>.calendarHeadB2 h2')
  let n=0;const look=async x=>{await p.waitForTimeout(120);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),x+' desborda');if(shots)await p.screenshot({path:path.join(shots,'plan-semana-'+name.replace(' ','-')+'-'+(++n)+'.png')})}
  try{
   await p.goto(page);await nav('Plan').click({timeout:20000});await title.waitFor()
