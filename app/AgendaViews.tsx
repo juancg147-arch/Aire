@@ -8,7 +8,8 @@ import {syncMarker} from './entities/local-query.mjs'
 import {sessionTimes} from './clock.mjs'
 import {useState} from 'react'
 import {ChevronLeft,ChevronRight,CalendarDays,Clock3,Plus,Play,CheckCircle2,BookOpen} from 'lucide-react'
-import {Sheet,ExerciseEdit} from './Plan'
+import {Sheet,Tabs} from './Plan'
+import {planWeek} from './plan-week.mjs'
 import {SessionOutline} from './SessionOutline'
 import {Identity} from './ExerciseIdentity'
 import {minutes} from './practice.mjs'
@@ -131,12 +132,32 @@ export function NextToday({d,record,startNow,start,openPlan}){
  <button onClick={()=>start(p.id)}>Preparar</button></div></>:<button onClick={()=>openPlan(p.id)}>Completar sesión</button>}
  </aside>
 }
+const round=n=>Math.round(n*10)/10
+const weekTitle=(a,b)=>dateText(a,a.slice(0,7)===b.slice(0,7)?{day:'numeric'}:{day:'numeric',month:'short'})+' – '+dateText(b,{day:'numeric',month:'short',year:'numeric'})
+function sessionText(x){
+ const minutes=x.moved?'realizada el '+dateText(x.moved,{day:'numeric',month:'short'}):x.recorded?round(x.recorded)+' min registrados':x.planned?x.planned+' min previstos':''
+ return [x.time,statusText[x.state]||x.state,minutes].filter(Boolean).join(' · ')
+}
+function dayNotes(x){
+ return [x.label,x.events?many(x.events,'cita o actividad','citas o actividades'):'',x.available>0?x.available+' min disponibles':x.available===0&&!x.rows.length?'Día libre':''].filter(Boolean).join(' · ')
+}
+export function WeekPlan({d,day,setDay,agenda}){
+ const w=planWeek(d,day,agenda)
+ return <section className="calendarB2 weekPlan192"><div className="row calendarHeadB2"><div><h2>{weekTitle(w.start,w.end)}</h2>{w.end>=today()&&<small>{w.ahead?w.ahead+' min por estudiar':'Nada por estudiar'}</small>}</div><div className="calendarActionsB2"><button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button><button className="flat" onClick={()=>setDay(today())}>Hoy</button><button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>
+ {w.days.map(x=>{const notes=dayNotes(x);return <button key={x.date} className={'weekDay192'+(x.date===day?' chosen':x.date===today()?' todayB2':'')} aria-label={dateText(x.date)+(x.date===today()?', hoy':'')+': '+[...x.rows.map(r=>r.title+', '+sessionText(r)),x.rows.length?'':'sin sesiones',notes].filter(Boolean).join('; ')} aria-pressed={x.date===day} onClick={()=>setDay(x.date)}>
+ <span className="weekDate192"><small>{dateText(x.date,{weekday:'short'}).replace('.','')}</small><b>{Number(x.date.slice(8))}</b></span>
+ <span className="weekBody192">{x.rows.map(r=><span key={r.key}><b>{r.title}</b><small>{sessionText(r)}</small></span>)}{!x.rows.length&&!notes&&<small>Sin sesiones</small>}{notes&&<small>{notes}</small>}</span></button>})}
+ </section>
+}
+// Semana al abrir Aire. Si se elige Mes, se conserva al ir a una sesión y volver; no se guarda en el diario.
+let calendarView=0
 export function PlanningCalendar({d,startNow,resumeNow,day,setDay,openPlan,start,history,update,create,manage,syncMarks=null}){
- const [scheduleEdit,S]=useState(null),[tag,T]=useState(false),[weekOpen,WO]=useState(false)
+ const [scheduleEdit,S]=useState(null),[tag,T]=useState(false),[weekOpen,WO]=useState(false),[view,V]=useState(calendarView)
  const direct=day===today()&&!running(d)?startNow:null
  const agenda=createAgendaProjection(d),entries=agenda.entries(day),unassigned=agenda.unassigned()
  const pending=agenda.pending()
- return <><div className="planningActions75"><button className="wide dark" onClick={()=>create(day,null)}><Plus size={19}/>Nueva sesión</button><div><WeeklyPlanner d={d} day={day} setDay={setDay} update={update} externalOpen={weekOpen} closeExternal={()=>WO(false)} disabled={d.sessions.some(s=>!s.done)}/></div></div><WeekProgress d={d} day={day} next={date=>{setDay(date);if(!d.sessions.some(s=>!s.done))WO(true)}}/>{d.sessions.some(s=>!s.done)&&<p className="note">Termina el estudio abierto para planificar la semana.</p>}<div className="scheduleGridB2"><div><MonthGrid day={day} setDay={setDay} flags={date=>agenda.flags(date)}/>
+ return <><div className="planningActions75"><button className="wide dark" onClick={()=>create(day,null)}><Plus size={19}/>Nueva sesión</button><div><WeeklyPlanner d={d} day={day} setDay={setDay} update={update} externalOpen={weekOpen} closeExternal={()=>WO(false)} disabled={d.sessions.some(s=>!s.done)}/></div></div><WeekProgress d={d} day={day} next={date=>{setDay(date);if(!d.sessions.some(s=>!s.done))WO(true)}}/>{d.sessions.some(s=>!s.done)&&<p className="note">Termina el estudio abierto para planificar la semana.</p>}<div className="scheduleGridB2"><div><Tabs values={['Semana','Mes']} index={view} set={i=>{calendarView=i;V(i)}}/>
+ {view===0?<WeekPlan d={d} day={day} setDay={setDay} agenda={agenda}/>:<MonthGrid day={day} setDay={setDay} flags={date=>agenda.flags(date)}/>}
  <button className="wide" onClick={()=>T(true)}>Etiqueta y objetivo del día</button>
  {!!pending.length&&<details className="calendarPendingB2"><summary>{sessionCount(pending.length)} por revisar</summary>{pending.map(o=>{const e=agenda.findPlan(o.pid);return e&&<div key={o.id} className="agendaExerciseB2"><div><b>{e.p.title}</b><small>{dateText(o.date)}</small></div><button onClick={()=>S(e.p)}>Revisar</button></div>})}</details>}
  <details className="calendarPendingB2"><summary>Sesiones sin fecha · {unassigned.length}</summary>{unassigned.map(({p,c})=><div key={p.id} className="agendaExerciseB2"><button className="flat" onClick={()=>openPlan(p.id)}><div><b>{p.title}</b><small>{planLabel(d,p,c)} · {minutes(p)} min</small></div></button><button onClick={()=>S(p)} aria-label={'Programar '+p.title}><CalendarDays size={17}/></button></div>)}</details></div>
