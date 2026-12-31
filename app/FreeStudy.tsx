@@ -26,13 +26,14 @@ export function FreeStudy({d,fields,close,prepare}:{d:Record<string,unknown>;fie
  function leave(){if(!queue.rows.length&&!picked.length||confirm('¿Cerrar sin preparar la sesión? Se pierde la selección.'))close()}
  function accept(){Q(q=>addExercises(q,pickedExercises(catalogue,picked)) as Queue);K([]);P(false)}
  function saveEdit(b:Exercise){
-  if(editing==='new'){Q(q=>addExercises(q,[b]) as Queue);P(false)}else if(editing!==null)Q(q=>replaceExercise(q,editing,b) as Queue)
+  // Lo ya marcado entra con el ejercicio propio: nada elegido se queda fuera sin decirlo.
+  if(editing==='new'){Q(q=>addExercises(q,[...pickedExercises(catalogue,picked),b]) as Queue);K([]);P(false)}else if(editing!==null)Q(q=>replaceExercise(q,editing,b) as Queue)
   E(null)
  }
  return <Sheet title="Estudio libre" close={leave} page>
  <div className="free190">{picking?<>
   <h3 ref={heading} tabIndex={-1}>Elige los ejercicios</h3>
-  {!!queue.rows.length&&<button className="flat" onClick={()=>P(false)}><ChevronLeft size={17}/>Volver a la sesión · {amount(queue.rows.length)}</button>}
+  {!!queue.rows.length&&<button className="flat" onClick={()=>{K([]);P(false)}}><ChevronLeft size={17}/>{picked.length?'Volver sin añadir lo marcado':'Volver a la sesión · '+amount(queue.rows.length)}</button>}
   <label className="libSearchB5"><Search size={18}/><input type="search" aria-label="Buscar ejercicio" placeholder="Método, estudio, página…" value={query} onChange={filter(setQuery)}/></label>
   <div className="grid"><label>Método<select value={method} onChange={filter(setMethod)}><option value="">Todos</option>{catalogue.methods.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
   <label>Técnica<select value={category} onChange={filter(setCategory)}><option value="">Todas</option>{categories.map((x,i)=><option key={x} value={i}>{x}</option>)}</select></label></div>

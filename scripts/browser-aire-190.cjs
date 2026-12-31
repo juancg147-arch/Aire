@@ -19,6 +19,12 @@ async function journey(browser,[name,device]){
   await p.goto(page);await p.addStyleTag({content:'#prueba{display:none!important}'});await p.getByRole('button',{name:'Estudio libre',exact:true}).waitFor({timeout:20000})
   // Descartar no deja nada preparado.
   await open();await row(0).click();await p.getByRole('button',{name:'Cerrar'}).first().click();await reply('Aceptar');await box.waitFor({state:'detached'})
+  // Lo marcado entra junto con un ejercicio propio; volver sin añadirlo lo dice y no lo guarda.
+  await open();const marked=await row(0).locator('.identity82>b').innerText();await row(0).click();await button(/^Configurar un ejercicio/).click();await p.locator('dialog[open]').last().getByRole('button',{name:'Añadir a la sesión'}).click()
+  let both=await list();assert.equal(both.length,2);assert.equal(both[0],marked)
+  await button('Añadir ejercicios').click();assert.equal(await box.locator('.pickList81 [aria-pressed=true]').count(),0);await row(1).click();await button('Volver sin añadir lo marcado').click();assert.deepEqual(await list(),both)
+  await button('Añadir ejercicios').click();assert.equal(await box.locator('.pickList81 [aria-pressed=true]').count(),0);await button(/^Volver a la sesión/).click()
+  await p.getByRole('button',{name:'Cerrar'}).first().click();await reply('Aceptar');await box.waitFor({state:'detached'})
   // Tres ejercicios en una sola apertura, con filtros distintos; la selección no se pierde al buscar.
   await open();await box.waitFor();assert(await button('Marca uno o varios').isDisabled());await look('Elegir')
   await box.getByLabel('Técnica').selectOption({label:'Flexibilidad'});const first=await row(0).locator('.identity82>b').innerText();await row(0).click()
