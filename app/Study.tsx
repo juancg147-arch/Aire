@@ -356,7 +356,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  <div className="stage">{!lean&&<i className="fieldBg" data-glide="field"/>}
  {!lean&&guide&&<p className="guide203">{guide}</p>}
  {review}
- {series&&route&&!over&&<div className={'longNote81 note203-'+(q.i+(q.resting?1:0))%2}><div className="noteLine"><div className="noteTop81"><h3>{note}</h3><span><i>Nota {Math.min(q.count,q.i+1)} de {q.count} ·</i> <i>{currentNote.tempo} BPM</i></span></div>
+ {series&&route&&!over&&<div className={'longNote81 note203-'+(q.i+(q.resting?1:0))%2}><div className="noteLine"><div className="noteTop81"><h3>{note}</h3><span className="pair206"><i>Nota {Math.min(q.count,q.i+1)} de {q.count} ·</i> <i>{currentNote.tempo} BPM</i></span></div>
  <div className={'noteClock81 clock82 '+(q.resting?'noteRest81':'')}>{(v.countdown||q.resting&&q.i<q.count)&&<small>{!v.countdown&&<Breath on/>}{v.countdown?'Prepárate':'Descansa'}</small>}<b data-glide="digits">{clock(time)}</b><span>{seq[q.i+1]?<>Después, <strong>{seq[q.i+1]}</strong></>:'Última nota'}</span></div></div>
  <Score entry={route[Math.min(q.i,route.length-1)]} bpm={b.bpm}/>
  <Dynamics entry={route[Math.min(q.i,route.length-1)]} among={route} progress={v.countdown?0:q.resting||q.i>=q.count?1:q.sec/route[Math.min(q.i,route.length-1)].on} anchor={live&&!v.countdown&&!q.resting&&q.i<q.count?s.timer.at+Math.max(0,Math.floor((now-s.timer.at)/1000))*1000:0} animate={!d.noDynamics}/>
