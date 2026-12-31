@@ -1005,7 +1005,7 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 .now202{grid-template-columns:minmax(0,1fr)!important;background:white;border:1px solid var(--line)!important;border-radius:16px;padding:2px 14px 14px;box-shadow:0 2px 14px #142f2a08}
 .now202 .num202:not(.done202){background:var(--green);color:white}
 .now202 .itemActions202>button{flex:1;padding-inline:10px}
-.list202 div:has(>.now202)+div>.item202{border-top:0}
+.list202 div:has(>.now202)+div>.item202,.list202>div:first-child>.item202:first-child{border-top:0}.list202:has(>div:first-child>.item202:first-child){margin-top:14px}
 
 /* Registrar y finalizar: decidir sin desplazarse; el detalle queda debajo. */
 .foot202{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--line);margin:12px -16px 0;padding:10px 16px max(14px,env(safe-area-inset-bottom));display:grid;gap:8px}
@@ -1407,7 +1407,7 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 /* iPhone pequeño: lo mismo, más junto, para que quepa entero sobre la barra. */
 @media(max-width:365px){.focusHead43 .left43{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.head43 .pdf203{padding-inline:12px}.head43 .pdf203 svg{display:none}:is(.noteTop81,.clock82)>span{font-size:.86rem}.noteLine{gap:0 8px}.startStrip{padding-left:16px}.startStrip .flat{min-height:52px}.startStrip b{font-size:.98rem}.startStrip .flat span{display:none}.startStrip .go{min-height:56px;padding:0 18px 0 4px;gap:4px;font-size:1.04rem}.blockBar button span{display:none}.studyDock81 button:nth-child(2){gap:8px;padding-inline:12px}.studyDock81 button:nth-child(2) svg{width:20px}}
 /* iPhone con las barras de Safari: el reloj cede unos puntos para que se vea también cómo cambiar de ejercicio. */
-@media(max-width:720px) and (max-height:720px){
+@media(max-width:720px) and (max-height:720px) and (orientation:portrait){
  .study81 .player{margin-top:10px}.study81:not(.lean43) .chips43{margin-top:8px}
  .study81:not(.lean43) .stage{margin-top:10px;padding:14px 18px 8px}.study81:not(.lean43) .guide203{margin-bottom:8px}.study81:not(.lean43) .dial{--tall:max(17svh,100svh - 522px)}
 }
