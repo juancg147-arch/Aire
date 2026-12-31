@@ -280,7 +280,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  const editTempo=()=>open(route?'notes':'edit'),tempoLine=!paused&&!route&&!loose
  const params=<div className={'metrics metrics82'+(loose?' loose200':'')}>{!tempoLine&&<button aria-label="Editar tempo" onClick={editTempo}><b>{currentNote?currentNote.tempo:viewParams.tempo}</b><span>{currentNote?'BPM de referencia':'Tempo'}</span></button>}<button aria-label={route?'Editar duración de la nota':'Editar pulso'} onClick={editTempo}><b>{currentNote?currentNote.on+' / '+currentNote.off+' s':viewParams.pulse||'A tu ritmo'}</b><span>{currentNote?'Tocar / pausa':'Pulso'}</span></button><button aria-label="Ajustar minutos previstos" onClick={()=>open('pattern')}><b>{b.min} min</b><span>Duración</span></button></div>
  const tandas=spans.length<3?'Sesión':'Tanda '+(1+t.pos/2)+' de '+Math.ceil(spans.length/2)
- const thread=<TravelLine body={s} at={paused?-1:j} part={(v.elapsed||0)/60/(+b.min||1)} resting={paused?(t.pos-1)/2:-1} high={32}/>
+ const thread=<TravelLine body={s} at={paused?-1:j} part={(v.elapsed||0)/60/(+b.min||1)} resting={paused?(t.pos-1)/2:-1} high={32} glide={mode===2||series&&route&&q.i<q.count?'dot':undefined}/>
  const openClock=()=>open('blocks')
  // La sesión, dibujada, y su tiempo. Al tocarla se ajustan tandas y descansos.
  const where=!active?(s.groups.length>1?many(s.groups.length,'tanda')+' · ':'')+many(s.items.length,'ejercicio'):paused?'Entre la tanda '+(t.pos+1)/2+' y la '+(t.pos+3)/2:tandas,left=!active?total(s)+' min':t.left<0?'+ '+clock(-t.left):clock(t.left)

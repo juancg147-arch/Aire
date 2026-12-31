@@ -1212,7 +1212,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
  .cover>.coverGo{grid-row:6;justify-content:flex-start;gap:12px 22px;margin-top:clamp(28px,6cqi,52px)}
 }
 @container portada (min-width:960px){
- .heroAppointmentB2.heroAppointmentB2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(36px,4.4cqi,60px);align-items:start;overflow:visible}
+ .heroAppointmentB2.heroAppointmentB2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(36px,4.4cqi,60px);align-items:start}
  .heroAppointmentB2>*{grid-column:2}.heroAppointmentB2>.cover{grid-column:1;grid-row:1/span 6}.heroAppointmentB2>.cover:last-child{grid-column:1/-1}
  .cover>h2{font-size:clamp(2.8rem,5.1cqi,4.2rem)}.cover>.score205{--room:max(116px,100svh - 670px);margin:26px 0}
  .todayHead205{margin-top:4px}
@@ -1227,7 +1227,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .sessionRecord .also205{background:var(--key)}
 .emptyDayB2.cover{gap:34px;overflow:hidden;text-align:left}.emptyDayB2.cover .go{justify-content:flex-start;width:auto;margin:0}
 .emptyDayB2.cover>.breath{position:absolute;right:9%;top:50%;width:auto;height:58%;margin:0;transform:translateY(-50%);fill:#1c5245}.emptyDayB2.cover>h3{max-width:9ch}
-.heroAppointmentB2.heroAppointmentB2{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.heroAppointmentB2.heroAppointmentB2{overflow:visible;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .todayHead205{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 2px}.todayHead205>h3{margin:0;font-size:1.2rem}.todayHead205 .flat{min-height:44px;margin:0 -8px 0 0;padding:0 8px;font-size:1rem}
 
 /* Empezar: un disco y su nombre. Es el mismo punto que después recorre la sesión. */
@@ -1248,7 +1248,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .here205{--d:14px;position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:var(--now)}
 .breath{flex:none;width:9px;height:16px;fill:var(--track)}.breathNow{fill:var(--now)}
 /* El de ahora, de cerca. */
-.blockBar .line205,.focusHead43>.line205{width:auto;margin-inline:7px}
+.blockBar .line205,.focusHead43>.line205{z-index:1;width:auto;margin-inline:7px}
 .clock205{aspect-ratio:360/46;width:auto;margin:clamp(14px,3.8vw,24px) 12px 4px}.clock205 .here205{--d:24px}
 .calm205>i:first-child{position:absolute;inset:50% 0 auto;height:6px;margin-top:-3px;border-radius:3px;background:var(--track)}
 .calm205>i:first-child::after{content:"";display:block;width:calc(var(--part)*100%);height:100%;border-radius:3px;background:var(--pen)}
