@@ -62,9 +62,9 @@ export function SessionScore({high=42,gap=4,ink=.92,write=false,...now}:Progress
  {stroke&&pen&&<><Wet {...{stroke,part,y}} width={SCORE} high={all}/><Here x={pen.x} y={y+pen.y} width={SCORE} high={all}/></>}</span>
 }
 // Varias técnicas seguidas, cada una con su trazo y todas igual de anchas: qué se trabaja, no cuánto.
-export function StrokeRow({cs}:{cs:number[]}){
+export function StrokeRow({cs,glide}:{cs:number[];glide?:string}){
  const parts=cs.length?draw<Part[]>(sessionLine,shape(cs.map(c=>({c}))),{width:cs.length*46-10,high:22,inner:10,ink:.95}):[]
- return parts.length?<svg className="row205" style={{'--n':cs.length} as CSSProperties} viewBox={`0 0 ${cs.length*46-10} 22`} aria-hidden="true">{parts.map(p=><path key={p.i} fillRule="evenodd" d={p.d}/>)}</svg>:null
+ return parts.length?<svg data-glide={glide} className="row205" style={{'--n':cs.length} as CSSProperties} viewBox={`0 0 ${cs.length*46-10} 22`} aria-hidden="true">{parts.map(p=><path key={p.i} fillRule="evenodd" d={p.d}/>)}</svg>:null
 }
 // El reloj, visto de cerca: el trazo de la técnica se entinta mientras se toca. Sin técnica, es un descanso: una línea en calma.
 export function ClockLine({c=null,part=0,live=false,high=46}:{c?:number|string|null;part?:number;live?:boolean;high?:number}){

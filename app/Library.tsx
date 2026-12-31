@@ -9,7 +9,8 @@ import {cardAlso} from './catalogue.mjs'
 import {Identity,ParameterSummary} from './ExerciseIdentity'
 import {exerciseIdentity,clarkeStudy,clarkeSteps} from './presentation.mjs'
 import {Manual,Sources} from './Pedagogy'
-import {useState,useEffect,useMemo} from 'react'
+import {useState,useEffect,useLayoutEffect,useMemo,useRef} from 'react'
+import {land} from './glide.mjs'
 import {Star,BookOpen,Plus,Play,Copy,History,ChevronLeft,ChevronRight,Search,FileText} from 'lucide-react'
 import {useCatalog} from './CatalogContext'
 import {guideItem,catalogueEntries,methodsFor,findExercises,relatedEntries,normalize,methodId,exercisePref,methodPref,setCatalogPref,verificationFor,verificationSignature,pdfLink,urlOK,sourceFor,displayExercise,sourceAccess,samePage,staleEntries,setMethodSource,confirmPage} from './catalogue.mjs'
@@ -90,8 +91,14 @@ function Documented({d,e}){
  const x=materialContext(libraryProfiles(d),e.id)
  return <>{x&&<details><summary>Qué se sabe de este material</summary>{x.lines.map(([label,text])=><div className="principle" key={label+text}><h4>{label}</h4><p>{text}</p></div>)}{x.status&&<p className="sub">{x.status}</p>}</details>}</>
 }
-function Favorite({value,onClick,label}){
- return <button className={'libFavoriteB5 '+(value?'isFavoriteB5':'')} aria-label={(value?'Quitar de favoritos: ':'Añadir a favoritos: ')+label} aria-pressed={!!value} onClick={onClick}><Star size={20} fill={value?'currentColor':'none'}/></button>
+// Abrir una ficha o volver a la lista: la pantalla se coloca y el nombre, los trazos y la estrella llegan desde donde estaban.
+function Arrive({at,placeRef}){
+ const shown=useRef(at)
+ useLayoutEffect(()=>{if(shown.current===at)return;shown.current=at;placeRef.current?.(at);placeRef.current=null;land()},[at,placeRef])
+ return null
+}
+function Favorite({value,onClick,label,glide}){
+ return <button data-glide={glide} className={'libFavoriteB5 '+(value?'isFavoriteB5':'')} aria-label={(value?'Quitar de favoritos: ':'Añadir a favoritos: ')+label} aria-pressed={!!value} onClick={onClick}><Star size={20} fill={value?'currentColor':'none'}/></button>
 }
 function MethodEditor({d,m,commit}){
  const initial=m.pref||{},[v,V]=useState({...initial}),pages=m.entries.filter(e=>e.pref.page).length
@@ -172,7 +179,7 @@ function MethodDetail({d,m,read,open,commit,inside,category,put}){
  <h3 className="index204">Índice · {shown===m.entries.length?many(shown,'ejercicio'):shown+' de '+many(m.entries.length,'ejercicio')}</h3>
   {(m.entries.length>6||inside)&&<div className="libSearchB5"><Search size={19}/><input aria-label={'Buscar en '+m.author} type="search" value={inside} placeholder="Referencia, página, técnica…" onChange={e=>put({inside:e.target.value})}/></div>}
  {category!==''&&<button className="wide flat" onClick={()=>put({category:''})}>Ver todas las técnicas de este método</button>}
- {index.map(g=><div className="indexGroup185" key={g.c}><h4><StrokeRow cs={[g.c]}/>{g.title}</h4>{g.rows.map(e=><button className="libItemB5" key={e.id} id={'lib-row-'+e.id} onClick={()=>open(e.id)}><span><Identity b={e.b} mark={marks.get(e.id)} within={m.author}/>{note(e)!==UNCHECKED&&<small className="status185">{note(e)}</small>}</span><ChevronRight size={17}/></button>)}</div>)}
+ {index.map(g=><div className="indexGroup185" key={g.c}><h4><StrokeRow cs={[g.c]}/>{g.title}</h4>{g.rows.map(e=><button className="libItemB5" key={e.id} id={'lib-row-'+e.id} onClick={()=>open(e.id)}><span><Identity b={e.b} mark={marks.get(e.id)} within={m.author} glide={'name '+e.id}/>{note(e)!==UNCHECKED&&<small className="status185">{note(e)}</small>}</span><ChevronRight size={17}/></button>)}</div>)}
  {!shown&&<p role="status">Ningún ejercicio catalogado de este método coincide.</p>}
  <h3 className="group202">Sobre este método</h3>
  <p>{m.summary||'Método o colección personal.'}</p>
@@ -189,10 +196,13 @@ export function Library({d,add,study,variant,create,state,setState,update,histor
  const commit=(kind,id,patch)=>{try{kind==='source'?setMethodSource(d,id,patch):kind==='confirm'?confirmPage(d,id):setCatalogPref(d,kind,id,patch);update();return true}catch(e){alert(e.message)}}
  const push=patch=>(setState||F)(prior=>libraryPush(prior,patch))
  const last=v.trail?.at(-1),lastName=last?.exercise||last?.opened?'la ficha anterior':last?.tab===3?'Manual':last?.tab===1?'Ejercicios':'Métodos'
- // Al volver de una ficha, la lista queda en el ejercicio del que se venía.
- const back=()=>{const from=v.exercise;if(v.trail?.length)(setState||F)(libraryBack);else put({exercise:'',opened:''});if(from)requestAnimationFrame(()=>document.getElementById('lib-row-'+from)?.scrollIntoView({block:'center'}))}
- const read=id=>{push(methodTarget(id));requestAnimationFrame(()=>document.getElementById('book-'+id)?.scrollIntoView({block:'start'}))}
- const open=id=>{push(exerciseTarget(id));requestAnimationFrame(()=>document.getElementById('lib-exercise-detail')?.scrollIntoView({block:'start'}))}
+ const at=[tab,v.opened,v.exercise].join(' '),placeRef=useRef(null),leftRef=useRef({})
+ // A una ficha se entra por arriba. Al volver, la lista está donde se dejó o, si no se sabe, en la fila de la que se venía.
+ const enter=()=>{leftRef.current[at]=window.scrollY;placeRef.current=()=>window.scrollTo(0,0)}
+ const leave=id=>{placeRef.current=now=>{const y=leftRef.current[now];if(y==null)document.getElementById(id)?.scrollIntoView({block:'center'});else window.scrollTo(0,y)}}
+ const back=()=>{if(v.exercise)leave('lib-row-'+v.exercise);if(v.trail?.length)(setState||F)(libraryBack);else put({exercise:'',opened:''})}
+ const read=id=>{enter();push(methodTarget(id))}
+ const open=id=>{enter();push(exerciseTarget(id))}
  const marks=distinctions(entries)
  const selected=entries.find(e=>e.id===v.exercise),found=findExercises(entries,{query:search,category:v.category??'',method:v.method??'',favorite:!!v.favorite,origin:v.origin??'',technicalDemand:v.technicalDemand,physicalDemand:v.physicalDemand})
  const queryTokens=normalize(search).split(/\s+/).filter(Boolean)
@@ -205,22 +215,22 @@ export function Library({d,add,study,variant,create,state,setState,update,histor
  // Un método abierto se lee solo: sin la lista alrededor y con una vuelta clara a ella.
  const openMethod=foundMethods.find(m=>m.id===v.opened),listed=openMethod?[openMethod]:foundMethods
  const alone=tab===1&&!!selected
- const toggle=id=>{const opening=v.opened!==id;put({opened:opening?id:'',inside:''});requestAnimationFrame(()=>opening?window.scrollTo(0,0):document.getElementById('book-'+id)?.scrollIntoView({block:'center'}))}
+ const toggle=id=>{const opening=v.opened!==id;if(opening)enter();else leave('book-'+id);put({opened:opening?id:'',inside:''})}
  const repertoireButton=(hidden>0||v.repertoire&&!queryTokens.length)&&<button className="wide flat" aria-pressed={!!v.repertoire} onClick={()=>put({repertoire:!v.repertoire,opened:'',exercise:'',limit:24,trail:[]})}>{v.repertoire?'Ocultar repertorio':'Ver también repertorio · '+many(hidden,tab===0?'método':'ejercicio')}</button>
  const favorites=<button aria-pressed={!!v.favorite} className={v.favorite?'chosen':''} onClick={()=>put({favorite:!v.favorite,exercise:'',opened:'',limit:24,trail:[]})}><Star size={16}/> Favoritos</button>
- return <div className="libraryB5">
+ return <div className="libraryB5"><Arrive at={at} placeRef={placeRef}/>
  {v.returnTab!=null&&returnTo&&<button className="flat" onClick={()=>returnTo(v.returnTab)}>Volver a {v.returnTab===0?'Estudio':v.returnTab===1?'Planificación':v.returnTab===3?'Evolución':'Inicio'}</button>}
  {v.trail?.length>0&&!selected&&tab!==3&&<button className="flat" onClick={back}>Volver a {lastName}</button>}
  <div className="tabset libtabs">{['Métodos','Ejercicios'].map((m,i)=><button key={i} aria-pressed={tab===i} className={tab===i?'current':''} onClick={()=>{(setState||F)(prior=>({...prior,trail:[],tab:i,opened:'',inside:'',exercise:'',limit:24}))}}>{m}</button>)}</div>
- {tab===3?<><button className="wide flat" onClick={back}>Volver a Métodos</button><Manual read={read}/></>:<>
+ {tab===3?<><button className="flat back204" onClick={back}><ChevronLeft size={18}/>Volver a Métodos</button><Manual read={read}/></>:<>
  {!openMethod&&!alone&&<div className="libSearchB5"><Search size={19}/><input aria-label="Buscar en Biblioteca" type="search" value={search} placeholder="Método, autor, estudio, técnica…" onChange={e=>put({search:e.target.value,opened:'',exercise:'',limit:24,trail:[]})}/></div>}
  {tab!==0&&!alone&&<TechRail label="Categoría" names={categories} value={category} choose={c=>put({category:c,exercise:'',limit:24,trail:[]})}/>}
  {tab!==0&&!alone&&<div className="libLinks202"><span>{many(filtered.length,'ejercicio')}</span>{favorites}<button className="flat" onClick={()=>create()}><Plus size={18}/>Crear ejercicio</button></div>}
  {tab===0?<>{!openMethod&&<TechRail label="Qué quieres trabajar" names={purposes} value={category} choose={c=>put({category:c,opened:'',inside:'',trail:[]})}/>}
  <div className="libLinks202">{openMethod?<button className="flat" onClick={()=>toggle(openMethod.id)}><ChevronLeft size={18}/>Todos los métodos</button>:<span>{many(foundMethods.length,'método')}</span>}{!openMethod&&favorites}<button className="flat" onClick={()=>push({...exerciseTarget(''),origin:'mine'})}>Mis ejercicios</button>{!openMethod&&<button className="flat" onClick={()=>push({tab:3})}>Manual</button>}</div>
- {foundMethods.length===0&&<section>No hay métodos {v.favorite?'favoritos ':''}para esta búsqueda.{category!==''&&<button className="wide flat" onClick={()=>put({category:''})}>Ver todas las técnicas</button>}</section>}<div className={openMethod?undefined:'plain202'}>{listed.map(m=><section className="libCardB5" key={m.id} id={'book-'+m.id}><div className="row"><button className="libOpenB5" aria-expanded={v.opened===m.id} onClick={()=>toggle(m.id)}><span><b>{m.author}</b><small>{m.id===MAIN_METHOD?'Referencia principal · ':''}{m.title}</small><span className="uses202">{category!==''&&<small>{inCategory(m).length+' de '+many(m.entries.length,'ejercicio')}</small>}<TechLine cs={m.entries.map(e=>e.b.c)} names={purposesOf(m.entries).join(', ')}/></span></span></button><Favorite value={m.pref.favorite} label={m.author} onClick={()=>commit('method',m.id,{favorite:!m.pref.favorite})}/></div>{v.opened===m.id&&<MethodDetail key={m.id} {...{d,m,read,open,commit,put,category}} inside={v.inside||''}/>}</section>)}</div>{!openMethod&&repertoireButton}</>:<>
+ {foundMethods.length===0&&<section>No hay métodos {v.favorite?'favoritos ':''}para esta búsqueda.{category!==''&&<button className="wide flat" onClick={()=>put({category:''})}>Ver todas las técnicas</button>}</section>}<div className={openMethod?undefined:'plain202'}>{listed.map(m=><section className="libCardB5" key={m.id} id={'book-'+m.id}><div className="row"><button className="libOpenB5" aria-expanded={v.opened===m.id} onClick={()=>toggle(m.id)}><span><b data-glide={'name '+m.id}>{m.author}</b><small data-glide={'name title-'+m.id}>{m.id===MAIN_METHOD?'Referencia principal · ':''}{m.title}</small><span className="uses202">{category!==''&&<small>{inCategory(m).length+' de '+many(m.entries.length,'ejercicio')}</small>}<TechLine glide={'line '+m.id} cs={m.entries.map(e=>e.b.c)} names={purposesOf(m.entries).join(', ')}/></span></span></button><Favorite glide={'star '+m.id} value={m.pref.favorite} label={m.author} onClick={()=>commit('method',m.id,{favorite:!m.pref.favorite})}/></div>{v.opened===m.id&&<MethodDetail key={m.id} {...{d,m,read,open,commit,put,category}} inside={v.inside||''}/>}</section>)}</div>{!openMethod&&repertoireButton}</>:<>
  {!alone&&<details className="libFiltersB5"><summary>Filtros{[v.method,v.origin,v.technicalDemand,v.physicalDemand].some(Boolean)?' activos':''}</summary><div className="grid"><label>Método<select value={v.method??''} onChange={e=>put({method:e.target.value,exercise:'',limit:24,trail:[]})}><option value="">Todos</option>{orderMethods(methods).map(m=><option key={m.id} value={m.id}>{m.author}</option>)}</select></label></div><label>Tipo<select value={v.origin??''} onChange={e=>put({origin:e.target.value,exercise:'',limit:24,trail:[]})}><option value="">Todos</option>{Object.entries(origins).map(([k,x])=><option value={k} key={k}>{x}</option>)}<option value="mine">Propios y variantes</option></select></label><DemandFilters v={v} put={put}/><button className="wide flat" onClick={()=>put({method:'',category:'',origin:'',technicalDemand:'',physicalDemand:'',favorite:false,exercise:'',limit:24,trail:[]})}>Quitar filtros</button></details>}
- {selected?<section id="lib-exercise-detail" className="libCardB5"><button className="flat back204" onClick={back}><ChevronLeft size={18}/>{v.trail?.length?'Volver a la vista anterior':'Volver al catálogo'}</button><div className="row"><TechIcon c={selected.b.c}/><Identity b={selected.b} meta={false}/><Favorite value={selected.pref.favorite} label={selected.b.name} onClick={()=>commit('exercise',selected.id,{favorite:!selected.pref.favorite})}/></div><ExerciseDetail key={selected.id} e={selected} {...{d,entries,commit,open,read,add,study,variant,history,evolution}}/></section>:<><div className="plain202">{filtered.slice(0,show).map(e=><section className="libCardB5" key={e.id}><div className="row"><button className="libOpenB5" id={'lib-row-'+e.id} onClick={()=>put({exercise:e.id})}><TechIcon c={e.b.c}/><span><Identity b={e.b} mark={marks.get(e.id)}/>{['personal','variant'].includes(e.origin)&&<small>{origins[e.origin]}</small>}{demandText(e)&&<small>{demandText(e)}</small>}</span><ChevronRight size={18}/></button><Favorite value={e.pref.favorite} label={e.b.name} onClick={()=>commit('exercise',e.id,{favorite:!e.pref.favorite})}/></div></section>)}</div>{!filtered.length&&<section>No hay coincidencias.</section>}{filtered.length>show&&<button className="wide" onClick={()=>put({limit:show+24})}>Mostrar más ejercicios</button>}{repertoireButton}</>}
+ {selected?<section id="lib-exercise-detail" className="libCardB5"><button className="flat back204" onClick={back}><ChevronLeft size={18}/>{v.trail?.length?'Volver a la vista anterior':'Volver al catálogo'}</button><div className="row"><TechIcon c={selected.b.c} glide={'icon '+selected.id}/><Identity b={selected.b} meta={false} glide={'name '+selected.id}/><Favorite glide={'star '+selected.id} value={selected.pref.favorite} label={selected.b.name} onClick={()=>commit('exercise',selected.id,{favorite:!selected.pref.favorite})}/></div><ExerciseDetail key={selected.id} e={selected} {...{d,entries,commit,open,read,add,study,variant,history,evolution}}/></section>:<><div className="plain202">{filtered.slice(0,show).map(e=><section className="libCardB5" key={e.id}><div className="row"><button className="libOpenB5" id={'lib-row-'+e.id} onClick={()=>{enter();put({exercise:e.id})}}><TechIcon c={e.b.c} glide={'icon '+e.id}/><span><Identity b={e.b} mark={marks.get(e.id)} glide={'name '+e.id}/>{['personal','variant'].includes(e.origin)&&<small>{origins[e.origin]}</small>}{demandText(e)&&<small>{demandText(e)}</small>}</span><ChevronRight size={18}/></button><Favorite glide={'star '+e.id} value={e.pref.favorite} label={e.b.name} onClick={()=>commit('exercise',e.id,{favorite:!e.pref.favorite})}/></div></section>)}</div>{!filtered.length&&<section>No hay coincidencias.</section>}{filtered.length>show&&<button className="wide" onClick={()=>put({limit:show+24})}>Mostrar más ejercicios</button>}{repertoireButton}</>}
  </>}
  </>}
  </div>

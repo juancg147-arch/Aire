@@ -1,8 +1,9 @@
 'use client'
 import {useEffect,useMemo,useRef,useState} from 'react'
-import {Check,ChevronDown,ChevronLeft,ChevronUp,Coffee,Plus,Search,SlidersHorizontal,X} from 'lucide-react'
+import {Check,ChevronDown,ChevronLeft,ChevronUp,Plus,Search,SlidersHorizontal,X} from 'lucide-react'
 import {ExerciseEdit,Sheet} from './Plan'
 import {Identity} from './ExerciseIdentity'
+import {Breath} from './Trazo'
 import {categories} from './model'
 import {addExercises,emptyQueue,freeCatalogue,freePlan,freeResults,freeSummary,moveExercise,pickedExercises,removeExercise,replaceExercise,setRest} from './free-study.mjs'
 type Exercise=Record<string,unknown>&{min:number;name:string;c:number}
@@ -52,8 +53,8 @@ export function FreeStudy({d,fields,close,prepare}:{d:Record<string,unknown>;fie
    <button className="flat" aria-label={'Bajar '+name} disabled={i===queue.rows.length-1} onClick={()=>Q(moveExercise(queue,i,i+1) as Queue)}><ChevronDown size={19}/></button>
    <button className="flat" aria-label={'Quitar '+name} onClick={()=>Q(removeExercise(queue,i) as Queue)}><X size={18}/></button>
    <button className="soft" aria-label={'Ajustar '+name} onClick={()=>E(i)}><SlidersHorizontal size={16}/>Ajustar</button></div>
-   {i<queue.rows.length-1&&(rest===null?<button className="flat rest190" onClick={()=>Q(setRest(queue,i,5) as Queue)}><Coffee size={16}/>Añadir descanso aquí</button>
-    :<div className="intermission"><Coffee size={18}/>Descanso<input aria-label={'Minutos de descanso tras '+name} type="number" inputMode="numeric" min="1" max="240" value={rest||''} onChange={e=>Q(setRest(queue,i,Number(e.target.value)) as Queue)}/>min<button className="flat" aria-label={'Quitar descanso tras '+name} onClick={()=>Q(setRest(queue,i,null) as Queue)}><X size={18}/></button></div>)}
+   {i<queue.rows.length-1&&(rest===null?<button className="flat rest190" onClick={()=>Q(setRest(queue,i,5) as Queue)}><Breath/>Añadir descanso aquí</button>
+    :<div className="intermission"><Breath/>Descanso<input aria-label={'Minutos de descanso tras '+name} type="number" inputMode="numeric" min="1" max="240" value={rest||''} onChange={e=>Q(setRest(queue,i,Number(e.target.value)) as Queue)}/>min<button className="flat" aria-label={'Quitar descanso tras '+name} onClick={()=>Q(setRest(queue,i,null) as Queue)}><X size={18}/></button></div>)}
   </li>})}</ol>
   <button className="wide soft" onClick={()=>{setShown(PAGE);P(true)}}><Plus size={17}/>Añadir ejercicios</button>
   <p className="sub">Al preparar, el reloj no empieza hasta que lo inicies.</p>

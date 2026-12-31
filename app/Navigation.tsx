@@ -5,7 +5,7 @@ import {everywhere} from './navigation.mjs'
 import {createAgendaProjection} from './agenda.mjs'
 import {Appointment} from './AgendaViews'
 import {WeeklyPlanner,WeekGlance,WeekProgress} from './WeekPlanner'
-import {Breath,StrokeIcon} from './Trazo'
+import {Breath} from './Trazo'
 import {Sheet} from './Plan'
 import {today} from './model'
 type Visit=(id:string)=>void
@@ -50,7 +50,7 @@ export function Coach({d,day,active,update,planDay,setDay,visit,proposals,propos
 }
 export function Tools({visit}:{visit:Visit}){
  return <div className="narrow entry184"><h1>Herramientas</h1>
- <button className="field clockCard205" onClick={()=>visit('estudio')}><i className="fieldBg"/><StrokeIcon c={1}/><span><b>Reloj de tanda</b><small>Funciona dentro de Estudio</small></span><ChevronRight size={22} aria-hidden="true"/></button>
+ <button className="field clockCard205" onClick={()=>visit('estudio')}><i className="fieldBg"/><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/><path d="M50 10A40 40 0 1 1 11.960 62.360"/><circle className="tip205" cx="11.960" cy="62.360" r="9"/></svg><span><b>Reloj de tanda</b><small>Funciona dentro de Estudio</small></span><ChevronRight size={22} aria-hidden="true"/></button>
  <div className="choices202"><Choice icon={<SlidersHorizontal size={20}/>} title="Avisos y sonido" about="Se eligen en Ajustes" onClick={()=>visit('ajustes')}/></div>
  <p className="note">Aire todavía no incluye metrónomo, afinador ni bordón.</p>
  </div>
