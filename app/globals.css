@@ -534,8 +534,6 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 .w71 .pane716 select{max-width:100%;min-width:0}
 .w71 .w75footer button{min-height:44px}
 .w71 .w75footer small{text-align:center}
-.now717{border-top:1px solid var(--line);margin:12px 0;padding-top:12px;overflow-wrap:anywhere}
-.now717>small{display:block;color:var(--green);font-weight:600;margin-bottom:6px}
 .direct717{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
 .direct717 .dark{grid-column:1/-1;min-height:50px}
 .direct717 button{min-height:44px}
@@ -1019,9 +1017,6 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 /* Inicio: sin nada que poner al lado, la sesión usa todo el ancho. */
 @media(min-width:721px){.homeDayGridB2:has(>.homeSecondaryB2:empty){grid-template-columns:minmax(0,1fr)}}
 
-/* El primer ejercicio, en una línea: el detalle está en «Ver ejercicios». */
-.sessionCover .now717 .identity82{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
-
 /* Evolución y Diario: dos pestañas propias, periodo en una línea y flechas siempre a la derecha. */
 .evolutionB4>.tabset{grid-template-columns:repeat(2,minmax(0,1fr))}
 .evolutionB4>.evoFilterB4 .evoFilterTopB4{grid-template-columns:minmax(0,1fr) auto;gap:12px}
@@ -1103,3 +1098,160 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 }
 @media(max-width:720px) and (max-height:600px) and (orientation:portrait){.lean43 .focusMode .dial{width:150px}}
 @media(min-width:721px){.scheduleGridB2{margin-top:14px}}
+
+/* V3 · #202 · Segunda vuelta: menos cajas, lo importante arriba y una sola acción por fila.
+   Regla: tarjeta solo para lo que se toca ahora; lo demás, listas separadas por una línea fina. */
+
+/* Cabecera compacta: el contenido empieza antes. */
+@media(max-width:720px){.shell81 header{margin-bottom:8px;padding-block:8px}.brand img{width:28px;height:28px}.brand strong{font-size:1.3rem}main.shell81 h1{margin-block:4px 10px}}
+
+/* Lista plana: varios bloques seguidos comparten una única superficie. */
+.plain202{background:white;border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:clip}
+.plain202:empty{display:none}
+.plain202>*,.plain202 .fold53>details{margin:0!important}
+.plain202>:is(details,section,.w71history),.plain202>.fold53{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:4px 16px!important}
+.plain202.plain202>*+*{border-top:1px solid var(--line)!important}
+.plain202>details>summary{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;padding-block:8px;background:transparent}
+.plain202>details>summary::before{order:9;margin:0 0 0 auto;float:none}
+.plain202>details>summary>small{color:var(--muted);font-weight:400;font-size:.84rem;margin-left:auto}
+.plain202>details>summary:has(>small)::before{margin-left:0}
+.plain202>details[open]{padding-bottom:14px!important}
+.group202{font-family:inherit;font-size:.92rem!important;font-weight:650;color:var(--muted);letter-spacing:0;margin:22px 4px 8px!important}
+.group202+.plain202{margin-top:0}
+
+/* Elegir: icono, qué es y para qué sirve. */
+.choices202{display:grid;gap:0;background:white;border:1px solid var(--line);border-radius:18px;overflow:clip;margin:12px 0}
+.choice202{display:grid;grid-template-columns:40px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;border:0;border-radius:0;background:transparent;text-align:left;margin:0}
+.choice202+.choice202{border-top:1px solid var(--line)}
+.choice202>svg:first-child{width:40px;height:40px;padding:10px;border-radius:12px;background:var(--sage);color:var(--green)}
+.choice202>svg:last-child{color:var(--muted)}
+.choice202 b{display:block;font-size:1rem;color:var(--ink)}
+.choice202 small{display:block;color:var(--muted);font-weight:400;font-size:.86rem;line-height:1.35;margin-top:1px}
+.choice202:focus-visible{outline-offset:-3px}
+.other202{font-size:1.05rem;margin:22px 4px 8px}
+@media(min-width:721px){.choices202{grid-template-columns:1fr 1fr}.choice202+.choice202{border-top:0;border-left:1px solid var(--line)}}
+
+/* Número, ejercicio y minutos: la misma fila en Inicio y en Lista. */
+.num202{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--fog);color:var(--green);font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+.done202{background:var(--green);color:white}
+.min202{flex:none;color:var(--muted);font-size:.86rem;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.todayTitle202.todayTitle202.todayTitle202{margin:20px 0 2px;font-size:1.05rem}
+.today202 ol{list-style:none;margin:0;padding:0}
+.today202 li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.today202 li .identity82{flex:1}
+.today202 li .identity82>b{font-size:.98rem}
+.today202 li .identity82 .method82{margin:0;font-size:.8rem;font-weight:600}
+.today202 li[aria-current] .num202{background:var(--green);color:white}
+.today202 .trackHead{margin:14px 0 6px}
+.today202 .trackHead span{background:none;padding:0;text-align:left}
+.sessionCover .heroAppointmentB2.heroAppointmentB2{box-shadow:none}.sessionCover .todayTitle202{padding-inline:4px}.sessionCover .today202{padding-inline:4px}
+
+/* Plan: semana, su día y, al final, lo que se consulta de vez en cuando. */
+@media(max-width:600px){.planBar202 .w71entry>span{position:relative}.planBar202 .more202{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.planBar202{display:flex;align-items:center;gap:8px;margin:10px 0}
+.planBar202>.tabset{flex:1;margin:0;min-width:0}
+.planBar202>button,.planBar202 .w71entry{width:auto;min-height:44px;margin:0;padding:8px 12px;white-space:nowrap;font-size:.9rem;gap:6px;border:0}
+.planBar202 .w71entry svg:last-child{display:none}
+@media(max-width:600px){.planBar202{gap:6px}.planBar202 .tabset button{padding-inline:6px}.planBar202>button,.planBar202 .w71entry{padding-inline:10px}.planBar202 .w71entry svg{display:none}}
+@media(max-width:350px){.planBar202>button svg{display:none}}
+@media(min-width:721px){.planMore202{grid-column:1/-1}.planBar202>.tabset{flex:0 1 260px}.planBar202>button{margin-left:auto}}
+.dayPaneB2 .dayTitleB2{margin:18px 0 8px}.dayPaneB2 .dayTitleB2>button{min-height:44px;font-size:.88rem;padding-inline:8px}
+.dayPaneB2 .appointmentB2 .outline744{margin:6px 0;padding:0;border:0;background:transparent;box-shadow:none}
+.dayPaneB2 .appointmentB2 .outline744>summary,.entry184 .appointmentB2 .outline744>summary{min-height:44px;margin:0;padding:10px 0}
+.entry184 .appointmentB2 .outline744{margin:6px 0;padding:0;border:0;background:transparent;box-shadow:none}
+.plain202>.w71history>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;min-height:52px;margin:0;padding-block:8px}
+.plain202>.w71history>summary::before{grid-column:2;grid-row:1/span 2;margin:0;float:none}
+.plain202>.w71history>summary>.w75progress{grid-column:1;margin-top:0}
+
+/* Métodos: buscar en una línea y una fila por método. */
+.find202{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:8px 0 4px}
+.find202 .purpose185>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.find202>button{min-height:44px;margin:0;font-size:.9rem;padding-inline:12px}
+.libLinks202{display:flex;align-items:center;gap:2px;min-height:44px;margin:0 4px}
+.libLinks202>:first-child{margin-right:auto}
+@media(max-width:360px){.libLinks202{flex-wrap:wrap}.libLinks202>button:first-child{flex:1 0 100%;justify-content:flex-start}}
+.libLinks202>span{color:var(--muted);font-size:.88rem}
+.libLinks202>button{margin:0;padding:8px;font-size:.88rem;min-height:44px;white-space:nowrap}
+.libLinks202>button:first-child{padding-inline:0 8px}
+.libraryB5>.tabset{margin:0}.libraryB5>:is(.libSearchB5,.find202,.libLinks202),.libraryB5>.plain202{margin-block:0}.find202 .purpose185 select{margin:0}
+.plain202>.libCardB5.libCardB5{padding:2px 6px 2px 14px!important}
+.libCardB5 .libOpenB5{gap:10px;min-height:68px}
+.libCardB5 .uses202.uses202{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.libCardB5:has(>.libDetailB5) .uses202.uses202{display:none}
+.libOpenB5>.cover185{width:36px;height:46px;font-size:1rem;margin-right:2px}
+.libOpenB5>.tone185-3{background:#28626d}
+.libCardB5:has(>.libDetailB5) .libOpenB5>svg{transform:rotate(-90deg)}
+.libDetailB5>p:first-child{margin-top:12px}
+.libDetailB5 .indexGroup185 h4{font-size:.86rem;color:var(--muted);margin:18px 0 0;padding-bottom:6px;border-color:var(--line)}
+.libDetailB5 .libItemB5{padding-block:11px}
+.libDetailB5 .plain202{background:transparent}
+
+/* Diario y Evolución: periodo y filtros, una línea sin tarjeta. */
+.evolutionB4>.evoFilterB4{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 6px;background:transparent;border:0;box-shadow:none;padding:0;margin:10px 0 14px}
+.evolutionB4>.evoFilterB4>details{border:0;margin:0;padding:0;box-shadow:none}
+.evolutionB4>.evoFilterB4>details>summary{display:flex;align-items:center;gap:4px;min-height:44px;margin:0;padding:8px;font-size:.88rem;color:var(--green)}
+.evolutionB4>.evoFilterB4>details>summary svg{margin:0}
+.evolutionB4>.evoFilterB4>details>summary::before{order:9;margin:0}
+.evolutionB4>.evoFilterB4>details[open],.evolutionB4>.evoFilterB4>.sub,.evolutionB4>.evoFilterB4>details:first-child,.evolutionB4>.evoFilterB4:has(.evoDatesB4)>*{grid-column:1/-1}
+.evolutionB4>.evoFilterB4>details[open]{background:white;border:1px solid var(--line);border-radius:18px;padding:4px 14px 14px;margin-top:8px}
+.evolutionB4>.evoFilterB4 .evoRangeB4{white-space:nowrap}
+.evolutionB4 .plain202 .fold53>details>summary h2,.plain202>details>summary,.plain202>.w71history>summary{font-size:1rem;font-weight:600;letter-spacing:-.01em}
+.evolutionB4 .plain202 .fold53>details>summary>span{text-align:right}
+.historyHeading82 h2{font-size:.92rem!important;font-weight:650;color:var(--muted);letter-spacing:0;margin:0 4px}
+.diaryRow202{display:grid;gap:1px;min-width:0}
+.diaryRow202 small{color:var(--muted);font-weight:400;font-size:.86rem}
+.diary202>details>summary{min-height:58px}
+.quiet202{background:transparent;border-color:transparent;box-shadow:none;padding-inline:16px}
+.quiet202>summary{color:var(--muted);font-size:.9rem;font-weight:500}
+
+/* Lista de la sesión: una fila por ejercicio; tocar abre, «Registrar» apunta. */
+.list202 .item202{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line)}
+.list202 .trackHead{margin:16px 0 6px}.list202 .trackHead span,.today202 .trackHead span{background:none;padding:0 0 10px;text-align:left;color:var(--muted);font-weight:500}
+.open202{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:64px;padding:10px 0;border:0;border-radius:0;background:transparent;text-align:left;margin:0}
+.open202 .identity82{flex:1;font-weight:400}
+.open202 .identity82>b{font-size:.98rem}.open202 .identity82 .method82{margin:0;font-size:.8rem;font-weight:600}
+.open202 .identity82 .sub{font-size:.8rem;margin-top:1px}
+.itemActions202{display:flex;gap:8px;margin:0}
+.itemActions202>button{min-height:44px;margin:0;font-size:.88rem;padding:8px 0 8px 14px}
+.now202{grid-template-columns:minmax(0,1fr)!important;background:white;border:1px solid var(--line)!important;border-radius:16px;padding:2px 14px 14px;box-shadow:0 2px 14px #142f2a08}
+.now202 .num202:not(.done202){background:var(--green);color:white}
+.now202 .itemActions202>button{flex:1;padding-inline:10px}
+.list202 div:has(>.now202)+div>.item202{border-top:0}
+
+/* Registrar y finalizar: decidir sin desplazarse; el detalle queda debajo. */
+.foot202{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--line);margin:12px -16px 0;padding:10px 16px max(14px,env(safe-area-inset-bottom));display:grid;gap:8px}
+.foot202>*{margin:0!important}.foot202 [role=alert]{color:#923511}
+.foot202 .next725{border:0;padding:0;display:flex;align-items:baseline;gap:6px;font-size:.88rem}
+.foot202 .next725 b{font-size:.92rem}
+dialog:has(.foot202){max-height:94dvh;padding-bottom:0}
+.result718>small{margin:2px 0 10px}
+.result718 .ratings{margin-block:8px 10px}
+.end202>h3:first-child{margin-top:4px}
+.end202 .recap719{margin:6px 0}
+.end202>.grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:end}.end202 .plain202{margin-block:10px}
+
+/* Guiado: la hoja de la nota es una sola pieza y los avisos no se pisan. */
+.study81 .player .longNote81{gap:0}
+.study81 .longNote81 .score81{border:0;border-radius:12px 12px 0 0}
+.study81 .player .longNote81 .dyn81,.lean43 .focusMode .player .longNote81 .dyn81{background:white;border-radius:0 0 12px 12px;width:100%;max-width:none;margin:0 0 8px;padding-bottom:4px}
+.lean43 .focusMode .longNote81 .score81{border-radius:12px 12px 0 0}
+.study81 .currentNoteActions{margin-top:6px}
+.study81 .playerMore.playerMore{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0;padding:2px 0 0!important;margin-bottom:0!important}
+.playerMore>summary{min-height:44px;padding-block:10px}
+/* Foco sin notas largas: el reloj aprovecha el alto disponible. */
+@media(max-width:720px) and (min-height:601px) and (orientation:portrait){.studying81 .lean43 .focusMode .player .dial{width:min(64vw,36dvh);max-width:none}.lean43 .focusMode .player:not(:has(>.longNote81)) .dialArea{margin-block:22px}}
+.planHead200{margin-block:0}@media(max-width:720px){.planHead200>h1{margin-block:4px 10px}}
+.homeB2 .weekB2{box-shadow:none}
+
+/* Desplegables: la altura de una fila, no la de una tarjeta; dentro de otra ficha, línea fina en vez de caja. */
+main.shell81 details:not(.plain202>*,.fold53>*,.evoFilterB4>*,.times43,.outline744,.goalRow712,.technique727,.playerMore,.noteRow>*){padding-block:4px}
+main.shell81 details:not(.plain202>*,.fold53>*,.evoFilterB4>*,.goalRow712,.technique727,.noteRow>*)[open]{padding-bottom:14px}
+:is(.diary202>details,#lib-exercise-detail,.libDetailB5) details:not(.plain202>details){background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding-inline:0!important;margin:0}
+:is(.diary202>details,#lib-exercise-detail) details>summary{min-height:48px;margin:0;padding-block:11px;font-size:.96rem}
+#lib-exercise-detail{padding-block:10px}
+.plain202>.libCardB5 .identity82>b{font-size:1rem}.plain202>.libCardB5 .mark46{font-size:.86rem}
+.evoStatsB4+.sub{margin-top:10px;font-size:.84rem}
+
+/* Descanso: el mismo azul verdoso que la pausa en Foco, en toda la sesión. */
+main.shell81{--rest:#28626d}
+.trackHead span,.intermission{background:#e6f0f0}.bars i:nth-child(even):not(.cur,.past){background:#c3dadc}

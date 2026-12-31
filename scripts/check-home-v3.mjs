@@ -30,7 +30,13 @@ try{
  assert.match(main,/class="sessionCover"/)
  assert.match(main,/Por revisar/)
  assert.match(main,/Empezar ahora/)
- assert.match(main,/Primer ejercicio/)
+ // La portada enseña lo que se va a tocar, entero y en orden, sin abrir ningún desplegable.
+ const listed=main.slice(main.indexOf('Qué vas a tocar'))
+ assert(main.includes('Qué vas a tocar'))
+ assert.equal((listed.match(/<li/g)||[]).length,p.items.length)
+ assert.doesNotMatch(listed.slice(0,listed.lastIndexOf('</ol>')),/<details/)
+ // Sin hora, sin ciclo y «planificada» no aportan nada: no ocupan la portada.
+ assert.doesNotMatch(main,/Sin hora|Sin ciclo/)
  assert.match(main,/Abrir calendario de planificación/)
  assert.equal((main.match(/aria-pressed="true"/g)||[]).length,1)
  const empty=home(other)

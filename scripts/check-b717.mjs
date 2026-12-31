@@ -19,7 +19,8 @@ const home=(day=today())=>renderToStaticMarkup(React.createElement(Home,{d,day,s
 const study=()=>renderToStaticMarkup(React.createElement(Study,{d,p,c:null,occurrence:o,fields:()=>null,desc:()=>'',update:()=>{}}))
 const n=d.sessions.length
 assert.match(home(),/Empezar ahora/)
-assert.match(home(),/Primer ejercicio/)
+assert.match(home(),/Qué vas a tocar/)
+assert.equal((home().match(/class="num202"/g)||[]).length,p.items.length)
 assert.doesNotMatch(home(addDays(today(),1)),/Empezar ahora/)
 assert.match(study(),/Antes de tocar/)
 assert.equal(d.sessions.length,n)

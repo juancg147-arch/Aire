@@ -33,7 +33,8 @@ const before=JSON.stringify(p)
 for(const compact of [false,true]){
  const html=render.view(d,p,compact)
  assert.match(html,/8 min previstos/)
- assert.match(html,/Ver ejercicios · 2.*Sonido · 3 min.*Descanso · 2 min.*Fluidez · 3 min/s)
+ assert.match(html,compact?/Ver ejercicios · 2/:/Qué vas a tocar/)
+ assert.match(html,/Sonido · 3 min.*Descanso · 2 min.*Fluidez · 3 min/s)
  assert.doesNotMatch(html,/Descanso · 8 min/)
 }
 console.log('OK inicio y calendario')

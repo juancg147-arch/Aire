@@ -193,7 +193,7 @@ export function WeeklyPlanner({d,day,setDay,update,disabled=false,initialOpen=fa
    undoAdaptation(d,receipt);update();if(receipt.move)setDay(receipt.move.before.date);R(null);N(receipt.move?'Fecha anterior recuperada.':'Se han quitado las sesiones nuevas.')}catch(e){N(e.message);R(null)}
  }
  return <>
- {!initialOpen&&<button className="wide soft w71entry" disabled={disabled} onClick={()=>O(true)}><CalendarRange size={19}/>{reviewSession?'Revisar próxima semana':'Planificar semana'}<ChevronRight size={17}/></button>}
+ {!initialOpen&&<button className="wide soft w71entry" disabled={disabled} onClick={()=>O(true)}><CalendarRange size={19}/>{reviewSession?'Revisar próxima semana':<span>Planificar<span className="more202"> semana</span></span>}<ChevronRight size={17}/></button>}
  {notice&&<div className="w71notice" role="status"><span>{notice}</span>{receipt&&<button className="flat" disabled={disabled} onClick={undo}><Undo2 size={16}/>Deshacer</button>}</div>}
  {notice&&reviewSession&&planDay&&<button className="wide flat" onClick={()=>planDay(receipt?.first||day)}>Ver calendario</button>}
  {(open||externalOpen)&&<Sheet title={reviewSession?'Próxima semana':'Planificar semana'} close={close} page><WeekEditor reviewSession={reviewSession} d={d} day={day} disabled={disabled} onSave={(cfg,applied)=>{

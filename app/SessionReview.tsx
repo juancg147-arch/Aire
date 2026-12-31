@@ -2,19 +2,25 @@
 'use client'
 import {TimeSummary} from './TimeSummary'
 import {sessionReview} from './session-review.mjs'
+import {sessionTimes} from './clock.mjs'
+import {clock} from './engine.mjs'
 import {Identity} from './ExerciseIdentity'
 import {sessionContent,contentText} from './coverage.mjs'
-export function SessionReview({d,s,record}){
+export function SessionReview({d,s,record,brief=false}){
  const {completed,pending,review,missing,plan,before,after}=sessionReview(d,s)
  const changes=plan&&[plan.added&&plan.added+' añadidos',plan.substituted&&plan.substituted+' sustituidos',plan.omitted&&plan.omitted+' retirados'].filter(Boolean)
+ const times=brief&&sessionTimes(s)
  const content=sessionContent(s),short=content?.rows.filter(x=>x.state!=='completo')
- return <div className="recap719">
- <div className="totals719"><b>{completed} de {s.items.length} ejercicios {content?'terminados':'completados'}</b>{!!pending.length&&<span>{pending.length} {pending.length===1?"pendiente":"pendientes"}</span>}</div>
+ const detail=<>
  {content&&<p>Contenido previsto · {content.completo} {content.completo===1?'completo':'completos'} · {content.parcial} {content.parcial===1?'parcial':'parciales'} {content.soloTiempo>0&&' · '+content.soloTiempo+' solo con tiempo'} · {content.sinMedicion} sin medición</p>}
  {short?.length>0&&<details><summary>Sin contenido completo registrado · {short.length}</summary>{short.map(x=><div className="pending719" key={x.j}><Identity b={s.items[x.j]} r={s.results[x.j]} meta={false}/><small>{contentText[x.state]} · {x.detail}</small></div>)}</details>}
  {plan&&<p>Plan original · {plan.done} de {plan.total} {content?'terminados':'completados'} · {plan.minutes} min de ejercicios previstos</p>}
  {changes?.length>0&&<p>{changes.join(' · ')}</p>}
- <TimeSummary s={s} recordedOnly/>
+ <TimeSummary s={s} recordedOnly/></>
+ const unfinished=!!pending.length&&<details><summary>Sin completar · {pending.length}</summary>{pending.map(j=><div className="pending719" key={j}><Identity b={s.items[j]} r={s.results[j]} meta={false}/></div>)}</details>
+ return <div className="recap719">
+ <div className="totals719"><b>{completed} de {s.items.length} ejercicios {content?'terminados':'completados'}</b>{!!pending.length&&<span>{pending.length} {pending.length===1?"pendiente":"pendientes"}</span>}</div>
+ {brief?<p>{times.measured?clock(times.total)+' registrados':'Sin tiempo registrado'}</p>:detail}
  {missing.length>0&&<p>Ejercicios completados sin duración registrada · {missing.length}</p>}
  {(before!==null||after!==null)&&<p>Fatiga · Antes {before==null?'—':before+'/10'} · Después {after==null?'—':after+'/10'}</p>}
  {s.done&&s.feel&&<p>{s.feel}</p>}
@@ -25,6 +31,6 @@ export function SessionReview({d,s,record}){
  {s.results[j].note&&<p>{s.results[j].note}</p>}
  {record&&<button className="wide soft" onClick={()=>record(j)}>Ver registro del ejercicio</button>}
  </details>)}</div>}
- {!!pending.length&&<details><summary>Sin completar · {pending.length}</summary>{pending.map(j=><div className="pending719" key={j}><Identity b={s.items[j]} r={s.results[j]} meta={false}/></div>)}</details>}
+ {brief?<div className="plain202"><details><summary>Detalle de la sesión</summary>{detail}</details>{unfinished}</div>:unfinished}
  </div>
 }

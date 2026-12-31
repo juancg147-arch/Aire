@@ -7,6 +7,15 @@ export function GroupHeading({body,index,spans}){
  const pause=index>0?spans[2*index-1]:0,work=spans[2*index]
  return <div className="trackHead">{pause>0&&<span>Descanso · {pause} min</span>}<small>{sectionName(body,index)}{work!=null?' · '+work+' min':''}</small></div>
 }
+// Portada: qué se va a tocar, en orden y sin abrir nada.
+export function SessionList({body}){
+ const spans=parts(body)
+ return <div className="today202">{body.groups.map((g,i)=>{
+  const rows=body.items.map((b,j)=>({b,j,r:body.results?.[j]})).filter(x=>x.b.group===i)
+  return !!rows.length&&<div key={i}><GroupHeading body={body} index={i} spans={spans}/>
+  <ol start={rows[0].j+1}>{rows.map(({b,j,r})=><li key={j} aria-current={body.focus===j&&!r?.done?'step':undefined}><span className="num202" aria-hidden="true">{r?.done?'✓':j+1}</span><Identity b={b} r={r} meta={false}/><span className="min202">{r?.done?'Hecho':b.min+' min'}</span></li>)}</ol></div>
+ })}</div>
+}
 export function SessionOutline({body}){
  const spans=parts(body)
  return <details className="outline744"><summary>Ver ejercicios · {body.items.length}</summary>

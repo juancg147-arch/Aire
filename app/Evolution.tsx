@@ -7,7 +7,7 @@ import {LearningHistory,CheckList} from './LearningHistory'
 import {exerciseId} from './identity.mjs'
 import {goalHistory} from './goal-history.mjs'
 import {useState} from 'react'
-import {ArrowRight,ChevronRight,Filter,CalendarDays} from 'lucide-react'
+import {ArrowRight,ChevronRight,Filter} from 'lucide-react'
 import {sessionTimes,timeCoverage} from './clock.mjs'
 import {Sheet} from './Plan'
 import {categories,today} from './model'
@@ -44,7 +44,7 @@ export function EvolutionFilters({d,f,set,p,calendar=false}){
  const choices=exerciseOptions(d),active=[f.cycle,f.category!==''?f.category:'',f.method,f.exercise].filter(Boolean).length
  const change=(k,v)=>set({...f,[k]:v,...(['category','method'].includes(k)?{exercise:''}:{})})
  const available=filteredExerciseOptions(d,f)
- return <section className="evoFilterB4">{!calendar&&<div className="evoFilterTopB4"><PeriodFields d={d} f={f} set={set}/><div className="evoRangeB4"><CalendarDays size={16}/>{p.range?p.range.from?short(p.range.from)+(p.range.to===p.range.from?'':' – '+shortDate(p.range.to)):'Todas las fechas':'Selecciona fechas válidas'}</div></div>}
+ return <section className="evoFilterB4">{!calendar&&<div className="evoFilterTopB4"><PeriodFields d={d} f={f} set={set}/><div className="evoRangeB4">{p.range?p.range.from?short(p.range.from)+(p.range.to===p.range.from?'':' – '+(['week','month'].includes(f.period)?short:shortDate)(p.range.to)):'Todas las fechas':'Selecciona fechas válidas'}</div></div>}
  <details><summary><Filter size={17}/> Filtros{active?' · '+active+' activos':''}</summary>
  <div className="grid"><label>Ciclo<CycleSelect d={d} value={f.cycle} onChange={v=>change('cycle',v)}/></label><label>Categoría<select value={f.category} onChange={e=>change('category',e.target.value)}><option value="">Todas</option>{categories.map((x,i)=><option value={i} key={i}>{x}</option>)}</select></label></div>
  <label>Método<select value={f.method} onChange={e=>change('method',e.target.value)}><option value="">Todos</option>{choices.methods.map(m=><option key={m}>{m}</option>)}</select></label>
@@ -189,7 +189,10 @@ export function EvolutionSummary({d,p,f,set,week,history,openPlan,copy,download,
  <RecentResults rows={p.rows} history={history}/>
  <CheckList d={d} now={today()} drill={drill}/>
  {f.exercise&&<ExerciseProgress key={f.exercise} d={d} p={p} drill={drill}/>}
- <Fold title="Sesiones y tiempos" note={sessionCount(p.sessions.length)}>
+ <h2 className="group202">Plan y sensaciones</h2>
+ <div className="plain202"><Compliance p={p} drill={drill}/><Fatigue p={p} drill={drill} limit={d.fatigueLimit} changeLimit={v=>{if(v===null)delete d.fatigueLimit;else d.fatigueLimit=v;update()}}/></div>
+ <h2 className="group202">Tiempos</h2>
+ <div className="plain202"><Fold title="Sesiones y tiempos" note={sessionCount(p.sessions.length)}>
  <div className="evoPrimaryB4"><div className="evoStatsB4">
  {stat('Ejecución','play',p.coverage.play?duration(t.play):'—',p.coverage.play+'/'+p.rows.filter(x=>!offInstrument(x.b)).length+' ejercicios con dato')}
  {p.coverage.off>0&&stat('Sin instrumento','off',duration(t.off),'Tiempo separado de la ejecución')}{stat('Total registrado','total',t.measured?duration(t.total):'—')}{stat('Sesiones','session',p.sessions.length,p.sessions.filter(s=>s.partial).length+' '+(p.sessions.filter(s=>s.partial).length===1?'incompleta':'incompletas'))}
@@ -199,9 +202,8 @@ export function EvolutionSummary({d,p,f,set,week,history,openPlan,copy,download,
  {p.external.length>0&&<button className="evoSourceB4" onClick={()=>drill(sourcesFor(p,'external'))}><span><b>Actividades externas</b><small>Separadas de Estudio · {p.externalCoverage}/{p.external.length} con duración</small></span><b>{p.externalCoverage?duration(p.externalMinutes*60):'—'}<ChevronRight size={17}/></b></button>}</div>
  </Fold>
  <GoalHistory {...{d,p,f,set,drill}}>{week}</GoalHistory>
- <Daily p={p} drill={drill}/><Distribution p={p} drill={drill} setExercise={exercise=>set({...f,exercise})}/><Compliance p={p} drill={drill}/>
- <Fatigue p={p} drill={drill} limit={d.fatigueLimit} changeLimit={v=>{if(v===null)delete d.fatigueLimit;else d.fatigueLimit=v;update()}}/>
- <Fold title="Compartir datos"><div className="grid"><button onClick={()=>copy(JSON.stringify(periodExport(p),null,2))}>Copiar para ChatGPT</button><button onClick={()=>download(periodExport(p))}>Exportar selección</button></div></Fold>
+ <Daily p={p} drill={drill}/><Distribution p={p} drill={drill} setExercise={exercise=>set({...f,exercise})}/></div>
+ <div className="plain202"><Fold title="Compartir datos"><div className="grid"><button onClick={()=>copy(JSON.stringify(periodExport(p),null,2))}>Copiar para ChatGPT</button><button onClick={()=>download(periodExport(p))}>Exportar selección</button></div></Fold></div>
  <SourceSheet source={source} close={()=>S(null)} {...{history,openPlan}}/>
  </>
 }

@@ -113,6 +113,7 @@ export const homeStyles = `
   -webkit-hyphens:auto;
   hyphens:auto;
 }
+[data-aire-home] .sessionCover .heroAppointmentB2>h2:first-child {margin-top:22px}
 [data-aire-home] .sessionCover h2+small {
   grid-row:4;
   color:#d5e8df;
@@ -157,7 +158,6 @@ export const homeStyles = `
   font-weight:700;
 }
 [data-aire-home] .sessionCover .resume725 .dark {width:100%}
-[data-aire-home] .sessionCover .now717 {margin:10px 0 4px;padding-top:10px;border-color:var(--line)}
 [data-aire-home] .sessionCover .appointmentActionsB2 {margin-top:10px}
 [data-aire-home] .sessionCover :focus-visible,
 [data-aire-home] .emptyDayB2 :focus-visible {outline:3px solid #fff;box-shadow:0 0 0 7px #155d50}
