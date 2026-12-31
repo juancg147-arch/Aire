@@ -1315,7 +1315,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 .clock82 b{grid-area:2/2;white-space:nowrap;font:600 3.5rem/.95 var(--digits);font-size:min(20cqi,17svh);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right}
 .clock82 small{grid-area:1/1/auto/span 2;margin-bottom:6px;color:var(--ink);font-size:1.1rem;font-weight:600}.clock82 small .breath{display:inline-block;margin:0 7px -1px 0}
 .clock82>span strong{color:var(--ink)}
-:is(.noteTop81,.clock82)>span{grid-area:3/1;margin-top:4px;color:var(--field-text);font-size:.95rem;line-height:1.3;font-variant-numeric:tabular-nums}.clock82>span{grid-area:3/2;text-align:right}
+:is(.noteTop81,.clock82)>span{grid-area:3/1;margin-top:4px;color:var(--field-text);font-size:.95rem;line-height:1.3;font-variant-numeric:tabular-nums}.noteTop81>span>i{font-style:normal;white-space:nowrap}.clock82>span{grid-area:3/2;text-align:right}
 .longNote81 .score81{margin:16px 0 0;padding:0;border:0;background:none}.longNote81 .scoreMeta{display:none}.longNote81 .scoreScroll{overflow:auto hidden;text-align:left}
 .longNote81 .scoreScroll svg{width:auto;height:min(25cqi,11.5svh);max-height:none;max-width:100%;color:var(--ink)}
 .dyn81{display:block;width:100%;height:auto;margin:2px 0 0;overflow:visible;color:var(--ink)}
@@ -1361,7 +1361,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 @media(max-width:480px){.focusHead43 .count43{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 /* iPad: la lista a la izquierda, tranquila, y el campo a la derecha. */
 @media(min-width:721px){
- .top205,.study81 .study{display:grid;grid-template-columns:minmax(216px,250px) minmax(0,1fr);gap:0 28px;align-items:start}.study>aside{display:block;padding-top:26px}
+ .study81{--cols:minmax(216px,250px) minmax(0,1fr);--gut:28px}.top205,.study81 .study{display:grid;grid-template-columns:var(--cols);gap:0 var(--gut);align-items:start}.study>aside{display:block;padding-top:26px}
  .top205{align-items:center}.top205 .studyBack76{grid-area:1/1;justify-self:start}.top205 .tabset.tabset{grid-area:2/1}.top205 .name205{grid-area:1/2;margin:0}.top205 .blockBar{grid-area:2/2}.live43 .top205 .blockBar{grid-area:1/2/3/3}
  .startStrip,.studyDock81{padding-top:14px}.study81:not(.lean43) .dial{--tall:26svh}
  .lean43{min-height:calc(100dvh - 128px - env(safe-area-inset-bottom))}
@@ -1377,7 +1377,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 }
 /* iPad tumbado: el campo se queda con todo el ancho y lo demás baja. */
 @media(min-width:1000px) and (orientation:landscape){
- .top205,.study81 .study{grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:0 44px}.study81 .exerciseColumn{display:block}.study81 .right{margin-top:0}
+ .study81{--cols:minmax(220px,270px) minmax(0,1fr);--gut:44px}.study81 .exerciseColumn{display:block}.study81 .right{margin-top:0}
  .study81:not(.lean43) .longNote81{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;align-items:center}.study81:not(.lean43) .noteLine{grid-row:1/span 2}.study81:not(.lean43) .longNote81 .score81{margin:0}
  .study81:not(.lean43) .noteTop81 h3{font-size:9cqi}.study81:not(.lean43) .clock82 b{font-size:10cqi}.study81:not(.lean43) .longNote81 .scoreScroll svg{height:11cqi}
 }
@@ -1390,7 +1390,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
  .study81 .player>*{grid-column:1}.study81 .player>.stage{grid-column:2;grid-row:1/span 12;align-self:start;margin:0}.study81:not(.lean43) .stage{padding:12px 16px}
  .study81 .player.player h2{font-size:1.7rem}.study81 .player .method82{display:none}.dial{--tall:30svh}.lean43 .dial{--tall:30svh}.lean43 .clock205{margin-top:6px}.guide203{margin-bottom:6px;font-size:1.02rem}
  .study81 .longNote81{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:center}.study81 .noteLine{grid-row:1/span 2}.study81 .longNote81 .score81{margin:0}.study81 .longNote81 .scoreScroll svg{height:52px}
- .study81 .noteLine{grid-template-columns:auto auto;justify-content:space-between}:is(.noteTop81,.clock82)>span{text-wrap:balance}.study81 .noteTop81 h3{font-size:2.3rem}.study81 .clock82 b{font-size:3rem}.seriesline{margin-top:0;font-size:.95rem}.transport{margin-top:0}.transport button{min-height:44px}.currentNoteActions{margin-top:0}.currentNoteActions button{min-height:44px}
+ .study81 .noteLine{grid-template-columns:auto auto;justify-content:space-between}.study81 .noteTop81 h3{font-size:2.3rem}.study81 .clock82 b{font-size:3rem}.seriesline{margin-top:0;font-size:.95rem}.transport{margin-top:0}.transport button{min-height:44px}.currentNoteActions{margin-top:0}.currentNoteActions button{min-height:44px}
  .lean43 .stage:has(.currentNoteActions){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;align-items:center}.lean43 .stage:has(.currentNoteActions)>:not(.transport,.currentNoteActions){grid-column:1/-1}
 }
 @keyframes come202{from{opacity:0}}
@@ -1686,7 +1686,7 @@ main.shell81 .planCover205 h1{margin:0;font-size:clamp(2.2rem,9.6vw,3.7rem);font
 .plain202>.series737{max-width:none}.planLayout.planLayout h3{font-size:1.2rem;letter-spacing:-.025em}.planLayout .row>.flat{padding-inline:0}
 .rows204.rows204>details[open]{margin:4px 0;padding:0 14px 14px!important;border-color:transparent;border-radius:24px!important}.rows204>details[open]+details{border-top-color:transparent}.rows204.rows204>details:not([open]){padding-inline:0!important}
 .prioritybar{height:8px;border-radius:4px}.pr-0{background:var(--ink)}.pr-1{background:var(--track)}.pr-2{background:var(--sage)}
-.planLayout aside .cyclelist{margin:0 0 18px;padding:0;background:none}.cyclelist>b,.cyclelist>.row b{padding:6px 12px 8px;font-size:1rem;letter-spacing:-.01em}.cyclelist>.row{margin:0}.cyclelist>.row b{padding-left:0}
+.planLayout aside .cyclelist{margin:0 0 18px;padding:0;background:none}.cyclelist>b,.cyclelist>.row b{padding:6px 12px 8px;font-size:1rem;letter-spacing:-.01em}.cyclelist>.row{margin:0}.cyclelist>.row>button{min-width:44px;justify-content:center}.cyclelist>.row b{padding-left:0}
 .cyclelist button{min-height:44px;margin:0;padding:9px 12px;border-radius:14px;background:transparent;color:var(--ink);font-size:.98rem;font-weight:450}.cyclelist button.chosen{background:var(--field);font-weight:640}.cyclelist button span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
 
 @media(min-width:721px){:is(.rows204,.routine204) .about204{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px}:is(.rows204,.routine204) .about204>:is(b,small){grid-column:1}:is(.rows204,.routine204) .about204>:is(.line205,.row205){grid-area:1/2/span 3;align-self:center;justify-self:end;margin:0}:is(.rows204,.routine204) .about204>.line205{width:clamp(150px,22vw,260px)}.narrow:has(>.routinePicker75){max-width:none}.rows204>details>summary{min-height:66px}
@@ -1979,3 +1979,10 @@ main .hint:not(p){padding:14px 0;border-radius:0;border-block:1px solid var(--li
 :root .compareGrid62>label:not(#x){gap:4px;min-height:116px;margin:0;padding:12px 16px 16px;border:0;border-radius:22px;background:var(--fog);box-shadow:none;color:var(--ink);font-size:1.02rem;font-weight:500;line-height:1.35}:root .compareGrid62>label.selected62:not(#x){background:var(--field)}
 .compareGrid62>label>span{flex-wrap:nowrap;gap:10px;font-size:1rem;font-weight:600;line-height:1.15}.compareGrid62+small{display:block;margin:10px 0 14px}@media(max-width:380px){.compareGrid62{grid-template-columns:minmax(0,1fr)}:root .compareGrid62>label:not(#x){min-height:0}}.compareGrid62>label:has(:disabled){color:var(--muted);cursor:default}
 input[type=radio]:not(#x){-webkit-appearance:none;appearance:none;flex:none;box-sizing:border-box;width:24px;min-width:24px;height:24px;min-height:24px;margin:0;padding:0;border:1.5px solid var(--rule);border-radius:50%;background:var(--paper)}input[type=radio]:not(#x):checked{border:7px solid var(--ink)}input[type=radio]:disabled{opacity:.5}
+/* Lista en pantalla ancha: las mismas dos columnas de Guiado. A la izquierda, la tanda; a la derecha, lo que se toca y lo que se respira. */
+.study81 .narrow{max-width:none}
+@media(min-width:1000px){
+ .narrow:has(>.list202){display:grid;grid-template-columns:var(--cols);gap:0 var(--gut)}.narrow>.list202{grid-column:1/-1}.narrow>.list202~.wide{grid-column:2;margin-top:18px}
+ .list202>div{display:grid;grid-template-columns:var(--cols);gap:0 var(--gut);align-items:start}.list202 .item202{grid-column:2}.list202 .trackHead.trackHead{display:contents}
+ .list202 .trackHead>span{grid-area:1/2;padding:16px 0 14px}.list202 .trackHead>small{grid-area:2/1;padding-top:13px}.list202 .trackHead~.item202{grid-area:2/2}
+}
