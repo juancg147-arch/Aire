@@ -11,8 +11,8 @@ import {today} from '../app/model.js'
 
 const now='2026-12-26'
 const row=(date,r)=>({date,r})
-const result=r=>recentResults([row(now,r)],now)[0]?.lines||[]
-assert.deepEqual(recentResults([],now),[])
+const result=r=>recentResults([row(now,r)],now).shown[0]?.lines||[]
+assert.deepEqual(recentResults([],now),{shown:[],rest:[]})
 for(const r of [{done:true,play:600},{bpm:116},{rating:0},{rating:6},{goodBpm:-1},{aimMet:'missing'}])assert.deepEqual(result(r),[])
 assert.deepEqual(result({rating:'4'}),['Valoración general · 4/5'])
 assert.deepEqual(result({aimMet:'no'}),['Objetivo general · No conseguido'])
@@ -35,7 +35,21 @@ assert.deepEqual(result({sets:[mixed.sets[1]],goodBpm:116}),[lines[1],'Tempo sat
 assert.deepEqual(result({sets:[measure],attempt:10,ok:10}).at(-1),'El total y las series no coinciden')
 assert.deepEqual(result({sets:[{...measure,ok:11}]}),[])
 const rows=['20','25','25','26','27','24'].map((day,i)=>row('2026-12-'+day,i===3?{done:true}:{rating:4}))
-assert.deepEqual(recentResults(rows,now).map(x=>rows.indexOf(x.row)),[1,2,5])
+assert.deepEqual(recentResults(rows,now).shown.map(x=>rows.indexOf(x.row)),[1,2,5])
+assert.deepEqual(recentResults(rows,now).rest.map(x=>rows.indexOf(x.row)),[0])
+// Same day: nothing unsuccessful is left out without saying so, and a failed check is always in view.
+const order=(xs,k)=>{const all=xs.map(r=>row(now,r));return recentResults(all,now)[k].map(x=>[all.indexOf(x.row),x.missed])}
+const five=['yes','yes','yes','no','no'].map(aimMet=>({aimMet}))
+assert.deepEqual(order(five,'shown'),[[0,false],[1,false],[2,false]])
+assert.deepEqual(order(five,'rest'),[[3,true],[4,true]])
+const checked=['yes','yes','yes','no'].map(outcome=>({sets:[{purpose:'check',outcome}]}))
+assert.deepEqual(order([{rating:5},...checked],'shown'),[[4,true],[1,false],[2,false]])
+assert.deepEqual(order([{rating:5},...checked],'rest'),[[3,false],[0,false]])
+// The date still comes first: an older failed check does not displace a newer result.
+const older=[row('2026-12-20',checked[3]),...five.slice(0,3).map(r=>row(now,r))]
+assert.equal(recentResults(older,now).rest[0].row,older[0])
+// The general answer does not speak for assessed series.
+assert.deepEqual(order([{aimMet:'no',sets:[pass]}],'shown'),[[0,false]])
 
 const dir=mkdtempSync(join(tmpdir(),'aire-results-'))
 try{
@@ -45,10 +59,11 @@ try{
   import {renderToStaticMarkup} from 'react-dom/server'
   export const render=props=>renderToStaticMarkup(<EvolutionSummary {...props}/>)
   export const buttons=props=>RecentResults(props).props.children[1]
+  export const more=props=>RecentResults(props).props.children[0].props.children[1]
   export const header=rows=>renderToStaticMarkup(<RecentResults rows={rows}/>)`
  await build({stdin:{contents,loader:'tsx',resolveDir:process.cwd()},bundle:true,
   platform:'node',jsx:'automatic',format:'cjs',outfile,define:{'process.env.NODE_ENV':'"production"'}})
- const {render,buttons,header}=createRequire(import.meta.url)(outfile)
+ const {render,buttons,more,header}=createRequire(import.meta.url)(outfile)
  const day=today(),d=reviewFixture(day),f={...filterDefaults(),period:'all'}
  const p=projection(d,f,day),saved=JSON.stringify(d)
  assert.match(header([]),/Aún no hay resultados/)
@@ -56,7 +71,7 @@ try{
  const html=render({d,p,f})
  assert.ok(html.includes('Resultados del periodo')&&html.indexOf('Resultados del periodo')<html.indexOf('Sesiones y tiempos'))
  assert.match(html,/<details><summary><h2>Sesiones y tiempos<\/h2>.*Descansos y detalle del tiempo/s)
- const expected=recentResults(p.rows,day).map(x=>x.row)
+ const expected=recentResults(p.rows,day).shown.map(x=>x.row)
  assert.equal(expected.length,3)
  const selected=projection(d,{...f,method:'Método ausente'},day)
  assert.match(header(selected.rows),/Aún no hay resultados/)
@@ -72,6 +87,11 @@ try{
   assert.equal(calls[i].session,x.session)
   assert.equal(calls[i].j,x.j)
  }
+ const today5=five.map((r,j)=>({...source,j,date:day,r})),opened=[]
+ assert.match(header(today5),/aria-label="Ver 2 resultados más del periodo".*>2 más<.*Entre los demás hay 2 no conseguidos/s)
+ assert.doesNotMatch(header(today5.slice(0,3)),/Ver \d|\d más|Entre los demás/)
+ more({rows:today5,history,drill:x=>opened.push(x)}).props.onClick()
+ assert.deepEqual(opened[0].rows.map(x=>[x.j,x.display]),[[3,'No conseguido'],[4,'No conseguido']])
  assert.equal(JSON.stringify(d),saved)
  console.log('Evolución · series, fechas, selección, presentación y enlace al ejercicio sin escrituras')
 }finally{rmSync(dir,{recursive:true,force:true})}

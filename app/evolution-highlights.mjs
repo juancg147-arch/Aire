@@ -53,18 +53,21 @@ function explicitResult(r){
  return []
 }
 
+const failed=x=>x.outcome==='no'
+const missed=r=>{const steps=sequence(r);return steps.some(assessed)?steps.some(failed):r.aimMet==='no'}
+// Within one date, checks come first and failed checks before the rest.
+const rank=r=>{const checks=sequence(r).filter(check);return checks.some(failed)?0:checks.length?1:2}
+
 // The caller already filtered by period and scope. No assumptions about the
-// order of two attempts on one date. Equal dates keep the diary order.
+// order of two attempts on one date. Remaining ties keep the diary order.
+// `rest` holds every result left out, so the view can say so.
 export function recentResults(rows,now=today()){
- const latest=[]
+ const all=[]
  for(const row of rows){
   if(!row.date||row.date>now)continue
-  if(latest.length===3&&row.date<=latest[2].row.date)continue
   const lines=explicitResult(row.r)
-  if(!lines.length)continue
-  const at=latest.findIndex(x=>x.row.date<row.date)
-  latest.splice(at<0?latest.length:at,0,{row,lines})
-  if(latest.length>3)latest.pop()
+  if(lines.length)all.push({row,lines,missed:missed(row.r),rank:rank(row.r)})
  }
- return latest
+ all.sort((a,b)=>a.row.date<b.row.date?1:a.row.date>b.row.date?-1:a.rank-b.rank)
+ return {shown:all.slice(0,3),rest:all.slice(3)}
 }
