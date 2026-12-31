@@ -61,14 +61,9 @@ try{
  occurrenceFor(d,later.id).date=addDays(day,1)
  assert.match(home(),/Ver registro/)
  assert.match(home(),/class="sessionRecord"/)
- // La portada dibuja la sesión: un trazo por ejercicio, sin imágenes ni peticiones a la red.
- const urls=[...main.matchAll(/url\((['"]?)(.*?)\1\)/g)].map(x=>x[2])
- assert(urls.every(x=>x.startsWith('data:image/svg+xml,')||x.startsWith('#')),'nada se pide a la red')
- assert.doesNotMatch(main,/<img|data:image\/(?!svg)/)
- const score=main.match(/<svg class="score205.*?<\/svg>/gs)||[]
- assert.equal(score.length,1,'la sesión se dibuja una sola vez')
- assert.equal((score[0].match(/data-i="/g)||[]).length,p.items.length,'un trazo por ejercicio')
- assert.match(score[0],/aria-hidden="true"/)
- assert.doesNotMatch(empty,/class="score205/)
+ // Propuesta B (#202): la portada es la propia sesión en un trazo, sin fotografías ni peticiones; un tramo por ejercicio.
+ assert.doesNotMatch(main,/url\(|<img|https?:\/\/(?!www\.w3\.org)/)
+ const line=main.slice(main.indexOf('class="phrase'),main.indexOf('class="go"'))
+ assert.equal((line.match(/<i[ >]/g)||[]).length,p.items.length,'un tramo por ejercicio')
  console.log('OK Inicio V3 · cita y conflicto, sin plan, varias sesiones, vuelta desde otra fecha, reanudar y registro.')
 }finally{rmSync(dir,{recursive:true,force:true})}

@@ -30,13 +30,14 @@ import {LearningFields,ReturnField} from './LearningFields'
 import {ResultSeries} from './ResultSeries'
 import {Sheet} from './Plan'
 import {useEffect,useRef,useState} from 'react'
+import {mark,land} from './glide.mjs'
 import {Previous,Agenda} from './practice'
 import {EvolutionFilters,EvolutionSummary,EvolutionCompare} from './Evolution'
 import {projection,filterDefaults,historyKey as evidenceKey,matchesExercise,cycleMatches} from './evolution.mjs'
 import {exKey,logs,validBackup,interval} from './practice.mjs'
 import {Library,alternatives} from './Library'
 import {TechIcon} from './TechIcon'
-import {letra} from './Letra'
+import {Phrase} from './Phrase'
 import {CatalogProvider} from './CatalogContext'
 import {displayExercise,savePersonalExercise,cleanCatalogueExercise} from './catalogue.mjs'
 import {libraryPush,libraryLeave,libraryResetContext,exerciseTarget,libraryDestination} from './library-navigation.mjs'
@@ -122,7 +123,9 @@ export function Diary({local=false,fixture=null,entityRepository=null,onEnlarged
  const [historyShown,HN]=useState(HISTORY_STEP),[draft,configure]=useState(null),[draftMode,DM]=useState('plan'),[draftParent,DP]=useState(null),[newLibrary,NL]=useState(false),[homeDay,HD]=useState(today()),[planDate,PD]=useState(initialPlanDay||today()),[planView,PV]=useState(0),[newSession,NS]=useState(null),[quickMode,QM]=useState(''),[libraryPick,LP]=useState({}),[libUI,LU]=useState({tab:0,search:'',opened:'',exercise:'',category:'',method:'',favorite:false,origin:'',limit:24}),[historyFocus,HF]=useState(''),[historyDay,HY]=useState(''),[routineSave,RS]=useState(null)
  const [evoFilter,EF]=useState(filterDefaults),[evoSecond,ES]=useState(()=>({...filterDefaults(),period:'custom',from:addDays(weekDays(today())[0],-7),to:addDays(weekDays(today())[6],-7)})),[historyItem,HI]=useState(null)
  const scrollPositions=useRef({}),planScroll=useRef(0),restoreRecordScroll=useRef(false),[trail,TR]=useState([]),[dir,DR]=useState(1)
- useEffect(()=>{window.scrollTo(0,scrollPositions.current[tab]||0)},[tab])
+ // Primero el sitio de la pantalla nueva; después, lo que comparte con la anterior se desliza hasta él.
+ useEffect(()=>{window.scrollTo(0,scrollPositions.current[tab]||0);land()},[tab])
+ useEffect(()=>{document.addEventListener('click',mark,true);return()=>document.removeEventListener('click',mark,true)},[])
  useEffect(()=>{const restore=restoreRecordScroll.current;restoreRecordScroll.current=false;if(tab===3&&view===1&&historyFocus){requestAnimationFrame(()=>{const parent=document.getElementById('history-'+historyFocus);if(parent)parent.open=true;const el=historyItem==null?parent:document.getElementById('record-'+historyFocus+'-'+historyItem);if(el){el.open=true;if(!restore)el.scrollIntoView({block:'start'})}})}},[tab,view,historyFocus,historyItem])
 
  const [remote,R]=useState(false),[historyEdit,HE]=useState(null),[recoveries,REC]=useState([]),[badLocal,BL]=useState(null),[checkpoint,CP]=useState(false)
@@ -1024,11 +1027,11 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {tab===3&&<div className="narrow evolutionB4" key={here}>{returnRoute&&<ContextBack route={returnRoute} onBack={()=>contextBack(5)}/>}<h1>{navTarget(here).label}</h1><Tabs values={navTarget(here).tabs} index={navTarget(here).views.indexOf(view)} set={i=>{HF('');HI(null);V(navTarget(here).views[i])}}/>
  {!targetHistory&&<EvolutionFilters d={d} f={evoFilter} set={f=>{HF('');HI(null);HN(HISTORY_STEP);EF(f)}} p={evo} calendar={view===2}/>}
  {view!==2&&!evo.range&&!(view===1&&targetHistory)?<section>Selecciona un periodo válido.</section>:view===2?<Agenda d={d} fields={fields} update={update} initialDay={historyDay} setDay={HY} openPlan={openPlan} history={history} filters={evoFilter}/>:view===0?<EvolutionSummary d={d} p={evo} f={evoFilter} set={EF} week={evoFilter.period==='week'&&evoFilter.cycle===''&&evoFilter.category===''&&!evoFilter.method&&!evoFilter.exercise&&<WeekProgress d={d} day={today()} open={planDay}/>} {...{history,openPlan,copy,update}} download={data=>{const a=document.createElement('a');a.download='Aire-Evolucion-'+today()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}}/>:view===3?<EvolutionCompare d={d} p={evo} f={evoFilter} second={evoSecond} setSecond={ES} {...{history,openPlan,copy}}/>:<>
- <div className="row historyHeading82"><h2>{targetHistory?'Registro de sesión':'Sesiones registradas'}</h2>{targetHistory&&<button className="flat" onClick={()=>{HF('');HI(null)}}>Ver historial del periodo</button>}</div>
+ <div className="row historyHeading82"><h2 className={targetHistory?undefined:'srOnly203'}>{targetHistory?'Registro de sesión':'Sesiones registradas'}</h2>{targetHistory&&<button className="flat" onClick={()=>{HF('');HI(null)}}>Ver historial del periodo</button>}</div>
  {targetHistory&&!evo.sessions.includes(targetHistory)&&<p className="note">Este registro está fuera de los filtros actuales.</p>}
  <div className="plain202 diary202">{(targetHistory?[targetHistory]:filteredHistory.slice(0,historyShown)).map((a,i)=>{
  const mc=d.cycles.find(x=>x.id===a.cid),idx=mc?.plans.findIndex(p=>p.id===a.pid)
- return <details key={historyKey(a)} id={'history-'+historyKey(a)} open={historyFocus===historyKey(a)||undefined}><summary><span className="date203" aria-hidden="true">{validDay(a.date)&&<><small>{dateText(a.date,{weekday:'short'}).replace('.','')}</small><b>{dateText(a.date,{day:'numeric'})}</b></>}</span><span className="diaryRow202"><b>{a.title}</b><small><span className="srOnly203">{dayText(a.date)} · </span>{[evoFilter.period!=='week'&&validDay(a.date)&&dateText(a.date,{month:'short',year:'numeric'}),a.partial?'Incompleta':'Completada',sessionTimes(a).measured&&Math.round(sessionTimes(a).total/60)+' min',idx>=0?'MC '+(d.cycles.indexOf(mc)+1)+' · S'+(idx+1):a.cid!==null&&'Sesión archivada'].filter(Boolean).join(' · ')}</small><span className="mini203" aria-hidden="true">{[...new Set(a.items.map(b=>+b.c))].slice(0,6).map(c=><TechIcon c={c} key={c}/>)}</span></span></summary>
+ return <details key={historyKey(a)} id={'history-'+historyKey(a)} open={historyFocus===historyKey(a)||undefined}><summary><span className="date203" aria-hidden="true">{validDay(a.date)&&<><small>{dateText(a.date,{weekday:'short'}).replace('.','')}</small><b>{dateText(a.date,{day:'numeric'})}</b></>}</span><span className="diaryRow202"><b>{a.title}</b><small><span className="srOnly203">{dayText(a.date)} · </span>{[evoFilter.period!=='week'&&validDay(a.date)&&dateText(a.date,{month:'short',year:'numeric'}),a.partial?'Incompleta':'Completada',sessionTimes(a).measured&&Math.round(sessionTimes(a).total/60)+' min',idx>=0?'MC '+(d.cycles.indexOf(mc)+1)+' · S'+(idx+1):a.cid!==null&&'Sesión archivada'].filter(Boolean).join(' · ')}</small><Phrase body={a} icons glide={targetHistory===a?'phrase':undefined}/></span></summary>
  {!validDay(a.date)&&<p className="hint">Registro sin fecha verificable. Se conserva fuera de las estadísticas de periodos.</p>}{a.mode&&<p>{a.mode}</p>}<SessionReview d={d} s={a} record={j=>history(a,j)} brief/>
  <div className="records203">{a.items.map((b,j)=><details key={j} id={'record-'+historyKey(a)+'-'+j} open={historyFocus===historyKey(a)&&historyItem===j||undefined}><summary><TechIcon c={b.c}/><Identity b={b} r={a.results[j]} meta={false}/><small>{a.results[j].done?'Hecho':'Sin completar'}</small></summary>{a.groups&&<p className="sub">{sectionName(a,b.group)}</p>}{b.planIndex===-1?<p className="note">Añadido durante la sesión.</p>:<><ParameterSummary b={a.prescription?.[b.planIndex]||b} label={a.sessionId?'Plan original':'Previsión guardada'} expanded source/></>}
  {b.planIndex!==-1&&a.adaptation?.[b.adaptIndex]&&<><ParameterSummary b={a.adaptation[b.adaptIndex]} label="Prescripción adaptada" expanded source/></>}

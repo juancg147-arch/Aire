@@ -27,10 +27,10 @@ export function Choice({icon,title,about,onClick,disabled=false}:{icon:ReactNode
 }
 // Entrada a Estudio sin sesión en pantalla: nunca un callejón. La sesión abierta la muestra la página.
 export function StudyEntry({d,active,startNow,start,openPlan,history,planDay,quick}:{d:Diary;active:unknown;startNow:((pid:string)=>void)|null;start:(pid:string)=>void;openPlan:(pid:string)=>void;history:(s:unknown)=>void;planDay:(day:string)=>void;quick:(mode:string)=>void}){
- const day=today(),rows=active?[]:createAgendaProjection(d).entries(day),first=rows.findIndex((e:{state:string})=>['scheduled','overdue'].includes(e.state))
- return <div className="narrow entry184" data-aire-home="v3"><style>{homeStyles}</style><h1>Estudio</h1>
+ const day=today(),rows=active?[]:createAgendaProjection(d).entries(day),first=rows.find((e:{state:string})=>['scheduled','overdue'].includes(e.state))
+ return <div className="narrow entry184"><h1>Estudio</h1>
  {active?<p className="note">Termina la sesión abierta antes de empezar otra.</p>:<>
- {rows.length?<><h2 className="srOnly203">Hoy</h2>{rows.map((e,i)=>{const shown=<Appointment key={e.key} d={d} entry={e} hero={i===first} brief={i===first} compact={i!==first} resumeNow={null} update={null} scheduleEdit={null} {...{planDay,startNow,start,openPlan,history}}/>;return i===first?<div className="sessionCover" key={e.key}>{shown}</div>:shown})}</>:<section className="emptyDayB2"><CalendarDays size={30}/><h3>Sin sesiones para hoy</h3><button className="wide" onClick={()=>planDay(day)}><Plus size={17}/>Planificar el día</button></section>}
+ {rows.length?<><h2 className="other202 now204">Hoy</h2>{rows.map(e=><Appointment key={e.key} d={d} entry={e} compact hero={e===first} resumeNow={null} update={null} scheduleEdit={null} {...{planDay,startNow,start,openPlan,history}}/>)}</>:<section className="emptyDayB2"><CalendarDays size={30}/><h3>Sin sesiones para hoy</h3><button className="wide" onClick={()=>planDay(day)}><Plus size={17}/>Planificar el día</button></section>}
  <h2 className="other202">{rows.length?'O elige otra cosa':'Elige qué estudiar'}</h2>
  <div className="choices202"><Choice icon={<ListMusic size={20}/>} title="Estudio libre" about="Eliges los ejercicios y empiezas" onClick={()=>quick('free')}/>
  <Choice icon={<Layers size={20}/>} title="Rutinas rápidas" about="Una rutina guardada, lista para tocar" onClick={()=>quick('routine')}/></div></>}

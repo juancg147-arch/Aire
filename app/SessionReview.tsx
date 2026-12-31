@@ -19,8 +19,8 @@ export function SessionReview({d,s,record,brief=false}){
  <TimeSummary s={s} recordedOnly/></>
  const unfinished=!!pending.length&&<details><summary>Sin completar · {pending.length}</summary>{pending.map(j=><div className="pending719" key={j}><Identity b={s.items[j]} r={s.results[j]} meta={false}/></div>)}</details>
  return <div className="recap719">
- <div className="totals719"><b>{completed} de {s.items.length} ejercicios {content?'terminados':'completados'}</b>{!!pending.length&&<span>{pending.length} {pending.length===1?"pendiente":"pendientes"}</span>}</div>
- {brief?<p>{times.measured?clock(times.total)+' registrados':'Sin tiempo registrado'}</p>:detail}
+ <div className="totals719"><b><strong>{completed} de {s.items.length}</strong> ejercicios {content?'terminados':'completados'}</b>{!!pending.length&&<span>{pending.length} {pending.length===1?"pendiente":"pendientes"}</span>}</div>
+ {brief?<p className="time719">{times.measured?<><strong>{clock(times.total)}</strong> registrados</>:'Sin tiempo registrado'}</p>:detail}
  {missing.length>0&&<p>Ejercicios completados sin duración registrada · {missing.length}</p>}
  {(before!==null||after!==null)&&<p>Fatiga · Antes {before==null?'—':before+'/10'} · Después {after==null?'—':after+'/10'}</p>}
  {s.done&&s.feel&&<p>{s.feel}</p>}

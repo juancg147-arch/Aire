@@ -83,7 +83,7 @@ try{
  assert.equal(map.get(key),'focus')
  const focused=render(true)
  assert(focused.some(n=>n.props.className==='focusMode'))
- assert(focused.some(n=>n.type==='button'&&[n.props.children].flat().includes('Iniciar')))
+ assert(focused.some(n=>n.type==='button'&&[n.props.children].flat().includes('Iniciar estudio')))
  focused.find(n=>n.props['aria-label']==='Volver a Inicio').props.onClick()
  assert.equal(left,1)
  assert.equal(map.get(key),'focus')
@@ -96,7 +96,7 @@ try{
  console.log('OK Estudio · Foco permite iniciar y volver, salir restaura Guiado y Lista se recuerda sin tocar el diario.')
  tabs(render()).set(2)
  const size=d.sessions.length
- render(true).find(n=>n.type==='button'&&[n.props.children].flat().includes('Iniciar')).props.onClick()
+ render(true).find(n=>n.type==='button'&&[n.props.children].flat().includes('Iniciar estudio')).props.onClick()
  assert.equal(d.sessions.length,size+1)
  const session=d.sessions.find(s=>!s.done)
  assert(session.timer.at)
