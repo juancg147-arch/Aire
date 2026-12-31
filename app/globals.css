@@ -861,6 +861,82 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .appointmentB2:not(.heroAppointmentB2) .direct717 button{margin:0;padding-inline:8px;font-size:.88rem}
 @media(min-width:361px){.planningActions75 .w71entry,.appointmentB2:not(.heroAppointmentB2) .direct717 button{white-space:nowrap}.planningActions75 .w71entry{padding-inline:8px}}
 
+/* V3 · Foco (#196). Solo cambia la presentación del reproductor.
+   Conservamos la geometría del reloj, controles, regulador y pentagrama. */
+.study81.lean43 {
+ --focus-bg:#0b3831;
+ --focus-surface:#164c42;
+ --focus-text:#fffaf0;
+ --focus-sub:#c5e1d6;
+ --focus-accent:#f5c979;
+}
+.lean43 .focusMode .player {
+ background:var(--focus-bg);
+ border-color:var(--focus-bg);
+ color:var(--focus-text);
+ box-shadow:none;
+}
+.lean43 .focusMode .player.resting {
+ --focus-bg:#143d47;
+ --focus-surface:#214f5c;
+ --focus-accent:#bde8ed;
+}
+.lean43 .focusMode .player .head43 h2 {
+ color:var(--focus-text);
+ font-family:Georgia,"Iowan Old Style",serif;
+ font-weight:500;
+ letter-spacing:-.03em;
+}
+.lean43 .focusMode .player :is(.method82,.aim746,.tempo43 b) {color:var(--focus-accent)}
+.lean43 .focusMode .player :is(.tech82,.task43,.seriesline,.tempo43,.reference82,.dial small,.dial span) {color:var(--focus-sub)}
+.lean43 .focusMode .player .mode43 {background:var(--focus-sub);color:#103a31}
+.lean43 .focusMode .dial>svg {stroke:#56897d}
+.lean43 .focusMode .dial .fill {stroke:var(--focus-accent)}
+.lean43 .focusMode .dial b {color:var(--focus-text);font-variant-numeric:tabular-nums}
+.lean43 .focusMode .longNote81 {background:var(--focus-surface)}
+.lean43 .focusMode .longNote81 .noteTop81 h3 {
+ color:var(--focus-accent);
+ font-family:Georgia,"Iowan Old Style",serif;
+ font-size:clamp(1.45rem,5vw,2rem);
+ line-height:1;
+ font-weight:600;
+}
+.lean43 .focusMode .longNote81 .noteTop81 span {color:var(--focus-sub)}
+/* Conservar el blanco de las cabezas huecas. La dinámica usa tinta sobre fondo claro. */
+.lean43 .focusMode .score81 {background:#fff}
+.lean43 .focusMode .scoreScroll svg {color:#142f2a}
+.lean43 .focusMode .player .longNote81 .dyn81 {background:#f4f8f3;color:#155d50;border-radius:10px}
+.lean43 .focusMode .clock82 {background:var(--focus-bg);color:var(--focus-text)}
+.lean43 .focusMode .clock82 :is(small,span) {color:var(--focus-sub)}
+.lean43 .focusMode .clock82 b {color:var(--focus-accent);font-variant-numeric:tabular-nums}
+.lean43 .focusMode .notice {background:#ebf4ee;color:#12382d}
+.lean43 .focusMode .player .notice button:not(.dark) {color:#12382d}
+.lean43 .focusMode .player :is(.currentNoteActions,.restControlsB3) button {
+ background:var(--focus-surface);
+ color:var(--focus-text);
+ border:1px solid #82aea1;
+}
+.lean43 .focusMode .player :is(.currentNoteActions,.restControlsB3) button.soft {background:#d5eee3;color:#12382d}
+.lean43 .focusMode .player>.flat {color:var(--focus-sub)}
+.lean43 .focusMode .transport button:not(.dark) {color:var(--focus-text);border-color:#82aea1;background:transparent}
+.lean43 .focusMode .transport button.dark {color:#0b3831;background:var(--focus-accent);border-color:transparent;border-radius:32px}
+.lean43 .focusMode .player button:focus-visible {outline:3px solid #ffefcd;outline-offset:2px}
+.lean43 .focusMode .player .notice button:focus-visible {outline-color:#155d50}
+.lean43 .focusHead43 {color:#0b3831}
+.lean43 .focusHead43 small {color:#155d50;overflow-wrap:anywhere;letter-spacing:normal}
+.lean43 .focusHead43 button {color:#0b3831;background:#e4efe8;border:0;border-radius:24px}
+.lean43 .focusHead43 button.flat {min-width:44px;padding-inline:8px}
+.lean43 .studyDock81 {background:var(--focus-bg);border-color:var(--focus-bg)}
+.lean43 .studyDock81 button:not(.dark) {background:var(--focus-surface);color:var(--focus-text)}
+.lean43 .studyDock81 button.dark {background:var(--focus-accent);color:#0b3831}
+.lean43 .studyDock81 .dark small {color:inherit}
+.lean43 .studyDock81 button:focus-visible {outline-color:#fffaf0}
+@media (forced-colors:active) {
+ .lean43 .focusMode .dial .fill {stroke:Highlight}
+ .lean43 .focusMode .dial>svg {stroke:GrayText}
+ .lean43 .focusMode .player button,.lean43 .studyDock81 button {border:1px solid ButtonText}
+}
+
 /* AIRE-043 · Estudio: lo que se mira al tocar, antes del pliegue. live43 = sesión en marcha; lean43 = Foco. */
 .head43{flex-wrap:nowrap;align-items:flex-start;margin:0 0 4px}.head43>div{min-width:0;flex:1}.head43>button{flex:none}
 .study81 .player .tech82{margin:2px 0 6px}
