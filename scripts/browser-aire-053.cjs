@@ -19,7 +19,9 @@ async function journey(browser,name){
   const height=await p.evaluate(()=>document.documentElement.scrollHeight/innerHeight);assert(height<4.5,'pantallas: '+height.toFixed(1))
   assert.doesNotMatch(await p.locator('.evolutionB4').innerText(),/exigible|min pendientes|penaliza/i)
   // Los minutos por técnica y el plan semanal están una sola vez, dentro de su apartado.
-  const byTechnique=folds.filter({has:p.getByRole('heading',{name:'Tiempo por técnica',exact:true})});assert.equal(await rows.first().isVisible(),false);await byTechnique.locator(':scope>summary').click()
+  const byTechnique=folds.filter({has:p.getByRole('heading',{name:'Tiempo por técnica',exact:true})});assert.equal(await byTechnique.locator('details.goalRow712').count(),await rows.count())
+  // Se mira un botón: en WebKit, Playwright da por visible un desplegable aunque esté dentro de otro cerrado.
+  const inside=byTechnique.getByRole('button',{name:'Semana anterior',includeHidden:true});assert.equal(await inside.isVisible(),false);await byTechnique.locator(':scope>summary').click();assert(await inside.isVisible())
   assert.equal(await p.getByText('Objetivos de la semana').count(),1);for(const x of await rows.locator(':scope>summary').all())assert((await x.boundingBox()).height>=44,'zona táctil')
   // Lo plegado sigue ahí: una técnica y un apartado se abren y llevan a sus registros.
   const row=p.locator('details.goalRow712').filter({hasText:'Flexibilidad'}).first();await row.locator(':scope>summary').click()
