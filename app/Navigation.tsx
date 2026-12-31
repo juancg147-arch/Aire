@@ -7,7 +7,6 @@ import {Appointment} from './AgendaViews'
 import {WeeklyPlanner,WeekProgress} from './WeekPlanner'
 import {Sheet} from './Plan'
 import {today} from './model'
-import {homeStyles} from './HomeStyles'
 type Visit=(id:string)=>void
 type Diary=Record<string,unknown>
 const icons:Record<string,typeof House>={inicio:House,plan:Layers,estudio:Play,metodos:BookOpen,diario:NotebookPen,evolucion:TrendingUp,entrenador:Compass,herramientas:Timer,ajustes:SlidersHorizontal}
@@ -30,7 +29,7 @@ export function StudyEntry({d,active,startNow,start,openPlan,history,planDay,qui
  const day=today(),rows=active?[]:createAgendaProjection(d).entries(day),first=rows.find((e:{state:string})=>['scheduled','overdue'].includes(e.state))
  return <div className="narrow entry184"><h1>Estudio</h1>
  {active?<p className="note">Termina la sesión abierta antes de empezar otra.</p>:<>
- {rows.length?<><h2 className="other202 now204">Hoy</h2>{rows.map(e=><Appointment key={e.key} d={d} entry={e} compact hero={e===first} resumeNow={null} update={null} scheduleEdit={null} {...{planDay,startNow,start,openPlan,history}}/>)}</>:<section className="emptyDayB2"><CalendarDays size={30}/><h3>Sin sesiones para hoy</h3><button className="wide" onClick={()=>planDay(day)}><Plus size={17}/>Planificar el día</button></section>}
+ {rows.length?<><h2 className="srOnly203">Hoy</h2>{rows.map(e=><div key={e.key} className={e===first?'sessionCover':undefined}><Appointment d={d} entry={e} hero={e===first} brief={e===first} compact={e!==first} resumeNow={null} update={null} scheduleEdit={null} {...{planDay,startNow,start,openPlan,history}}/></div>)}</>:<section className="emptyDayB2"><CalendarDays size={30}/><h3>Sin sesiones para hoy</h3><button className="wide" onClick={()=>planDay(day)}><Plus size={17}/>Planificar el día</button></section>}
  <h2 className="other202">{rows.length?'O elige otra cosa':'Elige qué estudiar'}</h2>
  <div className="choices202"><Choice icon={<ListMusic size={20}/>} title="Estudio libre" about="Eliges los ejercicios y empiezas" onClick={()=>quick('free')}/>
  <Choice icon={<Layers size={20}/>} title="Rutinas rápidas" about="Una rutina guardada, lista para tocar" onClick={()=>quick('routine')}/></div></>}

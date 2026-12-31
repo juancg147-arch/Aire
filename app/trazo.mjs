@@ -85,8 +85,8 @@ export function sessionLine(items,{width=340,high=40,ink=1,gap=high*.42,inner=hi
    x+=rest?gap:inner
   }
   // Un ejercicio muy corto reduce también su altura: no se aplasta.
-  const length=long(item)*unit,g=strokeOf(item.c),at=x,own=g.long?Math.min(high,length/g.long/.55):high
-  out.push({i,c:item.c,x:at,length,d:trace(g,{length,high:own,count:g.long?Math.max(1,Math.round(length/(g.long*high))):1,ink:ink*Math.min(1.35,high/own),map:(a,b)=>[at+a,high/2-b]})})
+  const length=long(item)*unit,g=strokeOf(item.c),at=x,own=g.long?Math.min(high,length/g.long/.55):high,count=g.long?Math.max(1,Math.round(length/(g.long*high))):1
+  out.push({i,c:item.c,x:at,length,own,count,d:trace(g,{length,high:own,count,ink:ink*Math.min(1.35,high/own),map:(a,b)=>[at+a,high/2-b]})})
   x+=length
  })
  return out
@@ -100,4 +100,11 @@ export function sessionScore(items,{width=340,high=40,ink=1}={}){
   const w=width*Math.max(.34,time(g)/most)
   return {width:w,parts:sessionLine(g,{width:w,high,ink}).map(p=>({...p,i:g[p.i].i}))}
  })
+}
+// Dónde está la plumilla al cabo de `part` (0 a 1) de un trazo de `sessionLine`: el punto sube y baja con el dibujo.
+export function penAt(stroke,part,high){
+ const g=strokeOf(stroke.c),turn=Math.max(0,Math.min(1,part))*stroke.count,i=Math.min(stroke.count-1,Math.floor(turn)),u=turn-i
+ const near=g.joined?null:g.parts.reduce((a,p)=>{const [from,to]=p.r?[p.at,p.at]:[p.a,p.b],far=Math.max(from-u,u-to,0);return !a||far<a.far?{p,far}:a},null).p
+ const y=g.joined?g.y(u):near.r?near.y:near.y(Math.max(0,Math.min(1,(u-near.a)/(near.b-near.a))))
+ return {x:stroke.x+stroke.length*Math.max(0,Math.min(1,part)),y:high/2-y*stroke.own}
 }

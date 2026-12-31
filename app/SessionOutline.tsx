@@ -2,7 +2,7 @@
 'use client'
 import {Identity} from './ExerciseIdentity'
 import {TechIcon} from './TechIcon'
-import {Breath} from './Phrase'
+import {Breath} from './Trazo'
 import {parts,sectionName} from './blocks.mjs'
 
 export function GroupHeading({body,index,spans}){
