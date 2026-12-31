@@ -12,6 +12,7 @@ import {Sheet,Tabs} from './Plan'
 import {planWeek} from './plan-week.mjs'
 import {SessionOutline,SessionList} from './SessionOutline'
 import {Phrase} from './Phrase'
+import {Title} from './Title'
 import {minutes} from './practice.mjs'
 import {total,ready} from './blocks.mjs'
 import {today} from './model'
@@ -101,7 +102,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
    o&&!session&&scheduleEdit&&['Cambiar fecha',()=>scheduleEdit(p)]].filter(Boolean)
   return <section className="appointmentB2 heroAppointmentB2"><div className="field cover"><i className="fieldBg" data-glide="field"/>
   {(clockText||!plain||mark)&&<div className="appointmentTopB2">{clockText&&<span className="appointmentTimeB2"><Clock3 size={15}/>{clockText}</span>}{!plain&&<State state={state}/>}{mark&&<small className="syncMark42">{mark}</small>}</div>}
-  <h2>{session?.title||p.title}</h2>{context&&<small className="coverContext">{context}</small>}
+  <h2><Title text={session?.title||p.title}/></h2>{context&&<small className="coverContext">{context}</small>}
   {closed&&session?<p className="appointmentMetaB2"><b>{session.results.filter(r=>r.done).length} de {many(session.items.length,'ejercicio')}</b><span>{hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</span></p>:<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{body.groups.length>1&&many(body.groups.length,'tanda')+' · '}{many(body.items.length,'ejercicio')}</span></div>}
   {!!body.items.length&&<Phrase body={body} at={rest?-1:at} part={at<0?0:(session.results[at]?.elapsed||0)/60/(+body.items[at]?.min||1)} resting={rest?(session.timer.pos-1)/2:-1} icons glide="phrase"/>}
   {main&&<button className="go" disabled={!!main[2]} onClick={main[1]}><span className="disc">{main[0]==='Completar sesión'?<ChevronRight/>:<Play fill="currentColor"/>}</span>{main[0]}</button>}</div>

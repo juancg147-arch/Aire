@@ -1215,7 +1215,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .cover .appointmentMetaB2 b{color:var(--ink);font-size:inherit}
 .cover>.go{margin-right:-8px;padding-right:0}
 .cover>.phrase{margin:clamp(20px,5vw,34px) 0 clamp(14px,4vw,24px)}
-.emptyDayB2.cover{gap:30px;text-align:left}
+.emptyDayB2.cover{gap:30px;text-align:left}.emptyDayB2.cover .go{justify-content:flex-start;width:auto;margin:0}.go.go>.disc svg{color:white}
 .heroAppointmentB2.heroAppointmentB2{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .coverMore{display:flex;gap:4px;margin:8px 0 0}.coverMore button{flex:1;justify-content:center;min-height:48px;margin:0;gap:2px;color:var(--green);font-size:1rem}
 
@@ -1280,7 +1280,7 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 .head43{display:flow-root}.head43 .pdf203{float:right;margin:-6px 0 4px 12px}
 .player .method82{display:block;margin:0 0 2px;color:var(--muted);font-size:1rem;font-weight:450;letter-spacing:0}
 .player h2{margin:0;font-size:clamp(2rem,8.8vw,3rem);font-weight:640;line-height:1;letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance}
-.player h2 span{color:var(--field-text);font-size:.62em;font-weight:500;letter-spacing:-.03em}.method82 .breath{display:inline-block;margin:0 6px -1px 0}
+.glue{white-space:nowrap}.glue>i{font-style:normal}.player h2 :is(.rest,.glue>i){color:var(--field-text);font-size:.62em;font-weight:500;letter-spacing:-.03em}.player h2 .rest .glue>i{font-size:1em}.method82 .breath{display:inline-block;margin:0 6px -1px 0}
 .meta43{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:8px 0 0;color:var(--muted);font-size:1rem}.meta43:empty{display:none}
 .player .reference82{margin:0;color:var(--ink);font-weight:550}.player>.reference82{margin-top:8px;color:var(--field-text);font-weight:450}
 .mode43{padding:3px 11px;border-radius:14px;background:var(--sage);color:var(--ink);font-size:.95rem}
@@ -1329,7 +1329,8 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 .currentNoteActions button:disabled{opacity:.6}
 
 /* La barra de abajo: siempre en el mismo sitio, antes y después de empezar. */
-.studyDock81,.startStrip{position:fixed;z-index:5;inset:auto 0 0;display:grid;align-items:center;gap:8px;margin:0;padding:10px max(12px,calc((100vw - 760px)/2),env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,calc((100vw - 760px)/2),env(safe-area-inset-left));border:0;border-radius:0;background:#fbfcfaf5;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.studyDock81,.startStrip{position:fixed;z-index:5;inset:auto 0 0;display:grid;align-items:center;gap:8px;margin:0;padding:10px max(12px,calc((100vw - 760px)/2),env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,calc((100vw - 760px)/2),env(safe-area-inset-left));border:0;border-radius:0;--bar:var(--paper);background:var(--bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+:is(.studyDock81,.startStrip)::before{content:"";position:absolute;inset:-18px 0 auto;height:18px;background:linear-gradient(transparent,var(--bar));pointer-events:none}
 .studyDock81{grid-template-columns:minmax(0,1fr) minmax(max-content,1.5fr) minmax(0,1fr)}.studyDock81 button:nth-child(2){padding-inline:16px}
 .studyDock81 button{min-height:64px;margin:0;padding:6px 4px;border:0;border-radius:32px;background:transparent;color:var(--ink);font-size:min(1rem,4.6vw);font-weight:600;line-height:1.15;text-wrap:balance}
 .studyDock81 button.dark{background:var(--ink);color:white}.studyDock81 button:nth-child(2){gap:12px;font-size:min(1.16rem,5.2vw);letter-spacing:-.02em;text-align:left}
@@ -1357,7 +1358,7 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 .lean43 .dial{--tall:36vh}.lean43 .stage .stroke{height:20px;border-radius:10px;margin-bottom:10px}
 .lean43 .transport{margin-bottom:0}
 .next43{justify-content:space-between;gap:10px;min-height:52px;margin:6px 0 0;padding:4px 0;color:var(--ink);font-size:1.04rem;font-weight:550;text-align:left}.next43 span{min-width:0;overflow-wrap:anywhere}
-.lean43 :is(.studyDock81,.startStrip){background:var(--focus);-webkit-backdrop-filter:none;backdrop-filter:none;transition:background-color .5s ease}.lean43 .studyDock81 button:nth-child(2):not(.dark){background:#ffffff5c}
+.lean43 :is(.studyDock81,.startStrip){--bar:var(--focus);transition:background-color .5s ease}.lean43 .studyDock81 button:nth-child(2):not(.dark){background:#ffffff5c}
 .lean43 :is(.hint,.noticeB1){background:var(--key);color:var(--ink)}
 
 @media(max-width:720px){.sessionHead .studyBack76 span,.live43 .sessionHead>div>small{display:none}}
@@ -1481,7 +1482,8 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 .progress203 .evoBarB4:only-child{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start;border-bottom:0}.progress203 .evoBarB4:only-child>span:first-child{display:contents}.progress203 .evoBarB4:only-child b{grid-area:1/2/span 2}.progress203 .evoBarB4:only-child small{grid-area:2/1}.progress203 .evoBarB4:only-child .evoTrackB4{display:none}.progress203 .evoBarB4:only-child b{font:600 3.6rem/.9 var(--digits)}
 
 /* Lo demás, con el mismo criterio: superficies suaves y sin bordes, y tinta para lo elegido. */
-section{border-color:transparent;background:var(--fog)}
+section{border-color:transparent;background:var(--fog)}.study section.solo{padding:0;background:none}
+.appointmentB2:not(.heroAppointmentB2){border:0;border-radius:28px;background:var(--fog)}
 .planBar202{flex-wrap:wrap}.planBar202>.tabset.tabset{flex:1 1 max-content}
 .calendarB2,.weekPlan192{padding:0;border:0;border-radius:0;background:none}
 .weekDay192.weekDay192{gap:16px;min-height:62px;padding:10px 12px;font-size:1.04rem}.weekDay192 small{font-size:.94rem}.weekDay192.chosen{border-radius:20px;background:var(--field);box-shadow:none}.weekDay192.chosen+.weekDay192{border-top-color:transparent}
@@ -1490,6 +1492,10 @@ section{border-color:transparent;background:var(--fog)}
 .routineKind75:has(.routine204){border:0;border-radius:0;background:none;padding:0}.routineKind75:has(.routine204)>h3{margin:22px 0 4px;color:var(--ink);font-size:1.12rem}.routineKind75>.routine204{border-top:1px solid var(--line)}.routine204>details{padding-left:0!important}.routine204 .about204>b{font-size:1.14rem}.routine204 .about204>small{font-size:.95rem}
 .play204{width:52px;height:52px;margin-right:0;background:var(--ink)}.play204 svg{fill:currentColor}
 .entry184>h2,.other202{font-size:1.2rem}
+@media(max-width:720px){.shell81 nav:not(.navProfile184){background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}}
+/* El pie fijo llega hasta el borde de la hoja: no asoma texto por debajo. */
+dialog:has(.w75footer){padding-bottom:0}.w75footer{bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.pickList81{gap:0;padding:0}.pickList81 button{min-height:64px;padding:12px 4px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}.pickList81 button:first-child{border-top-color:transparent}.pickList81.pickList81 .chosen{margin-block:2px;padding-inline:14px;border-color:transparent;border-radius:20px;background:var(--sage)}.pickList81 .chosen+button{border-top-color:transparent}
 .navList184.navList184{gap:8px}.navList184.navList184 button{gap:4px;min-height:84px;padding:10px 14px;border:0;border-radius:20px;background:var(--fog)}.navList184 button.sel.sel{background:var(--field)}.navList184 small{font-size:.92rem;line-height:1.22}.navList184 button>svg{color:var(--ink)}
 
 /* iPhone pequeño: cierre y filtros en el ancho que hay. */

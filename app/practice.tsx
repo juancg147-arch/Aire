@@ -88,7 +88,7 @@ export function Agenda({d,update,fields,initialDay,setDay,openPlan,history,filte
  {calendarEntries(d,day,filters).map(x=><div className="agendaExerciseB2" key={x.key}><div><b>{x.p.title}</b> <State state={x.state}/>{x.scopeLabel&&<small className="sub">{x.scopeLabel}</small>}</div>{x.session?.done?<button onClick={()=>history?.(x.session,filters.exercise?(x.matching[0]??null):null)}>Registro</button>:<button onClick={()=>openPlan?.(x.session?.pid||x.p.id)}>Plan</button>}</div>)}
  </section>
  {external?<><h3>Añadir · {dateText(day||today())}</h3>
- <div className="row">{['Clase','Ensayo','Actuación'].map(x=><button className="dark" key={x} onClick={()=>add(x)}>+ {x}</button>)}</div>
+ <div className="row">{['Clase','Ensayo','Actuación'].map(x=><button className="soft" key={x} onClick={()=>add(x)}>+ {x}</button>)}</div>
  <p>Abre la actividad para completar sus datos. Marca como pendiente cualquier cita futura.</p>
  <Tasks d={d} update={update}/>
  <details><summary>Comparar clases</summary>{past.length<2?<p>Registra dos clases realizadas para compararlas.</p>:<><div className="grid">{[pick,other].map((k,i)=><label key={i}>Clase {i+1}<select value={k} onChange={e=>(i?B:A)(+e.target.value)}>{options}</select></label>)}</div>

@@ -39,6 +39,7 @@ import {Adapt,Tasks,Previous} from './practice'
 import {SourceLinks,SourcePdf} from './SourceAccess'
 import {TechIcon} from './TechIcon'
 import {Phrase,Stroke,Breath} from './Phrase'
+import {Title} from './Title'
 import {land} from './glide.mjs'
 
 const ratingText=['Sin valorar','No realizable','Interrupciones frecuentes','Completo con fallos','Limpio y cómodo','Limpio, repetible tras pausa']
@@ -335,7 +336,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  const dialNote=series?Math.min(q.count,q.i+1)+' de '+q.count:lean&&!live&&!notice&&!paused?'En pausa':''
  const marks=!paused&&route&&<>{!lean&&q.i<q.count&&<p className="ask203">¿Cómo ha salido {note}?</p>}<div className="currentNoteActions"><button className={route[q.i]?.mark==='Bien'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Bien');if(live)startClock(s);commit()}}><Check size={17}/>Bien</button><button className={route[q.i]?.mark==='Revisar'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Revisar');if(live)startClock(s);commit()}}>Revisar</button><button disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Omitida');restartRound(r.q,Math.min(r.q.count,r.q.i+1));commit()}}>Omitir</button></div></>
  const core=<div className="core">{lastEdit&&<div className="noticeB1" role="status"><span>Plantillas actualizadas · {lastEdit.changes.length}</span><button onClick={reversePlans}>Deshacer en Plan</button></div>}<section className={'player step203-'+(j+(paused?1:0))%2+(paused||series&&q.resting?' resting':'')}>
- <div className="head43">{!paused&&!lean&&!tempoLine&&<SourcePdf b={b}/>}<small className="method82">{paused?<><Breath on/>Recuperación</>:presentation.method}</small><h2>{paused?'Descanso completo':title.split(' · ').map((x,i)=>i?<span key={i}> · {x}</span>:x)}</h2></div>
+ <div className="head43">{!paused&&!lean&&!tempoLine&&<SourcePdf b={b}/>}<small className="method82">{paused?<><Breath on/>Recuperación</>:presentation.method}</small><h2>{paused?'Descanso completo':<Title text={title}/>}</h2></div>
  {paused?<p className="reference82">El tiempo de estudio está en pausa.</p>:<><div className="meta43">{reference&&!title.includes(reference)&&<span className="reference82">{reference}</span>}{(lean||!route)&&<span className="tech82">{route?presentation.variant:categories[b.c]}</span>}
  {practiceLabel(b)&&<span className="off746 mode43">{practiceLabel(b)} · Sin instrumento</span>}
  {task&&<span className="task43">{task}</span>}</div></>}
@@ -364,7 +365,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  </section>
  {mode!==2&&!route&&<RoundHistory r={r} mark={(id,value)=>{stop();const a=r.roundAttempts?.find(x=>x.id===id);if(a)a.mark=value;commit()}}/>}
  {mode!==2&&<div className="mobileNext82">{nextPreview}</div>}
- {!paused&&!lean&&!active&&<section id="result" className="target"><button className="wide" onClick={commit}>Registrar sin iniciar el reloj</button></section>}
+ {!paused&&!lean&&!active&&<section id="result" className="target solo"><button className="wide" onClick={commit}>Registrar sin iniciar el reloj</button></section>}
  {!lean&&<div className="plain202 more203"><details className="adjust203"><summary><SlidersHorizontal size={18}/>Ajustar o cambiar<small>{paused?'':route?currentNote.tempo+' BPM':b.min+' min'}</small></summary>
  {!paused&&params}
  {!paused&&<button className="wide" aria-label="Editar ejercicio o sustituir" onClick={()=>open('edit')}><ArrowLeftRight size={17}/>Cambiar de ejercicio</button>}
