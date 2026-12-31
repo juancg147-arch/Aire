@@ -29,7 +29,12 @@ async function journey(browser,[name,device]){
    assert.equal(await p.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Todas las secciones','el foco vuelve')
   }else assert(!await p.locator('.navAll184').isVisible())
   // Diario y Evolución comparten datos sin confundirse.
-  await tab('Diario').click();await p.getByText('Sesiones registradas').waitFor();await tab('Evolución').click();await title('Evolución');await p.getByRole('button',{name:'Historial',exact:true}).click();await title('Diario')
+  await tab('Diario').click();await p.getByText('Sesiones registradas').waitFor();const tabs=()=>p.locator('.evolutionB4>.tabset button').allInnerTexts()
+  assert.deepEqual(await tabs(),['Historial','Calendario']);await p.evaluate(()=>scrollTo(0,0))
+  assert(await p.locator('details[id^="history-"]>summary').first().evaluate(e=>e.getBoundingClientRect().top-(document.querySelector('#prueba')?.offsetHeight||0)<innerHeight-(document.querySelector('.navAll184')?.checkVisibility()?80:0)),'la primera sesión se ve al entrar en Diario')
+  await button('Calendario').click();await title('Diario')
+  await tab('Evolución').click();await title('Evolución');assert.deepEqual(await tabs(),['Resumen','Comparar'])
+  await button('Comparar').click();await title('Evolución');await tab('Diario').click();await p.getByText('Sesiones registradas').waitFor();await title('Diario')
   // Entrenador abre el planificador que ya existía.
   await tab('Entrenador').click();await button('Planificar semana').click();await p.locator('dialog[open]').getByRole('heading',{name:'Planificar semana'}).waitFor();await p.locator('dialog[open]').getByRole('button',{name:'Cerrar'}).first().click();await title('Entrenador')
   // Empezar desde Estudio, salir, recorrer secciones y volver: misma sesión, en pausa y sin duplicar.

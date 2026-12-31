@@ -8,16 +8,19 @@ async function journey(browser,name){
  try{
   await p.goto(page);await p.locator('nav').getByRole('button',{name:'Evolución'}).first().click({timeout:20000})
   const rows=p.locator('details.goalRow712'),folds=p.locator('.fold53>details')
-  await rows.first().waitFor()
+  await folds.first().waitFor()
   assert(await rows.count()>1);assert.equal(await p.locator('details.goalRow712[open],.fold53>details[open]').count(),0,'llega plegado')
-  assert.equal(await folds.count(),6)
+  assert.equal(await folds.count(),7)
   const times=folds.filter({has:p.getByRole('heading',{name:'Sesiones y tiempos',exact:true})})
   assert.equal(await times.count(),1)
   assert.equal(await times.locator('.evoStatsB4').isVisible(),false)
   if(shots)await p.screenshot({path:path.join(shots,'resumen-'+name.replace(/\W+/g,'-')+'.png')})
-  for(const x of await p.locator('details.goalRow712>summary,.fold53>details>summary').all())assert((await x.boundingBox()).height>=44,'zona táctil')
+  for(const x of await p.locator('.fold53>details>summary').all())assert((await x.boundingBox()).height>=44,'zona táctil')
   const height=await p.evaluate(()=>document.documentElement.scrollHeight/innerHeight);assert(height<4.5,'pantallas: '+height.toFixed(1))
   assert.doesNotMatch(await p.locator('.evolutionB4').innerText(),/exigible|min pendientes|penaliza/i)
+  // Los minutos por técnica y el plan semanal están una sola vez, dentro de su apartado.
+  const byTechnique=folds.filter({has:p.getByRole('heading',{name:'Tiempo por técnica',exact:true})});assert.equal(await rows.first().isVisible(),false);await byTechnique.locator(':scope>summary').click()
+  assert.equal(await p.getByText('Objetivos de la semana').count(),1);for(const x of await rows.locator(':scope>summary').all())assert((await x.boundingBox()).height>=44,'zona táctil')
   // Lo plegado sigue ahí: una técnica y un apartado se abren y llevan a sus registros.
   const row=p.locator('details.goalRow712').filter({hasText:'Flexibilidad'}).first();await row.locator(':scope>summary').click()
   await row.getByRole('button',{name:/^Ver \d+ registro/}).click();await p.getByText('Duración total por ejercicio').waitFor();await p.getByRole('button',{name:'Cerrar'}).first().click()

@@ -39,7 +39,7 @@ const mine={'x-aire-ensayo':'1'},head=async()=>{const r=await fetch(origin+'/api
  const file=JSON.stringify(before.log),pad=await open('iPad Pro 11'),q=pad.p;await pad.status('Al día');await pad.tab('Ajustes')
  assert(await q.getByLabel('Restaurar una copia de Aire').isDisabled(),'con un estudio abierto no se restaura')
  await p.reload();await p.getByText('Estudio en curso').first().waitFor();await p.getByRole('button',{name:/^(Continuar|Reanudar|Seguir)/}).first().click();await p.getByRole('button',{name:/^Pausar/}).click()
- await p.getByRole('button',{name:'Opciones para cerrar la sesión'}).click();await p.getByRole('button',{name:'Finalizar como incompleta'}).click()
+ await p.getByRole('button',{name:'Finalizar sesión'}).click();await p.getByRole('button',{name:'Finalizar como incompleta'}).click()
  await pad.tab('Inicio');await wait(async()=>{await q.evaluate(()=>window.dispatchEvent(new Event('pageshow')));return !await q.getByText('Estudio en curso').count()},'el iPad recibe el final');await pad.tab('Ajustes');await wait(async()=>!await q.getByLabel('Restaurar una copia de Aire').isDisabled(),'se puede restaurar')
  await q.getByLabel('Restaurar una copia de Aire').setInputFiles({name:'copia.json',mimeType:'application/json',buffer:Buffer.from(file)});await wait(async()=>/^copia-/.test((await head()).generation)&&/Al día/.test(await q.locator('header .status').innerText()),'copia restaurada',60000)
  assert(notes.some(x=>x.startsWith('¿Restaurar 655')||x.startsWith('¿Restaurar '+before.log.sessions.length)));assert.equal((await fetch(origin+'/api/log')).status,200,'la prueba habitual sigue en su formato')

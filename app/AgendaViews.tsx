@@ -99,7 +99,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  <button className="dark wide" onClick={()=>start(pid)}><Play size={17}/>{session?.results.every(r=>r.done)?'Revisar cierre':'Continuar estudio'}</button>)}
  {hero&&!closed&&body.items.length>0&&<div className="now717">
  <small>{session?(session.timer?.pos%2?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa'):'Primer ejercicio'} · {1+(session?.focus||0)} de {body.items.length}</small>
- <Identity b={body.items[session?.focus||0]||body.items[0]} r={session?.results?.[session.focus]}/>
+ <Identity b={body.items[session?.focus||0]||body.items[0]} r={session?.results?.[session.focus]} meta={false}/>
  </div>}
  {hero&&!closed&&body.groups.length>1&&<div className="tandaPreviewB2">{body.groups.map((g,i)=><div key={i}><span>{sectionName(body,i)}</span><b>{minutes({items:body.items.filter(x=>x.group===i)})} min</b></div>)}</div>}
  {!closed&&!!body.items.length&&<SessionOutline body={body}/>}
@@ -156,8 +156,9 @@ export function PlanningCalendar({d,startNow,resumeNow,day,setDay,openPlan,start
  const direct=day===today()&&!running(d)?startNow:null
  const agenda=createAgendaProjection(d),entries=agenda.entries(day),unassigned=agenda.unassigned()
  const pending=agenda.pending()
- return <><div className="planningActions75"><button className="wide dark" onClick={()=>create(day,null)}><Plus size={19}/>Nueva sesión</button><div><WeeklyPlanner d={d} day={day} setDay={setDay} update={update} externalOpen={weekOpen} closeExternal={()=>WO(false)} disabled={d.sessions.some(s=>!s.done)}/></div></div><WeekProgress d={d} day={day} next={date=>{setDay(date);if(!d.sessions.some(s=>!s.done))WO(true)}}/>{d.sessions.some(s=>!s.done)&&<p className="note">Termina el estudio abierto para planificar la semana.</p>}<div className="scheduleGridB2"><div><Tabs values={['Semana','Mes']} index={view} set={i=>{calendarView=i;V(i)}}/>
+ return <><div className="planningActions75"><button className="wide dark" onClick={()=>create(day,null)}><Plus size={19}/>Nueva sesión</button><div><WeeklyPlanner d={d} day={day} setDay={setDay} update={update} externalOpen={weekOpen} closeExternal={()=>WO(false)} disabled={d.sessions.some(s=>!s.done)}/></div></div>{d.sessions.some(s=>!s.done)&&<p className="note">Termina el estudio abierto para planificar la semana.</p>}<div className="scheduleGridB2"><div><Tabs values={['Semana','Mes']} index={view} set={i=>{calendarView=i;V(i)}}/>
  {view===0?<WeekPlan d={d} day={day} setDay={setDay} agenda={agenda}/>:<MonthGrid day={day} setDay={setDay} flags={date=>agenda.flags(date)}/>}
+ <WeekProgress d={d} day={day} next={date=>{setDay(date);if(!d.sessions.some(s=>!s.done))WO(true)}}/>
  <button className="wide" onClick={()=>T(true)}>Etiqueta y objetivo del día</button>
  {!!pending.length&&<details className="calendarPendingB2"><summary>{sessionCount(pending.length)} por revisar</summary>{pending.map(o=>{const e=agenda.findPlan(o.pid);return e&&<div key={o.id} className="agendaExerciseB2"><div><b>{e.p.title}</b><small>{dateText(o.date)}</small></div><button onClick={()=>S(e.p)}>Revisar</button></div>})}</details>}
  <details className="calendarPendingB2"><summary>Sesiones sin fecha · {unassigned.length}</summary>{unassigned.map(({p,c})=><div key={p.id} className="agendaExerciseB2"><button className="flat" onClick={()=>openPlan(p.id)}><div><b>{p.title}</b><small>{planLabel(d,p,c)} · {minutes(p)} min</small></div></button><button onClick={()=>S(p)} aria-label={'Programar '+p.title}><CalendarDays size={17}/></button></div>)}</details></div>

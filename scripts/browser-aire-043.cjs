@@ -35,10 +35,14 @@ async function journey(browser,[name,device],file){
   const note=['.player h2','.noteTop81 h3','.noteTop81 span','.score81','.dyn81','.clock82 b']
   await visible('Notas largas en Guiado',...note);assert.match(await p.locator('.noteTop81 span').innerText(),/60 BPM/)
   assert.equal(await p.getByText('Toca la nota indicada siguiendo el regulador').count(),0)
-  await button('Foco').click();await visible('Notas largas en Foco',...note,'.transport81')
+  await button('Foco').click();await visible('Notas largas en Foco',...note,'.transport81','.currentNoteActions')
+  // Foco es oscuro de borde a borde y ningún botón queda sin decir qué mueve.
+  assert.equal(await p.locator('.study81').evaluate(e=>{const x=getComputedStyle(e,'::before');return x.position+' '+x.backgroundColor}),'fixed rgb(11, 56, 49)')
+  assert.deepEqual((await p.locator('.transport81 button:visible').allInnerTexts()).map(x=>x.trim()),['Nota anterior','Siguiente nota'])
+  assert.deepEqual((await p.locator('.studyDock81 button').allInnerTexts()).map(x=>x.split('\n')[0].trim()),['Finalizar sesión','Pausar','Terminar ejercicio'])
   for(const x of ['.tabset','.metrics82','.playerMore','.tools','#result','.times43','.studyContext43'])assert.equal(await p.locator(x).count(),0,'Foco no muestra '+x)
   // Cambiar de ejercicio no saca de Foco, y la modalidad se ve.
-  await button(/^Siguiente ejercicio/).click();await button('Salir de Foco').waitFor();assert.match(await p.locator('.player h2').innerText(),/Canto ficticio/)
+  await button(/^Siguiente ejercicio/).click();await button('Salir de Foco').waitFor();assert.deepEqual((await p.locator('.transport81 button:visible').allInnerTexts()).map(x=>x.trim()),['Ejercicio anterior'],'el siguiente se nombra una vez');assert.match(await p.locator('.player h2').innerText(),/Canto ficticio/)
   await button(/^(Seguir|Iniciar)/).click();await visible('Canto en Foco','.player h2','.mode43','.tempo43','.dial');assert.equal(await p.locator('.mode43').innerText(),'Canto · Sin instrumento')
   // Pausar, recargar y continuar (que pone el reloj en marcha) conserva el ejercicio y el tiempo.
   await p.waitForTimeout(1300);await button(/^Pausar/).click();const left=await seconds();assert(left<480)
@@ -52,7 +56,7 @@ async function journey(browser,[name,device],file){
   await visible('Canto en Guiado','.player h2','.mode43','.metrics82','.dial')
   assert.equal(await p.getByText('Cómo hacerlo').count(),0,'sin indicaciones propias no hay frases genéricas')
   // Registrar desde Foco mantiene Foco; el descanso entre tandas también se ve entero.
-  await button('Foco').click();await button(/^Resultado/).click();await button('Completar ejercicio').click();await button('Salir de Foco').waitFor()
+  await button('Foco').click();await button('Terminar ejercicio').click();await button('Completar ejercicio').click();await button('Salir de Foco').waitFor()
   await visible('Descanso en Foco','.player h2','.dial','.restControlsB3');await button('Terminar descanso').click()
   await button('Salir de Foco').click();await button(/^(Seguir|Iniciar)/).click();await visible('Ejercicio con indicación','.player h2','.task43','.metrics82','.dial')
   assert.equal(await p.locator('.task43').innerText(),'Picado simple');await p.getByText('Indicación propia ficticia').first().waitFor()
