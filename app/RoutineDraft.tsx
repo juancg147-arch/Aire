@@ -29,7 +29,7 @@ export function AddRoutineExercise({rows,add,fixed=false,empty=false}){
  }
  if(!fixed)return <details className="more731" ref={root} open={empty||undefined}>
  <summary>Añadir ejercicio</summary>
- <TechRail label="Técnica" names={names} value={category} choose={pick}/>
+ <TechRail label="Técnica" names={names.map(x=>x.split(' · ')[0])} value={category} choose={pick}/>
  {r&&<div className="pickList81">{r.options.map(x=><button key={x.id} onClick={()=>{add(r,x);pick('');if(root.current)root.current.open=false}}><Identity b={x.b} mark={x.pending?'Referencia pendiente de verificación':''}/><Plus size={18}/></button>)}</div>}
  {category!==''&&!r&&<p>No hay ejercicios de esta técnica en Biblioteca.</p>}
  </details>

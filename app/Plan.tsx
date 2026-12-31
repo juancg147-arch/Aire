@@ -42,12 +42,8 @@ export function Tabs({values,index,set}){
  return <div className="tabset slide203" style={{'--n':values.length,'--i':index}}>{values.map((v,i)=><button key={i} aria-pressed={i===index} className={index===i?'current':''} onClick={()=>set(i)}>{v}</button>)}</div>
 }
 export const choices=catalogChoices
-// El catálogo, con la técnica elegida a la vista aunque la tira sea más ancha que la pantalla.
-function Finder({c,children,...props}){
- const ref=useRef(null)
- useEffect(()=>{const at=ref.current?.querySelector('.rail205 [aria-pressed=true]');if(at)at.parentElement.scrollLeft=at.offsetLeft-(at.parentElement.clientWidth-at.offsetWidth)/2},[c])
- return <details className="finder205" ref={ref} {...props}>{children}</details>
-}
+// Al abrir el catálogo, la técnica elegida queda a la vista aunque la tira sea más ancha que la pantalla.
+const showChosen=e=>{const rail=e.currentTarget.querySelector('.rail205'),on=rail?.querySelector('[aria-pressed=true]');if(on)rail.scrollTo({left:on.offsetLeft-rail.offsetLeft-(rail.clientWidth-on.offsetWidth)/2,behavior:'instant'})}
 export function Category({c,set}){
  return <select aria-label="Técnica" value={c} onChange={e=>set(+e.target.value)}>{categories.map((x,i)=><option key={i} value={i}>{x}</option>)}</select>
 }
@@ -66,10 +62,10 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
  function replace(x){const clean=cleanCatalogueExercise(displayExercise(d,x));B(identify({...clean,min:b.min,priority:priority(b)}))}
  const pick=(e,x)=>{replace(x);Q('');const box=e.currentTarget.closest('.finder205');if(box)box.open=false;e.currentTarget.closest('dialog')?.scrollTo({top:0})}
  const byHand=e=>{const sheet=e.currentTarget.closest('dialog'),own=sheet?.querySelector('.own205');e.currentTarget.closest('.finder205').open=false;if(own)own.open=true;own?.querySelector('input')?.focus();own?.scrollIntoView({block:'start'})}
- const finder=!locked&&allowReplace&&<Finder c={b.c} open={!original&&!actionLabel}><summary>{original?'Sustituir ejercicio':'Buscar en el catálogo'}</summary><input type="search" aria-label="Buscar ejercicio" placeholder="Método, estudio, página…" value={search} onChange={e=>Q(e.target.value)}/>
+ const finder=!locked&&allowReplace&&<details className="finder205" onToggle={showChosen} open={!original&&!actionLabel}><summary>{original?'Sustituir ejercicio':'Buscar en el catálogo'}</summary><input type="search" aria-label="Buscar ejercicio" placeholder="Método, estudio, página…" value={search} onChange={e=>Q(e.target.value)}/>
  {!search&&<TechRail label="Técnica" names={categories} value={b.c} choose={c=>{if(c!=='')replace(item(+c))}}/>}
  {!search&&!!recent.length&&<details><summary>Recientes</summary><div className="pickList81">{recent.map(x=><button key={exKey(x)} onClick={e=>pick(e,x)}><TechIcon c={x.c}/><Identity b={x}/><Plus size={18}/></button>)}</div></details>}
- <div className="pickList81">{filtered.map((x,i)=><button key={i} className={exKey(x)===exKey(b)?'chosen':''} onClick={e=>pick(e,x)}>{!!search.trim()&&<TechIcon c={x.c}/>}<Identity b={x}/><Plus size={18}/></button>)}</div>{!filtered.length&&<p>Sin coincidencias.</p>}{original&&<p className="note">Una equivalencia conserva la finalidad, no necesariamente el tempo o la dificultad.</p>}{!original&&<button className="wide flat" onClick={byHand}>Escribirlo a mano</button>}</Finder>
+ <div className="pickList81">{filtered.map((x,i)=><button key={i} className={exKey(x)===exKey(b)?'chosen':''} onClick={e=>pick(e,x)}>{!!search.trim()&&<TechIcon c={x.c}/>}<Identity b={x}/><Plus size={18}/></button>)}</div>{!filtered.length&&<p>Sin coincidencias.</p>}{original&&<p className="note">Una equivalencia conserva la finalidad, no necesariamente el tempo o la dificultad.</p>}{!original&&<button className="wide flat" onClick={byHand}>Escribirlo a mano</button>}</details>
  return <Sheet title={actionLabel|| (addingTo?'Añadir a '+addingTo:original?'Editar ejercicio':'Añadir ejercicio')} close={close} page>
  {headerContent}{!original&&finder}
  <div className="field edit205"><i className="fieldBg"/><TechIcon c={b.c}/>
