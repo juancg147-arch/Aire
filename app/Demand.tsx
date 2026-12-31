@@ -55,7 +55,7 @@ export function WeeklyDemand({xs,c,w,series=false}){
  try{changed=parameterChanges(e.b,weekExercise(w,{[c]:xs},c)).length>0}catch{changed=true}
  const summary=demandText(e)
  return <div className="weekly739">
- {summary&&<small>Mi valoración en Biblioteca · {summary}</small>}
+ {summary&&<small>{('Mi valoración en Biblioteca · '+summary).replaceAll(' · ','\u00a0· ')}</small>}
  {(series||changed)&&(summary||relatives(xs,e).length>0)&&<small>{series?'Las valoraciones corresponden a Biblioteca y no se recalculan al variar la serie.':'La semana usa otros parámetros. Las valoraciones se refieren a las versiones de Biblioteca.'}</small>}
  <FamilyComparison key={e.id} entries={xs} e={e}/>
  </div>

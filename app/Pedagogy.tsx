@@ -13,7 +13,7 @@ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase
 export function Sources({ids}){
  const list=[...new Set(ids||[])].filter(k=>sources[k])
  if(!list.length)return null
- return <details className="refs"><summary>Fuentes externas y alcance · {list.length}</summary>{list.map(k=><div key={k} className="ref"><small>{sources[k].type}</small><a href={sources[k].url} target="_blank" rel="noopener noreferrer">{sources[k].title}</a><p>{sources[k].scope}</p></div>)}</details>
+ return <details className="refs"><summary>Fuentes externas y alcance{'\u00a0· '}{list.length}</summary>{list.map(k=><div key={k} className="ref"><small>{sources[k].type}</small><a href={sources[k].url} target="_blank" rel="noopener noreferrer">{sources[k].title}</a><p>{sources[k].scope}</p></div>)}</details>
 }
 const methodIds={
  'Emisión y comienzo de la nota':['ar','ge','st','sc'],'Sonido y notas largas':['sc','sa','cl'],'Respiración, presión y flujo':['fr','vc','vi','ja'],'Lengua, garganta y mandíbula':['ar','ge','sa'],'Flexibilidad y ligaduras de armónicos':['bai','os','ot','col','sc','mo'],'Digitación y coordinación':['cl','ar','vi','mo'],'Picado simple':['ar','ge','vi'],'Doble y triple picado':['ar','ge','sa','vi'],'Agudo y expansión del registro':['fr','bai','cl','mo'],'Registro grave y pedales':['st','pe','mo'],'Afinación y bending':['st','sa'],'Resistencia y gestión del esfuerzo':['cl','sa'],'Musicalidad y transferencia':['os','co','vh','ar'],'Selección y combinación de métodos':['cl','ar','bai','sa']

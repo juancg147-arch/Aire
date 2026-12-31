@@ -3,6 +3,7 @@
 import {useState,useRef} from 'react'
 import {ChevronLeft,ChevronUp,ChevronDown,Copy,SlidersHorizontal,Trash2,Undo2} from 'lucide-react'
 import {ExerciseEdit} from './Plan'
+import {Title} from './Title'
 import {TechIcon} from './TechIcon'
 import {Breath,SessionLine} from './Trazo'
 import {AddRoutineExercise} from './RoutineDraft'
@@ -21,7 +22,7 @@ function Contents({plan}){
  <ol>{plan.items.filter(b=>b.group===i).map(b=><li key={b.slotId}>
  <details><summary>{b.name} · {b.min} min</summary>
  <small>{[b.method,b.ref,b.variant,b.priority].filter(Boolean).join(' · ')}</small>
- <small>{prescriptionText(b)}</small></details>
+ <small><Title>{prescriptionText(b)}</Title></small></details>
  </li>)}</ol>
  </div>)}</>
 }
@@ -91,7 +92,7 @@ export function SavedRoutineEditor({d,fields,model,rows,back,finish}){
     const b=items[i],label=b.name+' '+(i+1)
     return <div className="row731" key={b.slotId}><div className="entry205"><TechIcon c={b.c}/>
      <label className="min205"><input aria-label={'Minutos de '+label} type="number" inputMode="numeric" value={b.min} min="1" max="120" onChange={e=>patch(i,{min:number(e.target.value)})}/> min</label>
-     <details><summary><span className="identity82"><small className="method82">{names[b.c]}</small><b>{b.name}</b><span className="sub">{[b.method,exerciseParameters(b).compact].filter(Boolean).join(' · ')}</span></span></summary>
+     <details><summary><span className="identity82"><small className="method82">{names[b.c]}</small><b><Title>{b.name}</Title></b><span className="sub"><Title>{[b.method,exerciseParameters(b).compact].filter(Boolean).join(' · ')}</Title></span></span></summary>
      <div className="order732">
       <button aria-label={'Subir '+label} disabled={i===indices[0]} onClick={()=>move(i,i-1)}><ChevronUp size={20}/></button>
       <button aria-label={'Bajar '+label} disabled={i===last} onClick={()=>move(i,i+1)}><ChevronDown size={20}/></button>

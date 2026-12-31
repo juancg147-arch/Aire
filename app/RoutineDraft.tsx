@@ -4,6 +4,7 @@ import {routineGoal} from './week-words.mjs'
 import {useState,useRef} from 'react'
 import {ExerciseEdit} from './Plan'
 import {Identity} from './ExerciseIdentity'
+import {Title} from './Title'
 import {TechIcon,TechRail} from './TechIcon'
 import {Breath,SessionLine} from './Trazo'
 import {ChevronLeft,Plus,Trash2,ChevronUp,ChevronDown,Copy,SlidersHorizontal,RotateCcw,Undo2} from 'lucide-react'
@@ -127,7 +128,7 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
    <div className="entry205">
    <span className="grip732" title="Arrastrar para ordenar" draggable onDragStart={e=>{drag.current=s.key;e.dataTransfer.setData('text/plain',String(s.key));e.dataTransfer.effectAllowed='move'}} onDragEnd={()=>drag.current=null}><TechIcon c={c}/></span>
    <label className="min205"><input aria-label={'Minutos de '+label} type="number" inputMode="numeric" min="1" max={ctx.block} value={s.min} onChange={e=>patch(s.key,{min:number(e.target.value)})}/> min</label>
-   <details><summary><span className="identity82"><small className="method82">{names[c]}</small><b>{o.name}</b><span className="sub">{parameterText(b)}</span>
+   <details><summary><span className="identity82"><small className="method82">{names[c]}</small><b><Title>{o.name}</Title></b><span className="sub"><Title>{parameterText(b)}</Title></span>
     {o.review&&<span className="sub">Repaso del {date(o.review.date)} · {o.review.why}</span>}
     {o.pending&&<span className="sub warn731">Referencia pendiente de verificación</span>}</span></summary>
    <div className="order732">

@@ -10,6 +10,7 @@ import {recentExercises} from './weekly-revisit.mjs'
 import {personalReview} from './personal-review.mjs'
 import {PersonalReview} from './PersonalReview'
 import {WeeklySummary} from './WeeklySummary'
+import {Title} from './Title'
 import {QualityEvidence} from './QualityEvidence'
 import {PersonalGoal} from './PersonalGoal'
 import {LoadTrend} from './LoadTrend'
@@ -94,7 +95,7 @@ function Choice({xs,c,w,advice,change,edit,openReplacement,canReplace}){
  const suggested=xs.find(e=>e.id===a.best?.id),base=xs.find(e=>e.id===selected?.id)?.b
  const tempoEditable=base&&!isLong(base)&&metric(base)
  return <details className="choice716">
- <summary><TechIcon c={c}/><span><b>{names[c]}</b><small>{base?name(base):'Elige un ejercicio'}</small></span><span>{w.targets[c]} min{tempoEditable&&!!(w.tempi?.[c]??base.bpm)&&<small>{w.tempi?.[c]??base.bpm} BPM</small>}</span></summary>
+ <summary><TechIcon c={c}/><span><b>{names[c]}</b><small>{base?<Title>{name(base)}</Title>:'Elige un ejercicio'}</small></span><span>{w.targets[c]} min{tempoEditable&&!!(w.tempi?.[c]??base.bpm)&&<small>{w.tempi?.[c]??base.bpm} BPM</small>}</span></summary>
  <div className="w72choice">
  <label>Ejercicio<select aria-label={'Ejercicio de '+names[c]} value={selected?.id||''} onChange={e=>change('exercises',c,e.target.value)}>
  {!selected&&<option value="">Elige un ejercicio</option>}

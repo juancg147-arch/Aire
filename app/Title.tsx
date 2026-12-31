@@ -1,7 +1,7 @@
 import {Fragment} from 'react'
 // Un nombre con partes («Notas largas · 3 notas»): el punto va con la palabra de antes y nunca empieza línea.
-export function Title({text}:{text?:string}){
- const parts=String(text||'').split(' · ')
+export function Title({text,children}:{text?:string,children?:string}){
+ const parts=String(text||children||'').split(' · ')
  return <>{parts.map((x,i)=>{
   const cut=x.lastIndexOf(' ')+1,body=i<parts.length-1?<>{x.slice(0,cut)}<span className="glue">{x.slice(cut)}<i> ·</i></span></>:x
   return i?<Fragment key={i}>{' '}<span className="rest">{body}</span></Fragment>:<Fragment key={i}>{body}</Fragment>

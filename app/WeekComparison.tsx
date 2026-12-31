@@ -1,6 +1,6 @@
 // @ts-nocheck
 'use client'
-import {dayText} from './words.mjs'
+import {dayText,many} from './words.mjs'
 import {ChevronRight} from 'lucide-react'
 import {weekComparison} from './week-comparison.mjs'
 import {exerciseName} from './personal-goal.mjs'
@@ -42,7 +42,7 @@ export function WeekComparison({d,period}){
  if(!v.groups.length&&!v.labels.length)return null
  return <details className="row715" style={{overflowWrap:'anywhere'}}>
  <summary><span><b>Semana anterior · Por ejercicio</b>
- <small>{v.count} registros · {v.timed} con tiempo · {v.favorable} favorables</small></span><ChevronRight size={18}/></summary>
+ <small>{many(v.count,'registro')} · {v.timed} con tiempo · {many(v.favorable,'favorable')}</small></span><ChevronRight size={18}/></summary>
  <p>El total incluye pausas internas y excluye las pausas entre tandas. El tiempo efectivo mide solo la ejecución. El guion indica que falta el dato.</p>
  <small>Los registros abiertos son provisionales. Solo se valora como favorable un ejercicio completado en una sesión completa.</small>
  {v.labels.map(x=><p key={x.date}>{dayText(x.date)} · {x.label}</p>)}

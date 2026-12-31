@@ -3,6 +3,7 @@
 import {useMemo,useState} from 'react'
 import {dateText} from './agenda.mjs'
 import {names} from './week.mjs'
+import {Title} from './Title'
 import {aims,previewReplacement} from './week-replacement.mjs'
 
 const date=x=>dateText(x,{weekday:'short',day:'numeric',month:'short'})
@@ -14,8 +15,8 @@ function Preview({offer:v,confirm,disabled}){
  return <>
  <div className="swap740" aria-live="polite">
  <div className="compare739">
- <div><small>Esta semana</small><b>{v.left}</b></div>
- <div><small>Propuesta</small><b>{v.right}</b></div>
+ <div><small>Esta semana</small><b><Title>{v.left}</Title></b></div>
+ <div><small>Propuesta</small><b><Title>{v.right}</Title></b></div>
  {v.diff.map(x=><div key={x.label} className="pair739"><small>{x.label==='Duración'?'Duración en Biblioteca':x.label}</small>
  <span>{x.left}</span><strong>{x.right}</strong></div>)}
  {!v.changed&&v.ratings.filter(x=>x.change!==null).map(x=><div key={x.key} className="pair739">

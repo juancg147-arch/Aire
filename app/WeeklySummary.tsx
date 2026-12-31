@@ -10,6 +10,7 @@ import {WeekStates} from './WeekStates'
 import {QualityEvidence} from './QualityEvidence'
 import {dateText} from './agenda.mjs'
 import {names} from './week.mjs'
+import {Title} from './Title'
 const num=n=>Number(n.toFixed(1)).toLocaleString('es-ES')
 const short=d=>dateText(d,{day:'numeric',month:'short'})
 const day=d=>dateText(d,{weekday:'short',day:'numeric'})
@@ -69,7 +70,7 @@ export function WeeklySummary({d,w,valid,accept,mode,initial,focusSession}){
  {rows.length>0?<p>Prueba una alternativa por técnica. Los minutos de cada día corresponden a sesiones nuevas.</p>:<p>Sin objetivos ni registros para comparar. Añade minutos en Tiempo.</p>}
  {!visible.length&&only&&rows.length>0&&<p role="status">No hay técnicas pendientes de revisión.</p>}
  {visible.map(x=><details key={x.c} open={x.focus||undefined} className="row715 technique727" data-category={x.c}>
- <summary><span><b>{names[x.c]}</b>{x.priority&&<em>Prioridad</em>}<small className="reason727">{x.reason}</small>
+ <summary><span><b>{names[x.c]}</b>{x.priority&&<em>Prioridad</em>}<small className="reason727"><Title>{x.reason}</Title></small>
  {(x.chosen?.step||x.options.some(o=>o.step))&&<small className="step736">{(x.chosen?[x.chosen]:x.options).filter(o=>o.step).map(o=>o.step.kind+' · '+o.step.from+' → '+o.step.to+' min').join(' · ')}</small>}
  <small>{x.target?'Objetivo · '+x.target+' min':''}{x.actions>0?(x.target?' · ':'')+x.actions+(x.actions===1?' opción':' opciones'):''}</small></span>
  <span data-rank={x.rank}>{x.label}<ChevronRight size={15}/></span></summary>
@@ -89,7 +90,7 @@ export function WeeklySummary({d,w,valid,accept,mode,initial,focusSession}){
  {r.unavailable&&<small>Revisa las tandas o los parámetros en Ejercicios para ver otros ajustes.</small>}
  </div>)}
  {x.exercise&&x.target>0&&!x.recent.some(r=>r.name===x.exercise)&&<b>{x.exercise}</b>}
- <p>Semana en preparación · {num(x.actual/60)} min registrados · {num(x.planned)} programados · {x.added} nuevos{x.priority?' · Prioridad':''}</p>
+ <p><Title>{'Semana en preparación · '+num(x.actual/60)+' min registrados · '+num(x.planned)+' programados · '+x.added+(x.added===1?' nuevo':' nuevos')+(x.priority?' · Prioridad':'')}</Title></p>
  {x.missing&&x.rank!==3&&<p>Faltan tiempos anteriores de esta técnica.</p>}
  {prev.closed&&x.previous>0&&!x.missing&&x.seconds<x.previous*60&&x.rank!==3&&<p>{x.seconds>0?num(x.previous-x.seconds/60)+' min por debajo del objetivo anterior.':'Sin tiempo registrado la semana anterior.'}</p>}
  {x.left>0&&x.rank!==1&&<p className="w72warn">Quedan {num(x.left)} min sin repartir. Revisa la disponibilidad y las tandas.</p>}

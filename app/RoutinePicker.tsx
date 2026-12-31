@@ -45,11 +45,11 @@ export function RoutinePicker({d,fields,selected,onSelect,onStudy,onPlan,update,
  const twin=x=>routineDistinction(x,entries)
  const chosen=entries.find(x=>x.key===selected)
  return <div className="routinePicker75">
- {update&&!query&&<button className="wide soft" onClick={begin}><Plus size={17}/>Crear rutina personalizada</button>}
+ <div className="routineTop205"><label className="routineSearch75"><Search size={18}/><input type="search" aria-label="Buscar rutina o tanda" placeholder="Buscar rutina o tanda" value={query} onChange={e=>Q(e.target.value)}/></label>
+ {update&&!query&&<button className="wide soft" onClick={begin}><Plus size={17}/>Crear rutina personalizada</button>}</div>
  {error&&<p role="alert">{error}</p>}
  {saved&&!query&&<p role="status">Rutina guardada en «Mis rutinas».</p>}
  {onSelect&&chosen&&<div className="routineSelected75"><Check size={18}/><div><b>{chosen.p.title}</b><span>{routineSummary(chosen.p)}</span></div></div>}
- <label className="routineSearch75"><Search size={18}/><input type="search" aria-label="Buscar rutina o tanda" placeholder="Buscar rutina o tanda" value={query} onChange={e=>Q(e.target.value)}/></label>
  {!visible.length&&<p>No hay resultados.</p>}
  {Object.entries(routineKinds).map(([kind,label])=>{
   const rows=visible.filter(x=>x.kind===kind)
