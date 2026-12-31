@@ -922,9 +922,9 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .lean43 .focusMode .transport button.dark {color:#0b3831;background:var(--focus-accent);border-color:transparent;border-radius:32px}
 .lean43 .focusMode .player button:focus-visible {outline:3px solid #ffefcd;outline-offset:2px}
 .lean43 .focusMode .player .notice button:focus-visible {outline-color:#155d50}
-.lean43 .focusHead43 {color:#0b3831}
-.lean43 .focusHead43 small {color:#155d50;overflow-wrap:anywhere;letter-spacing:normal}
-.lean43 .focusHead43 button {color:#0b3831;background:#e4efe8;border:0;border-radius:24px}
+.lean43 .focusHead43 {color:#0b3831;flex-wrap:wrap}
+.lean43 .focusHead43 small {flex:1 1 4.5rem;min-width:0;color:#155d50;overflow-wrap:anywhere;letter-spacing:normal}
+.lean43 .focusHead43 button {max-width:100%;overflow-wrap:anywhere;white-space:normal;color:#0b3831;background:#e4efe8;border:0;border-radius:24px}
 .lean43 .focusHead43 button.flat {min-width:44px;padding-inline:8px}
 .lean43 .studyDock81 {background:var(--focus-bg);border-color:var(--focus-bg)}
 .lean43 .studyDock81 button:not(.dark) {background:var(--focus-surface);color:var(--focus-text)}
