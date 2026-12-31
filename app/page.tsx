@@ -17,6 +17,7 @@ import {ContextBack,ResumeStudy} from './JourneyActions'
 import {planEntries,findPlan,occurrenceFor,planLabel,startInfo,addPlan,routineFromSession,validDay,dateText,weekDays,addDays} from './agenda.mjs'
 import {prepare,correctResult,identify} from './identity.mjs'
 import {ExerciseEdit} from './Plan'
+import {FreeStudy} from './FreeStudy'
 import {Identity,ParameterSummary} from './ExerciseIdentity'
 import {exerciseIdentity} from './presentation.mjs'
 import {NoteEditor} from './NoteEditor'
@@ -902,7 +903,8 @@ function restoreFile(file){
  }
  function free(b){
   if(active){if(confirm('Hay una sesión abierta. ¿Quieres continuarla?'))start(active.pid);return}
-  const e=addPlan(d,{title:'Estudio libre',items:[{...b,group:0}],groups:[{title:'',pause:0}]},null)
+  // Llega un ejercicio desde Biblioteca o una sesión ya compuesta.
+  const e=addPlan(d,b.items?b:{title:'Estudio libre',items:[{...b,group:0}],groups:[{title:'',pause:0}]},null)
   QM('');update();start(e.p.id)
  }
  function backup(){download(d)}
@@ -1092,7 +1094,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  }}/>}
  {entityRepository&&entityReview&&<EntityConflictPanel review={entityReview} choices={entityChoices} choose={(id,value)=>EC(prev=>({...prev,[id]:value}))} resolve={applyEntityReview} close={()=>{ER(null);EE('')}} busy={busy} error={entityError}/>}
  {newSession&&<NewSessionSheet d={d} fields={fields} initialDay={newSession.day} initialCycle={newSession.cycle} initialSource={newSession.source} close={()=>NS(null)} update={update} onCreated={(entry,day,existing)=>{if(day)PD(day);if(existing){planDay(day)}else openPlan(entry.p.id)}}/>}
- {quickMode==='free'&&<ExerciseEdit d={d} fields={fields} original={null} close={()=>QM('')} save={free} actionLabel="Preparar estudio libre"/>}
+ {quickMode==='free'&&<FreeStudy d={d} fields={fields} close={()=>QM('')} prepare={free}/>}
  {quickMode==='routine'&&<Sheet title="Rutinas rápidas" close={()=>QM('')}><RoutinePicker d={d} fields={fields} update={update} day={tab===5?homeDay:planDate} onStudy={quick} onPlan={key=>{QM('');create(tab===5?homeDay:planDate,null,key)}}/></Sheet>}
  {routineSave&&<Sheet title="Guardar como rutina" close={()=>RS(null)}>{routineSave.prescription&&<button className="wide" onClick={()=>{d.templates.push(routineFromSession(routineSave,'original'));update();RS(null)}}>Plan original</button>}<button className="wide dark" onClick={()=>{d.templates.push(routineFromSession(routineSave,'final'));update();RS(null)}}>Configuración final de estudio</button></Sheet>}
  {historyEdit&&historyEdit.mode==='notes'&&<NoteEditor b={historyEdit.a.items[historyEdit.j]} r={historyEdit.r} history close={()=>HE(null)} save={xs=>{const {a,j,r}=historyEdit;setRoute(a.items[j],r,xs,{correction:true});correctResult(a,j,r);update();HE(null)}}/>}
