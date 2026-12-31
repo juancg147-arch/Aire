@@ -1,4 +1,5 @@
 'use client'
+import {useLayoutEffect,useRef} from 'react'
 import {categories} from './model'
 import {Check} from 'lucide-react'
 import {StrokeIcon,StrokeRow} from './Trazo'
@@ -15,7 +16,12 @@ export function TechStrip({cs,names}:{cs:(number|string)[];names?:string}){
 export function TechLine({cs,names}:{cs:(number|string)[];names:string}){
  return <span className="techLine205"><StrokeRow cs={[...new Set(cs.map(Number))].sort((a,b)=>a-b)}/><span className="srOnly203">{names}</span></span>
 }
-// Elegir técnica tocando su trazo. Volver a tocarla quita el filtro.
+// Elegir técnica tocando su trazo. Volver a tocarla quita el filtro. La elegida queda siempre a la vista.
 export function TechRail({label,names,value,choose}:{label:string;names:string[];value:string|number;choose:(c:string)=>void}){
- return <div className="rail205" role="group" aria-label={label}>{names.map((x,i)=>{const on=value!==''&&+value===i;return <button key={i} aria-pressed={on} aria-label={x} onClick={()=>choose(on?'':String(i))}><TechIcon c={i}/><span>{x.split(',')[0]}</span></button>})}</div>
+ const ref=useRef<HTMLDivElement>(null)
+ useLayoutEffect(()=>{
+  const rail=ref.current,on=rail?.querySelector<HTMLElement>('[aria-pressed=true]')
+  if(rail&&on)rail.scrollLeft=on.offsetLeft-rail.offsetLeft-(rail.clientWidth-on.clientWidth)/2
+ },[value])
+ return <div ref={ref} className="rail205" role="group" aria-label={label}>{names.map((x,i)=>{const on=value!==''&&+value===i;return <button key={i} aria-pressed={on} aria-label={x} onClick={()=>choose(on?'':String(i))}><TechIcon c={i}/><span>{x.split(',')[0]}</span></button>})}</div>
 }

@@ -6,8 +6,9 @@ const calm=()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').match
 const pieces=()=>[...document.querySelectorAll('[data-glide]')]
 const place=e=>{const r=e.getBoundingClientRect(),css=getComputedStyle(e);return {left:r.left,top:r.top,width:r.width,height:r.height,round:parseFloat(css.borderTopLeftRadius)||0,color:css.backgroundColor}}
 const visible=r=>r.width>0&&r.height>0&&r.top<innerHeight&&r.top+r.height>0
-// Lo que hay alrededor de una pieza, sin ninguna de ellas dentro.
-const around=e=>e.hasAttribute('data-glide')?[]:e.querySelector('[data-glide]')?[...e.children].flatMap(around):[e]
+// Lo que hay alrededor de una pieza, sin ninguna de ellas dentro. Los trazos que ya viajan (Paso.tsx) tampoco se apagan.
+const moves=e=>e.hasAttribute('data-glide')||e.hasAttribute('data-i')&&e.getAnimations().length>0
+const around=e=>moves(e)?[]:[...e.querySelectorAll('[data-glide],[data-i]')].some(moves)?[...e.children].flatMap(around):[e]
 export function mark(){
  const spots=new Map(pieces().map(e=>[e.dataset.glide,place(e)]).filter(([,r])=>visible(r)))
  seen=spots.size?{at:Date.now(),spots}:null
