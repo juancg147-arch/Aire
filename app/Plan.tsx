@@ -17,11 +17,11 @@ import {cleanNote,noteRoute,defaultNotes} from './notes.mjs'
 import {NoteEditor} from './NoteEditor'
 import {useState,useRef,useEffect} from 'react'
 import {groupPlan,sum,rows,total,ready,sortItems,resize,moveGroup,label,sectionName} from './blocks.mjs'
-import {MoreHorizontal,Undo2,GripVertical,Coffee,Plus,Copy,ChevronUp,ChevronDown,X,Check,SlidersHorizontal,Clock3,Layers,Music2,Pencil,CalendarDays,Trash2,Play,BookOpen} from 'lucide-react'
+import {MoreHorizontal,Undo2,GripVertical,Plus,Copy,ChevronUp,ChevronDown,X,Check,SlidersHorizontal,Clock3,Layers,Music2,Pencil,CalendarDays,Trash2,Play,BookOpen} from 'lucide-react'
 import {categories,catalog,item,teacher} from './model'
 import {RoutinePicker,SessionMark} from './RoutinePicker'
 import {TechIcon,TechRail} from './TechIcon'
-import {SessionScore} from './Trazo'
+import {Breath,SessionScore} from './Trazo'
 import {Title} from './Title'
 import {ContextBack} from './JourneyActions'
 import {alternatives,guideItem} from './Library'
@@ -75,7 +75,7 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
  {locked&&!routine&&<p>Conserva la identidad del ejercicio ya registrado. Para otra variante añade una fila.</p>}
  {!long(b)&&<label className="check"><input type="checkbox" checked={metric(b)} onChange={e=>{b.tempo=e.target.checked;if(!b.tempo)b.bpm='';refresh()}}/>Registrar tempo</label>}
  <label>Objetivo del ejercicio (opcional)<input maxLength={300} value={b.aim||''} placeholder="Ej.: mantener el sonido en el salto" onChange={e=>{if(e.target.value)b.aim=e.target.value;else delete b.aim;refresh()}}/></label>
- <div className="grid"><label>Prioridad<select value={priority(b)} onChange={e=>{b.priority=e.target.value;refresh()}}>{['Prioritario','Complementario','Mantenimiento'].map(v=><option key={v}>{v}</option>)}</select></label>
+ <div className="grid kind205"><label>Prioridad<select value={priority(b)} onChange={e=>{b.priority=e.target.value;refresh()}}>{['Prioritario','Complementario','Mantenimiento'].map(v=><option key={v}>{v}</option>)}</select></label>
  <label>Práctica<select disabled={locked} value={b.practice||''} onChange={e=>{setPractice(b,e.target.value);refresh()}}><option value="">Con instrumento</option>{Object.entries(practiceModes).map(([k,n])=><option key={k} value={k}>{n}</option>)}{b.practice&&!practiceModes[b.practice]&&<option value={b.practice}>Sin instrumento</option>}</select></label></div>
  {b.practice&&<p className="note">Se registra aparte: no cuenta como ejecución, ni en los minutos semanales de la técnica, ni para proponer más tempo.</p>}
  {long(b)&&<>
@@ -163,7 +163,7 @@ function Blocks({d,p,c,update,select,go,fields,choose,closed,active}){
  <button onClick={()=>append(template)}>Duplicar al final</button>
  <button disabled={!list.length} onClick={()=>{d.savedGroups.push(clone(template));update();alert('Plantilla de tanda guardada.')}}>Guardar plantilla</button>
  <button disabled={p.groups.length===1} onClick={()=>{if(!list.length||confirm('¿Eliminar la tanda y sus ejercicios?'))mutate(()=>{p.items=p.items.filter(b=>b.group!==g);p.items.forEach(b=>{if(b.group>g)b.group--});p.groups.splice(g,1)})}}>Eliminar</button></div></details></section>
- {!last&&<div className="intermission"><Coffee size={18}/>Descanso <button disabled={!a.pause} onClick={()=>mutate(()=>a.pause--)}>−</button><input aria-label={'Descanso tras tanda '+(g+1)} type="number" inputMode="numeric" min="0" max="240" value={a.pause||''} placeholder="0" onChange={e=>{let n=+e.target.value;if(Number.isInteger(n)&&n>=0&&n<=240)mutate(()=>a.pause=n)}}/>min<button disabled={a.pause===240} onClick={()=>mutate(()=>a.pause++)}>+</button></div>}</div>})}
+ {!last&&<div className="intermission"><Breath/>Descanso <button disabled={!a.pause} onClick={()=>mutate(()=>a.pause--)}>−</button><input aria-label={'Descanso tras tanda '+(g+1)} type="number" inputMode="numeric" min="0" max="240" value={a.pause||''} placeholder="0" onChange={e=>{let n=+e.target.value;if(Number.isInteger(n)&&n>=0&&n<=240)mutate(()=>a.pause=n)}}/>min<button disabled={a.pause===240} onClick={()=>mutate(()=>a.pause++)}>+</button></div>}</div>})}
  <button className="wide" onClick={()=>append({title:'',pause:5,items:[]})}><Plus size={16}/>Añadir tanda</button>
  <div className="plain202">{!!p.items.length&&<details><summary>Redistribuir en tandas</summary><p>Vuelve a repartir los ejercicios en orden. Se reemplazan los nombres de las tandas y se dividen los ejercicios que crucen una pausa. Puedes deshacerlo.</p><p className="note">Las pausas breves cuentan como estudio. Los descansos entre tandas van aparte.</p><div className="cta">{[{title:'25 + 5',pattern:[{work:25,pause:5}]},{title:'20 + 5',pattern:[{work:20,pause:5}]},{title:'Sin cortes',pattern:[{work,pause:0}]},...d.presets].map((v,i)=><button key={i} onClick={()=>mutate(()=>{delete p.groups;p.pattern=clone(v.pattern);groupPlan(p)})}>{v.title}</button>)}</div></details>}
  {!!d.savedGroups.length&&<details><summary>Mis plantillas de tanda</summary>{d.savedGroups.map((v,k)=><div className="row" key={k}><button onClick={()=>append(v)}>Añadir {v.title} · {sum(v.items)} min</button><button onClick={()=>{if(confirm('¿Borrar la plantilla?')){d.savedGroups.splice(k,1);update()}}}>Quitar</button></div>)}</details>}</div>

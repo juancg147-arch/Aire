@@ -2,12 +2,13 @@
 'use client'
 import {Sheet} from './Plan'
 import {entityRef} from './entities/codec.mjs'
+import {dayText} from './words.mjs'
 const labels={root:'Ajustes',session:'Sesión de estudio',plan:'Sesión planificada',occurrence:'Programación',day:'Etiqueta de día',activity:'Actividad',exercisePref:'Ficha de ejercicio',methodPref:'Ficha de método',custom:'Ejercicio propio',routine:'Rutina',group:'Tanda'}
 const labelFor=e=>labels[e.kind]||'Registro'
 function summary(row){
  if(!row)return 'No existe en esta versión'
  const p=row.payload
- return [p.title||p.name||p.label||p.id||'Registro',p.date,p.type,p.favorite===true?'Favorito':null,p.note||p.observations].filter(Boolean).join(' · ')
+ return [p.title||p.name||p.label||p.id||'Registro',p.date&&dayText(p.date),p.type,p.favorite===true?'Favorito':null,p.note||p.observations].filter(Boolean).join(' · ')
 }
 export function EntityConflictPanel({review,choices,choose,resolve,close,busy=false,error=''}){
  const allChosen=review.entries.every(e=>choices[entityRef(e.kind,e.key)])
@@ -25,7 +26,7 @@ export function EntityConflictPanel({review,choices,choose,resolve,close,busy=fa
    <details><summary>Comparar versiones completas</summary><small>Base original</small><pre className="pre">{JSON.stringify(e.before?.payload??null,null,2)}</pre><small>Este dispositivo</small><pre className="pre">{JSON.stringify(e.desired?.payload??null,null,2)}</pre><small>Cuenta</small><pre className="pre">{JSON.stringify(e.server?.payload??null,null,2)}</pre></details>
   </section>})}
   {error&&<p role="alert" className="hint">{error}</p>}
-  <button className="wide dark" disabled={busy||!allChosen} onClick={()=>resolve(choices)}>{selected?'Guardar selección como cambios pendientes':'Usar la cuenta y archivar mis cambios'}</button>
-  {!allChosen&&<button className="wide" disabled={busy} onClick={()=>resolve(Object.fromEntries(review.entries.map(e=>[entityRef(e.kind,e.key),'account'])))}>Usar toda la versión de la cuenta</button>}
+  <div className="foot202"><button className="wide dark" disabled={busy||!allChosen} onClick={()=>resolve(choices)}>{selected?'Guardar selección como cambios pendientes':'Usar la cuenta y archivar mis cambios'}</button>
+  {!allChosen&&<button className="wide flat" disabled={busy} onClick={()=>resolve(Object.fromEntries(review.entries.map(e=>[entityRef(e.kind,e.key),'account'])))}>Usar toda la versión de la cuenta</button>}</div>
  </Sheet>
 }

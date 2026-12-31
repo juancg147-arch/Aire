@@ -162,8 +162,8 @@ function ExerciseDetail({d,e,entries,commit,open,read,add,study,variant,history,
  <DemandEditor e={e} commit={commit}/>
  <ExerciseEditor key={e.id} {...{d,e,commit}}/>
  <FamilyComparison entries={entries} e={e} open={open}/>
- {!!children.length&&<details><summary>Mis variantes · {children.length}</summary>{children.map(x=><button className="wide" key={x.id} onClick={()=>open(x.id)}><Identity b={x.b}/></button>)}</details>}
- {!!relatedEntries(entries,e).length&&<details><summary>Otros ejercicios del método o variantes</summary><p className="sub">Relación de catálogo; no implica equivalencia de dificultad, carga ni una referencia musical verificada.</p>{relatedEntries(entries,e).map(x=><button className="wide" key={x.id} onClick={()=>open(x.id)}><Identity b={x.b}/></button>)}</details>}</div>
+ {!!children.length&&<details><summary>Mis variantes · {children.length}</summary>{children.map(x=><button className="libItemB5" key={x.id} onClick={()=>open(x.id)}><span><Identity b={x.b} within={e.b.method}/></span><ChevronRight size={17}/></button>)}</details>}
+ {!!relatedEntries(entries,e).length&&<details><summary>Otros ejercicios del método o variantes</summary><p className="sub">Relación de catálogo; no implica equivalencia de dificultad, carga ni una referencia musical verificada.</p>{relatedEntries(entries,e).map(x=><button className="libItemB5" key={x.id} onClick={()=>open(x.id)}><span><Identity b={x.b} within={e.b.method}/></span><ChevronRight size={17}/></button>)}</details>}</div>
  {parent&&<button className="wide flat" onClick={()=>open(parent.id)}>Ver ejercicio original vinculado</button>}
  {e.method!=='pr'&&<button className="wide flat" onClick={()=>read(e.method)}><BookOpen size={17}/> Ver método en Biblioteca</button>}
  <p className="sub">{origins[e.origin]} · {statusLabel[status]}</p>
@@ -222,7 +222,7 @@ export function Library({d,add,study,variant,create,state,setState,update,histor
  {v.returnTab!=null&&returnTo&&<button className="flat" onClick={()=>returnTo(v.returnTab)}>Volver a {v.returnTab===0?'Estudio':v.returnTab===1?'Planificación':v.returnTab===3?'Evolución':'Inicio'}</button>}
  {v.trail?.length>0&&!selected&&tab!==3&&<button className="flat" onClick={back}>Volver a {lastName}</button>}
  <div className="tabset libtabs">{['Métodos','Ejercicios'].map((m,i)=><button key={i} aria-pressed={tab===i} className={tab===i?'current':''} onClick={()=>{(setState||F)(prior=>({...prior,trail:[],tab:i,opened:'',inside:'',exercise:'',limit:24}))}}>{m}</button>)}</div>
- {tab===3?<><button className="wide flat" onClick={back}>Volver a Métodos</button><Manual read={read}/></>:<>
+ {tab===3?<><button className="flat back204" onClick={back}><ChevronLeft size={18}/>Volver a Métodos</button><Manual read={read}/></>:<>
  {!openMethod&&!alone&&<div className="libSearchB5"><Search size={19}/><input aria-label="Buscar en Biblioteca" type="search" value={search} placeholder="Método, autor, estudio, técnica…" onChange={e=>put({search:e.target.value,opened:'',exercise:'',limit:24,trail:[]})}/></div>}
  {tab!==0&&!alone&&<TechRail label="Categoría" names={categories} value={category} choose={c=>put({category:c,exercise:'',limit:24,trail:[]})}/>}
  {tab!==0&&!alone&&<div className="libLinks202"><span>{many(filtered.length,'ejercicio')}</span>{favorites}<button className="flat" onClick={()=>create()}><Plus size={18}/>Crear ejercicio</button></div>}
