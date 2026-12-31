@@ -199,6 +199,8 @@ Juan pide avanzar con el diseño y las funcionalidades acordadas tras revisar la
 
 ### Identidad visual
 
+El aspecto vigente está en el [apartado 11](#11-el-trazo-sistema-visual-de-la-v3-31122026-202).
+
 - Fondo marfil `#FAF9F5`, tinta `#142F2A`, verde de acción `#155D50`, portada `#0B3C35`, verde de Foco `#0B3831`. Latón `#F5C979` para la nota y el transporte sobre oscuro. Coral `#F48154` como acento gráfico, nunca como único indicador.
 - Títulos editoriales con serif de sistema de 24 a 36 px y texto funcional de 15 a 17 px, cifras tabulares en reloj, sin recursos de red. La maqueta emplea Fraunces y DM Sans. Evitar dependencias nuevas. Separación lateral de 18 a 24 px, áreas táctiles de 44 px cuando sea posible. Tamaño flexible con zoom y texto largo. Ningún texto esencial horneado en imágenes.
 - Inicio sitúa la sesión real tras la semana compacta, con portada ilustrada de trompeta y una acción principal en crema. La información tiene prioridad sobre el dibujo. Mantener el aviso de sincronización, recuperación de sesión y los estados sin plan e historial. Accesos a Estudio libre y Rutinas antes de informes y contenido secundario.
@@ -219,3 +221,46 @@ Juan pide avanzar con el diseño y las funcionalidades acordadas tras revisar la
 | D6 | Accesibilidad y recorrido integral | Reusar #27, #173 y #177, sin dar por probados dispositivos físicos. |
 
 La prueba privada de concepto usó datos inventados. Se revisaron las representaciones de 19 vistas y 51 comprobaciones de estado con DOM simulado. No son pruebas de la aplicación ni de Safari. No copiar los gráficos de demostración, el histórico ficticio ni los valores de ejemplo a la aplicación.
+
+## 11. El trazo: sistema visual de la V3 (31/12/2026, #202)
+
+Une las dos propuestas de aspecto de #202, la de Coordinación y la de «Diseño, estudio diario». Para el aspecto, sustituye al apartado 10 en tres puntos que Juan pidió cambiar al probar la demostración: la portada ya no lleva ilustración, Foco es claro y descansado para sesiones largas, y toda la aplicación usa una sola letra. El resto del apartado 10 sigue en vigor, y nada de esto cambia datos, reglas pedagógicas ni el sentido de los botones.
+
+### La idea
+
+**Cada ejercicio es un trazo.** La forma dice la técnica, el largo dice los minutos y una coma de respirar separa las tandas. El dibujo sale de la sesión real, nunca es relleno, y es el mismo en todas partes:
+
+| Dónde | Qué se ve |
+|---|---|
+| Portada de Inicio y Plan | La sesión por tocar, una línea por tanda. |
+| Estudio | La misma línea se entinta mientras se toca. El trazo del ejercicio en marcha se ve de cerca bajo el reloj. |
+| Diario y cierre | La sesión ya escrita. |
+| Métodos y Ejercicios | El trazo cerrado en anillo es el icono de la técnica, y un método se reconoce por los trazos que contiene. |
+
+**Un punto cobre dice «aquí estás».** Empieza siendo el disco de «Empezar ahora» y es el punto que recorre la línea y el reloj. Ese color no se usa para nada más.
+
+### Reglas
+
+1. **Un campo por pantalla.** Lo que toca ahora va sobre un campo de color: verde noche con crema y latón si está por tocar, salvia si está en marcha, elegido o hecho. Todo lo demás son filas abiertas con separadores finos.
+2. **Poco y grande.** Un título, una acción principal y el dato que hace falta para seguir. Lo que solo se consulta va plegado o en su sitio: cómo se estudia un método se explica en Métodos.
+3. **La tinta es para lo elegido y para la acción principal.** Verde para enlaces. Ningún estado depende solo del color.
+4. **Una letra y unas cifras.** Instrument Sans, incluida en la propia aplicación con su licencia (`app/fonts/OFL.txt`), y cifras estrechas para el reloj. Sin recursos de red.
+5. **Un título no parte palabras.** Los nombres con partes («Notas largas · 3 notas») se cortan entre partes, y el titular de la portada ajusta su tamaño a la palabra más larga.
+6. **Las vistas de una pantalla son palabras** con una raya corta en la que se lee. El selector de carril queda para cambiar cómo se ve lo mismo (Semana o Mes; Guiado, Lista o Foco).
+7. **Lo que sigue siendo lo mismo se mueve; no desaparece y vuelve a aparecer.** Entre Inicio, Estudio y Foco viajan el campo, los trazos, el punto y el reloj. Con «reducir movimiento» todo cambia sin animación.
+8. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
+
+### Colores
+
+| Uso | Valor |
+|---|---|
+| Papel · tinta · texto secundario | `#FAF9F5` · `#10312A` · `#4A645B` |
+| Portada por tocar · crema · latón | `#0D3931` · `#F6F1E2` · `#F0CF8B` |
+| Campo en marcha · salvia · línea | `#C9DCCF` · `#DFEAE2` · `#DFE6DF` |
+| Foco en marcha · Foco en descanso | `#B7CDBF` · `#D6E4DA` |
+| Aquí estás | `#E2683F` |
+| Enlaces | `#155D50` |
+
+### Dónde está
+
+`app/trazo.mjs` calcula los trazos y `app/Trazo.tsx` los pinta. `app/TechIcon.tsx` da los iconos y el carril de técnicas, `app/Title.tsx` corta y ajusta los nombres, y `app/Paso.tsx` con `app/glide.mjs` mueven las piezas entre pantallas. Los colores y medidas están al principio de los bloques V3 de `app/globals.css`. Una pantalla nueva usa estas piezas antes que otras.

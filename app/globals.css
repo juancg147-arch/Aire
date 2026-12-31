@@ -1190,7 +1190,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .off746{letter-spacing:0;font-weight:600}
 
 /* Campo: la superficie de lo que toca ahora. Va en un elemento propio para poder deslizarse entre pantallas. */
-.field{position:relative;isolation:isolate;border:0;color:var(--ink);background:none}
+.field{position:relative;isolation:isolate;border:0;color:var(--ink);background:none}.field,.cyclelist button.chosen{--muted:var(--field-text)}
 .fieldBg{position:absolute;inset:0;z-index:-1;border-radius:32px;background:var(--field);transition:background-color 1s ease}
 .cover{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,5.5vw,36px)}
 .cover{--col:calc(100cqi - 2*clamp(20px,5.5vw,36px))}
