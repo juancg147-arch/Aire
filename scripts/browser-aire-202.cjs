@@ -6,7 +6,7 @@ async function journey(browser,name){
  const {defaultBrowserType,...options}=devices[name],context=await browser.newContext({...options,deviceScaleFactor:1,locale:'es-ES'}),p=await context.newPage(),errors=[]
  p.setDefaultTimeout(8000);p.on('pageerror',e=>errors.push(e.message))
  const nav=x=>p.locator('nav').getByRole('button',{name:x}).first().click(),button=x=>p.getByRole('button',{name:x,exact:true}).first()
- const look=async x=>{assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),x+' desborda');if(shots)await p.screenshot({path:path.join(shots,'claridad-'+name.replace(/\W+/g,'-')+'-'+x+'.png')})}
+ const look=async x=>{const off=await p.evaluate(()=>[...document.querySelectorAll('.tech203')].filter(e=>e.checkVisibility()&&e.offsetWidth).filter(e=>{const a=e.getBoundingClientRect(),s=e.querySelector('svg').getBoundingClientRect();return Math.abs(a.left+a.width/2-s.left-s.width/2)>1||Math.abs(a.top+a.height/2-s.top-s.height/2)>1}).length);assert.equal(off,0,x+' tiene iconos descentrados');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),x+' desborda');if(shots)await p.screenshot({path:path.join(shots,'claridad-'+name.replace(/\W+/g,'-')+'-'+x+'.png')})}
  // Entero dentro de la pantalla, sin desplazarse y sin nada encima.
  const settle=()=>p.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))).then(()=>{}))
  const seen=async(l,x)=>{await settle();assert(await l.evaluate(e=>{const r=e.getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.top>=0&&r.bottom<=innerHeight+1&&r.height>=43.5&&(e===top||e.contains(top))}),x+' no se ve entero')}

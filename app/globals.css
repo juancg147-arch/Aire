@@ -1269,7 +1269,7 @@ main.shell81 h1{font-size:clamp(2rem,5vw,2.5rem)}
 .srOnly203{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Una técnica, un icono. */
-.tech203{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#dcebe0;color:#155d50}
+.tech203{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#dcebe0;color:#155d50}.tech203.tech203>svg{margin:0}
 .tone203-1{background:#e0ebee;color:#28626d}.tone203-2{background:#f3e8d6;color:#7a4e14}.tone203-3{background:#e9e6f0;color:#574a7d}
 .done203.done203{background:var(--green);color:white}
 .today202 li{min-height:62px}.today202 li .identity82>b,.open202 .identity82>b{font-size:1.02rem;letter-spacing:-.01em}
@@ -1445,5 +1445,5 @@ input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding
 .records203>details>summary.summary203,.diary202 .records203>details>summary{display:flex;align-items:center;gap:12px;min-height:62px;padding-block:9px}
 .records203>details>summary .identity82{flex:1;min-width:0}.records203>details>summary .identity82 .method82{margin:0;font-size:.8rem}
 .records203>details>summary>small{color:var(--muted);font-weight:400;font-size:.84rem}.records203>details>summary::before{order:9;margin:0;float:none}
-.records203>details>summary>.tech203 svg{margin:0}
+
 @media(max-width:600px){.more203 .playerMore{grid-template-columns:1fr 1fr}.more203 .playerMore .wide{font-size:.86rem;padding:8px;text-wrap:balance}.more203 .playerMore .check{grid-column:1/-1}}
