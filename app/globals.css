@@ -1241,6 +1241,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
  :is([aria-pressed=true],[aria-current]:not([aria-current=false]),.chosen,input:checked+span){outline:2px solid Highlight;outline-offset:1px}
  .shell81 nav button{outline-offset:-2px!important}
  .field,.cover,.primary,.go,.play205,.studyDock81 button{border:1px solid CanvasText!important}
+ .go,.sessionCover .go{padding-right:18px}.run206 b{forced-color-adjust:none}
 }
 
 /* Un dibujo por técnica: basta por sí solo, sin recuadros de colores. */
