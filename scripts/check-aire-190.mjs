@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict'
 import {fixture} from './b4-fixture.mjs'
 import {addPlan,startInfo} from '../app/agenda.mjs'
-import {begin} from '../app/engine.mjs'
-import {total,ready} from '../app/blocks.mjs'
+import {begin,key} from '../app/engine.mjs'
+import {total,ready,groupPlan} from '../app/blocks.mjs'
 import {exKey} from '../app/practice.mjs'
 import {currentDiary} from '../app/persistence.mjs'
 import {exerciseId} from '../app/identity.mjs'
@@ -17,7 +17,7 @@ const keys=[cat.all[9].key,cat.all[2].key,cat.all[5].key],items=pickedExercises(
 assert.deepEqual(items.map(exerciseId),[9,2,5].map(i=>cat.all[i].id))
 for(const e of [...cat.all,...cat.recent]){
  const [b]=pickedExercises(cat,[e.key]);assert(Number.isInteger(b.min)&&b.min>=1&&b.min<=120)
- for(const k of ['slotId','group','fragment','planIndex','revision'])assert(!(k in b),k)
+ for(const k of ['slotId','group','planIndex','revision'])assert(!(k in b),k)
  assert.equal(exerciseId(b),e.id,'conserva la identidad')
 }
 assert.equal(new Set([...cat.all,...cat.recent].map(e=>e.key)).size,cat.all.length+cat.recent.length)
@@ -29,6 +29,14 @@ assert(cat.recent.length>0&&cat.recent.length<=20);const last=d.sessions.at(-1).
 assert(freeResults(cat,{source:'recent'}).some(e=>exKey(e.b)===exKey(last)&&e.b.bpm===last.bpm))
 assert(freeResults(cat,{source:'favorite'}).every(e=>e.pref.favorite))
 const sung=structuredClone(d);sung.sessions.at(-1).items[0].practice='silent';const sc=freeCatalogue(sung),se=sc.recent.find(e=>e.b.practice==='silent');assert.equal(pickedExercises(sc,[se.key])[0].practice,'silent','lo elegido es lo que se mostraba')
+// Un ejercicio partido entre tandas entra como la parte mostrada, y sigue siéndolo en la sesión preparada.
+const split=structuredClone(d),halves=addPlan(split,groupPlan({title:'Partida',items:[{...ex('Largo ficticio',38),bpm:'80'}],pattern:[{work:25,pause:5}]}),null).p
+assert.deepEqual(halves.items.map(b=>[b.fragment,b.min]),[[1,25],[2,13]]);split.sessions.push({...begin(null,halves),done:true})
+const hc=freeCatalogue(split);for(const half of halves.items){
+ const e=hc.recent.find(e=>e.b.name==='Largo ficticio'&&e.b.fragment===half.fragment),[b]=pickedExercises(hc,[e.key]),{p}=addPlan(split,freePlan(addExercises(emptyQueue(),[b])),null),row=begin(null,p).items[0]
+ assert.equal(row.fragment,half.fragment);assert.equal(key(row),key(half),'misma condición de comparación');assert.notEqual(row.slotId,half.slotId);assert.equal(row.group,0)
+}
+for(const e of hc.recent)assert.equal(key(pickedExercises(hc,[e.key])[0]),key(e.b),'lo elegido es lo que se mostraba')
 // Ordenar no mueve los descansos; fuera de rango no hace nada.
 const q=make([null,5,null],'A','B','C','D'),up=moveExercise(q,2,1)
 assert.equal(names(up),'ACBD');assert.deepEqual(up.rests,[null,5,null]);assert.equal(moveExercise(q,0,-1),q);assert.equal(moveExercise(q,3,4),q)

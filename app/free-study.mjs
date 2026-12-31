@@ -7,9 +7,10 @@ import {freshId} from './notes.mjs'
 
 export const emptyQueue=()=>({rows:[],rests:[]})
 const RECENT=20
-// Lo que se añade es una copia limpia: ni fila, ni tanda, ni «parte 2» de la sesión de la que viene.
+// Lo que se añade es lo que mostraba la lista, sin la fila ni la tanda de la sesión de la que viene.
+// «Parte 1» se conserva: distingue la condición con la que se compara el resultado.
 function fresh(b){
- const {fragment,...x}=cleanCatalogueExercise(b)
+ const x=cleanCatalogueExercise(b)
  // Un reciente cantado o sin instrumento se ofrece así en la lista, y así se añade.
  if(b.practice)x.practice=b.practice
  if(!Number.isInteger(+x.min)||+x.min<1||+x.min>120)x.min=5
@@ -18,7 +19,8 @@ function fresh(b){
 export function freeCatalogue(d){
  const entries=catalogueEntries(d),byId=new Map(entries.map(e=>[e.id,e])),recent=new Map()
  for(let i=d.sessions.length-1;i>=0&&recent.size<RECENT;i--)for(const b of d.sessions[i].items){
-  const key='reciente:'+exKey(b),e=byId.get(exerciseId(b))
+  const key='reciente:'+JSON.stringify([exKey(b),b.fragment||'',b.practice||'']),e=byId.get(exerciseId(b))
+  // Cada parte, y la práctica sin instrumento, son opciones distintas.
   // Conserva los parámetros con los que se estudió, no los de la ficha.
   if(e&&!recent.has(key)&&recent.size<RECENT)recent.set(key,{...e,b,key})
  }
