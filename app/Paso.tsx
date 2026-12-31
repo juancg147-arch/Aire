@@ -22,14 +22,14 @@ export function useJourney(key:string){
    const unit=svg.viewBox.baseVal.width/svg.getBoundingClientRect().width
    for(const el of marks()){
     const i=Number(el.dataset.i),a=from.marks[i],b=boxOf(el)
-    if(!a||!b.width||!b.height)continue
+    if(!a?.width||!b.width||!b.height)continue
     el.animate([{transform:`translate(${(a.x-b.x)*unit}px,${(a.y-b.y)*unit}px) scale(${a.width/b.width},${a.height/b.height})`,fill:a.fill},{transform:'none',fill:getComputedStyle(el).fill}],{duration:620,easing:ease,delay:16*i,fill:'backwards'})
    }
   }
   return ()=>{
    const seen:Mark[]=[]
    for(const el of marks())seen[Number(el.dataset.i)]={...boxOf(el),fill:getComputedStyle(el).fill}
-   last={key,at:performance.now(),marks:seen}
+   if(seen.some(x=>x?.width))last={key,at:performance.now(),marks:seen}
   }
  },[key])
  return ref
