@@ -248,7 +248,9 @@ Une las dos propuestas de aspecto de #202, la de Coordinación y la de «Diseño
 5. **Un título no parte palabras.** Los nombres con partes («Notas largas · 3 notas») se cortan entre partes, y el titular de la portada ajusta su tamaño a la palabra más larga.
 6. **Las vistas de una pantalla son palabras** con una raya corta en la que se lee. El selector de carril queda para cambiar cómo se ve lo mismo (Semana o Mes; Guiado, Lista o Foco).
 7. **Lo que sigue siendo lo mismo se mueve; no desaparece y vuelve a aparecer.** Entre Inicio, Estudio y Foco viajan el campo, los trazos, el punto y el reloj. Con «reducir movimiento» todo cambia sin animación.
-8. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
+8. **Una hoja es papel pautado.** La etiqueta va encima, el valor en grande sobre una raya, lo que se consulta en filas plegadas y una sola acción principal al pie, siempre a la vista. En el teléfono sube desde abajo; en iPad y ordenador se abre en el centro.
+9. **Lo que está vacío lleva la coma de respirar**, una frase corta y, si hay algo que hacer, el mismo disco de la portada.
+10. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
 
 ### Colores
 

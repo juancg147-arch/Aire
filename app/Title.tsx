@@ -3,8 +3,8 @@ import {Fragment} from 'react'
 export function Title({text}:{text?:string}){
  const parts=String(text||'').split(' · ')
  return <>{parts.map((x,i)=>{
-  const cut=x.lastIndexOf(' ')+1,body=i<parts.length-1?<>{x.slice(0,cut)}<span className="glue">{x.slice(cut)}<i> ·</i></span>{' '}</>:x
-  return i?<span className="rest" key={i}>{body}</span>:<Fragment key={i}>{body}</Fragment>
+  const cut=x.lastIndexOf(' ')+1,body=i<parts.length-1?<>{x.slice(0,cut)}<span className="glue">{x.slice(cut)}<i> ·</i></span></>:x
+  return i?<Fragment key={i}>{' '}<span className="rest">{body}</span></Fragment>:<Fragment key={i}>{body}</Fragment>
  })}</>
 }
 // Lo que ocupa, en emes, la palabra más larga: con eso el titular elige un cuerpo en el que cabe sin partirla.

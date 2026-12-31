@@ -176,6 +176,8 @@ export function WeekPlan({d,day,setDay,agenda,children=null}){
  <span className="weekBody192">{x.rows.map(r=><span key={r.key}><b>{r.title}</b><small>{sessionText(r)}</small></span>)}{!x.rows.length&&!notes&&<small>Sin sesiones</small>}{notes&&<small>{notes}</small>}</span></button>,x.date===day&&children]})}
  </section>
 }
+// Lo que queda por tocar lleva la funda oscura de la portada; lo ya tocado, papel.
+export const toPlay=['scheduled','overdue','active']
 // Semana al abrir Aire. Si se elige Mes, se conserva al ir a una sesión y volver; no se guarda en el diario.
 let calendarView=0
 export function PlanningCalendar({d,startNow,resumeNow,day,setDay,openPlan,start,history,update,create,manage,syncMarks=null}){
@@ -184,7 +186,7 @@ export function PlanningCalendar({d,startNow,resumeNow,day,setDay,openPlan,start
  const agenda=createAgendaProjection(d),entries=agenda.entries(day),unassigned=agenda.unassigned()
  const pending=agenda.pending()
  // Con una sola sesión, en el iPhone su título ya está en la fila del día.
- const pane=<div key="day" className={'dayPaneB2'+(entries.length===1?' one205':'')}><div className="row dayTitleB2"><div><h2>{day===today()?'Hoy':dateText(day)}</h2><DayTag d={d} day={day} agenda={agenda} syncMarks={syncMarks}/></div></div>
+ const pane=<div key="day" className={'dayPaneB2'+(entries.length===1?' one205':'')+(entries.some(e=>toPlay.includes(e.state))?' sleeve205':'')}><div className="row dayTitleB2"><div><h2>{day===today()?'Hoy':dateText(day)}</h2><DayTag d={d} day={day} agenda={agenda} syncMarks={syncMarks}/></div></div>
  {!entries.length&&<section className="emptyDayB2"><h3>Sin sesiones planificadas</h3>{day>=today()&&<button className="dark" onClick={()=>create(day,null)}><Plus size={18}/>Planificar sesión</button>}</section>}
  {entries.map(e=>{const body=e.session||e.p;return <div key={e.key} className="daySession205">{!!body.items.length&&<SessionLine body={body} at={e.state==='active'?body.focus||0:-1}/>}<Appointment d={d} entry={e} startNow={direct} resumeNow={resumeNow} syncMarks={syncMarks} {...{openPlan,start,history,scheduleEdit:S}} compact/></div>})}
  <ActivityList d={d} day={day} manage={manage} agenda={agenda} syncMarks={syncMarks}/>

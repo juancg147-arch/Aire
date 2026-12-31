@@ -1,8 +1,10 @@
 // @ts-nocheck
 'use client'
 import {useState,useRef} from 'react'
-import {ChevronLeft,ChevronUp,ChevronDown,Copy,SlidersHorizontal,Undo2,X} from 'lucide-react'
+import {ChevronLeft,ChevronUp,ChevronDown,Copy,SlidersHorizontal,Trash2,Undo2} from 'lucide-react'
 import {ExerciseEdit} from './Plan'
+import {TechIcon} from './TechIcon'
+import {Breath,SessionLine} from './Trazo'
 import {AddRoutineExercise} from './RoutineDraft'
 import {routineEdit} from './routine-draft.mjs'
 import {reviewSaved,saveManagedRoutine} from './saved-routines.mjs'
@@ -53,11 +55,16 @@ export function SavedRoutineEditor({d,fields,model,rows,back,finish}){
    finish(plan)
   }catch(e){lock.current=false;fail(e.message)}
  }
- return <div className="draft731 saved733" ref={top}>
- <button className="flat" onClick={()=>review?step(false):back()}><ChevronLeft size={17}/>{review?'Seguir editando':'Volver a rutinas'}</button>
- <h3>{review?'Revisar cambios':duplicate?'Duplicar rutina':'Editar rutina'}</h3>
- {review?<><b>{draft.title}</b>
- {info&&<p>{duplicate?'Duración de la copia':info.previous+' min antes'} · <strong>{info.minutes} min{!duplicate?' ahora':''}</strong></p>}
+ return <div className="draft731 saved733 form205" ref={top}>
+ <div className="lead205">
+ <button className="flat back205" onClick={()=>review?step(false):back()}><ChevronLeft size={19}/>{review?'Seguir editando':'Volver a rutinas'}</button>
+ <div className="field routine205"><i className="fieldBg"/>
+ {review?<><small>Revisar cambios</small><h3>{draft.title}</h3></>:<><small>{duplicate?'Duplicar rutina':'Editar rutina'}</small><label className="title205">Nombre de la rutina<input type="text" maxLength={100} value={draft.title} onChange={e=>change({...draft,title:e.target.value})}/></label></>}
+ <SessionLine body={{items:items.map(b=>({...b,min:Number(b.min)||1})),groups}} high={34}/>
+ {info&&<div className="budget731">{review&&!duplicate&&<p><span>Antes</span><b>{info.previous}<small> min</small></b></p>}<p><span>{review?duplicate?'Duración de la copia':'Ahora':'En total'}</span><b>{info.minutes}<small> min</small></b></p></div>}
+ </div></div>
+ <div className="rows205">
+ {review?<>
  <details><summary>Ver ejercicios y parámetros</summary>
  {!duplicate&&<><h4>Antes · {source.title}</h4><Contents plan={model.initial}/><h4>Ahora</h4></>}
  <Contents plan={draft}/></details>
@@ -72,27 +79,26 @@ export function SavedRoutineEditor({d,fields,model,rows,back,finish}){
  {protectedPlans.map(({p,o})=><p key={p.id}>{date(o)} · {p.title}</p>)}</details>}
  <small>Solo se incluyen sesiones desde mañana. Se conservan las fechas, las horas y el historial.</small></>}
  </>:<>
- <label>Nombre de la rutina<input type="text" maxLength={100} value={draft.title} onChange={e=>change({...draft,title:e.target.value})}/></label>
  {groups.map((g,k)=>{
   const indices=items.map((b,i)=>b.group===k?i:-1).filter(i=>i>=0)
   const last=indices.at(-1)??items.filter(b=>b.group<k).length-1
   return <section key={k}>
-   <details><summary>Tanda {k+1}{g.title?' · '+g.title:''}{k<groups.length-1?' · Pausa '+g.pause+' min':''}</summary>
+   {k>0&&+groups[k-1].pause>0&&<div className="trackHead"><span><Breath/>Descanso · {groups[k-1].pause} min</span></div>}
+   <details className="group205"><summary>{g.title||'Tanda '+(k+1)}{k<groups.length-1&&<small>Pausa · {g.pause} min</small>}</summary>
    <label>Nombre de la tanda<input type="text" maxLength={100} value={g.title} onChange={e=>group(k,{title:e.target.value})}/></label>
    {k<groups.length-1&&<label>Pausa posterior en minutos<input type="number" inputMode="numeric" min="0" max="240" value={g.pause} onChange={e=>group(k,{pause:number(e.target.value)})}/></label>}</details>
    {indices.map(i=>{
     const b=items[i],label=b.name+' '+(i+1)
-    return <div className="row731" key={b.slotId}>
-     <div className="head731"><strong>{i+1}. {names[b.c]}</strong>
-     <label><input aria-label={'Minutos de '+label} type="number" inputMode="numeric" value={b.min} min="1" max="120" onChange={e=>patch(i,{min:number(e.target.value)})}/> min</label>
-     <button className="flat" aria-label={'Quitar '+label} disabled={indices.length===1} onClick={()=>splice(i,1)}><X size={17}/></button></div>
-     <b>{b.name}</b><small>{[b.method,exerciseParameters(b).compact].filter(Boolean).join(' · ')}</small>
+    return <div className="row731" key={b.slotId}><div className="entry205"><TechIcon c={b.c}/>
+     <label className="min205"><input aria-label={'Minutos de '+label} type="number" inputMode="numeric" value={b.min} min="1" max="120" onChange={e=>patch(i,{min:number(e.target.value)})}/> min</label>
+     <details><summary><span className="identity82"><small className="method82">{names[b.c]}</small><b>{b.name}</b><span className="sub">{[b.method,exerciseParameters(b).compact].filter(Boolean).join(' · ')}</span></span></summary>
      <div className="order732">
-      <button className="flat" aria-label={'Subir '+label} disabled={i===indices[0]} onClick={()=>move(i,i-1)}><ChevronUp size={19}/></button>
-      <button className="flat" aria-label={'Bajar '+label} disabled={i===last} onClick={()=>move(i,i+1)}><ChevronDown size={19}/></button>
-      <button className="flat" aria-label={'Duplicar '+label} onClick={()=>splice(i+1,0,{...structuredClone(b),slotId:freshId(),revision:1})}><Copy size={17}/></button>
-      <button className="soft" aria-label={'Ajustar '+label} onClick={()=>edit(b.slotId)}><SlidersHorizontal size={16}/>Ajustar</button>
-     </div>
+      <button aria-label={'Subir '+label} disabled={i===indices[0]} onClick={()=>move(i,i-1)}><ChevronUp size={20}/></button>
+      <button aria-label={'Bajar '+label} disabled={i===last} onClick={()=>move(i,i+1)}><ChevronDown size={20}/></button>
+      <button aria-label={'Duplicar '+label} onClick={()=>splice(i+1,0,{...structuredClone(b),slotId:freshId(),revision:1})}><Copy size={18}/></button>
+      <button aria-label={'Ajustar '+label} onClick={()=>edit(b.slotId)}><SlidersHorizontal size={17}/>Ajustar</button>
+      <button className="remove205" aria-label={'Quitar '+label} disabled={indices.length===1} onClick={()=>splice(i,1)}><Trash2 size={18}/></button>
+     </div></details></div>
     </div>
    })}
    <AddRoutineExercise rows={rows} empty={!indices.length} add={(_,o)=>splice(last+1,0,{...structuredClone(o.b),group:k,min:Math.max(o.minimum,5),slotId:freshId(),revision:1})}/>
@@ -103,9 +109,8 @@ export function SavedRoutineEditor({d,fields,model,rows,back,finish}){
  {undo&&<div className="undo732"><span>Último cambio</span><button className="flat" onClick={()=>change(undo)}><Undo2 size={16}/>Deshacer</button></div>}
  </>}
  <div className="bottom731">
- {!review&&info&&<b>{info.minutes} min en total</b>}
  {problem&&!error&&problem.startsWith('Modifica ')?<small>{problem}</small>:(problem||error)&&<p role="alert">{error||problem}</p>}
  <button className="wide dark" disabled={!info} onClick={()=>review?save():step(true)}>{!review?'Revisar cambios':duplicate?'Guardar copia':!selected.length?'Guardar solo la rutina':'Guardar y actualizar '+selected.length+(selected.length===1?' sesión':' sesiones')}</button>
  <button className="wide flat" onClick={back}>Cancelar</button></div>
- </div>
+ </div></div>
 }

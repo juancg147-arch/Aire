@@ -19,12 +19,14 @@ function Head({x,y,beats=1}){
  const stem=beats<4,filled=beats<2,base=[3,1.5,.75].includes(beats)?beats/1.5:beats,dotted=base!==beats,up=y>=54,side=up?x+7:x-7,top=y+(up?-30:30)
  return <g><ellipse cx={x} cy={y} rx={beats===4?9:7} ry={5} fill={filled?'currentColor':'white'} stroke="currentColor" strokeWidth={1.8} transform={'rotate(-15 '+x+' '+y+')'}/>{stem&&<path d={'M '+side+' '+y+' V '+top} stroke="currentColor" strokeWidth="1.7" fill="none"/>}{base<1&&<path d={'M '+side+' '+top+' q '+(up?15:-15)+' '+(up?9:-9)+' '+(up?9:-9)+' '+(up?20:-20)} fill="none" stroke="currentColor" strokeWidth="2"/>}{base===.25&&<path d={'M '+side+' '+(top+(up?6:-6))+' q '+(up?15:-15)+' '+(up?9:-9)+' '+(up?9:-9)+' '+(up?20:-20)} fill="none" stroke="currentColor" strokeWidth="2"/>}{dotted&&<circle cx={x+13} cy={y} r={2.2} fill="currentColor"/>}</g>
 }
-export const MiniStaff=memo(function MiniStaff({note}){
- const y=84-degree(note)*5,top=Math.min(14,y-12),bottom=Math.max(100,y+12)
- return <svg className="miniStaff" viewBox={'0 '+top+' 104 '+(bottom-top)} aria-hidden="true">
- {[34,44,54,64,74].map(v=><path key={v} stroke="currentColor" opacity=".55" d={'M3 '+v+'H101'}/>)}
+// `joined` son todas las notas del recorrido: comparten altura, y las líneas pasan de una a otra sin cortarse.
+export const MiniStaff=memo(function MiniStaff({note,joined='',first=true,last=false}){
+ const y=84-degree(note)*5,all=(joined||note).split(' ').map(n=>84-degree(n)*5),top=Math.min(14,...all.map(v=>v-12)),bottom=Math.max(joined?90:100,...all.map(v=>v+12)),left=first?0:28,right=joined?100:104
+ return <svg className="miniStaff" viewBox={left+' '+top+' '+(right-left)+' '+(bottom-top)} aria-hidden="true">
+ {[34,44,54,64,74].map(v=><path key={v} stroke="currentColor" opacity=".55" d={joined?'M'+left+' '+v+'H100':'M3 '+v+'H101'}/>)}
+ {last&&<path d="M94 34v40M98.5 32.5v43" stroke="currentColor" strokeWidth="1.4"/>}
  {Array.from({length:40},(_,i)=>-116+i*10).filter(v=>v<34?y<=v:v>74&&y>=v).map(v=><path key={v} stroke="currentColor" d={'M51 '+v+'h26'}/>)}
- <text x="5" y="71" fontSize="40" fill="currentColor" fontFamily="serif">𝄞</text>
+ {first&&<text x="5" y="71" fontSize="40" fill="currentColor" fontFamily="serif">𝄞</text>}
  <text x="36" y={y+5} fontSize={20} fill="currentColor">{note.match(/[♭♯]/)?.[0]}</text><Head x={64} y={y} beats={4}/></svg>
 })
 export const Score=memo(function Score({entry,bpm=60}){

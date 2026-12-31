@@ -20,7 +20,7 @@ import {groupPlan,sum,rows,total,ready,sortItems,resize,moveGroup,label,sectionN
 import {MoreHorizontal,Undo2,GripVertical,Coffee,Plus,Copy,ChevronUp,ChevronDown,X,Check,SlidersHorizontal,Clock3,Layers,Music2,Pencil,CalendarDays,Trash2,Play,BookOpen} from 'lucide-react'
 import {categories,catalog,item,teacher} from './model'
 import {RoutinePicker,SessionMark} from './RoutinePicker'
-import {TechIcon} from './TechIcon'
+import {TechIcon,TechRail} from './TechIcon'
 import {SessionScore} from './Trazo'
 import {Title} from './Title'
 import {ContextBack} from './JourneyActions'
@@ -42,12 +42,15 @@ export function Tabs({values,index,set}){
  return <div className="tabset slide203" style={{'--n':values.length,'--i':index}}>{values.map((v,i)=><button key={i} aria-pressed={i===index} className={index===i?'current':''} onClick={()=>set(i)}>{v}</button>)}</div>
 }
 export const choices=catalogChoices
+// Al abrir el catálogo, la técnica elegida queda a la vista aunque la tira sea más ancha que la pantalla.
+const showChosen=e=>{const rail=e.currentTarget.querySelector('.rail205'),on=rail?.querySelector('[aria-pressed=true]');if(on)rail.scrollTo({left:on.offsetLeft-rail.offsetLeft-(rail.clientWidth-on.offsetWidth)/2,behavior:'instant'})}
 export function Category({c,set}){
  return <select aria-label="Técnica" value={c} onChange={e=>set(+e.target.value)}>{categories.map((x,i)=><option key={i} value={i}>{x}</option>)}</select>
 }
 export function ExerciseEdit({original,d,fields,save,close,session=false,locked=false,future=[],addingTo=null,permanent=true,actionLabel=null,allowReplace=true,headerContent=null,sessionResult=null,routine=false}){
  const [b,B]=useState(()=>identify(clone(original||item(4,9)))),[routeEdit,RE]=useState(false),[search,Q]=useState('')
  const previousName=b.name,previousRoute=b.route
+ // La técnica elegida, siempre a la vista en su fila de trazos.
  const refresh=()=>{if(long(b)&&!b.noteRoute&&b.route===previousRoute&&JSON.stringify(defaultNotes({...b,name:previousName}))!==JSON.stringify(defaultNotes(b)))b.noteRoute=noteRoute({...b,name:previousName}).map(cleanNote);B({...b})}
  const entries=allowReplace?catalogueEntries(d):[],opts=entries.filter(x=>x.b.c===b.c).map(x=>x.b)
  const filtered=search.trim()?findExercises(entries,{query:search}).map(x=>x.b):opts
@@ -57,21 +60,25 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
  const timingValid=(long(b)?(b.noteRoute||currentLong?[]:['play','rest']):['play','rest','attempt']).every(k=>{if(k==='attempt'&&!long(b)&&!+b.play)return true;const v=b[k];return v==null||v===''||Number.isInteger(+v)&&+v>=(long(b)&&k==='play'?1:0)&&+v<=999})
  const valid=b.name.trim()&&b.method.trim()&&+b.min>0&&+b.min<=120&&Number.isInteger(+b.min)&&(!(metric(b)||long(b))||b.bpm===''||b.bpm==null||+b.bpm>0)&&timingValid
  function replace(x){const clean=cleanCatalogueExercise(displayExercise(d,x));B(identify({...clean,min:b.min,priority:priority(b)}))}
+ const pick=(e,x)=>{replace(x);Q('');const box=e.currentTarget.closest('.finder205');if(box)box.open=false;e.currentTarget.closest('dialog')?.scrollTo({top:0})}
+ const byHand=e=>{const sheet=e.currentTarget.closest('dialog'),own=sheet?.querySelector('.own205');e.currentTarget.closest('.finder205').open=false;if(own)own.open=true;own?.querySelector('input')?.focus();own?.scrollIntoView({block:'start'})}
+ const finder=!locked&&allowReplace&&<details className="finder205" onToggle={showChosen} open={!original&&!actionLabel}><summary>{original?'Sustituir ejercicio':'Buscar en el catálogo'}</summary><input type="search" aria-label="Buscar ejercicio" placeholder="Método, estudio, página…" value={search} onChange={e=>Q(e.target.value)}/>
+ {!search&&<TechRail label="Técnica" names={categories} value={b.c} choose={c=>{if(c!=='')replace(item(+c))}}/>}
+ {!search&&!!recent.length&&<details><summary>Recientes</summary><div className="pickList81">{recent.map(x=><button key={exKey(x)} onClick={e=>pick(e,x)}><TechIcon c={x.c}/><Identity b={x}/><Plus size={18}/></button>)}</div></details>}
+ <div className="pickList81">{filtered.map((x,i)=><button key={i} className={exKey(x)===exKey(b)?'chosen':''} onClick={e=>pick(e,x)}>{!!search.trim()&&<TechIcon c={x.c}/>}<Identity b={x}/><Plus size={18}/></button>)}</div>{!filtered.length&&<p>Sin coincidencias.</p>}{original&&<p className="note">Una equivalencia conserva la finalidad, no necesariamente el tempo o la dificultad.</p>}{!original&&<button className="wide flat" onClick={byHand}>Escribirlo a mano</button>}</details>
  return <Sheet title={actionLabel|| (addingTo?'Añadir a '+addingTo:original?'Editar ejercicio':'Añadir ejercicio')} close={close} page>
- {headerContent}{!locked&&allowReplace&&<details open={!original}><summary>{original?'Sustituir ejercicio':'Buscar en el catálogo'}</summary><input type="search" aria-label="Buscar ejercicio" placeholder="Método, estudio, página…" value={search} onChange={e=>Q(e.target.value)}/><Category c={b.c} set={c=>{replace(item(c));Q('')}}/>
- {!search&&!!recent.length&&<details><summary>Recientes</summary>{recent.map(x=><button className="wide" key={exKey(x)} onClick={()=>replace(x)}><Identity b={x}/></button>)}</details>}
- <div className="pickList81">{filtered.map((x,i)=><button key={i} className={exKey(x)===exKey(b)?'chosen':''} onClick={()=>{replace(x);Q('')}}><Identity b={x}/><Plus size={18}/></button>)}</div>{!filtered.length&&<p>Sin coincidencias.</p>}{original&&<p className="note">Una equivalencia conserva la finalidad, no necesariamente el tempo o la dificultad.</p>}</details>}
+ {headerContent}{!original&&finder}
+ <div className="field edit205"><i className="fieldBg"/><TechIcon c={b.c}/>
  <div className="editIdentity82"><Identity b={b} r={currentLong?sessionResult:undefined} route={false} meta={!long(b)} raw/><small>{categories[b.c]}</small></div>
- {!routine&&<details open={!original}><summary>Identificación y variante</summary><fieldset disabled={locked}>{fields(b,isClarke(b)?'method name':'method name ref variant',refresh)}</fieldset></details>}
+ <div className="grid"><label>Minutos previstos<input type="number" inputMode="numeric" min="1" max="120" value={b.min} onChange={e=>{b.min=e.target.value;refresh()}}/></label>{!long(b)&&metric(b)&&fields(b,'bpm sub',refresh)}</div></div>
  {!routine&&isClarke(b)&&<div className="methodSettings82"><h3>Qué vas a tocar</h3><p>{exerciseIdentity(b).title}</p><label>Página PDF y números exactos<input disabled={locked} value={b.ref||''} placeholder="PDF 12–15 · nº 46–63" onChange={e=>{b.ref=e.target.value;refresh()}}/></label><label>Variante o articulación<input disabled={locked} value={b.variant||''} placeholder="Ligado, picado, selección…" onChange={e=>{b.variant=e.target.value;refresh()}}/></label><small>Indica tonalidades o fragmento exacto en la variante; conserva la referencia de tu edición.</small></div>}
  {locked&&!routine&&<p>Conserva la identidad del ejercicio ya registrado. Para otra variante añade una fila.</p>}
- <div className="grid"><label>Prioridad<select value={priority(b)} onChange={e=>{b.priority=e.target.value;refresh()}}>{['Prioritario','Complementario','Mantenimiento'].map(v=><option key={v}>{v}</option>)}</select></label>
- <label>Minutos previstos<input type="number" inputMode="numeric" min="1" max="120" value={b.min} onChange={e=>{b.min=e.target.value;refresh()}}/></label></div>
+ {!long(b)&&<label className="check"><input type="checkbox" checked={metric(b)} onChange={e=>{b.tempo=e.target.checked;if(!b.tempo)b.bpm='';refresh()}}/>Registrar tempo</label>}
  <label>Objetivo del ejercicio (opcional)<input maxLength={300} value={b.aim||''} placeholder="Ej.: mantener el sonido en el salto" onChange={e=>{if(e.target.value)b.aim=e.target.value;else delete b.aim;refresh()}}/></label>
- <AlsoPicker b={b} toggle={k=>{toggleAlso(b,k);refresh()}}/>
- <label>Práctica<select disabled={locked} value={b.practice||''} onChange={e=>{setPractice(b,e.target.value);refresh()}}><option value="">Con instrumento</option>{Object.entries(practiceModes).map(([k,n])=><option key={k} value={k}>{n}</option>)}{b.practice&&!practiceModes[b.practice]&&<option value={b.practice}>Sin instrumento</option>}</select></label>
+ <div className="grid"><label>Prioridad<select value={priority(b)} onChange={e=>{b.priority=e.target.value;refresh()}}>{['Prioritario','Complementario','Mantenimiento'].map(v=><option key={v}>{v}</option>)}</select></label>
+ <label>Práctica<select disabled={locked} value={b.practice||''} onChange={e=>{setPractice(b,e.target.value);refresh()}}><option value="">Con instrumento</option>{Object.entries(practiceModes).map(([k,n])=><option key={k} value={k}>{n}</option>)}{b.practice&&!practiceModes[b.practice]&&<option value={b.practice}>Sin instrumento</option>}</select></label></div>
  {b.practice&&<p className="note">Se registra aparte: no cuenta como ejecución, ni en los minutos semanales de la técnica, ni para proponer más tempo.</p>}
- {long(b)?<>
+ {long(b)&&<>
  {currentLong?<p className="note">El recorrido actual se edita en Estudio, desde Recorrido.</p>:<>
  {!routine&&<label>Recorrido<select disabled={locked} value={b.noteRoute?'Personalizado':b.route||(/mayor|do6/i.test(b.name)?'Diatónico':'Cromático')} onChange={e=>{delete b.noteRoute;b.route=e.target.value;b.name=b.route==='Registro medio'?'Notas largas en el centro':b.route==='Diatónico'?catalog[1][6].split('|')[1]:catalog[1][5].split('|')[1];b.variant=b.route==='Registro medio'?'Do4 a Do5, diatónico':b.route==='Diatónico'?'Do4 a Do6 en do mayor':'Do4 a Sol3 y Do♯4 a Do5';refresh()}}><option>Cromático</option><option>Diatónico</option><option>Registro medio</option>{b.noteRoute&&<option>Personalizado</option>}</select></label>}
  <button className="wide soft" onClick={()=>RE(true)}>Editar notas · {noteConfig.route.count}</button>
@@ -81,7 +88,10 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
  </>}
  <label className="check"><input type="checkbox" checked={metric(b)} onChange={e=>{b.tempo=e.target.checked;refresh()}}/>Registrar tempo real al finalizar</label>
  <ParameterSummary b={b} r={currentLong?sessionResult:undefined} label={currentLong?'Configuración actual del recorrido':'Recorrido previsto'} expanded={false}/>
- </>:<><label className="check"><input type="checkbox" checked={metric(b)} onChange={e=>{b.tempo=e.target.checked;if(!b.tempo)b.bpm='';refresh()}}/>Registrar tempo</label>{metric(b)&&fields(b,'bpm sub',refresh)}</>}
+ </>}
+ <div className="folds205">{original&&finder}
+ {!routine&&<details className="own205" open={!original&&!!actionLabel}><summary>Identificación y variante</summary><fieldset disabled={locked}>{fields(b,isClarke(b)?'method name':'method name ref variant',refresh)}</fieldset></details>}
+ <AlsoPicker b={b} toggle={k=>{toggleAlso(b,k);refresh()}}/>
  <details><summary>{long(b)?'Cuenta atrás, avance y aviso':'Registro, repeticiones y pausas'}</summary>
  {!long(b)&&<div className="grid"><label>Articulación<input maxLength={160} value={b.articulation||''} onChange={e=>{b.articulation=e.target.value;refresh()}}/></label><label>Dinámica<input maxLength={160} value={b.dynamic||''} onChange={e=>{b.dynamic=e.target.value;refresh()}}/></label></div>}
  {fields(b,long(b)?'cue':'reg attempt play rest cue',refresh)}
@@ -89,12 +99,12 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
  {!long(b)&&!+b.play&&<label className="check"><input type="checkbox" checked={!!b.openClock} onChange={e=>{b.openClock=e.target.checked;refresh()}}/>Cronómetro ascendente (minutos como referencia)</label>}
  <label className="check"><input type="checkbox" checked={b.autoRest!==false} onChange={e=>{b.autoRest=e.target.checked;refresh()}}/>Iniciar descanso breve automáticamente</label>
  <label className="check"><input type="checkbox" checked={b.autoNext!==false} onChange={e=>{b.autoNext=e.target.checked;refresh()}}/>Avanzar automáticamente tras descanso breve</label></details>
+ {sessionResult&&!long(b)&&<details><summary>Configuración actual del reloj de estudio</summary><ParameterSummary b={original||b} r={sessionResult} label="Configuración actual"/><p className="note">Los parámetros del reloj también se ajustan desde Ciclos en Estudio.</p></details>}</div>
  {!timingValid&&<p role="alert">Revisa los tiempos y repeticiones (enteros; tocar por nota de 1 a 999 s, pausa desde 0 s).</p>}
- {sessionResult&&!long(b)&&<details><summary>Configuración actual del reloj de estudio</summary><ParameterSummary b={original||b} r={sessionResult} label="Configuración actual"/><p className="note">Los parámetros del reloj también se ajustan desde Ciclos en Estudio.</p></details>}
  {session&&<p>{permanent?"Solo los parámetros que cambies se aplicarán a los destinos elegidos. Las sesiones cerradas conservan sus datos.":"La plantilla no está vinculada o ha cambiado. Puedes editar solo esta sesión."}</p>}
- <button disabled={!valid} className="dark wide" onClick={()=>save({...b,min:+b.min},false)}>{actionLabel||(addingTo?'Añadir a '+addingTo:session?'Solo hoy':'Guardar ejercicio')}</button>
- {session&&permanent&&<button disabled={!valid} className="wide" onClick={()=>save({...b,min:+b.min},true)}>Hoy y en la plantilla</button>}
  <Scope targets={future} disabled={!valid} apply={ids=>save({...b,min:+b.min},true,ids)}/>
+ <div className="save205"><button disabled={!valid} className="dark wide" onClick={()=>save({...b,min:+b.min},false)}>{actionLabel||(addingTo?'Añadir a '+addingTo:session?'Solo hoy':'Guardar ejercicio')}</button>
+ {session&&permanent&&<button disabled={!valid} className="wide soft" onClick={()=>save({...b,min:+b.min},true)}>Hoy y en la plantilla</button>}</div>
  </Sheet>
 }
 function Blocks({d,p,c,update,select,go,fields,choose,closed,active}){
@@ -162,7 +172,7 @@ function Blocks({d,p,c,update,select,go,fields,choose,closed,active}){
  {pop===-1&&<label>Qué quieres modificar<select value={durationKind} onChange={e=>{const next=e.target.value;A(String(next==='total'?wanted+all-work:wanted));Dk(next)}}><option value="total">Tiempo total, incluidos descansos entre tandas</option><option value="study">Tiempo de estudio, sin descansos entre tandas</option></select></label>}
  <label>{pop===-1&&durationKind==='total'?'Minutos totales':'Minutos de estudio'}<input type="number" inputMode="numeric" value={amount} onChange={e=>A(e.target.value)}/></label>
  {pop===-1&&<><p>{wanted} min de estudio · {all-work} min de descanso · {wanted+all-work} min en total</p><div className="grid"><button disabled={!Number.isInteger(wanted)||wanted<=0} onClick={()=>{mutate(()=>p.target=wanted);P(null)}}>Fijar objetivo manual</button><button onClick={()=>{mutate(()=>delete p.target);P(null)}}>Sumar ejercicios</button></div></>}
- {valid?<><h3>Reparto propuesto</h3>{xs.map((b,i)=><p key={i}>{b.method} · {label(b)} · {b.min} → <b>{sample[i].min} min</b></p>)}<button className="dark wide" onClick={()=>{mutate(()=>{resize(xs,wanted);if(pop===-1)p.target=wanted});P(null)}}>Repartir y aplicar</button></>:<p>Para repartir, asigna de 1 a 120 minutos por ejercicio.</p>}</Sheet>}
+ {valid?<><h3>Reparto propuesto</h3><div className="share205">{xs.map((b,i)=><p key={i}><TechIcon c={b.c}/><span>{b.method} · {label(b)}</span><span>{b.min} → <b>{sample[i].min} min</b></span></p>)}</div><button className="dark wide" onClick={()=>{mutate(()=>{resize(xs,wanted);if(pop===-1)p.target=wanted});P(null)}}>Repartir y aplicar</button></>:<p>Para repartir, asigna de 1 a 120 minutos por ejercicio.</p>}</Sheet>}
  {edit!==null&&<ExerciseEdit d={d} fields={fields} original={p.items[edit]} future={targets} close={()=>E(null)} save={(b,both,ids=[])=>{
    const old=p.items[edit]
    mutate(()=>{
@@ -204,11 +214,11 @@ export function Plan({d,c,p,select,go,update,fields,msg,choose,view=0,back,planD
  }
  if(p)return <div className="narrow">
  <ContextBack label={'Volver a '+backLabel} onBack={back||(()=>focus(c,null))}/>
- <div className="field planCover205"><i className="fieldBg" data-glide="field"/><h1><Title text={p.title}/></h1>
+ <div className={'field planCover205'+(closed?'':' sleeve205')}><i className="fieldBg" data-glide="field"/><h1><Title text={p.title}/></h1>
  <p className="planMeta204">{planLabel(d,p,c)} · {many(p.items.length,'ejercicio')}</p>
  {!!p.items.length&&<SessionScore body={p}/>}
  <section className="planScheduleB2"><div><small className="srOnly203">Programación</small><h3>{o?dateText(o.date):'Sin fecha'}{o?.time?' · '+o.time:''}</h3>{o&&<State state={state}/>}</div><div className="cta">{canSchedule(d,p.id)&&<button className="soft" onClick={()=>SE(true)}><CalendarDays size={17}/>{o?'Cambiar fecha':'Programar'}</button>}{o&&<button className="flat" onClick={()=>planDay(o.date)}>Ver día</button>}</div></section>
- {(!closed||active?.pid===p.id)&&<button className="wide dark planStudy76" disabled={!ready(p)&&active?.pid!==p.id} onClick={()=>choose(c,p)}><Play size={18}/>{active?.pid===p.id?'Continuar estudio':'Preparar estudio'}</button>}</div>
+ {(!closed||active?.pid===p.id)&&<button className="go planStudy76" disabled={!ready(p)&&active?.pid!==p.id} onClick={()=>choose(c,p)}><span className="disc" data-glide="dot"><Play fill="currentColor"/></span>{active?.pid===p.id?'Continuar estudio':'Preparar estudio'}</button>}</div>
  {p.routineId&&<RoutineDifferences d={d} plan={p} update={update}/>}
  {registered.length>0&&<div className="planRecord76"><div><b>Último registro</b><span>{validDay(registered[0].date)?dateText(registered[0].date):'Sin fecha verificable'} · {registered[0].partial?'Incompleto':'Completado'}</span></div><button className="soft" onClick={()=>history?.(registered[0])}>Ver registro</button></div>}
  {registered.length>1&&<details><summary>Otros registros · {registered.length-1}</summary>{registered.slice(1).map((s,i)=><div className="planRecord76" key={s.sessionId||i}><div><b>{validDay(s.date)?dateText(s.date):'Sin fecha verificable'}</b><span>{s.partial?'Incompleto':'Completado'}</span></div><button onClick={()=>history?.(s)}>Ver registro</button></div>)}</details>}
@@ -254,7 +264,8 @@ export function Plan({d,c,p,select,go,update,fields,msg,choose,view=0,back,planD
  {modal==='proposal'&&future.length>0&&<label>Aplicar propuesta a<select value={existing} onChange={e=>H(e.target.value)}><option value="">Una copia nueva</option>{future.map(a=><option key={a.id} value={a.id}>MC {d.cycles.indexOf(a)+1} · {a.title}</option>)}</select></label>}
  {(!to||modal!=='proposal')&&<><p>Se copiarán las {c.plans.length} sesiones de MC {num} sin resultados. Podrás editarlas antes de empezar.</p>
  <label>Destino<select value={dest} onChange={e=>D(e.target.value)}><option value="">Sin mesociclo</option>{d.mesos.map((x,i)=><option key={x.id} value={x.id}>M{i+1} · {x.title}</option>)}<option value="new">Nuevo mesociclo</option></select></label></>}
- {modal==='proposal'&&<><p>Solo se aplicarán los cambios que marques. Se comparan ejercicio, referencia, variante, registro, pulso y condiciones de serie.</p>{!!progressNotes(d,c).length&&<details><summary>Revisión de calidad y control · {progressNotes(d,c).length}</summary>{progressNotes(d,c).map(x=><section key={x.k}><Identity b={x.b}/><p>{x.pair.map(z=>z.date+' · '+(z.r.rating?z.r.rating+'/5':'Sin valorar')).join(' → ')}</p><p>{x.reason}</p></section>)}<p className="note">Son orientaciones para revisión manual, no cambios automáticos.</p></details>}{rows.map(x=><section key={x.token}><Identity b={x.b}/><p>{x.b.variant} · {x.b.bpm} BPM · {x.b.sub}</p><p>{x.reason}</p>{!!x.delta&&<label className="check"><input type="checkbox" checked={picked.includes(x.token)} onChange={e=>K(e.target.checked?[...picked,x.token]:picked.filter(k=>k!==x.token))}/>Probar {x.tempo} BPM</label>}</section>)}</>}
+ {modal==='proposal'&&<><p>Solo se aplicarán los cambios que marques. Se comparan ejercicio, referencia, variante, registro, pulso y condiciones de serie.</p>{!!progressNotes(d,c).length&&<details><summary>Revisión de calidad y control · {progressNotes(d,c).length}</summary>{progressNotes(d,c).map(x=><section key={x.k}><Identity b={x.b}/><p>{x.pair.map(z=>z.date+' · '+(z.r.rating?z.r.rating+'/5':'Sin valorar')).join(' → ')}</p><p>{x.reason}</p></section>)}<p className="note">Son orientaciones para revisión manual, no cambios automáticos.</p></details>}{rows.filter(x=>x.delta).map(x=><section className="try205" key={x.token}><TechIcon c={x.b.c}/><Identity b={x.b}/><p>{x.reason}</p><label className="check"><input type="checkbox" checked={picked.includes(x.token)} onChange={e=>K(e.target.checked?[...picked,x.token]:picked.filter(k=>k!==x.token))}/>Probar {x.tempo} BPM</label></section>)}
+ {rows.some(x=>!x.delta)&&<details><summary>Sin cambio propuesto · {rows.filter(x=>!x.delta).length}</summary>{rows.filter(x=>!x.delta).map(x=><section className="try205" key={x.token}><TechIcon c={x.b.c}/><Identity b={x.b}/><p>{x.reason}</p></section>)}</details>}</>}
  {modal==='proposal'&&to?<><p>Los cambios se aplican únicamente a las coincidencias que aún no hayas iniciado.</p><button className="dark wide" disabled={!hits} onClick={duplicateCycle}>Actualizar {many(hits,'ejercicio')}</button></>:<button className="dark wide" onClick={duplicateCycle}>Crear microciclo{picked.length?' con '+picked.length+' cambios':''}</button>}</Sheet>}</>
 }
 
