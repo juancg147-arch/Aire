@@ -31,7 +31,7 @@ export function BackupPanel({repository,disabled,before,after,onAuthError,downlo
  return <div>
   <button className="wide dark" disabled={disabled||busy} onClick={save}>Descargar copia completa de la cuenta</button>
   <small>Incluye diario confirmado, configuración, catálogo y propuestas. Los borradores del dispositivo se descargan por separado.</small>
-  <label>Comprobar una copia guardada<input type="file" accept=".json,application/json" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';verify(file)}}/></label>
+  <label className="fileRow205">Comprobar una copia guardada<input type="file" accept=".json,application/json" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';verify(file)}}/></label>
   {status&&<p role="status">{status}</p>}
   {summary&&<p>Revisión {summary.rev} · {sessionCount(summary.summary.sessions)} · {summary.summary.plans} planes · {summary.summary.proposals} propuestas ({summary.summary.decisions} revisadas). No se aplicaron cambios.</p>}
  </div>
