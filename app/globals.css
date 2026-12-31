@@ -1255,3 +1255,6 @@ main.shell81 details:not(.plain202>*,.fold53>*,.evoFilterB4>*,.goalRow712,.techn
 /* Descanso: el mismo azul verdoso que la pausa en Foco, en toda la sesión. */
 main.shell81{--rest:#28626d}
 .trackHead span,.intermission{background:#e6f0f0}.bars i:nth-child(even):not(.cur,.past){background:#c3dadc}
+
+/* En Safari, el texto largo de un desplegable podía ensanchar la página entera. */
+select{overflow:clip}
