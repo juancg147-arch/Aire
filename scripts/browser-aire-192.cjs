@@ -26,6 +26,9 @@ async function journey(browser,[name,device]){
   for(const x of ['Ciclos','Rutinas','Calendario'])await exact(x).click();await title.waitFor()
   // Al reabrir Aire, otra vez la semana.
   await exact('Mes').click();await p.reload();await nav('Plan').click({timeout:20000});await title.waitFor()
+  // Marcar descanso con la semana ya preparada deja de anunciar minutos disponibles.
+  assert.match(await other.innerText(),/20 min disponibles/);await other.click();await exact('Etiqueta y objetivo del día').click();const sheet=p.locator('dialog[open]');await sheet.getByLabel('Tipo de día').selectOption('Descanso');await sheet.getByRole('button',{name:'Guardar'}).click()
+  await other.getByText('Descanso',{exact:true}).waitFor();assert.doesNotMatch(await other.innerText(),/disponibles/);await look('Descanso')
   // Con teclado.
   await days.nth(1).focus();await p.keyboard.press('Enter');assert.equal(await days.nth(1).getAttribute('aria-pressed'),'true')
   assert.deepEqual(errors,[]);console.log('OK '+name+' · semana, día elegido, mes a un toque y vuelta')

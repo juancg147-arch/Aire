@@ -135,7 +135,7 @@ export function NextToday({d,record,startNow,start,openPlan}){
 const round=n=>Math.round(n*10)/10
 const weekTitle=(a,b)=>dateText(a,a.slice(0,7)===b.slice(0,7)?{day:'numeric'}:{day:'numeric',month:'short'})+' – '+dateText(b,{day:'numeric',month:'short',year:'numeric'})
 function sessionText(x){
- const minutes=x.moved?'realizada el '+dateText(x.moved,{day:'numeric',month:'short'}):x.recorded?round(x.recorded)+' min registrados':x.planned?x.planned+' min previstos':''
+ const minutes=x.moved?'realizada el '+dateText(x.moved,{day:'numeric',month:'short'}):x.recorded!==null?round(x.recorded)+' min registrados':['done','partial'].includes(x.state)?'sin tiempo registrado':x.planned?x.planned+' min previstos':''
  return [x.time,statusText[x.state]||x.state,minutes].filter(Boolean).join(' · ')
 }
 function dayNotes(x){
