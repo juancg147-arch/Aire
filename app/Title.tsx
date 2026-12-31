@@ -7,3 +7,6 @@ export function Title({text}:{text?:string}){
   return i?<span className="rest" key={i}>{body}</span>:<Fragment key={i}>{body}</Fragment>
  })}</>
 }
+// Lo que ocupa, en emes, la palabra más larga: con eso el titular elige un cuerpo en el que cabe sin partirla.
+const em=(c:string)=>/[ijlíI.,:·]/.test(c)?.25:/[ftr]/.test(c)?.38:/[mM]/.test(c)?.9:/[wW]/.test(c)?.79:/[A-ZÁÉÍÓÚÑ]/.test(c)?.7:.58
+export const widest=(text='')=>Math.max(3,...String(text).split(/\s+/).map(w=>[...w].reduce((n,c)=>n+em(c),0)))

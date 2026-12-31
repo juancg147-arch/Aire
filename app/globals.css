@@ -1193,7 +1193,8 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .field{position:relative;isolation:isolate;border:0;color:var(--ink);background:none}
 .fieldBg{position:absolute;inset:0;z-index:-1;border-radius:32px;background:var(--field);transition:background-color 1s ease}
 .cover{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,5.5vw,36px)}
-.cover>h2,.cover.emptyDayB2>h3{margin:0;max-width:18ch;color:var(--ink);font-size:clamp(2.35rem,10.8vw,4.6rem);font-weight:640;line-height:.98;letter-spacing:-.045em;text-wrap:balance;-webkit-hyphens:auto;hyphens:auto}
+.cover{--col:calc(100cqi - 2*clamp(20px,5.5vw,36px))}
+.cover>h2,.cover.emptyDayB2>h3{margin:0;max-width:18ch;color:var(--ink);font-size:min(clamp(2.35rem,10.8vw,4.6rem),calc(var(--col)/var(--long,5)));font-weight:640;line-height:.98;letter-spacing:-.045em;text-wrap:balance;-webkit-hyphens:auto;hyphens:auto}
 .cover .coverContext{margin-top:8px;color:var(--field-text);font-size:.95rem}
 .cover .appointmentTopB2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;color:var(--field-text);font-weight:600}
 .cover .appointmentTimeB2{display:inline-flex;align-items:center;gap:5px;color:inherit}
@@ -1207,15 +1208,19 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .sessionCover,.sessionRecord{container:portada/inline-size}
 @container portada (min-width:640px) and (max-width:959.9px){
  .cover:has(>.score205){display:grid;grid-template:repeat(4,auto) 1fr auto/minmax(0,1fr) minmax(0,1.08fr);gap:0 clamp(24px,5cqi,52px)}
- .cover:has(>.score205)>:not(.fieldBg){grid-column:1}.cover:has(>.score205)>h2{font-size:clamp(2.6rem,6.8cqi,3.9rem)}
+ .cover:has(>.score205){--col:calc((100cqi - 72px - clamp(24px,5cqi,52px))/2.08)}.cover:has(>.score205)>:not(.fieldBg){grid-column:1}.cover:has(>.score205)>h2{font-size:min(clamp(2.6rem,6.8cqi,3.9rem),calc(var(--col)/var(--long,5)))}
  .cover:has(>.score205)>.score205{grid-column:2;grid-row:1/-1;align-self:center;width:100%;margin:0}
  .cover>.coverGo{grid-row:6;justify-content:flex-start;gap:12px 22px;margin-top:clamp(28px,6cqi,52px)}
 }
 @container portada (min-width:960px){
  .heroAppointmentB2.heroAppointmentB2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(36px,4.4cqi,60px);align-items:start}
  .heroAppointmentB2>*{grid-column:2}.heroAppointmentB2>.cover{grid-column:1;grid-row:1/span 6}.heroAppointmentB2>.cover:last-child{grid-column:1/-1}
- .cover>h2{font-size:clamp(2.8rem,5.1cqi,4.2rem)}.cover>.score205{--room:max(116px,100svh - 670px);margin:26px 0}
+ .cover:not(:last-child){--col:calc((100cqi - clamp(36px,4.4cqi,60px))/2 - 72px)}.cover>h2{font-size:min(clamp(2.8rem,5.1cqi,4.2rem),calc(var(--col)/var(--long,5)))}.cover>.score205{--room:max(116px,100svh - 670px);margin:26px 0}
  .todayHead205{margin-top:4px}
+ /* Sin lista al lado (un día ya hecho), el dibujo ocupa la otra mitad. */
+ .cover:last-child:has(>.score205){--col:calc((100cqi - 124px)/2.08);display:grid;grid-template:repeat(4,auto) 1fr auto/minmax(0,1fr) minmax(0,1.08fr);gap:0 52px}
+ .cover:last-child:has(>.score205)>:not(.fieldBg){grid-column:1}.cover:last-child:has(>.score205)>.score205{grid-column:2;grid-row:1/-1;align-self:center;width:100%;margin:0}
+ .cover:last-child>.coverGo{grid-row:6;justify-content:flex-start;gap:12px 22px;margin-top:44px}
 }
 @media(max-width:720px) and (max-height:760px){
  .sessionCover .cover{padding-block:18px}.sessionCover .appointmentTopB2{margin-bottom:8px}.sessionCover .cover .appointmentMetaB2{margin-top:8px}
@@ -1516,7 +1521,7 @@ dialog:has(.w75footer){padding-bottom:0}.w75footer{bottom:0;padding-bottom:max(1
 
 /* iPhone pequeño: cabeceras, cierre y filtros en el ancho que hay. */
 @media(max-width:365px){
- .cover .count205{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.sessionCover .cover>h2{font-size:2.2rem}
+ .cover .count205{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.sessionCover .cover>h2{font-size:min(2.2rem,calc(var(--col)/var(--long,5)))}
  .sessionCover .go{gap:10px;min-height:58px;padding-right:0;font-size:1.2rem}.sessionCover .go>.disc{width:58px;height:58px}.sessionCover .go>.disc svg{width:25px;height:25px}.also205{padding:0 14px;font-size:1rem}.coverGo{gap:8px}
   .planHead200{flex-wrap:nowrap}main.shell81 .planHead200.planHead200>h1{font-size:1.9rem;overflow-wrap:normal}.planHead200 .w71entry{padding-inline:12px}
  .find202{gap:6px}.find202 .purpose185 select{padding:0 28px 0 12px;background-position:right 9px center;letter-spacing:-.02em}.find202>button{padding-inline:10px;gap:5px}
