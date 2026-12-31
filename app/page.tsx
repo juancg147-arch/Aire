@@ -37,7 +37,7 @@ import {projection,filterDefaults,historyKey as evidenceKey,matchesExercise,cycl
 import {exKey,logs,validBackup,interval} from './practice.mjs'
 import {Library,alternatives} from './Library'
 import {TechIcon} from './TechIcon'
-import {Phrase} from './Phrase'
+import {SessionLine} from './Trazo'
 import {CatalogProvider} from './CatalogContext'
 import {displayExercise,savePersonalExercise,cleanCatalogueExercise} from './catalogue.mjs'
 import {libraryPush,libraryLeave,libraryResetContext,exerciseTarget,libraryDestination} from './library-navigation.mjs'
@@ -1031,7 +1031,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {targetHistory&&!evo.sessions.includes(targetHistory)&&<p className="note">Este registro está fuera de los filtros actuales.</p>}
  <div className="plain202 diary202">{(targetHistory?[targetHistory]:filteredHistory.slice(0,historyShown)).map((a,i)=>{
  const mc=d.cycles.find(x=>x.id===a.cid),idx=mc?.plans.findIndex(p=>p.id===a.pid)
- return <details key={historyKey(a)} id={'history-'+historyKey(a)} open={historyFocus===historyKey(a)||undefined}><summary><span className="date203" aria-hidden="true">{validDay(a.date)&&<><small>{dateText(a.date,{weekday:'short'}).replace('.','')}</small><b>{dateText(a.date,{day:'numeric'})}</b></>}</span><span className="diaryRow202"><b>{a.title}</b><small><span className="srOnly203">{dayText(a.date)} · </span>{[evoFilter.period!=='week'&&validDay(a.date)&&dateText(a.date,{month:'short',year:'numeric'}),a.partial?'Incompleta':'Completada',sessionTimes(a).measured&&Math.round(sessionTimes(a).total/60)+' min',idx>=0?'MC '+(d.cycles.indexOf(mc)+1)+' · S'+(idx+1):a.cid!==null&&'Sesión archivada'].filter(Boolean).join(' · ')}</small><Phrase body={a} icons glide={targetHistory===a?'phrase':undefined}/></span></summary>
+ return <details key={historyKey(a)} id={'history-'+historyKey(a)} open={historyFocus===historyKey(a)||undefined}><summary><span className="date203" aria-hidden="true">{validDay(a.date)&&<><small>{dateText(a.date,{weekday:'short'}).replace('.','')}</small><b>{dateText(a.date,{day:'numeric'})}</b></>}</span><span className="diaryRow202"><b>{a.title}</b><small><span className="srOnly203">{dayText(a.date)} · </span>{[evoFilter.period!=='week'&&validDay(a.date)&&dateText(a.date,{month:'short',year:'numeric'}),a.partial?'Incompleta':'Completada',sessionTimes(a).measured&&Math.round(sessionTimes(a).total/60)+' min',idx>=0?'MC '+(d.cycles.indexOf(mc)+1)+' · S'+(idx+1):a.cid!==null&&'Sesión archivada'].filter(Boolean).join(' · ')}</small><SessionLine body={a} high={30}/></span></summary>
  {!validDay(a.date)&&<p className="hint">Registro sin fecha verificable. Se conserva fuera de las estadísticas de periodos.</p>}{a.mode&&<p>{a.mode}</p>}<SessionReview d={d} s={a} record={j=>history(a,j)} brief/>
  <div className="records203">{a.items.map((b,j)=><details key={j} id={'record-'+historyKey(a)+'-'+j} open={historyFocus===historyKey(a)&&historyItem===j||undefined}><summary><TechIcon c={b.c}/><Identity b={b} r={a.results[j]} meta={false}/><small>{a.results[j].done?'Hecho':'Sin completar'}</small></summary>{a.groups&&<p className="sub">{sectionName(a,b.group)}</p>}{b.planIndex===-1?<p className="note">Añadido durante la sesión.</p>:<><ParameterSummary b={a.prescription?.[b.planIndex]||b} label={a.sessionId?'Plan original':'Previsión guardada'} expanded source/></>}
  {b.planIndex!==-1&&a.adaptation?.[b.adaptIndex]&&<><ParameterSummary b={a.adaptation[b.adaptIndex]} label="Prescripción adaptada" expanded source/></>}

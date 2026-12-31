@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import {acceptanceFixture} from './acceptance-fixture.mjs'
 import {catalogueEntries,methodsFor,findExercises,savePersonalExercise,setCatalogPref,verificationSignature} from '../app/catalogue.mjs'
 import {libraryProfiles} from '../app/knowledge/library-profiles.mjs'
-import {methodIndex,rowNote,several,purposesOf,cover,methodMatches} from '../app/method-index.mjs'
+import {methodIndex,rowNote,several,purposes,purposesOf,methodMatches} from '../app/method-index.mjs'
 import {exerciseTarget,methodTarget,libraryPush,libraryBack} from '../app/library-navigation.mjs'
-import {surname} from '../app/library-view.mjs'
+import {sessionLine} from '../app/trazo.mjs'
 const d=acceptanceFixture(),raw=JSON.stringify(d),entries=catalogueEntries(d),methods=methodsFor(d,entries),profiles=x=>new Map(libraryProfiles(x).map(p=>[p.id,p]))
 const flat=g=>g.flatMap(x=>x.rows),at=profiles(d),note=e=>rowNote(e,at.get(e.id))
 for(const m of methods){const rows=flat(methodIndex(m.entries));assert.deepEqual(rows.map(e=>e.id).sort(),m.entries.map(e=>e.id).sort(),m.author+': ni falta ni sobra nada')}
@@ -44,5 +44,8 @@ console.log('OK Una variante no altera el original ni el historial, y solo Juan 
 const start={tab:1,category:'4',search:'flex',exercise:source.id,inside:'31'},there=libraryPush(start,methodTarget('cl'))
 assert.deepEqual([there.category,there.inside,there.opened],['','','cl']);assert.deepEqual([libraryBack(there).category,libraryBack(there).search,libraryBack(there).inside],['4','flex','31'])
 const list={tab:0,category:'4',opened:'mo',inside:'31'};assert.equal(libraryBack(libraryPush(list,exerciseTarget(source.id))).inside,'31')
-for(const m of methods){const x=cover(m,surname(m));assert(x.initials.length>0&&x.tone>=0&&x.tone<4);assert.deepEqual(cover(m,surname(m)),x)}
-console.log('OK Volver conserva filtro y búsqueda; la cubierta de cada método es estable.')
+// Cada método se dibuja con lo que trabaja: un trazo distinto por técnica, y ninguno vacío.
+const strokes=purposes.map((x,c)=>sessionLine([{c,min:1,group:0}],{width:46,high:22})[0].d)
+assert(strokes.every(d=>/^M[\d.-]/.test(d)&&!/NaN|undefined/.test(d)));assert.equal(new Set(strokes).size,purposes.length)
+for(const m of methods)assert(purposesOf(m.entries).length>0,m.author)
+console.log('OK Volver conserva filtro y búsqueda; cada técnica tiene un trazo propio.')

@@ -7,14 +7,14 @@ const sizes=[['320',phone(320,568)],['390',phone(390,844)],['iPad',devices['iPad
 async function journey(browser,[name,device]){
  const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,deviceScaleFactor:1}),p=await context.newPage(),errors=[]
  p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message))
- const button=x=>p.getByRole('button',{name:x}).first(),cards=()=>p.locator('.libCardB5 .libOpenB5').allInnerTexts(),purpose=p.getByLabel('Qué quieres trabajar'),book=p.locator('#book-mo'),inside=p.getByLabel('Buscar en Tony Molina')
+ const button=x=>p.getByRole('button',{name:x}).first(),cards=()=>p.locator('.libCardB5 .libOpenB5').allInnerTexts(),purpose=p.getByRole('group',{name:'Qué quieres trabajar'}),technique=x=>purpose.getByRole('button',{name:x}).click(),book=p.locator('#book-mo'),inside=p.getByLabel('Buscar en Tony Molina')
  let n=0;const look=async title=>{await p.waitForTimeout(120);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),title+' desborda');if(shots)await p.screenshot({path:path.join(shots,'metodos-'+name+'-'+(++n)+'.png')})}
  try{
   await p.goto(page);await p.locator('nav').getByRole('button',{name:'Biblioteca'}).first().click({timeout:20000});await purpose.waitFor();await look('Métodos')
-  const all=(await cards()).length;await purpose.selectOption({label:'Bending'});const some=await cards();assert(some.length>0&&some.length<all);assert(some.some(x=>/Moreno/.test(x))&&!some.some(x=>/Clarke/.test(x)));await look('Por técnica')
+  const all=(await cards()).length;await technique('Bending');assert.equal(await purpose.locator('[aria-pressed=true]').innerText(),'Bending');const some=await cards();assert(some.length>0&&some.length<all);assert(some.some(x=>/Moreno/.test(x))&&!some.some(x=>/Clarke/.test(x)));await look('Por técnica')
   // La búsqueda general y la técnica se cumplen a la vez, en el mismo ejercicio.
-  const search=p.getByLabel('Buscar en Biblioteca');await purpose.selectOption({label:'Agudo'});await search.fill('PDF 76');assert.equal(await book.count(),0,'no ofrece un método sin coincidencias en esa técnica')
-  await purpose.selectOption({label:'Flexibilidad'});await book.waitFor();await search.fill('')
+  const search=p.getByLabel('Buscar en Biblioteca');await technique('Agudo');await search.fill('PDF 76');assert.equal(await book.count(),0,'no ofrece un método sin coincidencias en esa técnica')
+  await technique('Flexibilidad');await book.waitFor();await search.fill('')
   await book.locator('.libOpenB5').click();await book.getByRole('heading',{name:'Índice · 6 de 14 ejercicios'}).waitFor()
   assert.deepEqual(await book.locator('.indexGroup185 h4').allInnerTexts(),['Flexibilidad']);await book.getByRole('button',{name:'Ver todas las técnicas de este método'}).click();assert((await book.locator('.indexGroup185').count())>3)
   await inside.fill('no existe');await book.getByText('Ningún ejercicio catalogado de este método coincide.').waitFor()

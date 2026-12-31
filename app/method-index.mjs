@@ -40,8 +40,3 @@ export function methodIndex(entries,{query='',category=''}={}){
  }
  return [...groups].sort((a,b)=>a[0]-b[0]).map(([c,rows])=>({c,title:purposes[c]??'Sin técnica indicada',rows:rows.map((e,i)=>({e,i})).sort((a,b)=>page(a.e)-page(b.e)||a.i-b.i).map(x=>x.e)}))
 }
-// Cubierta tipográfica propia: iniciales y un tono fijo por método. No reproduce portadas editoriales.
-export function cover(m,name){
- const words=name.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
- return {initials:(words[0]||'?').slice(0,2),tone:[...m.id].reduce((n,x)=>n+x.codePointAt(0),0)%4}
-}
