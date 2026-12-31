@@ -112,7 +112,7 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
  {balance&&balance.free>0&&active.length>0&&more.length>0&&<button className="wide flat" type="button" onClick={chooseExtra}>Elegir otro ejercicio<Plus size={18}/></button>}
  <button className="wide flat" onClick={reset}>Actualizar propuesta<RotateCcw size={18}/></button>
  </div>
- <p>{ctx.stored?'Objetivos del '+date(ctx.start)+' al '+date(addDays(ctx.start,6)):'Metas personales y repasos recientes'} · Tandas de hasta {ctx.block} min</p>
+ <p>{ctx.stored?'Objetivos del '+date(ctx.start)+' al '+date(addDays(ctx.start,6)):'Metas personales y repasos recientes'} · Tandas de hasta {ctx.block+'\u00a0min'}</p>
  {ctx.alert&&<p className="warn731">Aviso de fatiga activo. Guardar la rutina no añade tiempo a la agenda.</p>}
  </div>
  <div className="rows205">

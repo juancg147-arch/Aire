@@ -180,7 +180,7 @@ function Balance({rows,review=false}){
 function Recorded({days}){
  const minutes=key=>days.reduce((a,s)=>a+s[key],0)/60
  const total=minutes('actual'),play=minutes('playing'),rest=minutes('rest'),unknown=minutes('unknown'),off=minutes('off')
- return total>0?<p className="note">Total registrado · {n(total)} min<br/>Tocando {n(play)}{off>0?' · Sin instrumento '+n(off):''} · Descanso {n(rest)} · Otros {n(Math.max(0,total-play-off-rest-unknown))}{unknown>0?' · Sin clasificar '+n(unknown):''} min</p>:null
+ return total>0?<p className="note">Total registrado · {n(total)} min<br/>Tocando {n(play)}{off>0?' · Sin instrumento '+n(off):''} · Descanso {n(rest)} · Otros {n(Math.max(0,total-play-off-rest-unknown))}{unknown>0?' · Sin clasificar '+n(unknown):''}{'\u00a0'}min</p>:null
 }
 // La semana en una línea: cada técnica ocupa sus minutos, y la tinta es lo ya registrado. Los números van en «Objetivos de la semana».
 export function WeekGlance({d,day}){
@@ -430,7 +430,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  const allowTransfer=!reviewing&&!dirty&&valid&&w.start>=weekDays(today())[0]&&d.weeklyPlans?.some(x=>x.start===w.start)&&hasTransfer(transferBalance(w,evidence))
  const allowAdapt=!reviewing&&!dirty&&w.start===weekDays(today())[0]&&d.weeklyPlans?.some(x=>x.start===w.start)
  const targetRow=c=><div key={c} className="w71day w72goal"><TechIcon c={c}/>
- <div><b>{names[c]}</b>{(evidence.done[c]>0||evidence.planned[c]>0)&&<span>{n(evidence.done[c]/60)} registrados · {evidence.planned[c]} previstos</span>}</div>
+ <div><b>{names[c]}</b>{(evidence.done[c]>0||evidence.planned[c]>0)&&<span className="pair206"><i>{n(evidence.done[c]/60)} registrados ·</i> <i>{evidence.planned[c]} previstos</i></span>}</div>
  <button className="w72flag" aria-pressed={priorities[c]} aria-label={'Priorizar '+names[c]} disabled={!w.targets[c]&&!priorities[c]} onClick={()=>mark(c)}><Flag size={18} fill={priorities[c]?'currentColor':'none'}/></button>
  <label>{number(w.targets[c],10080,v=>change('targets',c,v),'Objetivo de '+names[c])} min</label></div>
  if(personal)return <div ref={top}><PersonalReview d={d} w={w} initial={personal} disabled={disabled} close={()=>{showPersonal(null);jump()}} accept={v=>{showPersonal(null);generate(v.next,v.changes,v.guards)}}/></div>
@@ -536,7 +536,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  </div>)}</div><div><h3>Balance semanal</h3><Recorded days={evidence.days}/><Balance review rows={current.goals}/><Why rows={current.goals} choices={choices}/></div></div>
  {error&&<p className="hint" role="alert">{error}</p>}
  <div className="w71footer w75footer"><button className="wide flat" onClick={()=>{compare(null);P(null);E('');jump()}}>Volver a ajustar</button>
- <button className="wide dark" disabled={!selected.length||disabled} onClick={()=>save(true)}><Check size={18}/>{selected.length?'Añadir '+selected.length+(selected.length===1?' sesión':' sesiones')+' al calendario':'Sin sesiones seleccionadas'}</button></div>
+ <button className="wide dark" disabled={!selected.length||disabled} onClick={()=>save(true)}>{!!selected.length&&<Check size={18}/>}{selected.length?'Añadir '+selected.length+(selected.length===1?' sesión':' sesiones')+' al calendario':'Sin sesiones seleccionadas'}</button></div>
  </>}
  </div>
 }

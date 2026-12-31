@@ -356,7 +356,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  <div className="stage">{!lean&&<i className="fieldBg" data-glide="field"/>}
  {!lean&&guide&&<p className="guide203">{guide}</p>}
  {review}
- {series&&route&&!over&&<div className={'longNote81 note203-'+(q.i+(q.resting?1:0))%2}><div className="noteLine"><div className="noteTop81"><h3>{note}</h3><span>Nota {Math.min(q.count,q.i+1)} de {q.count} · {currentNote.tempo} BPM</span></div>
+ {series&&route&&!over&&<div className={'longNote81 note203-'+(q.i+(q.resting?1:0))%2}><div className="noteLine"><div className="noteTop81"><h3>{note}</h3><span className="pair206"><i>Nota {Math.min(q.count,q.i+1)} de {q.count} ·</i> <i>{currentNote.tempo} BPM</i></span></div>
  <div className={'noteClock81 clock82 '+(q.resting?'noteRest81':'')}>{(v.countdown||q.resting&&q.i<q.count)&&<small>{!v.countdown&&<Breath on/>}{v.countdown?'Prepárate':'Descansa'}</small>}<b data-glide="digits">{clock(time)}</b><span>{seq[q.i+1]?<>Después, <strong>{seq[q.i+1]}</strong></>:'Última nota'}</span></div></div>
  <Score entry={route[Math.min(q.i,route.length-1)]} bpm={b.bpm}/>
  <Dynamics entry={route[Math.min(q.i,route.length-1)]} among={route} progress={v.countdown?0:q.resting||q.i>=q.count?1:q.sec/route[Math.min(q.i,route.length-1)].on} anchor={live&&!v.countdown&&!q.resting&&q.i<q.count?s.timer.at+Math.max(0,Math.floor((now-s.timer.at)/1000))*1000:0} animate={!d.noDynamics}/>
@@ -413,7 +413,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  {modal==='notes'&&<NoteEditor b={b} r={r} close={close} permanent={!!originalSlot&&long(originalSlot)} targets={destinations} save={saveRoute}/>}
  {modal==='queue'&&<Sheet title="Organizar sesión de hoy" close={close}><p>Las modificaciones son para esta sesión. Los resultados ya registrados se conservan.</p>
  {s.groups.map((g,i)=><section className="queueGroup" key={i}><div className="row"><b>{sectionName(s,i)}</b><span>{s.items.filter(x=>x.group===i).reduce((a,x)=>a+ +x.min,0)} min</span></div>
- {s.items.map((x,k)=>x.group===i&&<div className="queueRow" key={k}><b>{s.results[k].done?'✓ ':''}{exerciseIdentity(displayExercise(d,x),s.results[k],x).title}</b><small>{x.min} min · {exerciseParameters(x,s.results[k]).compact}</small>
+ {s.items.map((x,k)=>x.group===i&&<div className="queueRow" key={k}><b>{s.results[k].done?'✓ ':''}{exerciseIdentity(displayExercise(d,x),s.results[k],x).title}</b><small><Title text={[x.min+' min',exerciseParameters(x,s.results[k]).compact].filter(Boolean).join(' · ')}/></small>
  <details><summary>Opciones</summary><div className="grid">
  <button disabled={k===0||s.items[k-1]?.group!==i||hasWork(s.results[k])||hasWork(s.results[k-1])} onClick={()=>{if(editQueue(s,'up',k))commit()}}>Subir</button>
  <button disabled={s.items[k+1]?.group!==i||hasWork(s.results[k])||hasWork(s.results[k+1])} onClick={()=>{if(editQueue(s,'down',k))commit()}}>Bajar</button>

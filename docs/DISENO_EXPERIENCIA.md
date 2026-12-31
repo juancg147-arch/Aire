@@ -246,12 +246,14 @@ Une las dos propuestas de aspecto de #202, la de Coordinación y la de «Diseño
 2. **Poco y grande.** Un título, una acción principal y el dato que hace falta para seguir. Lo que solo se consulta va plegado o en su sitio: cómo se estudia un método se explica en Métodos.
 3. **La tinta es para lo elegido y para la acción principal.** Verde para enlaces. Ningún estado depende solo del color.
 4. **Una letra y unas cifras.** Instrument Sans, incluida en la propia aplicación con su licencia (`app/fonts/OFL.txt`), y cifras estrechas para el reloj. Sin recursos de red.
-5. **Un título no parte palabras.** Los nombres con partes («Notas largas · 3 notas») se cortan entre partes, y el titular de la portada ajusta su tamaño a la palabra más larga.
+5. **Un título no parte palabras.** Los nombres con partes («Notas largas · 3 notas») se cortan entre partes, y el titular de la portada ajusta su tamaño a la palabra más larga. Ninguna línea empieza por «·», y de dos datos seguidos baja el segundo entero.
 6. **Las vistas de una pantalla son palabras** con una raya corta en la que se lee. El selector de carril queda para cambiar cómo se ve lo mismo (Semana o Mes; Guiado, Lista o Foco).
 7. **Lo que sigue siendo lo mismo se mueve; no desaparece y vuelve a aparecer.** Al abrir y entre Inicio, Estudio y Foco viajan el campo, los trazos, el punto y el reloj. Con «reducir movimiento» todo cambia sin animación.
 8. **Una hoja es papel pautado.** La etiqueta va encima, el valor en grande sobre una raya, lo que se consulta en filas plegadas y una sola acción principal al pie, siempre a la vista. En el teléfono sube desde abajo; en iPad y ordenador se abre en el centro.
 9. **Lo que está vacío lleva la coma de respirar**, una frase corta y, si hay algo que hacer, el mismo disco de la portada.
-10. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
+10. **Un botón que aún no se puede usar dice qué falta** («Marca uno o varios ejercicios») y se lee como cualquier otro texto: tinta suave sobre fondo claro.
+11. **En pantalla ancha, Estudio conserva sus dos columnas** en Guiado y en Lista: a la izquierda, dónde estás; a la derecha, lo que se toca.
+12. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
 
 ### Colores
 
