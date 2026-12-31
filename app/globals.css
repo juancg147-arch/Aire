@@ -1077,7 +1077,7 @@ main.shell81 h1{font-size:clamp(2rem,5vw,2.5rem)}
 @keyframes noteB203{from{opacity:.25}}
 @keyframes sheet203{from{opacity:0;transform:translateY(36px)}}
 /* La pantalla entra de lado: sin este recorte, Safari ensancha la página mientras se mueve. */
-.shell81:not(.studying81){overflow-x:clip}
+.shell81{overflow-x:clip}
 .shell81:not(.studying81)>div>:is(div,article){animation:page203 .28s cubic-bezier(.2,.75,.25,1)}
 dialog[open]{animation:sheet203 .3s cubic-bezier(.2,.8,.25,1)}dialog[open]::backdrop{animation:fade203 .3s ease}
 details[open]>:not(summary){animation:fade203 .25s ease}
@@ -1360,7 +1360,8 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 /* Foco: el campo crece hasta ocupar la pantalla. Un verde apagado y tinta, para dos horas; al descansar, aclara. */
 .lean43{position:relative;isolation:isolate;display:flex;flex-direction:column;max-width:760px;min-height:calc(100dvh - 116px - env(safe-area-inset-bottom));--focus:#b7cdbf;--track:#8fb09f;--field-text:#2b483f}
 .lean43.calm200{--focus:#d6e4da;--track:#abc6b5}.lean43.rest81 .player h2{font-size:clamp(1.9rem,9.2vw,4rem)}
-.focusBg.focusBg{position:fixed;border-radius:0;background:var(--focus)}
+/* El fondo lleva su propio color: así ya nace con él y el cambio desde Guiado no pasa por blanco. */
+.focusBg.focusBg{position:fixed;border-radius:0;background:#b7cdbf}.focusBg.calm205{background:#d6e4da}
 .focusHead43{display:flex;flex-wrap:wrap;align-items:center;gap:10px 6px;margin:0}.focusHead43>.line205{order:9;flex:1 0 calc(100% - 14px)}
 .focusHead43 small{display:block;flex:1;min-width:0;text-wrap:balance;color:var(--field-text);font-size:1rem;line-height:1.25;font-variant-numeric:tabular-nums}
 .focusHead43 button{flex:none;min-height:44px;margin:0;padding:0 16px;border:0;background:#ffffff5c;color:var(--ink)}.focusHead43 button.flat{min-width:44px;margin-left:-10px;padding:0;background:transparent}
@@ -1413,7 +1414,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
  .lean43 .stage:has(.currentNoteActions){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;align-items:center}.lean43 .stage:has(.currentNoteActions)>:not(.transport,.currentNoteActions){grid-column:1/-1}
 }
 @keyframes come202{from{opacity:0}}
-.study81>:not(.fieldBg,.studyDock81,.startStrip,.study,.focusMode,.top205,.focusHead43),.focusHead43>:not(.line205),.top205 :is(.studyBack76,.tabset,.name205,.when205),.study>aside,.player>:not(.stage),.stage>:not(.fieldBg,.dialArea,.longNote81),.more203{animation:come202 .34s .09s ease backwards}
+.study81>:not(.fieldBg,.studyDock81,.startStrip,.study,.focusMode,.top205,.focusHead43),.focusHead43>:not(.line205),.top205 :is(.studyBack76,.tabset,.name205,.when205),.study>aside,.player>:not(.stage),.stage>:not(.fieldBg,.dialArea,.longNote81),.dial>:not(b),.more203{animation:come202 .34s .09s ease backwards}
 
 /* Pestañas: un carril y una pieza que se desliza. */
 .tabset.tabset{gap:0;padding:3px;border-radius:24px;background:#e6eee8}.tabset.tabset button{min-height:44px;margin:0;padding:4px 6px;border-radius:21px;color:var(--muted);font-size:1rem;font-weight:550}.tabset.tabset .current{color:var(--ink);font-weight:640}
