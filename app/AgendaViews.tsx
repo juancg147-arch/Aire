@@ -11,7 +11,7 @@ import {ChevronLeft,ChevronRight,CalendarDays,Clock3,Plus,Play,Tag} from 'lucide
 import {Sheet,Tabs} from './Plan'
 import {planWeek} from './plan-week.mjs'
 import {SessionOutline,SessionList} from './SessionOutline'
-import {SessionScore} from './Trazo'
+import {SessionLine,SessionScore} from './Trazo'
 import {Title} from './Title'
 import {minutes} from './practice.mjs'
 import {total,ready} from './blocks.mjs'
@@ -29,10 +29,10 @@ export function WeekStrip({d,day,setDay,agenda=createAgendaProjection(d)}){
  <div className="weekDaysB2">{weekDays(day).map(date=>{const x=agenda.flags(date);return <button key={date} className={date===day?'chosen':date===today()?'todayB2':''} aria-label={dayAria(date,x)} aria-pressed={date===day} onClick={()=>setDay(date)}><small>{dateText(date,{weekday:'short'}).replace('.','')}</small><b>{Number(date.slice(8))}</b><DayDots f={x}/></button>})}</div>
  </section>
 }
-export function MonthGrid({day,setDay,flags}){
+export function MonthGrid({day,setDay,flags,pick=setDay}){
  const days=monthDays(day),month=day.slice(0,7)
  return <section className="calendarB2"><div className="row calendarHeadB2"><h2>{dateText(day,{month:'long',year:'numeric'})}</h2><div className="calendarActionsB2"><button aria-label="Mes anterior" onClick={()=>setDay(stepMonth(day,-1))}><ChevronLeft size={18}/></button><button className="flat" onClick={()=>setDay(today())}>Hoy</button><button aria-label="Mes siguiente" onClick={()=>setDay(stepMonth(day,1))}><ChevronRight size={18}/></button></div></div>
- <div className="monthGridB2">{['L','M','X','J','V','S','D'].map((x,i)=><small key={i}>{x}</small>)}{days.map(date=>{const f=flags(date);return <button key={date} className={(date===day?'chosen ':date===today()?'todayB2 ':'')+(date.slice(0,7)!==month?'outsideB2':'')} aria-label={dayAria(date,f)} aria-pressed={date===day} onClick={()=>setDay(date)}><b>{Number(date.slice(8))}</b><DayDots f={f}/></button>})}</div>
+ <div className="monthGridB2">{['L','M','X','J','V','S','D'].map((x,i)=><small key={i}>{x}</small>)}{days.map(date=>{const f=flags(date);return <button key={date} className={(date===day?'chosen ':date===today()?'todayB2 ':'')+(date.slice(0,7)!==month?'outsideB2':'')} aria-label={dayAria(date,f)} aria-pressed={date===day} onClick={()=>pick(date)}><b>{Number(date.slice(8))}</b><DayDots f={f}/></button>})}</div>
  <div className="calendarLegendB2"><span><i/> Planificado / en curso</span><span><i className="doneDot"/> Registrado</span><span><i className="otherDot"/> Cita o etiqueta</span><span><i className="inactiveDot"/> Cancelada / no realizada</span></div></section>
 }
 export function ScheduleSheet({d,p,initialDay,close,update,after}){
@@ -160,12 +160,20 @@ function sessionText(x){
 function dayNotes(x){
  return [x.label,x.events?many(x.events,'cita o actividad','citas o actividades'):'',x.available>0?x.available+' min disponibles':x.available===0&&!x.rows.length?'Día libre':''].filter(Boolean).join(' · ')
 }
-export function WeekPlan({d,day,setDay,agenda}){
+// El día elegido se abre justo debajo de su fila. Al cambiar de día, la fila tocada no se mueve de debajo del dedo.
+function stay(row,change){
+ const top=row?.getBoundingClientRect?.().top
+ change()
+ if(top!=null)requestAnimationFrame(()=>{scrollBy(0,row.getBoundingClientRect().top-top);reveal()})
+}
+// Si el día abierto queda por debajo de la pantalla, sube lo justo para verlo.
+function reveal(){document.querySelector('.dayPaneB2')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+export function WeekPlan({d,day,setDay,agenda,children=null}){
  const w=planWeek(d,day,agenda)
  return <section className="calendarB2 weekPlan192"><div className="row calendarHeadB2"><div><h2>{weekTitle(w.start,w.end)}</h2>{w.end>=today()&&<small>{w.ahead?w.ahead+' min por estudiar':'Nada por estudiar'}</small>}</div><div className="calendarActionsB2"><button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button><button className="flat" onClick={()=>setDay(today())}>Hoy</button><button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>
- {w.days.map(x=>{const notes=dayNotes(x);return <button key={x.date} className={'weekDay192'+(x.date===day?' chosen':x.date===today()?' todayB2':'')} aria-label={dateText(x.date)+(x.date===today()?', hoy':'')+': '+[...x.rows.map(r=>r.title+', '+sessionText(r)),x.rows.length?'':'sin sesiones',notes].filter(Boolean).join('; ')} aria-pressed={x.date===day} onClick={()=>setDay(x.date)}>
+ {w.days.map(x=>{const notes=dayNotes(x);return [<button key={x.date} className={'weekDay192'+(x.date===day?' chosen':x.date===today()?' todayB2':'')} aria-label={dateText(x.date)+(x.date===today()?', hoy':'')+': '+[...x.rows.map(r=>r.title+', '+sessionText(r)),x.rows.length?'':'sin sesiones',notes].filter(Boolean).join('; ')} aria-pressed={x.date===day} onClick={e=>stay(e?.currentTarget,()=>setDay(x.date))}>
  <span className="weekDate192"><small>{dateText(x.date,{weekday:'short'}).replace('.','')}</small><b>{Number(x.date.slice(8))}</b></span>
- <span className="weekBody192">{x.rows.map(r=><span key={r.key}><b>{r.title}</b><small>{sessionText(r)}</small></span>)}{!x.rows.length&&!notes&&<small>Sin sesiones</small>}{notes&&<small>{notes}</small>}</span></button>})}
+ <span className="weekBody192">{x.rows.map(r=><span key={r.key}><b>{r.title}</b><small>{sessionText(r)}</small></span>)}{!x.rows.length&&!notes&&<small>Sin sesiones</small>}{notes&&<small>{notes}</small>}</span></button>,x.date===day&&children]})}
  </section>
 }
 // Semana al abrir Aire. Si se elige Mes, se conserva al ir a una sesión y volver; no se guarda en el diario.
@@ -175,12 +183,14 @@ export function PlanningCalendar({d,startNow,resumeNow,day,setDay,openPlan,start
  const direct=day===today()&&!running(d)?startNow:null
  const agenda=createAgendaProjection(d),entries=agenda.entries(day),unassigned=agenda.unassigned()
  const pending=agenda.pending()
- return <><div className="planBar202"><Tabs values={['Semana','Mes']} index={view} set={i=>{calendarView=i;V(i)}}/><button className="soft" aria-label="Nueva sesión" onClick={()=>create(day,null)}><Plus size={18}/>Sesión</button><div><WeeklyPlanner d={d} day={day} setDay={setDay} update={update} externalOpen={weekOpen} closeExternal={()=>WO(false)} disabled={d.sessions.some(s=>!s.done)}/></div></div>{d.sessions.some(s=>!s.done)&&<p className="note">Termina el estudio abierto para planificar la semana.</p>}<div className="scheduleGridB2"><div>
- {view===0?<WeekPlan d={d} day={day} setDay={setDay} agenda={agenda}/>:<MonthGrid day={day} setDay={setDay} flags={date=>agenda.flags(date)}/>}</div>
- <div className="dayPaneB2"><div className="row dayTitleB2"><div><h2>{day===today()?'Hoy':dateText(day)}</h2><DayTag d={d} day={day} agenda={agenda} syncMarks={syncMarks}/></div><button className="flat" aria-label="Etiqueta y objetivo del día" onClick={()=>T(true)}><Tag size={16}/>Etiqueta</button></div>
- {!entries.length&&<section className="emptyDayB2"><CalendarDays size={30}/><h3>Sin sesiones planificadas</h3></section>}
- {entries.map(e=><Appointment key={e.key} d={d} entry={e} startNow={direct} resumeNow={resumeNow} syncMarks={syncMarks} {...{openPlan,start,history,scheduleEdit:S}} compact/>)}
- <ActivityList d={d} day={day} manage={manage} agenda={agenda} syncMarks={syncMarks}/></div>
+ // Con una sola sesión, en el iPhone su título ya está en la fila del día.
+ const pane=<div key="day" className={'dayPaneB2'+(entries.length===1?' one205':'')}><div className="row dayTitleB2"><div><h2>{day===today()?'Hoy':dateText(day)}</h2><DayTag d={d} day={day} agenda={agenda} syncMarks={syncMarks}/></div></div>
+ {!entries.length&&<section className="emptyDayB2"><h3>Sin sesiones planificadas</h3>{day>=today()&&<button className="dark" onClick={()=>create(day,null)}><Plus size={18}/>Planificar sesión</button>}</section>}
+ {entries.map(e=>{const body=e.session||e.p;return <div key={e.key} className="daySession205">{!!body.items.length&&<SessionLine body={body} at={e.state==='active'?body.focus||0:-1}/>}<Appointment d={d} entry={e} startNow={direct} resumeNow={resumeNow} syncMarks={syncMarks} {...{openPlan,start,history,scheduleEdit:S}} compact/></div>})}
+ <ActivityList d={d} day={day} manage={manage} agenda={agenda} syncMarks={syncMarks}/>
+ <button className="flat dayTag205" aria-label="Etiqueta y objetivo del día" onClick={()=>T(true)}><Tag size={18}/>Etiqueta del día</button></div>
+ return <><div className="planBar202"><Tabs values={['Semana','Mes']} index={view} set={i=>{calendarView=i;V(i)}}/><button className="soft" aria-label="Nueva sesión" onClick={()=>create(day,null)}><Plus size={18}/>Sesión</button><div><WeeklyPlanner d={d} day={day} setDay={setDay} update={update} externalOpen={weekOpen} closeExternal={()=>WO(false)} disabled={d.sessions.some(s=>!s.done)}/></div></div>{d.sessions.some(s=>!s.done)&&<p className="note">Termina el estudio abierto para planificar la semana.</p>}<div className={'scheduleGridB2'+(view===0?' week205':'')}>
+ {view===0?<WeekPlan d={d} day={day} setDay={setDay} agenda={agenda}>{pane}</WeekPlan>:<><div><MonthGrid day={day} setDay={setDay} pick={date=>{setDay(date);globalThis.requestAnimationFrame?.(reveal)}} flags={date=>agenda.flags(date)}/></div>{pane}</>}
  <div className="planMore202 plain202"><WeekProgress d={d} day={day} next={date=>{setDay(date);if(!d.sessions.some(s=>!s.done))WO(true)}}/>
  {!!pending.length&&<details className="calendarPendingB2"><summary>{sessionCount(pending.length)} por revisar</summary>{pending.map(o=>{const e=agenda.findPlan(o.pid);return e&&<div key={o.id} className="agendaExerciseB2"><div><b>{e.p.title}</b><small>{dateText(o.date)}</small></div><button onClick={()=>S(e.p)}>Revisar</button></div>})}</details>}
  <details className="calendarPendingB2"><summary>Sesiones sin fecha · {unassigned.length}</summary>{unassigned.map(({p,c})=><div key={p.id} className="agendaExerciseB2"><button className="flat" onClick={()=>openPlan(p.id)}><div><b>{p.title}</b><small>{planLabel(d,p,c)} · {minutes(p)} min</small></div></button><button onClick={()=>S(p)} aria-label={'Programar '+p.title}><CalendarDays size={17}/></button></div>)}</details></div>
