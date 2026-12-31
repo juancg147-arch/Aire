@@ -47,5 +47,5 @@ export function StrokeDial({c=null,progress=0}:{c?:number|string|null;progress?:
  const id='dial'+useId().replace(/:/g,''),d=useMemo(()=>c==null?null:String(ringPath(c)),[c]),part=Math.max(0,Math.min(1,progress))*100+' 500'
  return <svg viewBox="0 0 164 164" aria-hidden="true">{d==null?<><circle className="base205 calm205" cx="82" cy="82" r="68"/><circle className="fill205 calm205" cx="82" cy="82" r="68" pathLength="100" strokeDasharray={part} transform="rotate(-90 82 82)"/></>:<>
  <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="164" height="164"><circle cx="82" cy="82" r="68" pathLength="100" fill="none" stroke="white" strokeWidth="44" strokeDasharray={part} transform="rotate(-90 82 82)"/></mask>
- <path className="base205" fillRule="evenodd" d={d}/><path className="fill205" fillRule="evenodd" d={d} mask={`url(#${id})`}/></>}</svg>
+ <path className="base205" fillRule="evenodd" d={d}/><path className="fill205" fillRule="evenodd" d={d} mask={progress<1?`url(#${id})`:undefined}/></>}</svg>
 }

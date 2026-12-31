@@ -24,7 +24,7 @@ const DayDots=({f})=><span className="dotsB2">{(f.pending||f.ongoing)&&<i/>}{f.d
 const dayAria=(date,f)=>dateText(date)+(f.pending?', estudio planificado':'')+(f.ongoing?', estudio en curso':'')+(f.done?', estudio registrado':'')+(f.inactive?', cancelada o no realizada':'')+((f.events||f.label)?', cita o etiqueta':'')
 export function WeekStrip({d,day,setDay,agenda=createAgendaProjection(d)}){
  return <section className="calendarB2 weekB2">
- <div className="row calendarHeadB2"><div><small>{dateText(day,{month:'long',year:'numeric'})}</small><h2>{day===today()?'Hoy':dateText(day)}</h2></div><div className="calendarActionsB2"><button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button>{day!==today()&&<button className="flat" onClick={()=>setDay(today())}>Hoy</button>}<button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>
+ <div className="row calendarHeadB2"><div><small>{dateText(day,{month:'long',year:'numeric'})}</small><h2>{day===today()?'Hoy':dateText(day,{weekday:'long',day:'numeric'})}</h2></div><div className="calendarActionsB2"><button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button>{day!==today()&&<button className="flat" onClick={()=>setDay(today())}>Hoy</button>}<button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>
  <div className="weekDaysB2">{weekDays(day).map(date=>{const x=agenda.flags(date);return <button key={date} className={date===day?'chosen':date===today()?'todayB2':''} aria-label={dayAria(date,x)} aria-pressed={date===day} onClick={()=>setDay(date)}><small>{dateText(date,{weekday:'short'}).replace('.','')}</small><b>{Number(date.slice(8))}</b><DayDots f={x}/></button>})}</div>
  </section>
 }
@@ -83,15 +83,16 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  const mark=marks.includes('Por revisar')?'Por revisar':marks.find(Boolean)
  const measured=session?sessionTimes(session).total/60:0
  const hasMeasured=session?sessionTimes(session).measured:false
+ const going=hero&&state==='active',moment=going&&(session.timer?.pos%2?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa')
  const body=session||p,pid=session?.pid||p.id,source=findPlan(d,pid),readyToPlay=state==='active'||!closed&&ready(p)
  const directStart=state==='scheduled'&&o?.date===today()&&readyToPlay&&startNow
  const resume=state==='active'&&resumeNow&&canResumeClock(session)
  const clockText=actual?'Registro':o?.time,plain=state==='scheduled',cycle=source?planLabel(d,source.p,source.c):session?.cid?'Ciclo archivado':''
  const context=[cycle!=='Sin ciclo'&&cycle,o&&session&&session.date!==o.date&&(actual?'Programada '+dateText(o.date,{day:'numeric',month:'short'}):(session.done?'Realizada ':'Iniciada ')+dateText(session.date,{day:'numeric',month:'short'}))].filter(Boolean).join(' · ')
- return <section className={'appointmentB2 '+(hero?'heroAppointmentB2':'')}>{(clockText||!plain)&&<div className="row appointmentTopB2">{clockText&&<span className="appointmentTimeB2"><Clock3 size={15}/>{clockText}</span>}{!plain&&<State state={state}/>}</div>}{mark&&<small className="syncMark42">{mark}</small>}
+ return <section className={'appointmentB2 '+(hero?'heroAppointmentB2':'')}>{(clockText||!plain&&!going)&&<div className="row appointmentTopB2">{clockText&&<span className="appointmentTimeB2"><Clock3 size={15}/>{clockText}</span>}{!plain&&!going&&<State state={state}/>}</div>}{mark&&<small className="syncMark42">{mark}</small>}
  <h2>{session?.title||p.title}</h2>{context&&<small>{context}</small>}
- {closed&&session?<p className="appointmentMetaB2">{session.results.filter(r=>r.done).length}/{many(session.items.length,'ejercicio')} · {hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</p>:<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{many(body.groups.length,'tanda')} · {many(body.items.length,'ejercicio')}</span></div>}
- {hero&&!closed&&body.items.length>0&&<SessionScore write={!brief} items={body.items} now={state==='active'?session.focus||0:null} done={state==='active'?session.results.map(r=>!!r.done):null}/>}
+ {closed&&session?<p className="appointmentMetaB2">{session.results.filter(r=>r.done).length}/{many(session.items.length,'ejercicio')} · {hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</p>:going?<div className="appointmentMetaB2"><b>{moment}</b><span>Ejercicio {1+(session.focus||0)} de {session.items.length}</span></div>:<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{many(body.groups.length,'tanda')} · {many(body.items.length,'ejercicio')}</span></div>}
+ {hero&&body.items.length>0&&<SessionScore write={!brief&&!session} items={body.items} now={going?session.focus||0:null} done={session?session.results.map(r=>!!r.done):null}/>}
  {directStart?<div className="direct717">
  <button className="dark wide" onClick={()=>startNow(pid)}><Play size={17}/>Empezar ahora</button>
  <button className="soft" onClick={()=>start(pid)}>Preparar</button>
@@ -100,7 +101,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  <button className="dark" onClick={()=>resumeNow(session.sessionId)}><Play size={17}/>{session.timer.pos%2?'Reanudar descanso':'Reanudar reloj'}</button>
  <button onClick={()=>start(pid)}>Abrir en pausa</button></div>:
  <button className="dark wide" onClick={()=>start(pid)}><Play size={17}/>{session?.results.every(r=>r.done)?'Revisar cierre':'Continuar estudio'}</button>)}
- {hero&&!brief&&!closed&&body.items.length>0&&<h3 className="todayTitle202">{session?(session.timer?.pos%2?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa')+' · ejercicio '+(1+(session.focus||0))+' de '+body.items.length:'Qué vas a tocar'}</h3>}
+ {hero&&!brief&&!closed&&body.items.length>0&&<h3 className="todayTitle202">{session?'Toda la sesión':'Qué vas a tocar'}</h3>}
  {!closed&&!brief&&!!body.items.length&&(hero?<SessionList body={body}/>:<SessionOutline body={body}/>)}
  <div className="appointmentActionsB2">{((open&&!directStart&&(readyToPlay||!source))||(!hero&&!resume&&state==='active'))&&<button className="dark" disabled={!readyToPlay} onClick={()=>start(pid)}><Play size={16}/>{state==='active'?'Continuar estudio':'Preparar estudio'}</button>}
  {closed&&session?<button className="soft" onClick={()=>history(session)}>Ver registro<ChevronRight size={16}/></button>:source&&!directStart&&<button className={readyToPlay?undefined:'dark'} onClick={()=>openPlan(pid)}>{readyToPlay?'Ver sesión':'Completar sesión'}<ChevronRight size={16}/></button>}

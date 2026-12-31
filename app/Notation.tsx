@@ -44,13 +44,13 @@ export function Dynamics({entry,progress=0,animate=true,anchor=0}){
  const height=p=>1.5+dynamics.indexOf(p.level)*2.1
  const top=points.map(p=>x(p)+','+(16-height(p))).join(' ')
  const bottom=[...points].reverse().map(p=>x(p)+','+(16+height(p))).join(' ')
- const fraction=Math.min(1,Math.max(0,progress))
+ const fraction=Math.min(1,Math.max(0,progress)),air=f=>f<1?6+248*f:262
  useEffect(()=>{
   if(!animate||!anchor||fraction>=1||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
   let raf
   function draw(){
    const f=Math.min(1,fraction+Math.max(0,Date.now()-anchor)/1000/entry.on)
-   clip.current?.setAttribute('width',String(6+248*f))
+   clip.current?.setAttribute('width',String(air(f)))
    cursor.current?.setAttribute('transform','translate('+(16+248*f)+' 0)')
    if(f<1)raf=requestAnimationFrame(draw)
   }
@@ -58,7 +58,7 @@ export function Dynamics({entry,progress=0,animate=true,anchor=0}){
   return ()=>cancelAnimationFrame(raf)
  },[animate,anchor,fraction,entry.on,entry.id])
  return <svg className="dyn81" viewBox="0 0 280 51" role="img" aria-label={'Dinámica prevista: '+points.map(p=>p.level).join(' a ')}>
- <defs><clipPath id={id}><rect ref={clip} x="10" y="-4" height="40" width={6+248*fraction}/></clipPath></defs>
+ <defs><clipPath id={id}><rect ref={clip} x="10" y="-4" height="40" width={air(fraction)}/></clipPath></defs>
  <polygon className="body205" points={top+' '+bottom}/>
  {animate&&<><polygon className="air205" points={top+' '+bottom} clipPath={'url(#'+id+')'}/><path ref={cursor} className="mark205" transform={'translate('+(16+248*fraction)+' 0)'} d="M0 1V31"/></>}
  {points.map((p,i)=>{const a=points[i-1],z=points[i+1];return <text key={i} x={x(p)} y="46" fontFamily="serif" fontStyle="italic" fontWeight="bold" fontSize="15" textAnchor="middle" fill="currentColor">{i===0||!z||x(p)-x(a)>21&&x(z)-x(p)>21?p.level:''}</text>})}
