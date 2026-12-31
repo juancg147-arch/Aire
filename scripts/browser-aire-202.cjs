@@ -29,13 +29,22 @@ async function journey(browser,name){
   for(const x of ['Diario','Evolución']){await nav(x);await seen(p.locator('.evoFilterB4 select').first(),'periodo');await seen(p.locator('.evoFilterB4 summary'),'filtros')}
   // Evolución: el progreso de un ejercicio se elige arriba. Diario: sin el archivo del diario anterior, que está en Ajustes.
   const pick=p.getByLabel('Ver el progreso de un ejercicio');await seen(pick,'elegir ejercicio');await pick.selectOption({index:1});await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();await look('progreso');await pick.selectOption('')
+  // Plan: una fila por sesión y por rutina, con sus técnicas; la acción que toca, a la vista y las demás al abrir.
+  const pages=()=>p.evaluate(()=>document.documentElement.scrollHeight/innerHeight)
+  await nav('Plan');await button('Ciclos').click();const plans=p.locator('.planRow204');await plans.first().waitFor();const total=await plans.count(),alto=await pages();assert(total>8);assert.equal(await p.locator('.planRow204[open]').count(),1,'solo llega abierta la siguiente');assert(await plans.last().locator('.tech203').count()>0);assert(alto<total*.62,'Ciclos ocupa '+alto.toFixed(1)+' pantallas para '+total+' sesiones')
+  await plans.last().locator('summary').click();await seen(plans.last().getByRole('button',{name:'Editar'}),'editar la sesión');await look('ciclos')
+  await button('Rutinas').click();const routine=p.locator('.routine204').first(),play=routine.getByRole('button',{name:/^Estudiar .+/});await play.evaluate(e=>e.scrollIntoView({block:'center'}));await seen(play,'estudiar una rutina');assert.equal(await routine.getByRole('button',{name:'Planificar'}).isVisible(),false);await routine.locator('summary').click();await seen(routine.getByRole('button',{name:'Planificar'}),'planificar una rutina');await look('rutinas')
+  // Página de una sesión: los ejercicios se leen seguidos; ordenar está en los tres puntos y se puede deshacer.
+  await button('Ciclos').click();await p.locator('.planRow204[open]').getByRole('button',{name:'Editar'}).click();const tracks=p.locator('.tanda204 .track');await tracks.first().waitFor();const names=await tracks.locator('.identity82>b').allInnerTexts();assert.equal(await button('Deshacer').count(),0)
+  const dots=tracks.first().locator('summary');await dots.scrollIntoViewIfNeeded();assert.match(await dots.innerText(),/^Orden y acciones de /);assert(await dots.evaluate(e=>e.offsetWidth>=44&&e.offsetHeight>=44));await dots.click();await tracks.first().getByRole('button',{name:'Bajar ejercicio'}).click();assert.notDeepEqual(await tracks.locator('.identity82>b').allInnerTexts(),names);await look('sesión');await button('Deshacer').click();assert.deepEqual(await tracks.locator('.identity82>b').allInnerTexts(),names)
+  await seen(button('Cambiar duración'),'cambiar la duración')
   // Mientras una pantalla entra, la página no se ensancha en ningún fotograma.
   await p.evaluate(()=>{let end=performance.now()+4000;window.peak203=0;const f=()=>{window.peak203=Math.max(window.peak203,document.documentElement.scrollWidth-innerWidth);if(performance.now()<end)requestAnimationFrame(f)};f()})
   for(const x of ['Inicio','Plan','Métodos','Diario','Evolución']){await nav(x);await settle()}
   assert.equal(await p.evaluate(()=>window.peak203),0,'la transición ensancha la página')
   await nav('Diario');const record=p.locator('.diary202>details').first();await record.locator(':scope>summary').click();assert(await record.locator('[id^="record-"]').count()>1);await look('diario');assert.equal(await p.getByText(/Trompeta\.html|Diario anterior/).count(),0)
   await record.locator('[id^="record-"]>summary').first().click();assert.equal(await p.getByText(/Cómo estudiarlo/).count(),0,'el Diario no explica cómo estudiar')
-  await nav('Ajustes');await p.getByRole('heading',{name:'Diario anterior a Aire'}).waitFor()
+  await nav('Ajustes');const old=p.locator('summary',{hasText:'Diario anterior a Aire'});await old.waitFor();assert(await old.evaluate(e=>e.getBoundingClientRect().top>document.querySelector('.capacity63').getBoundingClientRect().bottom),'el diario anterior va al final');assert.equal(await old.evaluate(e=>e.parentElement.open),false)
   // Cómo se estudia un material: en su ficha de Métodos y en ningún otro sitio.
   await nav('Métodos');await cards.nth(1).locator('.libOpenB5').click();await p.locator('.libItemB5 button, button.libItemB5').first().click();await p.getByText('Cómo estudiarlo y materiales relacionados').waitFor()
   // Lista: una fila por ejercicio con su acción.

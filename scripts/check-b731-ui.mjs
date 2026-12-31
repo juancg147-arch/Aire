@@ -53,7 +53,7 @@ try{
  const fresh=begin(picker)
  fresh.click('Guardar como rutina')
  assert.equal(updates,1);const saved=d.templates.at(-1)
- picker.click('Estudiar');assert.equal(studied.id,saved.id)
+ picker.nodes().find(x=>x.type==='button'&&/^Estudiar .+/.test(x.props['aria-label'])).props.onClick();assert.equal(studied.id,saved.id)
  picker.click('Planificar');assert.equal(planned,'template:'+saved.id)
  console.log('OK Controles de Inicio, alternativa de repaso, verificación, cambio de tiempo, cancelar y reutilizar.')
  let entry

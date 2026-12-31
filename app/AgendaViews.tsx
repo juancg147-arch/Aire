@@ -93,7 +93,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  {directStart?<div className="direct717">
  <button className="dark wide" onClick={()=>startNow(pid)}><Play size={17}/>Empezar ahora</button>
  <button className="soft" onClick={()=>start(pid)}>Preparar</button>
- {hero&&source&&<button className="flat" onClick={()=>openPlan(pid)}>Ver sesión</button>}</div>:null}
+ {source&&<button className="flat" onClick={()=>openPlan(pid)}>Ver sesión</button>}</div>:null}
  {(hero||resume)&&state==='active'&&(resume?<div className="resume725">
  <button className="dark" onClick={()=>resumeNow(session.sessionId)}><Play size={17}/>{session.timer.pos%2?'Reanudar descanso':'Reanudar reloj'}</button>
  <button onClick={()=>start(pid)}>Abrir en pausa</button></div>:
@@ -101,8 +101,8 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  {hero&&!closed&&body.items.length>0&&<h3 className="todayTitle202">{session?(session.timer?.pos%2?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa')+' · ejercicio '+(1+(session.focus||0))+' de '+body.items.length:'Qué vas a tocar'}</h3>}
  {!closed&&!!body.items.length&&(hero?<SessionList body={body}/>:<SessionOutline body={body}/>)}
  <div className="appointmentActionsB2">{((open&&!directStart&&(readyToPlay||!source))||(!hero&&!resume&&state==='active'))&&<button className="dark" disabled={!readyToPlay} onClick={()=>start(pid)}><Play size={16}/>{state==='active'?'Continuar estudio':'Preparar estudio'}</button>}
- {closed&&session?<button className="soft" onClick={()=>history(session)}>Ver registro<ChevronRight size={16}/></button>:source&&!(hero&&directStart)&&<button className={readyToPlay?undefined:'dark'} onClick={()=>openPlan(pid)}>{readyToPlay?'Ver sesión':'Completar sesión'}<ChevronRight size={16}/></button>}
- {o&&!session&&scheduleEdit&&<button className="flat" onClick={()=>scheduleEdit(p)} aria-label={'Reprogramar '+p.title}><CalendarDays size={18}/></button>}</div>
+ {closed&&session?<button className="soft" onClick={()=>history(session)}>Ver registro<ChevronRight size={16}/></button>:source&&!directStart&&<button className={readyToPlay?undefined:'dark'} onClick={()=>openPlan(pid)}>{readyToPlay?'Ver sesión':'Completar sesión'}<ChevronRight size={16}/></button>}
+ {o&&!session&&scheduleEdit&&<button className="flat" onClick={()=>scheduleEdit(p)} aria-label={'Reprogramar '+p.title}><CalendarDays size={18}/>{directStart&&'Cambiar fecha'}</button>}</div>
  {hero&&closed&&<ReviewNextWeek d={d} session={session} update={update} planDay={planDay}/>}
  </section>
 }

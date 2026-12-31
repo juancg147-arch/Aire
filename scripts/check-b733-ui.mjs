@@ -70,7 +70,7 @@ try{
  assert.equal(JSON.stringify(d),snap)
  ui.click('Guardar y actualizar 1 sesión')
  assert.equal(updates,1)
- picker.click('Estudiar')
+ picker.nodes().find(x=>x.type==='button'&&/^Estudiar .+/.test(x.props['aria-label'])).props.onClick()
  assert.equal(+studied.items[1].bpm,72)
  assert.equal(+d.cycles[0].plans.at(-1).items[1].bpm,72)
  assert.equal(+d.standalone.at(-2).items[1].bpm,60)

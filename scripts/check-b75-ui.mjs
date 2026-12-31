@@ -37,7 +37,7 @@ try{
  field.props.onChange({target:{value:'Sonido tanda propia'}})
  assert.equal(picker.nodes().filter(x=>x.type==='button').length,2)
  picker.click('Planificar');assert.equal(chosen,group.key)
- picker.click('Estudiar');assert.deepEqual(study,group.p)
+ picker.nodes().find(x=>x.type==='button'&&/^Estudiar .+/.test(x.props['aria-label'])).props.onClick();assert.deepEqual(study,group.p)
  let created,closed=0,updates=0
  globalThis.alert=e=>{throw Error(e)}
  globalThis.confirm=()=>true

@@ -79,7 +79,7 @@ try{
  assert.equal(updates,0)
  ui.click('Guardar como rutina')
  assert.equal(updates,1)
- picker.click('Estudiar')
+ picker.nodes().find(x=>x.type==='button'&&/^Estudiar .+/.test(x.props['aria-label'])).props.onClick()
  assert.deepEqual(studied.items.map(b=>b.c),[4,1,4,6])
  assert.equal(studied.items[0].reg,'Centro')
  assert.equal(+studied.items[0].bpm,72)
