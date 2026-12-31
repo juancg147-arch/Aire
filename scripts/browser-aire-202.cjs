@@ -8,7 +8,8 @@ async function journey(browser,name){
  const nav=x=>p.locator('nav').getByRole('button',{name:x}).first().click(),button=x=>p.getByRole('button',{name:x,exact:true}).first()
  const look=async x=>{assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),x+' desborda');if(shots)await p.screenshot({path:path.join(shots,'claridad-'+name.replace(/\W+/g,'-')+'-'+x+'.png')})}
  // Entero dentro de la pantalla, sin desplazarse y sin nada encima.
- const seen=async(l,x)=>assert(await l.evaluate(e=>{const r=e.getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.top>=0&&r.bottom<=innerHeight+1&&r.height>=43.5&&(e===top||e.contains(top))}),x+' no se ve entero')
+ const settle=()=>p.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))).then(()=>{}))
+ const seen=async(l,x)=>{await settle();assert(await l.evaluate(e=>{const r=e.getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.top>=0&&r.bottom<=innerHeight+1&&r.height>=43.5&&(e===top||e.contains(top))}),x+' no se ve entero')}
  try{
   await p.goto(page);await nav('Inicio')
   // Inicio: cada ejercicio de hoy, en orden y sin abrir nada.
@@ -26,8 +27,18 @@ async function journey(browser,name){
   await button('Todos los métodos').click();assert.equal(await cards.count(),all);await p.waitForTimeout(150);assert(await cards.nth(5).evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}),'vuelve a la fila de partida')
   // Diario y Evolución: periodo y filtros juntos, sin tarjeta de por medio.
   for(const x of ['Diario','Evolución']){await nav(x);await seen(p.locator('.evoFilterB4 select').first(),'periodo');await seen(p.locator('.evoFilterB4 summary'),'filtros')}
+  // Evolución: el progreso de un ejercicio se elige arriba. Diario: sin el archivo del diario anterior, que está en Ajustes.
+  const pick=p.getByLabel('Ver el progreso de un ejercicio');await seen(pick,'elegir ejercicio');await pick.selectOption({index:1});await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();await look('progreso');await pick.selectOption('')
+  await nav('Diario');const record=p.locator('.diary202>details').first();await record.locator(':scope>summary').click();assert(await record.locator('[id^="record-"]').count()>1);await look('diario');assert.equal(await p.getByText(/Trompeta\.html|Diario anterior/).count(),0)
+  await record.locator('[id^="record-"]>summary').first().click();assert.equal(await p.getByText(/Cómo estudiarlo/).count(),0,'el Diario no explica cómo estudiar')
+  await nav('Ajustes');await p.getByRole('heading',{name:'Diario anterior a Aire'}).waitFor()
+  // Cómo se estudia un material: en su ficha de Métodos y en ningún otro sitio.
+  await nav('Métodos');await cards.nth(1).locator('.libOpenB5').click();await p.locator('.libItemB5 button, button.libItemB5').first().click();await p.getByText('Cómo estudiarlo y materiales relacionados').waitFor()
   // Lista: una fila por ejercicio con su acción.
   await nav('Inicio');await p.getByRole('button',{name:/Empezar ahora/}).first().click();await button('Lista').click();await p.locator('.item202').first().waitFor();assert.equal(await p.locator('.item202').count(),planned.length);await look('lista')
+  // Guiado: qué hacer ahora a la vista, los ajustes plegados y ninguna ficha de estudio.
+  await button('Guiado').click();await p.locator('.guide203').waitFor();assert.equal(await p.locator('.more203 details[open]').count(),0);assert.equal(await p.getByText(/Cómo estudiarlo|Guía de estudio/).count(),0);await look('guiado')
+  const next=()=>p.locator('.studyDock81 .dark').innerText();assert.match(await next(),/Pausar|Seguir/)
   // El primero es sin instrumento: se pasa al siguiente, que sí se valora. Las notas largas en Foco las mira browser-aire-043.
   await button('Foco').click();await p.getByRole('button',{name:/^Siguiente ejercicio/}).first().click()
   // Resultado y cierre: se decide desde la primera pantalla.
@@ -35,8 +46,12 @@ async function journey(browser,name){
   await seen(sheet.getByRole('button',{name:/^3 de 5/}),'valoración');await look('resultado');await sheet.getByRole('button',{name:'Completar ejercicio'}).click()
   await button('Finalizar sesión').click();await sheet.waitFor();for(const x of ['Guardar y reanudar más tarde','Finalizar como incompleta'])await seen(sheet.getByRole('button',{name:x}),x)
   await sheet.getByText('Detalle de la sesión').click();await sheet.getByText('Total registrado').waitFor();await look('cierre')
-  assert.deepEqual(errors,[]);console.log('OK '+name+' · inicio, plan, métodos, lista, resultado y cierre a la vista')
- }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,6).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,'claridad-'+name.replace(/\W+/g,'-')+'-fallo.png')})}
+  assert.deepEqual(errors,[])
+  await context.close()
+  // Con «reducir movimiento», nada se mueve al cambiar de sección.
+  const calm=await browser.newContext({...options,reducedMotion:'reduce'}),q=await calm.newPage();await q.goto(page);await q.locator('nav').getByRole('button',{name:'Plan'}).first().click();assert.equal(await q.evaluate(()=>document.getAnimations().length),0,'hay movimiento');await calm.close()
+  console.log('OK '+name+' · inicio, plan, métodos, evolución, diario, guiado, resultado y cierre a la vista')
+ }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,6).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,'claridad-'+name.replace(/\W+/g,'-')+'-fallo.png')}).catch(()=>{})}
  await context.close()
 }
 ;(async()=>{if(shots)fs.mkdirSync(shots,{recursive:true});const browser=await engines[engine].launch();if(engine==='webkit')for(const x of ['iPhone SE','iPhone 15','iPad (gen 7)'])await journey(browser,x);else await Promise.all(['iPhone SE','iPhone 15','iPad (gen 7)'].map(x=>journey(browser,x)));await browser.close()})()

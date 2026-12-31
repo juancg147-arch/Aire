@@ -11,6 +11,12 @@ export function SourceLinks({b}){
  const x=sourceAccess(context.d,displayExercise(context.d,b))
  return <div className="source747">{x.pageUrl&&<Doc href={x.pageUrl}>Página {x.page}</Doc>}{x.url&&<Doc href={x.url}>Método completo</Doc>}{context.openExercise&&<button className="flat" onClick={()=>context.openExercise(b)}><BookOpen size={17}/>Ficha</button>}{x.page&&!x.pageUrl&&<small>{x.state==='stale'?'Página '+x.page+' · revisar edición':'Página '+x.page}</small>}</div>
 }
+// Al estudiar: solo la partitura, en corto. El resto de enlaces va con los ajustes del ejercicio.
+export function SourcePdf({b}){
+ const context=useCatalog(),x=context&&sourceAccess(context.d,displayExercise(context.d,b))
+ if(!x?.pageUrl&&!x?.url)return null
+ return <span className="pdf203"><Doc href={x.pageUrl||x.url}>PDF<span className="srOnly203">{x.pageUrl?', página '+x.page:', método completo'}</span></Doc></span>
+}
 export function SourceDetail({x,same,open,confirm}){
  return <div className="libSourceB5">
  {x.pageUrl&&<Doc href={x.pageUrl}>Ir a la página {x.page}{x.ref?' · '+x.ref:''}</Doc>}

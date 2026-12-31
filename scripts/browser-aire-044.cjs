@@ -25,7 +25,8 @@ async function journey(browser,copy,[name,device]){
   assert.deepEqual(await block().evaluateAll(a=>a.flatMap(e=>[...e.querySelectorAll('button,button span,p,small')]).filter(e=>window.shown044(e)&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.innerText.slice(0,40))),[],what+' corta texto')
   if(device.hasTouch)assert.deepEqual(await block().evaluateAll(a=>a.flatMap(e=>[...e.querySelectorAll('button,summary')]).filter(e=>window.shown044(e)&&e.getBoundingClientRect().height<43.5).map(e=>e.innerText.slice(0,40)+' '+Math.round(e.getBoundingClientRect().height)+' px, dedo '+matchMedia('(pointer:coarse)').matches)),[],what+' tiene zonas pequeñas')
   if(shots){await block().evaluate(e=>e.scrollIntoView());await p.screenshot({path:path.join(shots,name+'-'+(++n)+'.png')})}}
- const exercise=async label=>{const fold=p.locator('.fold53>details').filter({has:p.getByRole('heading',{name:'Distribución'})});if(await fold.getAttribute('open')===null)await fold.locator(':scope>summary').click();await p.getByLabel('Agrupar distribución').selectOption('exercise');const s=p.getByLabel('Analizar un ejercicio');await s.selectOption(await s.locator('option',{hasText:label}).getAttribute('value'))}
+ // El ejercicio se elige arriba, sin abrir nada.
+ const exercise=async label=>{const s=p.getByLabel('Ver el progreso de un ejercicio');await s.selectOption(await s.locator('option',{hasText:label}).getAttribute('value'))}
  try{
   // Lo plegado no está a la vista. Se mira aquí porque cada navegador responde distinto sobre lo que hay en un desplegable cerrado.
   await p.addInitScript(()=>{window.shown044=e=>{for(let d=e.parentElement?.closest('details');d;d=d.parentElement?.closest('details'))if(!d.open&&!d.querySelector(':scope > summary').contains(e))return false;return e.checkVisibility()}})
@@ -63,8 +64,9 @@ async function journey(browser,copy,[name,device]){
   assert.deepEqual(errors,[])
   // Sin intentos anotados no aparece; un recorrido largo cabe.
   await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('')
-  await exercise('Flexibilidad · ejercicios 1–2 (PDF 31)');const hard=p.locator('details',{has:p.locator(':scope > summary',{hasText:'Dificultades y estrategias'})});await hard.locator('summary').first().click();await hard.locator('summary',{hasText:'Qué documenta Biblioteca'}).click()
-  await hard.getByText('Controlar la llegada y el regreso al cambiar de posición.').waitFor();await hard.getByText(/Falta confirmar la página en tu copia/).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Biblioteca desborda');if(shots)await p.screenshot({path:path.join(shots,name+'-material.png')})
+  await exercise('Flexibilidad · ejercicios 1–2 (PDF 31)');const hard=p.locator('details',{has:p.locator(':scope > summary',{hasText:'Dificultades y estrategias'})});await hard.locator('summary').first().click()
+  // Cómo es y cómo se estudia el material está solo en Métodos (Juan, 31/12). Un nombre largo elegido no ensancha la página.
+  await hard.getByText('Vuelta al grave').first().waitFor();assert.equal(await p.getByText(/Qué documenta Biblioteca|Cómo estudiarlo/).count(),0,'Evolución no explica cómo estudiar');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'ejercicio largo desborda');if(shots)await p.screenshot({path:path.join(shots,name+'-material.png')})
   await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('');await exercise('Solo tiempo ficticio');await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();assert.equal(await block().count(),0,'sin intentos no aparece')
   console.log('OK '+name+' · plegado, todo el historial, origen, corrección y lectura al día')
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,20).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}

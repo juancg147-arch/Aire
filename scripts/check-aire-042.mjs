@@ -40,3 +40,10 @@ const contrast=(a,b)=>{const [x,y]=[light(a),light(b)].sort((m,n)=>n-m);return (
 for(const [a,b] of [['green','sage'],['green','paper'],['muted','paper'],['muted','fog'],['muted','sage'],['ink','paper'],['amber','paper'],['brass','night'],['paper','night']])assert(contrast(token(a),token(b))>=4.5,a+' sobre '+b+' '+contrast(token(a),token(b)).toFixed(2))
 assert(contrast(token('green'),'#ffffff')>=4.5)
 console.log('OK El verde y los textos secundarios se leen sobre los fondos de Aire (4,5 o más).')
+// Foco: textos cómodos durante horas, en marcha y en descanso (#202).
+for(const [name,find] of [['en marcha',/\.study81\.lean43,\.study81\.lean43\.calm200\{([^}]+)\}/],['en descanso',/\n\.study81\.lean43\.calm200\{([^}]+)\}/]]){
+ const base=css.match(/\.study81\.lean43,\.study81\.lean43\.calm200\{([^}]+)\}/)[1],own=css.match(find)[1],foco=k=>(own.match(new RegExp('--focus-'+k+':(#[0-9a-f]{6})'))||base.match(new RegExp('--focus-'+k+':(#[0-9a-f]{6})')))[1]
+ for(const [a,b] of [['text','bg'],['text','surface'],['sub','bg'],['sub','surface'],['accent','surface'],['accent','bg']])assert(contrast(foco(a),foco(b))>=4.5,'Foco '+name+': '+a+' sobre '+b+' '+contrast(foco(a),foco(b)).toFixed(2))
+ assert(contrast(foco('go'),'#1d2a26')>=4.5&&contrast(foco('paper'),'#26332f')>=4.5)
+}
+console.log('OK Foco se lee en marcha y en descanso con sus tonos apagados.')

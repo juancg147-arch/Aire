@@ -10,8 +10,6 @@ import {progressReading,changeReading,registerReading,periodReading,hasReading} 
 import {exerciseId} from './identity.mjs'
 import {hasNoteResults} from './notes.mjs'
 import {historyKey,rowRef} from './evolution.mjs'
-import {libraryProfiles} from './knowledge/library-profiles.mjs'
-import {materialContext,repeatedDifficulties} from './material-context.mjs'
 const short=d=>dateText(d,{day:'numeric',month:'short'})
 export function CheckList({d,now,drill}){
  const rows=followUps(d,now).filter(x=>['due','pending'].includes(x.status)).sort((a,b)=>a.on.localeCompare(b.on))
@@ -72,11 +70,6 @@ export function IndividualReading({d,b,now,drill}){
 const has=v=>v!=null&&v!=='',noted=r=>has(r?.ok)||Object.keys(registerKinds).some(k=>has(r?.[k]))||!!r&&hasNoteResults(r)||r?.sets?.some(x=>has(x.purpose)||has(x.outcome)||has(x.ok))
 const readable=(d,b,now)=>d.sessions.some(s=>s.done&&s.date<=now&&s.items.some((x,j)=>noted(s.results[j])&&exerciseId(x)===exerciseId(b)&&samePractice(x,b)))
 const IndividualBlock=props=><Later title="Por intención y condición">{()=><IndividualReading {...props}/>}</Later>
-// Junto a una dificultad repetida, nunca como su explicación.
-function Material({d,id}){
- const x=materialContext(libraryProfiles(d),id)
- return !x?<p>Biblioteca aún no describe este material.</p>:<><p className="sub">Contexto del material. No explica la dificultad ni propone cambiar de ejercicio.</p><ul>{x.lines.map(([label,text])=><li key={label}><b>{label}</b><br/>{text}</li>)}</ul>{x.status&&<p className="sub">{x.status}</p>}</>
-}
 export function LearningHistory({d,rows,now,id,drill}){
  const paces=rows.map(x=>({x,t:tempos(x.r)})).filter(({t})=>t.worked.length||t.good)
  const chains=rows.filter(x=>sequence(x.r).some(z=>z.purpose||z.outcome)),checks=followUps(d,now,id).filter(z=>rows.some(x=>x.r===z.row.r)),reg=registerHistory(rows),hard=difficulties(rows),aims=rows.filter(x=>x.b.aim)
@@ -87,7 +80,7 @@ export function LearningHistory({d,rows,now,id,drill}){
  {aims.length>0&&<details><summary>Objetivos del ejercicio</summary>{aims.map((x,i)=><button className="evoSourceB4" key={i} onClick={open('Objetivo',x)}><span><b>{x.b.aim}</b><small>{short(x.date)}</small></span><b>{outcomes[x.r.aimMet]||'Sin valorar'}</b></button>)}</details>}
  {chains.length>0&&<details><summary>Secuencias de intentos</summary>{chains.map((x,i)=><button className="evoSourceB4" key={i} onClick={open('Secuencia',x)}><span><b>{short(x.date)}</b>{sequence(x.r).map(z=><small key={z.order}>{z.order}. {stepText(z)}</small>)}</span></button>)}</details>}
  {checks.length>0&&<details><summary>¿Se mantiene la mejora?</summary>{checks.map((z,i)=><button className="evoSourceB4" key={i} onClick={()=>drill({title:'Comprobación',rows:[z.row,...(z.later?[z.later]:[])]})}><span><b>{checkText[z.status]}</b><small>{short(z.row.date)} → {z.later?short(z.later.date):'prevista '+short(z.on)}</small></span></button>)}</details>}
- {hard.length>0&&<details><summary>Dificultades y estrategias</summary>{hard.map(g=><button className="evoSourceB4" key={g.id} onClick={()=>drill({title:g.label,rows:g.rows})}><span><b>{g.label} · {g.rows.length}</b>{g.strategies.map(t=><small key={t}>{t}</small>)}</span></button>)}{repeatedDifficulties(rows).length>0&&<Later title="Qué documenta Biblioteca de este material">{()=><Material d={d} id={id}/>}</Later>}</details>}
+ {hard.length>0&&<details><summary>Dificultades y estrategias</summary>{hard.map(g=><button className="evoSourceB4" key={g.id} onClick={()=>drill({title:g.label,rows:g.rows})}><span><b>{g.label} · {g.rows.length}</b>{g.strategies.map(t=><small key={t}>{t}</small>)}</span></button>)}</details>}
  {reg.length>0&&<details><summary>Registro agudo por situación</summary>{reg.map(g=><button className="evoSourceB4" key={g.k} onClick={()=>drill({title:'Registro '+g.label.toLowerCase(),rows:g.points.map(p=>({...p.row,display:p.note}))})}><span><b>{g.label}</b><small>{g.meaning}</small></span><b>{g.last.note}<small>Último · más agudo {g.highest.note}</small></b></button>)}</details>}
  </>
 }

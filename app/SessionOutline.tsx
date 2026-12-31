@@ -1,6 +1,7 @@
 // @ts-nocheck
 'use client'
 import {Identity} from './ExerciseIdentity'
+import {TechIcon} from './TechIcon'
 import {parts,sectionName} from './blocks.mjs'
 
 export function GroupHeading({body,index,spans}){
@@ -13,7 +14,7 @@ export function SessionList({body}){
  return <div className="today202">{body.groups.map((g,i)=>{
   const rows=body.items.map((b,j)=>({b,j,r:body.results?.[j]})).filter(x=>x.b.group===i)
   return !!rows.length&&<div key={i}><GroupHeading body={body} index={i} spans={spans}/>
-  <ol start={rows[0].j+1}>{rows.map(({b,j,r})=><li key={j} aria-current={body.focus===j&&!r?.done?'step':undefined}><span className="num202" aria-hidden="true">{r?.done?'✓':j+1}</span><Identity b={b} r={r} meta={false}/><span className="min202">{r?.done?'Hecho':b.min+' min'}</span></li>)}</ol></div>
+  <ol start={rows[0].j+1}>{rows.map(({b,j,r})=><li key={j} aria-current={body.focus===j&&!r?.done?'step':undefined}><TechIcon c={b.c} done={!!r?.done}/><Identity b={b} r={r} meta={false}/><span className="min202">{r?.done?'Hecho':b.min+' min'}</span></li>)}</ol></div>
  })}</div>
 }
 export function SessionOutline({body}){

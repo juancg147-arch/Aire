@@ -4,10 +4,10 @@ import {many,sessionCount} from './words.mjs'
 import {measuredValue} from './result-data.mjs'
 import {qualityGroups} from './goal-quality.mjs'
 import {LearningHistory,CheckList} from './LearningHistory'
-import {exerciseId} from './identity.mjs'
 import {goalHistory} from './goal-history.mjs'
 import {useState} from 'react'
-import {ArrowRight,ChevronRight,Filter} from 'lucide-react'
+import {ArrowRight,ChartSpline,ChevronRight,Clock3,Filter} from 'lucide-react'
+import {TechIcon} from './TechIcon'
 import {sessionTimes,timeCoverage} from './clock.mjs'
 import {Sheet} from './Plan'
 import {categories,today} from './model'
@@ -15,6 +15,7 @@ import {dateText,addDays} from './agenda.mjs'
 import {sectionName} from './blocks.mjs'
 import {offInstrument,practiceLabel} from './practice-mode.mjs'
 import {recentResults} from './evolution-highlights.mjs'
+import {exerciseId} from './identity.mjs'
 import {exerciseIdentity} from './presentation.mjs'
 import {Identity} from './ExerciseIdentity'
 import {secondsText,dynamicsText} from './parameters.mjs'
@@ -45,12 +46,12 @@ export function EvolutionFilters({d,f,set,p,calendar=false}){
  const change=(k,v)=>set({...f,[k]:v,...(['category','method'].includes(k)?{exercise:''}:{})})
  const available=filteredExerciseOptions(d,f)
  return <section className="evoFilterB4">{!calendar&&<div className="evoFilterTopB4"><PeriodFields d={d} f={f} set={set}/><div className="evoRangeB4">{p.range?p.range.from?short(p.range.from)+(p.range.to===p.range.from?'':' – '+(['week','month'].includes(f.period)?short:shortDate)(p.range.to)):'Todas las fechas':'Selecciona fechas válidas'}</div></div>}
- <details><summary><Filter size={17}/> Filtros{active?' · '+active+' activos':''}</summary>
+ <details><summary><Filter size={17}/> Filtros{active?' · '+active:''}</summary>
  <div className="grid"><label>Ciclo<CycleSelect d={d} value={f.cycle} onChange={v=>change('cycle',v)}/></label><label>Categoría<select value={f.category} onChange={e=>change('category',e.target.value)}><option value="">Todas</option>{categories.map((x,i)=><option value={i} key={i}>{x}</option>)}</select></label></div>
  <label>Método<select value={f.method} onChange={e=>change('method',e.target.value)}><option value="">Todos</option>{choices.methods.map(m=><option key={m}>{m}</option>)}</select></label>
  <label>Ejercicio<select value={f.exercise} onChange={e=>change('exercise',e.target.value)}><option value="">Todos</option>{available.map(({id,b})=><option key={id} value={id}>{b.method} · {b.name}{available.some(x=>x.id!==id&&x.b.method===b.method&&x.b.name===b.name&&x.b.ref===b.ref)?' · '+(b.variant||'Sin variante'):''}{b.ref?' · '+b.ref:''}</option>)}</select></label>
- <button className="wide flat" onClick={()=>set({...filterDefaults(),period:f.period,from:f.from,to:f.to})}>Quitar filtros</button></details>
- {isExerciseFilter(f)&&<p className="sub">{calendar?'Calendario filtrado por los ejercicios de la sesión.':'Solo ejercicios seleccionados. No se asignan descansos entre tandas ni preparación general.'}</p>}</section>
+ {isExerciseFilter(f)&&<p className="sub">{calendar?'Calendario filtrado por los ejercicios de la sesión.':'Solo ejercicios seleccionados. No se asignan descansos entre tandas ni preparación general.'}</p>}
+ <button className="wide flat" onClick={()=>set({...filterDefaults(),period:f.period,from:f.from,to:f.to})}>Quitar filtros</button></details></section>
 }
 function RecordButton({x,history,value}){
  return <button className={x.qualityDetail?"evoSourceB4 qualityDetail713":"evoSourceB4"} onClick={()=>history(x.session,x.j)}><span><Identity b={x.b} r={x.r} raw meta={false}/>{x.session.groups?.length>1&&x.session.groups[x.b.group]&&<small className="origin744">{sectionName(x.session,x.b.group)} · Ejercicio {x.j+1}</small>}<small>{shortDate(x.date)} · {actual(x)}</small></span><span>{value??(rowTimes(x.r).measured?duration(rowTimes(x.r).total):'—')}<ChevronRight size={17}/></span></button>
@@ -151,11 +152,11 @@ function ExerciseProgress({d,p,drill}){
  const available=Object.keys(metricNames).filter(k=>metricEvidence(g.rows,k).length),k=available.includes(metric)?metric:available[0],points=k?metricEvidence(g.rows,k):[]
  const tempo=metricEvidence(g.rows,'bpm'),good=tempo.filter(satisfactory),noteRows=noteEvidence(g.rows),notes=[...new Set(noteRows.map(x=>x.note))]
  const filtered=note&&notes.includes(note)?noteRows.filter(x=>x.note===note):noteRows
- return <section><h2>Progreso del ejercicio</h2><p className="sub">Se comparan registros en condiciones equivalentes; no se mezclan variantes ni recorridos distintos.</p>
- <label>Condiciones<select value={g.id} onChange={e=>{C(e.target.value);N('')}}>{groups.map((x,i)=><option key={x.id} value={x.id}>{i+1}. {x.label.length>110?x.label.slice(0,107)+'…':x.label} · {many(x.rows.length,'registro')}</option>)}</select></label>
- <details><summary>Parámetros de las condiciones seleccionadas</summary><p>{g.label}</p></details>
+ return <section className="progress203"><h2>Progreso del ejercicio</h2>
+ {groups.length>1&&<label>Condiciones<select value={g.id} onChange={e=>{C(e.target.value);N('')}}>{groups.map((x,i)=><option key={x.id} value={x.id}>{i+1}. {x.label.length>110?x.label.slice(0,107)+'…':x.label} · {many(x.rows.length,'registro')}</option>)}</select></label>}
  {available.length?<><label>Indicador<select value={k} onChange={e=>M(e.target.value)}>{available.map(k=><option key={k} value={k}>{metricNames[k]}</option>)}</select></label>
  <BarRows rows={points.map((x,i)=>({...x,key:x.id+'-'+x.j+'-'+i}))} value={x=>x.value} format={decimal} label={x=>shortDate(x.date)} detail={x=>metricValue(x.r.rating,'rating')!==null?'Valoración '+x.r.rating+'/5':undefined} onClick={x=>drill({title:metricNames[k],rows:[{...x,display:decimal(x.value)}]})}/></>:<p>Sin medidas numéricas comparables.</p>}
+ <details><summary>Parámetros de las condiciones seleccionadas</summary><p>{g.label}</p><p className="sub">Se comparan registros en condiciones equivalentes; no se mezclan variantes ni recorridos distintos.</p></details>
  {g.rows.some(x=>x.r.reg)&&<details><summary>Registro declarado</summary>{g.rows.filter(x=>x.r.reg).map(x=><RecordButton key={x.id+'-'+x.j} x={x} value={x.r.reg+(satisfactory(x)?' · satisfactorio':'')} history={(session,j)=>drill({title:'Registro trabajado',rows:[x]})}/>)}</details>}
  {g.rows.some(x=>x.r.roundAttempts?.length)&&<details><summary>Intentos de series</summary>{g.rows.flatMap(x=>(x.r.roundAttempts||[]).map((a,i)=><button key={x.id+'-'+x.j+'-'+a.id} className="evoSourceB4" onClick={()=>drill({title:'Intento de la serie',rows:[x]})}><span><b>Vuelta {a.round} · intento {i+1}</b><small>{shortDate(x.date)} · {({valid:'Válido',discarded:'Descartado',unrated:'Sin valorar'})[a.mark]}</small></span><b>{duration(a.on)}<small>Descanso {duration(a.off)}</small></b></button>))}</details>}
  <LearningHistory d={d} rows={g.rows} now={today()} id={exerciseId(g.rows[0].b)} drill={drill}/>
@@ -165,6 +166,8 @@ function ExerciseProgress({d,p,drill}){
  {filtered.map((x,i)=><button key={i} className="evoSourceB4" onClick={()=>drill({title:'Intento · '+x.note,rows:[x.row]})}><span><b>{x.note} · {x.mark}</b><small>{shortDate(x.row.date)} · Previsto {x.plannedOn} s / {x.plannedOff} s · {x.referenceTempo} BPM de referencia</small><small>Dinámica prescrita: {dynamicsText(x)}</small></span><b>{secondsText(x.on)}<small>Descanso real {secondsText(x.off)}</small></b></button>)}</>}
  </section>
 }
+// Una valoración suelta se lee como cifra; las series conservan su texto entero.
+const rated=lines=>lines.length===1&&/^Valoración general · \d/.test(lines[0])?lines[0]:''
 export function RecentResults({rows,history,drill}){
  const {shown,rest}=recentResults(rows),missed=rest.filter(x=>x.missed).length
  if(!shown.length)return <section><h2>Resultados del periodo</h2>
@@ -173,11 +176,11 @@ export function RecentResults({rows,history,drill}){
  return <section><div className="row" style={{margin:'0 0 12px',flexWrap:'nowrap'}}><h2 style={{margin:0}}>Resultados del periodo</h2>{rest.length>0&&<button type="button" className="flat" style={{marginBlock:-11,paddingInline:0,gap:2,flex:'none'}} aria-label={'Ver '+many(rest.length,'resultado')+' más del periodo'} onClick={more}>{rest.length} más<ChevronRight size={17} aria-hidden="true"/></button>}</div>
  {shown.map(({row,lines})=>{
   const identity=exerciseIdentity(row.b,row.r)
-  return <button type="button" className="evoSourceB4" key={row.id+'-'+row.j} onClick={()=>history(row.session,row.j)}>
-   <span><small>{[shortDate(row.date),identity.method,practiceLabel(row.b)].filter(Boolean).join(' · ')}</small>
-   <b>{identity.title}</b>
-   {lines.map((line,i)=><small key={i}>{line}</small>)}</span>
-   <ChevronRight size={17} aria-hidden="true"/>
+  return <button type="button" className="evoSourceB4 resultRow203" key={row.id+'-'+row.j} onClick={()=>history(row.session,row.j)}>
+   <TechIcon c={row.b.c}/>
+   <span className="result203"><b>{identity.title}</b><small>{[short(row.date),identity.method,practiceLabel(row.b)].filter(Boolean).join(' · ')}</small>
+   {lines.filter(x=>x!==rated(lines)).map((line,i)=><small className="line203" key={i}>{line}</small>)}</span>
+   {rated(lines)?<span className="rate203"><span className="srOnly203">{rated(lines)}</span><b aria-hidden="true">{rated(lines).match(/\d+/)[0]}<small>/5</small></b></span>:<ChevronRight size={17} aria-hidden="true"/>}
   </button>
  })}
  {missed>0&&<p className="sub">Entre los demás hay {missed} no {missed===1?'conseguido':'conseguidos'}.</p>}
@@ -185,15 +188,16 @@ export function RecentResults({rows,history,drill}){
 }
 export function EvolutionSummary({d,p,f,set,week,history,openPlan,copy,download,update}){
  const [source,S]=useState(null),drill=x=>S(x)
- const t=p.times
+ const t=p.times,practised=(f.exercise?projection(d,{...f,exercise:''},today()):p).distribution.exercise
  const stat=(label,key,value,sub)=> <Stat label={label} value={value} sub={sub} onClick={()=>drill(sourcesFor(p,key))}/>
  return <>
+ {practised.length>0&&<label className="pick203"><span><ChartSpline size={20} aria-hidden="true"/>Progreso de un ejercicio</span><select aria-label="Ver el progreso de un ejercicio" value={practised.some(x=>x.key===f.exercise)?f.exercise:''} onChange={e=>set({...f,exercise:e.target.value})}><option value="">Elige un ejercicio</option>{practised.map(x=><option value={x.key} key={x.key}>{x.label}</option>)}</select></label>}
+ {f.exercise&&<ExerciseProgress key={f.exercise} d={d} p={p} drill={drill}/>}
  <RecentResults rows={p.rows} history={history} drill={drill}/>
  <CheckList d={d} now={today()} drill={drill}/>
- {f.exercise&&<ExerciseProgress key={f.exercise} d={d} p={p} drill={drill}/>}
  <h2 className="group202">Plan y sensaciones</h2>
  <div className="plain202"><Compliance p={p} drill={drill}/><Fatigue p={p} drill={drill} limit={d.fatigueLimit} changeLimit={v=>{if(v===null)delete d.fatigueLimit;else d.fatigueLimit=v;update()}}/></div>
- <h2 className="group202">Tiempos</h2>
+ <details className="data203"><summary><Clock3 size={18} aria-hidden="true"/>Tiempos y datos</summary>
  <div className="plain202"><Fold title="Sesiones y tiempos" note={sessionCount(p.sessions.length)}>
  <div className="evoPrimaryB4"><div className="evoStatsB4">
  {stat('Ejecución','play',p.coverage.play?duration(t.play):'—',p.coverage.play+'/'+p.rows.filter(x=>!offInstrument(x.b)).length+' ejercicios con dato')}
@@ -205,7 +209,7 @@ export function EvolutionSummary({d,p,f,set,week,history,openPlan,copy,download,
  </Fold>
  <GoalHistory {...{d,p,f,set,drill}}>{week}</GoalHistory>
  <Daily p={p} drill={drill}/><Distribution p={p} drill={drill} setExercise={exercise=>set({...f,exercise})}/></div>
- <div className="plain202"><Fold title="Compartir datos"><div className="grid"><button onClick={()=>copy(JSON.stringify(periodExport(p),null,2))}>Copiar para ChatGPT</button><button onClick={()=>download(periodExport(p))}>Exportar selección</button></div></Fold></div>
+ <div className="plain202"><Fold title="Compartir datos"><div className="grid"><button onClick={()=>copy(JSON.stringify(periodExport(p),null,2))}>Copiar para ChatGPT</button><button onClick={()=>download(periodExport(p))}>Exportar selección</button></div></Fold></div></details>
  <SourceSheet source={source} close={()=>S(null)} {...{history,openPlan}}/>
  </>
 }

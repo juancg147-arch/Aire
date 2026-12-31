@@ -7,7 +7,7 @@ import {AlsoPicker} from './AlsoFields'
 import {suggest} from './capacities.mjs'
 import {cardAlso} from './catalogue.mjs'
 import {Identity,ParameterSummary} from './ExerciseIdentity'
-import {exerciseIdentity,clarkeStudy} from './presentation.mjs'
+import {exerciseIdentity,clarkeStudy,clarkeSteps} from './presentation.mjs'
 import {Manual,Sources} from './Pedagogy'
 import {useState,useEffect,useMemo} from 'react'
 import {Star,BookOpen,Plus,Play,Copy,History,ChevronLeft,ChevronRight,Search,FileText} from 'lucide-react'
@@ -73,11 +73,10 @@ function Lazy({u,add,label}){
  const [open,O]=useState(false)
  return <details onToggle={e=>{if(e.currentTarget===e.target)O(e.currentTarget.open)}}><summary>{label}</summary>{open&&<Detail initial={u} add={add}/>}</details>
 }
-export function Guide({b,link=true}){
+function Guide({b}){
  const context=useCatalog(),source=sourceFor(context?displayExercise(context.d,b):b)
  return <details key={JSON.stringify([exKey(b),b.ref,b.variant,source?.exact,source?.unit?.[0],source?.unit?.[1]])}><summary>Cómo estudiarlo y materiales relacionados</summary>
  {source?<><p className="sub">{source.exact?'Ficha documental heredada · pendiente de verificar con el original.':'Material orientativo de la misma familia; no confirma la referencia exacta de este ejercicio.'}</p><Lazy label="Consultar orientación" u={source.unit}/></>:<p className="sub">Sin ficha documental asociada. Conserva tus propias indicaciones.</p>}
- {link&&context?.openExercise&&<button className="wide flat" onClick={()=>context.openExercise(b)}>Abrir ficha en Biblioteca</button>}
  </details>
 }
 
@@ -138,7 +137,7 @@ function latestFor(d,id){
 }
 function ExerciseDetail({d,e,entries,commit,open,read,add,study,variant,history,evolution}){
  const p=e.pref,status=verificationFor(d,e),source=sourceAccess(d,e.b),previous=latestFor(d,e.id),last=previous[0],parent=entries.find(x=>x.id===e.b.parentExerciseId)
- const children=entries.filter(x=>x.b.parentExerciseId===e.id)
+ const children=entries.filter(x=>x.b.parentExerciseId===e.id),steps=clarkeSteps(e.base)
  return <div className="libDetailB5">
  <p className="sub">{origins[e.origin]} · {statusLabel[status]}</p>
  {e.b.ref&&<p><b>Referencia:</b> {e.b.ref}</p>}
@@ -152,7 +151,8 @@ function ExerciseDetail({d,e,entries,commit,open,read,add,study,variant,history,
  <FamilyComparison entries={entries} e={e} open={open}/>
  <div className="libHistoryB5"><b>Última ejecución</b>{last?<><p>{dayText(last.s.date)} · {last.s.title} · {last.r.done?'Completado':'Registro parcial'}</p><button className="flat" onClick={()=>history(last.s,last.j)}>Ver registro <ChevronRight size={16}/></button><button className="flat" onClick={()=>evolution(e.b)}>Ver evolución <ChevronRight size={16}/></button></>:<p className="sub">Sin ejecuciones registradas.</p>}</div>
  {e.method!=='pr'&&<><SourceDetail x={source} same={samePage(d,entries,e)} open={open} confirm={source.inherited?null:()=>commit('confirm',e)}/><button className="wide flat" onClick={()=>read(e.method)}><BookOpen size={17}/> Ver método en Biblioteca</button></>}
- <Guide b={e.base} link={false}/>
+ {steps.length>0&&<details><summary>Cómo hacerlo</summary><ol className="steps82">{steps.map((x,i)=><li key={i}><span>{i+1}</span><div>{x}</div></li>)}</ol></details>}
+ <Guide b={e.base}/>
  {parent&&<button className="wide flat" onClick={()=>open(parent.id)}>Ver ejercicio original vinculado</button>}
  {!!children.length&&<details><summary>Mis variantes · {children.length}</summary>{children.map(x=><button className="wide" key={x.id} onClick={()=>open(x.id)}><Identity b={x.b}/></button>)}</details>}
  <ExerciseEditor key={e.id} {...{d,e,commit}}/>

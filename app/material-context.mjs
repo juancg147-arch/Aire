@@ -1,4 +1,4 @@
-// Qué documenta Biblioteca de un ejercicio, para leerlo junto a una dificultad anotada varias veces (docs/PROGRESION_TECNICA.md).
+// Qué se sabe de un material, para su ficha de Métodos. Evolución, Estudio y Diario no lo repiten (#202).
 // Solo lee `libraryProfiles`. No interpreta el texto de la dificultad, no la explica con el material y no propone cambiarlo.
 import {difficulties} from './learning.mjs'
 const relation={'task-affinity':'Tarea afín','complement':'Uso complementario','documented-adaptation':'Adaptación documentada'}

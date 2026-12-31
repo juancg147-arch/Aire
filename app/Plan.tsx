@@ -12,7 +12,7 @@ import {Scope} from './Scope'
 import {Identity,ParameterSummary} from './ExerciseIdentity'
 import {exerciseParameters} from './parameters.mjs'
 import {useCatalog} from './CatalogContext'
-import {exerciseIdentity,isClarke,clarkeStudy,clarkeSteps,longSummary} from './presentation.mjs'
+import {exerciseIdentity,isClarke,clarkeStudy,longSummary} from './presentation.mjs'
 import {cleanNote,noteRoute,defaultNotes} from './notes.mjs'
 import {NoteEditor} from './NoteEditor'
 import {useState,useRef,useEffect} from 'react'
@@ -21,7 +21,7 @@ import {GripVertical,Coffee,Plus,Copy,ChevronUp,ChevronDown,X,Check,SlidersHoriz
 import {categories,catalog,item,teacher} from './model'
 import {RoutinePicker} from './RoutinePicker'
 import {ContextBack} from './JourneyActions'
-import {Guide,alternatives,guideItem} from './Library'
+import {alternatives,guideItem} from './Library'
 import {units,unitFor} from './guides'
 import {practiceModes,setPractice} from './practice-mode.mjs'
 import {AlsoPicker} from './AlsoFields'
@@ -36,7 +36,7 @@ export function Sheet({title,close,children,page=false}){
  return <dialog className={page?"pageSheet":undefined} ref={ref} onCancel={e=>{e.preventDefault();close()}}><div className="row sheethead"><h2>{title}</h2><button aria-label="Cerrar" onClick={close}><X size={20}/></button></div>{children}</dialog>
 }
 export function Tabs({values,index,set}){
- return <div className="tabset">{values.map((v,i)=><button key={i} aria-pressed={i===index} className={index===i?'current':''} onClick={()=>set(i)}>{v}</button>)}</div>
+ return <div className="tabset slide203" style={{'--n':values.length,'--i':index}}>{values.map((v,i)=><button key={i} aria-pressed={i===index} className={index===i?'current':''} onClick={()=>set(i)}>{v}</button>)}</div>
 }
 export const choices=catalogChoices
 export function Category({c,set}){
@@ -88,7 +88,6 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
  <label className="check"><input type="checkbox" checked={b.autoNext!==false} onChange={e=>{b.autoNext=e.target.checked;refresh()}}/>Avanzar automáticamente tras descanso breve</label></details>
  {!timingValid&&<p role="alert">Revisa los tiempos y repeticiones (enteros; tocar por nota de 1 a 999 s, pausa desde 0 s).</p>}
  {sessionResult&&!long(b)&&<details><summary>Configuración actual del reloj de estudio</summary><ParameterSummary b={original||b} r={sessionResult} label="Configuración actual"/><p className="note">Los parámetros del reloj también se ajustan desde Ciclos en Estudio.</p></details>}
- <Guide b={b} link={false}/>
  {session&&<p>{permanent?"Solo los parámetros que cambies se aplicarán a los destinos elegidos. Las sesiones cerradas conservan sus datos.":"La plantilla no está vinculada o ha cambiado. Puedes editar solo esta sesión."}</p>}
  <button disabled={!valid} className="dark wide" onClick={()=>save({...b,min:+b.min},false)}>{actionLabel||(addingTo?'Añadir a '+addingTo:session?'Solo hoy':'Guardar ejercicio')}</button>
  {session&&permanent&&<button disabled={!valid} className="wide" onClick={()=>save({...b,min:+b.min},true)}>Hoy y en la plantilla</button>}

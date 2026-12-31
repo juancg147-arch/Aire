@@ -8,8 +8,11 @@ async function journey(browser,name){
  try{
   await p.goto(page);await p.locator('nav').getByRole('button',{name:'Evolución'}).first().click({timeout:20000})
   const rows=p.locator('details.goalRow712'),folds=p.locator('.fold53>details')
-  await folds.first().waitFor()
-  assert(await rows.count()>1);assert.equal(await p.locator('details.goalRow712[open],.fold53>details[open]').count(),0,'llega plegado')
+  const data=p.locator('details.data203');await data.waitFor()
+  assert(await rows.count()>1);assert.equal(await p.locator('details.goalRow712[open],.fold53>details[open],.data203[open]').count(),0,'llega plegado')
+  // Resultados y sensaciones a la vista; los tiempos, todos juntos en su apartado.
+  assert((await data.locator(':scope>summary').boundingBox()).height>=44,'zona táctil');const arrive=await p.evaluate(()=>document.documentElement.scrollHeight/innerHeight);assert(arrive<3,'pantallas al llegar: '+arrive.toFixed(1))
+  await data.locator(':scope>summary').click()
   assert.equal(await folds.count(),7)
   const times=folds.filter({has:p.getByRole('heading',{name:'Sesiones y tiempos',exact:true})})
   assert.equal(await times.count(),1)
