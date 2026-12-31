@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {Title} from './Title'
 import {useState} from 'react'
 import {dateText} from './agenda.mjs'
 import {names} from './week.mjs'
@@ -24,7 +25,7 @@ export function PersonalReview({d,w,initial,accept,close,disabled}){
  <small>Semana del {dateText(w.start)}</small><h3>Propuesta personal</h3>
  <p className="note">Marca tus prioridades para repartir el tiempo disponible. Los cambios solo afectarán a las sesiones nuevas.</p>
  {view.rows.map(r=><div key={r.c} className="week737">
- <div className="line737"><b>{names[r.c]} · {r.pick?.to??r.target} min</b>
+ <div className="line737"><b><Title>{names[r.c]+' · '+(r.pick?.to??r.target)+' min'}</Title></b>
  <button className={r.priority?'chosen':'soft'} aria-label={'Priorizar '+names[r.c]} aria-pressed={r.priority} onClick={()=>flag(r.c)}>{r.priority?'✓ Prioridad':'Priorizar'}</button></div>
  {r.goal&&<small>Objetivo personal</small>}
  {r.reason&&<b className="reason743">{r.reason}</b>}

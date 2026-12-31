@@ -441,7 +441,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  return <div className="w71" ref={top}>
  <div className="w71head">
  {!preview&&!reviewing&&<button aria-label="Semana anterior" onClick={()=>move(-7)}><ChevronLeft size={18}/></button>}
- <div className="weekHeading75"><small className={preview||reviewing?undefined:'srOnly203'}>{preview?'Confirmar sesiones':reviewing?'Revisión semanal':'Configurar semana'}</small><h3>{weekText(w.start)}</h3>{savedLine&&<small>{savedLine.phase} · Objetivos guardados</small>}</div>
+ <div className="weekHeading75"><small className={preview||reviewing?undefined:'srOnly203'}>{preview?'Confirmar sesiones':reviewing?'Revisión semanal':'Configurar semana'}</small><h3>{weekText(w.start)}</h3>{!preview&&!reviewing&&<small>{savedLine?savedLine.phase+' · Objetivos guardados':'Objetivos sin guardar'}</small>}</div>
  {!preview&&!reviewing&&<button aria-label="Semana siguiente" onClick={()=>move(7)}><ChevronRight size={18}/></button>}
  </div>
  {!preview?<>{!reviewing&&<div className="field week205Field"><i className="fieldBg"/>{overview?<div className="overview726" role="status">
@@ -523,7 +523,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  {!reviewing&&<div className="w71footer w75footer"><button className="wide flat" disabled={!valid||disabled} onClick={()=>save(false)}>Guardar solo los ajustes</button><button className="wide dark" disabled={!valid||disabled} onClick={()=>generate()}>Ver reparto semanal<ChevronRight size={17}/></button></div>}
  </>:<>
  <FatigueHint fatigue={preview.fatigue}/>
- <div className="field week205Field"><i className="fieldBg"/>{figures([[current.slots.length,'','sesiones nuevas'],[current.work,'min','de ejercicios'],[current.minutes-current.work,'min','entre tandas']])}</div>
+ <div className="field week205Field"><i className="fieldBg"/>{figures([[current.slots.length,'',current.slots.length===1?'sesión nueva':'sesiones nuevas'],[current.work,'min','de ejercicios'],[current.minutes-current.work,'min','entre tandas']])}</div>
  <WeekRhythm preview={preview} selected={selected} options={comparison?.options} personal={comparison?.personal} compare={compareDays} choose={chooseDays} reset={resetDays}/>
  <WeekDistribution preview={preview} selected={selected} toggle={toggleSpacing} baseline={original79.current}/>
  {preview.spacing.length>0&&<p role="status" className="note">Separación activa · {preview.spacing.map(c=>names[c]).join(', ')}. Revisa las fechas seleccionadas. Al volver a ajustar se restablece el reparto.</p>}

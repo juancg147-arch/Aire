@@ -732,7 +732,7 @@ button.launch734{min-height:44px;color:var(--green);font-size:.87rem;padding:8px
 
 .review743 .reason743{font-size:.92rem;color:#824924;display:block;margin:6px 0}
 .review743 .choice743{background:var(--sage);padding:10px 14px;border-radius:12px;line-height:1.45;font-size:.94rem}
-.review743 .line737 button{min-height:44px;margin:0}
+.review743 .line737{flex-wrap:nowrap}.review743 .line737 button{flex:none;min-width:7.4rem;min-height:44px;margin:0;justify-content:center}
 .review743>button{margin-top:12px}
 .review743 .line737 button[aria-pressed=true]{color:white;background:var(--green)}
 
@@ -1686,7 +1686,7 @@ button{border-color:transparent;background:var(--fog)}
 :root{--rule:#6f9584;--edges:-20px 0 var(--paper),20px 0 var(--paper)}
 .sheethead h2::first-letter{text-transform:uppercase}.sheethead{margin:0 0 10px;padding:18px 0 8px;border-bottom:0;box-shadow:0 6px 8px -2px var(--paper),var(--edges)}.sheethead.sheethead h2{font-size:1.7rem;font-weight:640;letter-spacing:-.04em;line-height:1.08}
 .sheethead>button{min-width:48px;min-height:48px;padding:0;border:0;border-radius:50%;background:var(--fog)}
-:root :is(dialog,.form205,main details,.progress203,.compare205,.evoFilterTopB4 .evoDatesB4) label:not(.check,.pick203){margin:20px 0 0;color:var(--muted);font-size:.98rem;font-weight:500;line-height:1.3}
+:root :is(dialog,.form205,main details,.progress203,.compare205,.evoDatesB4) label:not(.check,.pick203){margin:20px 0 0;color:var(--muted);font-size:.98rem;font-weight:500;line-height:1.3}
 :root :is(dialog,main,.form205) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=search]),select,textarea){min-width:0;min-height:46px;margin:0;padding:6px var(--clear,0) 6px 0;border:0;border-bottom:2px solid var(--rule);border-radius:0;outline:2px solid transparent;background-color:transparent;box-shadow:none;color:var(--ink);font-size:1.26rem!important;font-weight:600;letter-spacing:-.02em;transition:border-color .2s,box-shadow .2s}
 :root :is(dialog,main,.form205) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=search]),select,textarea):focus{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
 :root :is(dialog,main,.form205) :is(input:not([type=file]),select,textarea):disabled{opacity:1;border-bottom-style:dotted;color:var(--muted)}
@@ -1726,7 +1726,7 @@ dialog .save205>.wide.wide.wide{margin:0}.save205:has(.soft){grid-template-colum
 /* Editar un ejercicio: qué es, cuánto dura y a qué pulso, en grande. */
 .edit205{margin:4px 0 0;padding:22px 22px 24px}.edit205>.tech203.tech203{float:right;width:64px;height:64px;margin:-2px -4px 0 12px;color:var(--ink)}
 .edit205 .editIdentity82{margin:0;padding:0;border-radius:0;background:none}.edit205 .identity82>b{font-size:min(1.9rem,9.6vw);line-height:1.04;letter-spacing:-.045em}.edit205 .editIdentity82 :is(small,.sub){color:var(--field-text);font-size:1rem;font-weight:450}.edit205 .editIdentity82>small{display:block;margin-top:4px}
-.edit205>.grid{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:6px 0 0}.edit205>.grid>.grid{display:contents}.edit205>.grid>.grid>label:last-child{grid-column:1/-1}
+.edit205>.grid{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:6px 0 0}.edit205>.grid>label:only-child{grid-column:1/-1}.edit205>.check+.grid{margin-top:-8px}
 .edit205 label:not(.check){color:var(--field-text)}.edit205 input:not([type=checkbox]){--rule:#4d7a69}:root dialog .edit205 input[type=number]{font-family:var(--digits);font-size:2.5rem!important;font-weight:640;line-height:1;letter-spacing:-.03em;height:58px}
 .finder205.finder205.finder205{border:0}.finder205>.rail205{margin-block:16px 8px}
 dialog:has(>.finder205[open]:nth-child(2)) .finder205~*{display:none}
@@ -1850,7 +1850,7 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 .capacity63 progress{-webkit-appearance:none;appearance:none;height:8px;margin:12px 0 0;border:0;border-radius:50%;background:var(--sage);overflow:hidden}.capacity63 progress::-webkit-progress-bar{background:var(--sage)}.capacity63 progress::-webkit-progress-value{border-radius:50%;background:var(--ink)}.capacity63 progress::-moz-progress-bar{border-radius:50%;background:var(--ink)}
 .settings205>section>.wide.dark{margin:20px 0 6px}.entry184 .plain202+.choices202,.settings205>section+.plain202{margin-top:0;border-top:0}.clockCard205+.choices202{grid-template-columns:1fr}
 :root .form205 label.fileRow205{position:relative;display:flex;align-items:center;min-height:62px;margin:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:1.08rem;font-weight:600;letter-spacing:-.01em;cursor:pointer}.fileRow205 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.fileRow205::after{content:"";flex:none;width:8px;height:8px;margin:0 5px 0 auto;border:solid var(--ink);border-width:2px 2px 0 0;transform:rotate(45deg)}.fileRow205:focus-within{outline:3px solid var(--green);outline-offset:2px;border-radius:8px}.fileRow205:has(:disabled){color:var(--muted);cursor:default}
+.fileRow205::after{content:"";flex:none;width:8px;height:8px;margin:0 5px 0 auto;border:solid var(--ink);border-width:2px 2px 0 0;transform:rotate(45deg)}.fileRow205:focus-within{outline:3px solid var(--green);outline-offset:2px;border-radius:8px}:root .form205 label.fileRow205:has(:disabled){color:var(--muted);cursor:default}.fileRow205:has(:disabled)::after{border-color:var(--rule)}.fileRow205 input:disabled{cursor:default}
 /* Sin nada todavía: la coma de respirar y una frase. */
 .blank205{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:34px 0 10px}.blank205>.breath{width:34px;height:auto;fill:var(--track)}.blank205>p{max-width:22ch;margin:0;color:var(--ink);font-size:1.5rem;font-weight:600;letter-spacing:-.035em;line-height:1.14;text-wrap:balance}.blank205>button{margin:0}
 @media(min-width:721px){.choices202 .choice202{padding-right:16px}.choices202 .choice202:nth-child(even){padding-left:20px}.choice202:nth-child(odd){border-left:0}.choice202:nth-child(n+3){border-top:1px solid var(--line)}}
@@ -1983,3 +1983,6 @@ input[type=radio]:not(#x){-webkit-appearance:none;appearance:none;flex:none;box-
 @media(min-width:601px){.evolutionB4>.evoFilterB4>.evoFilterTopB4:not(:has(.evoDatesB4)){grid-template-columns:auto auto;justify-content:start}}
 /* Un campo de texto largo apoya en la misma línea que el campo de al lado. */
 textarea{vertical-align:bottom}
+/* Una hoja no cambia de sitio por lo que se abre dentro: en iPad guarda su borde de arriba; en el teléfono, si algo se despliega, llega ya a su alto. */
+@media(min-width:721px){dialog[style*="--top"]{--tall:88dvh;margin-top:var(--top);max-height:min(var(--tall),calc(100dvh - var(--top) - 24px))}dialog[style*="--top"]:has(.foot202){--tall:94dvh}}
+@media(max-width:720px){dialog:not(.pageSheet):has(details,.sessionOrigins75){min-height:min(94dvh,calc(100dvh - 24px))}}

@@ -35,7 +35,8 @@ import {Goals} from './practice'
 import {clone,id,completed,running,nextPlan,priority,long,metric,key,makeMeso,copies,suggestions,duplicate,proposeForExisting,applyFuture,progressNotes} from './engine.mjs'
 export function Sheet({title,close,children,page=false}){
  const ref=useRef(null)
- useEffect(()=>{const el=ref.current;el.showModal();return ()=>el.close()},[])
+ // Se abre centrada y su borde de arriba ya no se mueve: si lo de dentro crece, crece hacia abajo.
+ useEffect(()=>{const el=ref.current;el.showModal();el.style.setProperty('--top',el.offsetTop+'px');return ()=>el.close()},[])
  return <dialog className={page?"pageSheet":undefined} ref={ref} onCancel={e=>{e.preventDefault();close()}}><div className="row sheethead"><h2>{title}</h2><button aria-label="Cerrar" onClick={close}><X size={20}/></button></div>{children}</dialog>
 }
 export function Tabs({values,index,set}){
@@ -70,10 +71,10 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
  {headerContent}{!original&&finder}
  <div className="field edit205"><i className="fieldBg"/><TechIcon c={b.c}/>
  <div className="editIdentity82"><Identity b={b} r={currentLong?sessionResult:undefined} route={false} meta={!long(b)} raw/><small>{categories[b.c]}</small></div>
- <div className="grid"><label>Minutos previstos<input type="number" inputMode="numeric" min="1" max="120" value={b.min} onChange={e=>{b.min=e.target.value;refresh()}}/></label>{!long(b)&&metric(b)&&fields(b,'bpm sub',refresh)}</div></div>
+ <div className="grid"><label>Minutos previstos<input type="number" inputMode="numeric" min="1" max="120" value={b.min} onChange={e=>{b.min=e.target.value;refresh()}}/></label></div>
+ {!long(b)&&<><label className="check"><input type="checkbox" checked={metric(b)} onChange={e=>{b.tempo=e.target.checked;if(!b.tempo)b.bpm='';refresh()}}/>Registrar tempo</label>{metric(b)&&fields(b,'bpm sub',refresh)}</>}</div>
  {!routine&&isClarke(b)&&<div className="methodSettings82"><h3>Qué vas a tocar</h3><p>{exerciseIdentity(b).title}</p><label>Página PDF y números exactos<input disabled={locked} value={b.ref||''} placeholder="PDF 12–15 · nº 46–63" onChange={e=>{b.ref=e.target.value;refresh()}}/></label><label>Variante o articulación<input disabled={locked} value={b.variant||''} placeholder="Ligado, picado, selección…" onChange={e=>{b.variant=e.target.value;refresh()}}/></label><small>Indica tonalidades o fragmento exacto en la variante; conserva la referencia de tu edición.</small></div>}
  {locked&&!routine&&<p>Conserva la identidad del ejercicio ya registrado. Para otra variante añade una fila.</p>}
- {!long(b)&&<label className="check"><input type="checkbox" checked={metric(b)} onChange={e=>{b.tempo=e.target.checked;if(!b.tempo)b.bpm='';refresh()}}/>Registrar tempo</label>}
  <label>Objetivo del ejercicio (opcional)<input maxLength={300} value={b.aim||''} placeholder="Ej.: mantener el sonido en el salto" onChange={e=>{if(e.target.value)b.aim=e.target.value;else delete b.aim;refresh()}}/></label>
  <div className="grid kind205"><label>Prioridad<select value={priority(b)} onChange={e=>{b.priority=e.target.value;refresh()}}>{['Prioritario','Complementario','Mantenimiento'].map(v=><option key={v}>{v}</option>)}</select></label>
  <label>Práctica<select disabled={locked} value={b.practice||''} onChange={e=>{setPractice(b,e.target.value);refresh()}}><option value="">Con instrumento</option>{Object.entries(practiceModes).map(([k,n])=><option key={k} value={k}>{n}</option>)}{b.practice&&!practiceModes[b.practice]&&<option value={b.practice}>Sin instrumento</option>}</select></label></div>
