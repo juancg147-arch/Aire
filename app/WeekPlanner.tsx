@@ -69,7 +69,7 @@ function CompareWeeks({context,w}){
  </details>
 }
 // Cifras de un campo: el número manda y la unidad acompaña.
-function Figures({rows}){
+function figures(rows){
  return <div className="w71summary">{rows.map(([value,unit,label])=><div key={label}><strong>{value}{unit&&<small> {unit}</small>}</strong><span>{label}</span></div>)}</div>
 }
 // Los días seguidos sin sesión y por el mismo motivo ocupan una sola fila.
@@ -181,6 +181,12 @@ function Recorded({days}){
  const total=minutes('actual'),play=minutes('playing'),rest=minutes('rest'),unknown=minutes('unknown'),off=minutes('off')
  return total>0?<p className="note">Total registrado · {n(total)} min<br/>Tocando {n(play)}{off>0?' · Sin instrumento '+n(off):''} · Descanso {n(rest)} · Otros {n(Math.max(0,total-play-off-rest-unknown))}{unknown>0?' · Sin clasificar '+n(unknown):''} min</p>:null
 }
+// La semana en una línea: cada técnica ocupa sus minutos, y la tinta es lo ya registrado. Los números van en «Objetivos de la semana».
+export function WeekGlance({d,day}){
+ const start=weekDays(day)[0],w=d.weeklyPlans?.find(w=>w.start===start),done=w?weekEvidence(d,day).done:[]
+ const rows=(w?.targets||[]).flatMap((min,c)=>{const got=Math.min(min,Math.round(done[c]/60));return [{c,min:got,done:true},{c,min:min-got}]}).filter(r=>r.min>0)
+ return <><small>{[start,addDays(start,6)].map(x=>dateText(x,{day:'numeric',month:'short'})).join(' – ')}</small>{rows.length>0&&<SessionLine body={{items:rows,results:rows}} high={42}/>}</>
+}
 export function WeekProgress({d,day,open,next}){
  const start=weekDays(day)[0],w=d.weeklyPlans?.find(w=>w.start===start)
  if(!w)return null
@@ -199,7 +205,7 @@ export function ReviewNextWeek({d,session,update,planDay}){
  const monday=addDays(weekDays(now)[0],7)
  return <WeeklyPlanner key={session.sessionId} d={d} day={monday} setDay={()=>{}} update={update} reviewSession={session.sessionId} planDay={planDay}/>
 }
-export function WeeklyPlanner({d,day,setDay,update,disabled=false,initialOpen=false,externalOpen=false,closeExternal,reviewSession,planDay}){
+export function WeeklyPlanner({d,day,setDay,update,disabled=false,initialOpen=false,externalOpen=false,closeExternal,reviewSession,planDay,big=false}){
  const [open,O]=useState(initialOpen),[receipt,R]=useState(null),[notice,N]=useState('')
  function close(){O(false);closeExternal?.()}
  function undo(){
@@ -209,7 +215,8 @@ export function WeeklyPlanner({d,day,setDay,update,disabled=false,initialOpen=fa
    undoAdaptation(d,receipt);update();if(receipt.move)setDay(receipt.move.before.date);R(null);N(receipt.move?'Fecha anterior recuperada.':'Se han quitado las sesiones nuevas.')}catch(e){N(e.message);R(null)}
  }
  return <>
- {!initialOpen&&<button className="wide soft w71entry" disabled={disabled} onClick={()=>O(true)}><CalendarRange size={19}/>{reviewSession?'Revisar próxima semana':<span>Planificar<span className="more202"> semana</span></span>}<ChevronRight size={17}/></button>}
+ {!initialOpen&&big&&<button className="go w71entry" disabled={disabled} onClick={()=>O(true)}><span className="disc"><CalendarRange/></span><span>Planificar semana</span></button>}
+ {!initialOpen&&!big&&<button className="wide soft w71entry" disabled={disabled} onClick={()=>O(true)}><CalendarRange size={19}/>{reviewSession?'Revisar próxima semana':<span>Planificar<span className="more202"> semana</span></span>}<ChevronRight size={17}/></button>}
  {notice&&<div className="w71notice" role="status"><span>{notice}</span>{receipt&&<button className="flat" disabled={disabled} onClick={undo}><Undo2 size={16}/>Deshacer</button>}</div>}
  {notice&&reviewSession&&planDay&&<button className="wide flat" onClick={()=>planDay(receipt?.first||day)}>Ver calendario</button>}
  {(open||externalOpen)&&<Sheet title={reviewSession?'Próxima semana':'Planificar semana'} close={close} page><WeekEditor reviewSession={reviewSession} d={d} day={day} disabled={disabled} onSave={(cfg,applied)=>{
@@ -437,7 +444,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  {!preview&&!reviewing&&<button aria-label="Semana siguiente" onClick={()=>move(7)}><ChevronRight size={18}/></button>}
  </div>
  {!preview?<>{!reviewing&&<div className="field week205Field"><i className="fieldBg"/>{overview?<div className="overview726" role="status">
- <Figures rows={[[overview.free,'min','Hueco libre'],[overview.target,'min','Objetivo'],[n(overview.pending),'min','Pendiente']]}/>
+ {figures([[overview.free,'min','Hueco libre'],[overview.target,'min','Objetivo'],[n(overview.pending),'min','Pendiente']])}
  {overview.pending>overview.free&&<p className="note">Faltan al menos {n(overview.pending-overview.free)} min, sin contar las pausas entre tandas.</p>}
  </div>:<p className="note" role="status">Revisa los minutos y las horas para ver el balance.</p>}
  {w.start>=weekDays(today())[0]&&w.targets.some(Boolean)&&<button className="wide flat" disabled={!valid||disabled} onClick={preparePersonal}>Preparar semana personalizada<ChevronRight size={20}/></button>}</div>}
@@ -515,7 +522,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  {!reviewing&&<div className="w71footer w75footer"><button className="wide flat" disabled={!valid||disabled} onClick={()=>save(false)}>Guardar solo los ajustes</button><button className="wide dark" disabled={!valid||disabled} onClick={()=>generate()}>Ver reparto semanal<ChevronRight size={17}/></button></div>}
  </>:<>
  <FatigueHint fatigue={preview.fatigue}/>
- <div className="field week205Field"><i className="fieldBg"/><Figures rows={[[current.slots.length,'','sesiones nuevas'],[current.work,'min','de ejercicios'],[current.minutes-current.work,'min','entre tandas']]}/></div>
+ <div className="field week205Field"><i className="fieldBg"/>{figures([[current.slots.length,'','sesiones nuevas'],[current.work,'min','de ejercicios'],[current.minutes-current.work,'min','entre tandas']])}</div>
  <WeekRhythm preview={preview} selected={selected} options={comparison?.options} personal={comparison?.personal} compare={compareDays} choose={chooseDays} reset={resetDays}/>
  <WeekDistribution preview={preview} selected={selected} toggle={toggleSpacing} baseline={original79.current}/>
  {preview.spacing.length>0&&<p role="status" className="note">Separación activa · {preview.spacing.map(c=>names[c]).join(', ')}. Revisa las fechas seleccionadas. Al volver a ajustar se restablece el reparto.</p>}
