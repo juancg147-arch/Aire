@@ -38,13 +38,15 @@ export const Score=memo(function Score({entry,bpm=60}){
  {i<all.length-1&&<path d={'M'+(x+7)+' '+(y+8)+' q 17 14 33 0'} stroke="currentColor" strokeWidth="1.5" fill="none"/>}{f.bar&&<path d={'M'+(x+24)+' 34v40'} stroke="currentColor"/>}</g>})}
  </svg></div><div className="scoreMeta">{entry.note} · {rhythm.tempo} BPM de referencia · {entry.on} s{rhythm.approx?' · notación aproximada':''}{all.length>shown.length?' · primeros 24 valores, '+all.length+' en total':''}</div></div>
 })
-export function Dynamics({entry,progress=0,animate=true,anchor=0}){
+export function Dynamics({entry,among=[entry],progress=0,animate=true,anchor=0}){
  const points=dynamicProfile(entry),id='reg'+useId().replace(/:/g,''),clip=useRef(null),cursor=useRef(null)
  const x=p=>16+248*p.at/100
  const height=p=>1.5+dynamics.indexOf(p.level)*2.1
- // Un trazo de extremos redondos que se abre y se cierra con la dinámica: la misma línea de la sesión, vista de cerca.
+ // El hueco lo marca la nota más fuerte del recorrido: al pasar de una a otra no se mueve lo de debajo.
+ const most=Math.max(...among.flatMap(e=>dynamicProfile(e).map(height))),mid=Math.max(8,most+1),low=mid+Math.max(most,7)+14
+ // Un trazo de extremos redondos que se abre y se cierra con la dinámica: el aire de la nota.
  const a=height(points[0]),z=height(points.at(-1))
- const shape='M'+points.map(p=>x(p)+' '+(16-height(p))).join('L')+'A'+z+' '+z+' 0 0 1 '+x(points.at(-1))+' '+(16+z)+'L'+[...points].reverse().map(p=>x(p)+' '+(16+height(p))).join('L')+'A'+a+' '+a+' 0 0 1 '+x(points[0])+' '+(16-a)+'Z'
+ const shape='M'+points.map(p=>x(p)+' '+(mid-height(p))).join('L')+'A'+z+' '+z+' 0 0 1 '+x(points.at(-1))+' '+(mid+z)+'L'+[...points].reverse().map(p=>x(p)+' '+(mid+height(p))).join('L')+'A'+a+' '+a+' 0 0 1 '+x(points[0])+' '+(mid-a)+'Z'
  const fraction=Math.min(1,Math.max(0,progress))
  useEffect(()=>{
   if(!animate||!anchor||fraction>=1||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -58,10 +60,10 @@ export function Dynamics({entry,progress=0,animate=true,anchor=0}){
   draw()
   return ()=>cancelAnimationFrame(raf)
  },[animate,anchor,fraction,entry.on,entry.id])
- return <svg className="dyn81" viewBox="0 0 280 51" role="img" aria-label={'Dinámica prevista: '+points.map(p=>p.level).join(' a ')}>
- <defs><clipPath id={id}><rect ref={clip} x="0" y="0" height="32" width={fraction>=1?280:16+248*fraction}/></clipPath></defs>
+ return <svg className="dyn81" viewBox={"0 0 280 "+(low+5)} role="img" aria-label={'Dinámica prevista: '+points.map(p=>p.level).join(' a ')}>
+ <defs><clipPath id={id}><rect ref={clip} x="0" y="0" height={mid*2} width={fraction>=1?280:16+248*fraction}/></clipPath></defs>
  <path className="dynTrack" d={shape}/>
- {animate&&<><path className="dynFill" d={shape} clipPath={'url(#'+id+')'}/><circle className="dynNow" ref={cursor} transform={'translate('+(16+248*fraction)+' 0)'} cy="16" r="6.5"/></>}
- {points.map((p,i)=>{const a=points[i-1],z=points[i+1];return <text key={i} x={x(p)} y="46" className="dynMark" textAnchor="middle" fill="currentColor">{i===0||!z||x(p)-x(a)>21&&x(z)-x(p)>21?p.level:''}</text>})}
+ {animate&&<><path className="dynFill" d={shape} clipPath={'url(#'+id+')'}/><circle className="dynNow" ref={cursor} transform={'translate('+(16+248*fraction)+' 0)'} cy={mid} r="6.5"/></>}
+ {points.map((p,i)=>{const a=points[i-1],z=points[i+1];return <text key={i} x={x(p)} y={low} className="dynMark" textAnchor="middle" fill="currentColor">{i===0||!z||x(p)-x(a)>21&&x(z)-x(p)>21?p.level:''}</text>})}
  </svg>
 }

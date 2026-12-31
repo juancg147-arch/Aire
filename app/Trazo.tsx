@@ -24,7 +24,7 @@ const shape=(items:Item[])=>JSON.stringify(items.map(({c,min,group})=>({c:+(c??1
 const tone=(j:number,{body,at=-1,resting=-1}:Progress)=>body.results?.[j]?.done?'done205':at>=0||resting>=0||body.results?'next205':'ink205'
 // El punto: aquí estás.
 function Here({x,y,width,high,glide}:{x:number;y:number;width:number;high:number;glide?:string}){
- return <em className="here205" data-glide={glide} style={{left:x/width*100+'%',top:y/high*100+'%'}}/>
+ return <i className="here205" data-glide={glide} style={{left:x/width*100+'%',top:y/high*100+'%'}}/>
 }
 // Lo que ya se ha tocado del ejercicio en marcha, encima de su trazo.
 function Wet({stroke,part,width,high,y=0}:{stroke:Part;part:number;width:number;high:number;y?:number}){
@@ -49,7 +49,7 @@ export function SessionScore({high=42,gap=4,ink=.92,write=false,...now}:Progress
  const {body,at=-1,part=0,resting=-1}=now,key=shape(body.items),rows=useMemo(()=>sessionScore(JSON.parse(key),{width:SCORE-12,high,ink}) as Row[],[key,high,ink])
  const [writing,W]=useState(()=>write&&opening()),ref=useJourney(key),all=rows.length*high+(rows.length-1)*gap
  const r=at<0||body.results?.[at]?.done?-1:rows.findIndex(row=>row.parts.some(p=>p.i===at&&!p.rest)),stroke=rows[r]?.parts.find(p=>p.i===at&&!p.rest),y=r*(high+gap),pen=stroke&&penAt(stroke,part,high) as {x:number;y:number}
- return <span className="score205" aria-hidden="true"><svg ref={ref} className={writing?'draw205':undefined} onAnimationEnd={()=>W(false)} viewBox={`0 0 ${SCORE} ${all}`}>{rows.map((row,k)=><g key={k} transform={`translate(0 ${k*(high+gap)})`}>
+ return <span className="score205" style={{'--wide':SCORE/all} as CSSProperties} aria-hidden="true"><svg ref={ref} className={writing?'draw205':undefined} onAnimationEnd={()=>W(false)} viewBox={`0 0 ${SCORE} ${all}`}>{rows.map((row,k)=><g key={k} transform={`translate(0 ${k*(high+gap)})`}>
  {row.parts.map((p,n)=><path key={n} data-i={p.i} className={tone(p.i,now)} fillRule="evenodd" d={p.d}/>)}
  {k<rows.length-1&&<path className={'rest205'+(resting>=0&&+(body.items[row.parts[0].i].group??0)===resting?' now205':'')} transform={`translate(${row.width+4} ${high*.1}) scale(${high/40})`} d={breath}/>}</g>)}</svg>
  {stroke&&pen&&<><Wet {...{stroke,part,y}} width={SCORE} high={all}/><Here x={pen.x} y={y+pen.y} width={SCORE} high={all}/></>}</span>

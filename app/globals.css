@@ -139,7 +139,7 @@ body:has(dialog[open]){overflow:hidden}.planLayout{display:grid;grid-template-co
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* Aire 8.1 · design system: eucalyptus, generous study controls, compact planning */
-:root{--ink:#10312a;--green:#155d50;--muted:#4a645b;--sage:#dfeae2;--paper:#fbfcfa;--line:#dfe6df;--fog:#eef4ef;--rest:#28626d;--amber:#8a5a12;--now:#e2683f;--field:#c9dccf;--track:#a3c1b0;--field-text:#36524a;--key:#f4f8f3;--editorial:"Aire",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--digits:"Aire Cifras","Aire",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-family:"Aire",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:100%;color-scheme:light}
+:root{--ink:#10312a;--green:#155d50;--muted:#4a645b;--sage:#dfeae2;--paper:#faf9f5;--line:#dfe6df;--fog:#eef4ef;--rest:#28626d;--amber:#8a5a12;--now:#e2683f;--field:#c9dccf;--track:#a3c1b0;--field-text:#36524a;--key:#f4f8f3;--editorial:"Aire",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--digits:"Aire Cifras","Aire",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-family:"Aire",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:100%;color-scheme:light;--pen:var(--ink)}
 body{background:var(--paper)}main.shell81{max-width:1280px;padding-inline:clamp(20px,4vw,56px)}h1,h2,h3{letter-spacing:-.04em;font-weight:690}h1{font-size:clamp(2rem,4vw,2.7rem)}h2{font-size:1.55rem}p,.sub,.note{color:var(--muted)}small{text-transform:none;letter-spacing:.015em;font-weight:650;color:var(--muted)}
 button,input,textarea,select{border-color:var(--line);border-radius:13px}button{min-height:44px;font-weight:600;transition:background .16s,box-shadow .16s,transform .12s}.dark{background:var(--green);color:white}.soft,.chosen,.sel{background:var(--sage);color:var(--green)}.flat,.status{color:var(--green)}.hint{color:var(--ink)}.hint p{color:var(--muted)}:focus-visible{outline:3px solid #6faca1}
 section,details,.order{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 3px 20px #20373504}section details,details details{background:var(--fog);border-radius:13px}
@@ -173,12 +173,6 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 .doNow82{background:var(--fog);padding:11px 14px;border-radius:12px;margin:12px 0;display:grid;gap:4px;font-size:.9rem}
 .doNow82 span{color:var(--ink);overflow-wrap:anywhere}
 .routeToggle82{min-height:44px;padding:4px;font-size:.8rem}
-.nextExercise82{padding:12px 14px;border:1px solid var(--line);margin:12px 0}
-.nextExercise82>small{font-size:.78rem;font-weight:650}
-.nextExercise82 .entry{padding:7px 0;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0}
-.nextExercise82 .entry .identity82{flex:1}
-.nextExercise82 .entry>b{white-space:nowrap;font-size:.88rem}
-.nextExercise82 .identity82 .sub{font-size:.76rem}
 .steps82{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:10px}
 .steps82 li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;line-height:1.4;color:var(--ink)}
 .steps82 li>span{display:grid;place-items:center;min-width:25px;height:25px;border-radius:50%;background:var(--sage);color:var(--green);font-weight:700;font-size:.82rem}
@@ -197,12 +191,7 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 @media(min-width:721px) and (max-width:1049px){.study81 .study{grid-template-columns:minmax(195px,230px) minmax(0,1fr)}}
 @media(max-width:720px){main.shell81{padding-inline:12px}.identity82 .sub{font-size:.78rem}.historyBars82{gap:4px}.historyBar82 span{font-size:.72rem}}
 @media(max-width:365px){.metrics82 button b{font-size:.85rem}.identity82>b{font-size:1rem}.historyBar82 b{font-size:.78rem}}
-.desktopNext82{display:none}
-.mobileNext82{display:block}
-.desktopNext82 .nextExercise82{margin-top:0}
-.desktopNext82 .nextExercise82 .entry{flex-wrap:wrap}
-.desktopNext82 .nextExercise82 .entry>b{font-size:.8rem}
-@media(min-width:1050px){.desktopNext82{display:block}.mobileNext82,.mobileSteps82{display:none}}
+@media(min-width:1050px){.mobileSteps82{display:none}}
 
 /* Controles comunes de la revisión B1 */
 .noteFields{border:0;min-width:0;margin:0;padding:0}
@@ -1057,7 +1046,6 @@ main.shell81 h1{font-size:clamp(2rem,5vw,2.5rem)}
 .more203 .metrics82{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));margin:4px 0 10px}
 .more203 .tools{margin:8px 0}.more203 .playerMore{display:grid;gap:8px}.more203 .playerMore .wide{margin:0}
 .more203 .studyContext43{border-top:1px solid var(--line);padding-top:8px}
-.nextExercise82{box-shadow:none}
 
 /* Diario: el día a la izquierda, como en la semana de Plan. */
 .date203{flex:none;display:grid;justify-items:center;align-content:center;width:46px;height:50px;border-radius:12px;background:var(--fog);line-height:1.1}
@@ -1183,11 +1171,11 @@ input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding
 
 @media(max-width:600px){.more203 .playerMore{grid-template-columns:1fr 1fr}.more203 .playerMore .wide{font-size:.86rem;padding:8px;text-wrap:balance}.more203 .playerMore .check{grid-column:1/-1}}
 
-/* V3 · #202 · Propuesta B: una sola línea.
-   La sesión es un trazo, con un tramo por ejercicio y una coma de respiración en cada descanso. El mismo trazo está en Inicio,
-   Estudio, el cierre y Diario; al tocar se ve de cerca y, en las notas largas, se abre en su regulador.
-   Cada pantalla tiene un solo campo de color, para lo que importa ahora. El resto es texto sobre el fondo, sin cajas.
-   `--now` marca dónde estás y no se usa para nada más; siempre lo acompaña un texto o una posición. */
+/* V3 · #202 · El trazo. Propuesta única de Diseño y Coordinación.
+   Cada técnica tiene su dibujo (app/trazo.mjs). Una sesión es la fila de sus dibujos, con una coma de respirar en cada descanso:
+   en la portada está por tocar, en Estudio se entinta mientras se toca y en Diario queda impresa.
+   Cada pantalla tiene un solo campo de color, para lo que importa ahora. El resto es texto sobre el papel, sin cajas.
+   `--now` marca dónde estás y dónde se empieza, y no se usa para nada más; siempre lo acompaña un texto o una posición. */
 /* El espacio de esta letra es estrecho: un poco más, para que las palabras y los puntos respiren. */
 body *{word-spacing:.05em}
 h1,h2,h3,h4{font-weight:640;letter-spacing:-.025em;line-height:1.12}
@@ -1213,43 +1201,56 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .cover :is(.stateB2,.syncMark42){padding:3px 10px;border-radius:12px;background:var(--key);color:var(--ink);font-size:.86rem;font-weight:600;white-space:normal}
 .cover .appointmentMetaB2{display:flex;flex-wrap:wrap;gap:2px 12px;margin:12px 0 0;color:var(--field-text);font-size:1.06rem;line-height:1.35}
 .cover .appointmentMetaB2 b{color:var(--ink);font-size:inherit}
-.cover>.go{margin-right:-8px;padding-right:0}
-.cover>.phrase{margin:clamp(20px,5vw,34px) 0 clamp(14px,4vw,24px)}
-.emptyDayB2.cover{gap:30px;text-align:left}.emptyDayB2.cover .go{justify-content:flex-start;width:auto;margin:0}.go.go>.disc svg{color:white}
+/* Lo que queda por tocar es una funda de disco: verde noche, letra crema y trazos de latón. Lo ya tocado, tinta sobre papel. */
+.sessionCover .cover,.emptyDayB2.cover{--field:#0d3931;--ink:#f6f1e2;--field-text:#c3d8cd;--track:#4b7768;--pen:#f0cf8b}
+.sessionCover .cover :is(.stateB2,.syncMark42){color:#10312a}
+.cover>.score205{width:min(100%,560px,var(--room,1000px)*var(--wide));margin:clamp(20px,5.6vw,34px) 0 clamp(18px,5vw,30px)}
+@media(max-width:720px) and (max-height:760px){
+ .sessionCover .cover{padding-block:18px}.sessionCover .appointmentTopB2{margin-bottom:8px}.sessionCover .cover .appointmentMetaB2{margin-top:8px}
+ .cover>.score205{--room:max(64px,100svh - 516px);margin:14px 0 12px}
+ .sessionCover .go{min-height:64px;font-size:1.34rem}.sessionCover .go>.disc{width:64px;height:64px}
+}
+.coverGo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;width:100%}
+.also205{min-height:48px;margin:0;padding:0 20px;border:0;border-radius:24px;background:#ffffff1a;color:var(--ink);font-size:1.04rem;font-weight:600}
+.sessionRecord .also205{background:var(--key)}
+.emptyDayB2.cover{gap:34px;overflow:hidden;text-align:left}.emptyDayB2.cover .go{justify-content:flex-start;width:auto;margin:0}
+.emptyDayB2.cover>.breath{position:absolute;right:9%;top:50%;width:auto;height:58%;margin:0;transform:translateY(-50%);fill:#1c5245}.emptyDayB2.cover>h3{max-width:9ch}
 .heroAppointmentB2.heroAppointmentB2{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
-.coverMore{display:flex;gap:4px;margin:8px 0 0}.coverMore button{flex:1;justify-content:center;min-height:48px;margin:0;gap:2px;color:var(--green);font-size:1rem}
+.todayHead205{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 2px}.todayHead205>h3.todayTitle202{margin:0}.todayHead205 .flat{min-height:44px;margin:0 -8px 0 0;padding:0 8px;font-size:1rem}
 
-/* El botón de tocar: un disco y su nombre. */
-.go{display:inline-flex;align-items:center;gap:16px;min-height:72px;margin:0;padding:0 24px 0 0;border:0;border-radius:40px;background:transparent;color:var(--ink);font-size:1.36rem;font-weight:640;letter-spacing:-.03em;text-align:left}
-.go>.disc{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--ink);color:white;transition:transform .16s,background-color .2s}
-.go>.disc svg{width:28px;height:28px;margin:0}.go>.disc svg[fill=currentColor]{margin-left:4px}
-.go:hover>.disc{background:#1b4a40}.go:active>.disc{transform:scale(.93)}
+/* Empezar: un disco y su nombre. Es el mismo punto que después recorre la sesión. */
+.go{display:inline-flex;align-items:center;gap:15px;min-height:74px;margin:0;padding:0 8px 0 0;border:0;border-radius:40px;background:transparent;color:var(--ink);font-size:1.42rem;font-weight:640;letter-spacing:-.035em;line-height:1.04;text-align:left}
+.go>span:last-child{width:min-content;overflow-wrap:normal}
+.go>.disc{flex:none;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:var(--now);color:#0d3931;transition:transform .16s,background-color .2s}
+.go.go>.disc svg{width:30px;height:30px;margin:0;color:inherit}.go>.disc svg[fill=currentColor]{margin-left:4px}
+.go:hover>.disc{background:#ee7a52}.go:active>.disc{transform:scale(.93)}
 .go:disabled{opacity:1;color:var(--field-text)}.go:disabled>.disc{background:var(--track)}
 
-/* El trazo de la sesión. */
-.phrase{display:flex;align-items:flex-end;gap:5px;width:100%;color:var(--ink)}
-.phraseGroup{display:flex;align-items:flex-end;gap:3px;flex:1 1 0;min-width:0}
-.phrase i{position:relative;display:block;flex:1 1 0;min-width:4px;font-style:normal}
-.phrase i::after{content:"";display:block;height:var(--thick,10px);border-radius:calc(var(--thick,10px)/2);background:var(--track);transition:background-color .5s}
-.phrase i.done::after{background:currentColor}
-.phrase i>svg{display:block;margin:0 0 9px 1px;stroke-width:2.1}
-.phrase em{position:absolute;left:0;bottom:0;height:var(--thick,10px);min-width:var(--thick,10px);border-radius:calc(var(--thick,10px)/2);background:currentColor;transition:width .9s linear}
-.phrase em::after{content:"";position:absolute;right:calc(var(--thick,10px)*-.3);top:50%;width:calc(var(--thick,10px)*1.6);height:calc(var(--thick,10px)*1.6);margin-top:calc(var(--thick,10px)*-.8);border-radius:50%;background:var(--now)}
-.phraseIcons{--thick:14px}
-.breath{flex:none;align-self:flex-end;width:9px;height:15px;margin:0 1px calc(var(--thick,10px) - 5px);fill:var(--track)}
-.breathNow{fill:var(--now)}
+/* Los trazos: lo hecho y lo que suena, con tinta; lo que falta, en claro. El punto dice por dónde vas. */
+.line205,.score205{position:relative;display:block;width:100%;color:var(--pen)}
+:is(.line205,.score205)>svg{display:block;width:100%;height:auto;overflow:visible}
+:is(.line205,.score205) path{fill:currentColor;transition:fill .5s ease;transform-box:fill-box;transform-origin:0 0}
+:is(.line205,.score205) .rest205{transform-box:view-box}
+:is(.line205,.score205) :is(.next205,.rest205){fill:var(--track)}:is(.line205,.score205) .rest205.now205{fill:var(--now)}
+.wet205.wet205{position:absolute;inset:0}
+.here205{--d:14px;position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:var(--now)}
+.breath{flex:none;width:9px;height:16px;fill:var(--track)}.breathNow{fill:var(--now)}
+/* El de ahora, de cerca. */
+.blockBar .line205,.lean43>.line205{width:auto;margin-inline:7px}
+.clock205{aspect-ratio:360/46;width:auto;margin:clamp(14px,3.8vw,24px) 12px 4px}.clock205 .here205{--d:24px}
+.calm205>i:first-child{position:absolute;inset:50% 0 auto;height:6px;margin-top:-3px;border-radius:3px;background:var(--track)}
+.calm205>i:first-child::after{content:"";display:block;width:calc(var(--part)*100%);height:100%;border-radius:3px;background:var(--pen)}
+.live205 .here205{transition:left 1s linear,top 1s linear}.live205 .wet205{transition:clip-path 1s linear}.live205>i:first-child::after{transition:width 1s linear}
+/* Al abrir Aire, la sesión se escribe sola una vez. */
+.draw205{-webkit-mask:linear-gradient(90deg,#000 46%,transparent 54%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 46%,transparent 54%) 100% 0/220% 100% no-repeat;animation:draw205 1.15s cubic-bezier(.35,.1,.25,1) .12s both}
+@keyframes draw205{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@media(prefers-reduced-motion:reduce){.draw205{-webkit-mask:none;mask:none;animation:none}}
 
-/* Y el tramo que suena, de cerca. */
-.stroke{position:relative;display:block;height:16px;border-radius:8px;background:var(--track)}
-.stroke>i{position:absolute;inset:0 auto 0 0;width:calc(16px + (100% - 16px)*var(--part));border-radius:8px;background:var(--ink)}
-.stroke>i::after{content:"";position:absolute;right:-5px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--now)}
-.strokeLive>i{transition:width 1s linear}
-
-/* Un icono por técnica: el dibujo basta, sin recuadros de colores. */
-.tech203{width:40px;height:40px;border-radius:50%;background:var(--sage);color:var(--ink)}
-.done203.done203{background:var(--ink);color:white}
-.today202 li[aria-current] .tech203,.now202 .tech203:not(.done203){box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
-.mini203{gap:10px;color:var(--ink)}.mini203 .tech203.tech203{width:19px;height:19px;border-radius:0;background:none}.mini203 .tech203 svg{width:19px;height:19px}
+/* Un dibujo por técnica: basta por sí solo, sin recuadros de colores. */
+.tech203.tech203{width:42px;height:42px;border-radius:50%;background:none;color:var(--green)}.tech203>svg{width:100%;height:100%;fill:currentColor}
+.done203.done203{background:none;color:var(--ink)}.done203>svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--ink);color:white;fill:none}
+.today202 li[aria-current] .tech203,.now202 .tech203:not(.done203){box-shadow:none}
+.mini203{gap:3px;margin-top:4px}.mini203 .tech203.tech203{width:28px;height:28px}.mini203 .tech203 svg{width:100%;height:100%}
 
 /* Filas: el nombre manda, el método acompaña y los minutos se leen de lejos. */
 .today202 li{gap:14px;min-height:70px;padding:12px 2px}
@@ -1261,19 +1262,20 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .trackHead.trackHead span{display:flex;align-items:center;gap:8px;margin:0;padding:12px 2px;background:none;color:var(--muted);font-size:.95rem;font-weight:450;text-align:left}.trackHead .breath{align-self:center;margin:0}
 
 /* Estudio. live43 = sesión en marcha · lean43 = Foco · calm200 = descanso.
-   Arriba, el trazo de la sesión; después, qué se toca; y en el campo, el reloj. Lo que se mira al tocar va antes del pliegue. */
+   Arriba, el trazo de la sesión y su tiempo; después, qué se toca; y en el campo, el reloj. Lo que se mira al tocar va antes del pliegue. */
 main.studying81{padding-bottom:calc(116px + env(safe-area-inset-bottom))!important}
 .study81{max-width:1060px;margin:auto;padding-top:calc(6px + env(safe-area-inset-top))}
-.sessionHead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 6px;margin:0}
-.sessionHead .studyBack76{justify-content:flex-start;min-width:44px;min-height:44px;margin:0 0 0 -8px;padding:0 6px;color:var(--ink)}
-.sessionHead>div:not(.cta){display:flex;align-items:baseline;gap:12px}
-main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.08rem;letter-spacing:-.02em;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
-.sessionHead small{flex:none;color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
-.sessionHead .cta{margin:0}.sessionHead .cta:empty{display:none}.sessionHead .cta button{min-height:44px;margin:0;padding:0 14px;background:var(--fog);border:0}
-.studybar{display:grid;gap:6px;margin:4px 0 0}.studybar .tabset{margin:0}
-.blockBar button{display:flex;align-items:center;gap:7px;min-height:44px;margin:0;padding:0 0 0 8px;border:0;background:none;color:var(--muted);font-size:1rem;font-weight:450;text-align:left}
-.blockBar b{color:var(--ink);font-size:1.06rem;font-variant-numeric:tabular-nums}.blockBar button svg{margin:0 0 0 -4px}
-.studybar .phrase{margin:4px 0 2px}
+.top205{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px}
+.top205>:is(.sessionHead,.studybar){display:contents}
+.top205 .studyBack76{grid-area:1/1;justify-content:flex-start;gap:3px;min-width:44px;min-height:44px;margin:0 0 0 -8px;padding:0 6px;color:var(--ink);font-size:1rem}
+.top205 .tabset.tabset{grid-area:1/2;margin:0}
+/* Antes de empezar, el nombre de la sesión; en marcha, lo dice su trazo y queda para el lector de pantalla. */
+.name205{grid-area:2/1/3/3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0}
+main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+.name205 .cta{flex:none;margin:0}.name205 .cta button{min-height:44px;margin:0;padding:0 14px;border:0;background:var(--fog)}
+.top205 .blockBar{grid-area:3/1/4/3}
+.blockBar button{display:block;width:100%;min-height:0;margin:0;padding:12px 0 4px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:450;text-align:left}
+.when205{display:flex;align-items:center;gap:4px;margin-top:7px;font-size:1rem;line-height:1.3}.when205 b{margin-left:auto;color:var(--ink);font-size:1.06rem;font-variant-numeric:tabular-nums}.when205 svg{width:18px;margin:0 -3px 0 0}
 .study81 .study{display:block}.study>aside{display:none}
 
 .study81 .player{margin:clamp(14px,4vw,28px) 0 0;padding:0;border:0;border-radius:0;background:none;color:var(--ink);text-align:left}
@@ -1300,7 +1302,6 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 .dial b{margin:0 0 0 -.02em;font:600 7rem/.84 var(--digits);font-size:min(var(--fit),var(--tall,30svh));letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dial :is(small,span){color:var(--field-text);font-size:1.1rem;font-weight:550;letter-spacing:-.01em;line-height:1.3}
 .dial small{margin-bottom:8px}.dial small .breath{display:inline-block;margin:0 7px -1px 0;vertical-align:baseline}.dial span{margin-top:10px}
-.stage .stroke{margin:clamp(14px,3.6vw,22px) 0 4px}
 .seriesline{margin-top:12px;color:var(--field-text);font-size:1rem;font-variant-numeric:tabular-nums}.seriesline b{color:var(--ink)}
 .transport{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:8px;margin:10px -6px -8px}
 .transport button{justify-content:flex-start;gap:4px;min-height:48px;margin:0;padding:4px 6px;border:0;background:transparent;color:var(--ink);font-size:1rem;font-weight:600;line-height:1.15;text-align:left}
@@ -1317,6 +1318,7 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 .noteTop81 h3{grid-area:2/1;margin:0;white-space:nowrap;font-size:min(17.5cqi,15svh);font-weight:640;line-height:.95;letter-spacing:-.055em}
 .clock82 b{grid-area:2/2;white-space:nowrap;font:600 3.5rem/.95 var(--digits);font-size:min(20cqi,17svh);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right}
 .clock82 small{grid-area:1/1/auto/span 2;margin-bottom:6px;color:var(--ink);font-size:1.1rem;font-weight:600}.clock82 small .breath{display:inline-block;margin:0 7px -1px 0}
+.clock82>span strong{color:var(--ink)}
 :is(.noteTop81,.clock82)>span{grid-area:3/1;margin-top:4px;color:var(--field-text);font-size:.95rem;line-height:1.3;font-variant-numeric:tabular-nums}.clock82>span{grid-area:3/2;text-align:right}
 .longNote81 .score81{margin:16px 0 0;padding:0;border:0;background:none}.longNote81 .scoreMeta{display:none}.longNote81 .scoreScroll{overflow:auto hidden;text-align:left}
 .longNote81 .scoreScroll svg{width:auto;height:min(25cqi,11.5svh);max-height:none;max-width:100%;color:var(--ink)}
@@ -1336,11 +1338,8 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 .studyDock81 button.dark{background:var(--ink);color:white}.studyDock81 button:nth-child(2){gap:12px;font-size:min(1.16rem,5.2vw);letter-spacing:-.02em;text-align:left}
 .studyDock81 button:nth-child(2):not(.dark){background:var(--sage)}.studyDock81 button:nth-child(2) svg{flex:none;width:24px;height:24px;margin:0;fill:currentColor}
 .studyDock81 small{display:block;color:inherit;font-size:.95rem;font-weight:450;font-variant-numeric:tabular-nums;letter-spacing:0}
-.startStrip{grid-template-columns:minmax(0,1fr) auto;padding-left:max(20px,calc((100vw - 760px)/2),env(safe-area-inset-left))}
-.startStrip :is(b,.flat span){display:block}.startStrip .flat{display:block;min-height:56px;margin:0;padding:4px 0;color:var(--ink);text-align:left}.startStrip b{font-size:1.06rem;line-height:1.25;text-wrap:balance}.startStrip .flat span{margin-top:2px;color:var(--muted);font-size:.92rem;font-weight:450;line-height:1.25}
-.startStrip .go{min-height:64px;padding:0 24px 0 8px;gap:12px;background:var(--ink);color:white;font-size:1.16rem}.startStrip .go>.disc{width:36px;height:48px;background:none}.startStrip .go:hover{background:#1b4a40}
+.startStrip>button{justify-self:center;width:100%;max-width:460px;min-height:64px;margin:0;gap:12px;border:0;border-radius:32px;font-size:1.2rem;letter-spacing:-.02em}
 .now202.now202{margin:4px 0;padding:4px 14px 14px;border:0!important;border-radius:24px;background:var(--fog);box-shadow:none}.study81 .narrow>.wide.soft:first-child{margin-top:14px}
-.study81 .nextExercise82{margin:18px 0 0;padding:0;border:0;background:none}.nextExercise82>small{font-size:1rem;color:var(--muted)}
 
 /* Foco: el campo crece hasta ocupar la pantalla. Un verde apagado y tinta, para dos horas; al descansar, aclara. */
 .lean43{position:relative;isolation:isolate;display:flex;flex-direction:column;max-width:760px;min-height:calc(100dvh - 116px - env(safe-area-inset-bottom));--focus:#b7cdbf;--track:#8fb09f;--field-text:#2b483f}
@@ -1355,19 +1354,18 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 .lean43 :is(.method82,.meta43,.tempo43){color:var(--field-text)}.lean43 .mode43{background:#ffffff5c}
 .lean43 .stage{margin-top:auto;padding:14px 0 0}
 .lean43 .player:has(.longNote81){margin-top:clamp(8px,2.2svh,26px)}.lean43 .player:has(.longNote81) h2{font-size:clamp(1.5rem,6.4vw,2.6rem)}.lean43 .player:has(.longNote81) .method82{display:none}.lean43 .player:has(.longNote81) .meta43{margin-top:2px}
-.lean43 .dial{--tall:36svh}.lean43 .stage .stroke{height:20px;border-radius:10px;margin-bottom:10px}
+.lean43 .dial{--tall:36svh}
 .lean43 .transport{margin-bottom:0}
 .next43{justify-content:space-between;gap:10px;min-height:52px;margin:6px 0 0;padding:4px 0;color:var(--ink);font-size:1.04rem;font-weight:550;text-align:left}.next43 span{min-width:0;overflow-wrap:anywhere}
 .lean43 :is(.studyDock81,.startStrip){--bar:var(--focus);transition:background-color .5s ease}.lean43 .studyDock81 button:nth-child(2):not(.dark){background:#ffffff5c}
 .lean43 :is(.hint,.noticeB1){background:var(--key);color:var(--ink)}
 
-@media(max-width:720px){.sessionHead .studyBack76 span,.live43 .sessionHead>div>small{display:none}}
 /* El trazo ya enseña por cuál va: en pantallas estrechas, la cuenta queda para el lector de pantalla. */
 @media(max-width:480px){.focusHead43 .count43{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 /* iPad: la lista a la izquierda, tranquila, y el campo a la derecha. */
 @media(min-width:721px){
- .studybar,.study81 .study{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:28px;align-items:start}
- .studybar{align-items:center;margin-top:10px}.study>aside{display:block;padding-top:26px}
+ .top205,.study81 .study{display:grid;grid-template-columns:minmax(216px,250px) minmax(0,1fr);gap:0 28px;align-items:start}.study>aside{display:block;padding-top:26px}
+ .top205{align-items:center}.top205 .studyBack76{grid-area:1/1;justify-self:start}.top205 .tabset.tabset{grid-area:2/1}.top205 .name205{grid-area:1/2;margin:0}.top205 .blockBar{grid-area:2/2}.live43 .top205 .blockBar{grid-area:1/2/3/3}
  .startStrip,.studyDock81{padding-top:14px}
  .lean43{min-height:calc(100dvh - 128px - env(safe-area-inset-bottom))}
 }
@@ -1381,7 +1379,7 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 }
 /* iPad tumbado: el campo se queda con todo el ancho y lo demás baja. */
 @media(min-width:1000px) and (orientation:landscape){
- .studybar,.study81 .study{grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:44px}.study81 .exerciseColumn{display:block}.study81 .right{margin-top:0}
+ .top205,.study81 .study{grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:0 44px}.study81 .exerciseColumn{display:block}.study81 .right{margin-top:0}
  .study81:not(.lean43) .longNote81{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;align-items:center}.study81:not(.lean43) .noteLine{grid-row:1/span 2}.study81:not(.lean43) .longNote81 .score81{margin:0}
  .study81:not(.lean43) .noteTop81 h3{font-size:9cqi}.study81:not(.lean43) .clock82 b{font-size:10cqi}.study81:not(.lean43) .longNote81 .scoreScroll svg{height:11cqi}
 }
@@ -1389,7 +1387,7 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 @media(min-width:560px) and (max-height:480px) and (orientation:landscape){
  .study81{padding-top:2px}.lean43{min-height:calc(100dvh - 72px)}main.studying81{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
  .studyDock81,.startStrip{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}.studyDock81 button{min-height:52px}
- .studybar{margin-top:0}.study81 .study{display:block}.study81 .study>aside{display:none}.focusHead43{margin:0 0 4px}
+ .study81 .study{display:block}.study81 .study>aside{display:none}.focusHead43{margin:0 0 4px}
  .study81 .player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-auto-rows:min-content;gap:0 24px;margin-top:8px}.study81 .player:has(.longNote81){grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);margin-top:8px}
  .study81 .player>*{grid-column:1}.study81 .player>.stage{grid-column:2;grid-row:1/span 12;align-self:start;margin:0}.study81:not(.lean43) .stage{padding:12px 16px}
  .study81 .player.player h2{font-size:1.7rem}.study81 .player .method82{display:none}.dial{--tall:30svh}.lean43 .dial{--tall:36svh}.guide203{margin-bottom:6px;font-size:1.02rem}
@@ -1398,14 +1396,14 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
  .lean43 .stage:has(.currentNoteActions){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;align-items:center}.lean43 .stage:has(.currentNoteActions)>:not(.transport,.currentNoteActions){grid-column:1/-1}
 }
 @keyframes come202{from{opacity:0}}
-.study81>:not(.fieldBg,.studyDock81,.startStrip,.study,.focusMode,.studybar,.phrase),.studybar>.tabset,.study>aside,.player>:not(.stage),.stage>:not(.fieldBg,.dialArea,.longNote81),.more203{animation:come202 .34s .09s ease backwards}
+.study81>:not(.fieldBg,.studyDock81,.startStrip,.study,.focusMode,.top205,.line205),.top205 :is(.studyBack76,.tabset,.name205,.when205),.study>aside,.player>:not(.stage),.stage>:not(.fieldBg,.dialArea,.longNote81),.more203{animation:come202 .34s .09s ease backwards}
 
 /* Pestañas: un carril y una pieza que se desliza. */
 .tabset.tabset{gap:0;padding:3px;border-radius:24px;background:#e6eee8}.tabset.tabset button{min-height:44px;margin:0;padding:4px 6px;border-radius:21px;color:var(--muted);font-size:1rem;font-weight:550}.tabset.tabset .current{color:var(--ink);font-weight:640}
 .slide203.slide203{--gap203:0px}.slide203::before{inset-block:3px;left:3px;width:calc((100% - 6px)/var(--n));border-radius:21px;box-shadow:0 1px 3px #10312a1f}
 
 /* iPhone pequeño: lo mismo, más junto, para que quepa entero sobre la barra. */
-@media(max-width:365px){.focusHead43 .left43{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.head43 .pdf203{padding-inline:12px}.head43 .pdf203 svg{display:none}:is(.noteTop81,.clock82)>span{font-size:.86rem}.noteLine{gap:0 8px}.startStrip{padding-left:16px}.startStrip .flat{min-height:52px}.startStrip b{font-size:.98rem}.startStrip .flat span{display:none}.startStrip .go{min-height:56px;padding:0 18px 0 4px;gap:4px;font-size:1.04rem}.blockBar button span{display:none}.studyDock81 button:nth-child(2){gap:8px;padding-inline:12px}.studyDock81 button:nth-child(2) svg{width:20px}}
+@media(max-width:365px){.focusHead43 .left43{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.head43 .pdf203{padding-inline:12px}.head43 .pdf203 svg{display:none}:is(.noteTop81,.clock82)>span{font-size:.86rem}.noteLine{gap:0 8px}.startStrip>button{min-height:56px}.studyDock81 button:nth-child(2){gap:8px;padding-inline:12px}.studyDock81 button:nth-child(2) svg{width:20px}}
 /* iPhone con las barras de Safari: el reloj cede unos puntos para que se vea también cómo cambiar de ejercicio. */
 @media(max-width:720px) and (max-height:720px) and (orientation:portrait){
  .study81 .player{margin-top:10px}.study81:not(.lean43) .chips43{margin-top:8px}
@@ -1414,7 +1412,7 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 @media(max-width:720px) and (max-height:600px){
  .study81 .player{margin-top:8px}.study81 .player .method82{display:none}.study81 .player h2{font-size:1.62rem}
  .meta43,.player>:is(.cue203,.aim746,.reference82){margin-top:4px;font-size:.95rem;line-height:1.3}.tempo43{margin-top:6px}.tempo43 b{font-size:1.25rem}
- .study81:not(.lean43) .stage{margin-top:8px;padding:12px 14px}.guide203{margin-bottom:8px;font-size:1.02rem}.study81:not(.lean43) .dial{--tall:17svh}.lean43 .dial{--tall:25svh}.stage .stroke{margin-top:10px}
+ .study81:not(.lean43) .stage{margin-top:8px;padding:12px 14px}.guide203{margin-bottom:8px;font-size:1.02rem}.study81:not(.lean43) .dial{--tall:17svh}.lean43 .dial{--tall:25svh}.clock205{margin-top:10px}
  .longNote81 .score81{margin-top:8px}.longNote81 .scoreScroll svg{height:52px}.ask203{margin-top:6px}.seriesline{margin-top:4px;font-size:.92rem}
  .studyDock81,.startStrip{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.studyDock81 button{min-height:56px}
  main.studying81{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}.lean43{min-height:calc(100dvh - 84px)}.lean43 .player{margin-top:10px}.focusHead43{margin-bottom:6px}
@@ -1451,7 +1449,7 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 .diary202>details>summary{align-items:flex-start;gap:16px;min-height:0;padding-block:18px}
 .date203,.rows204 .date203{width:48px;height:auto;border-radius:0;background:none;line-height:1}.date203 small{font-size:.95rem;font-weight:450}.date203 b,.rows204 .date203 b{margin-top:4px;font-size:1.9rem;font-weight:640;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .diary202 .diaryRow202{flex:1;gap:3px}.diary202 .diaryRow202>b{font-size:1.3rem;font-weight:640;letter-spacing:-.03em;line-height:1.15}.diary202 .diaryRow202>small{font-size:1rem}
-.diaryRow202 .phrase{--thick:8px;margin-top:14px}.diaryRow202 .phrase i>svg{width:17px;height:17px;margin-bottom:6px}
+.diaryRow202 .line205{margin-top:12px}
 .diary202>details>summary::before{margin-top:4px}
 .records203>details>summary>small{font-size:.95rem}.records203>details>summary .identity82 .method82{font-size:.92rem;font-weight:450}
 
@@ -1467,7 +1465,7 @@ main.shell81 .sessionHead h1{flex:0 1 auto;margin:0;overflow:hidden;font-size:1.
 
 /* Cierre: la sesión entera en su trazo y dos cifras. */
 .end202>h3:first-child{margin:0 0 18px;font-size:2rem;line-height:1.02;letter-spacing:-.04em}
-.end202>.phrase{margin:0 0 20px}
+.end202>.line205{margin:0 0 20px}
 .end202 .recap719{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 24px;margin:0 0 8px}.end202 .recap719>*{flex:1 1 100%;min-width:0}.end202 .recap719>.totals719{flex:1 1 150px;display:block}.end202 .recap719>.time719{flex:1 0 max-content;margin:0}
 .recap719 p,.recap719 .totals719 span{font-size:1rem}.recap719 .totals719 span{color:var(--muted);font-weight:450}.end202 .totals719 span{display:block}
 .end202 :is(.totals719 b,.time719){color:var(--muted);font-size:1rem;font-weight:450;line-height:1.3}.end202 :is(.totals719,.time719) strong{display:block;margin-bottom:4px;color:var(--ink);font:600 3.1rem/.95 var(--digits);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1505,12 +1503,76 @@ dialog:has(.w75footer){padding-bottom:0}.w75footer{bottom:0;padding-bottom:max(1
 
 /* iPhone pequeño: cabeceras, cierre y filtros en el ancho que hay. */
 @media(max-width:365px){
- .sessionHead .cta button{width:44px;gap:0;padding:0;font-size:0}.sessionHead>div:not(.cta){gap:8px}.sessionHead small{font-size:.86rem}
- .planHead200{flex-wrap:nowrap}main.shell81 .planHead200.planHead200>h1{font-size:1.9rem;overflow-wrap:normal}.planHead200 .w71entry{padding-inline:12px}
+ .sessionCover .go{gap:10px;min-height:58px;padding-right:0;font-size:1.2rem}.sessionCover .go>.disc{width:58px;height:58px}.sessionCover .go>.disc svg{width:25px;height:25px}.also205{padding:0 14px;font-size:1rem}.coverGo{gap:8px}
+  .planHead200{flex-wrap:nowrap}main.shell81 .planHead200.planHead200>h1{font-size:1.9rem;overflow-wrap:normal}.planHead200 .w71entry{padding-inline:12px}
  .find202{gap:6px}.find202 .purpose185 select{padding:0 28px 0 12px;background-position:right 9px center;letter-spacing:-.02em}.find202>button{padding-inline:10px;gap:5px}
  .end202 .recap719{column-gap:16px}.end202 .recap719>.totals719{flex-basis:130px}.end202 :is(.totals719,.time719) strong{font-size:2.7rem}
  .evolutionB4>.evoFilterB4 .evoFilterTopB4{gap:6px}.evolutionB4>.evoFilterB4>details>summary{padding-inline:2px}.evolutionB4>.evoFilterB4>details>summary>svg{display:none}.evoRangeB4{font-size:.86rem}.evolutionB4>.evoFilterB4 .evoPeriodB4 select{padding:0 26px 0 12px;background-position:right 9px center}
 }
+
+/* Moverse en Estudio: atrás a un lado; al otro, lo siguiente con su nombre. */
+.ways205{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 -6px}
+.ways205 .transport.transport{display:block;margin:0 0 0 -6px}.ways205 .transport:has(>button:first-child:disabled){display:none}
+.next43.next43{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:52px;margin:0 -6px 0 auto;padding:4px 0;border:0;background:none;color:var(--ink);text-align:right}
+.next43>span{min-width:0}.next43 small,.next43 b{display:block}.next43 small{color:var(--field-text);font-size:.95rem;white-space:nowrap}
+.next43 b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1.06rem;line-height:1.2;letter-spacing:-.015em}.next43 svg{flex:none}
+.stage>.next43{width:100%;margin:6px 0 -6px}
+.after205{margin:16px 0 0;color:var(--ink)}.after205 small,.after205 b{display:block}.after205 small{color:var(--field-text);font-size:1rem}.after205 b{font-size:1.3rem;line-height:1.2;letter-spacing:-.025em}
+/* Recorrido de notas terminado: todas a la vista, para anotar con un toque. */
+.over205 h3{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-height:1.1}.over205>p{margin:6px 0 14px;color:var(--field-text)}
+.marks205{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.marks205 button{display:block;min-height:74px;margin:0;padding:8px 4px;border:0;border-radius:20px;background:var(--key);color:var(--muted);text-align:center}
+.marks205 b,.marks205 span{display:block}.marks205 b{color:var(--ink);font-size:1.5rem;letter-spacing:-.04em;line-height:1.15}.marks205 span{font-size:.95rem;font-weight:450}
+.marks205 .good205{background:var(--ink)}.marks205 .good205 :is(b,span){color:white}
+.marks205 .again205{background:#f4e6c8}.marks205 .again205 span{color:#6b4710}
+.over205>.flat{margin:10px 0 0;color:var(--ink)}
+/* Cuando ya no queda reloj que mover, la barra deja solo lo siguiente. */
+.studyDock81:has(>button:nth-child(2):disabled){grid-template-columns:minmax(91px,1fr) minmax(0,3fr)}
+.studyDock81>button:nth-child(2):disabled{display:none}
+
+/* La barra: el trazo de una nota larga señala dónde estás. */
+.shell81 nav[aria-label="Navegación principal"] button{position:relative}
+.shell81 nav[aria-label="Navegación principal"] .navRail184 button::before{content:"";position:absolute;left:50%;bottom:3px;width:34px;height:5px;margin-left:-17px;border-radius:50%;background:var(--ink);transform:scaleX(0);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.shell81 nav[aria-label="Navegación principal"] .navRail184 button.sel{background:none;color:var(--ink);font-weight:640}
+.shell81 nav[aria-label="Navegación principal"] .navRail184 button.sel::before{transform:none}
+/* Todas las secciones: una lista, como las demás. */
+.navList184.navList184.navList184{display:block}
+.navList184.navList184.navList184 button{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:16px;width:100%;min-height:52px;margin:0;padding:5px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.navList184.navList184.navList184 button:last-child{border-bottom:0}.navList184 button>svg{width:24px;height:24px}
+.navList184 button.sel b::after{content:"";display:inline-block;width:30px;height:5px;margin-left:9px;vertical-align:middle;border-radius:50%;background:var(--ink)}
+
+/* Métodos: cada uno, dibujado con lo que trabaja. Arriba, las técnicas se eligen tocando su trazo. */
+.rail205{display:flex;gap:2px;margin:0 -12px;padding:2px 8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:8px;scrollbar-width:none}
+.rail205::-webkit-scrollbar{display:none}
+.rail205 button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:86px;min-height:0;margin:0;padding:6px 0;border:0;border-radius:18px;background:none;color:var(--muted);font-size:.92rem;font-weight:500;line-height:1.15;scroll-snap-align:start}
+.rail205 .tech203.tech203{width:56px;height:56px;padding:7px;border-radius:50%;background:var(--sage);color:var(--ink);transition:background-color .28s,color .28s}
+.rail205 button[aria-pressed=true]{color:var(--ink);font-weight:640}.rail205 button[aria-pressed=true] .tech203{background:#0d3931;color:#f0cf8b}
+.libraryB5{gap:10px}.libLinks202>button[aria-pressed]{gap:5px;border:0;background:none}.libLinks202>button.chosen{color:var(--ink);font-weight:640}.libLinks202>.chosen svg{fill:currentColor}
+.plain202>.libCardB5.libCardB5{padding:8px 0!important}
+.libCardB5 .libOpenB5>span{gap:1px}
+.libOpenB5>span>b{font-size:1.36rem;font-weight:640;line-height:1.1;letter-spacing:-.03em}
+.libCardB5 .libOpenB5>span>small{color:var(--muted);font-size:.98rem}
+.techLine205{display:block;margin:8px 0 2px}.row205{display:block;width:calc(var(--n)*46px - 10px);max-width:100%;height:auto;overflow:visible;fill:var(--ink)}
+.uses202>small{color:var(--muted);font-size:.95rem}
+/* Un método abierto ocupa la página: su nombre, su trazo y su índice, sin marco alrededor. */
+.libCardB5:has(>.libDetailB5):not(#lib-exercise-detail){padding:2px 0 0;border:0;border-radius:0;background:none;box-shadow:none}
+.libCardB5:has(>.libDetailB5) .libOpenB5>span>b{font-size:2.5rem;letter-spacing:-.045em;line-height:1}
+.libCardB5:has(>.libDetailB5) .libOpenB5>span>small{margin-top:5px;font-size:1.04rem}
+.libCardB5:has(>.libDetailB5) .uses202.uses202{display:block;margin-top:8px}.libCardB5:has(>.libDetailB5) .row205{width:calc(var(--n)*66px - 14px)}
+.libCardB5:has(>.libDetailB5) .uses202>small{display:none}
+.libCardB5>.libDetailB5{border:0;margin-top:0}
+.libCardB5 .uses202 .mini203 .tech203.tech203{width:26px;height:26px}
+.indexGroup185 h4 .tech203.tech203{width:36px;height:36px}
+#lib-exercise-detail>.row .tech203.tech203{width:60px;height:60px}
+#lib-exercise-detail>.row .identity82>b{font-size:1.9rem;line-height:1.04;letter-spacing:-.04em}
+@media(min-width:721px){.rail205{margin:0;padding:2px 0;flex-wrap:wrap;overflow:visible}}
+/* Dentro de un método o de un ejercicio, la página es suya: solo queda arriba la vuelta. */
+.narrow:has(>.libraryB5 .libDetailB5)>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.libraryB5:has(.libDetailB5)>.libtabs{display:none}
+#lib-exercise-detail.libCardB5{padding:0;border:0;border-radius:0;background:none;box-shadow:none}#lib-exercise-detail>.row{margin:6px 0 10px}
+.libFiltersB5.libFiltersB5{margin:0;padding:0;border:0;border-block:1px solid var(--line);border-radius:0;background:none;box-shadow:none}.libFiltersB5>summary{min-height:48px;padding:0}
+/* Los números de una nota larga caben en dos líneas; lo demás está al abrirla. */
+.list202 .identity82>.sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 
 /* Diseño · Plan y secundarias (#202). Las mismas piezas: un campo por pantalla, filas abiertas y tinta para lo elegido. */
 /* Plan: las tres vistas son palabras; la raya corta dice en cuál estás. */
