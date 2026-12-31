@@ -1796,7 +1796,7 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 /* En el teléfono, las hojas suben desde abajo: todo el ancho y la acción junto al pulgar. */
 @media(max-width:720px){
  dialog:not(.pageSheet){width:100%;max-width:100%;max-height:min(94dvh,calc(100dvh - 24px));margin:auto 0 0;padding:0 20px max(20px,env(safe-area-inset-bottom));border-radius:32px 32px 0 0}
- dialog.pageSheet{padding-inline:20px}
+ dialog.pageSheet{padding-inline:20px}dialog:not(#x):has(.foot202){padding-bottom:0}.foot202.foot202{margin-inline:-20px;padding-inline:20px}
 }
 /* iPhone pequeño: las mismas cifras, un punto más juntas. */
 @media(max-width:380px){
@@ -1868,3 +1868,11 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 @media(min-width:721px){.choices202 .choice202{padding-right:16px}.choices202 .choice202:nth-child(even){padding-left:20px}.choice202:nth-child(odd){border-left:0}.choice202:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(min-width:681px){dialog .w71 .w71grid>div>h3:first-child{margin-top:12px}}dialog :is(.series737,.transfer735){max-width:none;margin-inline:0}
 :root dialog .grid:has(input[type=date]){grid-template-columns:repeat(auto-fit,minmax(min(100%,8.1rem),1fr))}
+/* El pie de Resultado y Resumen, como en las demás hojas. */
+.foot202{margin-inline:-22px;padding-inline:22px;border-top:0;box-shadow:0 -10px 10px -4px var(--paper)}.recap719 p{text-wrap:balance}
+/* Organizar sesión: una fila por ejercicio; tocarla abre sus opciones. */
+section.queueGroup.queueGroup{margin:26px 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}.queueGroup>.row{align-items:baseline;margin:0;padding-bottom:10px}.queueGroup>.row>b{font-size:1.3rem;font-weight:640;letter-spacing:-.03em}.queueGroup>.row>span{color:var(--muted)}
+.queueRow.queueRow{position:relative;padding:14px 0;border-top:1px solid var(--line)}.queueRow>:is(b,small){display:block;padding-right:40px}.queueRow>b{font-size:1.1rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}.queueRow>small{margin:3px 0 0;font-size:.95rem;line-height:1.35}
+:root dialog .queueRow>details:not(.choice716,.arrangeDetails){margin:0;border:0}:root dialog .queueRow>details:not(.choice716,.arrangeDetails)>summary{position:absolute;inset:0 0 auto;justify-content:flex-end;height:66px;padding:0;font-size:0}
+:root dialog .queueRow>details:not(.choice716,.arrangeDetails)[open]{padding:12px 0 4px}.queueRow .grid.grid.grid{margin:0}.queueGroup>.wide{border-top:1px solid var(--line);border-radius:0;background:none;justify-content:flex-start;padding-inline:0;font-size:1.06rem;font-weight:600}
+
