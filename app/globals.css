@@ -944,12 +944,12 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 .find202{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:8px 0 4px}
 .find202 .purpose185>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .find202>button{min-height:44px;margin:0;font-size:.9rem;padding-inline:12px}
-.libLinks202{display:flex;align-items:center;gap:2px;min-height:44px;margin:0 4px}
+.libLinks202{display:flex;align-items:center;gap:2px;min-height:44px;margin:0}
 .libLinks202>:first-child{margin-right:auto}
-@media(max-width:360px){.libLinks202{gap:0;margin-inline:0}.libLinks202>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.libLinks202>button:nth-child(2){margin-right:auto}.libLinks202>button:first-child{flex:1 0 100%;justify-content:flex-start}.libLinks202:has(>button:first-child){flex-wrap:wrap}.libLinks202>button{padding-inline:6px}}
+@media(max-width:360px){.libLinks202{gap:0;margin-inline:0}.libLinks202>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.libLinks202>button:nth-child(2){margin-right:auto}.libLinks202>button{padding-inline:6px}.libLinks202>span+button{padding-left:0}}
 .libLinks202>span{color:var(--muted);font-size:.88rem}
-.libLinks202>button{margin:0;padding:8px;font-size:.88rem;min-height:44px;white-space:nowrap}
-.libLinks202>button:first-child{padding-inline:0 8px}
+.libLinks202>button{gap:5px;margin:0;padding:8px;font-size:.88rem;min-height:44px;white-space:nowrap}
+.libLinks202>button:first-child{padding-inline:0 8px}.libLinks202>button:last-child{margin-right:-8px}
 .libraryB5>.tabset{margin:0}.libraryB5>:is(.libSearchB5,.find202,.libLinks202),.libraryB5>.plain202{margin-block:0}.find202 .purpose185 select{margin:0}
 .plain202>.libCardB5.libCardB5{padding:2px 6px 2px 14px!important}
 .libCardB5 .libOpenB5{gap:10px;min-height:68px}
@@ -1556,9 +1556,9 @@ dialog:has(.w75footer){padding-bottom:0}.w75footer{bottom:0;padding-bottom:max(1
 .navList184 button.sel b::after{content:"";display:inline-block;width:30px;height:5px;margin-left:9px;vertical-align:middle;border-radius:50%;background:var(--ink)}
 
 /* Métodos: cada uno, dibujado con lo que trabaja. Arriba, las técnicas se eligen tocando su trazo. */
-.rail205{display:flex;gap:2px;margin:0 -12px;padding:2px 8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:8px;scrollbar-width:none}
+.rail205{display:flex;gap:16px;margin:0 -12px;padding:2px 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:12px;scroll-behavior:smooth;scrollbar-width:none}
 .rail205::-webkit-scrollbar{display:none}
-.rail205 button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:90px;min-height:0;margin:0;padding:6px 0;border:0;border-radius:18px;background:none;color:var(--muted);font-size:.88rem;font-weight:500;line-height:1.15;scroll-snap-align:start}
+.rail205 button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:56px;min-height:0;margin:0;padding:6px 0;border:0;border-radius:18px;background:none;color:var(--muted);font-size:.88rem;font-weight:500;line-height:1.15;scroll-snap-align:start}
 .rail205 .tech203.tech203{width:56px;height:56px;padding:7px;border-radius:50%;background:var(--sage);color:var(--ink);transition:background-color .28s,color .28s}
 .rail205 button[aria-pressed=true]{color:var(--ink);font-weight:640}.rail205 button[aria-pressed=true] .tech203{background:#0d3931;color:#f0cf8b}
 .libraryB5{gap:10px}.libLinks202>button[aria-pressed]{gap:5px;border:0;background:none}.libLinks202>button.chosen{color:var(--ink);font-weight:640}.libLinks202>.chosen svg{fill:currentColor}
@@ -1576,15 +1576,21 @@ dialog:has(.w75footer){padding-bottom:0}.w75footer{bottom:0;padding-bottom:max(1
 .libCardB5:has(>.libDetailB5) .uses202>small{display:none}
 .libCardB5>.libDetailB5{border:0;margin-top:0}
 .libCardB5 .uses202 .mini203 .tech203.tech203{width:26px;height:26px}
-.indexGroup185 h4 .tech203.tech203{width:36px;height:36px}
+.libDetailB5 .indexGroup185{margin-top:26px}.libDetailB5 .indexGroup185 h4{gap:12px;margin:0;padding-bottom:10px;font-size:1.06rem;font-weight:640}.indexGroup185 h4 .row205{flex:none;height:32px;margin:-5px 0}
 #lib-exercise-detail>.row .tech203.tech203{width:60px;height:60px}
-#lib-exercise-detail>.row .identity82>b{font-size:1.9rem;line-height:1.04;letter-spacing:-.04em}
-@media(min-width:721px){.rail205{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin:0;padding:2px 0;overflow:visible}.rail205 button{width:auto;font-size:.84rem}}
+#lib-exercise-detail>.row .identity82>b{font-size:min(1.9rem,7.4vw);line-height:1.04;letter-spacing:-.04em}@media(max-width:365px){#lib-exercise-detail>.row .tech203.tech203{width:48px;height:48px}}
+@media(min-width:721px){.rail205{justify-content:space-between;gap:0;margin:0;padding:2px 0;overflow:visible}}
 /* Dentro de un método o de un ejercicio, la página es suya: solo queda arriba la vuelta. */
 .narrow:has(>.libraryB5 .libDetailB5)>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.libraryB5:has(.libDetailB5)>.libtabs{display:none}
+/* Métodos y Ejercicios son el título: en tinta, lo que se lee; la raya corta lo señala. */
+.shell81 .narrow:has(>.libraryB5)>h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.libraryB5>.libtabs.tabset{display:flex;gap:clamp(16px,5vw,30px);width:max-content;max-width:100%;margin:clamp(2px,1.2vw,14px) 0 6px;padding:0;border-radius:0;background:none}
+.libraryB5>.libtabs.tabset button{position:relative;flex:none;min-height:56px;padding:0 0 .34em;border-radius:8px;background:none;font-size:clamp(1.9rem,8.8vw,2.9rem);font-weight:640;line-height:1.05;letter-spacing:-.045em}
+.libraryB5>.libtabs button::after{content:"";position:absolute;left:2px;bottom:2px;width:30px;height:4px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:0;transition:transform .3s cubic-bezier(.3,.8,.25,1)}.libraryB5>.libtabs .current::after{transform:none}.libraryB5>.libtabs.tabset .current{box-shadow:none}
+.libraryB5:has(.libDetailB5)>.libtabs.tabset{display:none}
+.libDetailB5>.plain202:has(*)+.libHistoryB5{margin-top:0;padding-top:16px;border-top:0}
 #lib-exercise-detail.libCardB5{padding:0;border:0;border-radius:0;background:none;box-shadow:none}#lib-exercise-detail>.row{margin:6px 0 10px}
-.libFiltersB5.libFiltersB5{margin:0;padding:0;border:0;border-block:1px solid var(--line);border-radius:0;background:none;box-shadow:none}.libFiltersB5>summary,.libFiltersB5[open]>summary{min-height:48px;margin:0;padding:12px 0;line-height:24px}
+.libFiltersB5.libFiltersB5{margin:0;padding:0;border:0;border-block:1px solid var(--line);border-radius:0;background:none;box-shadow:none}.libFiltersB5.libFiltersB5:has(+.plain202){margin-bottom:-10px;border-bottom:0}.libFiltersB5>summary,.libFiltersB5[open]>summary{min-height:48px;margin:0;padding:12px 0;line-height:24px}
 @media(max-width:560px){
  .list202 .item202:not(.now202){position:relative;grid-template-columns:minmax(0,1fr)}.list202 .item202:not(.now202) .open202{min-height:78px}
  .list202 .item202:not(.now202) .min202{align-self:flex-start;min-width:82px;padding-top:1px;text-align:right}
