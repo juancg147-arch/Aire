@@ -44,6 +44,11 @@ async function journey(browser,[name,device],file){
   await p.waitForTimeout(1300);await button(/^Pausar/).click();const left=await seconds();assert(left<480)
   await p.reload();await clean();await button(/Volver al estudio|Reanudar|Continuar/).click();await study.waitFor()
   assert.match(await p.locator('.player h2').innerText(),/Canto ficticio/);const now=await seconds();assert(now<=left&&now>=left-3,'el reloj se conserva: '+left+' → '+now)
+  // F7.3: recargar mantiene la elección explícita. Para comprobar Guiado hay que salir de Foco.
+  await button('Salir de Foco').waitFor()
+  await visible('Canto tras recargar en Foco','.player h2','.mode43','.tempo43','.dial')
+  assert.equal(await p.locator('.metrics82').count(),0,'al recuperar Foco no aparecen los parámetros de Guiado')
+  await button('Salir de Foco').click()
   await visible('Canto en Guiado','.player h2','.mode43','.metrics82','.dial')
   assert.equal(await p.getByText('Cómo hacerlo').count(),0,'sin indicaciones propias no hay frases genéricas')
   // Registrar desde Foco mantiene Foco; el descanso entre tandas también se ve entero.
