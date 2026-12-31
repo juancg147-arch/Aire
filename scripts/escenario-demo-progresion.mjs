@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import {previewFixture} from './preview-fixture.mjs'
 import {addDays,weekDays,addScheduledPlan,setOccurrenceState} from '../app/agenda.mjs'
 import {begin} from '../app/engine.mjs'
+import {exerciseId} from '../app/identity.mjs'
 import {guideItem} from '../app/catalogue.mjs'
 import {units} from '../app/guides.js'
 import {weekOptions} from '../app/week.mjs'
@@ -40,7 +41,9 @@ export function demo(now=today()){
   const s=begin(c,p,draft,d.agenda.at(-1))
   Object.assign(s,{date,done:true,before:2,after:4,...extra});s.timer.at=0
   s.results.forEach((r,i)=>{const b=s.items[i],key=list.map(x=>x[0])[i]
-   Object.assign(r,{done:true,elapsed:b.min*60,timedPlay:b.min*35,timedRest:b.min*25,timedOther:0,rating:4,...results[key]})})
+   Object.assign(r,{done:true,elapsed:b.min*60,timedPlay:b.min*35,timedRest:b.min*25,timedOther:0,rating:4,...results[key]})
+   // Al registrar, Aire pide el tempo real: sin él, la semana siguiente no tendría con qué comparar.
+   if(b.bpm&&b.kind!=='long'&&!r.bpm&&!r.sets?.some(x=>x.bpm))r.bpm=b.bpm})
   d.sessions.push(s)
  }
  const habitual=[['largas',8],['bending',5],['flujo',8],['pedales',4],['flex',10],['clarke',10]]
@@ -70,7 +73,7 @@ export function demo(now=today()){
  day(1,5,'Semana 4 · cambiada a mano',habitual,{},{note:'Ficticio: hoy menos Clarke y más flujo'},items=>items.map(b=>b.c===5?{...b,min:5}:b.c===3?{...b,min:13}:b))
 
  // Objetivos guardados de cada semana y de la que empieza, sin ninguna sesión puesta.
- const choices=weekOptions(d),pick=k=>{const b=routine[k](),x=choices[b.c].find(e=>e.b.name===b.name);return x?.id}
+ const choices=weekOptions(d),pick=k=>{const b=routine[k](),same=choices[b.c].filter(e=>e.b.name===b.name);return (same.find(e=>e.id===exerciseId(b))||same[0])?.id}
  const exercises=Array(10).fill('')
  for(const k of Object.keys(routine)){const id=pick(k);if(id)exercises[routine[k]().c]=id}
  const weekly=(start,budgets,targets)=>({start,budgets,times:Array(7).fill(''),targets,exercises:[...exercises],priorities:Array(10).fill(false),block:30,pause:5,cycle:''})
@@ -82,6 +85,9 @@ export function demo(now=today()){
   weekly(addDays(monday,-7),[55,60,0,0,55,55,0],usual),
   weekly(monday,[55,55,55,55,0,55,0],[0,28,18,28,36,36,0,0,0,14])
  ]
+ // La semana en curso parte del mismo pulso y condiciones que el historial; así Aire puede compararlos.
+ const current=d.weeklyPlans.at(-1);current.tempi=Array(10).fill(null);current.settings=Array(10).fill(null)
+ for(const k of ['flex','clarke']){const {c,bpm,sub,articulation,reg}=routine[k]();current.tempi[c]=Number(bpm);current.settings[c]={id:exercises[c],sub,articulation,...(reg?{reg}:{})}}
  d.sessions.sort((a,b)=>a.date.localeCompare(b.date))
  if(!currentDiary(d))throw Error('La demostración no es un diario válido.')
  return d
