@@ -917,7 +917,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  border:1px solid #82aea1;
 }
 .lean43 .focusMode .player :is(.currentNoteActions,.restControlsB3) button.soft {background:#d5eee3;color:#12382d}
-.lean43 .focusMode .player>.flat {color:var(--focus-sub)}
+.lean43 .focusMode .player>:is(.flat,p) {color:var(--focus-sub)}
 .lean43 .focusMode .transport button:not(.dark) {color:var(--focus-text);border-color:#82aea1;background:transparent}
 .lean43 .focusMode .transport button.dark {color:#0b3831;background:var(--focus-accent);border-color:transparent;border-radius:32px}
 .lean43 .focusMode .player button:focus-visible {outline:3px solid #ffefcd;outline-offset:2px}
