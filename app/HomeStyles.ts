@@ -64,8 +64,9 @@ export const homeStyles = `
 [data-aire-home] .emptyDayB2 h3 {max-width:62%;margin:0;color:#f6f1e2;font:650 2rem/1.02 var(--title);letter-spacing:-.018em}
 /* La portada es una funda de disco: el título, la sesión dibujada y una sola acción.
    Las primeras siete filas comparten el fondo; los controles, avisos y textos siguen siendo los de Appointment. */
+[data-aire-home] .sessionCover {container-type:inline-size}
 [data-aire-home] .sessionCover .heroAppointmentB2 {
-  --inset:clamp(18px,5vw,30px);
+  --inset:clamp(18px,5cqi,30px);
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
   padding:0;
@@ -108,7 +109,7 @@ export const homeStyles = `
   grid-row:3;
   color:#f6f1e2;
   margin:12px var(--inset) 0;
-  font:650 clamp(2.5rem,11.4vw,3.6rem)/.98 var(--title);
+  font:650 clamp(2.15rem,12.1cqi,3.6rem)/.98 var(--title);
   letter-spacing:-.022em;
   text-wrap:balance;
   -webkit-hyphens:auto;
@@ -189,7 +190,7 @@ export const homeStyles = `
 [data-aire-home] .sessionCover .appointmentActionsB2 {margin-top:10px}
 [data-aire-home] .sessionCover :focus-visible,
 [data-aire-home] .emptyDayB2 :focus-visible {outline:3px solid #fff;box-shadow:0 0 0 7px #155d50}
-@media (min-width:721px) {
+@container (min-width:600px) {
   [data-aire-home] .sessionCover .heroAppointmentB2 {
     grid-template-columns:auto auto minmax(46%,1fr);
     grid-template-rows:auto auto auto auto minmax(58px,1fr);
@@ -224,9 +225,8 @@ export const homeStyles = `
   [data-aire-home] .calendarActionsB2 {flex-wrap:wrap}
   [data-aire-home] .weekB2 {margin-bottom:12px;box-shadow:none}
 }
-@media (max-width:360px) {
+@container (max-width:340px) {
   [data-aire-home] .sessionCover .heroAppointmentB2 {--inset:16px}
-  [data-aire-home] .sessionCover .heroAppointmentB2>h2 {font-size:2.15rem}
   [data-aire-home] .sessionCover .heroAppointmentB2>.appointmentMetaB2 {margin-top:5px;font-size:.9rem;line-height:1.3}
   [data-aire-home] .sessionCover .appointmentMetaB2 b {font-size:.9rem}
   [data-aire-home] .sessionCover .score205 {margin-block:8px 10px}

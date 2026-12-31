@@ -38,7 +38,8 @@ import {AlsoLine} from './AlsoFields'
 import {Adapt,Tasks,Previous} from './practice'
 import {SourceLinks,SourcePdf} from './SourceAccess'
 import {TechIcon} from './TechIcon'
-import {Glide,TravelLine,StrokeDial,Dusk} from './Trazo'
+import {TravelLine,StrokeDial} from './Trazo'
+import {Dusk,Glide} from './Paso'
 
 const ratingText=['Sin valorar','No realizable','Interrupciones frecuentes','Completo con fallos','Limpio y cómodo','Limpio, repetible tras pausa']
 export function ResultPanel({s,index,fields,close,save,check}){
@@ -308,7 +309,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  const plan=route?many(route.length,'nota')+(even?' de '+route[0].on+' s'+(route[0].off>0?', con '+route[0].off+' s de pausa':''):''):q.openClock?'A tu ritmo: el reloj solo cuenta':series?many(q.count,'repetición','repeticiones')+' de '+v.play+' s'+(v.rest>0?', con '+v.rest+' s de pausa':''):''
  const guide=paused||late||v.reason||s.notice?null
   :v.countdown?'Prepárate'+(route&&note?': empiezas con '+note:'')+'.'
-  :!live?(v.elapsed?'En pausa. Pulsa Seguir para continuar.':(plan?plan+'. Pulsa ':'Cuando quieras, pulsa ')+(active?'Seguir':'Iniciar')+'.')
+  :!live?(v.elapsed?'En pausa. Pulsa Seguir para continuar.':active?(plan?plan+'. Pulsa ':'Cuando quieras, pulsa ')+'Seguir.':plan&&plan+'.')
   :q.otherMode?'Este tiempo no cuenta como ejecución.'
   :series&&q.resting?'Descansa. '+(q.i+1<q.count?'Ahora viene '+(route?seq[q.i+1]:'la repetición '+(q.i+2))+'.':'Era la última.')
   :route?verb+' '+note+(d.noDynamics?' hasta que acabe el reloj.':' hasta el final de la barra.')

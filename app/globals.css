@@ -332,10 +332,6 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 @media(min-width:700px){.libActionsB5{grid-template-columns:repeat(3,minmax(0,1fr))}.libActionsB5 button:last-child{grid-column:auto}.libCardB5{padding:14px 18px}}
 
 /* V3 · #185 · Métodos: cubiertas tipográficas propias, filtro por técnica e índice. */
-.libOpenB5>.cover185{flex:none;display:grid;place-items:center;width:42px;height:54px;margin-right:6px;border-radius:4px 9px 9px 4px;border-left:4px solid #0003;color:#faf9f5;font:600 1.15rem/1 Georgia,"Times New Roman",serif;background:#155d50}
-.libOpenB5>.tone185-1{background:#142f2a}.libOpenB5>.tone185-2{background:#85582a}.libOpenB5>.tone185-3{background:#3b5a78}
-.libOpenB5>.cover185+span{flex:1}
-.purpose185{display:block;margin:0}.purpose185 select{font-size:16px;min-height:44px;width:100%;max-width:100%;min-width:0}
 .libDetailB5 .libSearchB5{margin-top:10px}.indexGroup185{margin-top:16px}.indexGroup185 h4{margin:0;padding-bottom:4px;border-bottom:1px solid #b9cdc5}
 .libItemB5 .status185{display:block;margin-top:4px;color:var(--muted);font-size:.82rem;font-weight:400}
 
@@ -1164,23 +1160,17 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 .plain202>.w71history>summary>.w75progress{grid-column:1;margin-top:0}
 
 /* Métodos: buscar en una línea y una fila por método. */
-.find202{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:8px 0 4px}
-.find202 .purpose185>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.find202>button{min-height:44px;margin:0;font-size:.9rem;padding-inline:12px}
 .libLinks202{display:flex;align-items:center;gap:2px;min-height:44px;margin:0 4px}
 .libLinks202>:first-child{margin-right:auto}
 @media(max-width:360px){.libLinks202{flex-wrap:wrap}.libLinks202>button:first-child{flex:1 0 100%;justify-content:flex-start}}
 .libLinks202>span{color:var(--muted);font-size:.88rem}
 .libLinks202>button{margin:0;padding:8px;font-size:.88rem;min-height:44px;white-space:nowrap}
 .libLinks202>button:first-child{padding-inline:0 8px}
-.libraryB5>.tabset{margin:0}.libraryB5>:is(.libSearchB5,.find202,.libLinks202),.libraryB5>.plain202{margin-block:0}.find202 .purpose185 select{margin:0}
+.libraryB5>.tabset{margin:0}.libraryB5>:is(.libSearchB5,.libLinks202),.libraryB5>.plain202{margin-block:0}
 .plain202>.libCardB5.libCardB5{padding:2px 6px 2px 14px!important}
 .libCardB5 .libOpenB5{gap:10px;min-height:68px}
 .libCardB5 .uses202.uses202{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .libCardB5:has(>.libDetailB5) .uses202.uses202{display:none}
-.libOpenB5>.cover185{width:36px;height:46px;font-size:1rem;margin-right:2px}
-.libOpenB5>.tone185-3{background:#28626d}
-.libCardB5:has(>.libDetailB5) .libOpenB5>svg{transform:rotate(-90deg)}
 .libDetailB5>p:first-child{margin-top:12px}
 .libDetailB5 .indexGroup185 h4{font-size:.86rem;color:var(--muted);margin:18px 0 0;padding-bottom:6px;border-color:var(--line)}
 .libDetailB5 .libItemB5{padding-block:11px}
@@ -1499,8 +1489,8 @@ main.shell81 h1{font-size:clamp(2.3rem,6vw,3rem)}
  .top205{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 14px;margin-bottom:10px}
  .top205>.sessionHead.sessionHead,.top205>.studybar.studybar{display:contents}
  .top205 .sessionHead .studyBack76.studyBack76{grid-area:1/1;align-self:center;margin:0}
- .top205 .studybar .tabset.tabset{grid-area:1/2;margin:0;padding:3px}
- .top205 .tabset button{min-height:38px}
+ .top205 .studybar .tabset.tabset{grid-area:1/2;margin:0;padding:2px}
+ .top205 .tabset button{min-height:44px}
  .top205 .blockBar{grid-area:3/1/4/3}
  .top205 .sessionHead>div:nth-child(2){grid-area:2/1/3/3;margin:6px 0 2px}
  .live43 .top205 .sessionHead>div:nth-child(2){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -1588,3 +1578,36 @@ main.shell81 h1{font-size:clamp(2.3rem,6vw,3rem)}
 .lean43.lean43{background:none}.lean43::before{animation:fade203 .42s ease}
 .held205.held205>*,.held205 .dial.dial>svg{animation:none}.held205.held205>:not(.dialArea,.longNote81){animation:fade203 .36s ease .1s backwards}
 .rest81 .restControlsB3{display:flex;justify-content:center}.rest81 .restControlsB3 button{min-width:200px;border-radius:26px}
+
+/* Métodos: cada uno, dibujado con lo que trabaja. Arriba, las técnicas se eligen tocando su trazo. */
+.rail205{display:flex;gap:2px;margin:0 -12px;padding:2px 8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:8px;scrollbar-width:none}
+.rail205::-webkit-scrollbar{display:none}
+.rail205 button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;min-height:0;margin:0;padding:6px 0;border:0;border-radius:16px;background:none;color:var(--muted);font-size:.8rem;font-weight:500;line-height:1.2;scroll-snap-align:start}
+.rail205 .tech203.tech203{width:54px;height:54px;padding:6px;border-radius:50%;background:var(--fog);transition:background-color .28s,color .28s}
+.rail205 button[aria-pressed=true]{color:var(--ink);font-weight:700}.rail205 button[aria-pressed=true] .tech203{background:var(--cover);color:var(--laton)}
+.libraryB5{gap:10px}.libLinks202>button[aria-pressed]{gap:5px;border:0;background:none}.libLinks202>button.chosen{color:var(--ink);font-weight:700}.libLinks202>.chosen svg{fill:currentColor}
+.plain202>.libCardB5.libCardB5{padding:6px 0!important}
+.libCardB5 .libOpenB5>span{gap:1px}
+.libOpenB5>span>b{font-family:var(--title);font-weight:650;font-size:1.3rem;line-height:1.1;letter-spacing:-.012em}
+.libCardB5 .libOpenB5>span>small{font-size:.92rem;color:var(--muted)}
+.techLine205{display:block;margin:8px 0 2px}.row205{display:block;width:calc(var(--n)*46px - 10px);max-width:100%;height:auto;overflow:visible;fill:var(--green)}
+.uses202>small{color:var(--muted);font-size:.86rem}
+/* Un método abierto ocupa la página: su nombre, su trazo y su índice, sin marco alrededor. */
+.libCardB5:has(>.libDetailB5):not(#lib-exercise-detail){padding:2px 0 0;border:0;border-radius:0;background:none;box-shadow:none}
+.libCardB5:has(>.libDetailB5) .libOpenB5>span>b{font-size:2.3rem;letter-spacing:-.02em;line-height:1}
+.libCardB5:has(>.libDetailB5) .libOpenB5>span>small{margin-top:5px;font-size:1rem}
+.libCardB5:has(>.libDetailB5) .uses202.uses202{display:block;margin-top:8px}.libCardB5:has(>.libDetailB5) .row205{width:calc(var(--n)*66px - 14px)}
+.libCardB5:has(>.libDetailB5) .uses202>small{display:none}
+.libCardB5>.libDetailB5{border:0;margin-top:0}
+#lib-exercise-detail>.row .identity82>b,.identity82.big205>b{font-family:var(--title);font-weight:650;font-size:1.75rem;line-height:1.05;letter-spacing:-.015em}
+@media(min-width:721px){.rail205{margin:0;padding:2px 0;flex-wrap:wrap;overflow:visible}}
+/* Todas las secciones: una lista, como las demás. */
+.navList184.navList184{display:block}
+.navList184.navList184 button{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:16px;width:100%;min-height:52px;margin:0;padding:5px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.navList184.navList184 button:last-child{border-bottom:0}.navList184 button>svg{width:24px;height:24px}
+.navList184.navList184 button.sel{background:none}.navList184 button.sel b{color:var(--green)}.navList184 button.sel b::after{content:"";display:inline-block;width:30px;height:5px;margin-left:9px;vertical-align:middle;border-radius:50%;background:var(--green)}
+/* Dentro de un método o de un ejercicio, la página es suya: solo queda arriba la vuelta. */
+.narrow:has(>.libraryB5 .libDetailB5)>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.libraryB5:has(.libDetailB5)>.libtabs{display:none}
+#lib-exercise-detail.libCardB5{padding:0;border:0;border-radius:0;background:none;box-shadow:none}#lib-exercise-detail>.row{margin:6px 0 10px}
+.libFiltersB5.libFiltersB5{margin:0;padding:0;border:0;border-block:1px solid var(--line);border-radius:0;background:none;box-shadow:none}.libFiltersB5>summary{min-height:48px;padding:0}
