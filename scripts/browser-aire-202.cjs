@@ -24,7 +24,7 @@ async function journey(browser,name){
   // Métodos: el abierto se lee solo y se vuelve a la misma fila.
   await nav('Métodos');const cards=p.locator('.libCardB5'),all=await cards.count();assert(all>5)
   const open=cards.nth(5),title=await open.locator('.libOpenB5 b').innerText();await open.locator('.libOpenB5').click();await p.getByRole('heading',{name:/^Índice · /}).waitFor();assert.equal(await cards.count(),1);assert.equal(await cards.locator('.libOpenB5 b').innerText(),title);await look('metodo')
-  await button('Todos los métodos').click();assert.equal(await cards.count(),all);await p.waitForTimeout(150);assert(await cards.nth(5).evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}),'vuelve a la fila de partida')
+  await button('Todos los métodos').click();assert.equal(await cards.count(),all);await p.waitForTimeout(150);assert(await cards.nth(5).locator('.libOpenB5').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=-.5&&r.bottom<=innerHeight}),'vuelve a la fila de partida')
   // Diario y Evolución: periodo y filtros juntos, sin tarjeta de por medio.
   for(const x of ['Diario','Evolución']){await nav(x);await seen(p.locator('.evoFilterB4 select').first(),'periodo');await seen(p.locator('.evoFilterB4 summary'),'filtros')}
   // Evolución: el progreso de un ejercicio se elige arriba. Diario: sin el archivo del diario anterior, que está en Ajustes.
