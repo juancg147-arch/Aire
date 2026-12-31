@@ -1968,4 +1968,4 @@ input[type=radio]:not(#x){-webkit-appearance:none;appearance:none;flex:none;box-
  .list202 .trackHead>span{grid-area:1/2;padding:16px 0 14px}.list202 .trackHead>small{grid-area:2/1;padding-top:13px}.list202 .trackHead~.item202{grid-area:2/2}
 }
 /* Con el texto grande del sistema, lo que no cabe baja de línea en vez de cortarse. */
-@media(max-width:600px){.evolutionB4>.evoFilterB4 .evoFilterTopB4:not(:has(.evoDatesB4)){display:flex;flex-wrap:wrap;justify-content:space-between}.evoFilterTopB4>.evoPeriodB4{flex:1 1 7.8rem}.evoFilterTopB4>:not(.evoPeriodB4){flex:none}}
+@media(max-width:600px){.evolutionB4>.evoFilterB4 .evoFilterTopB4:not(:has(.evoDatesB4)){display:flex;flex-wrap:wrap;justify-content:space-between}.evoFilterTopB4>.evoPeriodB4{flex:1 1 7.8rem}.evoFilterTopB4>:not(.evoPeriodB4){flex:none}.evolutionB4>.evoFilterB4{align-items:start}.evolutionB4>.evoFilterB4>details>summary{min-height:46px}}
