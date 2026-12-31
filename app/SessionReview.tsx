@@ -15,7 +15,7 @@ export function SessionReview({d,s,record,brief=false}){
  const detail=<>
  {content&&<p>Contenido previsto · {content.completo} {content.completo===1?'completo':'completos'} · {content.parcial} {content.parcial===1?'parcial':'parciales'} {content.soloTiempo>0&&' · '+content.soloTiempo+' solo con tiempo'} · {content.sinMedicion} sin medición</p>}
  {short?.length>0&&<details><summary>Sin contenido completo registrado · {short.length}</summary>{short.map(x=><div className="pending719" key={x.j}><Identity b={s.items[x.j]} r={s.results[x.j]} meta={false}/><small>{contentText[x.state]} · {x.detail}</small></div>)}</details>}
- {plan&&<p>Plan original · {plan.done} de {plan.total} {content?'terminados':'completados'} · {plan.minutes} min de ejercicios previstos</p>}
+ {plan&&<p>Plan original · {plan.done} de {plan.total} {content?'terminados':'completados'}{'\u00a0· '}{plan.minutes} min de ejercicios previstos</p>}
  {changes?.length>0&&<p>{changes.join(' · ')}</p>}
  <TimeSummary s={s} recordedOnly/></>
  const unfinished=!!pending.length&&<details><summary>Sin completar · {pending.length}</summary>{pending.map(j=><div className="pending719" key={j}><Identity b={s.items[j]} r={s.results[j]} meta={false}/></div>)}</details>

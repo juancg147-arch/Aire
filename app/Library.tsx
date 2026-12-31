@@ -162,8 +162,8 @@ function ExerciseDetail({d,e,entries,commit,open,read,add,study,variant,history,
  <DemandEditor e={e} commit={commit}/>
  <ExerciseEditor key={e.id} {...{d,e,commit}}/>
  <FamilyComparison entries={entries} e={e} open={open}/>
- {!!children.length&&<details><summary>Mis variantes · {children.length}</summary>{children.map(x=><button className="wide" key={x.id} onClick={()=>open(x.id)}><Identity b={x.b}/></button>)}</details>}
- {!!relatedEntries(entries,e).length&&<details><summary>Otros ejercicios del método o variantes</summary><p className="sub">Relación de catálogo; no implica equivalencia de dificultad, carga ni una referencia musical verificada.</p>{relatedEntries(entries,e).map(x=><button className="wide" key={x.id} onClick={()=>open(x.id)}><Identity b={x.b}/></button>)}</details>}</div>
+ {!!children.length&&<details><summary>Mis variantes · {children.length}</summary>{children.map(x=><button className="libItemB5" key={x.id} onClick={()=>open(x.id)}><span><Identity b={x.b} within={e.b.method}/></span><ChevronRight size={17}/></button>)}</details>}
+ {!!relatedEntries(entries,e).length&&<details><summary>Otros ejercicios del método o variantes</summary><p className="sub">Relación de catálogo; no implica equivalencia de dificultad, carga ni una referencia musical verificada.</p>{relatedEntries(entries,e).map(x=><button className="libItemB5" key={x.id} onClick={()=>open(x.id)}><span><Identity b={x.b} within={e.b.method}/></span><ChevronRight size={17}/></button>)}</details>}</div>
  {parent&&<button className="wide flat" onClick={()=>open(parent.id)}>Ver ejercicio original vinculado</button>}
  {e.method!=='pr'&&<button className="wide flat" onClick={()=>read(e.method)}><BookOpen size={17}/> Ver método en Biblioteca</button>}
  <p className="sub">{origins[e.origin]} · {statusLabel[status]}</p>
