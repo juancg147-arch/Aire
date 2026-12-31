@@ -105,6 +105,17 @@ export function compose(chunks,exercises,config){
  const focus=items.filter(x=>x.c!==0).sort((a,b)=>b.min-a.min).slice(0,2).map(b=>names[b.c])
  return {title:focus.join(' y ')||names[0],items,groups}
 }
+// Orden habitual de Juan (F2.1): notas largas, bending, Cichowicz/Friedrich, pedales, flexibilidad,
+// Clarke y el resto. Las técnicas ya iban así salvo Pedales, que se añadió la última.
+export const habitual=[0,1,2,3,9,4,5,6,7,8]
+// Solo cambia el orden. Si ese orden pidiera otro número de tandas, y con ello otras pausas
+// y otro total, el día conserva el reparto calculado.
+export function composeWeek(chunks,exercises,config){
+ const plan=compose(chunks,exercises,config)
+ if(!plan)return null
+ const ordered=compose(habitual.map(c=>chunks[c]),habitual.map(c=>exercises[c]),config)
+ return ordered.groups.length===plan.groups.length?{...ordered,title:plan.title}:plan
+}
 function localMinute(){
  const t=new Date()
  return t.getHours()*60+t.getMinutes()
@@ -180,7 +191,7 @@ export function proposeWeek(d,config,{now=today(),minute=now===today()?localMinu
   const {s,g,chunks,n,work,minutes}=best
   s.chunks=chunks;s.work=work;s.minutes=minutes;g.added+=n
  }
- for(const s of slots){s.plan=compose(s.chunks,exercises,config);s.count=s.plan?.items.length||0}
+ for(const s of slots){s.plan=composeWeek(s.chunks,exercises,config);s.count=s.plan?.items.length||0}
  return {personal:rhythmContext(d,config,now,choices,exercises),basis:weekBasis(d,now),config:structuredClone(config),goals,slots,days79,spacing:[...spacing],fatigue:advice.fatigue,
   previousClosed:advice.previousClosed,stored:d.weeklyPlans?.find(w=>w.start===config.start)?structuredClone(d.weeklyPlans.find(w=>w.start===config.start)):null}
 }
@@ -193,7 +204,7 @@ export function exchangeWeek(preview,dates,id){
  const slots=preview.slots.slice()
  if(id==='personal'){
   for(const {i,chunks,after} of offer.days){
-   const s=slots[i],plan=compose(chunks,exercises,preview.config)
+   const s=slots[i],plan=composeWeek(chunks,exercises,preview.config)
    check(plan&&total(plan)===after&&after<=s.available&&plan.groups.length===s.plan.groups.length,'Revisa el tiempo de las tandas.')
    slots[i]={...s,chunks:chunks.slice(),plan,count:plan.items.length,work:sum(chunks),minutes:after}
   }
@@ -201,7 +212,7 @@ export function exchangeWeek(preview,dates,id){
   const s=slots[move.from],chunks=s.chunks.slice()
   const incoming=offer.moves.find(m=>m.to===move.from)
   chunks[move.c]=0;chunks[incoming.c]=offer.minutes
-  const plan=compose(chunks,exercises,preview.config)
+  const plan=composeWeek(chunks,exercises,preview.config)
   check(plan&&total(plan)===s.minutes&&plan.groups.length===s.plan.groups.length,'Revisa el tiempo de las tandas.')
   slots[move.from]={...s,chunks,plan}
  }
