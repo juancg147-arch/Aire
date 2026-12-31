@@ -7,11 +7,13 @@ async function journey(browser,[name,device]){
  const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,deviceScaleFactor:1}),p=await context.newPage(),errors=[]
  p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message))
  const nav=x=>p.locator('nav').getByRole('button',{name:x}).first(),exact=x=>p.getByRole('button',{name:x,exact:true}),days=p.locator('.weekPlan192>button'),title=p.locator('.weekPlan192 h2')
- let n=0;const look=async x=>{await p.waitForTimeout(120);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),x+' desborda');if(shots)await p.screenshot({fullPage:true,path:path.join(shots,'plan-semana-'+name.replace(' ','-')+'-'+(++n)+'.png')})}
+ let n=0;const look=async x=>{await p.waitForTimeout(120);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),x+' desborda');if(shots)await p.screenshot({path:path.join(shots,'plan-semana-'+name.replace(' ','-')+'-'+(++n)+'.png')})}
  try{
   await p.goto(page);await nav('Plan').click({timeout:20000});await title.waitFor()
-  assert.equal(await days.count(),7);assert.equal(await p.locator('.monthGridB2').count(),0,'abre en la semana');assert.equal(await exact('Semana').getAttribute('aria-pressed'),'true');await look('Semana')
-  const small=await p.locator('.scheduleGridB2').evaluate(e=>[...e.querySelectorAll('button')].filter(x=>x.checkVisibility()&&x.getBoundingClientRect().height<43.5).map(x=>x.innerText||x.getAttribute('aria-label')));assert.deepEqual(small,[],'zonas pequeñas')
+  assert.equal(await days.count(),7);assert.equal(await p.locator('.monthGridB2').count(),0,'abre en la semana');assert.equal(await exact('Semana').getAttribute('aria-pressed'),'true')
+  // Se mide antes de capturar; sin modo táctil, la regla de 44 px no se aplica y la medida no diría nada de Aire.
+  assert(await p.evaluate(()=>matchMedia('(pointer:coarse)').matches),'el navegador no simula pantalla táctil')
+  const small=await p.locator('.scheduleGridB2').evaluate(e=>[...e.querySelectorAll('button')].filter(x=>x.checkVisibility()&&x.getBoundingClientRect().height<43.5).map(x=>x.innerText||x.getAttribute('aria-label')));assert.deepEqual(small,[],'zonas pequeñas');await look('Semana')
   // Elegir un día cambia el panel; la semana sigue a la vista.
   const other=days.nth(5),label=await other.getAttribute('aria-label');await other.click();assert.equal(await other.getAttribute('aria-pressed'),'true');assert.equal(await days.locator('xpath=self::*[@aria-pressed="true"]').count(),1)
   assert.equal((await p.locator('.dayTitleB2 h2').innerText()).toLowerCase(),label.split(/[:]|, hoy/)[0].toLowerCase())
