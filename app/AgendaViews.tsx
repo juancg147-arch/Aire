@@ -12,6 +12,7 @@ import {Sheet,Tabs} from './Plan'
 import {planWeek} from './plan-week.mjs'
 import {SessionOutline,SessionList} from './SessionOutline'
 import {SessionScore} from './Trazo'
+import {Title} from './Title'
 import {minutes} from './practice.mjs'
 import {total,ready} from './blocks.mjs'
 import {today} from './model'
@@ -100,7 +101,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
   const look=!past&&!brief&&source&&readyToPlay&&<button className="flat" onClick={()=>openPlan(pid)}>Ver sesión</button>
   return <section className="appointmentB2 heroAppointmentB2"><div className="field cover"><i className="fieldBg" data-glide="field"/>
   {(clockText||!plain&&!live||mark)&&<div className="appointmentTopB2">{clockText&&<span className="appointmentTimeB2"><Clock3 size={15}/>{clockText}</span>}{!plain&&!live&&<State state={state}/>}{mark&&<small className="syncMark42">{mark}</small>}</div>}
-  <h2>{session?.title||p.title}</h2>{context&&<small className="coverContext">{context}</small>}
+  <h2><Title text={session?.title||p.title}/></h2>{context&&<small className="coverContext">{context}</small>}
   {past?<p className="appointmentMetaB2"><b>{session.results.filter(r=>r.done).length} de {many(session.items.length,'ejercicio')}</b><span>{hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</span></p>
    :live?<div className="appointmentMetaB2"><b>{rest?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa'}</b><span>Ejercicio {1+(session.focus||0)} de {session.items.length}</span></div>
    :<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{body.groups.length>1&&many(body.groups.length,'tanda')+' · '}{many(body.items.length,'ejercicio')}</span></div>}

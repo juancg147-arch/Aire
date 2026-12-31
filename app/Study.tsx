@@ -39,6 +39,7 @@ import {Adapt,Tasks,Previous} from './practice'
 import {SourceLinks,SourcePdf} from './SourceAccess'
 import {TechIcon} from './TechIcon'
 import {TravelLine,SessionLine,ClockLine,Breath} from './Trazo'
+import {Title} from './Title'
 import {land} from './glide.mjs'
 
 const ratingText=['Sin valorar','No realizable','Interrupciones frecuentes','Completo con fallos','Limpio y cómodo','Limpio, repetible tras pausa']
@@ -343,7 +344,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  const review=over&&<div className="over205" role="status"><h3>Recorrido terminado</h3><p>Toca una nota para anotar cómo ha salido.</p><div className="marks205">{route.map((a,i)=><button key={a.id} className={a.mark==='Bien'?'good205':a.mark?'again205':''} aria-label={'Nota '+(i+1)+', '+a.note+': '+(a.mark||'sin marcar')} onClick={()=>nextMark(i)}><b>{a.note}</b><span>{a.mark||'Marcar'}</span></button>)}</div><button className="flat" onClick={()=>open('notes')}>Ajustar recorrido</button></div>
  const marks=active&&!paused&&route&&!over&&<>{!lean&&q.i<q.count&&<p className="ask203">¿Cómo ha salido {note}?</p>}<div className="currentNoteActions"><button className={route[q.i]?.mark==='Bien'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Bien');if(live)startClock(s);commit()}}><Check size={17}/>Bien</button><button className={route[q.i]?.mark==='Revisar'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Revisar');if(live)startClock(s);commit()}}>Revisar</button><button disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Omitida');restartRound(r.q,Math.min(r.q.count,r.q.i+1));commit()}}>Omitir</button></div></>
  const core=<div className="core">{lastEdit&&<div className="noticeB1" role="status"><span>Plantillas actualizadas · {lastEdit.changes.length}</span><button onClick={reversePlans}>Deshacer en Plan</button></div>}<section className={'player step203-'+(j+(paused?1:0))%2+(paused||series&&q.resting?' resting':'')}>
- <div className="head43">{!paused&&!lean&&!tempoLine&&<SourcePdf b={b}/>}<small className="method82">{paused?<><Breath on/>{sectionName(s,(t.pos-1)/2)} terminada</>:presentation.method}</small><h2>{rested?'Descanso terminado':paused?'Descanso completo':title.split(' · ').map((x,i)=>i?<span key={i}> · {x}</span>:x)}</h2></div>
+ <div className="head43">{!paused&&!lean&&!tempoLine&&<SourcePdf b={b}/>}<small className="method82">{paused?<><Breath on/>{sectionName(s,(t.pos-1)/2)} terminada</>:presentation.method}</small><h2>{rested?'Descanso terminado':paused?'Descanso completo':<Title text={title}/>}</h2></div>
  {rested&&<p className="srOnly203" role="status">Descanso terminado</p>}{!paused&&<><div className="meta43">{reference&&!title.includes(reference)&&<span className="reference82">{reference}</span>}{(lean||!route)&&<span className="tech82">{route?presentation.variant:categories[b.c]}</span>}
  {practiceLabel(b)&&<span className="off746 mode43">{practiceLabel(b)} · Sin instrumento</span>}
  {task&&<span className="task43">{task}</span>}</div></>}
@@ -373,7 +374,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  </section>
  {mode!==2&&!route&&<RoundHistory r={r} mark={(id,value)=>{stop();const a=r.roundAttempts?.find(x=>x.id===id);if(a)a.mark=value;commit()}}/>}
  {mode!==2&&<div className="mobileNext82">{nextPreview}</div>}
- {!paused&&!lean&&!active&&<section id="result" className="target"><button className="wide" onClick={commit}>Registrar sin iniciar el reloj</button></section>}
+ {!paused&&!lean&&!active&&<section id="result" className="target solo"><button className="wide" onClick={commit}>Registrar sin iniciar el reloj</button></section>}
  {!lean&&<div className="plain202 more203"><details className="adjust203"><summary><SlidersHorizontal size={18}/>Ajustar o cambiar<small>{paused?'':route?currentNote.tempo+' BPM':b.min+' min'}</small></summary>
  {!paused&&params}
  {!paused&&<button className="wide" aria-label="Editar ejercicio o sustituir" onClick={()=>open('edit')}><ArrowLeftRight size={17}/>Cambiar de ejercicio</button>}
