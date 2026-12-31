@@ -169,7 +169,7 @@ export function RecentResults({rows,history}){
  const highlights=recentResults(rows)
  if(!highlights.length)return <section><h2>Resultados del periodo</h2>
  <p className="sub">{rows.length?'Para ver aquí un resultado, anota una valoración o cómo ha salido una serie.':'Aún no hay resultados para esta selección. Prueba otro periodo o cambia los filtros.'}</p></section>
- return <section><h2>Resultados recientes</h2>
+ return <section><h2>Resultados del periodo</h2>
  {highlights.map(({row,lines})=>{
   const identity=exerciseIdentity(row.b,row.r)
   return <button type="button" className="evoSourceB4" key={row.id+'-'+row.j} onClick={()=>history(row.session,row.j)}>

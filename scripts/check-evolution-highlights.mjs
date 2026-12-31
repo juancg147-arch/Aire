@@ -22,6 +22,18 @@ const lines=['Exploración · 116 BPM · Conseguido','Comprobación · 96 BPM ·
 assert.deepEqual(result(mixed),lines)
 assert.deepEqual(result({...mixed,returned:'hard'}),[...lines,'Al volver · Sigue costando'])
 assert.deepEqual(result({sets:[{purpose:'check',attempt:4,ok:0}]}),['Comprobación · 0/4 limpios'])
+const fail={purpose:'check',bpm:96,outcome:'no'}
+const pass={purpose:'learn',bpm:108,outcome:'yes'}
+const measure={purpose:'learn',bpm:92,attempt:'10',ok:'8'}
+assert.deepEqual(result({sets:[mixed.sets[0],pass,fail]}),[lines[0],'Comprobación · 96 BPM · No conseguido','Ver todas las series'])
+for(const rating of [undefined,4])assert.deepEqual(result({sets:[measure],rating}),['Aprendizaje · 92 BPM · 8/10 limpios'])
+const multi=result({sets:[{...pass,purpose:'check'},{...pass,purpose:'check'},fail]})
+assert.match(multi[0],/3 comprobaciones .*Conseguido × 2 .*No conseguido × 1/)
+assert.match(multi[1],/96 BPM · No conseguido/)
+assert.deepEqual(result({sets:[{bpm:96}],goodBpm:92}),['Tempo satisfactorio general · 92 BPM'])
+assert.deepEqual(result({sets:[mixed.sets[1]],goodBpm:116}),[lines[1],'Tempo satisfactorio general · 116 BPM'])
+assert.deepEqual(result({sets:[measure],attempt:10,ok:10}).at(-1),'El total y las series no coinciden')
+assert.deepEqual(result({sets:[{...measure,ok:11}]}),[])
 const rows=['20','25','25','26','27','24'].map((day,i)=>row('2026-12-'+day,i===3?{done:true}:{rating:4}))
 assert.deepEqual(recentResults(rows,now).map(x=>rows.indexOf(x.row)),[1,2,5])
 
@@ -42,7 +54,7 @@ try{
  assert.match(header([]),/Aún no hay resultados/)
  assert.match(header([row(day,{done:true})]),/anota una valoración/)
  const html=render({d,p,f})
- assert.ok(html.includes('Resultados recientes')&&html.indexOf('Resultados recientes')<html.indexOf('Sesiones y tiempos'))
+ assert.ok(html.includes('Resultados del periodo')&&html.indexOf('Resultados del periodo')<html.indexOf('Sesiones y tiempos'))
  assert.match(html,/<details><summary><h2>Sesiones y tiempos<\/h2>.*Descansos y detalle del tiempo/s)
  const expected=recentResults(p.rows,day).map(x=>x.row)
  assert.equal(expected.length,3)
