@@ -1447,3 +1447,40 @@ input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding
 .records203>details>summary>small{color:var(--muted);font-weight:400;font-size:.84rem}.records203>details>summary::before{order:9;margin:0;float:none}
 
 @media(max-width:600px){.more203 .playerMore{grid-template-columns:1fr 1fr}.more203 .playerMore .wide{font-size:.86rem;padding:8px;text-wrap:balance}.more203 .playerMore .check{grid-column:1/-1}}
+
+/* V3 · #202 · Quinta vuelta: cada técnica tiene su trazo. Una sola tinta, menos cajas y la sesión dibujada.
+   Trazos en app/trazo.mjs; letra de títulos y cifras en app/Letra.ts. Latón, solo sobre oscuro. */
+main.shell81{--title:"Aire Titulos",-apple-system,system-ui,sans-serif;--cover:#0d3931;--laton:#f0cf8b;--pale:#b3cabf}
+main.shell81 h1,.study81 .player h2,.sheethead h2,.entry184>h2,.entry184>section:not(.appointmentB2)>h2,.lean43 .focusMode .player .head43 h2{font-family:var(--title);font-weight:650;letter-spacing:-.018em;line-height:1.04}
+main.shell81 h1{font-size:clamp(2.3rem,6vw,3rem)}
+.sheethead h2{font-size:1.5rem}
+.brand strong{font-family:var(--title);font-weight:650;letter-spacing:-.02em}
+
+/* El trazo de cada técnica, en pequeño: sin cuadrito ni colores que no significan nada. */
+.tech203.tech203{width:42px;height:42px;border-radius:50%;background:none;color:var(--green)}
+.tech203>svg{width:100%;height:100%;fill:currentColor}
+.done203.done203{background:none;color:var(--green)}.done203>svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--green);color:white;fill:none}
+.today202 li[aria-current] .tech203,.now202 .tech203:not(.done203){box-shadow:none}
+.mini203{gap:3px;margin-top:4px}.mini203 .tech203.tech203{width:28px;height:28px}.mini203 svg{width:100%;height:100%}
+.libCardB5 .uses202 .mini203 .tech203.tech203{width:26px;height:26px}
+.indexGroup185 h4 .tech203.tech203{width:36px;height:36px}.indexGroup185 h4 .tech203 svg{width:100%;height:100%}
+#lib-exercise-detail>.row .tech203.tech203{width:60px;height:60px}
+
+/* La sesión dibujada: hecho y ahora, con tinta; lo que falta, pálido. */
+.line205,.score205{display:block;width:100%;height:auto;overflow:visible;color:var(--green)}
+:is(.line205,.score205) path{fill:currentColor;transition:fill .5s ease}
+:is(.line205,.score205) :is(.next205,.rest205:not(.now205)){fill:var(--pale)}
+
+/* Menos cajas: las listas van sobre el papel, separadas por una línea fina. La tarjeta queda para lo que se toca ahora. */
+.plain202,.choices202,.routineKind75:has(.routine204){background:transparent;border:0;border-block:1px solid var(--line);border-radius:0;box-shadow:none}
+.plain202>:is(details,section,.w71history),.plain202>.fold53{padding-inline:0!important}
+.plain202>p{padding-inline:0}
+.choice202{padding-inline:0;grid-template-columns:30px minmax(0,1fr) 18px;gap:14px}
+.choice202>svg:first-child{width:28px;height:28px;padding:0;border-radius:0;background:none;stroke-width:1.6}
+.date203{width:40px;height:auto;border-radius:0;background:none;justify-items:start}
+.date203 small{font-size:.8rem}.date203 b{font-family:var(--title);font-weight:650;font-size:1.7rem;letter-spacing:-.02em}
+
+/* Quinta vuelta · Resultado, cierre, Diario, Evolución y Plan. Los estilos de esas pantallas van aquí debajo. */
+/* Fin · Resultado, cierre, Diario, Evolución y Plan. */
+
+/* Quinta vuelta · Inicio, Estudio y Métodos. */

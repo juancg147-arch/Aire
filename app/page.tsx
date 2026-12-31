@@ -36,6 +36,7 @@ import {projection,filterDefaults,historyKey as evidenceKey,matchesExercise,cycl
 import {exKey,logs,validBackup,interval} from './practice.mjs'
 import {Library,alternatives} from './Library'
 import {TechIcon} from './TechIcon'
+import {letra} from './Letra'
 import {CatalogProvider} from './CatalogContext'
 import {displayExercise,savePersonalExercise,cleanCatalogueExercise} from './catalogue.mjs'
 import {libraryPush,libraryLeave,libraryResetContext,exerciseTarget,libraryDestination} from './library-navigation.mjs'
@@ -997,7 +998,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  }
  const decision=review?reconcile(review.base,review.local,review.remote.diary,choices,{restore:review.restore}):null
  const warn=status.includes('exporta ahora')||save.entityBlocked||save.conflict||save.localConflict||status.includes('espacio')||status.includes('sin copia local')||status.includes('sin copia de estos cambios')||status.startsWith('Diario')||status.includes('Cuenta cambió')
- return <CatalogProvider value={{d,openExercise,browseLibrary}}><main className={tab===0?'shell81 studying81':'shell81'} style={{'--dir':dir}}><div inert={busy||undefined}><header>
+ return <CatalogProvider value={{d,openExercise,browseLibrary}}><main className={tab===0?'shell81 studying81':'shell81'} style={{'--dir':dir}}><style>{letra}</style><div inert={busy||undefined}><header>
  <div className="brand"><img src="/aire.svg" width="36" height="36" alt=""/><strong>Aire</strong></div>
  {tab!==0&&<><MainNav current={here} visit={visit}>{destinations.map(x=><button key={x.id} aria-label={x.name} aria-current={here===x.id?'page':undefined} className={here===x.id?'sel':''} onClick={()=>visit(x.id)}><NavIcon id={x.id}/>{x.label}</button>)}</MainNav><nav className="navProfile184" aria-label="Cuenta y ajustes"><button aria-current={here==='ajustes'?'page':undefined} className={here==='ajustes'?'sel':''} onClick={()=>visit('ajustes')}><NavIcon id="ajustes"/>Ajustes</button></nav></>}
  <button className="status" onClick={()=>entityRepository&&!save.entityBlocked&&save.localDurable!==false?syncEntities():local||warn||offline?go(4):save.pending?flush():go(4)}>{local&&!entityRepository?.account?<HardDrive size={17}/>:save.pending||warn||offline?<CloudOff size={17}/>:<CloudCheck size={18}/>} {status}</button></header>
