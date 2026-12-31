@@ -42,7 +42,7 @@ export function RoutinePicker({d,fields,selected,onSelect,onStudy,onPlan,update,
  if(manager)return <SavedRoutineEditor d={d} fields={fields} {...manager} back={()=>manage(null)} finish={p=>{manage(null);finish(p)}}/>
  if(draft)return <RoutineDraft d={d} fields={fields} initial={draft} day={day||undefined} back={()=>open(null)} finish={finish}/>
  const entries=routineSources(d),visible=entries.filter(x=>routineMatches(x,query)).sort((a,b)=>Number(b.key===saved)-Number(a.key===saved))
- const twin=x=>routineDistinction(x,entries)
+ const twin=x=>routineDistinction(x,entries)?.replaceAll(' · ','\u00a0· ')
  const chosen=entries.find(x=>x.key===selected)
  return <div className="routinePicker75">
  <div className="routineTop205"><label className="routineSearch75"><Search size={18}/><input type="search" aria-label="Buscar rutina o tanda" placeholder="Buscar rutina o tanda" value={query} onChange={e=>Q(e.target.value)}/></label>

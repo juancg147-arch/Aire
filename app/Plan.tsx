@@ -36,7 +36,7 @@ import {clone,id,completed,running,nextPlan,priority,long,metric,key,makeMeso,co
 export function Sheet({title,close,children,page=false}){
  const ref=useRef(null)
  // Se abre centrada y su borde de arriba ya no se mueve: si lo de dentro crece, crece hacia abajo.
- useEffect(()=>{const el=ref.current;el.showModal();el.style.setProperty('--top',el.offsetTop+'px');return ()=>el.close()},[])
+ useEffect(()=>{const el=ref.current;el.showModal();el.style.setProperty('--top',100*el.offsetTop/innerHeight+'dvh');return ()=>el.close()},[])
  return <dialog className={page?"pageSheet":undefined} ref={ref} onCancel={e=>{e.preventDefault();close()}}><div className="row sheethead"><h2>{title}</h2><button aria-label="Cerrar" onClick={close}><X size={20}/></button></div>{children}</dialog>
 }
 export function Tabs({values,index,set}){
@@ -170,9 +170,9 @@ function Blocks({d,p,c,update,select,go,fields,choose,closed,active}){
  {!!d.savedGroups.length&&<details><summary>Mis plantillas de tanda</summary>{d.savedGroups.map((v,k)=><div className="row" key={k}><button onClick={()=>append(v)}>Añadir {v.title} · {sum(v.items)} min</button><button onClick={()=>{if(confirm('¿Borrar la plantilla?')){d.savedGroups.splice(k,1);update()}}}>Quitar</button></div>)}</details>}</div>
 
  {pop!==null&&<Sheet title={pop===-1?'Duración de la sesión':sectionName(p,pop)} close={()=>P(null)}>
- {pop===-1&&<label>Qué quieres modificar<select value={durationKind} onChange={e=>{const next=e.target.value;A(String(next==='total'?wanted+all-work:wanted));Dk(next)}}><option value="total">Tiempo total, incluidos descansos entre tandas</option><option value="study">Tiempo de estudio, sin descansos entre tandas</option></select></label>}
+ {pop===-1&&<label>Qué quieres modificar<select value={durationKind} onChange={e=>{const next=e.target.value;A(String(next==='total'?wanted+all-work:wanted));Dk(next)}}><option value="total">Tiempo total, con descansos</option><option value="study">Tiempo de estudio, sin descansos</option></select></label>}
  <label>{pop===-1&&durationKind==='total'?'Minutos totales':'Minutos de estudio'}<input type="number" inputMode="numeric" value={amount} onChange={e=>A(e.target.value)}/></label>
- {pop===-1&&<><p><Title>{wanted+' min de estudio · '+(all-work)+' min de descanso · '+(wanted+all-work)+' min en total'}</Title></p><div className="grid"><button disabled={!Number.isInteger(wanted)||wanted<=0} onClick={()=>{mutate(()=>p.target=wanted);P(null)}}>Fijar objetivo manual</button><button onClick={()=>{mutate(()=>delete p.target);P(null)}}>Sumar ejercicios</button></div></>}
+ {pop===-1&&<><p><Title>{wanted+' min de estudio · '+(all-work)+' min de descanso entre tandas · '+(wanted+all-work)+' min en total'}</Title></p><div className="grid"><button disabled={!Number.isInteger(wanted)||wanted<=0} onClick={()=>{mutate(()=>p.target=wanted);P(null)}}>Fijar objetivo manual</button><button onClick={()=>{mutate(()=>delete p.target);P(null)}}>Sumar ejercicios</button></div></>}
  {valid?<><h3>Reparto propuesto</h3><div className="share205">{xs.map((b,i)=><p key={i}><TechIcon c={b.c}/><span>{b.method} · {label(b)}</span><span>{b.min} → <b>{sample[i].min} min</b></span></p>)}</div><button className="dark wide" onClick={()=>{mutate(()=>{resize(xs,wanted);if(pop===-1)p.target=wanted});P(null)}}>Repartir y aplicar</button></>:<p>Para repartir, asigna de 1 a 120 minutos por ejercicio.</p>}</Sheet>}
  {edit!==null&&<ExerciseEdit d={d} fields={fields} original={p.items[edit]} future={targets} close={()=>E(null)} save={(b,both,ids=[])=>{
    const old=p.items[edit]

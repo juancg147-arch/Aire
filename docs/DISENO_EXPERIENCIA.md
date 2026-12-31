@@ -253,7 +253,9 @@ Une las dos propuestas de aspecto de #202, la de Coordinación y la de «Diseño
 9. **Lo que está vacío lleva la coma de respirar**, una frase corta y, si hay algo que hacer, el mismo disco de la portada.
 10. **Un botón que aún no se puede usar dice qué falta** («Marca uno o varios ejercicios») y se lee como cualquier otro texto: tinta suave sobre fondo claro.
 11. **En pantalla ancha, Estudio conserva sus dos columnas** en Guiado y en Lista: a la izquierda, dónde estás; a la derecha, lo que se toca.
-12. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
+12. **Lo que se toca no se mueve de debajo del dedo, y lo que pasa se ve.** Al abrir una fila se cierra la anterior y la tocada se queda en su sitio; «Filtros» no cambia de esquina, y una hoja conserva su borde de arriba y crece hacia abajo. Si el resultado queda fuera de la pantalla, sube lo justo para verlo. Safari no lo compensa solo.
+13. **Se prueba con el caso largo:** «miércoles, 30 de septiembre», una semana entre dos meses y el nombre de ejercicio más largo, a 320, 375, 393, 744, 810 y 1080 px, no solo con los datos de ejemplo.
+14. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
 
 ### Colores
 

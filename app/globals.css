@@ -1966,7 +1966,7 @@ input[type=radio]:not(#x){-webkit-appearance:none;appearance:none;flex:none;box-
  .list202 .trackHead>span{grid-area:1/2;padding:16px 0 14px}.list202 .trackHead>small{grid-area:2/1;padding-top:13px}.list202 .trackHead~.item202{grid-area:2/2}
 }
 /* Con el texto grande del sistema, lo que no cabe baja de línea en vez de cortarse. */
-@media(max-width:600px){.evolutionB4>.evoFilterB4 .evoFilterTopB4:not(:has(.evoDatesB4)){display:flex;flex-wrap:wrap;justify-content:space-between}.evoFilterTopB4>.evoPeriodB4{flex:1 1 7.8rem}.evoFilterTopB4>:not(.evoPeriodB4){flex:none}}
+@media(max-width:600px){.evolutionB4>.evoFilterB4 .evoFilterTopB4:not(:has(.evoDatesB4)){display:flex;flex-wrap:wrap;justify-content:space-between}.evoFilterTopB4>.evoPeriodB4{flex:1 1 9.5rem}.evoFilterTopB4>:not(.evoPeriodB4){flex:none}}
 /* Dos datos en una línea: si no caben, baja el segundo entero. */
 .pair206>i{font-style:normal;white-space:nowrap}
 /* Una acción que todavía no se puede hacer dice por qué, y se tiene que poder leer. */
@@ -1975,14 +1975,25 @@ input[type=radio]:not(#x){-webkit-appearance:none;appearance:none;flex:none;box-
 @media(min-width:381px){.evolutionB4>.evoFilterB4{column-gap:14px}}
 :root .resultRow203+.sub{margin-top:12px}
 /* «Filtros» no se mueve al abrirse: se queda en su esquina y lo que enseña baja entero, debajo del periodo. */
-.evolutionB4>.evoFilterB4{--filter:6.7rem}
+.evolutionB4>.evoFilterB4{--filter:5.5rem}.evolutionB4>.evoFilterB4:has(>.filtered205){--filter:6.9rem}
 .evolutionB4>.evoFilterB4>details>summary{min-height:46px}.evolutionB4>.evoFilterB4:not(:has(.evoDatesB4))>details:not(:first-child)>summary{justify-content:flex-end;min-width:var(--filter)}
 .evolutionB4>.evoFilterB4:not(:has(.evoDatesB4))>details[open]:not(:first-child)>summary{position:absolute;top:0;right:0}
 .evolutionB4>.evoFilterB4:not(:has(.evoDatesB4)):has(>details[open])>.evoFilterTopB4{padding-right:var(--filter);margin-bottom:8px}
-@media(max-width:380px){.evolutionB4>.evoFilterB4{--filter:4.3rem}}
+@media(max-width:380px){.evoFilterTopB4>.evoPeriodB4{flex-basis:7.8rem}}@media(max-width:360px){.evolutionB4>.evoFilterB4{--filter:4.3rem}.evolutionB4>.evoFilterB4:has(>.filtered205){--filter:5.4rem}}
 @media(min-width:601px){.evolutionB4>.evoFilterB4>.evoFilterTopB4:not(:has(.evoDatesB4)){grid-template-columns:auto auto;justify-content:start}}
 /* Un campo de texto largo apoya en la misma línea que el campo de al lado. */
 textarea{vertical-align:bottom}
 /* Una hoja no cambia de sitio por lo que se abre dentro: en iPad guarda su borde de arriba; en el teléfono, si algo se despliega, llega ya a su alto. */
 @media(min-width:721px){dialog[style*="--top"]{--tall:88dvh;margin-top:var(--top);max-height:min(var(--tall),calc(100dvh - var(--top) - 24px))}dialog[style*="--top"]:has(.foot202){--tall:94dvh}}
 @media(max-width:720px){dialog:not(.pageSheet):has(details,.sessionOrigins75){min-height:min(94dvh,calc(100dvh - 24px))}}
+/* Los nombres largos se eligen con una letra algo menor en el teléfono, para leerlos enteros. */
+@media(max-width:720px){:root:root :is(dialog,main,.form205) select:is([aria-label^="Ejercicio de"],[aria-label^="Versión de"],[aria-label^="Ver el progreso"]){font-size:1.1rem!important}}
+@media(max-width:380px){:root:root :is(dialog,main,.form205) select{font-size:1.1rem!important}}
+@media(max-width:340px){:root:root :is(dialog,main,.form205) select{font-size:1rem!important}:root :is(dialog,.form205) :is(.grid,.trio) select:is(select){--clear:22px}}
+/* En iPad, el segundo botón del pie y las tres teclas de añadir van en una línea. */
+@media(min-width:600px){.w71 .w75footer:has(>.flat){grid-template-columns:auto minmax(0,1fr);gap:8px 20px}.w71 .w75footer>.flat{white-space:nowrap}}
+@media(min-width:721px) and (max-width:833px){.kinds205{gap:6px}.kinds205>button{padding-inline:0;font-size:.95rem;letter-spacing:-.02em}}
+/* «Septiembre de 2026» cabe en una línea también en iPad vertical y en el mini. */
+@media(min-width:721px) and (max-width:833px){.scheduleGridB2 .calendarB2:not(.weekB2) .calendarHeadB2 h2{font-size:calc(5.28vw - 21px)}}
+/* El mes del Diario mide lo mismo que el de Plan, y «Filtros» está en la misma esquina que en Historial. */
+.agenda205.agenda205{margin-top:0}.agenda205 .calendarB2{margin:0;padding:0}@media(max-width:720px){.agenda205.agenda205{margin-top:-8px}}.evolutionB4>.evoFilterB4>details:first-child>summary{width:max-content;margin-left:auto}
