@@ -110,6 +110,8 @@ export const homeStyles = `
   font:500 clamp(1.6rem,6.6vw,2.2rem)/1.08 var(--editorial);
   letter-spacing:-.035em;
   text-wrap:balance;
+  -webkit-hyphens:auto;
+  hyphens:auto;
 }
 [data-aire-home] .sessionCover h2+small {
   grid-row:4;
@@ -159,6 +161,31 @@ export const homeStyles = `
 [data-aire-home] .sessionCover .appointmentActionsB2 {margin-top:10px}
 [data-aire-home] .sessionCover :focus-visible,
 [data-aire-home] .emptyDayB2 :focus-visible {outline:3px solid #fff;box-shadow:0 0 0 7px #155d50}
+/* On phones, the calendar button and week share one line. Keep the
+   accessible headings, but avoid restating a single session's status. */
+@media (max-width:720px) {
+  .homeB2[data-aire-home] {position:relative}
+  .homeB2[data-aire-home] .homeTitleB2 {position:absolute;left:0;top:0;z-index:1}
+  .homeB2[data-aire-home] .homeTitleB2 h1,
+  .homeB2[data-aire-home] .homeDayGridB2>div>.oneTodayV3 {
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    white-space:nowrap;
+    clip-path:inset(50%);
+  }
+  [data-aire-home] .weekB2 .calendarHeadB2 {padding-inline-start:50px;min-height:44px}
+  [data-aire-home] .calendarHeadB2>div:first-child {flex:1 1 5rem}
+  [data-aire-home] .calendarHeadB2>div:first-child small {line-height:1.15;letter-spacing:normal}
+  [data-aire-home] .calendarActionsB2 {flex-wrap:wrap}
+  [data-aire-home] .weekB2 {margin-bottom:12px;box-shadow:none}
+  [data-aire-home] .sessionCover .appointmentTopB2 {padding-top:13px}
+  [data-aire-home] .sessionCover .heroAppointmentB2>h2 {margin-top:8px}
+  [data-aire-home] .sessionCover .heroAppointmentB2>.appointmentMetaB2 {margin-block:8px 13px}
+}
 @media (max-width:360px) {
   [data-aire-home] .sessionCover .heroAppointmentB2>h2,
   [data-aire-home] .sessionCover h2+small,
