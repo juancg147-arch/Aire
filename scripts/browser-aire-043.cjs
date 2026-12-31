@@ -55,12 +55,14 @@ async function journey(browser,[name,device],file){
   await visible('Canto tras recargar en Foco','.player h2','.mode43','.tempo43','.dial')
   assert.equal(await p.locator('.metrics82').count(),0,'al recuperar Foco no aparecen los parámetros de Guiado')
   await button('Salir de Foco').click()
-  await visible('Canto en Guiado','.player h2','.mode43','.tempo203','.guide203','.dial');assert.match(await p.locator('.guide203').innerText(),/Practica|Pulsa Seguir/,'la guía dice qué hacer ahora')
+  await visible('Canto en Guiado','.player h2','.mode43','.tempo203','.guide203','.dial');assert.match(await p.locator('.guide203').innerText(),/^A tu ritmo|Pulsa Seguir/,'la guía dice qué hacer ahora')
   assert.equal(await p.getByText('Cómo hacerlo').count(),0,'sin indicaciones propias no hay frases genéricas')
   // Registrar desde Foco mantiene Foco; el descanso entre tandas también se ve entero.
   await button('Foco').click();await button('Terminar ejercicio').click();await button('Completar ejercicio').click();await button('Salir de Foco').waitFor()
   await visible('Descanso en Foco','.player h2','.dial','.restControlsB3');await button('Terminar descanso').click()
   await button('Salir de Foco').click();await button(/^(Seguir|Iniciar)/).click();await visible('Ejercicio con indicación','.player h2','.task43','.cue203','.tempo203','.guide203','.dial')
+  // F2.3: sin series, el tiempo orienta; no se pide agotarlo.
+  assert.equal(await p.locator('.guide203').innerText(),'A tu ritmo. Si sale bien, termina.')
   assert.equal(await p.locator('.task43').innerText(),'Picado simple');assert.equal(await p.locator('.cue203').innerText(),'Indicación propia ficticia');assert.equal(await p.locator('.adjust203').getAttribute('open'),null,'los ajustes llegan plegados')
   // Con el texto al 130 % se desplaza, pero no desborda.
   const big=await p.addStyleTag({content:'html{font-size:130%}'});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'texto grande desborda');await big.evaluate(e=>e.remove())

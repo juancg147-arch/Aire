@@ -305,7 +305,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  // Guiado: una sola frase con lo que toca hacer ahora. Cambia con el reloj y no repite los avisos.
  const verb=offInstrument(b)?'Practica':'Toca',ended=series&&q.i>=q.count,late=!paused&&(v.over>0||v.blockOver>0||v.remaining===0),toFinish=active&&!paused&&(ended||v.over>0||v.remaining===0)
  const even=route&&route.every(x=>x.on===route[0].on&&x.off===route[0].off)
- const plan=route?many(route.length,'nota')+(even?' de '+route[0].on+' s'+(route[0].off>0?', con '+route[0].off+' s de pausa':''):''):q.openClock?'A tu ritmo: el reloj solo cuenta':series?many(q.count,'repetición','repeticiones')+' de '+v.play+' s'+(v.rest>0?', con '+v.rest+' s de pausa':''):b.min+' min de ejercicio'
+ const plan=route?many(route.length,'nota')+(even?' de '+route[0].on+' s'+(route[0].off>0?', con '+route[0].off+' s de pausa':''):''):q.openClock?'A tu ritmo: el reloj solo cuenta':series?many(q.count,'repetición','repeticiones')+' de '+v.play+' s'+(v.rest>0?', con '+v.rest+' s de pausa':''):b.min+' min previstos'
  const guide=paused||late||v.reason||s.notice?null
   :v.countdown?'Prepárate'+(route&&note?': empiezas con '+note:'')+'.'
   :!live?(v.elapsed?'En pausa. Pulsa Seguir para continuar.':plan+'. Pulsa '+(active?'Seguir':'Iniciar')+'.')
@@ -313,7 +313,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
   :series&&q.resting?'Descansa. '+(q.i+1<q.count?'Ahora viene '+(route?seq[q.i+1]:'la repetición '+(q.i+2))+'.':'Era la última.')
   :route?verb+' '+note+(d.noDynamics?' hasta que acabe el reloj.':' hasta el final de la barra.')
   :series?verb+' la repetición '+(q.i+1)+' de '+q.count+'.'
-  :q.openClock?verb+' a tu ritmo. El reloj solo cuenta.':verb+' hasta que acabe el reloj.'
+  :q.openClock?verb+' a tu ritmo. El reloj solo cuenta.':'A tu ritmo. Si sale bien, termina.'
  const transport=<div className={"transport transport81 "+(active||mode===0?"withDock81":"")+(alone?" alone200":"")}><button disabled={paused?!t.pos:series?!q.i:!j} onClick={()=>paused?jumpTo(t.pos-1):series?skip(-1):focus(j-1)}><ChevronLeft/><span>{piece} anterior</span></button>
  <button className="dark" disabled={paused?t.left<=0:series&&q.i>=q.count} onClick={toggle}>{live?<Pause size={21}/>:<Play size={21} fill="currentColor"/>}{live?'Pausar':!active?'Iniciar':paused?'Descansar':v.elapsed?'Seguir':'Iniciar'}</button>
  <button disabled={paused?t.pos===spans.length-1:series?q.i>=q.count-1:!next} onClick={()=>paused?jumpTo(t.pos+1):series?skip(1):focus(j+1)}><span>Siguiente {piece.toLowerCase()}</span><ChevronRight/></button></div>
