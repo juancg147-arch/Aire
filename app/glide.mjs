@@ -16,10 +16,10 @@ export function land(){
  const from=seen;seen=null
  if(!from||Date.now()-from.at>FRESH||calm())return
  const arriving=pieces().filter(e=>from.spots.has(e.dataset.glide)&&typeof e.animate==='function')
- // Lo que llega entra con un fundido, pero lo que ya se veía no se apaga: el fundido pasa a lo de alrededor.
+ // Lo que llega entra con un fundido, pero lo que ya se veía no se apaga: el fundido pasa a lo de alrededor, un instante después de que algo se mueva.
  const fading=new Set(),moves=e=>arriving.includes(e)||e.hasAttribute('data-i')&&e.getAnimations().length>0
  for(const e of arriving)for(let p=e.parentElement;p&&!p.matches('main');p=p.parentElement)if(p.getAnimations().length)fading.add(p)
- for(const p of fading){p.getAnimations().forEach(a=>a.cancel());around(p,moves).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:TIME*.8,easing:'ease'}))}
+ for(const p of fading){p.getAnimations().forEach(a=>a.cancel());around(p,moves).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:TIME*.74,delay:TIME*.16,fill:'backwards',easing:'ease'}))}
  for(const e of arriving){
   const old=from.spots.get(e.dataset.glide),now=place(e)
   if(!visible(now))continue

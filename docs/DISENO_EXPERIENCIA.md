@@ -232,6 +232,7 @@ Une las dos propuestas de aspecto de #202, la de Coordinación y la de «Diseño
 
 | Dónde | Qué se ve |
 |---|---|
+| Logotipo y apertura | La onda de Aire, con el punto cobre. Al abrir, la portada ya está puesta y la onda respira; cuando llega el diario, se recoge en su sitio y el punto pasa a ser «Empezar ahora». |
 | Portada de Inicio y Plan | La sesión por tocar, una línea por tanda. |
 | Estudio | La misma línea se entinta mientras se toca. El trazo del ejercicio en marcha se ve de cerca bajo el reloj. |
 | Diario y cierre | La sesión ya escrita. |
@@ -247,7 +248,7 @@ Une las dos propuestas de aspecto de #202, la de Coordinación y la de «Diseño
 4. **Una letra y unas cifras.** Instrument Sans, incluida en la propia aplicación con su licencia (`app/fonts/OFL.txt`), y cifras estrechas para el reloj. Sin recursos de red.
 5. **Un título no parte palabras.** Los nombres con partes («Notas largas · 3 notas») se cortan entre partes, y el titular de la portada ajusta su tamaño a la palabra más larga.
 6. **Las vistas de una pantalla son palabras** con una raya corta en la que se lee. El selector de carril queda para cambiar cómo se ve lo mismo (Semana o Mes; Guiado, Lista o Foco).
-7. **Lo que sigue siendo lo mismo se mueve; no desaparece y vuelve a aparecer.** Entre Inicio, Estudio y Foco viajan el campo, los trazos, el punto y el reloj. Con «reducir movimiento» todo cambia sin animación.
+7. **Lo que sigue siendo lo mismo se mueve; no desaparece y vuelve a aparecer.** Al abrir y entre Inicio, Estudio y Foco viajan el campo, los trazos, el punto y el reloj. Con «reducir movimiento» todo cambia sin animación.
 8. **Una hoja es papel pautado.** La etiqueta va encima, el valor en grande sobre una raya, lo que se consulta en filas plegadas y una sola acción principal al pie, siempre a la vista. En el teléfono sube desde abajo; en iPad y ordenador se abre en el centro.
 9. **Lo que está vacío lleva la coma de respirar**, una frase corta y, si hay algo que hacer, el mismo disco de la portada.
 10. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
@@ -265,4 +266,4 @@ Une las dos propuestas de aspecto de #202, la de Coordinación y la de «Diseño
 
 ### Dónde está
 
-`app/trazo.mjs` calcula los trazos y `app/Trazo.tsx` los pinta. `app/TechIcon.tsx` da los iconos y el carril de técnicas, `app/Title.tsx` corta y ajusta los nombres, y `app/Paso.tsx` con `app/glide.mjs` mueven las piezas entre pantallas. Los colores y medidas están al principio de los bloques V3 de `app/globals.css`. Una pantalla nueva usa estas piezas antes que otras.
+`app/trazo.mjs` calcula los trazos y `app/Trazo.tsx` los pinta. `app/TechIcon.tsx` da los iconos y el carril de técnicas, `app/Title.tsx` corta y ajusta los nombres, y `app/Paso.tsx` con `app/glide.mjs` mueven las piezas entre pantallas. `app/Opening.tsx` es la apertura y también los avisos a pantalla completa (sin conexión, acceso bloqueado). Los iconos se generan de `public/aire.svg` con `scripts/iconos.cjs`. Los colores y medidas están al principio de los bloques V3 de `app/globals.css`. Una pantalla nueva usa estas piezas antes que otras.
