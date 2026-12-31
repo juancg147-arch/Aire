@@ -108,6 +108,7 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
  {balance&&<p role="status" aria-atomic="true"><span>{result?.groups>1?'En total, con pausas':'En total'}</span><b>{balance.minutes}<small> min</small></b></p>}</div>
  {invalidBudget&&<p id="routine-budget-hint" role="status">Indica entre 1 y {maxRoutineMinutes} minutos.</p>}
  {balance&&balance.free!==0&&<p className="free205">{balance.free<0?'Sobran '+(-balance.free)+' min.':balance.free+' min libres.'} Cambiar el límite conserva tu selección; «Actualizar propuesta» vuelve a calcularla.</p>}
+ {balance&&balance.free>0&&active.length>0&&more.length>0&&<button className="wide flat" type="button" onClick={chooseExtra}>Elegir otro ejercicio<Plus size={18}/></button>}
  <button className="wide flat" onClick={reset}>Actualizar propuesta<RotateCcw size={18}/></button>
  </div>
  <p>{ctx.stored?'Objetivos del '+date(ctx.start)+' al '+date(addDays(ctx.start,6)):'Metas personales y repasos recientes'} · Tandas de hasta {ctx.block} min</p>

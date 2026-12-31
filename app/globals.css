@@ -1723,7 +1723,7 @@ dialog .save205>.wide.wide.wide{margin:0}.save205:has(.soft){grid-template-colum
 .edit205 .editIdentity82{margin:0;padding:0;border-radius:0;background:none}.edit205 .identity82>b{font-size:1.9rem;line-height:1.04;letter-spacing:-.045em}.edit205 .editIdentity82 :is(small,.sub){color:var(--field-text);font-size:1rem;font-weight:450}.edit205 .editIdentity82>small{display:block;margin-top:4px}
 .edit205>.grid{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:6px 0 0}.edit205>.grid>.grid{display:contents}.edit205>.grid>.grid>label:last-child{grid-column:1/-1}
 .edit205 label:not(.check){color:var(--field-text)}.edit205 input:not([type=checkbox]){--rule:#4d7a69}:root dialog .edit205 input[type=number]{font-family:var(--digits);font-size:2.5rem!important;font-weight:640;line-height:1;letter-spacing:-.03em;height:58px}
-.finder205.finder205.finder205{border:0}.finder205>.rail205{margin:16px -14px 8px;padding-inline:10px}.finder205 .rail205 button{font-size:.92rem}:is(.finder205,.more731) .rail205 button>span:last-child{margin-inline:-8px;letter-spacing:-.02em;overflow-wrap:normal;word-break:normal}
+.finder205.finder205.finder205{border:0}.finder205>.rail205{margin:16px -14px 8px;padding-inline:10px}@media(max-width:720px){:is(.finder205,.more731) .rail205 button{font-size:.92rem}}:is(.finder205,.more731) .rail205 button>span:last-child{margin-inline:-8px;letter-spacing:-.02em;overflow-wrap:normal;word-break:normal}
 dialog:has(>.finder205[open]:nth-child(2)) .finder205~*{display:none}
 .finder205>.wide.flat{margin:18px 0 0;border:0;background:var(--fog)}.own205{scroll-margin-top:84px}.finder205 .pickList81{max-height:none;overflow:visible}.finder205 .pickList81 button{grid-template-columns:none;display:flex;align-items:center;gap:14px;text-align:left}.finder205 .pickList81 .identity82{flex:1}.finder205 .pickList81 b{font-size:1.12rem}
 
@@ -1788,7 +1788,7 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 }
 /* Revisión de la semana: dos cifras y una fila por técnica. */
 .summary715 .columns715{gap:0 20px;margin:0 0 8px;padding:0 0 18px}.summary715 .columns715 h3{margin:14px 0 0;font-size:1.1rem;font-weight:600;letter-spacing:-.02em}.summary715 .columns715 strong{margin:8px 0 2px;color:var(--ink);font-size:1.6rem;font-weight:640;letter-spacing:-.04em;line-height:1.08}
-.summary715 .body715 :is(p,small){font-size:.98rem;font-weight:450}.summary715 .focus727 h3,.summary715 .body715>h3{margin:26px 0 0;font-size:1.3rem;font-weight:640;letter-spacing:-.03em}
+.summary715 .body715 :is(p,small){font-size:.98rem;font-weight:450}.summary715 .focus727{align-items:baseline;margin:26px 0 0}.summary715 .focus727 h3{margin:0}.summary715 .focus727 .flat{padding-inline:0}.summary715 .body715>h3{margin:26px 0 0}.summary715 :is(.focus727,.body715)>h3{font-size:1.3rem;font-weight:640;letter-spacing:-.03em}
 .summary715 .row715.row715>summary svg{display:none}.summary715 .row715.row715>summary{align-items:flex-start;padding:14px 0}.summary715 .row715.row715>summary>span:last-child{padding-top:2px;font-size:.98rem;font-weight:550}.summary715 .row715 summary b{font-size:1.1rem;font-weight:600;letter-spacing:-.02em}.summary715 .technique727 em{font-size:.95rem;font-weight:550}
 .summary715 .selected715{margin:18px 0 0;padding:14px 0;border-block:1px solid var(--line);border-radius:0;background:none}
 .w71 .rhythm728:is(section){margin:14px 0 0;padding:14px 0 6px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}.w71 .title728 h3{font-size:1.2rem}.w71 .rhythm728 :is(p,small){font-size:.98rem}
@@ -1796,7 +1796,7 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 .w71 .hint,.w71 .w72warn{border-radius:20px;padding:16px 18px;font-size:1rem;line-height:1.4}
 .w71>button.flat:first-child{margin-left:0;padding-left:0}
 /* Rutinas al planificar: filas, y la elegida en su campo. */
-:root .routineSearch75 input[type=search]{padding-left:50px}.routineSearch75 svg{left:20px}
+:root :is(.routineSearch75,dialog .libSearchB5) input[type=search]{padding-left:50px}.routineSearch75 svg{left:20px}dialog .libSearchB5{position:relative;gap:0;margin:0;padding:0;border:0;border-radius:27px;background:none;color:var(--muted)}dialog .libSearchB5>svg{position:absolute;left:20px;pointer-events:none}
 .routineChoose75.routineChoose75{gap:14px;margin:0;padding:14px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}.routineChoose75 b{font-size:1.1rem;font-weight:600;letter-spacing:-.02em}.routineChoose75.routineChoose75 span span{margin-top:3px;font-size:.96rem;font-weight:450}
 .routineChoose75.routineChoose75[aria-pressed=true]{margin:0 -14px;padding-inline:14px;border-color:transparent;border-radius:22px;background:var(--field)}
 .routineSelected75.routineSelected75{margin:18px 0 0;padding:18px 20px;border:0;border-radius:28px;background:var(--field)}.routineSelected75 b{font-size:1.3rem;font-weight:640;letter-spacing:-.035em;line-height:1.1}.routineSelected75 div span{color:var(--field-text);font-size:1rem}
@@ -1827,7 +1827,7 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 .entry205 .identity82>b{font-size:1.1rem;text-wrap:balance}.entry205 .identity82 .warn731{color:#8a3a1c}.draft731 .order732{gap:8px;flex-wrap:nowrap;margin:2px 0 6px}.draft731 .order732 button{min-width:52px;min-height:52px;margin:0;padding:0 14px;border:0;border-radius:26px;background:var(--fog);color:var(--ink)}
 .draft731 .order732 button:nth-child(4){padding-inline:20px}.draft731 .order732 .remove205{margin-left:auto;background:none;color:#8a3a1c}.entry205 details>p{margin:8px 0 0;font-size:.98rem}.entry205 details>label+p{margin-top:18px}.entry205 .more731.more731.more731{margin-top:16px;border-bottom:1px solid var(--line)}
 .rows205>section{margin:0;padding:0;border:0;border-radius:0;background:none}.rows205>section+section{margin-top:12px}:root .form205 .group205.group205{border-top:0}.rows205 .trackHead{margin:0}.row731>.trackHead{padding-top:14px}
-.rows205>div>.more731,.rows205>section>.more731{border-bottom:1px solid var(--line)!important}.more731 .rail205{margin:0 -14px 10px;padding-inline:10px}.more731 .rail205 button{font-size:.92rem}
+.rows205>div>.more731,.rows205>section>.more731{border-bottom:1px solid var(--line)!important}.more731 .rail205{margin:0 -14px 10px;padding-inline:10px}
 .more731 .pickList81{max-height:none;overflow:visible}.more731 .pickList81 button{display:flex;align-items:center;gap:14px;text-align:left}.more731 .pickList81 .identity82{flex:1}.more731 .pickList81 b{font-size:1.12rem}.more731 .mark46{color:#8a3a1c;font-size:.92rem;font-weight:450}
 .undo732.undo732{gap:12px;margin:16px 0 0;padding:4px 8px 4px 20px;border-radius:26px;background:var(--fog);color:var(--ink);font-size:1rem}
 .bottom731{margin:24px 0 0}.bottom731 [role=status] b{font-size:1.3rem;font-weight:640;letter-spacing:-.03em}.bottom731 [role=status] p{margin:4px 0 0}.bottom731 .wide.dark{margin:16px 0 0}.bottom731>small{display:block;margin:12px 0 0;color:var(--muted);font-size:.98rem;text-align:center}
@@ -1848,3 +1848,4 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 /* Sin nada todavía: la coma de respirar y una frase. */
 .blank205{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:34px 0 10px}.blank205>.breath{width:34px;height:auto;fill:var(--track)}.blank205>p{max-width:22ch;margin:0;color:var(--ink);font-size:1.5rem;font-weight:600;letter-spacing:-.035em;line-height:1.14;text-wrap:balance}.blank205>button{margin:0}
 @media(min-width:721px){.choices202 .choice202{padding-right:16px}.choices202 .choice202:nth-child(even){padding-left:20px}.choice202:nth-child(odd){border-left:0}.choice202:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(min-width:681px){dialog .w71 .w71grid>div>h3:first-child{margin-top:12px}}dialog :is(.series737,.transfer735){max-width:none;margin-inline:0}
