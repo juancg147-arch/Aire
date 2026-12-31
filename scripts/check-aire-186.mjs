@@ -1,7 +1,7 @@
 // AIRE-186 · Orden personal de los ejercicios en la propuesta semanal. Datos ficticios.
 import assert from 'node:assert/strict'
 import {reviewFixture} from './b74-fixture.mjs'
-import {compose,composeWeek,habitual,proposeWeek,exchangeWeek,applyWeek,undoWeek,weekOptions,weekSettings} from '../app/week.mjs'
+import {compose,composeWeek,habitualOrder,proposeWeek,exchangeWeek,applyWeek,undoWeek,weekOptions,weekSettings} from '../app/week.mjs'
 import {rhythmOptions} from '../app/week-rhythm.mjs'
 import {total} from '../app/blocks.mjs'
 import {categories,item} from '../app/model.js'
@@ -10,8 +10,8 @@ const same=(a,b,m)=>assert.deepEqual(a,b,m)
 const cs=p=>p.items.map(b=>b.c)
 const exercises=categories.map((_,c)=>item(c,0)),config={block:25,pause:5}
 const day=x=>categories.map((_,c)=>x[c]||0)
-const position=c=>habitual.indexOf(c)
-const sorted=p=>cs(p).every((c,i,a)=>!i||position(a[i-1])<position(c))
+const habitual=habitualOrder(exercises)
+const sorted=(p,order=habitual)=>cs(p).every((c,i,a)=>!i||order.indexOf(a[i-1])<order.indexOf(c))
 
 // Todas las técnicas, una sola vez, y el orden que pidió Juan.
 same([...habitual].sort((a,b)=>a-b),categories.map((_,c)=>c))
@@ -42,16 +42,37 @@ for(const a of steps)for(const b of steps)for(const c of steps)for(const p of st
 }
 assert(moved>kept&&kept>0)
 
+// Clarke se reconoce por su método, no por la técnica en la que está la ficha ni por parecido del nombre.
+const now='2026-12-28',start='2027-01-11',d=reviewFixture(now),choices=weekOptions(d)
+const pick=(c,method,name)=>{const e=choices[c].find(e=>e.b.method===method&&e.b.name.startsWith(name));assert(e,method+' · '+name);return e}
+const clarke=[[3,'X ·'],[6,'II ·'],[7,'Séptimas'],[8,'IX ·']].map(([c,n])=>[c,pick(c,'H. L. Clarke',n)])
+for(const [c,e] of clarke){
+ const xs=exercises.slice();xs[c]=e.b
+ const order=habitualOrder(xs)
+ same(order.filter(x=>x!==c&&x!==5),habitual.filter(x=>x!==c&&x!==5),'el resto conserva su orden')
+ assert(order.indexOf(c)>order.indexOf(4));for(const x of [6,7,8])if(x!==c)assert(order.indexOf(c)<order.indexOf(x))
+}
+const named=exercises.slice();named[8]={...item(8,1),name:'Como Clarke, resistencia'}
+same(habitualOrder(named),habitual,'un nombre parecido no identifica un método')
+same(habitual.indexOf(8),9,'el ascenso de Cichowicz en Agudo no es el Friedrich corto')
+const other=exercises.slice();other[5]=item(5,3);other[8]=clarke[3][1].b
+same(habitualOrder(other).slice(-4),[8,5,6,7],'Digitación de otro autor es resto')
+// Caso de la revisión de #203: Doble picado y Clarke IX en una sola tanda.
+const lone=weekSettings(d,start,choices)
+lone.exercises=choices.map(x=>x[0]?.id||'');lone.exercises[6]=pick(6,'Arban','Doble picado').id;lone.exercises[8]=clarke[3][1].id
+lone.targets=day({6:10,8:10});lone.budgets=[45,0,0,0,0,0,0];lone.block=25
+const one=proposeWeek(d,lone,{now,choices}).slots[0].plan
+same(cs(one),[8,6]);assert.equal(one.groups.length,1)
+
 // En la semana: mismo reparto y mismos totales que con el orden anterior; aplicar y deshacer siguen exactos.
-const now='2026-12-28',start='2027-01-11',d=reviewFixture(now),saved=JSON.stringify(d)
-const choices=weekOptions(d),w=weekSettings(d,start,choices)
+const saved=JSON.stringify(d),w=weekSettings(d,start,choices)
 w.exercises=choices.map(x=>x[0]?.id||'')
 w.targets=[0,30,10,20,40,30,20,15,10,20];w.budgets=w.budgets.map(()=>60)
 const p=proposeWeek(d,w,{now,choices})
 const withPedals=p.slots.filter(s=>s.chunks[9]&&s.plan.items.length>1)
 assert(withPedals.length>0)
 for(const s of p.slots.filter(s=>s.plan)){
- assert.equal(total(s.plan),s.minutes);assert(s.minutes<=s.available);assert(sorted(s.plan))
+ assert.equal(total(s.plan),s.minutes);assert(s.minutes<=s.available);assert(sorted(s.plan,habitualOrder(choices.map(x=>x[0]?.b))))
  same(categories.map((_,c)=>s.plan.items.filter(b=>b.c===c).reduce((n,b)=>n+b.min,0)),s.chunks)
 }
 same(proposeWeek(d,w,{now,choices}),p,'repetirlo da lo mismo')
@@ -62,7 +83,7 @@ const x=structuredClone(w);x.targets=day({1:20,3:10,4:20,5:20,9:10});x.budgets=x
 const q=proposeWeek(d,x,{now,choices}),open=q.slots.filter(s=>s.plan).map(s=>s.date)
 const offer=rhythmOptions(q,open).find(o=>o.moves.some(m=>m.c===9))
 assert(offer,'hay un intercambio con pedales')
-for(const s of exchangeWeek(q,open,offer.id).slots)if(s.plan){assert(sorted(s.plan));assert.equal(total(s.plan),s.minutes)}
+for(const s of exchangeWeek(q,open,offer.id).slots)if(s.plan){assert(sorted(s.plan,habitualOrder(choices.map(x=>x[0]?.b))));assert.equal(total(s.plan),s.minutes)}
 const plans=JSON.stringify(d.standalone),sessions=JSON.stringify(d.sessions)
 const receipt=applyWeek(d,p,dates,{approved:true,now})
 same(receipt.added.map(x=>cs(x.p)),p.slots.filter(s=>s.plan).map(s=>cs(s.plan)),'se guarda el orden revisado')

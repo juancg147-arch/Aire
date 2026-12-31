@@ -11,7 +11,7 @@ import {categories,today,item} from './model.js'
 import {addDays,weekDays,createAgendaProjection,addScheduledPlan,validDay} from './agenda.mjs'
 import {exerciseId,isLong} from './identity.mjs'
 import {noteRoute} from './notes.mjs'
-import {catalogueEntries,cleanCatalogueExercise} from './catalogue.mjs'
+import {catalogueEntries,cleanCatalogueExercise,methodId} from './catalogue.mjs'
 import {sessionTimes,resultTimes} from './clock.mjs'
 import {setup,metric} from './engine.mjs'
 import {total} from './blocks.mjs'
@@ -105,15 +105,18 @@ export function compose(chunks,exercises,config){
  const focus=items.filter(x=>x.c!==0).sort((a,b)=>b.min-a.min).slice(0,2).map(b=>names[b.c])
  return {title:focus.join(' y ')||names[0],items,groups}
 }
-// Orden habitual de Juan (F2.1): notas largas, bending, Cichowicz/Friedrich, pedales, flexibilidad,
-// Clarke y el resto. Las técnicas ya iban así salvo Pedales, que se añadió la última.
-export const habitual=[0,1,2,3,9,4,5,6,7,8]
+// Orden habitual de Juan (F2.1): notas largas, bending, Cichowicz/Friedrich corto, pedales, flexibilidad, Clarke y el resto.
+// Clarke y el Friedrich corto se reconocen por la identidad del método, estén en la técnica que estén; lo demás, por su
+// técnica. Otro material de Cichowicz sigue en la suya. El resto conserva su orden relativo.
+const byMethod={fr:3,cl:6},byTechnique={0:0,1:1,2:2,3:3,9:4,4:5}
+const place=(b,c)=>(b&&byMethod[methodId(b)])??byTechnique[c]??7
+export const habitualOrder=exercises=>exercises.map((b,c)=>({c,at:place(b,c)})).sort((a,b)=>a.at-b.at||a.c-b.c).map(x=>x.c)
 // Solo cambia el orden. Si ese orden pidiera otro número de tandas, y con ello otras pausas
 // y otro total, el día conserva el reparto calculado.
 export function composeWeek(chunks,exercises,config){
  const plan=compose(chunks,exercises,config)
  if(!plan)return null
- const ordered=compose(habitual.map(c=>chunks[c]),habitual.map(c=>exercises[c]),config)
+ const order=habitualOrder(exercises),ordered=compose(order.map(c=>chunks[c]),order.map(c=>exercises[c]),config)
  return ordered.groups.length===plan.groups.length?{...ordered,title:plan.title}:plan
 }
 function localMinute(){
