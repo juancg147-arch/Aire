@@ -14,7 +14,7 @@ export function libraryResetContext(state){
  return {...state,trail:[],returnTab:null}
 }
 export const exerciseTarget=id=>({tab:1,search:'',method:'',category:'',favorite:false,origin:'',technicalDemand:'',physicalDemand:'',exercise:id,opened:'',limit:24})
-export const methodTarget=id=>({tab:0,search:'',favorite:false,opened:id,exercise:'',limit:24})
+export const methodTarget=id=>({tab:0,search:'',category:'',inside:'',favorite:false,opened:id,exercise:'',limit:24})
 // Never implicitly fall back to a formerly opened plan.
 export function libraryDestination(targets,pick){
  const entry=targets.find(({p})=>p.id===pick?.p)

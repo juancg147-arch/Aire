@@ -299,7 +299,7 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 .libraryB5{display:flex;flex-direction:column;gap:12px}
 .libSearchB5{display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid #d5e0dc;border-radius:13px;background:#fff;color:#2d746c}
 .libSearchB5 input{flex:1;min-width:0;background:transparent;border:0;padding:13px 0;margin:0;outline:none}
-.libToolbarB5{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.libToolbarB5{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .libCardB5{margin:0;padding:11px 13px;border-radius:14px}
 .libCardB5 .row{align-items:center;gap:6px;min-width:0}
 .libOpenB5{flex:1;display:flex;align-items:center;justify-content:space-between;text-align:left;background:transparent;border:0;padding:8px 0;gap:6px;min-width:0}
@@ -323,6 +323,14 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 .libFiltersB5{margin:0;background:white;border-radius:12px;padding:10px 13px;border:1px solid #dce5e1}
 .libDestinationB5{margin:0 0 12px;padding:12px}
 @media(min-width:700px){.libActionsB5{grid-template-columns:repeat(3,minmax(0,1fr))}.libActionsB5 button:last-child{grid-column:auto}.libCardB5{padding:14px 18px}}
+
+/* V3 · #185 · Métodos: cubiertas tipográficas propias, filtro por técnica e índice. */
+.libOpenB5>.cover185{flex:none;display:grid;place-items:center;width:42px;height:54px;margin-right:6px;border-radius:4px 9px 9px 4px;border-left:4px solid #0003;color:#faf9f5;font:600 1.15rem/1 Georgia,"Times New Roman",serif;background:#155d50}
+.libOpenB5>.tone185-1{background:#142f2a}.libOpenB5>.tone185-2{background:#85582a}.libOpenB5>.tone185-3{background:#3b5a78}
+.libOpenB5>.cover185+span{flex:1}
+.purpose185{display:block;margin:0}.purpose185 select{font-size:16px;min-height:44px;width:100%;max-width:100%;min-width:0}
+.libDetailB5 .libSearchB5{margin-top:10px}.indexGroup185{margin-top:16px}.indexGroup185 h4{margin:0;padding-bottom:4px;border-bottom:1px solid #b9cdc5}
+.libItemB5 .status185{display:block;margin-top:4px;color:#526c69;font-size:.82rem;font-weight:400}
 
 /* B5 validation: compact catalogue rows (retain 44px touch targets). */
 .libCardB5>.row{margin:0}
