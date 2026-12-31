@@ -133,6 +133,14 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  useEffect(()=>{if(live)return keepAwake()},[live])
  const shown=useRef(mode)
  useEffect(()=>{if(shown.current!==mode){shown.current=mode;land()}},[mode])
+ // En Foco, la barra del sistema toma el color del campo; al salir vuelve el del papel.
+ const calm=!!paused||!!q?.resting
+ useEffect(()=>{
+  const bar=mode===2&&globalThis.document?.querySelector?.('meta[name="theme-color"]')
+  if(!bar)return
+  const paper=bar.content;bar.content=calm?'#d6e4da':'#b7cdbf'
+  return()=>{bar.content=paper}
+ },[mode,calm])
  useEffect(()=>{
   if(!s.timer.at||!b){last.current='';return}
   const sig=[t.pos,j,q.i,q.resting,!!v.countdown].join('-')
@@ -273,7 +281,8 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  const params=<div className={'metrics metrics82'+(loose?' loose200':'')}>{!tempoLine&&<button aria-label="Editar tempo" onClick={editTempo}><b>{currentNote?currentNote.tempo:viewParams.tempo}</b><span>{currentNote?'BPM de referencia':'Tempo'}</span></button>}<button aria-label={route?'Editar duración de la nota':'Editar pulso'} onClick={editTempo}><b>{currentNote?currentNote.on+' / '+currentNote.off+' s':viewParams.pulse||'A tu ritmo'}</b><span>{currentNote?'Tocar / pausa':'Pulso'}</span></button><button aria-label="Ajustar minutos previstos" onClick={()=>open('pattern')}><b>{b.min} min</b><span>Duración</span></button></div>
  const tandas=spans.length<3?'Sesión':'Tanda '+(1+t.pos/2)+' de '+Math.ceil(spans.length/2)
  const thread=<Phrase body={s} at={paused?-1:j} part={(v.elapsed||0)/60/(+b.min||1)} resting={paused?(t.pos-1)/2:-1} glide="phrase"/>
- const control=<div className="blockBar"><button onClick={()=>open('blocks')} aria-label={'Reloj de sesión · '+(paused?'Descanso completo':tandas)+' · '+(t.left<0?'+ '+clock(-t.left):clock(t.left))}><span>{paused?'Descanso completo':tandas}</span><b>{t.left<0?'+ '+clock(-t.left):clock(t.left)}</b><ChevronDown size={18}/></button></div>
+ const openClock=()=>open('blocks')
+ const control=<div className="blockBar"><button onClick={openClock} aria-label={'Reloj de sesión · '+(paused?'Descanso completo':tandas)+' · '+(t.left<0?'+ '+clock(-t.left):clock(t.left))}><span>{paused?'Descanso completo':tandas}</span><b>{t.left<0?'+ '+clock(-t.left):clock(t.left)}</b><ChevronDown size={18}/></button></div>
  const header=<div className="sessionHead"><button className="flat contextBack76 studyBack76" aria-label={'Volver a '+returnLabel+(active?' y pausar estudio':'')} onClick={leave}><ChevronLeft size={21}/><span>{returnLabel}</span></button><div><h1>{s.title}</h1><small>{c?'MC '+idx+' · Sesión '+sn+'/'+c.plans.length+' · ':''}{done}/{s.items.length} hechos</small></div>
  {active?control:<div className="cta"><button onClick={editPlan}><SlidersHorizontal size={17}/>Editar</button></div>}</div>
  const playlist=<div className="order"><div className="row"><h3>Ejercicios</h3><span>{done}/{s.items.length} · {minutes(s)} min</span></div>
@@ -320,6 +329,8 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
   :q.openClock?verb+' a tu ritmo. El reloj solo cuenta.':'A tu ritmo. Si sale bien, termina.'
  const transport=<div className={'transport transport81'+(alone?' alone200':'')}><button disabled={paused?!t.pos:series?!q.i:!j} onClick={()=>paused?jumpTo(t.pos-1):series?skip(-1):focus(j-1)}><ChevronLeft/><span>{piece} anterior</span></button>
  <button disabled={paused?t.pos===spans.length-1:series?q.i>=q.count-1:!next} onClick={()=>paused?jumpTo(t.pos+1):series?skip(1):focus(j+1)}><span>Siguiente {piece.toLowerCase()}</span><ChevronRight/></button></div>
+ const startButton=<button className="go" onClick={toggle}><span className="disc"><Play fill="currentColor"/></span>Iniciar estudio</button>
+ const startStrip=!active&&<div className="startStrip"><button className="flat" aria-label={'Reloj de sesión · '+many(s.items.length,'ejercicio')+' · '+total(s)+' min'} onClick={openClock}><b>{many(s.items.length,'ejercicio')}{'\u00a0'}· {total(s)}{'\u00a0'}min</b>{total(s)>minutes(s)&&<span>{total(s)-minutes(s)} son de descanso</span>}</button>{startButton}</div>
  const dialLabel=v.countdown?'Prepárate':paused?'':series?(q.i>=q.count?'Serie terminada':q.resting?'Descansa':verb):q.otherMode?'Otros tiempos':q.openClock?'Cronómetro':v.over?'Tiempo extra':''
  const dialNote=series?Math.min(q.count,q.i+1)+' de '+q.count:lean&&!live&&!notice&&!paused?'En pausa':''
  const marks=!paused&&route&&<>{!lean&&q.i<q.count&&<p className="ask203">¿Cómo ha salido {note}?</p>}<div className="currentNoteActions"><button className={route[q.i]?.mark==='Bien'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Bien');if(live)startClock(s);commit()}}><Check size={17}/>Bien</button><button className={route[q.i]?.mark==='Revisar'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Revisar');if(live)startClock(s);commit()}}>Revisar</button><button disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Omitida');restartRound(r.q,Math.min(r.q.count,r.q.i+1));commit()}}>Omitir</button></div></>
@@ -374,7 +385,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  return <div className={'study81 '+(paused?'rest81 ':'')+(active?'live43 ':'')+(lean?'lean43 '+(paused||series&&q.resting?'calm200':''):'')}>{lean&&<i className="fieldBg focusBg" data-glide="field"/>}{lean?<><div className="row focusHead43"><button className="flat" onClick={leave} aria-label={'Volver a '+returnLabel+(active?' y pausar estudio':'')}><ChevronLeft size={20}/></button><small>{spans.length>2&&sectionName(s,b.group)}<span className={spans.length>2&&!paused?'count43':undefined}>{spans.length>2?' · ':''}{j+1} de {s.items.length}</span>{!paused&&<> · <span className="left43">quedan </span>{clock(Math.max(0,t.left))}</>}</small><button onClick={()=>chooseView(0)}>Salir de Foco</button></div>{thread}</>:header}
  {!lean&&<div className="studybar"><Tabs values={['Guiado','Lista','Foco']} index={mode} set={chooseView}/>{thread}</div>}
 
- {!active&&<div className="startStrip"><button className="flat" aria-label="Reloj de sesión" onClick={()=>open('blocks')}><b>{many(s.items.length,'ejercicio')}{'\u00a0'}· {total(s)}{'\u00a0'}min</b>{total(s)>minutes(s)&&<span>{total(s)-minutes(s)} son de descanso</span>}</button><button className="go" onClick={toggle}><span className="disc"><Play fill="currentColor"/></span>Iniciar estudio</button></div>}
+ {startStrip}
  {s.previousClock&&<p className="hint">Hemos conservado los ejercicios y los resultados de la sesión iniciada en la versión anterior. Se han recalculado las tandas sin partir ejercicios. Revisa los tiempos antes de seguir.<button onClick={()=>{delete s.previousClock;commit()}}>Entendido</button></p>}
  
  {s.mode&&<p className="hint">{s.mode} · solo hoy</p>}
