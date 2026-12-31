@@ -14,11 +14,11 @@ import {maxRoutineMinutes,routineBalance,orderedRoutine,moveRoutineRow,routineEd
 const date=d=>dateText(d,{day:'numeric',month:'short'})
 const parameterText=b=>[technicalLabel(b),!isLong(b)&&metric(b)&&b.bpm&&b.bpm+' BPM'].filter(Boolean).join(' · ')
 const number=v=>v===''?'':Number(v)
-export function AddRoutineExercise({rows,add,fixed=false,empty=false,panel=null}){
+export function AddRoutineExercise({rows,add,fixed=false,empty=false}){
  const [category,pick]=useState(''),[id,choose]=useState('')
  const r=fixed?rows[0]:rows.find(r=>String(r.c)===category)
  const selected=r?.options.find(x=>x.id===id)
- const local=useRef(null),root=panel||local
+ const root=useRef(null)
  function accept(){
   if(!selected)return
   add(r,selected);choose('');pick('')
@@ -44,8 +44,9 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
  const [editing,configure]=useState(null),[undo,remember]=useState(null)
  const extra=useRef(null)
  const balance=routineBalance(ctx,draft,budget)
+ const invalidBudget=!Number.isInteger(budget)||budget<1||budget>maxRoutineMinutes
  function chooseExtra(){
-  const panel=extra.current
+  const panel=extra.current?.querySelector('details')
   if(!panel)return
   panel.open=true
   panel.querySelector('select')?.focus({preventScroll:true})
@@ -96,10 +97,11 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
  <p>{ctx.stored?'Objetivos del '+date(ctx.start)+' al '+date(addDays(ctx.start,6)):'Metas personales y repasos recientes'} · Tandas de hasta {ctx.block} min</p>
  {ctx.alert&&<p className="warn731">Aviso de fatiga activo. Guardar la rutina no añade tiempo a la agenda.</p>}
  <label>Nombre de la rutina<input type="text" maxLength={100} value={title} onChange={e=>{name(e.target.value);fail('')}}/></label>
- <div className="budget731"><label>Límite en minutos<input aria-label="Límite en minutos" type="number" inputMode="numeric" min="1" max={maxRoutineMinutes} step="1" value={budget} onChange={e=>{limit(number(e.target.value));fail('')}}/></label>
+ <div className="budget731"><label>Límite en minutos<input aria-label="Límite en minutos" aria-invalid={invalidBudget} aria-describedby={invalidBudget?"routine-budget-hint":undefined} type="number" inputMode="numeric" min="1" max={maxRoutineMinutes} step="1" value={budget} onChange={e=>{limit(number(e.target.value));fail('')}}/></label>
  <button className="soft" onClick={reset}>Actualizar propuesta</button></div>
+ {invalidBudget&&<p id="routine-budget-hint" role="status">Indica entre 1 y {maxRoutineMinutes} minutos.</p>}
  {balance&&<div className="routineBalance">
-  <p role="status" aria-atomic="true"><b>{balance.minutes} de {budget} min</b> con pausas · {balance.free<0?'Faltan '+(-balance.free)+' min':balance.free?balance.free+' min libres':'Tiempo ajustado'}</p>
+  <p role="status" aria-atomic="true"><b>{balance.minutes} de {budget} min</b> con pausas · {balance.free<0?'Sobran '+(-balance.free)+' min':balance.free?balance.free+' min libres':'Tiempo ajustado'}</p>
   {balance.free>0&&active.length>0&&more.length>0&&<button className="soft wide" type="button" onClick={chooseExtra}><Plus size={16}/>Elegir otro ejercicio</button>}
   <small>Cambiar el límite conserva tu selección. «Actualizar propuesta» vuelve a calcular ejercicios y minutos.</small>
  </div>}
@@ -139,7 +141,7 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
    <AddRoutineExercise fixed rows={[r]} add={(row,o)=>insert(row,index+1,null,o)}/>
   </div>
  })}
- {more.length>0&&<AddRoutineExercise panel={extra} rows={more} empty={!active.length} add={(row,o)=>insert(row,active.length,null,o)}/>}
+ {more.length>0&&<div ref={extra}><AddRoutineExercise rows={more} empty={!active.length} add={(row,o)=>insert(row,active.length,null,o)}/></div>}
  {current&&<ExerciseEdit d={d} fields={fields} routine locked allowReplace={false} original={routineExercise(ctx,current)}
    actionLabel="Aplicar a este ejercicio" close={()=>configure(null)}
    save={b=>{patch(current.key,routineEdit(b),'Parámetros actualizados');configure(null)}}/>}
