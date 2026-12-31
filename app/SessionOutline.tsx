@@ -5,7 +5,9 @@ import {TechIcon} from './TechIcon'
 import {Breath} from './Phrase'
 import {parts,sectionName} from './blocks.mjs'
 
+// Con una sola tanda sin nombre no hay nada que separar: el rótulo sobra.
 export function GroupHeading({body,index,spans}){
+ if(body.groups.length<2&&!body.groups[0]?.title)return null
  const pause=index>0?spans[2*index-1]:0,work=spans[2*index]
  return <div className="trackHead">{pause>0&&<span><Breath/>Descanso · {pause} min</span>}<small>{sectionName(body,index)}{work!=null?' · '+work+' min':''}</small></div>
 }
@@ -14,7 +16,7 @@ export function SessionList({body}){
  const spans=parts(body)
  return <div className="today202">{body.groups.map((g,i)=>{
   const rows=body.items.map((b,j)=>({b,j,r:body.results?.[j]})).filter(x=>x.b.group===i)
-  return !!rows.length&&<div key={i}>{body.groups.length>1&&<GroupHeading body={body} index={i} spans={spans}/>}
+  return !!rows.length&&<div key={i}><GroupHeading body={body} index={i} spans={spans}/>
   <ol start={rows[0].j+1}>{rows.map(({b,j,r})=><li key={j} aria-current={body.focus===j&&!r?.done?'step':undefined}><TechIcon c={b.c} done={!!r?.done}/><Identity b={b} r={r} meta={false}/><span className="min202">{r?.done?'Hecho':b.min+' min'}</span></li>)}</ol></div>
  })}</div>
 }
