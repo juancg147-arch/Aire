@@ -1,25 +1,25 @@
-import {sessionArt} from './HomeArtwork'
+import {breath} from './trazo.mjs'
 
 // Home is also bundled into the offline shell, with no separate CSS output.
 // Keep the styles static, local to this screen and independent of the artwork.
 export const homeStyles = `
 [data-aire-home="v3"] {
-  --session-art:url('${sessionArt}');
+  --breath:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 7 11'%3E%3Cpath fill='%231d5247' d='${breath}'/%3E%3C/svg%3E");
   --ink:#142f2a;
   --green:#155d50;
   --muted:#456159;
   --line:#dae2da;
   --fog:#eaf0e9;
   --paper:#faf9f5;
-  --cover:#00382f;
-  --cream:#ffefcd;
-  --editorial:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --cover:#0d3931;
+  --cream:#f0cf8b;
+  --title:"Aire Titulos",-apple-system,system-ui,sans-serif;
   color:var(--ink);
   overflow-wrap:anywhere;
 }
 .homeB2[data-aire-home] .homeTitleB2 {margin-bottom:4px}
 .homeB2[data-aire-home] h1 {
-  font:700 2.2rem/1.1 var(--editorial);
+  font:700 2.2rem/1.1 var(--title);
   letter-spacing:-.055em;
 }
 .homeB2[data-aire-home] h1::after {
@@ -42,7 +42,7 @@ export const homeStyles = `
 [data-aire-home] .weekDaysB2 button {border-radius:20px;min-height:60px;font-variant-numeric:tabular-nums}
 [data-aire-home] .weekDaysB2 button.chosen {background:#0b3c35;color:white}
 [data-aire-home] .homeDayGridB2>div>.row {flex-wrap:wrap;gap:4px 10px}
-[data-aire-home] .homeDayGridB2>div>.row h2 {font:500 1.42rem/1.2 var(--editorial)}
+[data-aire-home] .homeDayGridB2>div>.row h2 {font:650 1.5rem/1.1 var(--title);letter-spacing:-.015em}
 [data-aire-home] .homeDayGridB2 .sub {color:var(--muted)}
 [data-aire-home] .studyShortcuts {display:flex;flex-wrap:wrap;padding:6px 0;border-block:1px solid var(--line);margin:12px 0}
 [data-aire-home] .studyShortcuts button {flex:1 1 124px;padding:7px 4px;gap:6px;min-height:46px;color:var(--green);font-size:.94rem}
@@ -50,7 +50,7 @@ export const homeStyles = `
 [data-aire-home] .sessionRecord .heroAppointmentB2 {background:var(--paper);border-color:var(--line)}
 [data-aire-home] .emptyDayB2 {
   color:white;
-  background:linear-gradient(90deg,var(--cover) 47%,transparent 84%),var(--session-art) right center / auto 100% no-repeat,var(--cover);
+  background:var(--breath) right 8% center / auto 62% no-repeat,var(--cover);
   border:0;
   border-radius:24px;
   padding:24px 18px;
@@ -61,13 +61,13 @@ export const homeStyles = `
   gap:20px;
 }
 [data-aire-home] .emptyDayB2>svg {display:none}
-[data-aire-home] .emptyDayB2 h3 {max-width:56%;margin:0;color:white;font:500 1.65rem/1.12 var(--editorial)}
-/* The first five grid rows share a decorative background. The actual controls,
-   sync status, title and session outline remain those of Appointment. */
+[data-aire-home] .emptyDayB2 h3 {max-width:62%;margin:0;color:#f6f1e2;font:650 2rem/1.02 var(--title);letter-spacing:-.018em}
+/* La portada es una funda de disco: el título, la sesión dibujada y una sola acción.
+   Las primeras siete filas comparten el fondo; los controles, avisos y textos siguen siendo los de Appointment. */
 [data-aire-home] .sessionCover .heroAppointmentB2 {
-  --inset:clamp(14px,4vw,22px);
+  --inset:clamp(18px,5vw,30px);
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:minmax(0,1fr) auto;
   padding:0;
   gap:0 8px;
   background:transparent;
@@ -80,9 +80,9 @@ export const homeStyles = `
 [data-aire-home] .sessionCover .heroAppointmentB2::before {
   content:"";
   grid-column:1/-1;
-  grid-row:1/7;
-  border-radius:24px;
-  background:linear-gradient(90deg,var(--cover) 47%,#00382fee 53%,transparent 69%),var(--session-art) right center / auto 100% no-repeat,var(--cover);
+  grid-row:1/8;
+  border-radius:26px;
+  background:var(--cover);
   z-index:-1;
   pointer-events:none;
 }
@@ -90,107 +90,148 @@ export const homeStyles = `
   grid-row:1;
   flex-wrap:wrap;
   padding:var(--inset) var(--inset) 0;
+  margin:0;
   gap:7px;
 }
-[data-aire-home] .sessionCover .appointmentTimeB2 {color:#ebf3e9;font-size:.86rem}
-[data-aire-home] .sessionCover .stateB2 {color:var(--ink);background:#fff5da;white-space:normal}
+[data-aire-home] .sessionCover .appointmentTimeB2 {color:#cfe0d6;font-size:.95rem}
+[data-aire-home] .sessionCover .stateB2 {color:var(--ink);background:#f6f1e2;white-space:normal}
 [data-aire-home] .sessionCover .syncMark42 {
   grid-row:2;
   margin:8px var(--inset) 0;
   justify-self:start;
-  background:#fff5da;
+  background:#f6f1e2;
   color:var(--ink);
   padding:3px 8px;
   border-radius:8px;
 }
 [data-aire-home] .sessionCover .heroAppointmentB2>h2 {
   grid-row:3;
-  color:white;
-  margin:12px 45% 4px var(--inset);
-  font:500 clamp(1.6rem,6.6vw,2.2rem)/1.08 var(--editorial);
-  letter-spacing:-.035em;
+  color:#f6f1e2;
+  margin:12px var(--inset) 0;
+  font:650 clamp(2.5rem,11.4vw,3.6rem)/.98 var(--title);
+  letter-spacing:-.022em;
   text-wrap:balance;
   -webkit-hyphens:auto;
   hyphens:auto;
 }
-[data-aire-home] .sessionCover .heroAppointmentB2>h2:first-child {margin-top:22px}
+[data-aire-home] .sessionCover .heroAppointmentB2>h2:first-child {margin-top:var(--inset)}
 [data-aire-home] .sessionCover h2+small {
   grid-row:4;
-  color:#d5e8df;
-  margin:0 45% 0 var(--inset);
-  font-size:.86rem;
+  color:#cfe0d6;
+  margin:6px var(--inset) 0;
+  font-size:.95rem;
 }
 [data-aire-home] .sessionCover .heroAppointmentB2>.appointmentMetaB2 {
   grid-row:5;
-  margin:12px 45% 18px var(--inset);
-  color:#ebf3e9;
-  gap:1px 12px;
-  font-size:.9rem;
-  line-height:1.35;
+  display:flex;
+  flex-wrap:wrap;
+  margin:8px var(--inset) 0;
+  color:#cfe0d6;
+  gap:0 .6em;
+  font-size:1rem;
+  line-height:1.4;
 }
-[data-aire-home] .sessionCover .appointmentMetaB2 b {color:white;font-size:1rem}
+[data-aire-home] .sessionCover .appointmentMetaB2 b {color:#cfe0d6;font-size:1rem;font-weight:600}
+[data-aire-home] .sessionCover .score205 {
+  grid-row:6;
+  width:auto;
+  margin:16px var(--inset) 16px;
+  color:var(--cream);
+  --pale:#5f8a7b;
+}
 [data-aire-home] .sessionCover .direct717 {display:contents}
-[data-aire-home] .sessionCover .direct717>.soft {grid-column:1}
-[data-aire-home] .sessionCover .direct717>.flat {grid-column:2}
-[data-aire-home] .sessionCover .direct717>button:not(.dark) {margin-top:10px;color:var(--green);min-height:44px}
 [data-aire-home] .sessionCover .direct717>.dark,
 [data-aire-home] .sessionCover .heroAppointmentB2>button.dark,
 [data-aire-home] .sessionCover .resume725 {
   grid-column:1/-1;
-  grid-row:6;
+  grid-row:7;
   margin:0 var(--inset) var(--inset);
-  justify-self:start;
-  max-width:calc(100% - 2 * var(--inset));
 }
+[data-aire-home] .sessionCover .direct717>.dark {grid-column:1;width:auto;margin-right:0}
+[data-aire-home] .sessionCover .direct717>.soft {
+  grid-column:2;
+  grid-row:7;
+  margin:0 var(--inset) var(--inset) 0;
+  min-height:54px;
+  padding-inline:18px;
+  border-radius:28px;
+  background:#1b4c42;
+  color:#f6f1e2;
+  white-space:nowrap;
+}
+[data-aire-home] .sessionCover .direct717>.flat {
+  grid-column:2;
+  grid-row:8;
+  align-self:center;
+  margin:14px 0 0;
+  padding-inline:4px;
+  min-height:44px;
+  color:var(--green);
+}
+[data-aire-home] .sessionCover .direct717~.todayTitle202 {grid-column:1;grid-row:8;align-self:center;margin:14px 0 0}
 [data-aire-home] .sessionCover .resume725 {justify-self:stretch}
-[data-aire-home] .sessionCover .resume725 button:not(.dark) {background:#124a40;color:white;border:1px solid #e8eee8}
+[data-aire-home] .sessionCover .resume725 button:not(.dark) {background:#1b4c42;color:#f6f1e2;border:0;border-radius:28px}
 [data-aire-home] .sessionCover .direct717>.dark,
 [data-aire-home] .sessionCover .heroAppointmentB2>button.dark,
 [data-aire-home] .sessionCover .resume725 .dark,
 [data-aire-home] .emptyDayB2 button.dark {
-  width:fit-content;
-  min-height:48px;
+  min-height:54px;
   border:0;
   border-radius:28px;
   padding:12px 20px;
   background:var(--cream);
   color:#0b3831;
+  font-size:1.08rem;
   font-weight:700;
 }
+[data-aire-home] .emptyDayB2 button.dark {width:fit-content}
 [data-aire-home] .sessionCover .resume725 .dark {width:100%}
 [data-aire-home] .sessionCover .appointmentActionsB2 {margin-top:10px}
 [data-aire-home] .sessionCover :focus-visible,
 [data-aire-home] .emptyDayB2 :focus-visible {outline:3px solid #fff;box-shadow:0 0 0 7px #155d50}
-/* On phones, the calendar button and week share one line. Keep the
-   accessible headings, but avoid restating a single session's status. */
-@media (max-width:720px) {
-  .homeB2[data-aire-home] {position:relative}
-  .homeB2[data-aire-home] .homeTitleB2 {position:absolute;left:0;top:0;margin:0;z-index:1}
-  .homeB2[data-aire-home] .homeTitleB2 h1,
-  .homeB2[data-aire-home] .homeDayGridB2>div>.oneTodayV3 {
-    position:absolute;
-    width:1px;
-    height:1px;
-    padding:0;
-    margin:-1px;
-    overflow:hidden;
-    white-space:nowrap;
-    clip-path:inset(50%);
+@media (min-width:721px) {
+  [data-aire-home] .sessionCover .heroAppointmentB2 {
+    grid-template-columns:auto auto minmax(46%,1fr);
+    grid-template-rows:auto auto auto auto minmax(58px,1fr);
   }
-  [data-aire-home] .weekB2 .calendarHeadB2 {padding-inline-start:50px;min-height:44px}
-  [data-aire-home] .calendarHeadB2>div:first-child {flex:1 1 5rem}
-  [data-aire-home] .calendarHeadB2>div:first-child small {line-height:1.15;letter-spacing:normal}
+  [data-aire-home] .sessionCover :is(.appointmentTopB2,.syncMark42,.heroAppointmentB2>h2,h2+small,.heroAppointmentB2>.appointmentMetaB2) {grid-column:1/3}
+  [data-aire-home] .sessionCover .heroAppointmentB2>h2 {max-width:9.5em}
+  [data-aire-home] .sessionCover .score205 {grid-column:3;grid-row:1/8;align-self:center;margin:var(--inset) var(--inset) var(--inset) 0}
+  [data-aire-home] .sessionCover .direct717>.dark {min-width:230px}
+  [data-aire-home] .sessionCover .direct717>.flat {grid-column:3;justify-self:end}
+  [data-aire-home] .sessionCover .heroAppointmentB2>button.dark,
+  [data-aire-home] .sessionCover .resume725 {grid-column:1/3}
+}
+/* El calendario y la semana comparten línea. Los encabezados siguen para el lector de pantalla,
+   sin repetir a la vista lo que ya dicen la barra y la portada. */
+.homeB2[data-aire-home] {position:relative}
+.homeB2[data-aire-home] .homeTitleB2 {position:absolute;left:0;top:0;margin:0;z-index:1}
+.homeB2[data-aire-home] .homeTitleB2 h1,
+.homeB2[data-aire-home] .homeDayGridB2>div>.oneTodayV3 {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  white-space:nowrap;
+  clip-path:inset(50%);
+}
+[data-aire-home] .weekB2 .calendarHeadB2 {padding-inline-start:50px;min-height:44px}
+[data-aire-home] .calendarHeadB2>div:first-child {flex:1 1 5rem}
+[data-aire-home] .calendarHeadB2>div:first-child small {line-height:1.15;letter-spacing:normal}
+@media (max-width:720px) {
   [data-aire-home] .calendarActionsB2 {flex-wrap:wrap}
   [data-aire-home] .weekB2 {margin-bottom:12px;box-shadow:none}
-  [data-aire-home] .sessionCover .appointmentTopB2 {padding-top:13px}
-  [data-aire-home] .sessionCover .heroAppointmentB2>h2 {margin-top:8px}
-  [data-aire-home] .sessionCover .heroAppointmentB2>.appointmentMetaB2 {margin-block:8px 13px}
 }
 @media (max-width:360px) {
-  [data-aire-home] .sessionCover .heroAppointmentB2>h2,
-  [data-aire-home] .sessionCover h2+small,
-  [data-aire-home] .sessionCover .heroAppointmentB2>.appointmentMetaB2 {margin-right:32%}
-  [data-aire-home] .sessionCover .heroAppointmentB2::before {background-image:linear-gradient(90deg,var(--cover) 58%,#00382fee 68%,transparent 89%),var(--session-art)}
+  [data-aire-home] .sessionCover .heroAppointmentB2 {--inset:16px}
+  [data-aire-home] .sessionCover .heroAppointmentB2>h2 {font-size:2.15rem}
+  [data-aire-home] .sessionCover .heroAppointmentB2>.appointmentMetaB2 {margin-top:5px;font-size:.9rem;line-height:1.3}
+  [data-aire-home] .sessionCover .appointmentMetaB2 b {font-size:.9rem}
+  [data-aire-home] .sessionCover .score205 {margin-block:8px 10px}
+  [data-aire-home] .sessionCover .direct717>.soft {padding-inline:11px;font-size:.92rem}
+  [data-aire-home] .sessionCover .direct717>.dark {padding-inline:8px;font-size:1rem;gap:6px;white-space:nowrap}
 }
 @media (forced-colors:active) {
   [data-aire-home] .sessionCover .heroAppointmentB2::before {background:none;border:1px solid CanvasText}

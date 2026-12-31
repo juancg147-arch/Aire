@@ -6,7 +6,7 @@ const hill=(u,p=1)=>Math.max(0,sin(PI*u))**p,wave=u=>cos(TAU*u)
 export const strokes=[
  {name:'Calentamiento',long:0,ring:1,mini:1,parts:[{a:.02,b:.965,y:()=>0,w:u=>.14*u**1.4*(1-u**30)}]},
  {name:'Sonido',long:1.5,ring:4,mini:4,parts:[{a:.045,b:.955,y:()=>0,w:u=>.145*hill(u,.95)}]},
- {name:'Bending',long:1.1,ring:4,mini:3,joined:true,y:u=>.17-.46*hill(u,2.3),w:u=>.02+.055*hill(u,2.3)},
+ {name:'Bending',long:1.1,ring:4,mini:3,joined:true,y:u=>.17-.46*hill(u,4),w:u=>.022+.055*hill(u,4)},
  {name:'Flujo',long:1.7,ring:3,mini:3,parts:[{a:.012,b:.988,y:u=>-.22+.46*hill(u,.85),w:u=>.085*hill(u,1.1)}]},
  {name:'Flexibilidad',long:.46,ring:10,mini:7,joined:true,y:u=>-.3*wave(u),w:u=>.02+.05*(1-wave(u))/2},
  {name:'Digitación',long:.22,ring:36,mini:13,joined:true,y:u=>-.13*wave(u),w:()=>.03},

@@ -1484,3 +1484,107 @@ main.shell81 h1{font-size:clamp(2.3rem,6vw,3rem)}
 /* Fin · Resultado, cierre, Diario, Evolución y Plan. */
 
 /* Quinta vuelta · Inicio, Estudio y Métodos. */
+/* Estudio: arriba, la sesión dibujada; en medio, el ejercicio. Sin tarjeta alrededor: lo que se toca ocupa la pantalla. */
+.study81 .blockBar.line43 button{display:block;min-height:0;margin:0;padding:6px 0 4px}
+.when205{display:flex;align-items:center;gap:10px;margin-top:5px;color:var(--muted);font-size:.92rem;font-weight:500}
+.when205 b{margin-left:auto;font-size:1.05rem;color:var(--ink);font-variant-numeric:tabular-nums}.when205 svg{color:var(--muted)}
+.dial.dial{container-type:inline-size}
+.dial.dial>svg{transform:none;stroke:none;overflow:visible}
+.dial .base205{fill:#c6d8cd}.dial .fill205{fill:var(--green)}
+.dial .calm205{fill:none;stroke:#c3dadc;stroke-width:7}.dial .fill205.calm205{stroke:var(--rest);stroke-linecap:round}
+.study81 .dial.dial.dial b{font-family:var(--title);font-weight:650;font-size:3rem;font-size:27cqi;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lean43 .focusMode .dial .base205:not(.calm205){fill:var(--focus-line)}.lean43 .focusMode .dial .fill205:not(.calm205){fill:var(--focus-accent)}
+.lean43 .focusMode .dial .base205.calm205{stroke:var(--focus-line)}.lean43 .focusMode .dial .fill205.calm205{stroke:var(--focus-accent)}
+@media(max-width:720px){
+ .top205{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 14px;margin-bottom:10px}
+ .top205>.sessionHead.sessionHead,.top205>.studybar.studybar{display:contents}
+ .top205 .sessionHead .studyBack76.studyBack76{grid-area:1/1;align-self:center;margin:0}
+ .top205 .studybar .tabset.tabset{grid-area:1/2;margin:0;padding:3px}
+ .top205 .tabset button{min-height:38px}
+ .top205 .blockBar{grid-area:3/1/4/3}
+ .top205 .sessionHead>div:nth-child(2){grid-area:2/1/3/3;margin:6px 0 2px}
+ .live43 .top205 .sessionHead>div:nth-child(2){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .study81:not(.lean43) .player.player{padding:6px 0 0;border:0;border-radius:0;background:none;box-shadow:none}
+ .study81:not(.lean43) .player .head43 h2{font-size:2rem}
+ .live43:not(.lean43) .dial.dial{width:min(66vw,34dvh);max-width:none}
+}
+/* La nota: pentagrama sobre el papel y, debajo, el aire que dura. */
+.dyn81{overflow:visible}.body205,.air205{stroke-width:7;stroke-linejoin:round}.body205{fill:#c6d8cd;stroke:#c6d8cd}.air205{fill:currentColor;stroke:currentColor}.mark205{stroke:var(--ink);stroke-width:2.500;stroke-linecap:round}
+.ref205{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45em;margin:3px 0 0;color:var(--muted);font-size:1rem}
+.study81 .player .ref205>*{margin:0;font-size:1rem;font-weight:400;color:var(--muted)}.ref205>*+*::before{content:"·";margin-right:.45em}
+.study81:not(.lean43) .player .noteTop81 h3,.lean43 .focusMode .longNote81 .noteTop81 h3{font-family:var(--title);font-weight:650;letter-spacing:-.01em}
+.study81:not(.lean43) .player .longNote81 :is(.score81,.dyn81){background:none;border:0;border-radius:0}
+.study81:not(.lean43) .player .longNote81 .score81 ellipse[fill=white]{fill:#faf9f5}
+.study81:not(.lean43) .player .longNote81 .dyn81{margin:0 0 2px;color:var(--green)}
+.study81:not(.lean43) .player .longNote81 .clock82{background:none;padding:0;margin:0}
+.study81 .clock82 b{font-family:var(--title);font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lean43 .focusMode .longNote81 .score81,.lean43 .focusMode .player .longNote81 .dyn81{background:none}
+.lean43 .focusMode .longNote81 .score81,.lean43 .focusMode .scoreScroll svg{color:var(--focus-text)}.lean43 .focusMode .scoreScroll ellipse[fill=white]{fill:var(--focus-surface)}
+.lean43 .focusMode .player .longNote81 .dyn81{color:var(--focus-accent)}.lean43 .body205{fill:var(--focus-line);stroke:var(--focus-line)}.lean43 .mark205{stroke:var(--focus-text)}
+/* Moverse: atrás a un lado; al otro, lo siguiente con su nombre. */
+.ways205{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.ways205 .transport81.transport81{display:block;width:auto;max-width:none;margin:0}.ways205 .transport81:has(>button:first-child:disabled){display:none}
+.next43.next43{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:52px;margin:0 0 0 auto;padding:4px;border:0;text-align:right;color:var(--green)}
+.next43 small,.next43 b{display:block}.next43 small{font-size:.82rem;font-weight:400;color:var(--muted)}.next43 b{font-size:1.02rem;line-height:1.2}.next43 svg{flex:none}
+.study81 .player>.next43{width:100%;margin-top:8px;border-top:1px solid var(--line);border-radius:0;padding-top:10px}
+.lean43 .focusMode .player .next43{color:var(--focus-text);border-color:var(--focus-line)}.lean43 .focusMode .player .next43 small{color:var(--focus-sub)}
+.after205{margin:14px 0 0;text-align:center}.after205 small,.after205 b{display:block}.after205 small{font-size:.9rem;font-weight:400;color:var(--muted)}.after205 b{font-size:1.15rem;color:var(--ink)}
+.lean43 .focusMode .player .after205 small{color:var(--focus-sub)}.lean43 .focusMode .player .after205 b{color:var(--focus-text)}
+.lean43 .ref205{justify-content:center}.lean43 .focusMode .player .ref205>*{color:var(--focus-sub)}
+@media(max-width:720px){.study81:not(.lean43) .longNote81 .scoreScroll svg{max-height:86px}.study81:not(.lean43) .player .noteTop81{margin:4px 0 2px}.study81:not(.lean43) .longNote81 .score81{padding:0}.study81 .player .ask203{margin:8px 0 6px}}
+/* Lo hecho pierde fuerza para que se vea dónde estás. */
+.line43 .done205{fill:#7fa899}.line205 .rest205.now205{fill:var(--rest)}
+.line205 path,.score205 path{transform-box:fill-box;transform-origin:0 0}.line205 .rest205,.score205 .rest205{transform-box:view-box}
+/* Estudio aparece alrededor de la línea, que llega desde la portada. */
+.study81.enter205{animation:none}.enter205>:not(.top205,.ghost205),.enter205 .top205 :is(.studyBack76,.tabset,.when205,.sessionHead h1){animation:fade203 .45s ease .16s backwards}
+@keyframes ringA205{from{opacity:0;transform:rotate(-32deg) scale(.94)}}
+@keyframes ringB205{from{opacity:0;transform:rotate(-32deg) scale(.94)}}
+@keyframes breathe205{50%{transform:scale(.955)}}
+.step203-0 .dial>svg{animation:ringA205 .7s cubic-bezier(.2,.75,.2,1)}.step203-1 .dial>svg{animation:ringB205 .7s cubic-bezier(.2,.75,.2,1)}
+.rest81.runs205 .dial>svg{animation:breathe205 9s ease-in-out infinite}
+.study81 .player>.reference82{font-weight:400;color:var(--muted);font-size:1rem}
+.study81{isolation:isolate}.ghost205{position:fixed;inset:0;z-index:-1;background:#0d3931;pointer-events:none}
+
+/* Empezar vive siempre en el mismo sitio: abajo, donde luego están Pausar y Seguir. */
+.startDock205{position:fixed;inset:auto 0 0;z-index:5;padding:12px max(16px,calc((100vw - 460px)/2)) calc(12px + env(safe-area-inset-bottom));background:#fffffff5;border-top:1px solid var(--line);box-shadow:0 -4px 20px #20373508}
+.startDock205 .dark{width:100%;min-height:58px;border-radius:18px;font-size:1.08rem}
+.lean43 .startDock205{background:var(--focus-bg);border-color:var(--focus-line)}.lean43 .startDock205 .dark{background:var(--focus-go);color:#1d2a26}
+/* La lista de al lado: los mismos trazos que en Inicio, sin números ni cajas. */
+.study81 .order.order{padding:0 6px 0 0;border:0;border-radius:0;background:none;box-shadow:none}
+.study81 .order>.row{padding:0;margin:0 0 4px}
+.study81 .order .entry{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:9px 8px 9px 6px;border:0;border-radius:14px;background:none}
+.study81 .order .trackHead{margin:14px 0 4px 6px}.study81 .order .trackHead span{padding:0 0 12px;background:none;color:var(--muted);font-size:.85rem;text-align:left}
+.study81 .order>.wide{margin-top:12px}
+.study81 .order .tech203.tech203{width:34px;height:34px}.study81 .order .done203>svg{width:26px;height:26px;padding:5px}
+.study81 .order .entry.chosen{background:var(--sage)}
+/* Foco: todo cabe en una pantalla y el reloj ocupa lo que queda libre. */
+@media(min-height:481px){
+ .studying81 .lean43{display:flex;flex-direction:column;min-height:calc(100dvh - 110px - env(safe-area-inset-bottom))}
+ .lean43>.focusHead43{width:100%}
+ .lean43 .focusMode,.lean43 .focusMode .core,.lean43 .focusMode .player{display:flex;flex-direction:column;flex:1 1 auto;width:100%}
+ .lean43 .focusMode .player>.dialArea{flex:1 1 150px;min-height:150px;container-type:size;display:grid;place-items:center;margin:10px 0}
+ .lean43 .focusMode .player>.dialArea .dial.dial{width:min(100cqw,100cqh,430px);max-width:none}
+ .lean43 .focusMode .player{gap:8px;margin:0;padding-bottom:0}.lean43 .focusMode .player>*{margin-block:0}
+ .lean43 .focusMode .player>.longNote81{margin-block:auto}.lean43 .focusMode .player>.transport81{width:100%;max-width:none}
+}
+/* En ancho, la lista ya dice qué viene: el ejercicio se queda con todo el sitio. */
+@media(min-width:721px){
+ .study81 .exerciseColumn.exerciseColumn{display:block}
+ .study81:not(.lean43) .dial.dial{width:min(64%,38dvh,340px);max-width:none}
+ .study81 .right.right{margin-top:12px}
+}
+.study81:not(.live43):not(.lean43) .longNote81 .clock82{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.study81:not(.live43):not(.lean43) .longNote81 .clock82 :is(small,span){margin:0;text-align:left}.study81:not(.live43):not(.lean43) .longNote81 .clock82 span{text-align:right}
+/* La barra: el trazo de una nota larga señala dónde estás. */
+.shell81 nav[aria-label="Navegación principal"] button{position:relative}
+.shell81 nav[aria-label="Navegación principal"] .navRail184 button::before{content:"";position:absolute;left:50%;bottom:3px;width:34px;height:5px;margin-left:-17px;border-radius:50%;background:var(--green);transform:scaleX(0);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.shell81 nav[aria-label="Navegación principal"] .navRail184 button.sel{background:none;color:var(--green);font-weight:700}
+.shell81 nav[aria-label="Navegación principal"] .navRail184 button.sel::before{transform:none}
+/* Al abrir Aire, la sesión se escribe sola una vez. */
+.draw205{-webkit-mask:linear-gradient(90deg,#000 46%,transparent 54%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 46%,transparent 54%) 100% 0/220% 100% no-repeat;animation:draw205 1.15s cubic-bezier(.35,.1,.25,1) .12s both}
+@keyframes draw205{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@media(prefers-reduced-motion:reduce){.draw205{-webkit-mask:none;mask:none;animation:none}}
+/* De Guiado a Foco: el reloj se queda y cambia la luz. */
+.lean43.lean43{background:none}.lean43::before{animation:fade203 .42s ease}
+.held205.held205>*,.held205 .dial.dial>svg{animation:none}.held205.held205>:not(.dialArea,.longNote81){animation:fade203 .36s ease .1s backwards}
+.rest81 .restControlsB3{display:flex;justify-content:center}.rest81 .restControlsB3 button{min-width:200px;border-radius:26px}

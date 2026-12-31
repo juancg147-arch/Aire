@@ -29,7 +29,7 @@ export const MiniStaff=memo(function MiniStaff({note}){
 })
 export const Score=memo(function Score({entry,bpm=60}){
  const rhythm=scoreRhythm(entry,bpm),all=rhythm.figures,shown=all.slice(0,24),y=84-degree(entry.note)*5
- const top=Math.min(8,y-42),bottom=Math.max(115,y+42),width=Math.max(164,74+shown.length*47)
+ const up=y>=54,top=Math.min(20,y-(up?36:12)),bottom=Math.max(90,y+(up?20:36)),width=Math.max(164,74+shown.length*47)
  return <div className="score81"><div className="scoreScroll"><svg viewBox={'0 '+top+' '+width+' '+(bottom-top)} width={Math.min(1200,width)} aria-label={entry.note+' · '+Math.round(rhythm.beats*100)/100+' pulsos a '+rhythm.tempo+' BPM'}>
  {[34,44,54,64,74].map(v=><path key={v} stroke="currentColor" opacity=".65" d={'M4 '+v+'H'+(width-6)}/>)}
  <text x="5" y="72" fontSize="46" fill="currentColor" fontFamily="serif">𝄞</text><text x="34" y="49" fontSize="16" fontWeight="bold" fill="currentColor">4</text><text x="34" y="67" fontSize="16" fontWeight="bold" fill="currentColor">4</text>
@@ -50,7 +50,7 @@ export function Dynamics({entry,progress=0,animate=true,anchor=0}){
   let raf
   function draw(){
    const f=Math.min(1,fraction+Math.max(0,Date.now()-anchor)/1000/entry.on)
-   clip.current?.setAttribute('width',String(248*f))
+   clip.current?.setAttribute('width',String(6+248*f))
    cursor.current?.setAttribute('transform','translate('+(16+248*f)+' 0)')
    if(f<1)raf=requestAnimationFrame(draw)
   }
@@ -58,9 +58,9 @@ export function Dynamics({entry,progress=0,animate=true,anchor=0}){
   return ()=>cancelAnimationFrame(raf)
  },[animate,anchor,fraction,entry.on,entry.id])
  return <svg className="dyn81" viewBox="0 0 280 51" role="img" aria-label={'Dinámica prevista: '+points.map(p=>p.level).join(' a ')}>
- <defs><clipPath id={id}><rect ref={clip} x="16" y="0" height="32" width={248*fraction}/></clipPath></defs>
- <polygon points={top+' '+bottom} stroke="currentColor" strokeWidth="1.15" strokeLinejoin="round" fill="#d5e7e2"/>
- {animate&&<><polygon points={top+' '+bottom} fill="currentColor" clipPath={'url(#'+id+')'}/><g ref={cursor} transform={'translate('+(16+248*fraction)+' 0)'}><path stroke="currentColor" strokeWidth="2" d="M0 2V30"/><circle cy="16" r="3" fill="white" stroke="currentColor"/></g></>}
+ <defs><clipPath id={id}><rect ref={clip} x="10" y="-4" height="40" width={6+248*fraction}/></clipPath></defs>
+ <polygon className="body205" points={top+' '+bottom}/>
+ {animate&&<><polygon className="air205" points={top+' '+bottom} clipPath={'url(#'+id+')'}/><path ref={cursor} className="mark205" transform={'translate('+(16+248*fraction)+' 0)'} d="M0 1V31"/></>}
  {points.map((p,i)=>{const a=points[i-1],z=points[i+1];return <text key={i} x={x(p)} y="46" fontFamily="serif" fontStyle="italic" fontWeight="bold" fontSize="15" textAnchor="middle" fill="currentColor">{i===0||!z||x(p)-x(a)>21&&x(z)-x(p)>21?p.level:''}</text>})}
  </svg>
 }

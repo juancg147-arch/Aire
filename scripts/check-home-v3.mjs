@@ -61,11 +61,14 @@ try{
  occurrenceFor(d,later.id).date=addDays(day,1)
  assert.match(home(),/Ver registro/)
  assert.match(home(),/class="sessionRecord"/)
- const urls=[...main.matchAll(/url\('([^']+)'\)/g)].map(x=>x[1])
- assert.equal(urls.length,1,'una sola ilustración sin peticiones independientes')
- assert(urls[0].startsWith('data:image/webp;base64,'))
- const data=Buffer.from(urls[0].split(',')[1],'base64')
- assert.equal(data.toString('ascii',8,12),'WEBP')
- assert(data.length<100*1024)
+ // La portada dibuja la sesión: un trazo por ejercicio, sin imágenes ni peticiones a la red.
+ const urls=[...main.matchAll(/url\((['"]?)(.*?)\1\)/g)].map(x=>x[2])
+ assert(urls.every(x=>x.startsWith('data:image/svg+xml,')||x.startsWith('#')),'nada se pide a la red')
+ assert.doesNotMatch(main,/<img|data:image\/(?!svg)/)
+ const score=main.match(/<svg class="score205.*?<\/svg>/gs)||[]
+ assert.equal(score.length,1,'la sesión se dibuja una sola vez')
+ assert.equal((score[0].match(/data-i="/g)||[]).length,p.items.length,'un trazo por ejercicio')
+ assert.match(score[0],/aria-hidden="true"/)
+ assert.doesNotMatch(empty,/class="score205/)
  console.log('OK Inicio V3 · cita y conflicto, sin plan, varias sesiones, vuelta desde otra fecha, reanudar y registro.')
 }finally{rmSync(dir,{recursive:true,force:true})}
