@@ -165,7 +165,7 @@ export const homeStyles = `
    accessible headings, but avoid restating a single session's status. */
 @media (max-width:720px) {
   .homeB2[data-aire-home] {position:relative}
-  .homeB2[data-aire-home] .homeTitleB2 {position:absolute;left:0;top:0;z-index:1}
+  .homeB2[data-aire-home] .homeTitleB2 {position:absolute;left:0;top:0;margin:0;z-index:1}
   .homeB2[data-aire-home] .homeTitleB2 h1,
   .homeB2[data-aire-home] .homeDayGridB2>div>.oneTodayV3 {
     position:absolute;
