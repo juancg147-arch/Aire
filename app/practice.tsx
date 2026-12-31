@@ -9,11 +9,14 @@ import {noteResults,hasNoteResults,noteRoute} from './notes.mjs'
 import {exerciseIdentity} from './presentation.mjs'
 import {useState,useEffect,useRef} from 'react'
 import {key,notes} from './engine.mjs'
-import {preview,alternatives,keyOf} from './session-adjust.mjs'
+import {preview,alternatives,keyOf,parameters,limits} from './session-adjust.mjs'
 import {today,start,timeline,categories} from './model'
 import {interval,totals,logs,exKey} from './practice.mjs'
 const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
 const minText=x=>x.total+' min'+(x.pauses?': '+x.work+' de estudio y '+x.pauses+' de pausas':' de estudio')
+const axisWords={bpm:['Tempo','BPM'],play:['Duración','s'],attempt:['Repeticiones','rep.'],rest:['Descanso','s']}
+const axisChange=x=>axisWords[x.axis][0]+' '+x.from+' → '+x.to+' '+axisWords[x.axis][1]
+const beatText=n=>n.toLocaleString('es-ES')
 export function Adapt({p,begin}){
  const basis=JSON.stringify(p),empty={basis,choice:'mantener',edits:{}}
  const [fat,F]=useState(''),[time,T]=useState(''),[saved,S]=useState(empty)
@@ -21,6 +24,7 @@ export function Adapt({p,begin}){
  // Un ajuste preparado sobre otra versión de la sesión deja de valer.
  const {choice,edits}=saved.basis===basis?saved:empty,available=time===''?null:+time
  const {options,notes}=available?alternatives(p,available):{options:[],notes:[]}
+ const fields=(b,key,x)=>{const own=parameters(b),ks=Object.keys(own);return ks.length>0&&<details><summary style={{minHeight:44}}>{ks.includes('play')?ks.includes('bpm')?'Tempo y serie':'Serie':'Tempo'}</summary><div className="grid">{ks.map(k=><label key={k}>{axisWords[k][0]} ({axisWords[k][1]})<input type="number" inputMode="numeric" min={limits[k][0]} max={limits[k][1]} aria-label={axisWords[k][0]+' hoy · '+b.name} disabled={!!x.omit} value={x[k]??own[k]} onChange={e=>edit(key,{[k]:e.target.value===''?'':+e.target.value})}/></label>)}</div></details>}
  const edit=(key,x)=>{const next={...edits,[key]:{...edits[key],...x}};S({basis,choice:'propio',edits:next})}
  // Que no haya otra alternativa no significa que quepa: lo dice el tiempo.
  const whole=available?preview(p,{},available):null,fits=whole?.free>=0
@@ -36,11 +40,14 @@ export function Adapt({p,begin}){
  <details><summary style={{minHeight:44}}>Cambiar ejercicio a ejercicio</summary>{p.items.map((b,i)=>{const key=keyOf(b,i),x=edits[key]||{},cut=v?.items[i].cut;return <div className="adaptGroup" key={key}><b>{b.name}</b><small className="sub">{b.method} · previsto {b.min} min</small>
  <div className="grid"><label>Minutos hoy<input type="number" inputMode="numeric" min="1" max="120" aria-label={'Minutos hoy · '+b.name} disabled={!!x.omit} value={x.omit?'':x.min??b.min} onChange={e=>edit(key,{min:e.target.value===''?'':+e.target.value})}/></label>
  <label className="check"><input type="checkbox" aria-label={'Hoy no · '+b.name} checked={!!x.omit} onChange={e=>edit(key,{omit:e.target.checked})}/>Hoy no</label></div>
- {cut&&<p className="hint">La serie completa necesita {cut} min. Con {v.items[i].to} quedará cortada.</p>}</div>})}</details>
+ {cut&&<p className="hint">La serie completa necesita {cut} min. Con {v.items[i].to} quedará cortada.</p>}{fields(b,key,x)}
+ {v?.items[i].changes.map(c=><p className="note" key={c.axis}><b>{axisChange(c)}</b><br/>Dificultad técnica: {c.technical}. Esfuerzo físico: {c.physical}.{c.beats&&' Cada repetición pasa de '+beatText(c.beats[0])+' a '+beatText(c.beats[1])+' pulsos.'}{c.axis==='bpm'&&c.to<c.from&&' Ir más lento no es descargar: puede alargar cada nota.'}</p>)}</div>})}
+ {v?.items.some(x=>x.changes.length)&&<p className="note">Es una orientación, no una medida, y no decide nada por ti. La fatiga acumulada también puede hacer más difícil la ejecución, incluso donde pone «igual».</p>}</details>
  <div role="status">{error?<p>{error}</p>:!v.draft?<p>No queda ningún ejercicio: equivale a no hacer la sesión.</p>:<><p><b>{minText(v.after)}</b>{v.changed&&' · antes '+v.before.total+' min'}</p>
  {v.free<0&&<p className="hint">Ocupa {-v.free} min más de los que tienes.</p>}
  {v.items.filter(x=>x.cut).map(x=><p className="note" key={x.key}>Serie cortada: {x.name}, {x.to} de {x.cut} min.</p>)}
  {v.items.some(x=>!x.to)&&<p className="note">Hoy no: {v.items.filter(x=>!x.to).map(x=>x.name).join(', ')}.</p>}
+ {v.items.filter(x=>x.changes.length).map(x=><p className="note" key={'c'+x.key}>Cambia hoy: {x.name} · {x.changes.map(axisChange).join(' · ')}.</p>)}
  {!!v.lost.length&&<p className="note">Tampoco se trabaja como secundaria: {v.lost.join(', ')}.</p>}</>}</div>
  <button className="wide dark" disabled={!v?.draft} onClick={()=>begin({...start(v.draft),before:fat,timer:{at:0,pos:0,left:timeline(v.after.work)[0]*60}})}>Preparar sesión sin arrancar el reloj</button>
  </details>

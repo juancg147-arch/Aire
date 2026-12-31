@@ -32,7 +32,7 @@ export function series(b){
 }
 
 // Hacia dónde apunta cada cambio, por separado en técnica y en esfuerzo. 0: no lo cambia por sí solo; null: no se puede saber.
-// Es una orientación previa, pendiente de que Juan la apruebe: el esfuerzo real solo se conoce después. No se compensa ni se puntúa.
+// Es una orientación previa, aprobada por Juan como contexto (AIRE-068): el esfuerzo real solo se conoce después. No se compensa ni se puntúa.
 const pull={bpm:[1,null],attempt:[0,1],play:[null,1],rest:[0,-1]}
 const said={'1':'más','-1':'menos','0':'igual'}
 const joint=xs=>!xs.length||xs.every(x=>x===0)?'igual':xs.includes(1)&&xs.includes(-1)?'mixta':xs.includes(null)?'sin determinar':said[xs.find(x=>x!==0)]
