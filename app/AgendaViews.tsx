@@ -106,7 +106,8 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
   {!!body.items.length&&<Phrase body={body} at={rest?-1:at} part={at<0?0:(session.results[at]?.elapsed||0)/60/(+body.items[at]?.min||1)} resting={rest?(session.timer.pos-1)/2:-1} icons glide="phrase"/>}
   {main&&<button className="go" disabled={!!main[2]} onClick={main[1]}><span className="disc">{main[0]==='Completar sesión'?<ChevronRight/>:<Play fill="currentColor"/>}</span>{main[0]}</button>}</div>
   {others.length>0&&<div className="coverMore">{others.map(([label,run])=><button className="flat" key={label} onClick={run}>{label}<ChevronRight size={16}/></button>)}</div>}
-  {!closed&&!!body.items.length&&<><h3 className="todayTitle202">{session?(rest?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa')+' · ejercicio '+(1+at)+' de '+body.items.length:'Qué vas a tocar'}</h3><SessionList body={body}/></>}
+  {!closed&&!!body.items.length&&compact&&<SessionOutline body={body}/>}
+  {!closed&&!!body.items.length&&!compact&&<><h3 className="todayTitle202">{session?(rest?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa')+' · ejercicio '+(1+at)+' de '+body.items.length:'Qué vas a tocar'}</h3><SessionList body={body}/></>}
   {closed&&<ReviewNextWeek d={d} session={session} update={update} planDay={planDay}/>}
   </section>
  }
