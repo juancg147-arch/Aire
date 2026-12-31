@@ -26,7 +26,13 @@ async function journey(browser,name){
   const open=cards.nth(5),title=await open.locator('.libOpenB5 b').innerText();await open.locator('.libOpenB5').click();await p.getByRole('heading',{name:/^Índice · /}).waitFor();assert.equal(await cards.count(),1);assert.equal(await cards.locator('.libOpenB5 b').innerText(),title);await look('metodo')
   await button('Todos los métodos').click();assert.equal(await cards.count(),all);await p.waitForTimeout(150);assert(await cards.nth(5).locator('.libOpenB5').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=-.5&&r.bottom<=innerHeight}),'vuelve a la fila de partida')
   // Diario y Evolución: periodo y filtros juntos, sin tarjeta de por medio.
-  for(const x of ['Diario','Evolución']){await nav(x);await seen(p.locator('.evoFilterB4 select').first(),'periodo');await seen(p.locator('.evoFilterB4 summary'),'filtros')}
+  // Lo que se toca no se mueve de debajo del dedo: ni «Filtros» al abrirse ni una fila del Diario al cerrarse la anterior.
+  const still=async(l,x)=>{await l.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await settle();const a=await l.boundingBox();await l.evaluate(e=>e.click());await p.waitForTimeout(150);const z=await l.boundingBox(),start=await p.evaluate(()=>scrollY<1);assert(Math.abs(a.x-z.x)<3&&(Math.abs(a.y-z.y)<3||start&&z.y>=0&&z.y<a.y),x+' se mueve al tocarlo: '+[a.x,a.y,z.x,z.y].map(Math.round))}
+  for(const x of ['Diario','Evolución']){await nav(x);await seen(p.locator('.evoFilterB4 select').first(),'periodo');const f=p.locator('.evoFilterB4 summary');await seen(f,'filtros');await still(f,'Filtros');await f.click()}
+  await nav('Diario');const days=p.locator('.diary202>details>summary');assert(await days.count()>1);for(const i of [0,1])await still(days.nth(i),'un día del Diario')
+  // Mes, en Plan y en el Diario: al tocar un día aparece lo suyo y el día sigue a la vista.
+  const month=async x=>{const day=p.locator('.monthGridB2 button').nth(8);await day.click();await p.waitForTimeout(700);await seen(day,'el día tocado en '+x);assert(await p.locator('.dayPaneB2').evaluate(e=>innerHeight-e.getBoundingClientRect().top>150),'lo del día no asoma en '+x)}
+  await button('Calendario').click();await month('Diario');await button('Historial').click();await nav('Plan');await button('Mes').click();await month('Plan');await button('Semana').click();await nav('Evolución')
   // Evolución: el progreso de un ejercicio se elige arriba. Diario: sin el archivo del diario anterior, que está en Ajustes.
   const pick=p.getByLabel('Ver el progreso de un ejercicio');await seen(pick,'elegir ejercicio');await pick.selectOption({index:1});await p.getByRole('heading',{name:'Progreso del ejercicio'}).waitFor();await look('progreso');await pick.selectOption('')
   // Plan: una fila por sesión y por rutina, con sus técnicas; la acción que toca, a la vista y las demás al abrir.

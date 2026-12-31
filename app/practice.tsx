@@ -4,7 +4,7 @@ import {dayText} from './words.mjs'
 import {GoalFields} from './PersonalGoal'
 import {goalTitle} from './personal-goal.mjs'
 import {names} from './week.mjs'
-import {MonthGrid,State} from './AgendaViews'
+import {MonthGrid,State,reveal} from './AgendaViews'
 import {entriesOn,dateText,dayLabel,calendarFlags} from './agenda.mjs'
 import {calendarEntries,evolutionCalendarFlags,isExerciseFilter,metricEvidence} from './evolution.mjs'
 import {noteResults,hasNoteResults,noteRoute} from './notes.mjs'
@@ -73,33 +73,33 @@ export function Tasks({d,update}){
  return a.length?<section className="notepad"><small>Del profesor · pendiente</small>{a.map((x,i)=><div key={i}><b>{dayText(x.date)} · {x.title||'Clase'}</b><p>{x.correction}</p><p>{x.task}</p><button onClick={()=>{x.closed=true;update()}}>Marcar como consolidado</button></div>)}</section>:null
 }
 export function Agenda({d,update,fields,initialDay,setDay,openPlan,history,filters={category:'',cycle:''}}){
- const [localDate,Y]=useState(initialDay||today()),[filter,F]=useState(!!initialDay),day=initialDay||localDate,changeDay=setDay||Y
+ const [localDate,Y]=useState(initialDay||today()),day=initialDay||localDate,changeDay=setDay||Y
  const flags=date=>evolutionCalendarFlags(d,date,filters),external=!filters.cycle&&!isExerciseFilter(filters)
- const show=x=>external&&(!filter||day===x.date)
- const next=d.ensayos.filter(x=>x.future&&show(x)).sort(byDate).reverse(),made=d.ensayos.filter(x=>!x.future&&show(x)).sort(byDate)
- const [pick,A]=useState(0),[other,B]=useState(1),[fresh,N]=useState('')
+ const [pick,A]=useState(0),[other,B]=useState(1),[fresh,N]=useState(''),[all,L]=useState(false)
  const past=d.ensayos.filter(x=>!x.future&&x.type==='Clase').sort(byDate)
  const options=past.map((x,i)=><option key={i} value={i}>{dayText(x.date)} · {x.title||'Clase '+(past.length-i)}</option>)
- function add(type){const id=crypto.randomUUID();d.ensayos.unshift({type,date:day||today(),future:day>today()||type==='Actuación',id});N(id);update()}
- // La cita recién añadida se abre sola, lista para completarla.
- function card(x,i){return <details key={x.id||i} open={!!x.id&&fresh===x.id||undefined}><summary>{x.type||'Ensayo'} · {dayText(x.date)}<div className="sub">{x.title||'Sin título'} · {x.future?'Previsto':(x.min||'—')+' min'}</div></summary>
+ // La cita recién añadida se abre sola junto a lo demás de su día, lista para completarla.
+ function add(type){const id=crypto.randomUUID();d.ensayos.unshift({type,date:day||today(),future:day>today()||type==='Actuación',id});N(id);update();globalThis.requestAnimationFrame?.(()=>{const e=document.getElementById('cita-'+id),y=e?.getBoundingClientRect().top;if(y<0||y>innerHeight/2)e.scrollIntoView({block:'start'})})}
+ function card(x,i,own){return <details className="cita205" key={x.id||i} id={own&&x.id?'cita-'+x.id:undefined} open={own&&!!x.id&&fresh===x.id||undefined}><summary>{x.type||'Ensayo'} · {dayText(x.date)}<div className="sub">{x.title||'Sin título'} · {x.future?'Previsto':(x.min||'—')+' min'}</div></summary>
  {fields(x,'date title min effort reg before after note')}
  {x.type==='Clase'&&<>{fields(x,'correction task checkup')}<label className="check"><input type="checkbox" checked={!!x.closed} onChange={e=>{x.closed=e.target.checked;update()}}/>Consolidado</label></>}
  <label className="check"><input type="checkbox" checked={!!x.future} onChange={e=>{x.future=e.target.checked;update()}}/>Pendiente · excluir de la carga</label>
  <button onClick={()=>{if(confirm('¿Eliminar esta actividad?')){d.ensayos.splice(d.ensayos.indexOf(x),1);update()}}}>Eliminar actividad</button></details>}
- return <><MonthGrid day={day} setDay={date=>{changeDay(date);F(true)}} flags={flags}/>
- <section className="day205"><div className="row"><h3>{dateText(day)}</h3>{filter&&<button className="flat" onClick={()=>F(false)}>Todas las citas</button>}</div>
+ const cards=(list,own=false)=>{const next=list.filter(x=>x.future).sort(byDate).reverse(),made=list.filter(x=>!x.future).sort(byDate)
+ return <>{!!next.length&&<><h3>Próximas citas</h3>{next.map((x,i)=>card(x,i,own))}</>}
+ {!!made.length&&<><h3>Realizadas</h3>{made.map((x,i)=>card(x,i,own))}</>}</>}
+ const mine=d.ensayos.filter(x=>x.date===day)
+ return <div className="scheduleGridB2 agenda205"><div><MonthGrid day={day} setDay={changeDay} pick={date=>{changeDay(date);globalThis.requestAnimationFrame?.(reveal)}} flags={flags}/></div>
+ <div><section className="dayPaneB2 day205"><div className="row dayTitleB2"><h2>{dateText(day)}</h2></div>
  {calendarEntries(d,day,filters).map(x=><div className="agendaExerciseB2" key={x.key}><div><b>{x.p.title}</b> <State state={x.state}/>{x.scopeLabel&&<small className="sub">{x.scopeLabel}</small>}</div>{x.session?.done?<button onClick={()=>history?.(x.session,filters.exercise?(x.matching[0]??null):null)}>Registro</button>:<button onClick={()=>openPlan?.(x.session?.pid||x.p.id)}>Plan</button>}</div>)}
- </section>
- {external?<div className="day205"><h3>Añadir · {dateText(day||today())}</h3>
+ {external?<>{mine.length?cards(mine,true):<p className="sub">Sin clases, ensayos ni actuaciones este día.</p>}
+ <h3 className="srOnly203">Añadir · {dateText(day||today())}</h3>
  <div className="kinds205">{['Clase','Ensayo','Actuación'].map(x=><button className="soft" key={x} onClick={()=>add(x)}>+ {x}</button>)}</div>
- <p>Al añadirla se abre para completar sus datos. Marca como pendiente cualquier cita futura.</p>
- <Tasks d={d} update={update}/>
+ <p className="sub">Marca como pendiente cualquier cita futura.</p></>:<p className="sub">Quita los filtros para consultar y gestionar clases, ensayos y actuaciones.</p>}</section>
+ {external&&<div className="day205"><Tasks d={d} update={update}/>
  <details><summary>Comparar clases</summary>{past.length<2?<p>Registra dos clases realizadas para compararlas.</p>:<><div className="grid">{[pick,other].map((k,i)=><label key={i}>Clase {i+1}<select value={k} onChange={e=>(i?B:A)(+e.target.value)}>{options}</select></label>)}</div>
  {pick===other?<p>Elige dos clases diferentes.</p>:<table><thead><tr><th>Aspecto</th>{[pick,other].map(k=><th key={k}>{past[k]&&dayText(past[k].date)}</th>)}</tr></thead><tbody>{Object.entries({correction:'Corrección',task:'Tarea',checkup:'Avance',after:'Fatiga',note:'Notas'}).map(([k,v])=><tr key={k}><th>{v}</th><td>{past[pick]?.[k]||'—'}</td><td>{past[other]?.[k]||'—'}</td></tr>)}</tbody></table>}</>}</details>
- {!!next.length&&<><h3>Próximas citas</h3>{next.map(card)}</>}
- {!!made.length&&<><h3>Realizadas</h3>{made.map(card)}</>}
- {!next.length&&!made.length&&<p className="sub">{filter?'Sin clases, ensayos ni actuaciones este día.':'Todavía no hay clases, ensayos ni actuaciones.'}</p>}</div>:<p className="sub">Quita los filtros para consultar y gestionar clases, ensayos y actuaciones.</p>}</>
+ {!!d.ensayos.length&&<details onToggle={e=>{if(e.target===e.currentTarget)L(e.currentTarget.open)}}><summary>Todas las citas<span>{d.ensayos.length}</span></summary>{all&&cards(d.ensayos)}</details>}</div>}</div></div>
 }
 // Un objetivo por fila; el nuevo se abre solo para escribirlo.
 export function Goals({d,fields,update}){

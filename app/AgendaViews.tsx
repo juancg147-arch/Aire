@@ -166,8 +166,14 @@ function stay(row,change){
  change()
  if(top!=null)requestAnimationFrame(()=>{scrollBy(0,row.getBoundingClientRect().top-top);reveal()})
 }
-// Si el día abierto queda por debajo de la pantalla, sube lo justo para verlo.
-function reveal(){document.querySelector('.dayPaneB2')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+// Si lo del día elegido queda por debajo de la pantalla, sube lo justo para verlo, sin perder de vista el día tocado.
+export function reveal(){
+ const row=document.querySelector('.weekDay192.chosen,.monthGridB2 .chosen'),pane=document.querySelector('.dayPaneB2')
+ if(!row||!pane)return
+ const from=row.getBoundingClientRect().top,box=pane.getBoundingClientRect(),low=innerHeight-(parseFloat(getComputedStyle(pane).scrollMarginBottom)||0)
+ const by=Math.min(box.bottom-low,from-12)
+ if(box.top>from&&by>1)scrollBy({top:by,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+}
 export function WeekPlan({d,day,setDay,agenda,children=null}){
  const w=planWeek(d,day,agenda)
  return <section className="calendarB2 weekPlan192"><div className="row calendarHeadB2"><div><h2>{weekTitle(w.start,w.end)}</h2>{w.end>=today()&&<small>{w.ahead?w.ahead+' min por estudiar':'Nada por estudiar'}</small>}</div><div className="calendarActionsB2"><button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button><button className="flat" onClick={()=>setDay(today())}>Hoy</button><button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>

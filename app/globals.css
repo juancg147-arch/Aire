@@ -1047,8 +1047,6 @@ details[open]>:not(summary){animation:fade203 .25s ease}
 
 /* Ciclos: una fila por sesión; la siguiente llega abierta. */
 .rows204>details>summary{min-height:74px;gap:14px;align-items:center}
-.rows204>details[open]{background:var(--fog)!important}.rows204>details[open] .date203{background:var(--green)}.rows204>details[open] .date203 b{color:white}
-.rows204 .date203 b{font-size:1.05rem}
 .rows204 .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}.rows204 .cta button{margin:0}.rows204 .cta button:only-child{grid-column:1/-1}
 .cycleSummary{background:none;padding:0;margin:14px 0 18px}.cycleSummary>span{color:var(--muted)}.cyclelist>.row{flex-wrap:nowrap}.cyclelist>.row button{flex:none;width:auto}
 .cycleSummary progress{flex:1 0 100%;width:100%;height:7px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:var(--fog)}
@@ -1425,7 +1423,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 .evolutionB4 .historyHeading82:has(>.flat){margin:4px 0 0}.historyHeading82 h2{margin-left:0;font-size:1rem!important;font-weight:450}.historyHeading82+.note{margin:0 0 6px;padding:0;background:none;color:var(--muted)}
 .diary202.diary202{border-top:0}.diary202>details{scroll-margin-top:60svh}.records203>details{scroll-margin-top:16px}.diary202 .recap719,.diary202 .recap719>.plain202{margin-bottom:0}.diary202 .recap719>.plain202{border-bottom:0}.diary202 .records203{margin-top:0}.diary202 .records203~.cta{margin-block:18px}
 .diary202>details>summary{align-items:flex-start;gap:16px;min-height:0;padding-block:18px}
-.date203,.rows204 .date203{width:48px;height:auto;border-radius:0;background:none;line-height:1}.date203 small{font-size:.95rem;font-weight:450}.date203 b,.rows204 .date203 b{margin-top:4px;font-size:1.9rem;font-weight:640;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.date203{width:48px;height:auto;border-radius:0;background:none;line-height:1}.date203 small{font-size:.95rem;font-weight:450}.date203 b{margin-top:4px;font-size:1.9rem;font-weight:640;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .diary202 .diaryRow202{flex:1;gap:3px}.diary202 .diaryRow202>b{font-size:1.3rem;font-weight:640;letter-spacing:-.03em;line-height:1.15}.diary202 .diaryRow202>small{font-size:1rem}
 .diaryRow202 .line205{margin-top:12px}
 .diary202>details>summary::before{margin-top:4px}
@@ -1470,7 +1468,7 @@ section{border-color:transparent;background:var(--fog)}.study section.solo{paddi
 .calendarB2,.weekPlan192{padding:0;border:0;border-radius:0;background:none}
 .weekDay192.weekDay192{gap:16px;min-height:62px;padding:10px 12px;font-size:1.04rem}.weekDay192 small{font-size:.94rem}.weekDay192.chosen{border-radius:20px;background:var(--field);box-shadow:none}.weekDay192.chosen+.weekDay192{border-top-color:transparent}
 .monthGridB2 button.chosen,.monthGridB2 .chosen{border-radius:18px;background:var(--ink);color:white}
-.rows204>details[open]{border-radius:24px;background:var(--fog)!important}.rows204>details>summary,.rows204>details[open]{padding-inline:12px!important}.rows204>details>summary{padding-inline:0!important}.rows204>details[open] .date203{background:none}.rows204>details[open] .date203 b{color:var(--ink)}.rows204 .date203 b{font-size:1.4rem}
+.rows204 .date203{justify-items:start;width:2.6rem}.rows204 .date203 b{margin:0;font-size:1.4rem}
 .routineKind75:has(.routine204){margin:12px 0}.routineKind75>h3{margin:22px 0 4px;font-size:1.12rem;letter-spacing:0}.routineKind75>.routine204{border-top:1px solid var(--line)}.routine204>details{padding-left:0!important}.routine204 .about204>b{font-size:1.14rem}.routine204 .about204>small{font-size:.95rem}
 .play204{width:52px;height:52px;margin-right:0;background:var(--ink)}.play204 svg{fill:currentColor}
 .entry184>h2,.other202{font-size:1.2rem}
@@ -1664,7 +1662,7 @@ main.shell81 .planCover205 h1{margin:0;font-size:clamp(2.2rem,9.6vw,3.7rem);font
 .cycleCover205 .cycleSummary progress{height:10px;border-radius:0;background:var(--track);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 4px),#0000 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 4px),#0000 0 calc(100%/var(--n)))}
 .cycleCover205 .cycleSummary progress::-webkit-progress-bar{background:var(--track)}.cycleCover205 .cycleSummary progress::-webkit-progress-value{background:var(--ink)}.cycleCover205 .cycleSummary progress::-moz-progress-bar{background:var(--ink)}
 .plain202>.series737{max-width:none}.planLayout.planLayout h3{font-size:1.2rem;letter-spacing:-.025em}.planLayout .row>.flat{padding-inline:0}
-.rows204.rows204>details[open]{margin:4px 0;padding:0 14px 14px!important;border-color:transparent;border-radius:24px!important}.rows204>details[open]+details{border-top-color:transparent}.rows204.rows204>details:not([open]){padding-inline:0!important}
+.rows204.rows204>details[open]{padding-bottom:20px!important}
 .prioritybar{height:8px;border-radius:4px}.pr-0{background:var(--ink)}.pr-1{background:var(--track)}.pr-2{background:var(--sage)}
 .planLayout aside .cyclelist{margin:0 0 18px;padding:0;background:none}.cyclelist>b,.cyclelist>.row b{padding:6px 12px 8px;font-size:1rem;letter-spacing:-.01em}.cyclelist>.row{margin:0}.cyclelist>.row>button{min-width:44px;justify-content:center}.cyclelist>.row b{padding-left:0}
 .cyclelist button{min-height:44px;margin:0;padding:9px 12px;border-radius:14px;background:transparent;color:var(--ink);font-size:.98rem;font-weight:450}.cyclelist button.chosen{background:var(--field);font-weight:640}.cyclelist button span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
@@ -1920,8 +1918,8 @@ main :is(details,.progress203,.compare205) :is(.grid,.trio){gap:0 20px;margin:0;
 :root .lesson>summary small{margin:4px 0 0;color:var(--muted);font-size:.96rem;font-weight:450;text-align:left}.manual>.lesson:last-of-type{border-bottom:0}.lesson>p{margin:0 0 14px 44px}.lesson>.chapter{margin-left:44px!important}.chapter>p{margin:0 0 8px}.chapter h4{margin:18px 0 4px;color:var(--ink);font-size:1.02rem;font-weight:640}
 .exampleGroup{margin:0;padding:14px 0 6px;border:0;border-top:1px solid var(--line);border-radius:0}.exampleGroup>small{color:var(--muted);font-size:.96rem;font-weight:500}.exampleGroup>.row{margin:8px 0}.exampleGroup b{white-space:nowrap}.examplePause{color:var(--muted)}.methodLinks>small{margin:14px 0 6px;color:var(--muted);font-size:.96rem;font-weight:500}.methodLinks>.cta{margin:0}
 /* Calendario: el día elegido y sus citas, en filas. */
-.day205>h3,.day205>.row>h3{margin:0;font-size:1.3rem;font-weight:640;letter-spacing:-.03em}.day205 h3::first-letter{text-transform:uppercase}.day205>h3{margin-top:30px}.day205>h3+details{margin-top:10px!important}.day205>.row{margin:0 0 6px}.day205>p{margin:12px 0 18px}.kinds205{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}.kinds205>button{min-height:50px;padding-inline:6px;font-size:1rem}
-.day205>.agendaExerciseB2{align-items:center;padding:14px 0;border-top:1px solid var(--line)}.day205>.agendaExerciseB2 b{font-size:1.1rem;font-weight:600;letter-spacing:-.02em}.day205 summary>.sub{flex:1 1 100%;margin:0;font-size:.98rem;font-weight:450}:root .day205>details:not(#x)>summary{flex-wrap:wrap;padding-right:28px;position:relative}:root .day205>details:not(#x)>summary::before{position:absolute;inset:0 2px 0 auto;height:fit-content;margin-block:auto}.day205>.agendaExerciseB2>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.day205>.agendaExerciseB2 .sub{flex:1 1 100%;margin:0}.day205>.row{margin-bottom:10px}.evolutionB4>.evoFilterB4+.calendarB2.calendarB2{margin-top:4px}
+.day205>h3,.day205>.row>h3{margin:0;font-size:1.3rem;font-weight:640;letter-spacing:-.03em}.day205 h3::first-letter{text-transform:uppercase}.day205>h3{margin-top:30px}section.day205>h3{margin:18px 0 4px;color:var(--field-text);font-size:1rem;font-weight:550;letter-spacing:-.01em}section.day205>p.sub{margin:14px 0 0;color:var(--field-text)}.dayTitleB2+p.sub.sub{margin-top:0}.day205>.kinds205{margin-top:16px}section.day205+div.day205{margin-top:14px}:root div.day205>details:first-child:not(#x){border-top:0}.cita205{scroll-margin-top:76px}.day205 summary>span{margin-left:auto;color:var(--muted);font-size:1rem;font-weight:450}:root .day205 summary:has(>span)::before{margin-left:0!important}.day205 details>h3{margin:16px 0 4px;color:var(--muted);font-size:1rem;font-weight:550}.day205 details>h3:first-of-type{margin-top:0}.day205>h3+details{margin-top:10px!important}.day205>.row{margin:0 0 6px}.day205>p{margin:12px 0 18px}.kinds205{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}.kinds205>button{min-height:50px;padding-inline:6px;font-size:1rem}
+.day205>.agendaExerciseB2{align-items:center;padding:14px 0;border-top:1px solid var(--line)}.day205>.agendaExerciseB2 b{font-size:1.1rem;font-weight:600;letter-spacing:-.02em}.cita205>summary>.sub{flex:1 1 100%;margin:0;font-size:.98rem;font-weight:450}:root .cita205:not(#x)>summary{flex-wrap:wrap;padding-right:28px;position:relative}:root .cita205:not(#x)>summary::before{position:absolute;inset:0 2px 0 auto;height:fit-content;margin-block:auto}.day205>.agendaExerciseB2>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.day205>.agendaExerciseB2 .sub{flex:1 1 100%;margin:0}.day205>.row{margin-bottom:10px}.evolutionB4>.evoFilterB4+.calendarB2.calendarB2{margin-top:4px}
 .day205>.sub{font-size:1rem}
 /* Ajustar solo hoy: el ejercicio y sus minutos, entre cuatro teclas redondas. */
 dialog section:has(.counter){margin:22px 0 0;padding:0;border:0;border-radius:0;background:none}dialog section:has(.counter)>small{display:block;margin:0 0 8px;color:var(--ink);font-size:1.3rem;font-weight:640;letter-spacing:-.03em}dialog section:has(.counter)>div:not(.counter){padding:14px 0 16px;border-top:1px solid var(--line)}
@@ -1983,3 +1981,5 @@ input[type=radio]:not(#x){-webkit-appearance:none;appearance:none;flex:none;box-
 .evolutionB4>.evoFilterB4:not(:has(.evoDatesB4)):has(>details[open])>.evoFilterTopB4{padding-right:var(--filter);margin-bottom:8px}
 @media(max-width:380px){.evolutionB4>.evoFilterB4{--filter:4.3rem}}
 @media(min-width:601px){.evolutionB4>.evoFilterB4>.evoFilterTopB4:not(:has(.evoDatesB4)){grid-template-columns:auto auto;justify-content:start}}
+/* Un campo de texto largo apoya en la misma línea que el campo de al lado. */
+textarea{vertical-align:bottom}
