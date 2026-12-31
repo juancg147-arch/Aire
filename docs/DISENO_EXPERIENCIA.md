@@ -237,7 +237,7 @@ Une las dos propuestas de aspecto de #202, la de Coordinación y la de «Diseño
 | Diario y cierre | La sesión ya escrita. |
 | Métodos y Ejercicios | El trazo cerrado en anillo es el icono de la técnica, y un método se reconoce por los trazos que contiene. |
 
-**Un punto cobre dice «aquí estás».** Empieza siendo el disco de «Empezar ahora» y es el punto que recorre la línea y el reloj. Ese color no se usa para nada más.
+**El cobre dice «aquí».** Es el disco que empieza lo principal de una pantalla (Empezar ahora, Planificar semana) y el punto que recorre la línea y el reloj. Hay uno a la vez y ese color no se usa para nada más.
 
 ### Reglas
 

@@ -6,6 +6,7 @@ import {sessionTimes} from './clock.mjs'
 import {clock} from './engine.mjs'
 import {Identity} from './ExerciseIdentity'
 import {sessionContent,contentText} from './coverage.mjs'
+import {many} from './words.mjs'
 export function SessionReview({d,s,record,brief=false}){
  const {completed,pending,review,missing,plan,before,after}=sessionReview(d,s)
  const changes=plan&&[plan.added&&plan.added+' añadidos',plan.substituted&&plan.substituted+' sustituidos',plan.omitted&&plan.omitted+' retirados'].filter(Boolean)
@@ -21,7 +22,7 @@ export function SessionReview({d,s,record,brief=false}){
  return <div className="recap719">
  <div className="totals719"><b><strong>{completed} de {s.items.length}</strong> ejercicios {content?'terminados':'completados'}</b>{!brief&&!!pending.length&&<span>{pending.length} {pending.length===1?"pendiente":"pendientes"}</span>}</div>
  {brief?<p className="time719">{times.measured?<><strong>{clock(times.total)}</strong> registrados</>:'Sin tiempo registrado'}</p>:detail}
- {missing.length>0&&(!brief||times.measured)&&<p>Ejercicios completados sin duración registrada · {missing.length}</p>}
+ {missing.length>0&&(!brief||times.measured)&&<p>{many(missing.length,'ejercicio')} sin tiempo registrado</p>}
  {(before!==null||after!==null)&&<p>Fatiga · Antes {before==null?'—':before+'/10'} · Después {after==null?'—':after+'/10'}</p>}
  {s.done&&s.feel&&<p>{s.feel}</p>}
  {review.length>0&&<div className="review719"><h3>Para repasar · {review.length}</h3>

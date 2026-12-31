@@ -1465,11 +1465,14 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 /* Cierre: la sesión entera en su trazo y dos cifras. */
 .end202>h3:first-child{margin:0 0 18px;font-size:2rem;line-height:1.02;letter-spacing:-.04em}
 .end202>.line205{margin:0 0 20px}
-.end202 .recap719{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 24px;margin:0 0 8px}.end202 .recap719>*{flex:1 1 100%;min-width:0}.end202 .recap719>.totals719{flex:1 0 max-content;display:block}.end202 .recap719>.time719{flex:1 0 max-content;align-self:flex-end;margin:0}
+.end202 .recap719{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 24px;margin:0 0 8px}.end202 .recap719>*{flex:1 1 100%;min-width:0}.end202 .recap719>.totals719{flex:1 0 max-content;display:block}.end202 .recap719>.time719{flex:1 0 max-content;margin:0}.end202 .recap719>.time719:not(:has(strong)){align-self:flex-end}
 .recap719 p,.recap719 .totals719 span{font-size:1rem}.recap719 .totals719 span{color:var(--muted);font-weight:450}.end202 .totals719 span{display:block}
 .end202 :is(.totals719 b,.time719){color:var(--muted);font-size:1rem;font-weight:450;line-height:1.3}.end202 :is(.totals719,.time719) strong{display:block;margin-bottom:4px;color:var(--ink);font:600 3.1rem/.95 var(--digits);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.end202>.grid{align-items:end}
+.end202>.grid{align-items:end}.identity82>.sub{text-wrap:balance}
 .foot202 .next725{font-size:1rem}.foot202 .next725 b{font-size:1rem}
+/* El pie de una hoja llega hasta abajo del todo, y lo que pasa por detrás se desvanece, como en la barra de Estudio. */
+.foot202.foot202{margin-inline:0;padding-inline:0;border-top:0;box-shadow:0 -10px 10px -4px var(--paper)}
+dialog:not(.pageSheet):has(.foot202,.save205,.w75footer){padding-bottom:0}
 
 /* Evolución: un campo para el ejercicio elegido, y cifras que se leen de lejos. */
 .pick203{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;min-height:0;margin:10px 0 0;padding:20px 20px 22px 22px;border-radius:32px;background:var(--field);color:var(--ink)}
