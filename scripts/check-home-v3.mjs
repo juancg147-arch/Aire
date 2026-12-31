@@ -61,6 +61,10 @@ try{
  occurrenceFor(d,later.id).date=addDays(day,1)
  assert.match(home(),/Ver registro/)
  assert.match(home(),/class="sessionRecord"/)
+ // Las sesiones cerradas antes de que hubiera tandas no las tienen: su día se abre igual.
+ const old=structuredClone(d)
+ for(const x of old.sessions)if(x.done){delete x.groups;for(const b of x.items)delete b.group}
+ assert.match(render({day,d:old,startNow(){},resumeNow(){}}),/Ver registro/)
  // #202: la portada es la propia sesión dibujada, sin fotografías ni peticiones: un trazo por ejercicio y una línea por tanda.
  assert.doesNotMatch(main,/url\(|<img|https?:\/\/(?!www\.w3\.org)/)
  const score=main.slice(main.indexOf('class="score205"'),main.indexOf('class="go"'))

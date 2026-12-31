@@ -92,7 +92,7 @@ export function SavedRoutineEditor({d,fields,model,rows,back,finish}){
     const b=items[i],label=b.name+' '+(i+1)
     return <div className="row731" key={b.slotId}><div className="entry205"><TechIcon c={b.c}/>
      <label className="min205"><input aria-label={'Minutos de '+label} type="number" inputMode="numeric" value={b.min} min="1" max="120" onChange={e=>patch(i,{min:number(e.target.value)})}/> min</label>
-     <details><summary><span className="identity82"><small className="method82">{names[b.c]}</small><b><Title>{b.name}</Title></b><span className="sub"><Title>{[b.method,exerciseParameters(b).compact].filter(Boolean).join(' · ')}</Title></span></span></summary>
+     <details><summary><span className="identity82"><small className="method82">{i+1}. {names[b.c]}</small><b><Title>{b.name}</Title></b><span className="sub"><Title>{[b.method,exerciseParameters(b).compact].filter(Boolean).join(' · ')}</Title></span></span></summary>
      <div className="order732">
       <button aria-label={'Subir '+label} disabled={i===indices[0]} onClick={()=>move(i,i-1)}><ChevronUp size={20}/></button>
       <button aria-label={'Bajar '+label} disabled={i===last} onClick={()=>move(i,i+1)}><ChevronDown size={20}/></button>

@@ -105,7 +105,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
   {past?<p className="appointmentMetaB2"><b>{session.results.filter(r=>r.done).length} de {many(session.items.length,'ejercicio')}</b><span>{hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</span></p>
    :live?<div className="appointmentMetaB2"><b>{rest?'Descanso entre tandas':session.timer?.at?'En curso':'En pausa'}</b><span>Ejercicio {1+(session.focus||0)} de {session.items.length}</span></div>
    :<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span className="count205">{body.groups.length>1&&many(body.groups.length,'tanda')+' · '}{many(body.items.length,'ejercicio')}</span></div>}
-  {!!body.items.length&&<SessionScore write={!brief&&!session} high={body.groups.length>3?32:42} body={body} at={at} part={at<0?0:(session.results[at]?.elapsed||0)/60/(+body.items[at]?.min||1)} resting={rest?(session.timer.pos-1)/2:-1}/>}
+  {!!body.items.length&&<SessionScore write={!brief&&!session} high={(body.groups?.length||0)>3?32:42} body={body} at={at} part={at<0?0:(session.results[at]?.elapsed||0)/60/(+body.items[at]?.min||1)} resting={rest?(session.timer.pos-1)/2:-1}/>}
   {(main||second)&&<div className="coverGo">{main&&<button className="go" disabled={!!main[2]} onClick={main[1]}><span className="disc" data-glide="dot">{main[0]==='Completar sesión'?<ChevronRight/>:<Play fill="currentColor"/>}</span><span>{main[0]}</span></button>}{second&&<button className="also205" onClick={second[1]}>{second[0]}</button>}</div>}</div>
   {!closed&&!brief&&!!body.items.length?<><div className="row todayHead205"><h3 className="todayTitle202">{session?'Toda la sesión':'Qué vas a tocar'}</h3>{look}</div><SessionList body={body}/></>:look}
   {o&&!session&&scheduleEdit&&<button className="flat" onClick={()=>scheduleEdit(p)} aria-label={'Reprogramar '+p.title}><CalendarDays size={18}/>Cambiar fecha</button>}
@@ -114,7 +114,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  }
  return <section className="appointmentB2">{(clockText||!plain)&&<div className="row appointmentTopB2">{clockText&&<span className="appointmentTimeB2"><Clock3 size={15}/>{clockText}</span>}{!plain&&<State state={state}/>}</div>}{mark&&<small className="syncMark42">{mark}</small>}
  <h2>{session?.title||p.title}</h2>{context&&<small>{context}</small>}
- {closed&&session?<p className="appointmentMetaB2">{session.results.filter(r=>r.done).length}/{many(session.items.length,'ejercicio')} · {hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</p>:<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{many(body.groups.length,'tanda')} · {many(body.items.length,'ejercicio')}</span></div>}
+ {closed&&session?<p className="appointmentMetaB2">{session.results.filter(r=>r.done).length}/{many(session.items.length,'ejercicio')}<span className="time205"> · {hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</span></p>:<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{many(body.groups.length,'tanda')} · {many(body.items.length,'ejercicio')}</span></div>}
  {directStart?<div className="direct717">
  <button className="dark wide" onClick={()=>startNow(pid)}><Play size={17}/>Empezar ahora</button>
  <button className="soft" onClick={()=>start(pid)}>Preparar</button>

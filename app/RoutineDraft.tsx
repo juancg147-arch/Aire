@@ -31,7 +31,7 @@ export function AddRoutineExercise({rows,add,fixed=false,empty=false}){
  if(!fixed)return <details className="more731" ref={root} open={empty||undefined}>
  <summary>Añadir ejercicio</summary>
  <TechRail label="Técnica" names={names.map(x=>x.split(' · ')[0])} value={category} choose={pick}/>
- {r&&<div className="pickList81">{r.options.map(x=><button key={x.id} onClick={()=>{add(r,x);pick('');if(root.current)root.current.open=false}}><Identity b={x.b} mark={x.pending?'Referencia pendiente de verificación':''}/><Plus size={18}/></button>)}</div>}
+ {r&&<div className="pickList81">{r.options.map(x=><button key={x.id} onClick={()=>{add(r,x);pick('');if(root.current)root.current.open=false}}><span className="pick205"><Identity b={x.b} mark={x.pending?'Referencia pendiente de verificación':''}/>{x.minimum>1&&<small>Mínimo {x.minimum} min</small>}</span><Plus size={18}/></button>)}</div>}
  {category!==''&&!r&&<p>No hay ejercicios de esta técnica en Biblioteca.</p>}
  </details>
  return <details className="more731" ref={root}>
@@ -126,9 +126,9 @@ export function RoutineDraft({d,initial,day,back,finish,fields}){
    onDrop={e=>{if(drag.current===null)return;e.preventDefault();move(active.findIndex(v=>v.key===drag.current),index);drag.current=null}}>
    {result?.groups>1&&(index===0||result.plan.items[index-1].group!==group)&&<div className="trackHead">{group>0&&ctx.pause>0&&<span><Breath/>Descanso · {ctx.pause} min</span>}<small>Tanda {group+1}</small></div>}
    <div className="entry205">
-   <span className="grip732" title="Arrastrar para ordenar" draggable onDragStart={e=>{drag.current=s.key;e.dataTransfer.setData('text/plain',String(s.key));e.dataTransfer.effectAllowed='move'}} onDragEnd={()=>drag.current=null}><TechIcon c={c}/></span>
+   <span className="grip732" title="Arrastrar para ordenar" draggable onDragStart={e=>{drag.current=s.key;e.dataTransfer.setData('text/plain',String(s.key));e.dataTransfer.effectAllowed='move'}} onDragEnd={()=>drag.current=null} onClick={e=>{const x=e.currentTarget.parentElement.querySelector('details');x.open=!x.open}}><TechIcon c={c}/></span>
    <label className="min205"><input aria-label={'Minutos de '+label} type="number" inputMode="numeric" min="1" max={ctx.block} value={s.min} onChange={e=>patch(s.key,{min:number(e.target.value)})}/> min</label>
-   <details><summary><span className="identity82"><small className="method82">{names[c]}</small><b><Title>{o.name}</Title></b><span className="sub"><Title>{parameterText(b)}</Title></span>
+   <details><summary><span className="identity82"><small className="method82">{index+1}. {names[c]}</small><b><Title>{o.name}</Title></b><span className="sub"><Title>{parameterText(b)}</Title></span>
     {o.review&&<span className="sub">Repaso del {date(o.review.date)} · {o.review.why}</span>}
     {o.pending&&<span className="sub warn731">Referencia pendiente de verificación</span>}</span></summary>
    <div className="order732">
