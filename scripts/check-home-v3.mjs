@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {mkdtempSync,readFileSync,rmSync} from 'node:fs'
+import {mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {createRequire} from 'node:module'
@@ -55,7 +55,10 @@ try{
  occurrenceFor(d,later.id).date=addDays(day,1)
  assert.match(home(),/Ver registro/)
  assert.match(home(),/class="sessionRecord"/)
- const data=readFileSync('public/aire-sesion.webp')
+ const urls=[...main.matchAll(/url\('([^']+)'\)/g)].map(x=>x[1])
+ assert.equal(urls.length,1,'una sola ilustración sin peticiones independientes')
+ assert(urls[0].startsWith('data:image/webp;base64,'))
+ const data=Buffer.from(urls[0].split(',')[1],'base64')
  assert.equal(data.toString('ascii',8,12),'WEBP')
  assert(data.length<100*1024)
  console.log('OK Inicio V3 · cita y conflicto, sin plan, varias sesiones, vuelta desde otra fecha, reanudar y registro.')

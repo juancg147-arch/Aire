@@ -1,7 +1,10 @@
+import {sessionArt} from './HomeArtwork'
+
 // Home is also bundled into the offline shell, with no separate CSS output.
 // Keep the styles static, local to this screen and independent of the artwork.
 export const homeStyles = `
 [data-aire-home="v3"] {
+  --session-art:url('${sessionArt}');
   --ink:#142f2a;
   --green:#155d50;
   --muted:#456159;
@@ -47,7 +50,7 @@ export const homeStyles = `
 [data-aire-home] .sessionRecord .heroAppointmentB2 {background:var(--paper);border-color:var(--line)}
 [data-aire-home] .emptyDayB2 {
   color:white;
-  background:linear-gradient(90deg,var(--cover) 47%,transparent 84%),url('/aire-sesion.webp') right center / auto 100% no-repeat,var(--cover);
+  background:linear-gradient(90deg,var(--cover) 47%,transparent 84%),var(--session-art) right center / auto 100% no-repeat,var(--cover);
   border:0;
   border-radius:24px;
   padding:24px 18px;
@@ -79,7 +82,7 @@ export const homeStyles = `
   grid-column:1/-1;
   grid-row:1/7;
   border-radius:24px;
-  background:linear-gradient(90deg,var(--cover) 47%,#00382fee 53%,transparent 69%),url('/aire-sesion.webp') right center / auto 100% no-repeat,var(--cover);
+  background:linear-gradient(90deg,var(--cover) 47%,#00382fee 53%,transparent 69%),var(--session-art) right center / auto 100% no-repeat,var(--cover);
   z-index:-1;
   pointer-events:none;
 }
@@ -160,7 +163,7 @@ export const homeStyles = `
   [data-aire-home] .sessionCover .heroAppointmentB2>h2,
   [data-aire-home] .sessionCover h2+small,
   [data-aire-home] .sessionCover .heroAppointmentB2>.appointmentMetaB2 {margin-right:32%}
-  [data-aire-home] .sessionCover .heroAppointmentB2::before {background-image:linear-gradient(90deg,var(--cover) 58%,#00382fee 68%,transparent 89%),url('/aire-sesion.webp')}
+  [data-aire-home] .sessionCover .heroAppointmentB2::before {background-image:linear-gradient(90deg,var(--cover) 58%,#00382fee 68%,transparent 89%),var(--session-art)}
 }
 @media (forced-colors:active) {
   [data-aire-home] .sessionCover .heroAppointmentB2::before {background:none;border:1px solid CanvasText}
