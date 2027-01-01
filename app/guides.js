@@ -111,7 +111,11 @@ export const units=[
  ['col','I · Étude IV','PDF 13 · impresa 11','Continuidad extendida. El autor advierte una respiración por ejercicio. Informe 13 bis §3.1.','Propuesta de Aire: acorta el tramo si la calidad cae y anótalo como variante.','cambio'],
  ['pr','Notas largas','Plan personal','Negra 60. Cuatro compases p–mf–p y pausa de al menos 16 segundos.','Cromático, do4 a sol3 y do♯4 a do5, 18 notas. Diatónico, do4 a do6 en do mayor, 15 notas. No dupliques las notas de enlace. Acorta si se pierde el centro.','sonido aire'],
  ['pr','Bending habitual','Libro aún sin identificar','Alternas recorridos cromáticos y diatónicos en ambas direcciones a negra 60.','Escucha primero la nota de llegada digitada. Puedes comparar el gesto con Stamp y Sachs, sin atribuirles tu ejercicio.','bend'],
- ['pr','Emisión y ataques','Plan personal','Referencia de sonido y comodidad.','Alterna una nota larga y cuatro corcheas en sol de segunda línea. Escucha si los ataques conservan el color sin acompañarlos con la mandíbula.','picado sonido']
+ ['pr','Emisión y ataques','Plan personal','Referencia de sonido y comodidad.','Alterna una nota larga y cuatro corcheas en sol de segunda línea. Escucha si los ataques conservan el color sin acompañarlos con la mandíbula.','picado sonido'],
+ ['sc','I · Notas mantenidas nº 1–8','6–7','Muestra de notas mantenidas con contrastes dinámicos y transiciones. Informe 14 §2.2.','Propuesta de Aire: escuchar entrada, estabilidad y final en el fragmento escogido.','sonido'],
+ ['sc','II · Intervalos nº 38–43','16','Muestra de intervalos con articulaciones y contrastes dinámicos. Informe 14 §2.2.','Propuesta de Aire: comparar la calidad antes y después del salto en una zona conocida.','saltos'],
+ ['sc','III · Octavas nº 49–53','19–20','Muestra de octavas con cambios de forma rítmica y dinámica. Informe 14 §2.2.','Propuesta de Aire: elegir dirección y fragmento para observar entrada y retorno.','registro'],
+ ['st','Octavas · selección','23','Octave studies: material de preparación y ampliación en PDF 23. Informe 14 §2.1.','Propuesta de Aire: observar la llegada y el retorno en un intervalo conocido.','registro']
 ]
 export const external=[
  ['dedos','Albert Lilly · International Trumpet Guild','https://trumpetguild.org/content/itg-news/56-itg-youth?start=152','Para Clarke III, contrasta el pulso de los dedos con el metrónomo y la afinación de los enlaces con el afinador. También puedes escuchar solo el ritmo de los pistones.'],
@@ -152,7 +156,8 @@ export function unitFor(b){
  if(k==='sa')return a.find(x=>x[5].split(' ')[0]===tag)
  if(k==='mo')return a.find(x=>x[5].split(' ')[0]===tag)
  if(k==='ge')return /minuto/i.test(n)?a.find(x=>x[1].includes('minuto')):/respuesta/i.test(n)?a.find(x=>x[1].includes('Respuesta')):a.find(x=>x[1].includes('Fluidez'))
- if(['sc','os','ot','vi','fa'].includes(k))return a.find(x=>x[5].split(' ')[0]===tag)||a[0]
+ if(k==='sc')return a[0] // Mantener la guía orientativa de las referencias históricas.
+ if(['os','ot','vi','fa'].includes(k))return a.find(x=>x[5].split(' ')[0]===tag)||a[0]
  return undefined
 }
 
