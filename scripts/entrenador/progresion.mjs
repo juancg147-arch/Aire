@@ -35,7 +35,8 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
  const ready=near.filter(x=>x.way!=='menos'&&x.c!==other?.c).map(x=>({...x,day:x.c.last??x.c.explored.filter(y=>y.value).at(-1),left:!!x.c.last})).filter(x=>x.day?.value==='si').sort((a,b)=>rank(a)-rank(b)||latest(a,b))
  // Lo que ya probó yendo a más, o a otra cosa, y todavía no le ha salido: se dice al explorar.
  const before=near.filter(x=>x.way!=='menos').map(x=>({axis:x.axis,to:x.c.axes[x.axis],day:x.c.last??x.c.explored.filter(y=>y.value).at(-1)})).filter(x=>x.day&&x.day.value!=='si').map(({day,...x})=>({...x,value:day.value,date:day.date,refs:day.refs}))
- const best=ready.find(x=>!pref.last?.includes(x.axis)&&(goal==='desarrollar'||x.way==='mas'&&!x.left))??null
+ // Lo último que le costó 7 o más se sigue ofreciendo, con su fecha, pero no se recomienda volver a ello.
+ const best=ready.find(x=>!(x.c.effort?.value>=7)&&!pref.last?.includes(x.axis)&&(goal==='desarrollar'||x.way==='mas'&&!x.left))??null
  // Solo un tramo del mismo estudio o recorrido, como en un día corto.
  const pieces=later.filter(x=>x.c.part)
  // Con un cambio en marcha: cómo salió lo de siempre la última vez.
@@ -80,7 +81,7 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
  // — Opciones —
  const options=[],option=(code,more={})=>options.push({code,kind:kinds[code],change:null,because:[],...more}),step=x=>({axis:x.axis,from:plan[x.axis]??null,to:x.c.axes[x.axis],way:x.way,...(x.along?{along:{axis:x.along,from:plan[x.along],to:x.c.axes[x.along]}}:{}),source:'registrado',date:x.day.date})
  const open={axis:null,from:null,to:null,source:null},fields=keys.filter(k=>!['ref','variant'].includes(k)&&plan[k]!=null),axes=pref.hold?[]:[...(pref.first??[]).filter(k=>fields.includes(k)),...fields.filter(k=>!pref.first?.includes(k)&&!pref.last?.includes(k)),...(pref.last??[]).filter(k=>fields.includes(k))]
- const widen=()=>{for(const x of new Set([best,...ready].filter(Boolean)))option('consolidar-lo-explorado',{change:step(x),because:x.day.refs})}
+ const widen=()=>{for(const x of new Set([best,...ready].filter(Boolean)))option('consolidar-lo-explorado',{change:step(x),because:x.day.refs,...(x.c.effort?.value>=7?{effort:x.c.effort}:{})})}
  const explore=()=>{if(!axes.length)return;const own=pref.first?.includes(axes[0]);option('explorar-un-eje',{axes,steps:e.steps,before,change:own?{...open,axis:axes[0],from:plan[axes[0]],source:'juan'}:open})}
  const back=()=>option('volver-a-lo-que-salio',{change:step(came),because:came.day.refs}),played=()=>{if(other)option('poner-lo-que-tocas',{change:step(other),because:other.day.refs})}
  const ripe=!e.mastery.declared&&e.mastery.basis,master=()=>option('darlo-por-dominado',{because:e.mastery.basis})

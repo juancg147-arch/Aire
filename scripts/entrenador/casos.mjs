@@ -117,6 +117,8 @@ export const cases=[
  {t:'Clarke: a 96 salió dos días, la semana corta volvió a 88, y quiere avanzar',b:clarke,days:on(['12-08',good(),{bpm:'96'}],['12-10',good(),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → consolidar-lo-explorado'},
  {t:'Clarke: a 96 quedó a medias, la semana corta volvió a 88, y quiere avanzar',b:clarke,days:on(['12-08',good(),{bpm:'96'}],['12-10',half(),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → explorar-un-eje'},
  {t:'Clarke: 88 ya es lo de siempre, a 96 no salió en su día, y quiere avanzar',b:clarke,days:on(['12-08',bad(),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → explorar-un-eje',antes:[['tempo',96,'no']]},
+ {t:'Clarke: a 96 salió con esfuerzo 8 hace un mes, ahora va a 88, y quiere avanzar',b:clarke,days:on(['11-24',good(),{bpm:'96'}],['11-26',good({effort:'8'}),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → explorar-un-eje',ofrece:['mantener','consolidar-lo-explorado','explorar-un-eje'],cuesta:8},
+ {t:'Lo mismo, pero después volvió a salir a 96 con esfuerzo 4',b:clarke,days:on(['11-24',good({effort:'8'}),{bpm:'96'}],['11-26',good({effort:'4'}),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → consolidar-lo-explorado',cuesta:null},
  // El esfuerzo cuenta donde pasó.
  {t:'A 96 sale tranquilo; a 104, trabajado, esfuerzo 8',days:on(['12-15',good()],['12-16',good()],['12-17',at(104,'consolidate','yes',3,{effort:'8'}),{bpm:'104'}]),ctx:{want:'desarrollar'},hoy:'nada',diseño:'estable · otro-dia → mantener',límite:'esfuerzo-alto',desde:'2026-12-16'}
 ]
@@ -135,6 +137,7 @@ if(import.meta.url==='file://'+process.argv[1]){
   if(x.hoy!==undefined)check(x,'hoy',today(d,b),x.hoy)
   if(x.ofrece)check(x,'ofrece',p.options.map(o=>o.code),x.ofrece)
   if(x.desde)check(x,'desde',p.situation.since,x.desde)
+  if(x.cuesta!==undefined)check(x,'esfuerzo',p.options.find(o=>o.code==='consolidar-lo-explorado')?.effort?.value??null,x.cuesta)
   if(x.antes)check(x,'antes',p.options.find(o=>o.before)?.before.map(y=>[y.axis,y.to,y.value]),x.antes)
   if(x.límite)assert(p.limits.includes(x.límite),x.t+' · falta el límite '+x.límite)
   if(x.pregunta)check(x,'pregunta',p.question?.code??null,x.pregunta)

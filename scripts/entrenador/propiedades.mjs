@@ -36,6 +36,7 @@ for(let i=0;i<total;i++){
  const refs=new Set(d.sessions.map(s=>s.sessionId||s.id));must('cita registros que existen',[...p.situation.refs,...p.options.flatMap(o=>o.because)].every(r=>refs.has(r.sessionId)))
  must('no recomienda ampliar si lo último no salió',!widens.includes(p.recommended)||!last||last.value==='si')
  must('no recomienda ampliar con un límite',!widens.includes(p.recommended)||!p.limits.length)
+ must('no recomienda volver a lo que costó 7 o más',p.recommended!=='consolidar-lo-explorado'||!p.options.find(o=>o.code===p.recommended).effort)
  must('volver nunca es ir a más',p.options.every(o=>o.code!=='volver-a-lo-que-salio'||o.change.way!=='mas'))
  must('atascado y sin saber por qué: pregunta antes de recomendar',p.situation.code!=='se-repite'||p.barrier||ctx.asked||p.recommended!=='simplificar-un-eje'&&(p.recommended||p.question))
  must('«quiero mantener» se respeta',ctx.want!=='mantener'||!widens.includes(p.recommended))

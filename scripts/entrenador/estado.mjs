@@ -95,6 +95,8 @@ export function estado(d,{planned,siblings=[],routine=null},{now,window=null,liv
  // La respuesta al volver es del registro entero: si ese registro tiene varias condiciones, no se sabe de cuál habla.
  const back=new Map(facts.observations.filter(o=>['held','hard'].includes(o.returned)&&new Set((ids.get(record(o.ref))||[]).map(a=>a.id)).size===1).map(o=>[record(o.ref),o.returned]))
  const attempts=read.map(a=>({...a,said:said(a,whole.get(record(a.ref)),notes.get(record(a.ref)),back.get(record(a.ref)))})),of=o=>attempts.filter(a=>record(a.ref)===record(o.ref))
+ // El último esfuerzo que consta en una condición, trabajando o explorando, sea de cuando sea. El del registro entero vale si ese registro solo tuvo una.
+ const tired=xs=>facts.observations.toReversed().flatMap(o=>{const mine=xs.filter(a=>record(a.ref)===record(o.ref)),value=mine.length?peak([...mine,...(new Set(of(o).map(a=>a.id)).size===1?[{effort:o.effort}]:[])]):null;return value==null?[]:[{value,date:o.date,ref:{...o.ref}}]})[0]??null
  const planId=idOf(plan),elsewhere=new Set(siblings.map(b=>idOf(plannedAxes(b)))),own=new Set(facts.observations.map(o=>record(o.ref)))
 
  const conditions=[...Map.groupBy(attempts,a=>a.id)].map(([id,xs])=>{
@@ -108,7 +110,7 @@ export function estado(d,{planned,siblings=[],routine=null},{now,window=null,liv
   }),...facts.observations.filter(o=>back.has(record(o.ref))&&o.date>first.date&&of(o)[0].id===id)
    .map(o=>({date:o.date,value:o.returned==='held'?'si':'a-medias',order:'respuesta',days:since(o.date),ref:{...o.ref,order:null}}))].sort((a,b)=>a.date.localeCompare(b.date))
   return {id,axes:Object.fromEntries(keys.map(k=>[k,xs[0].axes[k]])),planned:id===planId?'este':elsewhere.has(id)?'otro':null,part:excerpt(keys,plan,xs[0].axes),days,last,streak,
-   explored:daily(xs.filter(x=>x.purpose==='explore'),open),checks,check:checks.filter(x=>x.order!=='inmediata').at(-1)??null}
+   explored:daily(xs.filter(x=>x.purpose==='explore'),open),effort:tired(xs),checks,check:checks.filter(x=>x.order!=='inmediata').at(-1)??null}
  })
  const focus=conditions.find(c=>c.planned==='este')??null
 
