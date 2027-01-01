@@ -286,7 +286,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  // La sesión, dibujada, y su tiempo. Al tocarla se ajustan tandas y descansos.
  const where=!active?(s.groups.length>1?many(s.groups.length,'tanda')+' · ':'')+many(s.items.length,'ejercicio'):paused?'Entre la tanda '+(t.pos+1)/2+' y la '+(t.pos+3)/2:tandas,left=!active?total(s)+' min':t.left<0?'+ '+clock(-t.left):clock(t.left)
  const control=<div className="blockBar"><button onClick={openClock} aria-label={'Reloj de sesión · '+where+' · '+left}>{thread}<span className="when205"><span>{where}</span>{!paused&&<b>{left}</b>}<ChevronDown size={18}/></span></button></div>
- const header=<div className="top205"><div className="sessionHead"><button className="flat contextBack76 studyBack76" aria-label={'Volver a '+returnLabel+(active?' y pausar estudio':'')} onClick={leave}><ChevronLeft size={21}/><span>{returnLabel}</span></button><div className={active?'srOnly203':'name205'}><div><h1>{s.title}</h1><small className="srOnly203">{c?'MC '+idx+' · Sesión '+sn+'/'+c.plans.length+' · ':''}{done}/{s.items.length} hechos</small></div>
+ const header=<div className="top205"><div className="sessionHead"><button className="flat contextBack76 studyBack76" aria-label={'Volver a '+returnLabel+(active?' y pausar estudio':'')} onClick={leave}><ChevronLeft size={21}/><span>{returnLabel}</span></button><div className={active?'srOnly203':'name205'}><div><h1><Title text={s.title}/></h1><small className="srOnly203">{c?'MC '+idx+' · Sesión '+sn+'/'+c.plans.length+' · ':''}{done}/{s.items.length} hechos</small></div>
  {!active&&<div className="cta"><button onClick={editPlan}><SlidersHorizontal size={17}/>Editar</button></div>}</div></div>
  <div className="studybar"><Tabs values={['Guiado','Lista','Foco']} index={mode} set={chooseView}/>{control}</div></div>
  // Dos veces el mismo ejercicio en la sesión: su tempo y sus tiempos los distinguen.
@@ -421,7 +421,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  <button className="wide dark" onClick={close}>Volver al estudio</button></Sheet>}
  {modal==='config'&&<Config q={q} b={b} r={r} close={close} update={commit}/>}
  {['edit','add'].includes(modal)&&<ExerciseEdit d={d} fields={fields} session future={modal==='edit'?destinations:[]} original={modal==='edit'?b:null} sessionResult={modal==='edit'?r:null} locked={modal==='edit'&&hasWork(r)} permanent={modal==='add'||!!originalSlot} close={close} save={saveExercise}/>}
- {modal==='end'&&<Sheet title="Resumen de la sesión" close={close}><div className="end202"><h3>{s.title}</h3>
+ {modal==='end'&&<Sheet title="Resumen de la sesión" close={close}><div className="end202"><h3><Title text={s.title}/></h3>
  <SessionLine body={s} high={40}/>
  <SessionReview d={d} s={s} brief/>
  <h3 className="group202">Sensaciones · opcional</h3>

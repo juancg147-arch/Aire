@@ -16,11 +16,16 @@ try{
  const outfile=join(dir,'render.cjs')
  const contents=`
   import {Home} from './app/Home'
+  import {Title} from './app/Title'
   import {renderToStaticMarkup} from 'react-dom/server'
-  export function render(props){return renderToStaticMarkup(<Home {...props}/>)}`
+  export function render(props){return renderToStaticMarkup(<Home {...props}/>)}
+  export function title(text){return renderToStaticMarkup(<Title text={text}/>)}`
  await build({stdin:{contents,loader:'tsx',resolveDir:process.cwd()},bundle:true,
   platform:'node',jsx:'automatic',format:'cjs',outfile,define:{'process.env.NODE_ENV':'"production"'}})
- const {render}=createRequire(import.meta.url)(outfile)
+ const {render,title}=createRequire(import.meta.url)(outfile)
+ // En un nombre, «y» no se queda sola al final de la línea: va con la palabra siguiente, salvo que esta necesite la línea entera.
+ assert.equal(title('Sonido y flexibilidad'),'Sonido y\u00a0flexibilidad');assert.equal(title('Base y complementarios'),'Base y complementarios')
+ assert.equal(title('Escalas'),'Escalas');assert.equal(title(undefined),'');assert.equal(title(null),'')
  const day=today(),other=addDays(day,90)
  const d=reviewFixture(day),p=d.standalone.find(x=>x.title==='Estudio de hoy · prueba')
  const mark=entityRef('occurrence',idKey(occurrenceFor(d,p.id).id))

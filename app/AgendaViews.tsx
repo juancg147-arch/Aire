@@ -38,7 +38,7 @@ export function MonthGrid({day,setDay,flags,pick=setDay}){
 export function ScheduleSheet({d,p,initialDay,close,update,after}){
  const o=occurrenceFor(d,p.id),[day,Y]=useState(o?.date||initialDay||today()),[time,T]=useState(o?.time||'')
  const save=()=>{try{schedule(d,p.id,day,time);update();after?.(day);close()}catch(e){alert(e.message)}}
- return <Sheet title={o?'Reprogramar sesión':'Programar sesión'} close={close}><h3>{p.title}</h3>
+ return <Sheet title={o?'Reprogramar sesión':'Programar sesión'} close={close}><h3><Title text={p.title}/></h3>
  <div className="grid"><label>Fecha<input aria-label="Fecha programada" type="date" value={day} onChange={e=>Y(e.target.value)}/></label><label>Hora (opcional)<input aria-label="Hora programada" type="time" value={time} onChange={e=>T(e.target.value)}/></label></div>
  <button className="wide dark" disabled={!validDay(day)||!validTime(time)} onClick={save}>{o?'Guardar nueva fecha':'Programar'}</button>
  {o&&<><div className="dividerB2"/>{o.state==='scheduled'?<div className="grid"><button onClick={()=>{if(confirm('¿Cancelar esta sesión? Se conserva en la agenda.')){setOccurrenceState(d,o.id,'cancelled');update();close()}}}>Cancelar sesión</button><button disabled={o.date>today()} onClick={()=>{setOccurrenceState(d,o.id,'missed');update();close()}}>No realizada</button></div>:<button className="wide" onClick={()=>{setOccurrenceState(d,o.id,'scheduled');update();close()}}>Reactivar en su fecha</button>}
@@ -113,7 +113,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
   </section>
  }
  return <section className="appointmentB2">{(clockText||!plain)&&<div className="row appointmentTopB2">{clockText&&<span className="appointmentTimeB2"><Clock3 size={15}/>{clockText}</span>}{!plain&&<State state={state}/>}</div>}{mark&&<small className="syncMark42">{mark}</small>}
- <h2>{session?.title||p.title}</h2>{context&&<small>{context}</small>}
+ <h2><Title text={session?.title||p.title}/></h2>{context&&<small>{context}</small>}
  {closed&&session?<p className="appointmentMetaB2">{session.results.filter(r=>r.done).length}/{many(session.items.length,'ejercicio')}<span className="time205"> · {hasMeasured?Math.round(measured*10)/10+' min registrados':'Sin tiempo registrado'}</span></p>:<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span>{many(body.groups.length,'tanda')} · {many(body.items.length,'ejercicio')}</span></div>}
  {directStart?<div className="direct717">
  <button className="dark wide" onClick={()=>startNow(pid)}><Play size={17}/>Empezar ahora</button>
@@ -188,7 +188,7 @@ export function WeekPlan({d,day,setDay,agenda,children=null}){
  return <section className="calendarB2 weekPlan192"><div className="row calendarHeadB2"><div><h2>{weekTitle(w.start,w.end)}</h2>{w.end>=today()&&<small>{w.ahead?w.ahead+' min por estudiar':'Nada por estudiar'}</small>}</div><div className="calendarActionsB2"><button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button><button className="flat" onClick={()=>{setDay(today());globalThis.requestAnimationFrame?.(reveal)}}>Hoy</button><button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>
  {w.days.map(x=>{const notes=dayNotes(x),past=x.date<today(),rest=x.date===day&&x.label?dayNotes({...x,label:''}):'';return [<button key={x.date} className={'weekDay192'+(past?' past205':'')+(x.date===day?' chosen':x.date===today()?' todayB2':'')} aria-label={dateText(x.date)+(x.date===today()?', hoy':'')+': '+[...x.rows.map(r=>r.title+', '+sessionText(r)),x.rows.length?'':'sin sesiones',notes].filter(Boolean).join('; ')} aria-pressed={x.date===day} onClick={e=>stay(e?.currentTarget,()=>setDay(x.date))}>
  <span className="weekDate192"><small>{dateText(x.date,{weekday:'short'}).replace('.','')}</small><b>{Number(x.date.slice(8))}</b></span>
- <span className="weekBody192">{x.date===day&&x.rows.length>1&&<b className="many205">{sessionCount(x.rows.length)}</b>}{x.rows.map(r=><span key={r.key}><b>{r.title}</b><small>{sessionText(r)}</small>{past&&<small className="brief205">{briefText(r)}</small>}</span>)}{!x.rows.length&&!notes&&<small>Sin sesiones</small>}{notes&&<small className={x.label?'tagged205':undefined}>{notes}</small>}{rest&&<small className="brief205">{rest}</small>}</span></button>,x.date===day&&children]})}
+ <span className="weekBody192">{x.date===day&&x.rows.length>1&&<b className="many205">{sessionCount(x.rows.length)}</b>}{x.rows.map(r=><span key={r.key}><b><Title text={r.title}/></b><small>{sessionText(r)}</small>{past&&<small className="brief205">{briefText(r)}</small>}</span>)}{!x.rows.length&&!notes&&<small>Sin sesiones</small>}{notes&&<small className={x.label?'tagged205':undefined}>{notes}</small>}{rest&&<small className="brief205">{rest}</small>}</span></button>,x.date===day&&children]})}
  </section>
 }
 // Lo que queda por tocar lleva la funda oscura de la portada; lo ya tocado, papel.
