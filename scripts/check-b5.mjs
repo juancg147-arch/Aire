@@ -17,7 +17,9 @@ test('B5.01 Proyección común única por ID; no elimina variantes ni documentos
   ['bm','Centro · base 1–4','36–40'],['bm','Centro · suplemento 2a','63'],
   ['bm','Bending · A1–A3','18'],['bm','Bending · A–D (PDF 21)','21'],['bm','Centro · base 5–8','41–45'],
   ['bai','I · nº 1','6'],['bm','Flexibilidad Bai Lin · sesión I','131'],['st','Ligaduras · slur exercises','19'],
-  ['col','I · Étude I','3 · impresa 1'],['col','I · Étude IV','13 · impresa 11']]
+  ['col','I · Étude I','3 · impresa 1'],['col','I · Étude IV','13 · impresa 11'],
+  ['sc','I · Notas mantenidas nº 1–8','6–7'],['sc','II · Intervalos nº 38–43','16'],
+  ['sc','III · Octavas nº 49–53','19–20'],['st','Octavas · selección','23']]
  const addedIds=new Set()
  for(const [method,name,page] of additions){
   const matches=e.filter(x=>x.method===method&&x.b.name===name)
@@ -26,8 +28,8 @@ test('B5.01 Proyección común única por ID; no elimina variantes ni documentos
   assert.equal(matches[0].source?.exact,true)
   addedIds.add(matches[0].id)
  }
- assert.equal(addedIds.size,15)
- assert.equal(e.length,147)
+ assert.equal(addedIds.size,19)
+ assert.equal(e.length,151)
  const previous=e.filter(x=>!addedIds.has(x.id))
  assert.equal(new Set(e.map(x=>x.id)).size,e.length)
  assert.equal(previous.length,132)

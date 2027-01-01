@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {catalogueEntries,savePersonalExercise,setCatalogPref} from '../app/catalogue.mjs'
+import {catalogueEntries,savePersonalExercise,setCatalogPref,sourceFor} from '../app/catalogue.mjs'
 import {exerciseId} from '../app/identity.mjs'
 import {libraryProfiles} from '../app/knowledge/library-profiles.mjs'
 import {libraryResearch} from '../app/knowledge/library-research.mjs'
@@ -26,7 +26,8 @@ const statuses = {
  morenoA13:'V',morenoAD:'V',morenoBase58:'E/V',molinaRoutine1:'E',molinaExtension1:'E',
  clarkeFirst:'E/V',clarkeThird:'V/E',clarkeFourth:'E/V',arbanScales:'V/E',arbanArpeggios:'V/E',arbanIntervals:'V/E',
  ostFirst:'V',ostSecond:'V',
- baiLinFirst:'E/V',morenoBaiLin:'V',colinEtude1:'V/E',colinEtude4:'E',stampSlur:'V'
+ baiLinFirst:'E/V',morenoBaiLin:'V',colinEtude1:'V/E',colinEtude4:'E',stampSlur:'V',
+ schlossbergLong:'E/V',schlossbergIntervals:'E/V',schlossbergOctaves:'E/V',stampOctaves:'V'
 }
 assert.deepEqual(Object.keys(libraryResearch).sort(),Object.keys(statuses).sort(),'cada perfil declara su estado esperado')
 for (const [key,research] of Object.entries(libraryResearch)) {
@@ -130,7 +131,11 @@ const additions = [
  ['bm','Flexibilidad Bai Lin · sesión I','131',4,'FL',['R4'],'V','selection'],
  ['col','I · Étude I','3 · impresa 1',4,'F1',['S','FL'],'V/E'],
  ['col','I · Étude IV','13 · impresa 11',4,'F4',['F2','RES'],'E'],
- ['st','Ligaduras · slur exercises','19',4,'F1',['F2','FL'],'V','selection']
+ ['st','Ligaduras · slur exercises','19',4,'F1',['F2','FL'],'V','selection'],
+ ['sc','I · Notas mantenidas nº 1–8','6–7',1,'S',['R1','R5','FL'],'E/V','selection'],
+ ['sc','II · Intervalos nº 38–43','16',7,'INT',['R4','R5'],'E/V','selection'],
+ ['sc','III · Octavas nº 49–53','19–20',8,'R4',['INT','FL'],'E/V','selection'],
+ ['st','Octavas · selección','23',8,'R4',['INT','R6','CO'],'V','selection']
 ]
 const newIds = new Set(additions.map(([method,name,page,category,facet,secondaries,status = 'V',scope = 'exercise']) => {
  const p = fresh.find(x => x.methodId === method && x.name === name)
@@ -152,7 +157,7 @@ const newIds = new Set(additions.map(([method,name,page,category,facet,secondari
  }
  return p.id
 }))
-assert.equal(newIds.size,15)
+assert.equal(newIds.size,19)
 for (const [page,name] of [['19','bending · b1 cromático'],['20','bending · b2 diatónico']]) {
  const id = JSON.stringify(['benjamín moreno',name,'pdf '+page,''])
  assert(newIds.has(id),'el crédito de sección no forma parte del identificador del libro')
@@ -223,6 +228,42 @@ assert.deepEqual(blm.relations,[])
 assert.deepEqual(bl.relations.map(r => [r.type,r.targetId]),[['task-affinity',molina76.id]])
 assert.deepEqual(lote('I · Étude I').relations.map(r => r.targetId),[bl.id])
 assert.match(lote('I · Étude IV').source.research.limits,/adaptación de Aire/)
+
+// Lote 5 (#208): muestras de sonido, intervalos y octavas; sin trasladar cotejos.
+const sh1 = lote('I · Notas mantenidas nº 1–8'),sh2 = lote('II · Intervalos nº 38–43'),sh3 = lote('III · Octavas nº 49–53'),stOct = lote('Octavas · selección')
+for (const p of [sh1,sh2,sh3,stOct]) {
+ assert.deepEqual(Object.values(p.conditions.documented),[null,null,null,null,null])
+ assert.equal(p.technicalDemand.personalGrade,null)
+ assert.equal(p.physicalDemand.personalGrade,null)
+ assert.equal(p.primaryObjective.origin,'aire-hypothesis')
+ assert.equal(p.source.research.scope,'selection')
+ assert.equal(p.conditions.configured.routeDuration,null,'las muestras no heredan el recorrido personal de notas largas')
+ assert.equal(p.conditions.configured.playSeconds,null)
+ assert.equal(p.conditions.configured.restSeconds,null)
+ assert.equal(p.conditions.configured.repetitions,null)
+}
+assert.equal(completeCatalogue.find(x=>x.id===sh1.id).b.kind,'standard')
+assert.match(sh1.source.research.limits,/no acreditan bending/)
+assert.match(stOct.source.research.limits,/PDF 24 queda fuera.*Hoffmann/)
+assert.match(sh3.source.research.anchor,/impresas 14–15/)
+assert.deepEqual(sh1.relations,[])
+const arbanInt = fresh.find(p=>p.methodId==='ar'&&p.name==='Intervalos'&&p.source.research)
+assert.deepEqual(sh2.relations.map(r=>[r.type,r.targetId]),[['task-affinity',arbanInt.id]])
+assert.deepEqual(sh3.relations.map(r=>[r.type,r.targetId]),[['task-affinity',stOct.id]])
+assert.deepEqual(stOct.relations.map(r=>[r.type,r.targetId]),[['task-affinity',sh3.id]])
+assert(!arbanInt.relations.some(r=>r.targetId===sh2.id))
+for (const c of [1,4,7,8]) {
+ const source = sourceFor({method:'Schlossberg',name:'Referencia histórica sin identificar',c})
+ assert.equal(source.exact,false)
+ assert.equal(source.unit[1],'Selección de ejercicios diarios')
+}
+assert.equal(sourceFor({method:'Stamp',name:'Octavas antiguas sin identificar',c:8}).exact,false)
+const sh3base = completeCatalogue.find(x=>x.id===sh3.id).b
+const octDiary = reviewFixture(now)
+const octVariant = savePersonalExercise(octDiary,{...sh3base,variant:'Fragmento ficticio'},sh3base)
+const octProfile = libraryProfiles(octDiary).find(x=>x.id===exerciseId(octVariant))
+assert.equal(octProfile.source.research,null)
+assert.deepEqual(octProfile.relations,[{type:'personal-variant',targetId:sh3.id}])
 
 // Lote 3 (#123): perfil sobre ocho fichas que ya existían, sin identidades ni parámetros nuevos.
 const usadas = [

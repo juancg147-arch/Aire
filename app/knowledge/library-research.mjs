@@ -222,6 +222,46 @@ export const libraryResearch = {
   conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
   adjustments:['Tramo y digitación','Tempo y longitud']
  },
+ schlossbergLong: {
+  guide:['sc','I · Notas mantenidas nº 1–8','6–7'], scope:'selection', kind:'method-material', evidence:'14 §2.2, 17 §5',
+  locatorStatus:'E/V', anchor:'Grupo I, nº 1–8, PDF 6–7 (impresas 1–2)',
+  context:{edition:'Daily Drills and Technical Studies for Trumpet · copia de 67 páginas del informe 14',
+   family:'Notas largas variadas', limits:'Muestra de la primera sección, no la sección completa. Las posiciones escritas no acreditan bending. Comparar con las notas largas habituales es una hipótesis, no una identidad.'},
+  primary:{facet:'S',goal:'Conservar entrada, estabilidad del sonido y final al variar el matiz.'}, secondary:['R1','R5','FL'],
+  technical:['Claridad de la entrada','Estabilidad y final'], physical:['Duración de la emisión','Amplitud y matiz'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Fragmento, zona y matiz','Longitud y pausas']
+ },
+ schlossbergIntervals: {
+  guide:['sc','II · Intervalos nº 38–43','16'], scope:'selection', kind:'method-material', evidence:'14 §2.2, 17 §5 y §6',
+  locatorStatus:'E/V', anchor:'Grupo II, nº 38–43, PDF 16 (impresa 11)',
+  context:{edition:'Daily Drills and Technical Studies for Trumpet · copia de 67 páginas del informe 14',
+   family:'Intervalos', limits:'Muestra de la sección II. No se trasladan los contrastes de una variante a otra ni se presupone una dificultad equivalente.'},
+  primary:{facet:'INT',goal:'Conservar la calidad antes y después del intervalo.'}, secondary:['R4','R5'],
+  technical:['Precisión de la llegada y retorno'], physical:['Amplitud','Zona y matiz'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Intervalo, dirección y zona','Articulación, dinámica, tempo y pausas']
+ },
+ schlossbergOctaves: {
+  guide:['sc','III · Octavas nº 49–53','19–20'], scope:'selection', kind:'method-material', evidence:'14 §2.2, 17 §5',
+  locatorStatus:'E/V', anchor:'Grupo III, nº 49–53, PDF 19–20 (impresas 14–15)',
+  context:{edition:'Daily Drills and Technical Studies for Trumpet · copia de 67 páginas del informe 14',
+   family:'Octavas', limits:'Muestra de la sección III. Una llegada lograda en una variante no acredita las demás condiciones.'},
+  primary:{facet:'R4',goal:'Controlar entrada, llegada y retorno en los enlaces de octava.'}, secondary:['INT','FL'],
+  technical:['Precisión del enlace y dirección'], physical:['Amplitud','Zona del registro'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Fragmento, dirección y zona','Tempo, dinámica y pausas']
+ },
+ stampOctaves: {
+  guide:['st','Octavas · selección','23'], scope:'selection', kind:'method-material', evidence:'14 §2.1, 17 §5',
+  locatorStatus:'V', anchor:'Octave studies, PDF 23',
+  context:{edition:'Warm-Ups + Studies · BIM TP2, 7.ª ed. 1998',
+   family:'Octavas', limits:'Material de PDF 23 sin numeración individual confirmada. PDF 24 queda fuera de esta selección y contiene crédito Ed. Hoffmann.'},
+  primary:{facet:'R4',goal:'Observar llegada y retorno con continuidad en un intervalo conocido.'}, secondary:['INT','R6','CO'],
+  technical:['Precisión de la llegada y retorno'], physical:['Amplitud','Zona del registro'],
+  conditions:{register:null,articulation:null,dynamics:null,density:null,pulse:null},
+  adjustments:['Fragmento y zona','Dirección, tempo, dinámica y pausas']
+ },
  clarkeFirst: {
   guide:['cl','I · cromatismos','7'], scope:'section', kind:'method-material', evidence:'17 §6',
   locatorStatus:'E/V', anchor:'Estudio I, PDF 7',
@@ -347,6 +387,15 @@ export const libraryResearch = {
 // Vínculos dirigidos, con alcance y razón. Una afinidad requiere comprobar la
 // condición indicada antes de plantear un cambio de ejercicio.
 export const researchRelations = [
+ {from:'schlossbergIntervals',to:'arbanIntervals',type:'task-affinity',evidence:'17 §5 y §6',
+  reason:'Ambos permiten observar la calidad de salida y llegada en un intervalo.',
+  check:'Comparar un mismo intervalo, dirección, articulación, zona y matiz antes de elegir.'},
+ {from:'schlossbergOctaves',to:'stampOctaves',type:'task-affinity',evidence:'14 §2, 17 §5',
+  reason:'Ambos permiten observar la llegada y el retorno en una octava.',
+  check:'Comparar fragmento, dirección, zona, dinámica y tempo; la afinidad no implica equivalencia de carga.'},
+ {from:'stampOctaves',to:'schlossbergOctaves',type:'task-affinity',evidence:'14 §2, 17 §5',
+  reason:'La selección de Schlossberg ofrece otra forma de observar llegada y retorno en una octava.',
+  check:'Elegir una dirección y una zona comparables, y considerar matiz, pulso y pausas.'},
  {from:'molinaFlex31',to:'molinaFlex76',type:'task-affinity',evidence:'13 §2.1 y §4, 17 §4',
   reason:'Ambos permiten observar el enlace al cambiar de posición. PDF 76 presenta grupos breves.',
   check:'Comparar zona, pulso, longitud y objetivo. Un grupo más breve no implica menor exigencia.'},
