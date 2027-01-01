@@ -38,7 +38,7 @@ const people=[
 ]
 
 function run(person,seed){
- const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648},int=n=>Math.floor(rnd()*n),pick=a=>a[int(a.length)]
+ const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},int=n=>Math.floor(rnd()*n),pick=a=>a[int(a.length)]
  const d=fresh(),{policy,margin,grow,record=.95,effort=false,lessons=0,focus=null,dated=0,times=()=>time}=person
  d.templates=shipped.map((p,n)=>({...copyPlan({title:p.title,groups:clone(p.groups),items:clone(p.items)}),title:(n+1)+' · '+p.title,turn:n+1}))
  if(focus){const b=baseOf(d)[0].items.find(b=>fnOf(b)===focus);d.goals=[{id:'foco',title:'Mi foco',focusCategory:b.c,focusExercise:exerciseId(b)}]}

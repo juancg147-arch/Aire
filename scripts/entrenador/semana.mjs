@@ -2,6 +2,7 @@
 // La semana es una función pura de la base, el tiempo, lo decidido y lo editado a mano: recalcular sin cambios no cambia nada.
 import {dayOptions,functionsOf} from './dia.mjs'
 import {effectOf} from './efectos.mjs'
+import {exerciseId} from '../../app/identity.mjs'
 import {minimumMinutes} from '../../app/week.mjs'
 
 // Una sesión es versión corta de otra si no añade ninguna función ni dedica más a ninguna. Sin etiquetas ni umbral.
@@ -38,7 +39,9 @@ export function sessionsFor(days,main,last=[],waits=new Map()){
 // Una decisión aceptada es contenido para una función: ocupa su hueco, con su mismo papel («en-lugar»), o se añade donde sobra tiempo («añadir»).
 // En un día en que no cabe la sesión entera, lo añadido espera.
 // Se aplican siempre en el mismo orden: da igual en cuál las acepte Juan.
-const canonical=xs=>[...xs].sort((a,b)=>(a.mode==='en-lugar'?0:1)-(b.mode==='en-lugar'?0:1)||(a.by==='profesor'?0:1)-(b.by==='profesor'?0:1)||a.id.localeCompare(b.id))
+// El orden sale de lo que se guarda (función, a quién sustituye, qué entra), no del nombre de la decisión: al leer la semana tiene que salir el mismo.
+const stored=t=>[t.fn,t.target??'',t.item?exerciseId(t.item):''].join('|')
+const canonical=xs=>[...xs].sort((a,b)=>(a.mode==='en-lugar'?0:1)-(b.mode==='en-lugar'?0:1)||(a.by==='profesor'?0:1)-(b.by==='profesor'?0:1)||stored(a).localeCompare(stored(b))||a.id.localeCompare(b.id))
 const closed=(d,session,T,extra={})=>({...d,T,session:session?.title??null,how:null,slots:[],total:0,free:T,base:[],functions:[],out:[],less:[],added:[],lost:[],complete:true,...extra})
 
 // Con `target`, la decisión es de ese ejercicio; sin él, ocupa el primer hueco de su función.

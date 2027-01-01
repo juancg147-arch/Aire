@@ -19,7 +19,7 @@ import {baseOf,piece,readWeek,sessionsIn,shape,writeWeek} from './encaje.mjs'
 import {buildWeek,sessionsFor} from './semana.mjs'
 
 const [part,parts]=(process.argv[2]??'1/1').split('/').map(Number);let seed=10+part
-const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648},int=n=>Math.floor(rnd()*n),pick=a=>a[int(a.length)],J=JSON.stringify,clone=structuredClone
+const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},int=n=>Math.floor(rnd()*n),pick=a=>a[int(a.length)],J=JSON.stringify,clone=structuredClone
 const fails=new Map(),must=(ok,name,detail)=>{if(!ok){const f=fails.get(name)??{n:0,detail};f.n++;fails.set(name,f)}}
 const start='2027-01-04',now='2027-01-03',library=catalogueEntries(fresh()).map(e=>e.b).filter(b=>minimumMinutes(b)<=15),cycle=fresh().cycles[0].plans
 
