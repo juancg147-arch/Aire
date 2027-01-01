@@ -1,0 +1,202 @@
+// Candidatos de ejercicio para una necesidad que indica quien pregunta (#206). Consulta preparatoria: ninguna pantalla,
+// regla ni cálculo la usa. Solo lee el diario y los perfiles; no puntúa, no elige, no guarda y no cambia ningún plan.
+// El orden de la lista es el del catálogo dentro de cada tipo: no es una recomendación.
+import {occurrenceStatus,findPlan,validDay} from '../agenda.mjs'
+import {catalogueEntries,configurationDifference} from '../catalogue.mjs'
+import {parameterChanges} from '../demand.mjs'
+import {exerciseId} from '../identity.mjs'
+import {exerciseParameters} from '../parameters.mjs'
+import {attemptsOf,exerciseProgress} from '../progress.mjs'
+import {exerciseFacts,periodFacts} from '../trainer.mjs'
+import {minimumMinutes} from '../week.mjs'
+import {libraryProfiles} from './library-profiles.mjs'
+
+export const scopes = Object.freeze(['hoy','semana','ejercicio','metodo'])
+export const limits = Object.freeze({
+ 'sin-registros':'No hay registros propios de este ejercicio: no se sabe cómo sale.',
+ 'sin-resultado':'Hay registros, pero ninguno permite decir si salió.',
+ 'solo-explorado':'Solo consta explorado. Explorar no demuestra que salga.',
+ 'no-logrado':'Lo anotado no incluye un resultado conseguido.',
+ mixto:'Los resultados de una misma condición no coinciden: no se saca una conclusión.',
+ contradictorio:'Algún recuento no cuadra con su total y no se usa.',
+ 'sin-atribuir':'Hay datos generales que no se pueden asignar a una sola condición.',
+ 'sin-perfil':'Biblioteca no describe este material. Eso no lo hace peor.',
+ hipotesis:'Lo que trabaja es una hipótesis de Aire, no un resultado.',
+ 'sin-localizador':'No consta una página o un número comprobados, y no se deducen.',
+ 'copia-pendiente':'Falta confirmar la página en tu copia.',
+ 'configuracion-distinta':'Lo previsto no coincide con la ficha: lo documentado puede no corresponder.',
+ 'no-traslada':'El tempo, el registro y la valoración de otro ejercicio no se trasladan a este.',
+ 'contenido-nuevo':'Lo conseguido no acredita un fragmento o una tonalidad distintos.',
+ 'no-sustituye':'La relación no lo hace equivalente ni sustituye a la referencia.',
+ 'minutos-de-ficha':'Los minutos son los de la ficha, no una dosis recomendada, y no garantizan que quepa.',
+ 'sin-margen':'No se ha indicado el margen: no se sabe si cabe.',
+ 'sin-minutos':'La ficha no tiene duración: no se sabe si cabe.'
+})
+const limit = code => ({code,text:limits[code]})
+const refKey = ref => ref.sessionId+'|'+ref.index+'|'+ref.order
+const ordinary = x => x.purpose !== 'explore'
+
+function checkRequest({now,scope,objective,reference,history,agenda,margin,instruction}) {
+ if (!validDay(now)) throw Error('La consulta necesita una fecha válida.')
+ if (!scopes.includes(scope)) throw Error('Indica el alcance de la consulta.')
+ if (objective && !(Number.isInteger(objective.technique) && objective.technique >= 0 && objective.technique <= 9)) throw Error('El objetivo necesita una técnica de Aire.')
+ if (!reference && !objective) throw Error('Indica una referencia o un objetivo.')
+ for (const range of [history,agenda]) if (range && !(validDay(range.from) && validDay(range.to) && range.from <= range.to)) throw Error('El periodo necesita fechas válidas.')
+ if (margin && !(Number.isFinite(margin.minutes) && margin.minutes >= 0)) throw Error('El margen necesita minutos válidos.')
+ if (instruction && !(instruction.by && instruction.text)) throw Error('La indicación necesita autor y texto.')
+}
+
+// Qué consta de un ejercicio, condición por condición. Explorar, conseguir y comprobar van aparte, con sus registros.
+// `lograda` y `comprobada` siguen los criterios de `progress.mjs`. Aire no registra el dominio, así que no se afirma.
+function evidenceOf(d,b,now) {
+ const facts = exerciseFacts(d,b,now), progress = exerciseProgress(facts), attempts = attemptsOf(facts)
+ const conditions = progress.conditions.map(x => {
+  const own = new Set(x.exposure.refs.map(refKey)), xs = attempts.filter(a => own.has(refKey(a.ref)))
+  // Un recuento contradictorio no demuestra nada, aunque lleve «Conseguido».
+  const valid = new Set(xs.filter(a => !a.conflict).map(a => refKey(a.ref)))
+  const achievements = x.achievements.filter(a => ordinary(a) && valid.has(refKey(a.ref))), achieved = new Set(achievements.map(a => refKey(a.ref)))
+  const usable = xs.filter(a => ordinary(a) && !a.conflict && (a.counts || a.outcome !== null))
+  const answers = x.retention.answers
+  // Fallar antes de conseguirlo es aprender. Solo un fallo posterior al primer logro deja el resultado en duda.
+  const first = usable.findIndex(a => achieved.has(refKey(a.ref)))
+  const good = first >= 0 || answers.some(a => a.returned === 'held')
+  const bad = usable.slice(first+1).some(a => !achieved.has(refKey(a.ref))) || answers.some(a => a.returned === 'hard')
+  const checked = answers.some(a => a.returned === 'held') || x.retention.state === 'comprobado' && x.retention.checks.some(a => achieved.has(refKey(a.ref)))
+  const state = good && bad ? 'mixta' : good ? checked ? 'comprobada' : 'lograda' : bad ? 'no-lograda' : xs.every(a => !ordinary(a)) ? 'explorada' : 'sin-resultado'
+  return {
+   axes:x.axes, state, days:x.exposure.days, refs:x.exposure.refs,
+   explored:xs.filter(a => !ordinary(a)).map(a => a.ref), achievements, checks:x.retention.checks, answers,
+   // El esfuerzo acompaña al resultado; no lo corrige ni lo explica.
+   effort:xs.filter(a => a.effort !== null).map(a => ({value:a.effort,ref:a.ref})), general:x.wholeResult
+  }
+ })
+ const has = state => conditions.some(x => x.state === state), firm = has('comprobada') || has('lograda')
+ const codes = !conditions.length ? ['sin-registros'] : [
+  ...(has('mixta') ? ['mixto'] : []),
+  ...(firm || has('mixta') ? [] : has('no-lograda') ? ['no-logrado'] : conditions.every(x => x.state === 'explorada') ? ['solo-explorado'] : ['sin-resultado']),
+  ...(progress.conflicts.length ? ['contradictorio'] : []), ...(progress.unattributed.length ? ['sin-atribuir'] : [])
+ ]
+ return {codes,conditions,conflicts:progress.conflicts,unattributed:progress.unattributed}
+}
+
+function sourceOf(profile) {
+ if (!profile) return {codes:['sin-perfil','sin-localizador'],source:null}
+ const {guide,research,personalVerification} = profile.source, own = profile.methodId === 'pr'
+ const codes = [research ? 'hipotesis' : 'sin-perfil']
+ // «Plan personal» o una guía orientativa no identifican una página.
+ if (own || !profile.reference || !guide?.exact) codes.push('sin-localizador')
+ else if (personalVerification === 'pending') codes.push('copia-pendiente')
+ return {codes,source:{reference:profile.reference,origin:profile.origin,exact:!own && !!guide?.exact,
+  locatorStatus:research?.locatorStatus ?? null,scope:research?.scope ?? null,evidence:research?.evidence ?? null,personalVerification}}
+}
+
+// Vínculos directos de la referencia, en los dos sentidos pero sin invertirlos ni encadenarlos: `from` y `to` son los documentados.
+function directRelations(profiles,id) {
+ const found = new Map(), add = (other,from,to,x) => found.set(other,[...(found.get(other) || []),{type:x.type,from,to,origin:x.origin ?? null,evidence:x.evidence ?? null,reason:x.reason ?? null,check:x.check ?? null}])
+ for (const p of profiles) for (const x of p.relations) {
+  if (p.id === id && x.targetId !== id) add(x.targetId,p.id,x.targetId,x)
+  else if (x.targetId === id && p.id !== id) add(p.id,p.id,id,x)
+ }
+ return found
+}
+
+// Lo trabajado en el periodo, con sus registros. Un hueco es falta de registro, no falta de estudio ni un déficit.
+function coverageOf(d,{history,now,objective,reference}) {
+ const facts = periodFacts(d,{...history,now})
+ const row = technique => {
+  const x = facts.techniques.find(t => t.technique === technique)
+  return {technique,state:x?.refs.length ? 'con-registros' : x ? 'solo-contexto' : 'sin-registros',days:x?.days ?? 0,refs:x?.refs ?? [],secondaryRefs:x?.secondaryRefs ?? []}
+ }
+ return {range:facts.range,objective:objective ? row(objective.technique) : null,reference:reference ? row(reference.c) : null,openSessions:facts.open,
+  // Ensayos y otras actividades: consta el día, no qué se trabajó.
+  activities:(d.ensayos || []).filter(x => x.date >= history.from && x.date <= history.to && x.date <= now).map(x => ({date:x.date,type:x.type || 'Ensayo'}))}
+}
+
+// Lo que queda previsto en el intervalo, tal como está ahora en el calendario. Las ediciones a mano se leen, no se corrigen.
+const plannedIn = (d,{from,to},now) => (d.agenda || []).filter(o => o.date >= from && o.date <= to && ['scheduled','active'].includes(occurrenceStatus(d,o,now)))
+ .flatMap(o => (findPlan(d,o.pid)?.p.items || []).map(b => ({date:o.date,time:o.time || null,planId:o.pid,exerciseId:exerciseId(b),minutes:exerciseParameters(b).minutes,parameters:exerciseParameters(b).compact,reference:b.ref || null,variant:b.variant || null,fragment:b.fragment ?? null})))
+ .sort((a,b) => a.date.localeCompare(b.date))
+
+/**
+ * `reference`: el ejercicio habitual, tal como está en el plan o en el catálogo.
+ * `objective`: `{technique, facet?, why?}`. `why` es el motivo de quien pregunta: se devuelve, no se comprueba.
+ * `history`: periodo que se consulta. `agenda`: intervalo previsto, para no proponer dos veces lo mismo.
+ * `margin`: `{minutes}` libres, con pausas incluidas. `instruction`: `{by, text}`, indicación de mantener lo actual.
+ */
+export function exerciseCandidates(d,{now,scope,objective=null,reference=null,history=null,agenda=null,margin=null,instruction=null}) {
+ const request = structuredClone({now,scope,objective,reference,history,agenda,margin,instruction})
+ checkRequest(request)
+ const entries = catalogueEntries(d), profiles = libraryProfiles(d), profileById = new Map(profiles.map(p => [p.id,p]))
+ const planned = agenda ? plannedIn(d,agenda,now) : null
+ const candidates = [], excluded = [], questions = []
+ const describe = (action,b,profile,evidence,extra) => {
+  const {codes,source} = sourceOf(profile), {codes:own,...record} = evidence
+  const all = [...own,...codes,...extra.codes]
+  return {
+   action,exerciseId:exerciseId(b),name:b.name,variant:b.variant || null,method:b.method,technique:b.c,reason:extra.reason,
+   source,objective:profile?.primaryObjective ?? null,relations:extra.relations ?? [],
+   configured:{parameters:exerciseParameters(b).compact || null,minutes:exerciseParameters(b).minutes},
+   keeps:extra.keeps ?? [],changes:extra.changes ?? [],evidence:record,fit:extra.fit ?? null,
+   conflict:action === 'mantener' ? null : request.instruction,uncertainty:[...new Set(all)].map(limit)
+  }
+ }
+
+ const referenceId = reference && exerciseId(reference), own = reference && evidenceOf(d,reference,now)
+ if (reference) {
+  const profile = profileById.get(referenceId), entry = entries.find(e => e.id === referenceId)
+  const differs = entry && configurationDifference(reference,entry.b) ? ['configuracion-distinta'] : []
+  const firm = own.conditions.filter(x => ['lograda','comprobada'].includes(x.state)).map(({axes,state,refs}) => ({axes,state,refs}))
+  candidates.push(describe('mantener',reference,profile,own,{codes:differs,keeps:firm,reason:'Es la referencia. Mantenerla es siempre una opción.'}))
+  if (firm.length && (!objective || objective.technique === reference.c)) {
+   const parameters = profile?.adjustments?.parameters ?? []
+   candidates.push(describe('ampliar',reference,profile,own,{codes:[...differs,'contenido-nuevo'],keeps:firm,changes:[{what:'Fragmento, tonalidad o recorrido',from:null,to:null,options:parameters}],
+    reason:'Hay un resultado conseguido: se puede llevar a otro contenido del mismo ejercicio. El contenido lo eliges tú.'}))
+  }
+  if (own.conditions.some(x => x.state === 'mixta')) questions.push({code:'resultado-mixto',text:'¿Qué ocurrió cuando no salió? Cambia lo que conviene comprobar.'})
+ }
+
+ let notShown = 0, unprofiled = 0
+ if (objective) {
+  const links = reference ? directRelations(profiles,referenceId) : new Map(), sameTechnique = reference?.c === objective.technique
+  const method = reference && profileById.get(referenceId)?.methodId
+  for (const e of entries) {
+   const profile = profileById.get(e.id)
+   if (e.id === referenceId || e.b.c !== objective.technique) continue
+   if (objective.facet) {
+    if (!profile.primaryObjective && !profile.secondaryFacets.length) {unprofiled++;continue}
+    if (profile.primaryObjective?.facet !== objective.facet && !profile.secondaryFacets.includes(objective.facet)) continue
+   }
+   const relations = links.get(e.id)
+   const action = relations ? relations.some(x => ['personal-variant','documented-adaptation'].includes(x.type)) ? 'variante' : 'relacionado'
+    : sameTechnique ? method && method !== 'pr' && profile.methodId === method ? 'mismo-metodo' : scope === 'metodo' ? 'otro-metodo' : null
+    : ['hoy','semana'].includes(scope) ? 'complemento' : null
+   if (!action) {notShown++;continue}
+   const label = {exerciseId:e.id,name:e.b.name,method:e.b.method,action}
+   const dates = (planned || []).filter(x => x.exerciseId === e.id).map(x => x.date)
+   if (dates.length) {excluded.push({...label,reason:'ya-previsto',dates:[...new Set(dates)]});continue}
+   // Si las series o las notas piden más que la ficha, manda lo que ocupan con sus pausas. No se recortan para que quepan.
+   const card = exerciseParameters(e.b).minutes,least = minimumMinutes(e.b),minutes = card === null ? null : Math.max(card,least)
+   if (margin && (minutes ?? least) > margin.minutes) {excluded.push({...label,reason:'no-cabe',minutes:minutes ?? least,margin:margin.minutes});continue}
+   const fit = {state:margin && minutes !== null ? 'podria-caber' : 'no-consta',minutes,margin:margin?.minutes ?? null,estimate:true}
+   const codes = [...(reference ? ['no-traslada'] : []),...(reference && action !== 'complemento' ? ['no-sustituye'] : []),minutes === null ? 'sin-minutos' : 'minutos-de-ficha',...(margin ? [] : ['sin-margen'])]
+   const reason = {
+    variante:'Está vinculado directamente a la referencia como variante o adaptación.',
+    relacionado:'Tiene un vínculo directo con la referencia, sin ser equivalente.',
+    'mismo-metodo':'Es del mismo método y la misma técnica. Su lugar en el método no es un paso obligado.',
+    'otro-metodo':'Trabaja la misma técnica en otro método. Cambiar de método lo decides tú.',
+    complemento:'Trabaja la técnica pedida. Se añadiría'+(reference ? ', sin retirar la referencia.' : '.')
+   }[action]
+   // Entre técnicas distintas, comparar parámetros no dice nada útil.
+   const changes = reference && action !== 'complemento' ? parameterChanges(reference,e.b).map(x => ({what:x.label,from:x.left === '—' ? null : x.left,to:x.right === '—' ? null : x.right})) : []
+   candidates.push(describe(action,e.b,profile,evidenceOf(d,e.b,now),{codes,reason,relations,changes,fit}))
+  }
+ } else questions.push({code:'sin-objetivo',text:'¿Qué quieres trabajar? Sin un objetivo no se buscan otros ejercicios.'})
+ const order = ['mantener','ampliar','variante','relacionado','mismo-metodo','complemento','otro-metodo']
+ candidates.sort((a,b) => order.indexOf(a.action)-order.indexOf(b.action))
+ if (instruction && candidates.some(x => x.conflict)) questions.push({code:'indicacion',text:'Hay una indicación de mantener lo actual. ¿Sigue vigente?'})
+ return structuredClone({version:1,request,applied:false,candidates,excluded,notShown,unprofiled,questions,planned,
+  coverage:history ? coverageOf(d,request) : null})
+}
+
+// Una respuesta solo vale mientras el diario, el plan y el catálogo digan lo mismo. Si no, se vuelve a consultar.
+export const stillCurrent = (d,answer) => JSON.stringify(exerciseCandidates(d,answer.request)) === JSON.stringify(answer)
