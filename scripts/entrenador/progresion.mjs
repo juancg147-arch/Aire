@@ -9,7 +9,7 @@ export const kinds=Object.freeze({mantener:'mantener','a-la-rutina':'rutina','vo
  'siguiente-contenido':'contenido','buscar-alternativa':'contenido',comprobar:'intencion',consolidar:'intencion','repetir-lo-que-ayudo':'apoyo','bajar-exigencia':'carga','otro-dia':'carga','corregir-registro':'registro','darlo-por-dominado':'declaracion'})
 // El orden de los ejes: lo que ha dicho Juan y, en pedales, lo que se propone porque los usa para relajar. De lo demás no hay orden y elige él.
 export const axisOrder=Object.freeze({4:{first:['register'],last:['tempo'],by:'juan',source:'#178 · 8254678028'},2:{first:['register'],by:'juan',source:'#178 · 8254380467'},9:{hold:true,by:'propuesta',source:'#178 · 8255128599 y 8255206389'}})
-const widens=['consolidar-lo-explorado','explorar-un-eje','siguiente-contenido'],blocked=[...widens,'a-la-rutina','poner-lo-que-tocas'],notYet=v=>v==='no'||v==='a-medias'||v==='mixto'
+const widens=['consolidar-lo-explorado','explorar-un-eje','siguiente-contenido'],notYet=v=>v==='no'||v==='a-medias'||v==='mixto'
 
 // `want`: 'desarrollar' | 'mantener' | null, lo que Juan quiere ahora de este ejercicio. `next`: el siguiente documentado, si consta.
 // `asked`: 'no-sale' cuando pide ayuda. `teacher`: Juan ha dicho que una indicación abierta afecta a este ejercicio.
@@ -33,10 +33,12 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
  const later=e.conditions.filter(c=>c.id!==e.planId&&c.planned!=='otro').flatMap(c=>c.days.filter(x=>inside(x.date)&&x.date>mine).map(day=>({c,day}))).sort(latest),edited=later[0]?.day.asPlanned,settled=other?.c.last?.value==='si'&&other.c.streak>1
  // Lo que ya le ha salido sin estar en el plan: explorando, o trabajándolo antes y dejándolo. Lo que dejó solo se recomienda si ahora quiere avanzar.
  const ready=near.filter(x=>x.way!=='menos'&&x.c!==other?.c).map(x=>({...x,day:x.c.last??x.c.explored.filter(y=>y.value).at(-1),left:!!x.c.last})).filter(x=>x.day?.value==='si').sort((a,b)=>rank(a)-rank(b)||latest(a,b))
+ // Lo que ya probó yendo a más, o a otra cosa, y todavía no le ha salido: se dice al explorar.
+ const before=near.filter(x=>x.way!=='menos').map(x=>({axis:x.axis,to:x.c.axes[x.axis],day:x.c.last??x.c.explored.filter(y=>y.value).at(-1)})).filter(x=>x.day&&x.day.value!=='si').map(({day,...x})=>({...x,value:day.value,date:day.date,refs:day.refs}))
  const best=ready.find(x=>!pref.last?.includes(x.axis)&&(goal==='desarrollar'||x.way==='mas'&&!x.left))??null
  // Solo un tramo del mismo estudio o recorrido, como en un día corto.
  const pieces=later.filter(x=>x.c.part)
- // Con un cambio en marcha: ¿salía lo de siempre la última vez? Si salía, el cambio es un avance; si no, un medio para llegar.
+ // Con un cambio en marcha: cómo salió lo de siempre la última vez.
  const usual=e.routine,kept=usual?.last?.value??null
  const explored=(focus?.explored??[]).filter(x=>inside(x.date)),conflict=e.conflicts.some(c=>focus?.days.some(x=>inside(x.date)&&x.refs.some(r=>r.sessionId===c.ref.sessionId&&r.index===c.ref.index)))
 
@@ -79,11 +81,13 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
  const options=[],option=(code,more={})=>options.push({code,kind:kinds[code],change:null,because:[],...more}),step=x=>({axis:x.axis,from:plan[x.axis]??null,to:x.c.axes[x.axis],way:x.way,...(x.along?{along:{axis:x.along,from:plan[x.along],to:x.c.axes[x.along]}}:{}),source:'registrado',date:x.day.date})
  const open={axis:null,from:null,to:null,source:null},fields=keys.filter(k=>!['ref','variant'].includes(k)&&plan[k]!=null),axes=pref.hold?[]:[...(pref.first??[]).filter(k=>fields.includes(k)),...fields.filter(k=>!pref.first?.includes(k)&&!pref.last?.includes(k)),...(pref.last??[]).filter(k=>fields.includes(k))]
  const widen=()=>{for(const x of new Set([best,...ready].filter(Boolean)))option('consolidar-lo-explorado',{change:step(x),because:x.day.refs})}
- const explore=()=>{if(!axes.length)return;const own=pref.first?.includes(axes[0]);option('explorar-un-eje',{axes,steps:e.steps,change:own?{...open,axis:axes[0],from:plan[axes[0]],source:'juan'}:open})}
+ const explore=()=>{if(!axes.length)return;const own=pref.first?.includes(axes[0]);option('explorar-un-eje',{axes,steps:e.steps,before,change:own?{...open,axis:axes[0],from:plan[axes[0]],source:'juan'}:open})}
  const back=()=>option('volver-a-lo-que-salio',{change:step(came),because:came.day.refs}),played=()=>{if(other)option('poner-lo-que-tocas',{change:step(other),because:other.day.refs})}
  const ripe=!e.mastery.declared&&e.mastery.basis,master=()=>option('darlo-por-dominado',{because:e.mastery.basis})
  let recommended='mantener';option('mantener')
- // Un cambio en marcha se cierra antes de abrir otro: pasa a ser lo de siempre, se quita o sigue.
+ // Un cambio en marcha se cierra antes de abrir otro: pasa a la rutina, se quita o sigue.
+ // Lo que sale pasa a ser lo de siempre, sea a más o a menos: lo que aún no salía se vuelve a probar por el camino normal, en dos días y no en todos.
+ // Si solo es distinto (otra articulación, otro ejercicio, otro objetivo), no hay más ni menos, y elige Juan.
  const close=()=>option('a-la-rutina',{because:refs}),undo=()=>option('volver-a-la-rutina')
  if(stuck){
   const helped=e.helped.filter(h=>!same||!h.difficulty||fold(h.difficulty)===fold(same.text)).at(-1)
@@ -101,7 +105,7 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
   if(out||code==='una-vez')close()
   if(code==='explorado'&&why==='si')option('consolidar',{because:refs})
   undo();if(ripe)master()
-  recommended=out?usual.kind==='enfoque'||!kept?null:kept!=='si'?'volver-a-la-rutina':usual.kind==='condicion'?'a-la-rutina':null:code==='explorado'&&why==='si'?'consolidar':'mantener'
+  recommended=out?usual.way?'a-la-rutina':null:code==='explorado'&&why==='si'?'consolidar':'mantener'
  }
  else if(code==='en-curso'){if(came&&why!=='objetivo')back()}
  else if(code==='dominado'||code==='conseguido'){
@@ -118,9 +122,10 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
  else if(code==='explorado'){if(why==='si'){option('consolidar',{because:refs});recommended='consolidar'}}
  else if(code==='otra-condicion'){if(why!=='tramo')played();if(why==='ya-sale')recommended='poner-lo-que-tocas'}
  else if(why==='contradictorio')option('corregir-registro')
- // No se recomienda mover el tempo si el de partida no consta. Con cualquier límite, ampliar se ofrece sin recomendarse.
+ // No se recomienda mover el tempo si el de partida no consta. Con cualquier límite, ir a más se ofrece sin recomendarse; aflojar, sí se recomienda.
  if(widens.includes(recommended)&&options.find(o=>o.code===recommended).change?.axis==='tempo'&&last?.unconfirmed.includes('tempo'))limits.push('tempo-sin-confirmar')
- if(blocked.includes(recommended)&&limits.length)recommended='mantener'
+ const way={'a-la-rutina':usual?.way,'poner-lo-que-tocas':other?.way}
+ if(limits.length&&(widens.includes(recommended)||recommended in way&&way[recommended]!=='menos'))recommended='mantener'
  return {version:0,asOf:e.asOf,exerciseId:e.exercise.id,situation:{code,why,since:began,days:(wins.length||run.length)||null,refs},barrier,options,recommended,limits,focus}
 }
 

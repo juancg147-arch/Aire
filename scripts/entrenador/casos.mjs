@@ -105,8 +105,10 @@ export const cases=[
  {t:'En marcha, de 88 a 96: sale un día',rutina:{bpm:'88'},days:on(['12-08',at(88,'consolidate','yes',3),{bpm:'88'}],['12-15',good()]),diseño:'una-vez · primera → mantener',desde:'2026-12-15'},
  {t:'En marcha, de 88 a 96: no sale ninguno, y a 88 salía',rutina:{bpm:'88'},days:on(['12-08',at(88,'consolidate','yes',3),{bpm:'88'}],['12-15',bad()],['12-17',bad()]),diseño:'se-repite · no-conseguido → volver-a-la-rutina',desde:'2026-12-17'},
  {t:'En marcha, de 88 a 96: sale, pero con esfuerzo 8',rutina:{bpm:'88'},days:on(['12-08',at(88,'consolidate','yes',3),{bpm:'88'}],['12-15',good()],['12-17',good({effort:'8'})]),diseño:'exigente · esfuerzo → volver-a-la-rutina'},
- {t:'En marcha, de 104 a 96 porque a 104 no salía: sale',rutina:{bpm:'104'},days:on(['12-08',at(104,'consolidate','no',0),{bpm:'104'}],['12-15',good()],['12-17',good()]),diseño:'estable · otro-dia → volver-a-la-rutina'},
- {t:'En marcha, de 88 a 96, sin nada anotado a 88: sale',rutina:{bpm:'88'},days:twice(good),diseño:'estable · otro-dia → elige Juan'},
+ {t:'En marcha, de 104 a 96 porque a 104 no salía: sale',rutina:{bpm:'104'},days:on(['12-08',at(104,'consolidate','no',0),{bpm:'104'}],['12-15',good()],['12-17',good()]),diseño:'estable · otro-dia → a-la-rutina',ofrece:['mantener','a-la-rutina','volver-a-la-rutina']},
+ {t:'Lo mismo, y a 104 había costado un esfuerzo de 8',rutina:{bpm:'104'},days:on(['12-14',at(104,'consolidate','no',0,{effort:'8'}),{bpm:'104'}],['12-15',good()],['12-17',good()]),diseño:'estable · otro-dia → a-la-rutina',límite:'esfuerzo-alto'},
+ {t:'En marcha, de 88 a 96, y un día de los tres no salió',rutina:{bpm:'88'},days:on(['12-14',bad()],['12-15',good()],['12-17',good()]),diseño:'estable · otro-dia → mantener',límite:'irregular'},
+ {t:'En marcha, de ligado a picado: sale los dos días',b:{articulation:'Simple'},rutina:{articulation:'Ligado'},days:twice(good),diseño:'estable · otro-dia → elige Juan',ofrece:['mantener','a-la-rutina','volver-a-la-rutina']},
  {t:'En marcha, otro ejercicio en su sitio: sale los dos días',rutina:{exerciseId:'otro',name:'Otro'},days:twice(good),diseño:'estable · otro-dia → elige Juan',ofrece:['mantener','a-la-rutina','volver-a-la-rutina']},
  {t:'En marcha, lo mismo con otro objetivo: sale los dos días',b:aim,rutina:{aim:''},days:twice(()=>good({aimMet:'yes'})),diseño:'conseguido · objetivo → elige Juan'},
  {t:'En marcha, y Juan quiere avanzar: no se abre otro cambio',rutina:{bpm:'88'},days:on(['12-08',at(88,'consolidate','yes',3),{bpm:'88'}],['12-15',good()],['12-17',good()],['12-18',at(104,'explore','yes',3),{bpm:'104'}]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → a-la-rutina',ofrece:['mantener','a-la-rutina','volver-a-la-rutina']},
@@ -114,6 +116,7 @@ export const cases=[
  // Lo que salió en una condición más exigente y una semana corta dejó fuera se puede retomar.
  {t:'Clarke: a 96 salió dos días, la semana corta volvió a 88, y quiere avanzar',b:clarke,days:on(['12-08',good(),{bpm:'96'}],['12-10',good(),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → consolidar-lo-explorado'},
  {t:'Clarke: a 96 quedó a medias, la semana corta volvió a 88, y quiere avanzar',b:clarke,days:on(['12-08',good(),{bpm:'96'}],['12-10',half(),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → explorar-un-eje'},
+ {t:'Clarke: 88 ya es lo de siempre, a 96 no salió en su día, y quiere avanzar',b:clarke,days:on(['12-08',bad(),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → explorar-un-eje',antes:[['tempo',96,'no']]},
  // El esfuerzo cuenta donde pasó.
  {t:'A 96 sale tranquilo; a 104, trabajado, esfuerzo 8',days:on(['12-15',good()],['12-16',good()],['12-17',at(104,'consolidate','yes',3,{effort:'8'}),{bpm:'104'}]),ctx:{want:'desarrollar'},hoy:'nada',diseño:'estable · otro-dia → mantener',límite:'esfuerzo-alto',desde:'2026-12-16'}
 ]
@@ -132,6 +135,7 @@ if(import.meta.url==='file://'+process.argv[1]){
   if(x.hoy!==undefined)check(x,'hoy',today(d,b),x.hoy)
   if(x.ofrece)check(x,'ofrece',p.options.map(o=>o.code),x.ofrece)
   if(x.desde)check(x,'desde',p.situation.since,x.desde)
+  if(x.antes)check(x,'antes',p.options.find(o=>o.before)?.before.map(y=>[y.axis,y.to,y.value]),x.antes)
   if(x.límite)assert(p.limits.includes(x.límite),x.t+' · falta el límite '+x.límite)
   if(x.pregunta)check(x,'pregunta',p.question?.code??null,x.pregunta)
   if(table)console.log('| '+[x.t,x.hoy??'—',word(p),p.options.slice(1).map(o=>o.code+(o.change?.to!=null?' ('+o.change.from+' → '+o.change.to+')':'')).join(', ')||'—'].join(' | ')+' |')

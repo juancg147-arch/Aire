@@ -137,9 +137,10 @@ export function estado(d,{planned,siblings=[],routine=null},{now,window=null,liv
  }
  const each=recent.map(o=>{const {session,planned:b,result}=sources.get(record(o.ref)),minutes=+(session.prescription?.[b.planIndex]?.min??b.min)||null
   return {date:o.date,play:o.times.play,rest:o.times.rest,total:o.times.total,planned:minutes,ended:session.live?'en-curso':session.partial||!result.done?'interrumpido':minutes&&o.times.total!=null&&o.times.total<minutes*60?'antes':'completo',ref:{...o.ref}}})
- // Un cambio en marcha: qué cambia frente a la rutina y cómo salió lo de siempre la última vez.
- const usual=routine&&estado(d,{planned:routine},{now,window}),home=usual?.conditions.find(c=>c.id===usual.focus)
- const change=usual&&{exerciseId:usual.exercise.id,kind:usual.exercise.id!==facts.exerciseId?'ejercicio':axesFor(facts.technique).some(k=>(fold(usual.plan[k])??null)!==(fold(plan[k])??null))?'condicion':'enfoque',last:home?.last?{date:home.last.date,value:home.last.value}:null}
+ // Un cambio en marcha: qué cambia frente a la rutina, hacia dónde y cómo salió lo de siempre la última vez.
+ const usual=routine&&estado(d,{planned:routine},{now,window}),home=usual?.conditions.find(c=>c.id===usual.focus),another=usual&&usual.exercise.id!==facts.exerciseId
+ const moved=!usual||another?[]:axesFor(facts.technique).filter(k=>(fold(usual.plan[k])??null)!==(fold(plan[k])??null)),ways=moved.map(k=>direction(k,usual.plan[k],plan[k]))
+ const change=usual&&{exerciseId:usual.exercise.id,kind:another?'ejercicio':moved.length?'condicion':'enfoque',axes:moved,way:ways.length&&ways.every(w=>w===ways[0])?ways[0]:null,last:home?.last?{date:home.last.date,value:home.last.value}:null}
  const gaps=[!facts.observations.length&&'sin-registros',facts.observations.length&&!recent.length&&'sin-registros-en-el-periodo',
   recent.length&&!conditions.some(c=>[...c.days,...c.explored].some(x=>x.value&&inside(x.date)))&&'sin-resultado',facts.observations.length&&!focus&&'condicion-prevista-sin-registros',
   focus?.days.some(x=>inside(x.date)&&x.unconfirmed.length)&&'tempo-sin-confirmar',focus?.checks.some(x=>x.order.endsWith('ese-dia'))&&'sin-orden-ese-dia',

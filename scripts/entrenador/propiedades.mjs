@@ -53,7 +53,7 @@ for(let i=0;i<total;i++){
  // Un cambio en marcha.
  if(home){
   must('con un cambio en marcha no se abre otro',!p.options.some(o=>[...widens,'poner-lo-que-tocas'].includes(o.code)));must('un cambio en marcha siempre se puede quitar',p.options.some(o=>o.code==='volver-a-la-rutina'))
-  must('a la rutina, solo si ha salido otro día y lo de siempre salía',p.recommended!=='a-la-rutina'||e.routine.last?.value==='si'&&['estable','conseguido','dominado'].includes(p.situation.code)&&!p.limits.length)
+  must('a la rutina se recomienda solo si ha salido otro día, y a más solo sin límites',p.recommended!=='a-la-rutina'||['estable','conseguido','dominado'].includes(p.situation.code)&&(e.routine.way==='menos'||e.routine.way==='mas'&&!p.limits.length))
  }else must('sin un cambio en marcha no se habla de la rutina',!p.options.some(o=>['a-la-rutina','volver-a-la-rutina'].includes(o.code)))
  // Desde cuándo.
  const since=p.situation.since;must('se sabe desde cuándo, y ese día consta',p.situation.code==='sin-evidencia'?since===null:days.some(x=>x[0]===since),p.situation)
