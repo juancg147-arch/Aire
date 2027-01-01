@@ -1,7 +1,7 @@
 // Las cuatro semanas ficticias de #178, un día según el tiempo y lo mismo con el motor actual.
 // Uso: node scripts/entrenador/cuatro-semanas.mjs
 import {dayOptions} from './dia.mjs'
-import {buildWeek,changeAvailability,coincidences,matrix,rotation,shortWeek,shorts} from './semana.mjs'
+import {buildWeek,changeAvailability,coincidences,lessTime,matrix,rotation,shorts} from './semana.mjs'
 import {appRoutine,decisions,fresh,sessions,time,weekdays} from './datos.mjs'
 import * as planner from '../../app/week.mjs'
 
@@ -11,7 +11,7 @@ let last=[]
 for(const n of [1,2,3,4]){
  const {plan,week}=buildWeek({sessions,days:time[n],last,decisions:decisions[n]}),on=week.filter(d=>d.T>0)
  weeks.push(week);last=on.map(d=>({day:d.day,session:d.session}))
- console.log('\nSEMANA '+n+' · disponible',sum(week,d=>d.available),'· ensayo dentro',sum(week,d=>d.inside),'· plan',sum(week,d=>d.total),'· libre',sum(week,d=>d.free),shortWeek(week,weeks.at(-2))?'· semana corta: lo nuevo espera':'')
+ console.log('\nSEMANA '+n+' · disponible',sum(week,d=>d.available),'· ensayo dentro',sum(week,d=>d.inside),'· plan',sum(week,d=>d.total),'· libre',sum(week,d=>d.free),lessTime(week,weeks.at(-2))?'· menos tiempo que la anterior: nada nuevo':'')
  for(const d of on)console.log('  ',d.day,String(d.T).padStart(3),'· sesión',d.session,'·',d.how,d.complete?'':'(base incompleta)','· plan',d.total,'· libre',d.free,'·',list(d.slots),d.out.length?'· FUERA '+d.out.map(clean).join(', '):'')
  for(const [id,dates] of plan)console.log('   decisión:',id,'→',dates.join(', ')||'no cabe; espera')
  for(const x of coincidences(decisions[n]))console.log('   coincide',x.axis,'en',x.fns.join(' y '))

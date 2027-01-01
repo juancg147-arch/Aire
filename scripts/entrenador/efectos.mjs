@@ -8,9 +8,11 @@ export const effects=Object.freeze({
  'siguiente-contenido':{moment:'renovar',days:2},
  // Si algo no sale, su alternativa va en todos sus huecos: dejarlo cuatro días más no quita el obstáculo.
  'buscar-alternativa':{moment:'renovar',days:always,all:true},
+ // Lo que ayudó va en «Recordatorio personal»: no cambia la tarea ni su objetivo.
+ 'repetir-lo-que-ayudo':{moment:'resolver',days:always,all:true},
  comprobar:{moment:'afianzar',days:1},recuperar:{moment:'recuperar',days:1},complemento:{moment:'renovar',days:2}
 })
 // Cambian la rutina, no una semana. Solo si Juan lo dice.
 export const routineChanges=Object.freeze(['a-la-rutina','poner-lo-que-tocas'])
-// Una indicación del profesor es siempre «resolver»: la misma tarea, de otra forma, cada vez que toca.
-export const effectOf=t=>t.by==='profesor'?{moment:'resolver',days:always,all:true}:effects[t.action]??{moment:'sostener',days:1}
+// Una indicación del profesor es siempre «resolver»: la misma tarea, de otra forma, cada vez que toca. Lo leído de una semana guardada ya trae su momento, sus días y sus huecos.
+export const effectOf=t=>t.moment?{moment:t.moment,days:t.times??1,all:t.all}:t.by==='profesor'?{moment:'resolver',days:always,all:true}:effects[t.action]??{moment:'sostener',days:1}

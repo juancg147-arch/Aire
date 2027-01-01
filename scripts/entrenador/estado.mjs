@@ -125,7 +125,7 @@ export function estado(d,{planned,siblings=[],routine=null},{now,window=null,liv
  // La respuesta al objetivo vale para ese mismo texto. Si Juan lo cambia, la anterior no dice nada del nuevo. Explorando, tampoco cuenta.
  const text=fold(planned.aim||'')||null,answers=!text?[]:facts.observations.filter(o=>fold(o.aim||'')===text&&o.aimMet&&of(o).some(a=>a.purpose!=='explore'&&(!focus||a.id===focus.id))),answer=answers.at(-1)
  const run=[];for(const o of answers.toReversed()){if((o.aimMet==='yes')!==(answer.aimMet==='yes'))break;run.unshift(o)}
- const objective=text?{text:planned.aim,met:answer?byOutcome[answer.aimMet]:null,date:answer?.date??null,dates:[...new Set(run.map(o=>o.date))],refs:run.map(o=>({...o.ref,order:null})),changed:facts.observations.some(o=>o.aim&&fold(o.aim)!==text)}:null
+ const objective=text?{text:planned.aim,met:answer?byOutcome[answer.aimMet]:null,date:answer?.date??null,dates:[...new Set(run.map(o=>o.date))],days:[...Map.groupBy(answers,o=>o.date)].map(([date,xs])=>({date,value:byOutcome[xs.at(-1).aimMet]})),refs:run.map(o=>({...o.ref,order:null})),changed:facts.observations.some(o=>o.aim&&fold(o.aim)!==text)}:null
 
  const again=objective?.met==='si'&&focus?.last?.value==='si'?focus.days.filter(x=>x.value==='si'&&x.date>run[0].date).at(-1):null
 

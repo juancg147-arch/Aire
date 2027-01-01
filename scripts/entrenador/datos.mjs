@@ -1,7 +1,7 @@
 // Datos ficticios del diseño del entrenador. Ni un minuto, tempo o resultado es de Juan.
 import {migrate} from '../../app/engine.mjs'
 import {total} from '../../app/blocks.mjs'
-import {exerciseId} from '../../app/identity.mjs'
+import {exerciseId,isLong} from '../../app/identity.mjs'
 import {minimumMinutes} from '../../app/week.mjs'
 import {pack} from './dia.mjs'
 
@@ -14,13 +14,14 @@ const byTechnique={1:'largas',2:'bending',3:'flujo',4:'flexibilidad',5:'dedos',6
 export const fnOf=b=>b.c!==7?byTechnique[b.c]:/picado/i.test(b.name)?'doble y triple':/arpegio/i.test(b.name)?'arpegios':/intervalo/i.test(b.name)?'intervalos':'escalas'
 const id=b=>b.method+'|'+b.name
 export const appRoutine=()=>sessionsOf(fresh().cycles[0].plans)
+// `floor`: lo que dura entero una vez. Las notas largas se pueden acortar quitando notas, nunca segundos ni descanso. `b`: el ejercicio tal como está en la rutina.
 // Un plan real de Aire leído como sesión de huecos. `used`: los minutos ya previstos con ese ejercicio.
 export function sessionsOf(plans){
  const used={}
  for(const p of plans)for(const b of p.items)(used[id(b)]??=new Set()).add(+b.min)
  return plans.map((p,n)=>({title:(n+1)+' · '+p.title,total:total(p),pause:Math.max(...p.groups.map(g=>+g.pause)),
   cap:Math.max(...p.groups.map((_,g)=>p.items.filter(b=>b.group===g).reduce((n,b)=>n+ +b.min,0))),
-  slots:p.items.map((b,pos)=>({key:pos+'·'+b.name,ex:exerciseId(b),fn:fnOf(b),role:base.has(fnOf(b))?'base':'complemento',min:+b.min,used:[...used[id(b)]],floor:Math.min(+b.min,minimumMinutes(b)),pos,group:b.group}))}))
+  slots:p.items.map((b,pos)=>({key:pos+'·'+b.name,ex:exerciseId(b),fn:fnOf(b),role:base.has(fnOf(b))?'base':'complemento',min:+b.min,used:[...used[id(b)]],floor:isLong(b)?1:Math.min(+b.min,minimumMinutes(b)),pos,group:b.group,b}))}))
 }
 
 // 2. El contenido que Juan confirmó en #178 (8254678028 y anteriores), con minutos inventados para la prueba.
