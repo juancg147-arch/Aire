@@ -11,7 +11,7 @@ import {categories,today,item} from './model.js'
 import {addDays,weekDays,createAgendaProjection,addScheduledPlan,validDay} from './agenda.mjs'
 import {exerciseId,isLong} from './identity.mjs'
 import {noteRoute} from './notes.mjs'
-import {catalogueEntries,cleanCatalogueExercise} from './catalogue.mjs'
+import {catalogueEntries,cleanCatalogueExercise,methodId} from './catalogue.mjs'
 import {sessionTimes,resultTimes} from './clock.mjs'
 import {setup,metric} from './engine.mjs'
 import {total} from './blocks.mjs'
@@ -105,6 +105,20 @@ export function compose(chunks,exercises,config){
  const focus=items.filter(x=>x.c!==0).sort((a,b)=>b.min-a.min).slice(0,2).map(b=>names[b.c])
  return {title:focus.join(' y ')||names[0],items,groups}
 }
+// Orden habitual de Juan (F2.1): notas largas, bending, Cichowicz/Friedrich corto, pedales, flexibilidad, Clarke y el resto.
+// Clarke y el Friedrich corto se reconocen por la identidad del método, estén en la técnica que estén; lo demás, por su
+// técnica. Otro material de Cichowicz sigue en la suya. El resto conserva su orden relativo.
+const byMethod={fr:3,cl:6},byTechnique={0:0,1:1,2:2,3:3,9:4,4:5}
+const place=(b,c)=>(b&&byMethod[methodId(b)])??byTechnique[c]??7
+export const habitualOrder=exercises=>exercises.map((b,c)=>({c,at:place(b,c)})).sort((a,b)=>a.at-b.at||a.c-b.c).map(x=>x.c)
+// Solo cambia el orden. Si ese orden pidiera otro número de tandas, y con ello otras pausas
+// y otro total, el día conserva el reparto calculado.
+export function composeWeek(chunks,exercises,config){
+ const plan=compose(chunks,exercises,config)
+ if(!plan)return null
+ const order=habitualOrder(exercises),ordered=compose(order.map(c=>chunks[c]),order.map(c=>exercises[c]),config)
+ return ordered.groups.length===plan.groups.length?{...ordered,title:plan.title}:plan
+}
 function localMinute(){
  const t=new Date()
  return t.getHours()*60+t.getMinutes()
@@ -180,7 +194,7 @@ export function proposeWeek(d,config,{now=today(),minute=now===today()?localMinu
   const {s,g,chunks,n,work,minutes}=best
   s.chunks=chunks;s.work=work;s.minutes=minutes;g.added+=n
  }
- for(const s of slots){s.plan=compose(s.chunks,exercises,config);s.count=s.plan?.items.length||0}
+ for(const s of slots){s.plan=composeWeek(s.chunks,exercises,config);s.count=s.plan?.items.length||0}
  return {personal:rhythmContext(d,config,now,choices,exercises),basis:weekBasis(d,now),config:structuredClone(config),goals,slots,days79,spacing:[...spacing],fatigue:advice.fatigue,
   previousClosed:advice.previousClosed,stored:d.weeklyPlans?.find(w=>w.start===config.start)?structuredClone(d.weeklyPlans.find(w=>w.start===config.start)):null}
 }
@@ -193,7 +207,7 @@ export function exchangeWeek(preview,dates,id){
  const slots=preview.slots.slice()
  if(id==='personal'){
   for(const {i,chunks,after} of offer.days){
-   const s=slots[i],plan=compose(chunks,exercises,preview.config)
+   const s=slots[i],plan=composeWeek(chunks,exercises,preview.config)
    check(plan&&total(plan)===after&&after<=s.available&&plan.groups.length===s.plan.groups.length,'Revisa el tiempo de las tandas.')
    slots[i]={...s,chunks:chunks.slice(),plan,count:plan.items.length,work:sum(chunks),minutes:after}
   }
@@ -201,7 +215,7 @@ export function exchangeWeek(preview,dates,id){
   const s=slots[move.from],chunks=s.chunks.slice()
   const incoming=offer.moves.find(m=>m.to===move.from)
   chunks[move.c]=0;chunks[incoming.c]=offer.minutes
-  const plan=compose(chunks,exercises,preview.config)
+  const plan=composeWeek(chunks,exercises,preview.config)
   check(plan&&total(plan)===s.minutes&&plan.groups.length===s.plan.groups.length,'Revisa el tiempo de las tandas.')
   slots[move.from]={...s,chunks,plan}
  }
