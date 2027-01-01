@@ -31,9 +31,13 @@ export function sessionsFor(days,main,last=[]){
 const canonical=xs=>[...xs].sort((a,b)=>(a.mode==='en-lugar'?0:1)-(b.mode==='en-lugar'?0:1)||(a.by==='profesor'?0:1)-(b.by==='profesor'?0:1)||a.id.localeCompare(b.id))
 const closed=(d,session,T,extra={})=>({...d,T,session:session?.title??null,how:null,slots:[],total:0,free:T,base:[],functions:[],out:[],less:[],added:[],lost:[],complete:true,...extra})
 
+// Con `target`, la decisión es de ese ejercicio; sin él, ocupa el primer hueco de su función.
+// Cambiar cómo se toca un ejercicio vale para todos sus huecos del día; cambiarlo por otro o comprobarlo, para uno.
+const sameExercise=new Set(['ajustar','simplificar','ampliar','variar'])
+export const aims=(t,x)=>t.target?x.ex===t.target:x.fn===t.fn
 const withDecisions=(session,xs)=>{
  const s={...session,usual:session.slots,slots:session.slots.map(x=>({...x}))},work=xs=>xs.reduce((n,x)=>n+x.min,0)
- for(const t of xs){const x=s.slots.find(x=>x.fn===t.fn&&!x.decided);if(x)Object.assign(x,{key:x.key+' ⇒ '+t.id,decided:t.id,...(t.min?{min:t.min,used:t.used??[t.min]}:{})})}
+ for(const t of xs){const mine=s.slots.filter(x=>!x.decided&&aims(t,x));for(const x of t.target&&sameExercise.has(t.action)?mine:mine.slice(0,1))Object.assign(x,{key:x.key+' ⇒ '+t.id,decided:t.id,...(t.min?{min:t.min,used:t.used??[t.min]}:{})})}
  s.total=session.total+work(s.slots)-work(session.slots) // con su tiempo, sus descansos no se tocan
  return s
 }
@@ -75,7 +79,7 @@ export function assign(base,decisions,pause){
  const days=base.filter(d=>d.slots.length).map((d,i)=>({date:d.date,i,free:d.free,fresh:0,taken:new Set(),d})),out=new Map()
  for(const t of canonical(decisions)){
   const all=!t.dates&&(t.times??span(t))===Infinity,want=t.dates?.length??Math.min(t.times??span(t),days.length),chosen=[]
-  const can=x=>(!t.dates||t.dates.includes(x.date))&&(t.mode==='en-lugar'?x.d.functions.includes(t.fn)&&!x.taken.has(t.fn):x.d.how==='mantener'&&x.free>=pause+t.min)
+  const can=x=>(!t.dates||t.dates.includes(x.date))&&(t.mode==='en-lugar'?x.d.slots.some(s=>aims(t,s))&&!x.taken.has(t.fn):x.d.how==='mantener'&&x.free>=pause+t.min)
   const near=x=>Number(chosen.some(y=>Math.abs(y.i-x.i)===1))
   while(chosen.length<want){
    const x=days.filter(x=>!chosen.includes(x)&&can(x)).sort((a,b)=>(all?0:a.fresh-b.fresh)||near(a)-near(b)||b.free-a.free||a.i-b.i)[0]

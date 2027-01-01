@@ -1,7 +1,7 @@
 // Propiedades del diseño con rutinas, tiempos y decisiones al azar (semilla fija). Busca fallos, no los esconde.
 // Uso: node scripts/entrenador/comprobar.mjs   (termina con error si alguna no se cumple)
 import {dayOptions,everything,functionsOf,least,pack,whole} from './dia.mjs'
-import {buildDay,buildWeek,changeAvailability,matrix,rebuildRest,rotation,sessionsFor,shorts} from './semana.mjs'
+import {aims,buildDay,buildWeek,changeAvailability,matrix,rebuildRest,rotation,sessionsFor,shorts} from './semana.mjs'
 import {weekdays} from './datos.mjs'
 import {alternatives,preview} from '../../app/session-adjust.mjs'
 
@@ -14,12 +14,16 @@ function session(title='r'){
  for(let n=int(5);n--;)slots.push({fn:pick(more),role:'complemento'})
  if(!slots.length)slots.push({fn:'largas',role:'base'})
  let group=0
- for(const s of slots){if(pos&&rnd()<.35)group++;s.pos=pos++;s.group=group;s.key=s.pos+'·'+s.fn+title;s.min=pick([5,5,10,10,15,20,25]);s.used=rnd()<.5?[s.min]:[s.min,pick([3,5,8,10])];s.floor=rnd()<.7?1:Math.max(1,int(s.min))}
+ for(const s of slots){if(pos&&rnd()<.35)group++;s.pos=pos++;s.group=group;s.key=s.pos+'·'+s.fn+title;s.ex=s.fn+pick(['·a','·a','·b']);s.min=pick([5,5,10,10,15,20,25]);s.used=rnd()<.5?[s.min]:[s.min,pick([3,5,8,10])];s.floor=rnd()<.7?1:Math.max(1,int(s.min))}
  const work=Array(group+1).fill(0);for(const s of slots)work[s.group]+=s.min
  const x={title,cap:Math.max(...work),pause:pick([0,3,5,5,10]),slots};x.total=work.reduce((a,b)=>a+b,0)+group*x.pause;return x
 }
 const fails=new Map(),must=(ok,rule,detail)=>{if(!ok){const f=fails.get(rule)??{n:0,detail};f.n++;fails.set(rule,f)}},J=x=>JSON.stringify(x)
-const lowest=s=>{const seen=new Set();return s.slots.filter(x=>x.role==='base'&&!seen.has(x.fn)&&seen.add(x.fn)).map(x=>({...x,min:least(x)}))}
+// Lo mínimo que ocupa la base: un hueco por función con su dosis más corta, probando todas las combinaciones.
+const lowest=s=>{
+ const all=functionsOf(s.slots,true).reduce((sets,f)=>sets.flatMap(xs=>s.slots.filter(x=>x.role==='base'&&x.fn===f).map(x=>[...xs,{...x,min:least(x)}])),[[]])
+ return all.map(xs=>xs.sort((a,b)=>a.pos-b.pos)).reduce((a,xs)=>pack(xs,s).total<pack(a,s).total?xs:a)
+}
 
 // Un día.
 const DAYS=20000;let short=0
@@ -42,7 +46,11 @@ const WEEKS=5000,days=()=>weekdays.map(day=>({date:day,day,available:rnd()<.2?0:
 // La tabla de DISENO.md §6.2 y §7, escrita aparte: si el código cambia sin cambiar el diseño, esto falla.
 const table={nuevo:['renovar',2],siguiente:['renovar',2],alternativa:['renovar',2],ampliar:['avanzar',2],variar:['avanzar',2],ajustar:['resolver',7],simplificar:['resolver',7],comprobar:['afianzar',1],recuperar:['recuperar',1]}
 const rule=x=>x.by==='profesor'?['resolver',7]:table[x.action]
-const decision=i=>({id:'decisión '+i,fn:pick([...base,...more]),min:pick([5,10,15]),mode:pick(['añadir','en-lugar']),by:pick(['juan','juan','profesor']),action:pick(Object.keys(table))})
+const decision=i=>{
+ const x={id:'decisión '+i,fn:pick([...base,...more]),min:pick([5,10,15]),mode:pick(['añadir','en-lugar']),by:pick(['juan','juan','profesor']),action:pick(Object.keys(table))}
+ return x.mode==='en-lugar'&&rnd()<.5?{...x,target:x.fn+pick(['·a','·b'])}:x
+}
+const wide=['ajustar','simplificar','ampliar','variar'] // cambian cómo se toca un ejercicio
 const print=x=>x.plan?J([x.week,[...x.plan].sort()]):J(x)
 for(let t=0;t<WEEKS;t++){
  const sessions=Array.from({length:1+int(6)},(_,i)=>session('sesión '+i)),ds=days(),decisions=Array.from({length:int(4)},(_,i)=>decision(i)),main=rotation(sessions)
@@ -56,6 +64,11 @@ for(let t=0;t<WEEKS;t++){
   const usual=d.T&&d.session?buildDay(sessions.find(x=>x.title===d.session),{date:d.date,day:d.day,available:d.available,inside:d.inside},[],shorts(sessions)):null
   if(usual?.complete)must(usual.base.every(f=>d.base.includes(f)),'lo decidido no quita una función de la base que cabía',{t,d:d.date})
   const s=main.find(x=>x.title===d.session);if(s&&d.T&&d.complete)must(functionsOf(s.slots,true).every(f=>d.base.includes(f)),'la base está cuando cabe',{t})
+  // Lo decidido sobre un ejercicio no toca otro, y cambiar cómo se toca llega a todos sus huecos del día.
+  for(const x of decisions.filter(x=>x.mode==='en-lugar')){
+   const mine=d.slots.filter(s=>s.decided===x.id);must(mine.every(s=>aims(x,s)),'lo decidido sobre un ejercicio no toca otro',{t,id:x.id})
+   if(mine.length&&x.target)must(wide.includes(x.action)?d.slots.every(s=>s.ex!==x.target||s.decided===x.id):mine.length===1,'cambiar cómo se toca llega a todos sus huecos; lo demás, a uno',{t,id:x.id})
+  }
   for(const id of decisions.filter(x=>a.plan.get(x.id).includes(d.date)).map(x=>x.id))must(d.slots.some(s=>s.decided===id)||d.lost.includes(id),'lo decidido que no entra se dice',{t,id})
  }
  // El momento de cada función sale solo de lo aceptado, y nada ocupa más días de los que le tocan.
