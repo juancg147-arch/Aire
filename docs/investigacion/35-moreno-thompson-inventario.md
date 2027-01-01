@@ -100,7 +100,7 @@ No se cuentan como ejercicios numerados ni fichas activas. Pueden servir como ay
 
 ## 4. Relaciones pedagógicas e implicaciones de producto
 
-- PDF 36–40: la guía presenta 1–4 como base de producción de sonido; 1 se hace con boquilla, desde 2 se especifica práctica con boquilla y con instrumento, salvo que se indique otra modalidad. Aire no debe declarar una modalidad realizada si solo se registró la otra.
+- PDF 36–40: la guía presenta 1–4 como base de producción de sonido; 1 se hace con boquilla sola, desde 2 se especifica práctica con boquilla y con instrumento, salvo que se indique otra modalidad. Aire no debe declarar una modalidad realizada si solo se registró la otra.
 - PDF 41–45: 5–8 amplían el trabajo hacia problemas más concretos; PDF 45 remite al ejercicio anterior que corresponda si una transición no se resuelve. El objetivo no es encadenar números por defecto.
 - 2 (38) → 2a (63), y 5 (42) → 5a/5b (64–65): relaciones de ayuda explícitas. 5a → 5b es continuidad indicada en la fuente. Útil H: sugerir un complemento cuando se registra una dificultad concreta, permitir elegir mantener o cambiar, no sumar tiempo por sistema.
 - PDF 46–53: 9 aborda pedales; el método relata requisitos de preparación para los ejercicios avanzados; PDF 47–48 recomienda reducir o evitar trabajo avanzado ante fatiga/carga de otras actividades. Los UB (66–67) son alternativas/complementos de 10–11, no tres obligaciones adicionales. El apartado de coordinación (68–75) ofrece un puente para 11–14.
@@ -122,7 +122,7 @@ No se cuentan como ejercicios numerados ni fichas activas. Pueden servir como ay
 | 63–67 | 2a, 5a, 5b, UB1–3 y preparación de 5a |
 | 68–75 | guía y ejemplos; 3a–f, nueve variantes explícitas y tres extensiones con cuatro variantes |
 
-Total **48 anclas de ejercicio/versión/variante** (9 base y 9, 11 avanzados, 6 suplementos, 15 coordinación, 7 extensiones), más siete unidades contextuales. En 48 se incluyen las dos versiones de 12, no dos ejercicios distintos, y no se cuentan los patrones internos ni cada transposición como ejercicio. Las 53 páginas están clasificadas; no se presupone que una fila equivalga a una dosis independiente. El cotejo de las páginas es del autor de esta investigación, la comprobación por otra sesión queda pendiente. Si el revisor no dispone de la copia privada, puede validar estructura, identidad, alcance y coherencia, no fidelidad musical/paginación de manera independiente.
+Total **48 anclas de ejercicio/versión/variante** (9 de base/progresión y pedales, 11 avanzados, 6 suplementos, 15 coordinación, 7 extensiones), más siete unidades contextuales. En 48 se incluyen las dos versiones de 12, no dos ejercicios distintos, y no se cuentan los patrones internos ni cada transposición como ejercicio. Las 53 páginas están clasificadas; no se presupone que una fila equivalga a una dosis independiente. El cotejo de las páginas es del autor de esta investigación, la comprobación por otra sesión queda pendiente. Si el revisor no dispone de la copia privada, puede validar estructura, identidad, alcance y coherencia, no fidelidad musical/paginación de manera independiente.
 
 ## 6. Relevo
 
