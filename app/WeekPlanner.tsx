@@ -300,6 +300,8 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  const priorities=w.priorities||names.map(()=>false)
  function mark(c){set({priorities:priorities.map((v,i)=>c===i?!v:v)})}
  const current=selectedWeek(preview||{slots:[],goals:[]},selected)
+ // Con cambios sin guardar no se ofrece ampliar la semana: su hueco queda al pie y lo que se está tocando no baja.
+ const keep=e=>{const also=e.currentTarget.querySelector('.also205Week');if(also&&!dirty)also.style.minHeight=also.contains(e.target)?'':also.offsetHeight+'px'}
  const set=fields=>{BAL(null);TRY(null);W(prev=>({...prev,...fields}));D(true);E('');FIT(null)}
  const edit=(c,fields)=>set({settings:recipe(w,c,fields)})
  const change=(key,i,value)=>{
@@ -438,7 +440,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  if(series)return <div ref={top}><WeekSeries d={d} {...series} disabled={disabled} onSave={onSave} close={()=>{planSeries(null);jump()}} go={start=>{planSeries(null);move(Math.round((Date.parse(start)-Date.parse(w.start))/86400000));jump()}}/></div>
  if(transfer)return <div ref={top}><WeekTransfer d={d} view={transfer} disabled={disabled} onSave={onSave} close={()=>{redistribute(null);jump()}}/></div>
  if(adaptation)return <div ref={top}><WeekAdapt d={d} view={adaptation} disabled={disabled} onSave={onSave} close={()=>{adapt(null);jump()}}/></div>
- return <div className="w71" ref={top}>
+ return <div className="w71" ref={top} onClickCapture={keep}>
  <div className="w71head">
  {!preview&&!reviewing&&<button aria-label="Semana anterior" onClick={()=>move(-7)}><ChevronLeft size={18}/></button>}
  <div className="weekHeading75"><small className={preview||reviewing?undefined:'srOnly203'}>{preview?'Confirmar sesiones':reviewing?'Revisión semanal':'Configurar semana'}</small><h3>{weekText(w.start)}</h3>{!preview&&!reviewing&&<small>{savedLine?savedLine.phase+' · Objetivos guardados':'Objetivos sin guardar'}</small>}</div>
@@ -510,7 +512,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
   {!valid&&<p className="hint" role="alert">Revisa {['Tiempo','Ejercicios','Ajustes'].filter((_,i)=>issues[i]).join(' y ')||'los valores de la semana'}. {issues[0]&&'Usa minutos enteros y positivos o cero.'} {issues[1]&&'Comprueba el ejercicio y su tempo, de 1 a 1000 BPM.'} {issues[2]&&'Las tandas admiten de 5 a 120 min y las pausas de 0 a 60 min.'}</p>}
  {error&&<p className="hint" role="alert">{error}</p>}
  </>}
- <div className="also205Week">
+ <div className="also205Week" key={w.start}>
  {!reviewing&&savedLine&&(savedLine.changes.length?savedLine.changes:savedLine.parameters).length>0&&<details><summary>{savedLine.changes.length?'Cambios de la semana':'Parámetros de la semana'}</summary>{(savedLine.changes.length?savedLine.changes:savedLine.parameters).map(change=><p key={change} className="note">{change}</p>)}</details>}
  {!reviewing&&(allowSeries||allowTransfer||allowAdapt)&&<details key={'tools'+w.start} className="tools744">
  <summary>Ajustar o ampliar la semana</summary>

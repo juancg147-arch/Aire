@@ -32,7 +32,11 @@ async function journey(browser,[name,device]){
   await card.getByRole('button',{name:'Volver a la vista anterior'}).click();await card.getByRole('button',{name:'Volver a la vista anterior'}).click();await card.getByRole('button',{name:'Volver a la vista anterior'}).click()
   await inside.waitFor();assert.equal(await book.locator('.libItemB5').count(),2);assert.match((await book.locator('.libItemB5').allInnerTexts()).join('\n'),/Variante tuya/)
   await button('Mis ejercicios').click();await p.getByRole('button',{name:'Volver a la ficha anterior'}).click();assert.equal(await inside.inputValue(),'31')
-  await book.locator('.libOpenB5').click();await button('Mis ejercicios').click();assert((await cards()).every(x=>/Personalizado|Variante personal/.test(x)));await look('Mis ejercicios');await button('Volver a Métodos').click();await purpose.waitFor()
+  await book.locator('.libOpenB5').click();await button('Mis ejercicios').click();assert((await cards()).every(x=>/Personalizado|Variante personal/.test(x)));await look('Mis ejercicios')
+  // Filtrar no quita la vuelta ni mueve la tira, y de una ficha se vuelve a la misma lista.
+  const mine=await cards(),rail=p.locator('.libraryB5 .rail205'),place=()=>rail.evaluate(e=>Math.round(e.getBoundingClientRect().top)),kept=await place();await rail.getByRole('button',{name:'Bending'}).click();await button('Volver a Métodos').waitFor();assert.equal(await place(),kept,'elegir técnica mueve la tira');await rail.getByRole('button',{name:'Bending'}).click()
+  await p.locator('.plain202 .libOpenB5').first().click();await card.getByRole('button',{name:'Volver a la vista anterior'}).click();await rail.waitFor();assert.deepEqual(await cards(),mine)
+  await button('Volver a Métodos').click();await purpose.waitFor()
   assert.deepEqual(errors,[]);console.log('OK '+name+' · técnica, índice, ficha, variante y vuelta')
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,12).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,'metodos-'+name+'-fallo.png')})}
  await context.close()

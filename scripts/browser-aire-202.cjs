@@ -83,10 +83,25 @@ async function journey(browser,name){
   await sheet.getByRole('button',{name:'Completar ejercicio'}).click()
   await button('Finalizar sesión').click();await sheet.waitFor();for(const x of ['Guardar y reanudar más tarde','Finalizar como incompleta'])await seen(sheet.getByRole('button',{name:x}),x)
   await sheet.getByText('Detalle de la sesión').click();await sheet.getByText('Total registrado').waitFor();await look('cierre')
+  // Al abrir la segunda sección, la tocada no se corre: la primera se cierra solo si hay desplazamiento con que compensarlo.
+  const first=sheet.locator('details').filter({hasText:'Total registrado'}).first(),second=sheet.locator('summary').filter({hasText:/^Sin completar/}).first()
+  for(const down of [false,true]){
+   for(const [x,open] of [[second.locator('..'),false],[first,true]]){await x.evaluate((e,open)=>{e.open=open},open);await p.waitForTimeout(200)}
+   await sheet.evaluate((e,down)=>{e.scrollTop=down?e.scrollHeight:0},down)
+   const room=await sheet.evaluate(e=>e.scrollTop),top=()=>second.evaluate(e=>e.getBoundingClientRect().top),was=await top();await second.evaluate(e=>e.click());await p.waitForTimeout(200);const moved=Math.round(await top()-was)
+   assert(Math.abs(moved)<2,'abrir «Sin completar» la corre '+moved+' px con '+room+' de desplazamiento');assert(await second.evaluate(e=>e.parentElement.open),'«Sin completar» no se abre');if(!room)assert(await first.evaluate(e=>e.open),'sin desplazamiento, la primera sigue abierta')
+  }
   assert.deepEqual(errors,[])
   await context.close()
   // Con «reducir movimiento», nada se mueve al cambiar de sección.
-  const calm=await browser.newContext({...options,reducedMotion:'reduce'}),q=await calm.newPage();await q.goto(page);await q.locator('nav').getByRole('button',{name:'Plan'}).first().click();assert.equal(await q.evaluate(()=>document.getAnimations().length),0,'hay movimiento');await calm.close()
+  const calm=await browser.newContext({...options,reducedMotion:'reduce'}),q=await calm.newPage();await q.goto(page);await q.locator('nav').getByRole('button',{name:'Plan'}).first().click();assert.equal(await q.evaluate(()=>document.getAnimations().length),0,'hay movimiento')
+  // Al sustituir un ejercicio, «Sonido» pone encima el recorrido de notas y «Flujo» lo quita: la tira sigue bajo el dedo.
+  q.setDefaultTimeout(8000);await q.getByRole('button',{name:'Ver sesión'}).first().click();await q.locator('.tanda204 .track .identity82').last().click();const edit=q.locator('dialog[open]'),rail=edit.locator('.rail205');await edit.getByText('Sustituir ejercicio').click();await rail.evaluate(e=>e.scrollIntoView({block:'center'}));const high=()=>rail.evaluate(e=>Math.round(e.getBoundingClientRect().top)),was=await high()
+  for(const x of ['Sonido','Flujo']){await rail.getByRole('button',{name:x}).click();await q.waitForTimeout(150);assert(Math.abs(await high()-was)<2,'elegir «'+x+'» mueve la tira '+(await high()-was)+' px')}
+  // Al planificar la semana, el primer cambio quita del pie lo que solo vale con la semana guardada: la bandera tocada no baja.
+  await q.goto(page);await q.locator('nav').getByRole('button',{name:'Plan'}).first().click();await q.getByRole('button',{name:/^Planificar/}).first().click();const week=q.locator('dialog[open]'),flag=week.getByRole('button',{name:/^Priorizar /}).last();await week.locator('.tools744').waitFor({state:'attached'});await week.evaluate(e=>{e.scrollTop=e.scrollHeight})
+  const line=()=>flag.evaluate(e=>Math.round(e.getBoundingClientRect().top)),level=await line();await flag.evaluate(e=>e.click());await q.waitForTimeout(150);assert.equal(await week.locator('.tools744').count(),0);assert(Math.abs(await line()-level)<2,'marcar una prioridad la baja '+(await line()-level)+' px')
+  await calm.close()
   console.log('OK '+name+' · inicio, plan, métodos, evolución, diario, guiado, resultado y cierre a la vista')
  }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,6).join(' '),errors);if(shots)await p.screenshot({path:path.join(shots,'claridad-'+name.replace(/\W+/g,'-')+'-fallo.png')}).catch(()=>{})}
  await context.close()

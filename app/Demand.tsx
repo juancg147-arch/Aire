@@ -6,7 +6,7 @@ import {weekExercise} from './week.mjs'
 
 export function DemandFilters({v,put}){
  return <div className="grid">{dimensions.map(([key,label],i)=><label key={key}>{label}
- <select value={v[key]??''} onChange={ev=>put({[key]:ev.target.value,exercise:'',limit:24,trail:[]})}>
+ <select value={v[key]??''} onChange={ev=>put({[key]:ev.target.value,exercise:'',limit:24})}>
  <option value="">Cualquiera</option>{grades[i].map((x,g)=><option key={g} value={g}>{x}</option>)}
  </select></label>)}</div>
 }

@@ -659,8 +659,16 @@ export function Diary({local=false,fixture=null,entityRepository=null,onEnlarged
  }
  useEffect(()=>{
   load()
-  // Al cerrarse la fila de arriba, la que se acaba de tocar se queda bajo el dedo (Safari no lo hace solo).
-  const accordion=e=>{const el=e.target;if(el?.tagName!=='DETAILS'||!el.open||!el.parentElement)return;const open=[...el.parentElement.children].filter(x=>x!==el&&x.tagName==='DETAILS'&&x.open);if(!open.length)return;const top=el.getBoundingClientRect().top;for(const x of open)x.open=false;const moved=el.getBoundingClientRect().top-top;if(moved)(el.closest('dialog')||document.scrollingElement)?.scrollBy({top:moved,behavior:'instant'})}
+  // Al abrir una sección se cierra su hermana, pero solo si la que se acaba de tocar puede quedarse bajo el dedo.
+  const accordion=e=>{
+   const el=e.target;if(el?.tagName!=='DETAILS'||!el.open||!el.parentElement)return
+   const box=el.closest('dialog')||document.scrollingElement,top=el.getBoundingClientRect().top,moved=()=>el.getBoundingClientRect().top-top
+   const stays=()=>{if(moved())box?.scrollBy({top:moved(),behavior:'instant'});return Math.abs(moved())<2}
+   for(const x of el.parentElement.children)if(x!==el&&x.tagName==='DETAILS'&&x.open){
+    x.classList.add('shut205');if(stays())x.open=false
+    x.classList.remove('shut205');stays()
+   }
+  }
   document.addEventListener('toggle',accordion,true)
   const check=async back=>{
    if(entityRepository?!entityRepository.account||save.syncing||save.localDurable===false:demo||local)return
