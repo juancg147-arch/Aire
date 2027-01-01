@@ -21,8 +21,9 @@ const core=p=>JSON.stringify([p.situation.code,p.recommended,p.options.map(o=>[o
 const seen={},broken=new Map();let asked=0,most=0
 for(let i=0;i<total;i++){
  const b={...pick(plans),aim:pick(['','Igualdad']),rest:'20'},days=dates.filter(()=>random()<.22).map(x=>[x,result(b),random()<.15?other(b):{}])
+ const home=random()<.3?pick([{...b,bpm:b.bpm===''?'':'88'},{...b,reg:'Mi4–La4'},{...b,aim:'Otro objetivo'},{...b,exerciseId:'de-siempre',name:'De siempre'}]):null // un cambio en marcha: la rutina dice esto
  const ctx={want:pick([null,null,'desarrollar','mantener']),next:random()<.3?{exerciseId:'x'}:null,asked:random()<.15?'no-sale':null,teacher:random()<.1},item={id:'a',title:'Ficticio',b,days}
- const d=progressDiary([item]),plan=planned(item),read=(diary,x=plan)=>estado(diary,{planned:x},{now,window}),e=read(d),p=progresion(e,ctx),again=(diary,x)=>progresion(read(diary,x),ctx)
+ const d=progressDiary([item]),plan=planned(item),routine=home&&planned({...item,b:home}),read=(diary,x=plan,usual=routine)=>estado(diary,{planned:x,routine:usual},{now,window}),e=read(d),p=progresion(e,ctx),again=(diary,x,usual)=>progresion(read(diary,x,usual),ctx)
  const must=(name,ok,...detail)=>{if(!ok)broken.set(name,[...(broken.get(name)||[]),[i,...detail]])},last=e.conditions.find(c=>c.id===e.focus)?.days.filter(x=>x.value&&x.date>=window.from).at(-1)
  const edit=f=>{const z=structuredClone(d);f(z);return z},extra=(z,date,item,result)=>{const model=z.sessions.at(-1);if(model)z.sessions.push({...structuredClone(model),id:'mas-'+date,sessionId:'mas-'+date,date,done:true,partial:false,items:[item],results:[result]})}
  seen[p.situation.code]=(seen[p.situation.code]||0)+1;asked+=!!p.question;most=Math.max(most,p.options.length)
@@ -46,9 +47,18 @@ for(let i=0;i<total;i++){
   must('otra pausa un día no separa la tarea',core(again(edit(z=>{for(const x of z.sessions.at(-1)?.items||[])x.rest='25'})))===core(p))
  }
  if([3,4,5,6].includes(plan.c)){
-  const free={...plan,bpm:''},tempos=edit(z=>{for(const s of z.sessions)for(const r of s.results)for(const x of [r,...r.sets||[]])if(x.bpm)x.bpm=pick(['72','88','120'])})
-  must('sin tempo en el plan, el tempo no separa la tarea',core(again(tempos,free))===core(again(d,free)))
+  const free={...plan,bpm:''},usual=routine&&{...routine,bpm:''},tempos=edit(z=>{for(const s of z.sessions)for(const r of s.results)for(const x of [r,...r.sets||[]])if(x.bpm)x.bpm=pick(['72','88','120'])})
+  must('sin tempo en el plan, el tempo no separa la tarea',core(again(tempos,free,usual))===core(again(d,free,usual)))
  }
+ // Un cambio en marcha.
+ if(home){
+  must('con un cambio en marcha no se abre otro',!p.options.some(o=>[...widens,'poner-lo-que-tocas'].includes(o.code)));must('un cambio en marcha siempre se puede quitar',p.options.some(o=>o.code==='volver-a-la-rutina'))
+  must('a la rutina, solo si ha salido otro día y lo de siempre salía',p.recommended!=='a-la-rutina'||e.routine.last?.value==='si'&&['estable','conseguido','dominado'].includes(p.situation.code)&&!p.limits.length)
+ }else must('sin un cambio en marcha no se habla de la rutina',!p.options.some(o=>['a-la-rutina','volver-a-la-rutina'].includes(o.code)))
+ // Desde cuándo.
+ const since=p.situation.since;must('se sabe desde cuándo, y ese día consta',p.situation.code==='sin-evidencia'?since===null:days.some(x=>x[0]===since),p.situation)
+ const more=again(edit(z=>{const s=z.sessions.at(-1);if(s&&s.date<'2026-12-20')z.sessions.push({...structuredClone(s),id:'igual',sessionId:'igual',date:'2026-12-20'})})).situation
+ must('si todo sigue igual, «desde cuándo» no se mueve',more.code!==p.situation.code||more.why!==p.situation.why||more.since===since,p.situation,more)
  if(e.conditions.every(c=>c.days.every(x=>x.date<window.from||x.asPlanned)))must('no deshace un cambio que Juan ya ha hecho en el plan',again(d,{...plan,reg:'Do3–Do6'}).recommended!=='poner-lo-que-tocas')
  if(worked(p.situation.code))must('explorar lo mismo y que no salga no cuenta como un día',again(edit(z=>extra(z,'2026-12-20',structuredClone(plan),timed({bpm:plan.bpm,sets:[{purpose:'explore',bpm:plan.bpm,ok:'0',attempt:'3',outcome:'no'}]})))).situation.code===p.situation.code,p.situation.code)
  must('la falta de datos no es un «no»',read(edit(z=>{for(const s of z.sessions)for(const r of s.results)for(const k of ['rating','sets','aimMet','returned','difficulty','strategy','ok','attempt'])delete r[k]})).conditions.every(c=>c.days.every(x=>x.value===null)))

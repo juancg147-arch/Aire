@@ -66,11 +66,11 @@ export const cases=[
  {t:'Trabajar con esfuerzo 8 el último día',days:on(['12-15',good()],['12-17',good({effort:'8'})]),hoy:'Reducir de 3 a 2 repeticiones',diseño:'exigente · esfuerzo → bajar-exigencia'},
  {t:'Esfuerzo 8 el primer día y 5 después',days:on(['12-15',good({effort:'8'})],['12-17',good({effort:'5'})]),hoy:'Reducir de 3 a 2 repeticiones',diseño:'estable · otro-dia → mantener',límite:'esfuerzo-alto'},
  {t:'Solo ha explorado, y salió',days:on(['12-15',at(96,'explore','yes',3)]),hoy:'nada',diseño:'explorado · si → consolidar'},
- {t:'Previsto ligado, tocado picado dos días',days:twice(()=>good({articulationReal:'Simple'})),hoy:'96→100 BPM + Probar 4 repeticiones en lugar de 3',diseño:'otra-condicion · plan-distinto → poner-lo-que-tocas'},
+ {t:'Previsto ligado, tocado picado dos días',days:twice(()=>good({articulationReal:'Simple'})),hoy:'96→100 BPM + Probar 4 repeticiones en lugar de 3',diseño:'otra-condicion · ya-sale → poner-lo-que-tocas'},
  {t:'Juan ya ha subido el plan a 100; la semana revisada fue a 96, como tocaba',b:{bpm:'100'},days:on(['12-15',good(),{bpm:'96'}],['12-17',good(),{bpm:'96'}]),diseño:'sin-evidencia · plan-nuevo → mantener',ofrece:['mantener']},
  {t:'En la misma semana tocaba un día a 100 y otro a 96',b:{bpm:'100'},days:on(['12-15',at(100,'consolidate','yes',3)],['12-17',good(),{bpm:'96'}]),diseño:'una-vez · primera → mantener',ofrece:['mantener','comprobar']},
  {t:'El plan no dice tempo: sale a 92 y a 96',b:{bpm:''},days:on(['12-15',at(92,'consolidate','yes',3,{rating:5})],['12-17',good()]),hoy:'Probar 4 repeticiones en lugar de 3',diseño:'estable · otro-dia → mantener'},
- {t:'Solo un fragmento, dos días bien',days:twice(()=>good({fragment:'Compases 5–8'})),diseño:'otra-condicion · fragmento → mantener',ofrece:['mantener','poner-lo-que-tocas']},
+ {t:'Solo un fragmento, dos días bien',days:twice(()=>good({fragment:'Compases 5–8'})),diseño:'otra-condicion · tramo → mantener',ofrece:['mantener']},
  {t:'Otra pausa prevista el segundo día',b:{rest:'20'},days:on(['12-15',good()],['12-17',good(),{rest:'30'}]),hoy:'nada',diseño:'estable · otro-dia → mantener'},
  {t:'«Ligado» un día y «ligado» otro',days:on(['12-15',good()],['12-17',good(),{articulation:'ligado'}]),hoy:'96→100 BPM + Probar 4 repeticiones en lugar de 3',diseño:'estable · otro-dia → mantener'},
  {t:'Consolidar y comprobar 3/3 otro día',days:on(['12-14',good()],['12-17',at(96,'check','yes',3,{rating:4})]),diseño:'estable · comprobado → mantener'},
@@ -91,17 +91,36 @@ export const cases=[
  {t:'Lo dio por dominado y dos días no sale',days:twice(bad),declared:'2026-11-20',diseño:'se-repite · no-conseguido → elige Juan'},
  {t:'Bending sin BPM: el B1 sale dos días',b:{c:2,bpm:'',sub:'',articulation:'',ref:'B1',reg:'Sol4–Do4'},days:twice(()=>take('consolidate','yes',3,{rating:5})),hoy:'nada',diseño:'estable · otro-dia → mantener'},
  {t:'Clarke: el Nº 28, que tiene su hueco, no se confunde con el 27',b:clarke,days:on(['12-15',at(88,'consolidate','yes',3)],['12-16',at(88,'consolidate','yes',3),{variant:'Nº 28'}],['12-17',at(88,'consolidate','yes',3)],['12-18',at(88,'consolidate','yes',3),{variant:'Nº 28'}]),siblings:[{variant:'Nº 28'}],diseño:'estable · otro-dia → mantener',ofrece:['mantener','explorar-un-eje']},
- {t:'Picado: tocado a 108 dos días con 100 en el plan',b:{c:6,bpm:'100',sub:'Semicorcheas',reg:'Do5',articulation:'Simple',dynamic:'mf'},days:twice(()=>at(108,'consolidate','yes',3)),diseño:'otra-condicion · plan-distinto → poner-lo-que-tocas'},
+ {t:'Picado: tocado a 108 dos días con 100 en el plan',b:{c:6,bpm:'100',sub:'Semicorcheas',reg:'Do5',articulation:'Simple',dynamic:'mf'},days:twice(()=>at(108,'consolidate','yes',3)),diseño:'otra-condicion · ya-sale → poner-lo-que-tocas'},
  {t:'Registro: Fa6 explorado con éxito',b:{c:8,bpm:'',sub:'',reg:'Do5–Mi6',dynamic:'mf'},days:on(['12-15',take('consolidate','yes',3)],['12-17',take('consolidate','yes',3)],['12-18',take('explore','yes',3),{reg:'Do5–Fa6'}]),diseño:'estable · otro-dia → consolidar-lo-explorado'},
  {t:'Pedales, que usa para relajar: una nota más explorada',b:{c:9,bpm:'',sub:'',reg:'Fa♯3–Do3',dynamic:'mf'},days:on(['12-15',take('consolidate','yes',3)],['12-17',take('consolidate','yes',3)],['12-18',take('explore','yes',3),{reg:'Fa♯3–Si2'}]),diseño:'estable · otro-dia → mantener'},
  {t:'Notas largas 16/16, dos días «Bien»',b:long,days:twice(()=>timed({rating:4,noteRoute:played(16)})),hoy:'Probar 1 s más por nota',diseño:'estable · otro-dia → mantener'},
  {t:'Notas largas: 18 s con 18 de descanso, explorado con éxito',b:long,days:on(['12-15',timed({rating:4,noteRoute:played(16)})],['12-17',timed({rating:4,noteRoute:played(16)})],['12-18',timed({rating:4,noteRoute:played(18),sets:[{purpose:'explore',outcome:'yes'}]}),{noteRoute:notes(18)}]),diseño:'estable · otro-dia → consolidar-lo-explorado'},
- {t:'Notas largas: una nota «Revisar» el último día',b:long,days:on(['12-15',timed({rating:4,noteRoute:played(16)})],['12-17',timed({rating:3,noteRoute:played(16,'Revisar')})]),hoy:'Añadir 2 s de descanso por nota',diseño:'en-curso · a-medias → mantener'}
+ {t:'Notas largas: una nota «Revisar» el último día',b:long,days:on(['12-15',timed({rating:4,noteRoute:played(16)})],['12-17',timed({rating:3,noteRoute:played(16,'Revisar')})]),hoy:'Añadir 2 s de descanso por nota',diseño:'en-curso · a-medias → mantener'},
+ // Un tramo de lo de siempre, como en un día corto: no es otra cosa, ni dice que salga entera.
+ {t:'Notas largas: un día enteras y otro solo las dos primeras',b:long,days:on(['12-15',timed({rating:4,noteRoute:played(16)})],['12-17',timed({rating:4,noteRoute:played(16).slice(0,2)}),{noteRoute:notes(16).slice(0,2)}]),diseño:'una-vez · primera → mantener'},
+ {t:'Notas largas: dos días cortos, solo las dos últimas',b:long,days:twice(()=>timed({rating:4,noteRoute:played(16).slice(1)})).map(x=>[...x,{noteRoute:notes(16).slice(1)}]),diseño:'otra-condicion · tramo → mantener',ofrece:['mantener']},
+ // Un cambio en marcha: esta semana el hueco lleva algo distinto de lo que dice la rutina.
+ {t:'En marcha, de 88 a 96: sale los dos días, y a 88 salía',rutina:{bpm:'88'},days:on(['12-08',at(88,'consolidate','yes',3),{bpm:'88'}],['12-15',good()],['12-17',good()]),diseño:'estable · otro-dia → a-la-rutina',ofrece:['mantener','a-la-rutina','volver-a-la-rutina'],desde:'2026-12-17'},
+ {t:'En marcha, de 88 a 96: sale un día',rutina:{bpm:'88'},days:on(['12-08',at(88,'consolidate','yes',3),{bpm:'88'}],['12-15',good()]),diseño:'una-vez · primera → mantener',desde:'2026-12-15'},
+ {t:'En marcha, de 88 a 96: no sale ninguno, y a 88 salía',rutina:{bpm:'88'},days:on(['12-08',at(88,'consolidate','yes',3),{bpm:'88'}],['12-15',bad()],['12-17',bad()]),diseño:'se-repite · no-conseguido → volver-a-la-rutina',desde:'2026-12-17'},
+ {t:'En marcha, de 88 a 96: sale, pero con esfuerzo 8',rutina:{bpm:'88'},days:on(['12-08',at(88,'consolidate','yes',3),{bpm:'88'}],['12-15',good()],['12-17',good({effort:'8'})]),diseño:'exigente · esfuerzo → volver-a-la-rutina'},
+ {t:'En marcha, de 104 a 96 porque a 104 no salía: sale',rutina:{bpm:'104'},days:on(['12-08',at(104,'consolidate','no',0),{bpm:'104'}],['12-15',good()],['12-17',good()]),diseño:'estable · otro-dia → volver-a-la-rutina'},
+ {t:'En marcha, de 88 a 96, sin nada anotado a 88: sale',rutina:{bpm:'88'},days:twice(good),diseño:'estable · otro-dia → elige Juan'},
+ {t:'En marcha, otro ejercicio en su sitio: sale los dos días',rutina:{exerciseId:'otro',name:'Otro'},days:twice(good),diseño:'estable · otro-dia → elige Juan',ofrece:['mantener','a-la-rutina','volver-a-la-rutina']},
+ {t:'En marcha, lo mismo con otro objetivo: sale los dos días',b:aim,rutina:{aim:''},days:twice(()=>good({aimMet:'yes'})),diseño:'conseguido · objetivo → elige Juan'},
+ {t:'En marcha, y Juan quiere avanzar: no se abre otro cambio',rutina:{bpm:'88'},days:on(['12-08',at(88,'consolidate','yes',3),{bpm:'88'}],['12-15',good()],['12-17',good()],['12-18',at(104,'explore','yes',3),{bpm:'104'}]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → a-la-rutina',ofrece:['mantener','a-la-rutina','volver-a-la-rutina']},
+ {t:'En marcha, de 88 a 96, y esta semana solo ha tocado lo de siempre',rutina:{bpm:'88'},siblings:[{bpm:'88'}],days:twice(()=>at(88,'consolidate','yes',3)).map(x=>[...x,{bpm:'88'}]),diseño:'sin-evidencia · sin-practicar → mantener',ofrece:['mantener','volver-a-la-rutina']},
+ // Lo que salió en una condición más exigente y una semana corta dejó fuera se puede retomar.
+ {t:'Clarke: a 96 salió dos días, la semana corta volvió a 88, y quiere avanzar',b:clarke,days:on(['12-08',good(),{bpm:'96'}],['12-10',good(),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → consolidar-lo-explorado'},
+ {t:'Clarke: a 96 quedó a medias, la semana corta volvió a 88, y quiere avanzar',b:clarke,days:on(['12-08',good(),{bpm:'96'}],['12-10',half(),{bpm:'96'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → explorar-un-eje'},
+ // El esfuerzo cuenta donde pasó.
+ {t:'A 96 sale tranquilo; a 104, trabajado, esfuerzo 8',days:on(['12-15',good()],['12-16',good()],['12-17',at(104,'consolidate','yes',3,{effort:'8'}),{bpm:'104'}]),ctx:{want:'desarrollar'},hoy:'nada',diseño:'estable · otro-dia → mantener',límite:'esfuerzo-alto',desde:'2026-12-16'}
 ]
 
 export function evaluate(x){
  const item={id:'a',title:'Ficticio',b:{...flex,...x.b},days:x.days},d=progressDiary([item]),b=planned(item);d.goals=[];x.tune?.(d)
- const e=estado(d,{planned:b,siblings:(x.siblings||[]).map(y=>({...b,...y}))},{now,window:x.window??week,live:x.live??null})
+ const e=estado(d,{planned:b,siblings:(x.siblings||[]).map(y=>({...b,...y})),routine:x.rutina?planned({...item,b:{...item.b,...x.rutina}}):null},{now,window:x.window??week,live:x.live??null})
  if(x.declared)e.mastery.declared={date:x.declared}
  return {d,b,e,p:progresion(e,x.ctx)}
 }
@@ -112,6 +131,7 @@ if(import.meta.url==='file://'+process.argv[1]){
   const {d,b,p}=evaluate(x);check(x,'diseño',word(p),x.diseño)
   if(x.hoy!==undefined)check(x,'hoy',today(d,b),x.hoy)
   if(x.ofrece)check(x,'ofrece',p.options.map(o=>o.code),x.ofrece)
+  if(x.desde)check(x,'desde',p.situation.since,x.desde)
   if(x.límite)assert(p.limits.includes(x.límite),x.t+' · falta el límite '+x.límite)
   if(x.pregunta)check(x,'pregunta',p.question?.code??null,x.pregunta)
   if(table)console.log('| '+[x.t,x.hoy??'—',word(p),p.options.slice(1).map(o=>o.code+(o.change?.to!=null?' ('+o.change.from+' → '+o.change.to+')':'')).join(', ')||'—'].join(' | ')+' |')

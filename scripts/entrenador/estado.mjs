@@ -61,15 +61,27 @@ function dayOf(date,attempts,open){
 const daily=(attempts,open)=>[...Map.groupBy(attempts,x=>x.date)].map(([date,xs])=>dayOf(date,xs,open))
 
 // La condición prevista, leída con los mismos ejes que lo realizado.
-const plannedAxes=b=>exerciseFacts({sessions:[{id:'previsto',done:true,date:'2000-01-01',items:[b],results:[{done:true,bpm:b.bpm||''}]}]},b,'2000-01-01').observations[0]?.axes??null
+export const plannedAxes=b=>exerciseFacts({sessions:[{id:'previsto',done:true,date:'2000-01-01',items:[b],results:[{done:true,bpm:b.bpm||''}]}]},b,'2000-01-01').observations[0]?.axes??null
+export const axesFor=technique=>{const axes=decisive(familyOf(technique));return [...['ref','variant','fragment','route'].filter(k=>!axes.includes(k)),...axes]}
+// Un tramo: el mismo estudio o el mismo recorrido de notas, solo una parte. No es otra tarea ni pide cambiar el plan.
+const perNote=['route','play','rest','dynamic'],cut=v=>v==null?null:fold(v+'').split(' · ')
+export function excerpt(keys,whole,part){
+ const same=k=>(fold(whole[k])??null)===(fold(part[k])??null),a=cut(whole.route),b=cut(part.route)
+ if(whole.fragment==null&&part.fragment!=null)return keys.every(k=>k==='fragment'||same(k))
+ if(!a||!b||b.length>=a.length)return false
+ // Cada nota puede llevar varios datos (la dinámica, p. ej., tiene varios puntos): se compara el trozo que le toca.
+ const lists=keys.filter(k=>perNote.includes(k)&&cut(whole[k])?.length%a.length===0),piece=(k,i)=>{const xs=cut(whole[k]),n=xs.length/a.length;return xs.slice(i*n,(i+b.length)*n).join(' · ')}
+ return keys.every(k=>lists.includes(k)||same(k))&&a.some((_,i)=>lists.every(k=>piece(k,i)===cut(part[k])?.join(' · ')))
+}
 
 // `planned`: el ejercicio tal como está en el plan. `siblings`: los otros huecos de la semana con el mismo ejercicio.
+// `routine`: lo que pone su rutina en ese hueco, solo si esta semana lleva otra cosa (un cambio en marcha).
 // `window`: el último periodo en que tocaba, que no siempre es la semana pasada. `live`: un resultado en curso, sin guardar.
-export function estado(d,{planned,siblings=[]},{now,window=null,live=null}={}){
+export function estado(d,{planned,siblings=[],routine=null},{now,window=null,live=null}={}){
  if(live){d={...d,sessions:[...d.sessions,{id:'en-curso',live:true,done:true,date:now,items:[planned],results:[{...live,done:true}]}]};if(window)window={...window,to:now}}
  const facts=exerciseFacts(d,planned,now),progress=exerciseProgress(facts),family=familyOf(facts.technique),axes=decisive(family)
  // Un eje que el plan deja en blanco no separa la tarea: sin BPM previsto, salir a 92 y a 96 es salir dos días. El material sí separa siempre.
- const plan=plannedAxes(planned),open=axes.filter(k=>plan[k]==null),keys=[...['ref','variant','fragment','route'].filter(k=>!axes.includes(k)),...axes.filter(k=>!open.includes(k))],idOf=x=>JSON.stringify(keys.map(k=>fold(x[k])??null))
+ const plan=plannedAxes(planned),open=axes.filter(k=>plan[k]==null),keys=axesFor(facts.technique).filter(k=>!open.includes(k)),idOf=x=>JSON.stringify(keys.map(k=>fold(x[k])??null))
  const inside=date=>!window||date>=window.from&&date<=window.to
  const whole=new Map(progress.conditions.flatMap(c=>c.wholeResult.map(x=>[record(x.ref),x]))),notes=new Map(noteFacts(d,planned,now).map(x=>[record(x.ref),byNotes(x)]))
  const sources=new Map(d.sessions.flatMap(s=>s.items.map((b,i)=>[historyKey(d,s)+'|'+i,{session:s,planned:b,result:s.results[i]}])))
@@ -95,7 +107,7 @@ export function estado(d,{planned,siblings=[]},{now,window=null,live=null}={}){
    return {date:x.date,value:x.said.value,order:before?'inmediata':others.some(r=>own.has(record(r)))?'mismo-ejercicio-ese-dia':others.length?'otro-de-la-tecnica-ese-dia':'primera',days:since(x.date),ref:x.ref}
   }),...facts.observations.filter(o=>back.has(record(o.ref))&&o.date>first.date&&of(o)[0].id===id)
    .map(o=>({date:o.date,value:o.returned==='held'?'si':'a-medias',order:'respuesta',days:since(o.date),ref:{...o.ref,order:null}}))].sort((a,b)=>a.date.localeCompare(b.date))
-  return {id,axes:Object.fromEntries(keys.map(k=>[k,xs[0].axes[k]])),planned:id===planId?'este':elsewhere.has(id)?'otro':null,days,last,streak,
+  return {id,axes:Object.fromEntries(keys.map(k=>[k,xs[0].axes[k]])),planned:id===planId?'este':elsewhere.has(id)?'otro':null,part:excerpt(keys,plan,xs[0].axes),days,last,streak,
    explored:daily(xs.filter(x=>x.purpose==='explore'),open),checks,check:checks.filter(x=>x.order!=='inmediata').at(-1)??null}
  })
  const focus=conditions.find(c=>c.planned==='este')??null
@@ -103,20 +115,19 @@ export function estado(d,{planned,siblings=[]},{now,window=null,live=null}={}){
  // La respuesta al objetivo vale para ese mismo texto. Si Juan lo cambia, la anterior no dice nada del nuevo.
  const text=fold(planned.aim||'')||null,answers=!text?[]:facts.observations.filter(o=>fold(o.aim||'')===text&&o.aimMet&&(!focus||of(o).some(a=>a.id===focus.id))),answer=answers.at(-1)
  const run=[];for(const o of answers.toReversed()){if((o.aimMet==='yes')!==(answer.aimMet==='yes'))break;run.unshift(o)}
- const objective=text?{text:planned.aim,met:answer?byOutcome[answer.aimMet]:null,date:answer?.date??null,days:new Set(run.map(o=>o.date)).size,refs:run.map(o=>({...o.ref,order:null})),changed:facts.observations.some(o=>o.aim&&fold(o.aim)!==text)}:null
+ const objective=text?{text:planned.aim,met:answer?byOutcome[answer.aimMet]:null,date:answer?.date??null,dates:[...new Set(run.map(o=>o.date))],refs:run.map(o=>({...o.ref,order:null})),changed:facts.observations.some(o=>o.aim&&fold(o.aim)!==text)}:null
 
  const again=objective?.met==='si'&&focus?.last?.value==='si'?focus.days.filter(x=>x.value==='si'&&x.date>run[0].date).at(-1):null
 
  const signals=[],signal=(code,scope,refs,more={})=>{if(refs.length)signals.push({code,scope,refs:unique(refs),...more})},recent=facts.observations.filter(o=>inside(o.date))
- // Esfuerzo de 7 o más, como hoy (result-data.mjs:72). Explorando solo frena; trabajando, puede pedir bajar si es lo último.
- const loads=recent.map(o=>{const xs=of(o),tried=xs.filter(a=>a.purpose==='explore'),only=xs.length>0&&tried.length===xs.length
-  return {ref:o.ref,work:only?null:peak([...xs.filter(a=>a.purpose!=='explore'),...(tried.length?[]:[{effort:o.effort}])]),tried:peak([...tried,...(only?[{effort:o.effort}]:[])])}}),worked=loads.filter(x=>x.work!=null)
- signal('esfuerzo-alto','ejercicio',worked.slice(-1).filter(x=>x.work>=7).map(x=>x.ref),{when:'ultimo'})
- signal('esfuerzo-alto','ejercicio',worked.slice(0,-1).filter(x=>x.work>=7).map(x=>x.ref),{when:'antes'})
- signal('esfuerzo-alto','ejercicio',loads.filter(x=>x.tried>=7).map(x=>x.ref),{when:'explorando'})
+ // Esfuerzo de 7 o más, como hoy (result-data.mjs:72). Solo pide bajar si es lo último de esa misma condición; explorando, o en otra, solo frena.
+ // El esfuerzo del registro entero es de una condición si no hubo más; si hubo varias, no se sabe de cuál.
+ const loads=facts.observations.map(o=>{const xs=of(o),group=a=>a.purpose==='explore'?'tried':a.id===planId?'own':'other',kinds=new Set(xs.map(a=>group(a)+a.id)),whole=kinds.size===1?group(xs[0]):'other'
+  return {ref:o.ref,date:o.date,...Object.fromEntries(['own','tried','other'].map(k=>[k,peak([...xs.filter(a=>group(a)===k),...(k===whole?[{effort:o.effort}]:[])])]))}}),fresh=loads.filter(x=>inside(x.date)),worked=fresh.filter(x=>x.own!=null),high=(xs,k)=>xs.filter(x=>x[k]>=7),all=loads.filter(x=>x.own!=null&&x.date<=worked.at(-1)?.date)
+ for(const [when,xs] of [['ultimo',high(worked.slice(-1),'own')],['antes',high(worked.slice(0,-1),'own')],['explorando',high(fresh,'tried')],['otra-condicion',high(fresh,'other')]])signal('esfuerzo-alto','ejercicio',xs.map(x=>x.ref),{when,...(when==='ultimo'?{date:all[all.findLastIndex(x=>x.own<7)+1]?.date}:{})})
  signal('aviso-fatiga','sesion',d.sessions.filter(s=>s.done&&inside(s.date)&&s.date<=now&&reachesLimit(finalFatigue(s),d.fatigueLimit)).map(s=>({sessionId:historyKey(d,s),index:null})))
  for(const xs of Map.groupBy(facts.observations.filter(o=>o.difficulty),o=>fold(o.difficulty)).values()){
-  const days=new Set(xs.map(o=>o.date)).size;if(days>1&&xs.some(o=>inside(o.date)))signal('misma-dificultad','ejercicio',xs.map(o=>o.ref),{text:xs.at(-1).difficulty,days})
+  const dates=[...new Set(xs.map(o=>o.date))];if(dates.length>1&&xs.some(o=>inside(o.date)))signal('misma-dificultad','ejercicio',xs.map(o=>o.ref),{text:xs.at(-1).difficulty,days:dates.length,date:dates[1]})
  }
  // El último paso a más que dio él entre dos condiciones que salieron, en un eje con números.
  const came=conditions.filter(c=>c.days.some(x=>x.value==='si')).map(c=>({axes:c.axes,date:c.days.find(x=>x.value==='si').date})).sort((a,b)=>a.date.localeCompare(b.date)),steps=[]
@@ -126,11 +137,14 @@ export function estado(d,{planned,siblings=[]},{now,window=null,live=null}={}){
  }
  const each=recent.map(o=>{const {session,planned:b,result}=sources.get(record(o.ref)),minutes=+(session.prescription?.[b.planIndex]?.min??b.min)||null
   return {date:o.date,play:o.times.play,rest:o.times.rest,total:o.times.total,planned:minutes,ended:session.live?'en-curso':session.partial||!result.done?'interrumpido':minutes&&o.times.total!=null&&o.times.total<minutes*60?'antes':'completo',ref:{...o.ref}}})
+ // Un cambio en marcha: qué cambia frente a la rutina y cómo salió lo de siempre la última vez.
+ const usual=routine&&estado(d,{planned:routine},{now,window}),home=usual?.conditions.find(c=>c.id===usual.focus)
+ const change=usual&&{exerciseId:usual.exercise.id,kind:usual.exercise.id!==facts.exerciseId?'ejercicio':axesFor(facts.technique).some(k=>(fold(usual.plan[k])??null)!==(fold(plan[k])??null))?'condicion':'enfoque',last:home?.last?{date:home.last.date,value:home.last.value}:null}
  const gaps=[!facts.observations.length&&'sin-registros',facts.observations.length&&!recent.length&&'sin-registros-en-el-periodo',
   recent.length&&!conditions.some(c=>[...c.days,...c.explored].some(x=>x.value&&inside(x.date)))&&'sin-resultado',facts.observations.length&&!focus&&'condicion-prevista-sin-registros',
   focus?.days.some(x=>inside(x.date)&&x.unconfirmed.length)&&'tempo-sin-confirmar',focus?.checks.some(x=>x.order.endsWith('ese-dia'))&&'sin-orden-ese-dia',
   each.some(x=>x.total==null)&&'sin-tiempo',progress.conflicts.length&&'contradictorio',progress.unattributed.length&&'sin-atribuir',!objective?'sin-objetivo':!objective.met&&'objetivo-sin-responder'].filter(Boolean)
- return {version:0,asOf:now,window,exercise:{id:facts.exerciseId,technique:facts.technique,practice:facts.practice,known:facts.observations.length>0},family,keys,open,plan,planId,focus:focus?.id??null,conditions,objective,
+ return {version:0,asOf:now,window,exercise:{id:facts.exerciseId,technique:facts.technique,practice:facts.practice,known:facts.observations.length>0},family,keys,open,plan,planId,routine:change,focus:focus?.id??null,conditions,objective,
   mastery:{declared:null,basis:again?unique([...objective.refs,...again.refs]):null},signals,helped:facts.observations.filter(o=>o.strategy).map(o=>({text:o.strategy,difficulty:o.difficulty,date:o.date,ref:{...o.ref}})),steps,exposure:{each},
   register:registerProgress(facts).facets.map(x=>({facet:x.key,note:x.last.note,date:x.last.date,refs:x.refs})),gaps,conflicts:progress.conflicts}
 }
