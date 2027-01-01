@@ -1597,7 +1597,7 @@ main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 /* Semana y mes: el día elegido se abre en el campo. */
 .calendarB2:not(.weekB2) .calendarHeadB2.calendarHeadB2{flex-wrap:nowrap;margin:16px 0 8px;min-height:52px}
 /* Inicio en el teléfono: con «Hoy» y el mes en otro renglón, la cabecera mide lo mismo y la tira de días no se mueve. */
-@media(max-width:720px){.weekB2 .calendarHeadB2.calendarHeadB2{min-height:3rem;margin-bottom:2px}.weekB2 .calendarHeadB2 small{line-height:1.14}}.calendarHeadB2 small>i{font-style:normal}@media(max-width:340px){.guide203 .breath{display:none}.say206.say206>button{padding-inline:9px}.weekB2 .calendarHeadB2.calendarHeadB2 h2{font-size:1.25rem}.weekB2 .calendarHeadB2 small>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:720px){.weekB2 .calendarHeadB2.calendarHeadB2{min-height:3rem;margin-bottom:2px}.weekB2 .calendarHeadB2 small{line-height:1.14}}.calendarHeadB2 small>i{font-style:normal}@media(max-width:340px){.guide203 .breath{display:none}.say206.say206>button{padding-inline:9px}.weekB2 .calendarHeadB2.calendarHeadB2 h2{font-size:1.1rem;white-space:nowrap}.weekB2 .calendarHeadB2 small>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .calendarB2:not(.weekB2) .calendarHeadB2 h2{font-size:1.42rem;font-weight:640;letter-spacing:-.035em;line-height:1.1}.scheduleGridB2 .calendarHeadB2 small{display:block;margin-top:3px;font-size:.98rem}
 .calendarB2:not(.weekB2) .calendarActionsB2 button{min-width:44px;border:0;background:transparent;color:var(--ink)}.calendarB2:not(.weekB2) .calendarActionsB2 .flat{padding-inline:8px;color:var(--green)}
 .weekPlan192{overflow-anchor:none}

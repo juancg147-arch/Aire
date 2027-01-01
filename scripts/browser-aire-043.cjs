@@ -30,7 +30,7 @@ async function quiet(browser,[name,device],file){
    assert.match(await says(),/^Toca/);const first=await at(),same=async x=>assert.equal(await at(),first,mode+': se mueve '+x)
    await p.clock.fastForward(seconds*1000);await p.waitForTimeout(300);assert.match(await says(),/^Descansa/);await same('al empezar el descanso')
    await button('Añadir 10 s de descanso').click();await same('al alargar el descanso');await button(/^Pausar/).click();await same('al pausar');await button(/^Seguir/).click()
-   await p.evaluate(()=>{for(const hidden of [true,false]){Object.defineProperty(document,'hidden',{value:hidden,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}});assert.match(await says(),/^Pausa al ocultar/);await same('al volver a la aplicación')
+   await p.evaluate(()=>{for(const hidden of [true,false]){Object.defineProperty(document,'hidden',{value:hidden,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}});await p.locator('.say206 p',{hasText:/^Pausa al ocultar/}).waitFor();await same('al volver a la aplicación')
    await button('Siguiente nota').click();assert.match(await says(),/^En pausa/);await same('al pasar a la nota siguiente')
   }
   // En el descanso de la última nota, el mismo botón lo termina y quedan todas para anotar.
