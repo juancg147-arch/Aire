@@ -1,7 +1,7 @@
 // Propiedades del diseño con rutinas, tiempos y decisiones al azar (semilla fija). Busca fallos, no los esconde.
 // Uso: node scripts/entrenador/comprobar.mjs   (termina con error si alguna no se cumple)
 import {dayOptions,everything,functionsOf,least,pack,whole} from './dia.mjs'
-import {buildWeek,changeAvailability,matrix,rebuildRest,rotation,sessionsFor} from './semana.mjs'
+import {buildDay,buildWeek,changeAvailability,matrix,rebuildRest,rotation,sessionsFor,shorts} from './semana.mjs'
 import {weekdays} from './datos.mjs'
 import {alternatives,preview} from '../../app/session-adjust.mjs'
 
@@ -52,6 +52,9 @@ for(let t=0;t<WEEKS;t++){
  for(const d of a.week){
   must(d.total<=d.T,'cada día cabe',{t,d});must(d.T>0||!d.slots.length,'un día sin tiempo no lleva nada',{t})
   must(new Set(d.slots.map(s=>s.key)).size===d.slots.length,'nada se repite el mismo día',{t});must(d.how==='mantener'||!d.added.length,'lo añadido espera si la sesión no cabe entera',{t})
+  // Con lo de siempre cabía la base: lo decidido no puede quitar ninguna función. Espera a otro día.
+  const usual=d.T&&d.session?buildDay(sessions.find(x=>x.title===d.session),{date:d.date,day:d.day,available:d.available,inside:d.inside},[],shorts(sessions)):null
+  if(usual?.complete)must(usual.base.every(f=>d.base.includes(f)),'lo decidido no quita una función de la base que cabía',{t,d:d.date})
   const s=main.find(x=>x.title===d.session);if(s&&d.T&&d.complete)must(functionsOf(s.slots,true).every(f=>d.base.includes(f)),'la base está cuando cabe',{t})
   for(const id of decisions.filter(x=>a.plan.get(x.id).includes(d.date)).map(x=>x.id))must(d.slots.some(s=>s.decided===id)||d.lost.includes(id),'lo decidido que no entra se dice',{t,id})
  }

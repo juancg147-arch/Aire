@@ -15,10 +15,10 @@ export const functionsOf=(slots,base=false)=>[...new Set(slots.filter(s=>!base||
 // y juntas no pasan de su tanda más larga: entre dos tandas intactas, su descanso no se toca.
 const workOf=slots=>slots.reduce((m,s)=>m.set(s.group,(m.get(s.group)??0)+s.min),new Map())
 export function pack(slots,session){
- const was=workOf(session.slots),merged=[]
+ const was=workOf(session.usual??session.slots),merged=[] // siempre frente a su rutina, también si lleva algo decidido
  for(const [group,work] of workOf(slots)){
   const cut=work<(was.get(group)??0),last=merged.at(-1)
-  if(last&&(last.cut||cut)&&last.work+work<=session.cap){last.work+=work;last.cut=cut}else merged.push({work,cut})
+  if(last&&(last.cut||cut)&&last.work+work<=session.cap){last.work+=work;last.cut=cut;last.from.push(group)}else merged.push({work,cut,from:[group]})
  }
  return {groups:merged,total:merged.reduce((n,g)=>n+g.work,0)+Math.max(0,merged.length-1)*session.pause}
 }

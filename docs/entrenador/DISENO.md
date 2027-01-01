@@ -123,6 +123,10 @@ flowchart TD
 | Dosis, pasos y orden que ya usas | El historial |
 | Compatibilidad | `weeklyPlans[].targets` se rellena con los minutos que salen de los huecos, para que lo anterior siga leyendo |
 
+**Comprobado con las funciones de la aplicación** (`guardado.mjs`): 1500 semanas al azar, 8332 días. Se escriben, el diario sigue siendo válido, se leen igual y el planificador de hoy no añade nada encima.
+
+**Saber qué has cambiado a mano tampoco pide un campo nuevo.** Un día está «editado» cuando no coincide con lo que Aire pondría con ese tiempo y ese contenido. Si cambias un ejercicio por otro, eso es una decisión tuya y se respeta como tal. Si lo que cambió fue tu rutina, lo dice y pregunta: no lo pisa.
+
 **Caducidad.** Cada decisión caduca sola. Si cambia algo de lo que depende (su hueco, sus días o el ejercicio en que se apoya), se vuelve a calcular: si sale lo mismo, sigue valiendo; si no, se enseña la nueva y qué ha cambiado. Lo ya aceptado se queda en sus días. Una propuesta de fuera no se puede recalcular: conserva la huella que ya exige la bandeja (`slotId` y `revision`).
 
 **Qué personaliza sin preguntarte nada** (R):
@@ -155,7 +159,7 @@ Los huecos entran por rondas y quedan siempre en tu orden:
 | 2 | La base recupera su dosis habitual, y después sus repeticiones |
 | 3 | Lo posterior: Arban, doble y triple… |
 
-Lo que no cabe se salta entero. Nunca se corta una serie ni se baja de una dosis que ya uses. Lo que hayas decidido trabajar esta semana ocupa el sitio de su función; lo que iba añadido espera a un día con sitio.
+Lo que no cabe se salta entero. Nunca se corta una serie ni se baja de una dosis que ya uses. Lo que hayas decidido trabajar esta semana ocupa el sitio de su función. Si no cabe, o dejaría fuera algo de tu base que sí cabía, ese día va lo de siempre. Lo que iba añadido espera a un día con sitio.
 
 | Opción | Qué es | Cuándo |
 | --- | --- | --- |
@@ -223,7 +227,7 @@ En las dos: lo hecho no cambia, un día que hayas rehecho a mano no se pisa (si 
 - **Nada sube solo.** Más disponibilidad no es más carga: es sitio para elegir.
 - **Semana más ligera:** siempre disponible, con las mismas reglas: tu base con tus dosis cortas y sin novedades. Solo se recomienda si saltan los avisos que tú hayas puesto (`fatigue.mjs`) o lo dices.
 - **Margen:** opcional. Por defecto, ninguno. Aire cuenta cuánto se alargan tus sesiones y tú decides si reservar.
-- **Ensayos y clases:** una sola pregunta por evento, «¿va dentro de tus horas de estudio?». La respuesta cambia el tiempo de ese día.
+- **Ensayos y clases:** una sola pregunta por evento, «¿va dentro de tus horas de estudio?». Se guarda el tiempo que te queda ese día, así que no hace falta ningún dato nuevo.
 
 ## 7. Varias semanas
 
@@ -293,7 +297,7 @@ Nadie elige el momento ni se guarda: se lee de lo que has aceptado. Encaja con l
 1. Fuera lo que no cabe o ya está previsto. Se cuenta cuántos son.
 2. Como mucho **tres, de tipos distintos**. El resto, en «Ver más».
 3. Lo que empata se enseña como igual: «2 más sin diferencias conocidas». Aire no elige por ti.
-4. Lo que no está descrito va aparte. **Nunca «no apto»:** en flexibilidad son 16 de 29 fichas, y en articulación 11 de 16.
+4. Lo que no está descrito va aparte. **Nunca «no apto»:** en articulación son 6 de 11 materiales; en registro, 3 de 4.
 5. Pregunta «¿para qué?» solo si la respuesta cambia lo que se enseña.
 
 *Ejemplo.* Sobran 10 minutos y quieres articulación. Pregunta: «¿igualdad de la lengua, continuidad o precisión de dedos?». Con «igualdad», quedan Gekker · Fluidez con Clarke II y Gekker · El minuto de articulación. Aparte, seis sin describir.
@@ -367,6 +371,8 @@ Más adelante, con tu permiso, convendría que leyera la interpretación de Aire
 
 ## 12. Cómo se comprueba
 
+Tres guiones, en menos de medio minuto cada uno: `comprobar.mjs` (reglas), `guardado.mjs` (encaje con los datos de hoy, §3) y `cuatro-semanas.mjs` (§11).
+
 `node scripts/entrenador/comprobar.mjs` genera rutinas, tiempos y decisiones al azar (semilla fija) y termina con error si algo no se cumple. Resultado: **20 000 días, 5 000 semanas y 2 000 rotaciones, sin fallos.** Al romper a propósito trece reglas, una por una, las trece se detectan.
 
 | Un día | Una semana |
@@ -374,7 +380,7 @@ Más adelante, con tu permiso, convendría que leyera la interpretación de Aire
 | «Dejarlo como está» existe siempre | Da igual en qué orden se acepta |
 | Cabe, en tu orden | Recalcular sin cambios no cambia nada |
 | No inventa dosis ni corta series | Cambiar un día no toca los demás |
-| La base está siempre que cabe | Deshacer devuelve el plan |
+| La base está siempre que cabe, también con algo decidido | Deshacer devuelve el plan |
 | Más tiempo no quita una función de la base | Lo editado a mano no se pisa, y avisa |
 | Lo añadido espera si tu sesión no cabe entera | Lo aceptado no se mueve por otro día |
 | Nada se repite el mismo día | Lo que se cae se dice |
@@ -458,7 +464,7 @@ Cada paso de la fase 4 quita lo que sustituye. Nunca dos lógicas a la vez en la
 - **Si no cuentas cómo fue, no lo sabe.** El registro puede ser mínimo, pero sin él solo hay presencia.
 - **La biblioteca manda en la selección.** Donde las fichas están vacías, el entrenador no puede explicar por qué un ejercicio y no otro.
 - **La transferencia entre capacidades** (si mejorar Clarke ayuda a Arban) no se afirma nunca.
-- **El prototipo no es la aplicación.** Usa huecos simplificados. Falta probarlo con planes reales, con el diario de verdad de Juan (solo él) y en iPhone e iPad.
+- **El prototipo no es la aplicación.** El guardado está probado con planes reales de Aire y datos inventados. Falta con el diario de Juan, que solo puede probar él, y en iPhone e iPad.
 
 ## Trazabilidad
 

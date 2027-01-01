@@ -10,10 +10,12 @@ export const fresh=()=>migrate(null)
 // 1. La rutina que trae Aire de serie, leída de la aplicación.
 const byTechnique={1:'largas',2:'bending',3:'flujo',4:'flexibilidad',5:'dedos',6:'picado simple',8:'registro',9:'pedales'},base=new Set(['largas','bending','flujo','pedales','flexibilidad','dedos','picado simple'])
 // La técnica 7 reúne funciones distintas. Aquí se separan por el nombre; en Aire lo diría la faceta del material.
-const fnOf=b=>b.c!==7?byTechnique[b.c]:/picado/i.test(b.name)?'doble y triple':/arpegio/i.test(b.name)?'arpegios':/intervalo/i.test(b.name)?'intervalos':'escalas'
+export const fnOf=b=>b.c!==7?byTechnique[b.c]:/picado/i.test(b.name)?'doble y triple':/arpegio/i.test(b.name)?'arpegios':/intervalo/i.test(b.name)?'intervalos':'escalas'
 const id=b=>b.method+'|'+b.name
-export function appRoutine(){
- const plans=fresh().cycles[0].plans,used={}
+export const appRoutine=()=>sessionsOf(fresh().cycles[0].plans)
+// Un plan real de Aire leído como sesión de huecos. `used`: los minutos ya previstos con ese ejercicio.
+export function sessionsOf(plans){
+ const used={}
  for(const p of plans)for(const b of p.items)(used[id(b)]??=new Set()).add(+b.min)
  return plans.map((p,n)=>({title:(n+1)+' · '+p.title,total:total(p),pause:Math.max(...p.groups.map(g=>+g.pause)),
   cap:Math.max(...p.groups.map((_,g)=>p.items.filter(b=>b.group===g).reduce((n,b)=>n+ +b.min,0))),

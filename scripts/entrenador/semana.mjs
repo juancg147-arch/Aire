@@ -1,6 +1,6 @@
 // Diseño del entrenador (#178), partes D y E: la semana. Prototipo aislado con datos ficticios.
 // La semana es una función pura de la base, el tiempo, lo decidido y lo editado a mano: recalcular sin cambios no cambia nada.
-import {dayOptions,functionsOf,pack} from './dia.mjs'
+import {dayOptions,functionsOf} from './dia.mjs'
 
 // Una sesión es versión corta de otra si no añade ninguna función ni dedica más a ninguna. Sin etiquetas ni umbral.
 const dose=s=>s.slots.reduce((m,x)=>m.set(x.fn,(m.get(x.fn)??0)+x.min),new Map())
@@ -31,17 +31,25 @@ export function sessionsFor(days,main,last=[]){
 const canonical=xs=>[...xs].sort((a,b)=>(a.mode==='en-lugar'?0:1)-(b.mode==='en-lugar'?0:1)||(a.by==='profesor'?0:1)-(b.by==='profesor'?0:1)||a.id.localeCompare(b.id))
 const closed=(d,session,T,extra={})=>({...d,T,session:session?.title??null,how:null,slots:[],total:0,free:T,base:[],functions:[],out:[],less:[],added:[],lost:[],complete:true,...extra})
 
+const withDecisions=(session,xs)=>{
+ const s={...session,usual:session.slots,slots:session.slots.map(x=>({...x}))},work=xs=>xs.reduce((n,x)=>n+x.min,0)
+ for(const t of xs){const x=s.slots.find(x=>x.fn===t.fn&&!x.decided);if(x)Object.assign(x,{key:x.key+' ⇒ '+t.id,decided:t.id,...(t.min?{min:t.min,used:t.used??[t.min]}:{})})}
+ s.total=session.total+work(s.slots)-work(session.slots) // con su tiempo, sus descansos no se tocan
+ return s
+}
 // Un día: su sesión, las decisiones que tiene asignadas y su tiempo. Nada más puede cambiarlo.
 export function buildDay(session,d,decisions=[],own=[]){
  const T=time(d),mine=canonical(decisions)
  if(!session||T===0)return closed(d,session,T,{lost:mine.map(t=>t.id)})
- const s={...session,slots:session.slots.map(x=>({...x}))},taken=new Set()
- for(const t of mine)if(t.mode==='en-lugar'&&!taken.has(t.fn)){ // un cambio por función y día
-  const x=s.slots.find(x=>x.fn===t.fn)
-  if(x){taken.add(t.fn);Object.assign(x,{key:x.key+' ⇒ '+t.id,decided:t.id,...(t.min?{min:t.min,used:t.used??[t.min]}:{})})}
+ // Cada decisión ocupa su hueco solo si cabe y no deja fuera una función de la base que cabía con lo de siempre. Si no, ese día espera.
+ const pick=xs=>{const s=withDecisions(session,xs),r=dayOptions(s,T,own);return {...r,o:r.options.find(x=>x.id===r.recommended)}}
+ let now=pick([])
+ const swaps=[]
+ for(const t of mine)if(t.mode==='en-lugar'&&!swaps.some(x=>x.fn===t.fn)){ // un cambio por función y día
+  const next=pick([...swaps,t])
+  if([...swaps,t].every(x=>next.o?.slots.some(s=>s.decided===x.id))&&(next.complete||!now.complete)){swaps.push(t);now=next}
  }
- s.total=s.slots.some((x,i)=>x.min!==session.slots[i].min)?pack(s.slots,s).total:session.total
- const {options,recommended,complete}=dayOptions(s,T,own),o=options.find(x=>x.id===recommended)
+ const {o,complete}=now
  // Menos tiempo que el ejercicio más corto: no se planifica nada, y se dice.
  if(!o)return closed(d,session,T,{how:'no-cabe',complete:false,lost:mine.map(t=>t.id)})
  const slots=o.slots.slice(),added=[];let used=o.total

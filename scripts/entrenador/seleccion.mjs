@@ -71,6 +71,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
  console.log('Fichas',entries.length,'· con unidad de guía',entries.filter(e=>e.source?.unit).length,'· materiales distintos',all.length,'· con más de una ficha',all.filter(m=>m.entries.length>1).length)
  console.log('Con objetivo documentado: por ficha',entries.filter(e=>profiles.get(e.id).primaryObjective).length,'· por material',entries.filter(e=>objective(e.id)).length)
  console.log('En la rutina de Aire ('+mine.length+' ejercicios): por ficha',mine.filter(i=>profiles.get(i)?.primaryObjective).length,'· por material',mine.filter(objective).length)
+ console.log('Materiales sin describir:',Object.keys(techniques).map(f=>{const xs=all.filter(m=>m.fns.includes(f));return f+' '+xs.filter(m=>!m.objective).length+' de '+xs.length}).join(' · '))
  console.log('«Siguiente del libro» se puede decir en',all.filter(m=>printedNext(all,m)).length,'de',all.length,'materiales')
  const pick=(method,name)=>routine.find(b=>b.method.includes(method)&&name.test(b.name)),clarke=entries.find(e=>e.b.method.includes('Clarke')&&/Estudio II\b(?!I)/.test(e.b.name)).b,ctx={now:'2027-01-11',inUse:new Set(mine)}
  const print=(title,r)=>{
