@@ -1,5 +1,5 @@
 // UI-only navigation: no changes to the diary, prescriptions or history.
-export const sectionLabel=tab=>({0:'Estudio',1:'Planificación',2:'Biblioteca',3:'Evolución',4:'Ajustes',5:'Inicio'})[tab]||'Inicio'
+export const sectionLabel=(tab,view=0)=>tab===3&&[1,2].includes(view)?'Diario':({0:'Estudio',1:'Planificación',2:'Métodos',3:'Evolución',4:'Ajustes',5:'Inicio',estudio:'Elegir estudio',entrenador:'Entrenador',herramientas:'Herramientas'})[tab]||'Inicio'
 export function routeKey(r){
  switch(r.tab){
   case 0:return JSON.stringify([0,r.pid])
