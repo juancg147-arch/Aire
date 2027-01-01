@@ -1531,12 +1531,12 @@ section{border-color:transparent;background:var(--fog)}.study section.solo{paddi
 
 /* La barra: el trazo de una nota larga señala dónde estás. */
 .shell81 nav[aria-label="Navegación principal"] button{position:relative}
-/* La negrita de lo elegido ensancha el rótulo; 6 milésimas menos entre letras lo dejan igual y nada se corre. */
 .shell81 nav[aria-label="Navegación principal"] .navRail184 button::before{content:"";position:absolute;left:50%;bottom:3px;width:34px;height:5px;margin-left:-17px;border-radius:50%;background:var(--ink);transform:scaleX(0);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
-.shell81 nav[aria-label="Navegación principal"] .navRail184 button.sel{background:none;color:var(--ink);font-weight:640;letter-spacing:-.011em}
+.shell81 nav[aria-label="Navegación principal"] .navRail184 button.sel{background:none;color:var(--ink);font-weight:640}
 .shell81 nav[aria-label="Navegación principal"] .navRail184 button.sel::before{transform:none}
-/* Cada rótulo reserva el ancho de su negrita: al elegir un destino, los de al lado no se corren. */
-.navRail184 button>span{display:grid;justify-items:center}.navRail184 button>span::after{content:attr(data-label);height:0;overflow:hidden;visibility:hidden;font-weight:640}
+/* Lo elegido va en negrita. Cada rótulo reserva ya ese ancho: al elegir, los de al lado no se corren. */
+:is(.navRail184,.navProfile184,.rail205) button>span{display:grid;justify-items:center}:is(.navRail184,.navProfile184,.rail205) button>span::after,:is(.planHead200+.tabset,.tabs716) button::before{content:attr(data-label);height:0;overflow:hidden;visibility:hidden;font-weight:640}
+:is(.planHead200+.tabset,.tabs716) button{flex-direction:column;align-items:flex-start;gap:0}.tabs716 button>span{position:absolute;left:100%}
 .shell81 nav.navProfile184 button{position:relative}.shell81 nav.navProfile184 button::before{content:"";position:absolute;left:50%;bottom:-2px;width:30px;height:5px;margin-left:-15px;border-radius:50%;background:var(--ink);transform:scaleX(0);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
 .shell81 nav.navProfile184 button.sel{background:none;color:var(--ink);font-weight:640}.shell81 nav.navProfile184 button.sel::before{transform:none}
 /* Todas las secciones: una lista, como las demás. */
@@ -1550,7 +1550,7 @@ section{border-color:transparent;background:var(--fog)}.study section.solo{paddi
 .rail205::-webkit-scrollbar{display:none}
 .rail205 button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:56px;min-height:0;margin:0;padding:6px 0;border:0;border-radius:18px;background:none;color:var(--muted);font-size:.88rem;font-weight:500;line-height:1.15;scroll-snap-align:start}
 .rail205 .tech203.tech203{width:56px;height:56px;padding:7px;border-radius:50%;background:var(--sage);color:var(--ink);transition:background-color .28s,color .28s}
-.rail205 button[aria-pressed=true]{color:var(--ink);font-weight:640;letter-spacing:-.0155em}.rail205 button[aria-pressed=true] .tech203{background:#0d3931;color:#f0cf8b}
+.rail205 button[aria-pressed=true]{color:var(--ink);font-weight:640}.rail205 button[aria-pressed=true] .tech203{background:#0d3931;color:#f0cf8b}
 .libraryB5{gap:10px}.libLinks202>button[aria-pressed]{gap:5px;border:0;background:none}.libLinks202>button.chosen{color:var(--ink);font-weight:640}.libLinks202>.chosen svg{fill:currentColor}
 .plain202>.libCardB5.libCardB5{padding:8px 0!important}
 .libCardB5 .libOpenB5>span{gap:1px}
@@ -1604,7 +1604,7 @@ main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 /* Plan: las tres vistas son palabras; la raya corta dice en cuál estás. */
 .planHead200.planHead200{margin-bottom:0}
 .planHead200+.tabset.tabset{gap:clamp(18px,6vw,30px);width:max-content;max-width:100%;margin:0 0 12px;padding:0;border-radius:0;background:none}.planHead200+.slide203::before{display:none}
-.planHead200+.tabset.tabset button{position:relative;flex:none;min-height:50px;padding:0 0 4px;border-radius:8px;font-size:min(1.24rem,5.4vw);font-weight:550;letter-spacing:-.025em}.planHead200+.tabset.tabset .current{font-weight:640;letter-spacing:-.031em}
+.planHead200+.tabset.tabset button{position:relative;flex:none;min-height:50px;padding:0 0 4px;border-radius:8px;font-size:min(1.24rem,5.4vw);font-weight:550;letter-spacing:-.025em}.planHead200+.tabset.tabset .current{font-weight:640}
 .planHead200+.tabset button::after{content:"";position:absolute;left:0;bottom:3px;width:34px;height:5px;border-radius:50%;background:var(--ink);transform:scaleX(0);transform-origin:0;transition:transform .3s cubic-bezier(.3,.8,.25,1)}.planHead200+.tabset .current::after{transform:none}
 /* El aviso de la semana guardada ocupa su propio renglón y no descoloca la barra. */
 .planBar202>div:not(.tabset){display:contents}.planBar202 .w71notice.w71notice{order:9;flex:1 0 100%;margin:0}
@@ -1801,7 +1801,7 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 .week205Field strong small{display:inline;color:inherit;font-family:var(--editorial);font-size:1rem;font-weight:550;letter-spacing:-.01em}.week205Field .w71summary span{margin-top:5px;overflow-wrap:normal;color:var(--field-text);font-size:.98rem;line-height:1.2}
 .week205Field .note{margin:0 0 12px;color:var(--field-text);font-size:1rem}.week205Field>.wide.flat{justify-content:space-between;min-height:56px;margin:0;padding:0;border-top:1px solid #a9c4b5;border-radius:0;color:var(--ink);font-size:1.1rem;font-weight:600;text-align:left}
 .w71 .tabs716{display:flex;gap:clamp(14px,7vw,26px);margin:22px 0 4px;padding:0;border-radius:0;background:none}
-.w71 .tabs716 button{position:relative;flex:none;min-height:50px;padding:0 0 8px;border:0;border-radius:0;background:none;color:var(--muted);font-size:min(1.22rem,6.2vw);font-weight:500;letter-spacing:-.02em}.w71 .tabs716 button[aria-pressed=true]{background:none;box-shadow:none;color:var(--ink);font-weight:640;letter-spacing:-.03em}
+.w71 .tabs716 button{position:relative;flex:none;min-height:50px;padding:0 0 8px;border:0;border-radius:0;background:none;color:var(--muted);font-size:min(1.22rem,6.2vw);font-weight:500;letter-spacing:-.02em}.w71 .tabs716 button[aria-pressed=true]{background:none;box-shadow:none;color:var(--ink);font-weight:640}
 .w71 .tabs716 button::after{content:"";position:absolute;left:0;bottom:3px;width:34px;height:5px;border-radius:50%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.w71 .tabs716 button[aria-pressed=true]::after{transform:none}
 .w71 .pane716 h3{margin:22px 0 0;font-size:1.3rem;font-weight:640;letter-spacing:-.03em}.w71 .pane716>:first-child>div:first-child>h3,.w71 .pane716>h3:first-child{margin-top:12px}.w71 .note{font-size:1rem}
 /* Los días, como en Inicio. */

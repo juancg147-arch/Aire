@@ -40,7 +40,7 @@ export function Sheet({title,close,children,page=false}){
  return <dialog className={page?"pageSheet":undefined} ref={ref} onCancel={e=>{e.preventDefault();close()}}><div className="row sheethead"><h2>{title}</h2><button aria-label="Cerrar" onClick={close}><X size={20}/></button></div>{children}</dialog>
 }
 export function Tabs({values,index,set}){
- return <div className="tabset slide203" style={{'--n':values.length,'--i':index}}>{values.map((v,i)=><button key={i} aria-pressed={i===index} className={index===i?'current':''} onClick={()=>set(i)}>{v}</button>)}</div>
+ return <div className="tabset slide203" style={{'--n':values.length,'--i':index}}>{values.map((v,i)=><button key={i} data-label={v} aria-pressed={i===index} className={index===i?'current':''} onClick={()=>set(i)}>{v}</button>)}</div>
 }
 export const choices=catalogChoices
 // Al abrir el catálogo, la técnica elegida queda a la vista aunque la tira sea más ancha que la pantalla.

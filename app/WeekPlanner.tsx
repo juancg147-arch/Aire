@@ -453,7 +453,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  {(!trial?.label||panel!==0)&&notice}
  {reviewing?(error&&<p role="alert">{error}</p>):<>
  <div className="tabs716" role="group" aria-label="Configurar semana">
- {['Tiempo','Ejercicios','Ajustes'].map((title,i)=><button key={title} aria-pressed={i===panel} onClick={()=>pickPanel(i)}>{title}{issues[i]&&<span aria-label="Revisar"> !</span>}</button>)}
+ {['Tiempo','Ejercicios','Ajustes'].map((title,i)=><button key={title} data-label={title} aria-pressed={i===panel} onClick={()=>pickPanel(i)}>{title}{issues[i]&&<span aria-label="Revisar">!</span>}</button>)}
  </div>
  <div hidden={panel!==0} className="pane716">
   <div className="w71grid w75setup"><div>

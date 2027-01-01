@@ -27,5 +27,5 @@ export function TechRail({label,names,value,choose}:{label:string;names:string[]
   const over=a.right-r.right+pad,by=a.left<r.left-1?from(on):a.right>r.right+1?[...rail.children].map(from).find(x=>x>=over)??over:0
   if(by)rail.scrollBy({left:opening?a.left+a.width/2-r.left-r.width/2:by,behavior:opening?'instant':'auto'})
  },[value])
- return <div ref={ref} className="rail205" role="group" aria-label={label}>{names.map((x,i)=>{const on=value!==''&&+value===i;return <button key={i} aria-pressed={on} aria-label={x} onClick={()=>choose(on?'':String(i))}><TechIcon c={i}/><span>{x.split(',')[0]}</span></button>})}</div>
+ return <div ref={ref} className="rail205" role="group" aria-label={label}>{names.map((x,i)=>{const on=value!==''&&+value===i;return <button key={i} aria-pressed={on} aria-label={x} onClick={()=>choose(on?'':String(i))}><TechIcon c={i}/><span data-label={x.split(',')[0]}>{x.split(',')[0]}</span></button>})}</div>
 }
