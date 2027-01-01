@@ -1,7 +1,7 @@
 // Propiedades del diseño con rutinas, tiempos y decisiones al azar (semilla fija). Busca fallos, no los esconde.
 // Uso: node scripts/entrenador/comprobar.mjs   (termina con error si alguna no se cumple)
 import {dayOptions,everything,functionsOf,least,pack,whole} from './dia.mjs'
-import {buildWeek,changeAvailability,rebuildRest,rotation,sessionsFor} from './semana.mjs'
+import {buildWeek,changeAvailability,matrix,rebuildRest,rotation,sessionsFor} from './semana.mjs'
 import {weekdays} from './datos.mjs'
 import {alternatives,preview} from '../../app/session-adjust.mjs'
 
@@ -39,7 +39,10 @@ for(let i=0;i<DAYS;i++){
 
 // Una semana.
 const WEEKS=5000,days=()=>weekdays.map(day=>({date:day,day,available:rnd()<.2?0:int(200),inside:rnd()<.1?int(60):0}))
-const decision=i=>({id:'decisión '+i,fn:pick([...base,...more]),min:pick([5,10,15]),mode:pick(['añadir','en-lugar']),by:pick(['juan','juan','profesor']),action:pick(['nuevo','nuevo','ajustar','comprobar','recuperar'])})
+// La tabla de DISENO.md §6.2 y §7, escrita aparte: si el código cambia sin cambiar el diseño, esto falla.
+const table={nuevo:['renovar',2],siguiente:['renovar',2],alternativa:['renovar',2],ampliar:['avanzar',2],variar:['avanzar',2],ajustar:['resolver',7],simplificar:['resolver',7],comprobar:['afianzar',1],recuperar:['recuperar',1]}
+const rule=x=>x.by==='profesor'?['resolver',7]:table[x.action]
+const decision=i=>({id:'decisión '+i,fn:pick([...base,...more]),min:pick([5,10,15]),mode:pick(['añadir','en-lugar']),by:pick(['juan','juan','profesor']),action:pick(Object.keys(table))})
 const print=x=>x.plan?J([x.week,[...x.plan].sort()]):J(x)
 for(let t=0;t<WEEKS;t++){
  const sessions=Array.from({length:1+int(6)},(_,i)=>session('sesión '+i)),ds=days(),decisions=Array.from({length:int(4)},(_,i)=>decision(i)),main=rotation(sessions)
@@ -52,6 +55,9 @@ for(let t=0;t<WEEKS;t++){
   const s=main.find(x=>x.title===d.session);if(s&&d.T&&d.complete)must(functionsOf(s.slots,true).every(f=>d.base.includes(f)),'la base está cuando cabe',{t})
   for(const id of decisions.filter(x=>a.plan.get(x.id).includes(d.date)).map(x=>x.id))must(d.slots.some(s=>s.decided===id)||d.lost.includes(id),'lo decidido que no entra se dice',{t,id})
  }
+ // El momento de cada función sale solo de lo aceptado, y nada ocupa más días de los que le tocan.
+ for(const r of matrix([a.week],decisions)){const own=new Set(a.week.flatMap(d=>d.slots).filter(s=>s.fn===r.fn&&s.decided).map(s=>rule(decisions.find(x=>x.id===s.decided))[0]));must(J(r.cells[0].moments)===J(own.size?[...own]:r.cells[0].days?['sostener']:[]),'el momento sale de lo aceptado',{t,fn:r.fn})}
+ for(const x of decisions)must(a.week.filter(d=>d.slots.some(s=>s.decided===x.id)).length<=rule(x)[1],'lo aceptado no ocupa más días de los que le tocan',{t,id:x.id})
  // Cambiar un día.
  const k=pick(weekdays),to=int(200),i=weekdays.indexOf(k),c=changeAvailability(a,all,{[k]:to})
  must(a.week.every((d,j)=>j===i||J(d)===J(c.week[j])),'cambiar un día no toca los demás',{t})
@@ -64,7 +70,7 @@ for(let t=0;t<WEEKS;t++){
  const past=edited.week.map((d,j)=>j<2?{...d,done:true}:d),again=rebuildRest({week:past},all,{[weekdays[6]]:to})
  must(past.every((d,j)=>!d.done&&!d.edited||J(d.slots)===J(again.week[j].slots)),'rehacer lo que queda no toca lo hecho ni lo editado',{t,k})
  must(again.week.every((d,j)=>past[j].done||d.edited||d.total<=d.T),'al rehacer, cada día cabe',{t,k})
- for(const x of decisions.filter(x=>x.by!=='profesor'&&x.action!=='ajustar')){const n=again.week.filter(d=>d.slots.some(s=>s.decided===x.id)).length;must(n<=2,'al rehacer, lo decidido no se multiplica',{t,id:x.id})}
+ for(const x of decisions){const n=again.week.filter(d=>d.slots.some(s=>s.decided===x.id)).length;must(n<=rule(x)[1],'al rehacer, lo decidido no se multiplica',{t,id:x.id})}
  // Lo aceptado se queda en sus días aunque Juan rehaga otro.
  const pinned=decisions.map(x=>({...x,dates:a.plan.get(x.id).slice()})),other=buildWeek({...all,decisions:pinned,edits:a.week[i].slots.some(s=>s.decided)||a.week[i].lost.length?{}:{[k]:hand}})
  must(pinned.every(x=>J(other.plan.get(x.id))===J(x.dates)),'lo aceptado no se mueve por un cambio en otro día',{t})

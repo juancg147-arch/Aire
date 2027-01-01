@@ -110,6 +110,8 @@ flowchart TD
 | `peticion` → `seleccion` | Qué falta y qué se conserva → `{ask, shown[≤3], more, excluded, undescribed}` | §6, §5 → §8 |
 | `revision` | `{summary, decisions:[{keep, options[], recommended, limits[]}], more, week, questions[]}` | §9 |
 
+**Un día se lee en tres versiones** que ya se guardan al empezar: lo previsto (`prescription`), lo que acordaste (`items`) y lo que hiciste (`results`). Nunca se mezclan.
+
 **Dónde se guarda lo confirmado** (nada nuevo hasta la fase 5):
 
 | Qué | Dónde está hoy |
@@ -187,14 +189,13 @@ Con la rutina que trae Aire y 55 minutos, «Un poco de todo» da exactamente su 
 6. **Lo decidido** ocupa un hueco, con el mismo papel que tenía, o se añade los días en que tu sesión cabe entera y sobra sitio.
 7. **Semana corta:** si ningún día cabe tu sesión entera y la semana anterior sí cabía, lo nuevo espera, sin deuda. Puedes meterlo igual. Si se repite, ya no es una excepción: pregunta si es tu nuevo ritmo.
 
-**En cuántos días se propone algo nuevo** (H; se cambia con un toque):
+**En cuántos días se propone lo que aceptas** (H; se cambia con un toque). Los momentos se explican en §7:
 
-| Qué es | Días | Por qué |
+| Qué aceptas | Días | Por qué |
 | --- | --- | --- |
-| Comprobar o recuperar | 1 | Es una prueba, no un bloque |
-| Ejercicio nuevo | 2, no seguidos ni con otra novedad | Lo mínimo para conseguirlo y volver a verlo otro día |
-| Cambiar cómo tocas algo | Todos los de ese ejercicio | Es la misma tarea |
-| Indicación del profesor | Todos los de esa función | Es cómo hacerlo, no cuánto |
+| Afianzar o recuperar | 1 | Es una prueba, no un bloque |
+| Avanzar o renovar | 2, no seguidos ni con otra novedad si se puede | Lo mínimo para conseguirlo y volver a verlo otro día. El resto de días sigue lo conocido |
+| Resolver, o lo que dice el profesor | Todos los de esa función | Es la misma tarea, de otra forma |
 
 Es reparto, no dosis: los minutos son los del hueco, los que ya usas o los de la ficha, y se dice cuál.
 
@@ -226,32 +227,34 @@ En las dos: lo hecho no cambia, un día que hayas rehecho a mano no se pisa (si 
 
 ## 7. Varias semanas
 
-**Cada función lleva su propio momento, y solo cambia una cosa a la vez en ella.** Es una periodización por función y por eje, no un calendario de fases.
+**Cada función lleva su propio momento, y en ella solo cambia una cosa a la vez.** Son tres dimensiones que se leen juntas y nunca se suman: qué función, en qué momento está y qué eje cambia.
 
 | Momento | Qué pasa | Sale de aceptar |
 | --- | --- | --- |
 | **Sostener** | Como siempre | «Dejarlo como está» |
+| **Resolver** | La misma tarea, de otra forma: algo no sale o lo pide el profesor | Ajustar o simplificar |
 | **Afianzar** | Volver a conseguir lo mismo otro día | Comprobar |
 | **Avanzar** | Cambia **un** eje: tempo, registro, articulación, duración, tonalidad, dinámica… | Ampliar o variar |
-| **Renovar** | Misma función, otro contenido | El siguiente o una alternativa |
+| **Renovar** | Misma función, otro contenido | El siguiente, una alternativa o algo nuevo |
 | **Recuperar** | Vuelve algo ya logrado | Recuperar |
 
-Nadie elige el momento ni se guarda: se lee de lo que has aceptado.
+Nadie elige el momento ni se guarda: se lee de lo que has aceptado. Encaja con las cuatro funciones que aprobaste (P3.4): *consolidar* es sostener y afianzar; *desarrollar* es resolver, avanzar y renovar; *preparar* es el sitio que ocupa en la sesión; *transferir* es renovar con un ejercicio relacionado y comprobarlo aparte.
 
 **Se mira en una tabla de función por semana.** Estas son las cuatro semanas ficticias de #178:
 
 | Función | 1 | 2 | 3 · corta | 4 |
 | --- | --- | --- | --- | --- |
-| Sonido, bending, flujo, flexibilidad | como siempre | como siempre | como siempre | como siempre |
-| Clarke | como siempre | **renovar:** otra tonalidad | como siempre | **afianzar:** fragmento conocido |
-| Picado simple | como siempre | **renovar:** Gekker a 82 | 4 de 5 días | **avanzar:** el mismo, con claridad |
-| Registro | — | **nuevo:** subir y volver | espera | — |
+| Sonido, bending, flujo, flexibilidad | sostener | sostener | sostener | sostener |
+| Clarke | sostener | **avanzar:** otra tonalidad | sostener | **afianzar:** fragmento conocido |
+| Picado simple | sostener | **renovar:** Gekker a 82 | sostener, 4 de 5 días | **resolver:** el mismo, con claridad (profesor) |
+| Registro | — | **renovar:** función nueva | espera | no lo elige; queda en «después» |
 | Escalas, intervalos, doble y triple | rotan | rotan | fuera | vuelven |
 
 **Coordinación entre funciones**
 - Un cambio recomendado por función y semana. Dentro de un ejercicio, un eje como mucho (§5).
-- Si dos funciones cambian el mismo eje, se dice: «Registro y flexibilidad suben las dos esta semana». No se impide (H: puede sumar exigencia; no hay cifras).
 - Lo estable es la presencia de cada función, no la dosis ni el ejercicio (C: #33).
+- **Exigencia del conjunto** (C: P2.7 y bloque 11). Hay tres lecturas separadas: la *prevista*, estimada por el método y marcada como tal; *tu valoración*, que manda; y *lo que sentiste*. No se suman ni dan una nota. Sirven para dos cosas: no juntar dos novedades el mismo día y avisar cuando dos cambios suben a la vez la exposición física: registro, dinámica, duración, repeticiones, menos pausa o más minutos. El tempo no está en esa lista: ir más lento puede alargar la frase. Si falta un dato decisivo, dice «sin estimar».
+- **Capacidades secundarias** (C: P3.1, P3.3). Clarke II picado también trabaja articulación. Se enseña como «también aparece», sin sumar minutos, y solo cuenta para un objetivo si hay un resultado que lo diga.
 
 **El horizonte son tres listas por función, sin fechas:** *ahora* (esta semana) · *después* (lo que vendría: lo siguiente del método o del estado) · *para volver* (lo que lograste y hace tiempo que no tocas, con su última fecha). Hoy se pueden calcular. Ordenar «después» a mano necesitaría guardar un dato: fase 5.
 
@@ -261,7 +264,7 @@ Nadie elige el momento ni se guarda: se lee de lo que has aceptado.
 
 | Alternativa | Por qué no |
 | --- | --- |
-| A · Fases iguales para todo (acumular, intensificar, descargar) | Tus capacidades no van a la vez. La evidencia es de entrenar fuerza, no de trompeta (Investigación 24, K05–K06 y §7.1). Y pediste no tener fases obligatorias (P2.3, P2.6) |
+| A · Fases iguales para todo (acumular, intensificar, descargar) | Tus capacidades no van a la vez. La evidencia es de entrenar fuerza, no de trompeta (Investigación 24, K05–K06 y §7.1). Y elegiste ciclos flexibles, sin descarga por calendario (P2.3, P2.6) |
 | B · Solo semana a semana | Pierde el rumbo y lo que dejaste para volver (F1.3) |
 | C · **Un momento por función** | **Elegida** |
 | D · Repasos a intervalos fijos, como las tarjetas de memoria | Las cifras son de memorizar, no de tocar. Elegiste recuperar con motivo, sin calendario |
@@ -354,7 +357,7 @@ Más adelante, con tu permiso, convendría que leyera la interpretación de Aire
 | | Disponible | Plan | Libre | Qué pasa |
 | --- | ---: | ---: | ---: | --- |
 | 1 | 690 | 550 | 140 | Semana normal. Miércoles y viernes, de 90 min, llevan Arban más corto |
-| 2 | 840 | 610 | 230 | Más tiempo. Acepta tres cosas: otra tonalidad en Clarke (L, J), Gekker a 82 (M, S) y registro (L, X). Nunca las tres juntas. Lo demás queda libre, a propósito |
+| 2 | 840 | 610 | 230 | Más tiempo. Acepta tres cosas: otra tonalidad en Clarke (L, J), Gekker a 82 (M, S) y registro (L, X). Solo el lunes, el día más largo, coinciden dos. Lo demás queda libre, a propósito |
 | 3 | 375 (60 de ensayo) | 310 | 5 | Semana corta. Lo nuevo espera. La base está todos los días, salvo el picado simple el jueves de 45 min |
 | 4 | 690 | 550 | 140 | Vuelve su rutina entera, no la semana 3. El profesor pide claridad antes que velocidad: Gekker ocupa el hueco del picado simple los seis días |
 
@@ -364,7 +367,7 @@ Más adelante, con tu permiso, convendría que leyera la interpretación de Aire
 
 ## 12. Cómo se comprueba
 
-`node scripts/entrenador/comprobar.mjs` genera rutinas, tiempos y decisiones al azar (semilla fija) y termina con error si algo no se cumple. Resultado: **20 000 días, 5 000 semanas y 2 000 rotaciones, sin fallos.** Al romper a propósito diez reglas, una por una, las diez se detectan.
+`node scripts/entrenador/comprobar.mjs` genera rutinas, tiempos y decisiones al azar (semilla fija) y termina con error si algo no se cumple. Resultado: **20 000 días, 5 000 semanas y 2 000 rotaciones, sin fallos.** Al romper a propósito trece reglas, una por una, las trece se detectan.
 
 | Un día | Una semana |
 | --- | --- |
@@ -377,6 +380,7 @@ Más adelante, con tu permiso, convendría que leyera la interpretación de Aire
 | Nada se repite el mismo día | Lo que se cae se dice |
 | Dos tandas intactas conservan su descanso | Rehacer lo que queda no toca lo hecho ni lo editado |
 | Un día sin tiempo no lleva nada | Ninguna sesión falta dos semanas seguidas si cabe evitarlo |
+| | El momento sale solo de lo aceptado, y nada ocupa más días de los que le tocan |
 
 **Un límite conocido:** cuando la base no cabe, unos minutos más pueden cambiar qué función acompaña al sonido. Por eso ahí se pregunta en vez de decidir.
 
@@ -456,8 +460,9 @@ Cada paso de la fase 4 quita lo que sustituye. Nunca dos lógicas a la vez en la
 - **La transferencia entre capacidades** (si mejorar Clarke ayuda a Arban) no se afirma nunca.
 - **El prototipo no es la aplicación.** Usa huecos simplificados. Falta probarlo con planes reales, con el diario de verdad de Juan (solo él) y en iPhone e iPad.
 
-## Requisitos que cubre
-De [la especificación funcional](../ESPECIFICACION_FUNCIONAL.md).
+## Trazabilidad
+
+**Requisitos** de [la especificación funcional](../ESPECIFICACION_FUNCIONAL.md)
 
 | Requisitos | Dónde |
 | --- | --- |
@@ -474,3 +479,36 @@ De [la especificación funcional](../ESPECIFICACION_FUNCIONAL.md).
 | F6.3, F6.4 | §10, §5 |
 | F7.1, F7.2 | V3; §9 no añade pestañas |
 | F7.4, F7.5 | §7. Cómo se enseña en Evolución queda para el paso 4D |
+
+**Decisiones** de [los bloques 1–4](../DECISIONES_PEDAGOGICAS.md)
+
+| Decisiones | Dónde |
+| --- | --- |
+| P1.1 intenciones opcionales | §5. Ponerla ya al planificar necesita un dato nuevo: fase 5 |
+| P1.2, P1.4, P1.5 dimensiones, registro y exploración por separado | §4 |
+| P1.3, P1.7, P4.5, P4.8 pasos propios, estancamiento, estrategias y su comprobación | §5 |
+| P1.6 volver a comprobar dentro del estudio | §6.2, §7 (afianzar) |
+| P2.1, P2.5, P3.5 base y referencias habituales | §6.2 |
+| P2.2, P2.3, P3.4 progresión por capacidad y ciclos flexibles | §7 |
+| P2.4, P2.8 menos tiempo sin deuda, revisión semanal | §6, §9 |
+| P2.6, P2.7 semana más ligera y exigencia del conjunto | §6.5, §7 |
+| P3.1–P3.3 capacidades secundarias y específicas | §7, §8 |
+| P3.6, P3.8 sustituciones y variantes | §8 |
+| P3.7 indicaciones del método | Métodos, donde ya están |
+| P4.1, P4.2, P4.4, P4.7 propuestas, prioridad, dudas y motivos breves | §9 |
+| P4.3 memoria de lo aceptado y lo rechazado | Fase 5 |
+| P4.6 profesor | §5, §9 |
+| P4.9, P4.10 qué se calcula y ChatGPT externo | §10 |
+
+**Investigaciones**
+
+| Fuente | Qué aprovecha | Qué deja fuera, y por qué |
+| --- | --- | --- |
+| 16 y corte 3 de #178 | Qué ejes pueden subir la exposición | Cualquier índice de carga: no está validado para trompeta |
+| 17 | Para qué sirve cada material (§8) | — |
+| 20 y 25 | Tres versiones de un día, objetivos a la vez, nada de deuda | Las «oportunidades» como calendario aparte: la rueda de sesiones ya hace que ninguna se pierda |
+| 21 y 27 | Preguntar lo mínimo, motivo, «mantener» y caducidad | Una lista guardada de pendientes: se calcula |
+| 24 | Los límites de la evidencia | Fases y descargas de calendario |
+| 26 | §5 | Los incrementos fijos heredados |
+| 23 y 29, cortes 7 y 8 de #178 | Casos y las cuatro semanas (§11, §12) | — |
+| 30, #206 y #207 | Lectura de la biblioteca y «nunca no apto» | Buscar por número de técnica y listas de 28 |

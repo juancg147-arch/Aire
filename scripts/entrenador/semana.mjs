@@ -54,8 +54,13 @@ export function buildDay(session,d,decisions=[],own=[]){
   out:o.out,less:o.less,added,lost:mine.map(t=>t.id).filter(id=>!kept.has(id)),complete}
 }
 
+// El momento de una función no se elige ni se guarda: sale de la acción que Juan ha aceptado. Sin nada aceptado, se sostiene.
+// Una indicación del profesor es siempre «resolver»: la misma tarea, de otra forma.
+const moments={comprobar:'afianzar',ampliar:'avanzar',variar:'avanzar',nuevo:'renovar',siguiente:'renovar',alternativa:'renovar',recuperar:'recuperar',ajustar:'resolver',simplificar:'resolver'}
+export const momentOf=t=>t.by==='profesor'?'resolver':moments[t.action]??'sostener'
 // En cuántos días se propone. Es reparto, no dosis: los minutos son los del hueco o los que Juan ya usa, y los días se cambian con un toque.
-const span=t=>t.by==='profesor'||t.action==='ajustar'?Infinity:t.action==='comprobar'||t.action==='recuperar'?1:2
+const spans={resolver:Infinity,avanzar:2,renovar:2}
+export const span=t=>spans[momentOf(t)]??1
 // Primero, no juntar dos novedades el mismo día; después, no en días seguidos; después, donde sobra más tiempo; a igualdad, antes.
 // Lo ya aceptado (`dates`) se queda en sus días.
 export function assign(base,decisions,pause){
@@ -106,19 +111,25 @@ export function rebuildRest({week},{sessions,last=[],decisions=[]},patch={}){
 const tight=week=>week.some(d=>d.slots.length)&&week.every(d=>!d.slots.length||d.how!=='mantener')
 export const shortWeek=(week,before)=>!!before&&tight(week)&&!tight(before)
 
-// Varias semanas: por función, cuántos días aparece y qué decisión cambia algo. La rotación normal de la rutina no es una novedad.
-export function matrix(weeks){
+// Varias semanas: por función, cuántos días aparece, en qué momento está y qué ejes cambian. La rotación normal de la rutina no es una novedad.
+export function matrix(weeks,decisions=[]){
+ const by=new Map(decisions.map(t=>[t.id,t]))
  return [...new Set(weeks.flatMap(w=>w.flatMap(d=>d.functions)))].map(fn=>{
-  const seen=new Set();let present=true,ever=false
+  let present=true,ever=false
   return {fn,cells:weeks.map((w,i)=>{
    const days=w.filter(d=>d.functions.includes(fn)),now=[...new Set(days.flatMap(d=>d.slots.filter(s=>s.fn===fn&&s.decided).map(s=>s.decided)))]
-   if(!days.length){present=false;return {days:0,state:'no está'}}
-   const fresh=now.filter(x=>!seen.has(x)),back=!present&&i>0?(ever?'vuelve':'nuevo'):null
-   const state=[back,fresh.length?'cambia: '+fresh.join(', '):now.length?'sigue: '+now.join(', '):back?null:'como siempre'].filter(Boolean).join(' · ')
-   present=ever=true;for(const x of now)seen.add(x)
-   return {days:days.length,state}
+   const back=!present&&i>0?(ever?'vuelve':'nueva'):null
+   present=days.length>0;ever||=present
+   return {days:days.length,back:present?back:null,moments:present?now.length?[...new Set(now.map(x=>momentOf(by.get(x)??{})))]:['sostener']:[],what:now,axes:[...new Set(now.map(x=>by.get(x)?.axis).filter(Boolean))]}
   })}
  })
 }
-// El mismo eje cambia a la vez en varias funciones: se dice, no se impide.
-export const coincidences=decisions=>[...new Set(decisions.map(t=>t.axis).filter(Boolean))].map(axis=>({axis,fns:[...new Set(decisions.filter(t=>t.axis===axis).map(t=>t.fn))]})).filter(x=>x.fns.length>1)
+// Ejes que pueden subir la exposición física, con mucha variación entre personas (Investigación 16; corte 3 de #178). Los demás cambian la dificultad.
+// Bajar el tempo no es aligerar: puede alargar la frase. Por eso el tempo no está.
+export const exposure=new Set(['registro','dinámica','duración','repeticiones','pausas','minutos'])
+// Lo mismo cambia a la vez en varias funciones, o varias suben la exposición: se dice, no se impide ni se suma.
+export function coincidences(decisions){
+ const up=decisions.filter(t=>['avanzar','renovar'].includes(momentOf(t))&&t.axis),fns=xs=>[...new Set(xs.map(t=>t.fn))]
+ return [...[...new Set(up.map(t=>t.axis))].map(axis=>({axis,fns:fns(up.filter(t=>t.axis===axis))})),{axis:'exposición física',fns:fns(up.filter(t=>exposure.has(t.axis)))}]
+  .filter((x,i,all)=>x.fns.length>1&&all.findIndex(y=>y.fns.join()===x.fns.join())===i)
+}

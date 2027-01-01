@@ -17,7 +17,7 @@ for(const n of [1,2,3,4]){
  for(const x of coincidences(decisions[n]))console.log('   coincide',x.axis,'en',x.fns.join(' y '))
  console.log('   base presente:',need.map(f=>f+' '+on.filter(d=>d.base.includes(f)).length+'/'+on.length).join(' · '))
 }
-console.log('\nMATRIZ · función por semana');for(const r of matrix(weeks))console.log('  ',r.fn.padEnd(15),r.cells.map(c=>c.days+'d '+c.state).join('  |  '))
+console.log('\nMATRIZ · función por semana');for(const r of matrix(weeks,Object.values(decisions).flat()))console.log('  ',r.fn.padEnd(15),r.cells.map(c=>c.days?c.days+'d '+[c.back,...c.moments].filter(Boolean).join(' · ')+(c.what.length?': '+c.what.join(', '):'')+(c.axes.length?' ['+c.axes.join(', ')+']':''):'—').join('  |  '))
 
 const diff=(a,b)=>b.filter((d,i)=>JSON.stringify(d)!==JSON.stringify(a[i])).map(d=>d.day).join(', ')||'ninguno'
 const done=weeks[2].map(d=>({...d,done:['L','X','V'].includes(d.day)})),more=changeAvailability({week:done,plan:new Map()},{sessions},{S:120}).week
