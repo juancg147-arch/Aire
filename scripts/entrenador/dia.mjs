@@ -26,21 +26,22 @@ export function pack(slots,session){
 export const least=s=>Math.max(s.floor??1,Math.min(s.min,...(s.used??[s.min])))
 
 // Los huecos entran por rondas y quedan en el orden de la base. Lo que no cabe se salta entero.
+// Cada ronda se prueba primero completa: de uno en uno, un descanso a medio camino podría dejar fuera algo que al final cabía.
 function admit(session,T,rounds){
- const kept=new Map(),now=()=>[...kept.values()].sort(byOrder)
- for(const round of rounds)for(const {slot,min} of round){
-  const before=kept.get(slot.key)
-  if(before&&before.min>=min)continue
-  kept.set(slot.key,{...slot,min})
-  if(pack(now(),session).total>T){if(before)kept.set(slot.key,before);else kept.delete(slot.key)}
- }
- return now()
+ let kept=new Map()
+ const now=m=>[...m.values()].sort(byOrder),fits=m=>pack(now(m),session).total<=T
+ const grow=(m,xs)=>{const n=new Map(m);for(const {slot,min} of xs)if(!(n.get(slot.key)?.min>=min))n.set(slot.key,{...slot,min});return n}
+ for(const round of rounds)for(const xs of fits(grow(kept,round))?[round]:round.map(x=>[x])){const next=grow(kept,xs);if(fits(next))kept=next}
+ return now(kept)
 }
 export function parts(session){
  const seen=new Set(),first=[],again=[]
  for(const s of session.slots){if(seen.has(s.fn))again.push(s);else{seen.add(s.fn);first.push(s)}}
- // Una función está presente con su hueco más corto. Así, tener más tiempo nunca quita una función de la base.
- const brief=functionsOf(session.slots,true).map(f=>session.slots.filter(s=>isBase(s)&&s.fn===f).reduce((a,s)=>least(s)<least(a)?s:a))
+ // Una función está presente con un hueco: el que menos tiempo pide, contando el descanso que arrastra.
+ // No depende del tiempo de hoy. Así, tener más nunca quita una función de la base.
+ const choices=functionsOf(session.slots,true).map(f=>session.slots.filter(s=>isBase(s)&&s.fn===f)),cost=xs=>pack(xs.map(s=>({...s,min:least(s)})).sort(byOrder),session).total
+ let brief=choices.map(xs=>xs.reduce((a,s)=>least(s)<least(a)?s:a))
+ for(let better=true;better;){better=false;choices.forEach((xs,i)=>xs.forEach(s=>{const next=brief.with(i,s);if(cost(next)<cost(brief)){brief=next;better=true}}))}
  brief.sort((a,b)=>essential.has(b.fn)-essential.has(a.fn)||byOrder(a,b))
  return {brief,core:first.filter(s=>isBase(s)&&essential.has(s.fn)),rest:first.filter(s=>isBase(s)&&!essential.has(s.fn)),
   other:first.filter(s=>!isBase(s)),again:again.filter(isBase),extra:again.filter(s=>!isBase(s))}

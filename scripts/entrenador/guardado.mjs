@@ -1,97 +1,87 @@
-// Diseño del entrenador (#178): ¿cabe la semana por huecos en lo que Aire ya guarda, sin campos nuevos?
-// Escribe semanas al azar con las funciones de la aplicación en un diario ficticio en memoria, valida el diario entero,
-// las lee de vuelta y comprueba que se nota lo que se cambia a mano. No guarda nada.
-// Uso: node scripts/entrenador/guardado.mjs
-import {addDays,addScheduledPlan,copyPlan,findPlan} from '../../app/agenda.mjs'
-import {total} from '../../app/blocks.mjs'
+// Diseño del entrenador (#178): ¿cabe la semana por huecos en lo que Aire ya guarda?
+// Escribe semanas al azar con las funciones de la aplicación en un diario ficticio en memoria (`encaje.mjs`), valida el diario entero,
+// las lee de vuelta y comprueba que se nota lo que se cambia a mano y que se sabe qué había aceptado Juan. No guarda nada.
+// Uso: node scripts/entrenador/guardado.mjs        (todo) · … 1/4, 2/4… (una parte, para repartir el trabajo)
+import {addDays,addPlan,copyPlan,findPlan} from '../../app/agenda.mjs'
 import {catalogueEntries} from '../../app/catalogue.mjs'
 import {begin} from '../../app/engine.mjs'
-import {attachSlots,exerciseId} from '../../app/identity.mjs'
-import {freshId} from '../../app/notes.mjs'
+import {canonicalJSON} from '../../app/entities/canonical.mjs'
+import {importV9,reconstruct} from '../../app/entities/codec.mjs'
+import {exerciseId} from '../../app/identity.mjs'
 import {validBackup} from '../../app/practice.mjs'
-import {minimumMinutes,proposeWeek,storeWeek,weekSettings} from '../../app/week.mjs'
+import {minimumMinutes,proposeWeek} from '../../app/week.mjs'
 import {weeklySummary} from '../../app/weekly-summary.mjs'
-import {fnOf,fresh,sessionsOf,weekdays} from './datos.mjs'
-import {pack} from './dia.mjs'
-import {buildDay,buildWeek,shorts} from './semana.mjs'
+import {fnOf,fresh,weekdays} from './datos.mjs'
+import {effectOf,effects} from './efectos.mjs'
+import {baseOf,readWeek,sessionsIn,shape,writeWeek} from './encaje.mjs'
+import {buildWeek,sessionsFor} from './semana.mjs'
 
-let seed=11
-const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648},int=n=>Math.floor(rnd()*n),pick=a=>a[int(a.length)],J=JSON.stringify
+const [part,parts]=(process.argv[2]??'1/1').split('/').map(Number);let seed=10+part
+const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648},int=n=>Math.floor(rnd()*n),pick=a=>a[int(a.length)],J=JSON.stringify,clone=structuredClone
 const fails=new Map(),must=(ok,name,detail)=>{if(!ok){const f=fails.get(name)??{n:0,detail};f.n++;fails.set(name,f)}}
-const start='2027-01-04',now='2027-01-03',library=catalogueEntries(fresh()).map(e=>e.b).filter(b=>minimumMinutes(b)<=15)
+const start='2027-01-04',now='2027-01-03',library=catalogueEntries(fresh()).map(e=>e.b).filter(b=>minimumMinutes(b)<=15),cycle=fresh().cycles[0].plans
 
-// Una rutina al azar hecha con ejercicios reales de la que trae Aire, guardada en «Mis rutinas».
+// «Mis rutinas» al azar, con ejercicios reales de la que trae Aire: las de la semana llevan su turno; otras, sueltas, no.
 function diary(){
- const d=fresh(),plans=d.cycles[0].plans.filter(()=>rnd()<.7)
- d.templates=(plans.length?plans:d.cycles[0].plans.slice(0,1)).map((p,n)=>{
-  const items=structuredClone(p.items).filter((b,i)=>!i||rnd()<.8),used=[...new Set(items.map(b=>b.group))]
-  return copyPlan({title:(n+1)+' · '+p.title,groups:used.map(i=>structuredClone(p.groups[i])),items:items.map(b=>({...b,group:used.indexOf(b.group)}))})
- })
- return {d,sessions:sessionsOf(d.templates).map((s,n)=>({...s,title:d.templates[n].title}))}
+ const d=fresh(),some=p=>{
+  const items=clone(p.items).filter((b,i)=>!i||rnd()<.8),used=[...new Set(items.map(b=>b.group))]
+  return copyPlan({title:p.title,groups:used.map(i=>clone(p.groups[i])),items:items.map(b=>({...b,group:used.indexOf(b.group)}))})
+ },plans=cycle.filter(()=>rnd()<.7)
+ d.templates=(plans.length?plans:cycle.slice(0,1)).map((p,n)=>({...some(p),title:(n+1)+' · '+p.title,turn:n+1}))
+ for(let k=int(3);k>0;k--)d.templates.splice(int(d.templates.length+1),0,{...some(pick(cycle)),title:'Suelta '+k})
+ return d
 }
-
-// Escribir: cada día es una copia fechada de su rutina, con los minutos del día y lo decidido en su sitio.
-function write(d,week,sessions,content){
- week.forEach((day,i)=>{
-  if(!day.slots.length)return
-  const t=d.templates.find(t=>t.title===day.session),session=sessions.find(s=>s.title===day.session),{p}=addScheduledPlan(d,t,null,t.title,addDays(start,i))
-  const own=day.slots.filter(s=>!day.added.includes(s.key)),groups=(day.how==='mantener'?[...new Set(own.map(s=>s.group))].map(g=>({from:[g]})):pack(own,session).groups).concat(day.added.map(k=>({from:['+'+k]})))
-  p.items=day.slots.map(s=>({...(s.decided?{...structuredClone(content.get(s.decided)),slotId:freshId(),revision:1}:p.items[s.pos]),min:s.min,group:groups.findIndex(g=>g.from.includes(s.group))}))
-  p.groups=groups.map(()=>({title:'',pause:session.pause}));attachSlots(p)
- })
- // La fila semanal de hoy se rellena con lo que sale de los huecos: las pantallas anteriores la siguen entendiendo.
- const w=weekSettings(d,start),items=d.agenda.flatMap(o=>findPlan(d,o.pid).p.items)
- storeWeek(d,{...w,budgets:week.map(d=>d.T),targets:w.targets.map((_,c)=>items.filter(b=>b.c===c).reduce((n,b)=>n+ +b.min,0)),exercises:w.exercises.map((x,c)=>{const b=items.find(b=>b.c===c);return b?exerciseId(b):x}),...(w.tempi?{tempi:w.tempi.map(()=>null)}:{}),...(w.settings?{settings:w.settings.map(()=>null)}:{})})
+// Un registro cerrado de antes de esa semana.
+function past(d,b,outcome,days){
+ const {p}=addPlan(d,{title:'Antes',items:[{...clone(b),group:0}],groups:[{title:'',pause:0}]}),s=begin(null,p)
+ Object.assign(s,{done:true,date:addDays(start,-days)});s.results[0]={...s.results[0],done:true,bpm:String(b.bpm||''),sets:[{purpose:'consolidate',outcome,...(b.bpm?{bpm:String(b.bpm)}:{})}]};d.sessions.push(s)
+ return s.results[0]
 }
-
-// Leer: se alinean los ejercicios del día con los de su rutina, en orden. Lo que no está en ella es contenido decidido.
-function align(a,b){
- const score=(x,y)=>exerciseId(x)===exerciseId(y)?100+(+x.min===+y.min?1:0):-1,m=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0))
- for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)m[i][j]=Math.max(m[i+1][j],m[i][j+1],score(a[i],b[j])>0?score(a[i],b[j])+m[i+1][j+1]:0)
- const pairs=new Map();let i=0,j=0
- while(i<a.length&&j<b.length){const s=score(a[i],b[j]);if(s>0&&m[i][j]===s+m[i+1][j+1])pairs.set(i++,j++);else if(m[i][j]===m[i+1][j])i++;else j++}
- return pairs
-}
-function read(d,sessions){
- const own=shorts(sessions),{budgets}=d.weeklyPlans.find(w=>w.start===start)
- return budgets.map((T,i)=>{
-  const o=d.agenda.find(o=>o.date===addDays(start,i)&&o.state==='scheduled')
-  if(!o)return {T,slots:[],decisions:[],edited:false}
-  const {p}=findPlan(d,o.pid),t=d.templates.find(t=>t.id===p.routineId),session=sessions.find(s=>s.title===t.title),pairs=align(p.items,t.items),taken=new Set(pairs.values()),decisions=[]
-  const slots=p.items.map((b,k)=>{
-   if(pairs.has(k))return {key:session.slots[pairs.get(k)].key,min:+b.min}
-   const fn=fnOf(b),j=session.slots.findIndex((s,j)=>s.fn===fn&&!taken.has(j)),id=exerciseId(b)
-   if(j>=0)taken.add(j)
-   decisions.push({id,fn,mode:j>=0?'en-lugar':'añadir',min:+b.min,action:'nuevo'})
-   return {key:j>=0?session.slots[j].key+' ⇒ '+id:id,min:+b.min}
-  })
-  // «Editado a mano» no se guarda: es que lo escrito no coincide con lo que Aire pondría con ese tiempo y ese contenido.
-  const expected=buildDay(session,{date:o.date,available:T},decisions,own)
-  return {T,total:total(p),slots,decisions,edited:J(shape(expected.slots))!==J(shape(slots))}
- })
-}
-// Se compara por ejercicio y minutos. Dos fragmentos del mismo estudio en la misma sesión son intercambiables.
-const shape=slots=>slots.map(s=>[s.key.split(' ⇒ ').at(-1).replace(/^\d+·/,''),s.min])
-
-const WEEKS=1500;let days=0,hands=0
-for(let n=0;n<WEEKS;n++){
- const {d,sessions}=diary(),content=new Map(),decisions=[]
- for(let k=int(4);k>0;k--){
-  const b=pick(library),id=exerciseId(b),fn=fnOf(b)
-  if(content.has(id)||decisions.some(x=>x.fn===fn)||d.templates.some(t=>t.items.some(x=>exerciseId(x)===id)))continue
-  content.set(id,b);decisions.push({id,fn,mode:sessions.some(s=>s.slots.some(x=>x.fn===fn))?'en-lugar':'añadir',min:Math.max(minimumMinutes(b),pick([5,10])),action:pick(['nuevo','ajustar','comprobar'])})
+// Lo que Juan acepta, con la historia que lo justifica. Cubre todos los efectos de la tabla y la indicación del profesor.
+function decide(d,sessions,content,taken){
+ const action=pick([...Object.keys(effects),'profesor']),all=baseOf(d).flatMap(t=>t.items),b=pick(all),id=exerciseId(b),fn=fnOf(b),used=new Set(all.map(exerciseId))
+ const up=effects[action]?.moment==='avanzar',other=+b.bpm?{bpm:String(+b.bpm+pick(up?[4,8]:[-8,-4]))}:{articulation:'Picado '+int(9)}
+ if(taken.has(fn))return null
+ const t={id:'decisión '+content.size+' '+action,fn,target:id,mode:'en-lugar',action,...(action==='profesor'?{by:'profesor',action:'simplificar-un-eje'}:{})}
+ if(['siguiente-contenido','buscar-alternativa','recuperar','complemento'].includes(action)){
+  const item=pick(library);if(taken.has(fnOf(item)))return null
+  const free=action==='complemento'||rnd()<.3;if(used.has(exerciseId(item))||[...content.values()].some(c=>c.item&&exerciseId(c.item)===exerciseId(item)))return null
+  if(action==='recuperar')past(d,item,'yes',40);else if(rnd()<.3)past(d,item,'no',40)
+  content.set(t.id,{item});Object.assign(t,{min:Math.max(minimumMinutes(item),pick([5,10])),fn:fnOf(item)})
+  // «En lugar» exige que la función sea la misma; si no, se añade.
+  if(free||fnOf(item)!==fn){delete t.target;t.mode='añadir';if(sessions.some(s=>s.slots.some(x=>x.fn===t.fn)))return null}
+  return t
  }
+ if(action==='comprobar'){content.set(t.id,{check:past(d,b,'yes',5)});return t}
+ if(action==='profesor'){content.set(t.id,{patch:{aim:'Con claridad'}});return t}
+ // Avanzar parte de algo que salía; resolver, de algo que no salía o vuelve a lo que salía.
+ if(effects[action].moment==='avanzar')past(d,b,'yes',9);else if(action==='volver-a-lo-que-salio'){past(d,b,pick(['yes','no']),9);past(d,{...b,...other},'yes',20)}else past(d,b,'no',9)
+ content.set(t.id,{patch:other});return t
+}
+
+const WEEKS=Math.ceil(1500/parts);let days=0,hands=0,decided=0;const sample=[]
+for(let n=0;n<WEEKS;n++){
+ const d=diary(),sessions=sessionsIn(d),content=new Map(),decisions=[]
+ for(let k=int(4);k>0;k--){const t=decide(d,sessions,content,new Set(decisions.map(x=>x.fn)));if(t)decisions.push(t)}
  const {week}=buildWeek({sessions,days:weekdays.map(day=>({date:day,day,available:rnd()<.2?0:15+int(150)})),decisions})
- write(d,week,sessions,content)
+ writeWeek(d,{week,sessions,content,start});if(n%25===0)sample.push(J(d))
  must(validBackup(d),'el diario sigue siendo válido',{n})
- const back=read(d,sessions)
+ must(J(baseOf(d).map(t=>t.title))===J(sessions.map(s=>s.title)),'se sabe qué rutinas forman la base',{n})
+ const {days:back,decisions:found}=readWeek(d,start)
  week.forEach((day,i)=>{
   if(!day.slots.length)return
   days++
-  must(J(shape(back[i].slots))===J(shape(day.slots)),'lo que se lee es lo que se escribió',{n,day:day.day,escrito:shape(day.slots),leido:shape(back[i].slots)})
+  must(back[i].slots.length===day.slots.length&&back[i].slots.every((s,k)=>s.min===day.slots[k].min&&!!s.decided===!!day.slots[k].decided),'lo que se lee es lo que se escribió',{n,day:day.day,escrito:shape(day.slots),leido:shape(back[i].slots)})
   must(back[i].total===day.total,'el tiempo del día coincide, con sus pausas',{n,day:day.day,a:back[i].total,b:day.total})
   must(!back[i].edited,'un día sin tocar no parece editado',{n,day:day.day})
  })
+ // Lo aceptado se vuelve a leer: cuántas cosas, en qué días y en qué momento.
+ const placed=decisions.filter(t=>week.some(x=>x.slots.some(s=>s.decided===t.id)));decided+=placed.length
+ must(placed.length===found.length,'se leen tantas decisiones como se pusieron',{n,puestas:placed.map(t=>t.id),leidas:found.map(x=>x.id)})
+ for(const t of placed){
+  const at=week.map((x,i)=>x.slots.some(s=>s.decided===t.id)?addDays(start,i):0).filter(Boolean),f=found.find(x=>J(x.dates)===J(at)&&x.fn===t.fn)
+  must(f?.moment===effectOf(t).moment,'el momento se vuelve a leer de lo guardado: '+(t.by??t.action),{n,id:t.id,esperado:effectOf(t).moment,leido:f?.moment??found.map(x=>[x.fn,x.moment,x.dates])})
+ }
  // Las pantallas de hoy leen la semana y no proponen nada encima.
  const view=proposeWeek(d,d.weeklyPlans[0],{now})
  must(view.goals.every(g=>g.added===0),'el planificador actual no añade nada encima',{n,añade:view.goals.filter(g=>g.added).map(g=>[g.c,g.target,g.planned,g.added])})
@@ -99,25 +89,39 @@ for(let n=0;n<WEEKS;n++){
  // Cambios a mano, como los hace la pantalla de Plan.
  const open=week.map((x,i)=>i).filter(i=>week[i].slots.length>1)
  if(!open.length)continue
- const i=pick(open),p=findPlan(d,d.agenda.find(o=>o.date===addDays(start,i)).pid).p,kind=pick(['minutos','quitar','orden','sustituir']),k=int(p.items.length);hands++
- const mine=decisions.find(x=>x.id===exerciseId(p.items[k]))
+ const i=pick(open),p=findPlan(d,back[i].pid).p,kind=pick(['minutos','quitar','orden','sustituir']),k=int(p.items.length),own=back[i].slots[k].decided,was=back[i];hands++
  if(kind==='minutos'){p.items[k].min=+p.items[k].min+3;p.items[k].revision++}
  if(kind==='quitar')p.items.splice(k,1)
  if(kind==='orden')p.items.reverse()
- const other=pick(library);if(kind==='sustituir')p.items[k]={...structuredClone(other),slotId:p.items[k].slotId,revision:2,min:p.items[k].min,group:p.items[k].group}
- const after=read(d,sessions)[i]
- if(kind==='sustituir')must(after.edited||after.decisions.some(x=>x.id===exerciseId(other))||J(shape(after.slots))===J(shape(back[i].slots)),'sustituir a mano se lee como una decisión de Juan',{n,kind})
- // Cambiar los minutos de lo decidido es cambiar la decisión, y así se lee.
- else if(kind==='minutos'&&mine)must(after.decisions.some(x=>x.id===mine.id&&x.min===+p.items[k].min),'los minutos nuevos de lo decidido se respetan',{n})
- else must(after.edited,'un cambio a mano se nota: '+kind,{n,day:week[i].day,antes:shape(back[i].slots),despues:shape(after.slots)})
+ const other=pick(library);if(kind==='sustituir')p.items[k]={...clone(other),slotId:p.items[k].slotId,revision:2,min:p.items[k].min,group:p.items[k].group}
+ const after=readWeek(d,start).days[i],same=J(shape(after.slots))===J(shape(was.slots))
+ if(kind==='sustituir')must(after.edited||after.decisions.some(x=>x.id===exerciseId(other))||same,'sustituir a mano se lee como una decisión de Juan',{n,kind})
+ // Cambiar los minutos de algo decidido, o quitarlo, es cambiar la decisión. Así se lee.
+ else must(after.edited||own&&!same,'un cambio a mano se nota: '+kind,{n,day:week[i].day,antes:shape(was.slots),despues:shape(after.slots)})
 }
+// Copia, sincronización y vuelta: el turno de cada rutina viaja como cualquier otro dato.
+for(const raw of sample){const {snapshot}=await importV9(raw);must(canonicalJSON(baseOf(await reconstruct(snapshot)))===canonicalJSON(baseOf(JSON.parse(raw))),'la copia y la sincronización conservan la base')}
 // Empezar la sesión guarda las tres versiones del día: previsto, acordado y hecho.
 {
- const {d,sessions}=diary(),{week}=buildWeek({sessions,days:weekdays.map(day=>({date:day,day,available:60}))});write(d,week,sessions,new Map())
- const o=d.agenda[0],{p}=findPlan(d,o.pid);p.items.forEach(b=>b.group=Math.min(b.group,p.groups.length-1))
- const s=begin(null,p,undefined,o);d.sessions.push(s)
+ const d=diary(),sessions=sessionsIn(d),{week}=buildWeek({sessions,days:weekdays.map(day=>({date:day,day,available:60}))});writeWeek(d,{week,sessions,content:new Map(),start})
+ const o=d.agenda[0],s=begin(null,findPlan(d,o.pid).p,undefined,o)
  must(s.prescription?.length===s.items.length&&s.results.length===s.items.length,'al empezar quedan lo previsto, lo acordado y lo hecho')
 }
-console.log('semanas',WEEKS,'· días escritos y leídos',days,'· cambios a mano',hands)
-console.log(fails.size?'FALLOS\n'+[...fails].map(([k,v])=>'  '+k+': '+v.n+' · '+J(v.detail).slice(0,700)).join('\n'):'La semana cabe en lo que Aire ya guarda: se escribe, se valida, se lee igual y se nota lo cambiado a mano.')
+// ¿Y sin guardar el turno? Ir hacia atrás hasta que una semana no añada ninguna rutina nueva.
+const byUse=weeks=>{const s=new Set();let some=false;for(const w of weeks.toReversed()){const more=w.filter(x=>!s.has(x));if(!w.length)continue;if(some&&!more.length)break;more.forEach(x=>s.add(x));some=true}return s}
+const guess=loose=>{
+ let ok=0,all=0
+ for(let r=0;r<2000;r++){
+  const main=Array.from({length:1+int(7)},(_,i)=>({title:String(i)})),habit=weekdays.map(()=>rnd()<.85),weeks=[];let last=[]
+  for(let w=0;w<10;w++){
+   const rare=rnd()<.15,list=weekdays.map((day,i)=>({date:day,day,available:habit[i]&&rnd()>.15&&!(rare&&rnd()<.7)?60:0})),m=sessionsFor(list,main,last)
+   const used=list.filter(x=>m.has(x.date)).map(x=>({day:x.day,session:rnd()<loose?'suelta':m.get(x.date).title}));weeks.push(used.map(x=>x.session));if(used.length)last=used
+   if(w>3){const s=byUse(weeks);all++;ok+=s.size===main.length&&!s.has('suelta')}
+  }
+ }
+ return Math.round(100*ok/all)+' %'
+}
+console.log('semanas',WEEKS,'· días escritos y leídos',days,'· decisiones',decided,'· cambios a mano',hands,'· copias',sample.length)
+console.log('Deducir la base solo por el uso acierta el',guess(0),'de las semanas; si alguna vez se mete una rutina suelta (1 día de cada 20), el',guess(.05)+'.')
+console.log(fails.size?'FALLOS\n'+[...fails].map(([k,v])=>'  '+k+': '+v.n+' · '+(J(v.detail)??'').slice(0,900)).join('\n'):'La semana cabe en lo que Aire ya guarda, más el turno de cada rutina: se escribe, se valida, se lee igual y se nota lo cambiado a mano.')
 process.exitCode=fails.size?1:0

@@ -1,6 +1,7 @@
 // Diseño del entrenador (#178), partes D y E: la semana. Prototipo aislado con datos ficticios.
 // La semana es una función pura de la base, el tiempo, lo decidido y lo editado a mano: recalcular sin cambios no cambia nada.
 import {dayOptions,functionsOf} from './dia.mjs'
+import {effectOf} from './efectos.mjs'
 
 // Una sesión es versión corta de otra si no añade ninguna función ni dedica más a ninguna. Sin etiquetas ni umbral.
 const dose=s=>s.slots.reduce((m,x)=>m.set(x.fn,(m.get(x.fn)??0)+x.min),new Map())
@@ -31,9 +32,12 @@ export function sessionsFor(days,main,last=[]){
 const canonical=xs=>[...xs].sort((a,b)=>(a.mode==='en-lugar'?0:1)-(b.mode==='en-lugar'?0:1)||(a.by==='profesor'?0:1)-(b.by==='profesor'?0:1)||a.id.localeCompare(b.id))
 const closed=(d,session,T,extra={})=>({...d,T,session:session?.title??null,how:null,slots:[],total:0,free:T,base:[],functions:[],out:[],less:[],added:[],lost:[],complete:true,...extra})
 
+// Con `target`, la decisión es de ese ejercicio; sin él, ocupa el primer hueco de su función.
+// Cambiar cómo se toca un ejercicio vale para todos sus huecos del día; comprobarlo o probar otro en su lugar, para uno (`efectos.mjs`).
+export const aims=(t,x)=>t.target?x.ex===t.target:x.fn===t.fn
 const withDecisions=(session,xs)=>{
  const s={...session,usual:session.slots,slots:session.slots.map(x=>({...x}))},work=xs=>xs.reduce((n,x)=>n+x.min,0)
- for(const t of xs){const x=s.slots.find(x=>x.fn===t.fn&&!x.decided);if(x)Object.assign(x,{key:x.key+' ⇒ '+t.id,decided:t.id,...(t.min?{min:t.min,used:t.used??[t.min]}:{})})}
+ for(const t of xs){const mine=s.slots.filter(x=>!x.decided&&aims(t,x));for(const x of t.target&&effectOf(t).all?mine:mine.slice(0,1))Object.assign(x,{key:x.key+' ⇒ '+t.id,decided:t.id,...(t.min?{min:t.min,used:t.used??[t.min]}:{})})}
  s.total=session.total+work(s.slots)-work(session.slots) // con su tiempo, sus descansos no se tocan
  return s
 }
@@ -62,20 +66,16 @@ export function buildDay(session,d,decisions=[],own=[]){
   out:o.out,less:o.less,added,lost:mine.map(t=>t.id).filter(id=>!kept.has(id)),complete}
 }
 
-// El momento de una función no se elige ni se guarda: sale de la acción que Juan ha aceptado. Sin nada aceptado, se sostiene.
-// Una indicación del profesor es siempre «resolver»: la misma tarea, de otra forma.
-const moments={comprobar:'afianzar',ampliar:'avanzar',variar:'avanzar',nuevo:'renovar',siguiente:'renovar',alternativa:'renovar',recuperar:'recuperar',ajustar:'resolver',simplificar:'resolver'}
-export const momentOf=t=>t.by==='profesor'?'resolver':moments[t.action]??'sostener'
-// En cuántos días se propone. Es reparto, no dosis: los minutos son los del hueco o los que Juan ya usa, y los días se cambian con un toque.
-const spans={resolver:Infinity,avanzar:2,renovar:2}
-export const span=t=>spans[momentOf(t)]??1
+// El momento de una función no se elige ni se guarda: sale de lo que Juan ha aceptado. Sin nada aceptado, se sostiene.
+export const momentOf=t=>effectOf(t).moment
+export const span=t=>effectOf(t).days
 // Primero, no juntar dos novedades el mismo día; después, no en días seguidos; después, donde sobra más tiempo; a igualdad, antes.
 // Lo ya aceptado (`dates`) se queda en sus días.
 export function assign(base,decisions,pause){
  const days=base.filter(d=>d.slots.length).map((d,i)=>({date:d.date,i,free:d.free,fresh:0,taken:new Set(),d})),out=new Map()
  for(const t of canonical(decisions)){
   const all=!t.dates&&(t.times??span(t))===Infinity,want=t.dates?.length??Math.min(t.times??span(t),days.length),chosen=[]
-  const can=x=>(!t.dates||t.dates.includes(x.date))&&(t.mode==='en-lugar'?x.d.functions.includes(t.fn)&&!x.taken.has(t.fn):x.d.how==='mantener'&&x.free>=pause+t.min)
+  const can=x=>(!t.dates||t.dates.includes(x.date))&&(t.mode==='en-lugar'?x.d.slots.some(s=>aims(t,s))&&!x.taken.has(t.fn):x.d.how==='mantener'&&x.free>=pause+t.min)
   const near=x=>Number(chosen.some(y=>Math.abs(y.i-x.i)===1))
   while(chosen.length<want){
    const x=days.filter(x=>!chosen.includes(x)&&can(x)).sort((a,b)=>(all?0:a.fresh-b.fresh)||near(a)-near(b)||b.free-a.free||a.i-b.i)[0]
