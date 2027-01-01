@@ -35,7 +35,7 @@ Una parte de los ejercicios tiene subdivisiones explícitas a–g; muchos otros 
 
 | Nº | PDF | Unidades/localización (V) | Rasgo (V) | Objetivo, comprobación y ajuste posible (H) |
 |---:|---|---|---|---|
-| 1 | 6 | Series sin letra | Frases ligadas breves, finales mantenidos | Respuesta y enlace homogéneo; observar inicio, enlace y llegada estable. Mantener zona habitual antes de cambiar amplitud. |
+| 1 | 6 | Series sin letra | Frases ligadas breves, finales mantenidos | Respuesta y enlace homogéneo; observar inicio, enlace y llegada estable. Mantener zona habitual antes de cambiar amplitud. Reutilizar la identidad activa existente (I · nº 1, PDF 6). |
 | 2 | 7, superior | Series sin letra | Grupos de contorno más amplio y cierre conectado | Control de llegadas y retornos; comparar calidad del enlace amplio con el 1, sin exigir más tempo. |
 | 3 | 7 inferior–8 superior | Series sin letra | Dirección contrastante y continuación más ligada | Controlar retorno al registro previo sin alterar sonoridad; alternar con 2 según la transición que se quiera observar. |
 | 4 | 8, inferior | Series sin letra | Unidades breves emparejadas, pulso regular y final mantenido | Continuidad del pulso durante el enlace; comparar regularidad y final. Probar movimiento más continuo con calidad conservada. |
@@ -107,7 +107,7 @@ Una parte de los ejercicios tiene subdivisiones explícitas a–g; muchos otros 
 
 ## 4. Uso de estos perfiles en Aire (H, no activado)
 
-- Identidad canónica: método + edición + sección + nº impreso; la página es localizador de la edición, no identidad global. Para los registros de 17/23 y el contenedor «I–III y VI · selección», buscar primero los IDs activos y su linaje, no crear duplicados ni reatribuir historial. Preservar fichas de guía, anclas, variantes y estado de verificación.
+- Identidad canónica: método + edición + sección + nº impreso; la página es localizador de la edición, no identidad global. Para los registros de 1/17/23 y el contenedor «I–III y VI · selección», buscar primero los IDs activos y su linaje, no crear duplicados ni reatribuir historial. Preservar fichas de guía, anclas, variantes y estado de verificación. La referencia de Benjamín Moreno «Flexibilidad Bai Lin · sesión I» (PDF 131–132 de esa recopilación; originales 1–4 y variaciones rotuladas, investigación 14 §3.1) tiene identidad propia: conservar la relación explícita de procedencia, sin fusionarla con los ejercicios de Bai Lin ni atribuir las variantes al original.
 - Menú por siete secciones, con 39 fichas potenciales; lista compacta con páginas y objetivo corto, detalle desplegable. La persona puede abrir una ficha y elegir su variante o tramo en lugar de dar por hecha toda la página/ejercicio. No exponer música ni sustituir la edición.
 - Condiciones de comparación: ejercicio y variante consultada, tramo real, zona de registro, articulación (ligadura del original; cualquier cambio es variante personal/Aire), pulso y subdivisión si interesa, continuidad, calidad de enlace/retorno. Duración efectiva, esfuerzo y sensaciones aparte. Una valoración general de exploración no certifica una comprobación específica; desconocido sigue siendo desconocido. No exigir rellenar todo: el registro rápido sigue siendo válido como registro de actividad.
 - Familia I/II para enlaces localizados; III para pulso y coordinación; IV para encadenamiento; V para amplitud y retorno; VI combina varias dimensiones; VII para densidad y continuidad. Son posibilidades de selección, no fases por las que haya que pasar linealmente.
