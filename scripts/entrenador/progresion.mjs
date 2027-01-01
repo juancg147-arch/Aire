@@ -35,8 +35,8 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
  const ready=near.filter(x=>x.way!=='menos'&&x.c!==other?.c).map(x=>({...x,day:x.c.last??x.c.explored.filter(y=>y.value).at(-1),left:!!x.c.last})).filter(x=>x.day?.value==='si').sort((a,b)=>rank(a)-rank(b)||latest(a,b))
  // Lo que ya probó yendo a más, o a otra cosa, y todavía no le ha salido: se dice al explorar.
  const before=near.filter(x=>x.way!=='menos').map(x=>({axis:x.axis,to:x.c.axes[x.axis],day:x.c.last??x.c.explored.filter(y=>y.value).at(-1)})).filter(x=>x.day&&x.day.value!=='si').map(({day,...x})=>({...x,value:day.value,date:day.date,refs:day.refs}))
- // Lo último que le costó 7 o más se sigue ofreciendo, con su fecha, pero no se recomienda volver a ello.
- const best=ready.find(x=>!(x.c.effort?.value>=7)&&!pref.last?.includes(x.axis)&&(goal==='desarrollar'||x.way==='mas'&&!x.left))??null
+ // Se ofrece, pero no se recomienda volver a lo que le costó 7 o más, ni a lo que ya tenía y solo es distinto: eso no es avanzar.
+ const best=ready.find(x=>!(x.c.effort?.value>=7)&&!(x.left&&x.way!=='mas'&&x.c.streak>1)&&!pref.last?.includes(x.axis)&&(goal==='desarrollar'||x.way==='mas'&&!x.left))??null
  // Solo un tramo del mismo estudio o recorrido, como en un día corto.
  const pieces=later.filter(x=>x.c.part)
  // Con un cambio en marcha: cómo salió lo de siempre la última vez.
