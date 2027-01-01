@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {createRequire} from 'node:module'
+import {build} from 'esbuild'
+import {reviewFixture} from './b717-fixture.mjs'
+import {addDays,addScheduledPlan,occurrenceFor} from '../app/agenda.mjs'
+import {entityRef,idKey} from '../app/entities/codec.mjs'
+import {today} from '../app/model.js'
+import {startToday} from '../app/quick-study.mjs'
+import {freeze,frame} from '../app/engine.mjs'
+
+const dir=mkdtempSync(join(tmpdir(),'aire-home-'))
+try{
+ const outfile=join(dir,'render.cjs')
+ const contents=`
+  import {Home} from './app/Home'
+  import {renderToStaticMarkup} from 'react-dom/server'
+  export function render(props){return renderToStaticMarkup(<Home {...props}/>)}`
+ await build({stdin:{contents,loader:'tsx',resolveDir:process.cwd()},bundle:true,
+  platform:'node',jsx:'automatic',format:'cjs',outfile,define:{'process.env.NODE_ENV':'"production"'}})
+ const {render}=createRequire(import.meta.url)(outfile)
+ const day=today(),other=addDays(day,90)
+ const d=reviewFixture(day),p=d.standalone.find(x=>x.title==='Estudio de hoy · prueba')
+ const mark=entityRef('occurrence',idKey(occurrenceFor(d,p.id).id))
+ const home=(date=day)=>render({day:date,d,syncMarks:{[mark]:'conflict'},startNow(){},resumeNow(){}})
+ const before=JSON.stringify(d)
+ const main=home()
+ assert.match(main,/class="sessionCover"/)
+ assert.match(main,/Por revisar/)
+ assert.match(main,/Empezar ahora/)
+ assert.match(main,/Primer ejercicio/)
+ assert.match(main,/Abrir calendario de planificación/)
+ assert.equal((main.match(/aria-pressed="true"/g)||[]).length,1)
+ const empty=home(other)
+ for(const label of ['Planificar el día','Estudio libre','Rutinas rápidas'])assert(empty.includes(label),label)
+ assert.doesNotMatch(empty,/Empezar ahora/)
+ assert.equal(JSON.stringify(d),before)
+ const later=addScheduledPlan(d,p,null,'Segunda sesión',day,'22:00').p
+ const multiple=home()
+ assert.match(multiple,/Otras sesiones del día/)
+ assert.match(multiple,/Segunda sesión/)
+ assert(multiple.indexOf('Rutinas rápidas')<multiple.indexOf('Otras sesiones del día'))
+ assert.equal((multiple.match(/class="sessionCover"/g)||[]).length,1)
+ const s=startToday(d,p.id)
+ assert.match(home(),/Continuar estudio/)
+ assert.doesNotMatch(home(),/Empezar ahora/)
+ assert.match(home(other),/Continuar estudio/)
+ freeze(s,frame(s,s.timer.at+4100))
+ const paused=home()
+ assert.match(paused,/Reanudar reloj/)
+ assert.match(paused,/Abrir en pausa/)
+ s.done=true
+ occurrenceFor(d,later.id).date=addDays(day,1)
+ assert.match(home(),/Ver registro/)
+ assert.match(home(),/class="sessionRecord"/)
+ const urls=[...main.matchAll(/url\('([^']+)'\)/g)].map(x=>x[1])
+ assert.equal(urls.length,1,'una sola ilustración sin peticiones independientes')
+ assert(urls[0].startsWith('data:image/webp;base64,'))
+ const data=Buffer.from(urls[0].split(',')[1],'base64')
+ assert.equal(data.toString('ascii',8,12),'WEBP')
+ assert(data.length<100*1024)
+ console.log('OK Inicio V3 · cita y conflicto, sin plan, varias sesiones, vuelta desde otra fecha, reanudar y registro.')
+}finally{rmSync(dir,{recursive:true,force:true})}
