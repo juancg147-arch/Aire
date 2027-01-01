@@ -22,7 +22,7 @@ export function MainNav({current,visit,children}:{current:string;visit:Visit;chi
  useEffect(()=>{
   const box=rail.current,at=box?.querySelector<HTMLElement>('[aria-current]'),smooth=moved.current&&!matchMedia('(prefers-reduced-motion: reduce)').matches
   moved.current=true;if(!box||!at)return
-  const css=getComputedStyle(box),r=box.getBoundingClientRect(),a=at.getBoundingClientRect(),by=a.left<r.left?a.left-r.left-parseFloat(css.paddingLeft):a.right>r.right?a.right-r.right+parseFloat(css.paddingRight):0
+  const css=getComputedStyle(box),r=box.getBoundingClientRect(),a=at.getBoundingClientRect(),by=a.left<r.left-1?a.left-r.left-parseFloat(css.paddingLeft):a.right>r.right+1?a.right-r.right+parseFloat(css.paddingRight):0
   if(by)box.scrollBy({left:by,behavior:smooth?'smooth':'auto'})
  },[current])
  return <><nav aria-label="Navegación principal"><div className="navRail184" ref={rail}>{children}</div><button ref={all} className="navAll184" aria-haspopup="dialog" aria-label="Todas las secciones" onClick={()=>O(true)}><LayoutGrid size={21} aria-hidden="true"/>Todas</button></nav>

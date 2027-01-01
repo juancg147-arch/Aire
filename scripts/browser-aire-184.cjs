@@ -13,7 +13,7 @@ async function journey(browser,[name,device]){
  // Comprueba que el destino activo se ve entero dentro de la barra.
  const centred=async()=>{let whole=false;for(let i=0;i<30&&!whole;i++){whole=await p.evaluate(()=>{const b=document.querySelector('.navRail184'),r=b.getBoundingClientRect(),a=b.querySelector('[aria-current]').getBoundingClientRect();return a.left>=r.left-1&&a.right<=r.right+1});if(!whole)await p.waitForTimeout(50)}assert(whole,'destino activo fuera de la barra')}
  // Si ya se veía entero, la barra no se mueve: lo tocado se queda bajo el dedo.
- const held=async(l,x)=>{const at=()=>l.evaluate(e=>{const b=e.closest('.navRail184').getBoundingClientRect(),r=e.getBoundingClientRect();return [r.left,r.left>=b.left&&r.right<=b.right]}),[left,whole]=await at();await l.click();if(whole){await p.waitForTimeout(350);assert(Math.abs((await at())[0]-left)<1,'la barra se mueve al tocar '+x)}return whole}
+ const held=async(l,x)=>{const at=()=>l.evaluate(e=>{const b=e.closest('.navRail184').getBoundingClientRect(),r=e.getBoundingClientRect();return [r.left,r.left>=b.left-1&&r.right<=b.right+1]}),[left,whole]=await at();await l.click();if(whole){await p.waitForTimeout(350);assert(Math.abs((await at())[0]-left)<1,'la barra se mueve al tocar '+x)}return whole}
  try{
   await p.goto(page);await tab('Inicio').waitFor({timeout:20000})
   if(!mobile)assert(await p.evaluate(()=>{const b=document.querySelector('.navRail184');return b.scrollWidth<=b.clientWidth}),'los ocho destinos no caben')
