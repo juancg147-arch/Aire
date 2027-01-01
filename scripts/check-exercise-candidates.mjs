@@ -174,6 +174,8 @@ for (const c of [...cases,...longCases]) {
  const d = progressDiary([c]),known = new Set(d.sessions.flatMap(s => s.items.map((_,i) => (s.sessionId || s.id)+'|'+i)))
  const answer = ask(d,{scope:'ejercicio',objective:{technique:plannedCase(c).c},reference:plannedCase(c)})
  const refs = answer.candidates.flatMap(x => x.evidence.conditions.flatMap(y => [...y.refs,...y.explored,...y.achievements.map(a => a.ref)]))
+ const noted = d.sessions.flatMap(s => s.items.map((b,i) => exerciseId(b) === exerciseId(plannedCase(c)) ? (s.results[i].sets || []).filter(x => x.purpose === 'check').length : 0)).reduce((a,x) => a+x,0)
+ assert.equal(answer.candidates[0].evidence.conditions.flatMap(x => x.checks).length,noted,c.id+': ninguna comprobación se pierde')
  assert(refs.length && refs.every(r => known.has(r.sessionId+'|'+r.index)),c.id);n++
 }
 
@@ -203,6 +205,24 @@ for (const [returned,sets,state] of [['hard',[set('explore',72,0,3,'no')],'explo
  assert.deepEqual([condition.state,seen.reference,seen.days,seen.lastPractice,seen.counts],['comprobada',condition.achievements[0].ref,7,'2026-12-04',true])
  const loose = read(tried,check),[only] = loose.evidence.conditions
  assert.deepEqual([only.state,only.checks.map(x => [x.date,x.reference,x.days,x.counts])],['lograda',[['2026-12-08',null,null,false]]]);assert(has(loose,'comprobacion-sin-referencia') && !has(keep,'comprobacion-sin-referencia'))
+}
+// Toda comprobación anotada se ve, aunque no confirme nada: la primera, tras una exploración fallida, inmediata o de orden desconocido.
+{
+ const read = d => ask(d,{scope:'ejercicio',objective:{technique:4},reference:molina}).candidates[0],seen = x => x.evidence.conditions[0].checks.map(y => [y.date,y.ok,y.order,y.days,y.counts])
+ const flex = (...days) => read(diary(row(molina,days)))
+ for (const [ok,outcome,state] of [[0,'no','no-lograda'],[3,'yes','lograda']]) for (const before of [[],[['2026-12-04',set('explore',72,0,3,'no')]]]) {
+  const keep = flex(...before,['2026-12-08',set('check',72,ok,3,outcome)])
+  assert.equal(keep.evidence.conditions[0].state,state);assert.deepEqual(seen(keep),[['2026-12-08',ok,'primera',null,false]])
+  assert.equal(keep.evidence.conditions[0].checks[0].reference,null);assert(has(keep,'comprobacion-sin-referencia'))
+ }
+ const after = flex(['2026-12-01',set('consolidate',72,3,3,'yes')],['2026-12-08',set('correct',72,1,3,'yes'),set('check',72,3,3,'yes')])
+ assert.deepEqual([after.evidence.conditions[0].state,seen(after)],['lograda',[['2026-12-08',3,'inmediata',7,false]]]);assert(has(after,'comprobacion-sin-orden'))
+ // Una ordenada no tapa otra que no se puede ordenar, y la segunda no confirma nada por sí sola.
+ const near = structuredClone(cases.find(c => c.id === 'intervencion-misma-sesion')),[base,loose] = near.days,late = structuredClone(loose);late[0] = '2026-12-09'
+ const both = days => {const c = {...near,days},d = progressDiary([c]);return ask(d,{scope:'ejercicio',objective:{technique:4},reference:plannedCase(c)}).candidates[0]}
+ const mixed = both([base,loose.slice(0,2),late]),alone = both([base,late])
+ assert.deepEqual(mixed.evidence.conditions[0].checks.map(x => [x.date,x.order,x.counts]),[['2026-12-04','primera',true],['2026-12-09','desconocido',false]])
+ assert.deepEqual([mixed.evidence.conditions[0].state,alone.evidence.conditions[0].state,alone.evidence.conditions[0].checks.length],['comprobada','lograda',1]);assert(has(alone,'comprobacion-sin-orden'))
 }
 // Entre sesiones del mismo día no consta el orden: cambiarlas de sitio no cambia la lectura.
 {

@@ -20,6 +20,7 @@ export const limits = Object.freeze({
  mixto:'Los resultados de una misma condición no coinciden: no se saca una conclusión.',
  'respuesta-sin-referencia':'Hay una respuesta «al volver» sin un logro anterior que no fuera explorando: se enseña, pero no demuestra nada.',
  'comprobacion-sin-referencia':'Hay una comprobación sin un logro anterior que no fuera explorando: no dice si se mantiene.',
+ 'comprobacion-sin-orden':'Alguna comprobación siguió a otro trabajo, o no consta si fue antes: no confirma que se mantenga.',
  'otro-material':'Hay registros con otra edición, variante o fragmento: no acreditan este material.',
  contradictorio:'Algún recuento no cuadra con su total y no se usa.',
  'sin-atribuir':'Hay datos generales que no se pueden asignar a una sola condición.',
@@ -77,11 +78,17 @@ function evidenceOf(d,b,now) {
   // Se leen de los registros: `progress.mjs` ya omite las anteriores al primer logro. Con varias condiciones van a `unattributed`.
   const mine = o => {const all = attempts.filter(a => a.ref.sessionId === o.ref.sessionId && a.ref.index === o.ref.index);return all.length > 0 && all.every(a => own.has(refKey(a.ref)))}
   const answers = facts.observations.filter(o => ['held','hard'].includes(o.returned) && mine(o)).map(o => ({returned:o.returned,date:o.date,ref:{...o.ref},...anchor(o.date)}))
-  // `ordered`: no consta otro trabajo relacionado ese día que pudiera ir antes.
-  const checks = x.retention.checks.map(a => ({...a,...anchor(a.date),ordered:x.retention.state === 'comprobado'}))
+  // Todas las comprobaciones anotadas, también la primera, la fallida o la que no se puede ordenar. El resumen de `progress.mjs` omite algunas.
+  const checks = xs.filter(a => a.purpose === 'check').map(a => {
+   const here = y => y.sessionId === a.ref.sessionId && y.index === a.ref.index
+   const order = attempts.some(y => here(y.ref) && y.ref.order < a.ref.order && y.purpose !== 'check') ? 'inmediata'
+    : facts.related.some(y => y.date === a.date && y.refs.some(z => !here(z))) ? 'desconocido' : 'primera'
+   const from = anchor(a.date),last = xs.map(y => y.date).filter(date => date < a.date).sort().at(-1) ?? null
+   return {date:a.date,ref:{...a.ref},ok:a.ok,attempts:a.attempts,outcome:a.outcome,conflict:a.conflict,order,lastPractice:last,...from,counts:from.counts && order === 'primera' && usable.includes(a)}
+  })
   const eligible = answers.filter(a => a.counts)
   const good = wins.length > 0, bad = good ? doubt || eligible.some(a => a.returned === 'hard') : usable.length > 0
-  const checked = eligible.some(a => a.returned === 'held') || checks.some(a => a.ordered && a.counts && achieved.has(refKey(a.ref)))
+  const checked = eligible.some(a => a.returned === 'held') || checks.some(a => a.counts && achieved.has(refKey(a.ref)))
   const state = good && bad ? 'mixta' : good ? checked ? 'comprobada' : 'lograda' : bad ? 'no-lograda' : xs.every(a => !ordinary(a)) ? 'explorada' : 'sin-resultado'
   return {
    axes:x.axes, sameMaterial:sameMaterial(x.axes,b), state, days:x.exposure.days, refs:x.exposure.refs,
@@ -97,7 +104,7 @@ function evidenceOf(d,b,now) {
   ...(own.length < conditions.length ? ['otro-material'] : []),
   ...(has('mixta') ? ['mixto'] : []),
   ...(!own.length || firm || has('mixta') ? [] : has('no-lograda') ? ['no-logrado'] : own.every(x => x.state === 'explorada') ? ['solo-explorado'] : ['sin-resultado']),
-  ...(own.some(x => x.answers.some(a => !a.counts)) ? ['respuesta-sin-referencia'] : []), ...(own.some(x => x.checks.some(a => !a.counts)) ? ['comprobacion-sin-referencia'] : []), ...(progress.conflicts.length ? ['contradictorio'] : []), ...(progress.unattributed.length ? ['sin-atribuir'] : [])
+  ...(own.some(x => x.answers.some(a => !a.counts)) ? ['respuesta-sin-referencia'] : []), ...(own.some(x => x.checks.some(a => !a.reference)) ? ['comprobacion-sin-referencia'] : []), ...(own.some(x => x.checks.some(a => a.order !== 'primera')) ? ['comprobacion-sin-orden'] : []), ...(progress.conflicts.length ? ['contradictorio'] : []), ...(progress.unattributed.length ? ['sin-atribuir'] : [])
  ]
  return {codes,conditions,conflicts:progress.conflicts,unattributed:progress.unattributed}
 }
