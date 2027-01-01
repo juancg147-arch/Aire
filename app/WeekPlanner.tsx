@@ -430,7 +430,7 @@ export function WeekEditor({d,day,onSave,disabled,reviewSession}){
  const allowTransfer=!reviewing&&!dirty&&valid&&w.start>=weekDays(today())[0]&&d.weeklyPlans?.some(x=>x.start===w.start)&&hasTransfer(transferBalance(w,evidence))
  const allowAdapt=!reviewing&&!dirty&&w.start===weekDays(today())[0]&&d.weeklyPlans?.some(x=>x.start===w.start)
  const targetRow=c=><div key={c} className="w71day w72goal"><TechIcon c={c}/>
- <div><b>{names[c]}</b>{(evidence.done[c]>0||evidence.planned[c]>0)&&<span className="pair206"><i>{n(evidence.done[c]/60)} registrados ·</i> <i>{evidence.planned[c]} previstos</i></span>}</div>
+ <div><b>{names[c]}</b>{(evidence.done[c]>0||evidence.planned[c]>0)&&<span className="pair206"><i>{n(evidence.done[c]/60)} registrados</i> <i>{evidence.planned[c]} previstos</i></span>}</div>
  <button className="w72flag" aria-pressed={priorities[c]} aria-label={'Priorizar '+names[c]} disabled={!w.targets[c]&&!priorities[c]} onClick={()=>mark(c)}><Flag size={18} fill={priorities[c]?'currentColor':'none'}/></button>
  <label>{number(w.targets[c],10080,v=>change('targets',c,v),'Objetivo de '+names[c])} min</label></div>
  if(personal)return <div ref={top}><PersonalReview d={d} w={w} initial={personal} disabled={disabled} close={()=>{showPersonal(null);jump()}} accept={v=>{showPersonal(null);generate(v.next,v.changes,v.guards)}}/></div>

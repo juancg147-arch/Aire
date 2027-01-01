@@ -60,7 +60,7 @@ async function journey(browser,[name,device],file){
   const note=['.player h2','.noteTop81 h3','.noteTop81 span','.score81','.dyn81','.clock82 b']
   await visible('Notas largas en Guiado',...note);assert.match(await p.locator('.noteTop81 span').innerText(),/60 BPM/)
   // También con doce notas a 120 BPM, el pie de la nota va en una línea: no baja lo demás a mitad de la serie.
-  assert(await p.locator('.noteLine').evaluate(e=>{const c=e.cloneNode(true),i=[...c.querySelectorAll('.pair206>i')];i[0].textContent='Nota 12 de 12 ·';i[1].textContent='120 BPM';c.style.gridColumn=1;e.after(c);const [a,z]=i.map(x=>Math.round(x.getBoundingClientRect().top));c.remove();return a===z}),'el pie de la nota se parte en dos líneas')
+  assert(await p.locator('.noteLine').evaluate(e=>{const c=e.cloneNode(true),i=[...c.querySelectorAll('.pair206>i')];i[0].textContent='Nota 12 de 12';i[1].textContent='120 BPM';c.style.gridColumn=1;e.after(c);const [a,z]=i.map(x=>Math.round(x.getBoundingClientRect().top));c.remove();return a===z}),'el pie de la nota se parte en dos líneas')
   assert.equal(await p.getByText('Toca la nota indicada siguiendo el regulador').count(),0)
   // Guiado: una frase dice qué hacer ahora y, después, cómo ha salido la nota.
   assert.match(await p.locator('.guide203').innerText(),/^(Prepárate|Toca|Descansa|En pausa|\d+ notas)/);assert.match(await p.locator('.ask203').innerText(),/^¿Cómo ha salido .+\?$/)

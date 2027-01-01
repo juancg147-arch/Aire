@@ -15,6 +15,8 @@ async function journey(browser,[name,device]){
   // La búsqueda general y la técnica se cumplen a la vez, en el mismo ejercicio.
   const search=p.getByLabel('Buscar en Biblioteca');await technique('Agudo');await search.fill('PDF 76');assert.equal(await book.count(),0,'no ofrece un método sin coincidencias en esa técnica')
   await technique('Flexibilidad');await book.waitFor();await search.fill('')
+  // Con la técnica elegida, el recuento y los trazos de cada método se leen enteros: si no caben juntos, los trazos bajan de renglón.
+  const over=await p.locator('.libCardB5').evaluateAll(x=>x.filter(e=>{const r=document.createRange(),svg=e.querySelector('.row205'),count=e.querySelector('.uses202>small');if(!svg||!count)return false;r.selectNodeContents(count);const a=r.getBoundingClientRect(),z=svg.getBoundingClientRect();return a.right>z.left+1&&a.bottom>z.top+2&&a.top<z.bottom-2}).map(e=>e.querySelector('b').innerText));assert(await p.locator('.libCardB5 .uses202>small').count()>3);assert.deepEqual(over,[],'los trazos pisan el recuento')
   await book.locator('.libOpenB5').click();await book.getByRole('heading',{name:'Índice · 6 de 14 ejercicios'}).waitFor()
   assert.deepEqual(await book.locator('.indexGroup185 h4').allInnerTexts(),['Flexibilidad']);await book.getByRole('button',{name:'Ver todas las técnicas de este método'}).click();assert((await book.locator('.indexGroup185').count())>3)
   await inside.fill('no existe');await book.getByText('Ningún ejercicio catalogado de este método coincide.').waitFor()

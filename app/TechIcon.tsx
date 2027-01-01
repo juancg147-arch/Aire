@@ -16,12 +16,16 @@ export function TechStrip({cs,names}:{cs:(number|string)[];names?:string}){
 export function TechLine({cs,names,glide}:{cs:(number|string)[];names:string;glide?:string}){
  return <span className="techLine205"><StrokeRow glide={glide} cs={[...new Set(cs.map(Number))].sort((a,b)=>a-b)}/><span className="srOnly203">{names}</span></span>
 }
-// Elegir técnica tocando su trazo. Volver a tocarla quita el filtro. La elegida queda siempre a la vista.
+// Elegir técnica tocando su trazo. Volver a tocarla quita el filtro.
+// Al abrir, la elegida sale centrada; después la tira solo se mueve si no se ve entera, hasta el primer trazo que la deja ver.
 export function TechRail({label,names,value,choose}:{label:string;names:string[];value:string|number;choose:(c:string)=>void}){
- const ref=useRef<HTMLDivElement>(null)
+ const ref=useRef<HTMLDivElement>(null),placed=useRef(false)
  useLayoutEffect(()=>{
-  const rail=ref.current,on=rail?.querySelector<HTMLElement>('[aria-pressed=true]')
-  if(rail&&on)rail.scrollLeft=on.offsetLeft-rail.offsetLeft-(rail.clientWidth-on.clientWidth)/2
+  const rail=ref.current,on=rail?.querySelector<HTMLElement>('[aria-pressed=true]'),opening=!placed.current
+  placed.current=true;if(!rail||!on)return
+  const r=rail.getBoundingClientRect(),a=on.getBoundingClientRect(),pad=parseFloat(getComputedStyle(rail).paddingLeft),from=(x:Element)=>x.getBoundingClientRect().left-r.left-pad
+  const over=a.right-r.right+pad,by=a.left<r.left-1?from(on):a.right>r.right+1?[...rail.children].map(from).find(x=>x>=over)??over:0
+  if(by)rail.scrollBy({left:opening?a.left+a.width/2-r.left-r.width/2:by,behavior:opening?'instant':'auto'})
  },[value])
  return <div ref={ref} className="rail205" role="group" aria-label={label}>{names.map((x,i)=>{const on=value!==''&&+value===i;return <button key={i} aria-pressed={on} aria-label={x} onClick={()=>choose(on?'':String(i))}><TechIcon c={i}/><span>{x.split(',')[0]}</span></button>})}</div>
 }

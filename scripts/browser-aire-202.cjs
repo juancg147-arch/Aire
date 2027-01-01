@@ -77,7 +77,10 @@ async function journey(browser,name){
   await button('Foco').click();await p.getByRole('button',{name:/^Siguiente ejercicio/}).first().click()
   // Resultado y cierre: se decide desde la primera pantalla.
   await button('Terminar ejercicio').click();const sheet=p.locator('dialog[open]');await sheet.waitFor();for(const x of ['Completar ejercicio','Completar e iniciar el siguiente'])if(await sheet.getByRole('button',{name:x}).count())await seen(sheet.getByRole('button',{name:x}),x)
-  await seen(sheet.getByRole('button',{name:/^3 de 5/}),'valoración');await look('resultado');await sheet.getByRole('button',{name:'Completar ejercicio'}).click()
+  await seen(sheet.getByRole('button',{name:/^3 de 5/}),'valoración');await look('resultado')
+  // Valorar cambia el rótulo, no el sitio de los botones.
+  const marks=sheet.locator('.ratings button'),spot=()=>marks.first().evaluate(e=>Math.round(e.getBoundingClientRect().top)),rest=await spot();for(let i=0;i<5;i++){await marks.nth(i).click();assert(Math.abs(await spot()-rest)<=1,'valorar con '+(i+1)+' mueve los botones')}
+  await sheet.getByRole('button',{name:'Completar ejercicio'}).click()
   await button('Finalizar sesión').click();await sheet.waitFor();for(const x of ['Guardar y reanudar más tarde','Finalizar como incompleta'])await seen(sheet.getByRole('button',{name:x}),x)
   await sheet.getByText('Detalle de la sesión').click();await sheet.getByText('Total registrado').waitFor();await look('cierre')
   assert.deepEqual(errors,[])

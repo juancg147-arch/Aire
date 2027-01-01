@@ -17,8 +17,9 @@ async function journey(browser,[name,device]){
  const cont=()=>p.locator('.sessionHead h1')
  try{
   await p.goto(page);await p.addStyleTag({content:'#prueba{display:none!important}'});await p.getByRole('button',{name:'Estudio libre',exact:true}).waitFor({timeout:20000})
-  // Descartar no deja nada preparado.
-  await open();await row(0).click();await p.getByRole('button',{name:'Cerrar'}).first().click();await reply('Aceptar');await box.waitFor({state:'detached'})
+  // Marcar rellena por detrás: ni el texto de la fila ni los de las siguientes se mueven. Descartar no deja nada preparado.
+  const spots=()=>box.locator('.pickList81 .identity82>b').evaluateAll(x=>x.slice(0,4).map(e=>{const a=e.getBoundingClientRect(),z=e.closest('.pickList81').getBoundingClientRect();return [a.left-z.left,a.top-z.top].map(Math.round).join()}))
+  await open();const before=await spots();assert.equal(before.length,4);await row(0).click();assert.deepEqual(await spots(),before,'marcar un ejercicio mueve el texto');await p.getByRole('button',{name:'Cerrar'}).first().click();await reply('Aceptar');await box.waitFor({state:'detached'})
   // Lo marcado entra junto con un ejercicio propio; volver sin añadirlo lo dice y no lo guarda.
   await open();const marked=await row(0).locator('.identity82>b').textContent();await row(0).click();await button(/^Configurar un ejercicio/).click();await p.locator('dialog[open]').last().getByRole('button',{name:'Añadir a la sesión'}).click()
   let both=await list();assert.equal(both.length,2);assert.equal(both[0],marked)

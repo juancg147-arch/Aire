@@ -23,6 +23,9 @@ async function journey(browser,[name,device]){
   // Cada acción del día elegido dice su nombre: ninguna se queda en un icono.
   for(let i=0;i<7;i++){await days.nth(i).click();const mute=await p.locator('.dayPaneB2 button').evaluateAll(x=>x.filter(e=>e.checkVisibility()&&!/\p{L}{3}/u.test(e.innerText)).map(e=>e.getAttribute('aria-label')||e.outerHTML.slice(0,80)));assert.deepEqual(mute,[],'botón sin rótulo en el día elegido')}
   await exact('Hoy').click();await p.evaluate(()=>scrollTo(0,0))
+  // Lo que se abre crece hacia abajo: la fila tocada no se mueve, tampoco al final de la página.
+  const more=p.locator('.dayPaneB2 summary').filter({hasText:'Ver ejercicios'}),spot=()=>more.evaluate(e=>Math.round(e.getBoundingClientRect().top));await p.evaluate(()=>scrollTo(0,1e5));await p.waitForTimeout(100)
+  const still=await spot();for(const x of ['abrir','cerrar']){const from=await spot();await more.evaluate(e=>e.click());await p.waitForTimeout(150);if(x==='abrir')assert(Math.abs(await spot()-from)<=1,'abrir los ejercicios del día mueve la fila '+(await spot()-from)+' px')}assert(Math.abs(await spot()-still)<=1,'cerrar los ejercicios del día mueve la fila');await p.evaluate(()=>scrollTo(0,0))
   // Elegir un día cambia el panel; la semana sigue a la vista.
   const other=days.nth(5),label=await other.getAttribute('aria-label');await other.click();assert.equal(await other.getAttribute('aria-pressed'),'true');assert.equal(await days.locator('xpath=self::*[@aria-pressed="true"]').count(),1)
   assert.equal((await p.locator('.dayTitleB2 h2').innerText()).toLowerCase(),label.split(/[:]|, hoy/)[0].toLowerCase())
