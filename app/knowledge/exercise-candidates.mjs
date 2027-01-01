@@ -19,6 +19,8 @@ export const limits = Object.freeze({
  'no-logrado':'Lo anotado no incluye un resultado conseguido.',
  mixto:'Los resultados de una misma condición no coinciden: no se saca una conclusión.',
  'respuesta-sin-referencia':'Hay una respuesta «al volver» sin un logro anterior que no fuera explorando: se enseña, pero no demuestra nada.',
+ 'comprobacion-sin-referencia':'Hay una comprobación sin un logro anterior que no fuera explorando: no dice si se mantiene.',
+ 'otro-material':'Hay registros con otra edición, variante o fragmento: no acreditan este material.',
  contradictorio:'Algún recuento no cuadra con su total y no se usa.',
  'sin-atribuir':'Hay datos generales que no se pueden asignar a una sola condición.',
  'sin-perfil':'Biblioteca no describe este material. Eso no lo hace peor.',
@@ -36,6 +38,9 @@ export const limits = Object.freeze({
 })
 const limit = code => ({code,text:limits[code]})
 const refKey = ref => ref.sessionId+'|'+ref.index+'|'+ref.order
+const word = v => String(v ?? '').normalize('NFC').trim()
+// La misma ficha puede llevar otra edición o variante en una sesión. Un fragmento solo separa si se pide uno.
+const sameMaterial = (axes,b) => ['ref','variant'].every(k => word(axes[k]) === word(b[k])) && (typeof b.fragment !== 'string' || !word(b.fragment) || word(axes.fragment) === word(b.fragment))
 const ordinary = x => x.purpose !== 'explore'
 
 function checkRequest({now,scope,objective,reference,history,agenda,margin,instruction}) {
@@ -64,26 +69,35 @@ function evidenceOf(d,b,now) {
   // Fallar antes de conseguirlo es aprender. Si no consta que fue antes, el resultado queda en duda.
   const doubt = usable.some(a => !achieved.has(refKey(a.ref)) && !wins.every(win => before(a,win)))
   // Una respuesta «al volver» o una comprobación valen si hay un logro de un día anterior que no sea explorando.
-  const since = date => wins.some(win => win.date < date)
+  // Cada vuelta se mide desde el último de esos logros, no desde la referencia de `progress.mjs`, que admite exploraciones.
+  const anchor = date => {
+   const from = wins.filter(win => win.date < date).sort((a,b) => a.date.localeCompare(b.date) || refKey(a.ref).localeCompare(refKey(b.ref))).at(-1)
+   return {counts:!!from,reference:from ? {...from.ref} : null,days:from ? Math.round((Date.parse(date)-Date.parse(from.date))/864e5) : null}
+  }
   // Se leen de los registros: `progress.mjs` ya omite las anteriores al primer logro. Con varias condiciones van a `unattributed`.
   const mine = o => {const all = attempts.filter(a => a.ref.sessionId === o.ref.sessionId && a.ref.index === o.ref.index);return all.length > 0 && all.every(a => own.has(refKey(a.ref)))}
-  const answers = facts.observations.filter(o => ['held','hard'].includes(o.returned) && mine(o)).map(o => ({returned:o.returned,date:o.date,ref:{...o.ref},counts:since(o.date)}))
+  const answers = facts.observations.filter(o => ['held','hard'].includes(o.returned) && mine(o)).map(o => ({returned:o.returned,date:o.date,ref:{...o.ref},...anchor(o.date)}))
+  // `ordered`: no consta otro trabajo relacionado ese día que pudiera ir antes.
+  const checks = x.retention.checks.map(a => ({...a,...anchor(a.date),ordered:x.retention.state === 'comprobado'}))
   const eligible = answers.filter(a => a.counts)
   const good = wins.length > 0, bad = good ? doubt || eligible.some(a => a.returned === 'hard') : usable.length > 0
-  const checked = eligible.some(a => a.returned === 'held') || x.retention.state === 'comprobado' && x.retention.checks.some(a => achieved.has(refKey(a.ref)) && since(a.date))
+  const checked = eligible.some(a => a.returned === 'held') || checks.some(a => a.ordered && a.counts && achieved.has(refKey(a.ref)))
   const state = good && bad ? 'mixta' : good ? checked ? 'comprobada' : 'lograda' : bad ? 'no-lograda' : xs.every(a => !ordinary(a)) ? 'explorada' : 'sin-resultado'
   return {
-   axes:x.axes, state, days:x.exposure.days, refs:x.exposure.refs,
-   explored:xs.filter(a => !ordinary(a)).map(a => a.ref), achievements, checks:x.retention.checks, answers,
+   axes:x.axes, sameMaterial:sameMaterial(x.axes,b), state, days:x.exposure.days, refs:x.exposure.refs,
+   explored:xs.filter(a => !ordinary(a)).map(a => a.ref), achievements, checks, answers,
    // El esfuerzo acompaña al resultado; no lo corrige ni lo explica.
    effort:xs.filter(a => a.effort !== null).map(a => ({value:a.effort,ref:a.ref})), general:x.wholeResult
   }
  })
- const has = state => conditions.some(x => x.state === state), firm = has('comprobada') || has('lograda')
+ // Lo de otro material se enseña, pero no dice nada de este.
+ const own = conditions.filter(x => x.sameMaterial)
+ const has = state => own.some(x => x.state === state), firm = has('comprobada') || has('lograda')
  const codes = !conditions.length ? ['sin-registros'] : [
+  ...(own.length < conditions.length ? ['otro-material'] : []),
   ...(has('mixta') ? ['mixto'] : []),
-  ...(firm || has('mixta') ? [] : has('no-lograda') ? ['no-logrado'] : conditions.every(x => x.state === 'explorada') ? ['solo-explorado'] : ['sin-resultado']),
-  ...(conditions.some(x => x.answers.some(a => !a.counts)) ? ['respuesta-sin-referencia'] : []), ...(progress.conflicts.length ? ['contradictorio'] : []), ...(progress.unattributed.length ? ['sin-atribuir'] : [])
+  ...(!own.length || firm || has('mixta') ? [] : has('no-lograda') ? ['no-logrado'] : own.every(x => x.state === 'explorada') ? ['solo-explorado'] : ['sin-resultado']),
+  ...(own.some(x => x.answers.some(a => !a.counts)) ? ['respuesta-sin-referencia'] : []), ...(own.some(x => x.checks.some(a => !a.counts)) ? ['comprobacion-sin-referencia'] : []), ...(progress.conflicts.length ? ['contradictorio'] : []), ...(progress.unattributed.length ? ['sin-atribuir'] : [])
  ]
  return {codes,conditions,conflicts:progress.conflicts,unattributed:progress.unattributed}
 }
@@ -156,14 +170,14 @@ export function exerciseCandidates(d,{now,scope,objective=null,reference=null,hi
  const own = reference && evidenceOf(d,reference,now)
  if (reference) {
   const profile = profileById.get(referenceId)
-  const firm = own.conditions.filter(x => ['lograda','comprobada'].includes(x.state)).map(({axes,state,refs}) => ({axes,state,refs}))
+  const firm = own.conditions.filter(x => x.sameMaterial && ['lograda','comprobada'].includes(x.state)).map(({axes,state,refs}) => ({axes,state,refs}))
   candidates.push(describe('mantener',reference,profile,own,{codes:[],differs,keeps:firm,reason:'Es la referencia. Mantenerla es siempre una opción.'}))
   if (firm.length && (!objective || objective.technique === reference.c)) {
    const parameters = differs ? [] : profile?.adjustments?.parameters ?? []
    candidates.push(describe('ampliar',reference,profile,own,{codes:['contenido-nuevo'],differs,keeps:firm,changes:[{what:'Fragmento, tonalidad o recorrido',from:null,to:null,options:parameters}],
     reason:'Hay un resultado conseguido: se puede llevar a otro contenido del mismo ejercicio. El contenido lo eliges tú.'}))
   }
-  if (own.conditions.some(x => x.state === 'mixta')) questions.push({code:'resultado-mixto',text:'¿Qué ocurrió cuando no salió? Cambia lo que conviene comprobar.'})
+  if (own.conditions.some(x => x.sameMaterial && x.state === 'mixta')) questions.push({code:'resultado-mixto',text:'¿Qué ocurrió cuando no salió? Cambia lo que conviene comprobar.'})
  }
 
  let notShown = 0, unprofiled = 0

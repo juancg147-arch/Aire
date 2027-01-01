@@ -195,6 +195,15 @@ for (const [returned,sets,state] of [['hard',[set('explore',72,0,3,'no')],'explo
  const [keep] = ask(d,{scope:'ejercicio',objective:{technique:4},reference:molina}).candidates,[condition] = keep.evidence.conditions
  assert.deepEqual([condition.state,condition.answers.map(x => [x.returned,x.counts])],[state,[[returned,false]]]);assert(has(keep,'respuesta-sin-referencia'))
 }
+// La comprobación se mide desde el logro que la sostiene, no desde una exploración más reciente.
+{
+ const read = (...days) => ask(diary(row(molina,days)),{scope:'ejercicio',objective:{technique:4},reference:molina}).candidates[0]
+ const first = ['2026-12-01',set('consolidate',72,3,3,'yes')],tried = ['2026-12-04',set('explore',72,3,3,'yes')],check = ['2026-12-08',set('check',72,3,3,'yes')]
+ const keep = read(first,tried,check),[condition] = keep.evidence.conditions,[seen] = condition.checks
+ assert.deepEqual([condition.state,seen.reference,seen.days,seen.lastPractice,seen.counts],['comprobada',condition.achievements[0].ref,7,'2026-12-04',true])
+ const loose = read(tried,check),[only] = loose.evidence.conditions
+ assert.deepEqual([only.state,only.checks.map(x => [x.date,x.reference,x.days,x.counts])],['lograda',[['2026-12-08',null,null,false]]]);assert(has(loose,'comprobacion-sin-referencia') && !has(keep,'comprobacion-sin-referencia'))
+}
 // Entre sesiones del mismo día no consta el orden: cambiarlas de sitio no cambia la lectura.
 {
  const good = set('consolidate',72,3,3,'yes'),bad = set('consolidate',72,0,3,'no')
@@ -216,6 +225,14 @@ for (const [returned,sets,state] of [['hard',[set('explore',72,0,3,'no')],'explo
  assert.deepEqual([keep.exerciseId,keep.source.reference,keep.source.exact,keep.source.locatorStatus,keep.objective],[exerciseId(clarke),changed.ref,false,null,null])
  assert.deepEqual([keep.card.source.reference,keep.card.source.exact],['PDF 10',true]);assert(keep.card.objective)
  assert(has(keep,'configuracion-distinta') && has(keep,'sin-localizador') && !has(keep,'hipotesis'))
+ // El logro de PDF 10 se ve, pero ni se conserva ni se amplía como si fuera de la edición nueva.
+ assert.deepEqual([keep.keeps,of(answer,'ampliar').length],[[],0]);assert(has(keep,'otro-material') && !has(keep,'sin-registros'))
+ assert(keep.evidence.conditions.length === 2 && keep.evidence.conditions.every(x => !x.sameMaterial && x.axes.ref === 'PDF 10'))
+ // Con un logro propio de esa edición, solo se conserva y amplía ese.
+ const both = structuredClone(clarkeDiary);both.sessions.push(...diary(row(changed,[['2026-12-15',set('consolidate',84,3,3,'yes')]])).sessions)
+ const own = ask(both,{scope:'ejercicio',objective:{technique:6},reference:changed})
+ assert.deepEqual([own.candidates[0],of(own,'ampliar')[0]].map(x => x.keeps.map(y => [y.axes.ref,y.axes.tempo])),[[[changed.ref,84]],[[changed.ref,84]]])
+ assert.deepEqual(ask(both,{scope:'ejercicio',objective:{technique:6},reference:clarke}).candidates[0].keeps.map(x => x.axes.tempo),[96],'y al revés')
  assert(has(find(answer,'Fluidez con Clarke II'),'referencia-distinta'),'el vínculo es con la ficha')
  assert.equal(ask(clarkeDiary,{scope:'ejercicio',reference:clarke}).candidates[0].card,null)
 }
