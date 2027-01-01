@@ -24,10 +24,10 @@ async function quiet(browser,[name,device],file){
  p.setDefaultTimeout(6000);p.on('dialog',x=>x.accept())
  try{
   await p.clock.install();await enter(p,file)
-  const says=()=>p.locator('.say206 p').innerText(),at=async()=>{await p.waitForTimeout(300);return p.evaluate(()=>['.clock82 b','.currentNoteActions','.transport81'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().top+scrollY)).join())}
+  const says=()=>p.locator('.say206 p').innerText(),at=async()=>{await p.waitForTimeout(300);return p.evaluate(()=>['.clock82 b','.currentNoteActions','.transport81'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().top+scrollY)))}
   for(const [mode,seconds] of [['Guiado',13],['Foco',11]]){
    if(mode==='Foco'){await button('Foco').click();await button(/^Seguir/).click()}
-   assert.match(await says(),/^Toca/);const first=await at(),same=async x=>assert.equal(await at(),first,mode+': se mueve '+x)
+   assert.match(await says(),/^Toca/);const first=await at(),same=async x=>{const now=await at();assert(now.every((v,i)=>Math.abs(v-first[i])<=1),mode+': se mueve '+x+' · '+first+' → '+now)} // 1 px es redondeo de Safari
    await p.clock.fastForward(seconds*1000);await p.waitForTimeout(300);assert.match(await says(),/^Descansa/);await same('al empezar el descanso')
    await button('Añadir 10 s de descanso').click();await same('al alargar el descanso');await button(/^Pausar/).click();await same('al pausar');await button(/^Seguir/).click()
    await p.evaluate(()=>{for(const hidden of [true,false]){Object.defineProperty(document,'hidden',{value:hidden,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}});assert.match(await says(),/^Pausa al ocultar/);await same('al volver a la aplicación')
