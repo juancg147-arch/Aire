@@ -37,9 +37,9 @@ const days=(minutes,inside={})=>minutes.map((available,i)=>({date:weekdays[i],da
 export const time={1:days([120,120,90,120,90,150,0]),2:days([180,120,120,180,90,150,0]),3:days([60,0,90,45,120,60,0],{V:60}),4:days([120,120,90,120,90,150,0])}
 const gekker='Gekker · Clarke II picado a 82'
 export const decisions={1:[],
- 2:[{id:gekker,fn:'picado simple',mode:'añadir',min:10,action:'nuevo'},
-  {id:'Clarke II en otra tonalidad',fn:'dedos',target:'Clarke II ligado',mode:'en-lugar',action:'variar',axis:'tonalidad'},
-  {id:'Registro · subir y volver',fn:'registro',mode:'añadir',min:5,action:'nuevo',axis:'registro'}],
+ 2:[{id:gekker,fn:'picado simple',mode:'añadir',min:10,action:'complemento'},
+  {id:'Clarke II en otra tonalidad',fn:'dedos',target:'Clarke II ligado',mode:'en-lugar',action:'explorar-un-eje',axis:'tonalidad'},
+  {id:'Registro · subir y volver',fn:'registro',mode:'añadir',min:5,action:'complemento',axis:'registro'}],
  3:[],
- 4:[{id:gekker+', con claridad',fn:'picado simple',target:'Picado simple',mode:'en-lugar',action:'ajustar',by:'profesor'},
+ 4:[{id:gekker+', con claridad',fn:'picado simple',target:'Picado simple',mode:'en-lugar',action:'simplificar-un-eje',by:'profesor'},
   {id:'Clarke II, fragmento conocido: comprobar',fn:'dedos',target:'Clarke II ligado',mode:'en-lugar',action:'comprobar'}]}

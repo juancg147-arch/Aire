@@ -44,13 +44,13 @@ for(let i=0;i<DAYS;i++){
 // Una semana.
 const WEEKS=5000,days=()=>weekdays.map(day=>({date:day,day,available:rnd()<.2?0:int(200),inside:rnd()<.1?int(60):0}))
 // La tabla de DISENO.md §6.2 y §7, escrita aparte: si el código cambia sin cambiar el diseño, esto falla.
-const table={nuevo:['renovar',2],siguiente:['renovar',2],alternativa:['renovar',2],ampliar:['avanzar',2],variar:['avanzar',2],ajustar:['resolver',7],simplificar:['resolver',7],comprobar:['afianzar',1],recuperar:['recuperar',1]}
+const table={'consolidar-lo-explorado':['avanzar',2],'explorar-un-eje':['avanzar',2],'siguiente-contenido':['renovar',2],complemento:['renovar',2],'buscar-alternativa':['renovar',7],'volver-a-lo-que-salio':['resolver',7],'simplificar-un-eje':['resolver',7],'bajar-exigencia':['resolver',7],comprobar:['afianzar',1],recuperar:['recuperar',1]}
 const rule=x=>x.by==='profesor'?['resolver',7]:table[x.action]
 const decision=i=>{
  const x={id:'decisión '+i,fn:pick([...base,...more]),min:pick([5,10,15]),mode:pick(['añadir','en-lugar']),by:pick(['juan','juan','profesor']),action:pick(Object.keys(table))}
  return x.mode==='en-lugar'&&rnd()<.5?{...x,target:x.fn+pick(['·a','·b'])}:x
 }
-const wide=['ajustar','simplificar','ampliar','variar'] // cambian cómo se toca un ejercicio
+const wide=['consolidar-lo-explorado','explorar-un-eje','volver-a-lo-que-salio','simplificar-un-eje','bajar-exigencia','buscar-alternativa'] // llegan a todos los huecos del ejercicio
 const print=x=>x.plan?J([x.week,[...x.plan].sort()]):J(x)
 for(let t=0;t<WEEKS;t++){
  const sessions=Array.from({length:1+int(6)},(_,i)=>session('sesión '+i)),ds=days(),decisions=Array.from({length:int(4)},(_,i)=>decision(i)),main=rotation(sessions)
@@ -67,7 +67,7 @@ for(let t=0;t<WEEKS;t++){
   // Lo decidido sobre un ejercicio no toca otro, y cambiar cómo se toca llega a todos sus huecos del día.
   for(const x of decisions.filter(x=>x.mode==='en-lugar')){
    const mine=d.slots.filter(s=>s.decided===x.id);must(mine.every(s=>aims(x,s)),'lo decidido sobre un ejercicio no toca otro',{t,id:x.id})
-   if(mine.length&&x.target)must(wide.includes(x.action)?d.slots.every(s=>s.ex!==x.target||s.decided===x.id):mine.length===1,'cambiar cómo se toca llega a todos sus huecos; lo demás, a uno',{t,id:x.id})
+   if(mine.length&&x.target)must(wide.includes(x.action)||x.by==='profesor'?d.slots.every(s=>s.ex!==x.target||s.decided===x.id):mine.length===1,'cambiar cómo se toca llega a todos sus huecos; lo demás, a uno',{t,id:x.id})
   }
   for(const id of decisions.filter(x=>a.plan.get(x.id).includes(d.date)).map(x=>x.id))must(d.slots.some(s=>s.decided===id)||d.lost.includes(id),'lo decidido que no entra se dice',{t,id})
  }
