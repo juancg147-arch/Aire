@@ -7,7 +7,7 @@ import {ReviewNextWeek,WeeklyPlanner,WeekProgress} from './WeekPlanner'
 import {syncMarker} from './entities/local-query.mjs'
 import {sessionTimes} from './clock.mjs'
 import {useState} from 'react'
-import {ChevronLeft,ChevronRight,CalendarDays,Clock3,Plus,Play,Tag} from 'lucide-react'
+import {ChevronLeft,ChevronRight,CalendarDays,Clock3,Plus,Play,Tag,ListMusic} from 'lucide-react'
 import {Sheet,Tabs} from './Plan'
 import {planWeek} from './plan-week.mjs'
 import {SessionOutline,SessionList} from './SessionOutline'
@@ -25,7 +25,7 @@ const DayDots=({f})=><span className="dotsB2">{(f.pending||f.ongoing)&&<i/>}{f.d
 const dayAria=(date,f)=>dateText(date)+(f.pending?', estudio planificado':'')+(f.ongoing?', estudio en curso':'')+(f.done?', estudio registrado':'')+(f.inactive?', cancelada o no realizada':'')+((f.events||f.label)?', cita o etiqueta':'')
 export function WeekStrip({d,day,setDay,agenda=createAgendaProjection(d)}){
  return <section className="calendarB2 weekB2">
- <div className="row calendarHeadB2"><div><h2>{dateText(day,{weekday:'long',day:'numeric'})}</h2><small>{day===today()?'Hoy':dateText(day,{month:'long',...(day.slice(0,4)!==today().slice(0,4)&&{year:'numeric'})})}</small></div><div className="calendarActionsB2">{day!==today()&&<button className="flat" onClick={()=>setDay(today())}>Hoy</button>}<button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button><button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>
+ <div className="row calendarHeadB2"><div><h2>{dateText(day,{weekday:'long',day:'numeric'})}</h2><small>{day===today()?'Hoy':<>{dateText(day,{month:'long'})}{day.slice(0,4)!==today().slice(0,4)&&<i> de {day.slice(0,4)}</i>}</>}</small></div><div className="calendarActionsB2">{day!==today()&&<button className="flat" onClick={()=>setDay(today())}>Hoy</button>}<button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button><button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>
  <div className="weekDaysB2">{weekDays(day).map(date=>{const x=agenda.flags(date);return <button key={date} className={date===day?'chosen':date===today()?'todayB2':''} aria-label={dayAria(date,x)} aria-pressed={date===day} onClick={()=>setDay(date)}><small>{dateText(date,{weekday:'short'}).replace('.','')}</small><b>{Number(date.slice(8))}</b><DayDots f={x}/></button>})}</div>
  </section>
 }
@@ -98,7 +98,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
    :open&&(readyToPlay||!source)?['Preparar estudio',()=>start(pid),!readyToPlay]
    :!closed&&source&&!readyToPlay?['Completar sesión',()=>openPlan(pid)]:null
   const second=directStart?['Preparar',()=>start(pid)]:resume?['Abrir en pausa',()=>start(pid)]:past&&['Ver registro',()=>history(session)]
-  const look=!past&&!brief&&source&&readyToPlay&&<button className="flat" onClick={()=>openPlan(pid)}>Ver sesión</button>
+  const look=!past&&source&&readyToPlay&&<button className="flat" onClick={()=>openPlan(pid)}>Ver sesión</button>
   return <section className="appointmentB2 heroAppointmentB2"><div className="field cover"><i className="fieldBg" data-glide="field"/>
   {(clockText||!plain&&!live||mark)&&<div className="appointmentTopB2">{clockText&&<span className="appointmentTimeB2"><Clock3 size={15}/>{clockText}</span>}{!plain&&!live&&<State state={state}/>}{mark&&<small className="syncMark42">{mark}</small>}</div>}
   <h2 style={{'--long':widest(session?.title||p.title)}}><Title text={session?.title||p.title}/></h2>{context&&<small className="coverContext">{context}</small>}
@@ -107,7 +107,7 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
    :<div className="appointmentMetaB2"><b>{total(body)} min previstos</b><span className="count205">{body.groups.length>1&&many(body.groups.length,'tanda')+' · '}{many(body.items.length,'ejercicio')}</span></div>}
   {!!body.items.length&&<SessionScore write={!brief&&!session} high={(body.groups?.length||0)>3?32:42} body={body} at={at} part={at<0?0:(session.results[at]?.elapsed||0)/60/(+body.items[at]?.min||1)} resting={rest?(session.timer.pos-1)/2:-1}/>}
   {(main||second)&&<div className="coverGo">{main&&<button className="go" disabled={!!main[2]} onClick={main[1]}><span className="disc" data-glide="dot">{main[0]==='Completar sesión'?<ChevronRight/>:<Play fill="currentColor"/>}</span><span>{main[0]}</span></button>}{second&&<button className="also205" onClick={second[1]}>{second[0]}</button>}</div>}</div>
-  {!closed&&!brief&&!!body.items.length?<><div className="row todayHead205"><h3 className="todayTitle202">{session?'Toda la sesión':'Qué vas a tocar'}</h3>{look}</div><SessionList body={body}/></>:look}
+  {!closed&&brief&&!!body.items.length?<div className="plain202 coverList205"><details><summary><ListMusic size={18}/>Qué vas a tocar<small>{many(body.items.length,'ejercicio')}</small></summary><SessionList body={body}/>{look}</details></div>:!closed&&!!body.items.length?<><div className="row todayHead205"><h3 className="todayTitle202">{session?'Toda la sesión':'Qué vas a tocar'}</h3>{look}</div><SessionList body={body}/></>:look}
   {o&&!session&&scheduleEdit&&<button className="flat" onClick={()=>scheduleEdit(p)} aria-label={'Reprogramar '+p.title}><CalendarDays size={18}/>Cambiar fecha</button>}
   {closed&&<ReviewNextWeek d={d} session={session} update={update} planDay={planDay}/>}
   </section>

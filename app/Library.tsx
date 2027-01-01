@@ -223,7 +223,7 @@ export function Library({d,add,study,variant,create,state,setState,update,histor
  {v.trail?.length>0&&!selected&&tab!==3&&<button className="flat" onClick={back}>Volver a {lastName}</button>}
  <div className="tabset libtabs">{['Métodos','Ejercicios'].map((m,i)=><button key={i} aria-pressed={tab===i} className={tab===i?'current':''} onClick={()=>{(setState||F)(prior=>({...prior,trail:[],tab:i,opened:'',inside:'',exercise:'',limit:24}))}}>{m}</button>)}</div>
  {tab===3?<><button className="flat back204" onClick={back}><ChevronLeft size={18}/>Volver a Métodos</button><Manual read={read}/></>:<>
- {!openMethod&&!alone&&<div className="libSearchB5"><Search size={19}/><input aria-label="Buscar en Biblioteca" type="search" value={search} placeholder="Método, autor, estudio, técnica…" onChange={e=>put({search:e.target.value,opened:'',exercise:'',limit:24,trail:[]})}/></div>}
+ {!openMethod&&!alone&&<div className="libSearchB5"><Search size={19}/><input aria-label="Buscar en Biblioteca" type="search" value={search} placeholder="Método, autor o técnica" onChange={e=>put({search:e.target.value,opened:'',exercise:'',limit:24,trail:[]})}/></div>}
  {tab!==0&&!alone&&<TechRail label="Categoría" names={categories} value={category} choose={c=>put({category:c,exercise:'',limit:24,trail:[]})}/>}
  {tab!==0&&!alone&&<div className="libLinks202"><span>{many(filtered.length,'ejercicio')}</span>{favorites}<button className="flat" onClick={()=>create()}><Plus size={18}/>Crear ejercicio</button></div>}
  {tab===0?<>{!openMethod&&<TechRail label="Qué quieres trabajar" names={purposes} value={category} choose={c=>put({category:c,opened:'',inside:'',trail:[]})}/>}

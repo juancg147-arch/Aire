@@ -614,7 +614,6 @@ header{border:0;margin-bottom:23px;padding:17px 0;gap:14px}.brand strong{font:70
 .free190 ol{list-style:none;padding:0;margin:0 0 12px}.free190 li{border-top:1px solid var(--line);padding:12px 0 6px}.item190{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;overflow-wrap:anywhere}.item190>b{flex:none}
 .found190{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}.found190 p{margin:0}
 
-
 /* B7.33 · Gestión de las rutinas guardadas */
 .routineActions75.manage733{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px}
 .manage733 button{min-height:44px}
@@ -908,7 +907,7 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 .plain202>.w71history>summary>.w75progress{grid-column:1;margin-top:0}
 
 /* Métodos: buscar en una línea y una fila por método. */
-.libLinks202{display:flex;align-items:center;gap:2px;min-height:44px;margin:0}
+.libLinks202{display:flex;flex-wrap:wrap;align-items:center;gap:2px;min-height:44px;margin:0}
 .libLinks202>:first-child{margin-right:auto}
 @media(max-width:360px){.libLinks202{gap:0;margin-inline:0}.libLinks202>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.libLinks202>button:nth-child(2){margin-right:auto}.libLinks202>button{padding-inline:6px}.libLinks202>span+button{padding-left:0}}
 .libLinks202>span{color:var(--muted);font-size:.88rem}
@@ -1273,20 +1272,24 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 /* El campo del reloj. */
 .stage{position:relative;isolation:isolate;container-type:inline-size;margin-top:clamp(12px,3.6vw,20px);padding:clamp(16px,4.6vw,30px)}
 .resting .fieldBg{background:var(--sage)}
-.guide203{margin:0 0 14px;color:var(--ink);font-size:1.16rem;font-weight:600;line-height:1.3;letter-spacing:-.015em}
+:is(.guide203,.state205) .breath{display:inline-block;margin:0 8px -1px 0}.state205{margin:0 0 8px;color:var(--field-text);font-size:1.1rem;font-weight:550;line-height:1.3;letter-spacing:-.01em}.guide203{margin:0 0 14px;color:var(--ink);font-size:clamp(1.02rem,4.7vw,1.16rem);font-weight:600;line-height:1.3;letter-spacing:-.015em}
 .dial{display:block;color:var(--ink);--fit:calc(100cqi/((var(--n,5) - 1)*.492 + .225))}
-.dial :is(b,small,span){display:block}
+.dial :is(b,span){display:block}
 .dial b{margin:0 0 0 -.02em;font:600 7rem/.84 var(--digits);font-size:min(var(--fit),var(--tall,30svh));letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dial :is(small,span){color:var(--field-text);font-size:1.1rem;font-weight:550;letter-spacing:-.01em;line-height:1.3}
-.dial small{margin-bottom:8px}.dial small .breath{display:inline-block;margin:0 7px -1px 0;vertical-align:baseline}.dial span{margin-top:10px}
-.seriesline{margin-top:12px;color:var(--field-text);font-size:1rem;font-variant-numeric:tabular-nums}.seriesline b{color:var(--ink)}
+.dial span{color:var(--field-text);font-size:1.1rem;font-weight:550;letter-spacing:-.01em;line-height:1.3}
+.dial span{margin-top:10px}
+
 .transport{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:8px;margin:10px -6px -8px}
 .transport button{justify-content:flex-start;gap:4px;min-height:48px;margin:0;padding:4px 6px;border:0;background:transparent;color:var(--ink);font-size:1rem;font-weight:600;line-height:1.15;text-align:left}
 .transport button:last-child{justify-content:flex-end;text-align:right}.transport button svg{flex:none;width:20px;margin:0}.transport button:disabled{opacity:1;color:var(--field-text);font-weight:450}
 .transport.alone200{grid-template-columns:1fr}.transport.alone200 button:last-child,.transport.alone200:has(>button:first-child:disabled){display:none}
-.overtime81{margin:12px 0 0;color:var(--field-text);font-size:1rem;line-height:1.4}.stage .notice{margin:12px 0 0;padding:12px 16px;border-radius:18px;background:var(--key);color:var(--ink);font-size:1rem;line-height:1.4;text-align:left}
-.stage .notice p{margin:4px 0 0}.stage .notice button{margin-top:10px}
+/* «+10 s» va junto al reloj que alarga. Su zona táctil sobresale del renglón para no empujar nada. */
+.say206{display:flex;align-items:flex-start;gap:8px}.say206>p{flex:1;min-width:0}.say206>button{position:relative;isolation:isolate;flex:none;min-height:44px;margin:-10px 0;padding:0 13px;border:0;background:none;color:var(--ink);font-size:.95rem;font-weight:600;line-height:1}.say206>button::before{content:"";position:absolute;z-index:-1;inset:5px 0;border-radius:17px;background:var(--key)}
 .stage>p:not([class]){margin:12px 0 0;color:var(--field-text)}
+/* Estudio: lo que trae la sesión, a un toque y sin tapar lo que hay debajo. */
+.coverList205.coverList205{margin:0;border:0}.coverList205.coverList205>details{border:0}.coverList205.coverList205>details>summary{min-height:50px;padding-block:6px}.entry184>.other202{margin-top:10px}.coverList205 .flat{margin:2px 0 0;padding-inline:0;font-size:1rem}
+.restControlsB3.between205{align-items:center;justify-content:space-between}.restControlsB3.between205>.flat{gap:4px;margin-left:-6px;padding-inline:0 8px;background:none;color:var(--ink);font-size:1rem;font-weight:550}
+.trackHead.trackHead>.now205{color:var(--ink);font-weight:600}
 .restControlsB3{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.restControlsB3 button{flex:0 1 auto;min-height:50px;margin:0;padding-inline:20px;border:0;background:var(--key);color:var(--ink);line-height:1.2}
 .stage>.flat{margin:10px 0 0;color:var(--ink)}
 
@@ -1294,7 +1297,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 .noteLine{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 14px}.noteTop81,.clock82{display:contents}
 .noteTop81 h3{grid-area:2/1;margin:0;white-space:nowrap;font-size:min(17.5cqi,15svh);font-weight:640;line-height:.95;letter-spacing:-.055em}
 .clock82 b{grid-area:2/2;white-space:nowrap;font:600 3.5rem/.95 var(--digits);font-size:min(20cqi,17svh);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right}
-.clock82 small{grid-area:1/1/auto/span 2;margin-bottom:6px;color:var(--ink);font-size:1.1rem;font-weight:600}.clock82 small .breath{display:inline-block;margin:0 7px -1px 0}
+
 .clock82>span strong{color:var(--ink)}
 :is(.noteTop81,.clock82)>span{grid-area:3/1;margin-top:4px;color:var(--field-text);font-size:.95rem;line-height:1.3;font-variant-numeric:tabular-nums}.clock82>span{grid-area:3/2;text-align:right}
 .longNote81 .score81{margin:16px 0 0;padding:0;border:0;background:none}.longNote81 .scoreMeta{display:none}.longNote81 .scoreScroll{overflow:auto hidden;text-align:left}
@@ -1331,15 +1334,17 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 .lean43 .player h2{font-size:clamp(2.2rem,10.5vw,4.4rem)}
 .lean43 :is(.method82,.meta43,.tempo43){color:var(--field-text)}.lean43 .mode43{background:#ffffff5c}
 .lean43 .stage{margin-top:auto;padding:14px 0 0}
-.lean43 .player:has(.longNote81){margin-top:clamp(8px,2.2svh,26px)}.lean43 .player:has(.longNote81) h2{font-size:clamp(1.5rem,6.4vw,2.6rem)}.lean43 .player:has(.longNote81) .method82{display:none}.lean43 .player:has(.longNote81) .meta43{margin-top:2px}@media(max-height:760px){.lean43 .player:has(.longNote81) .meta43{display:none}}
+.lean43 .player:has(.longNote81){margin-top:clamp(8px,2.2svh,26px)}.lean43 .player:has(.longNote81) h2{font-size:clamp(1.5rem,6.4vw,2.6rem)}.lean43 .player:has(.longNote81) .method82{display:none}.lean43 .player:has(.longNote81) .meta43{margin-top:2px}@media(max-height:760px){.lean43 .player:has(.longNote81) :is(.tech82,.meta43:not(:has(.mode43,.reference82))){display:none}}
 .lean43 .dial{--tall:36svh}
+/* Con las barras de Safari a la vista, Foco entero sigue cabiendo: nota, reloj, botones y lo siguiente. */
+@media(max-height:700px) and (max-width:720px){.lean43 .stage:has(.longNote81){padding-top:8px}.lean43 .longNote81 .score81{margin-top:10px}.lean43 .stage:has(.longNote81) :is(.transport,.currentNoteActions){margin-top:4px}.lean43 .stage:has(.longNote81)>.next43{margin-top:0}}
 .lean43 .transport{margin-bottom:0}
 .next43{justify-content:space-between;gap:10px;min-height:52px;margin:6px 0 0;padding:4px 0;color:var(--ink);font-size:1.04rem;font-weight:550;text-align:left}.next43 span{min-width:0;overflow-wrap:anywhere}
 .lean43 :is(.studyDock81,.startStrip){--bar:var(--focus);transition:background-color .5s ease}.lean43 .studyDock81 button:nth-child(2):not(.dark){background:#ffffff5c}
 .lean43 :is(.hint,.noticeB1){background:var(--key);color:var(--ink)}
 
-/* El trazo ya enseña por cuál va: en pantallas estrechas, la cuenta queda para el lector de pantalla. */
-@media(max-width:480px){.focusHead43 .count43{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* Dos renglones, a la altura de los botones: qué ejercicio, y cuánto queda de la tanda. */
+.focusHead43 small{line-height:1.22}.focusHead43 small>span{display:block}.focusHead43 small>span:first-child{color:var(--ink);font-weight:600}.left43{font-style:normal}
 /* iPad: la lista a la izquierda, tranquila, y el campo a la derecha. */
 @media(min-width:721px){
  .study81{--cols:minmax(216px,250px) minmax(0,1fr);--gut:28px}.top205,.study81 .study{display:grid;grid-template-columns:var(--cols);gap:0 var(--gut);align-items:start}.study>aside{display:block;padding-top:26px}
@@ -1371,7 +1376,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
  .study81 .player>*{grid-column:1}.study81 .player>.stage{grid-column:2;grid-row:1/span 12;align-self:start;margin:0}.study81:not(.lean43) .stage{padding:12px 16px}
  .study81 .player.player h2{font-size:1.7rem}.study81 .player .method82{display:none}.dial{--tall:30svh}.lean43 .dial{--tall:30svh}.lean43 .clock205{margin-top:6px}.guide203{margin-bottom:6px;font-size:1.02rem}
  .study81 .longNote81{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:center}.study81 .noteLine{grid-row:1/span 2}.study81 .longNote81 .score81{margin:0}.study81 .longNote81 .scoreScroll svg{height:52px}
- .study81 .noteLine{grid-template-columns:auto auto;justify-content:space-between}.study81 .noteTop81 h3{font-size:2.3rem}.study81 .clock82 b{font-size:3rem}.seriesline{margin-top:0;font-size:.95rem}.transport{margin-top:0}.transport button{min-height:44px}.currentNoteActions{margin-top:0}.currentNoteActions button{min-height:44px}
+ .study81 .noteLine{grid-template-columns:auto auto;justify-content:space-between}.study81 .noteTop81 h3{font-size:2.3rem}.study81 .clock82 b{font-size:3rem}.transport{margin-top:0}.transport button{min-height:44px}.currentNoteActions{margin-top:0}.currentNoteActions button{min-height:44px}
  .lean43 .stage:has(.currentNoteActions){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;align-items:center}.lean43 .stage:has(.currentNoteActions)>:not(.transport,.currentNoteActions){grid-column:1/-1}
 }
 @keyframes come202{from{opacity:0}}
@@ -1382,7 +1387,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 .slide203.slide203{--gap203:0px}.slide203::before{inset-block:3px;left:3px;width:calc((100% - 6px)/var(--n));border-radius:21px;box-shadow:0 1px 3px #10312a1f}
 
 /* iPhone pequeño: lo mismo, más junto, para que quepa entero sobre la barra. */
-@media(max-width:365px){.focusHead43 .left43{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.head43 .pdf203{padding-inline:12px}.head43 .pdf203 svg{display:none}.transport.transport{gap:0}.transport.transport button{padding-inline:2px}:is(.noteTop81,.clock82)>span{font-size:.86rem}.noteLine{gap:0 8px}.startStrip>button{min-height:56px}.studyDock81 button:nth-child(2){gap:8px;padding-inline:12px}.studyDock81 button:nth-child(2) svg{width:20px}}
+@media(max-width:365px){.left43{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.head43 .pdf203{padding-inline:12px}.head43 .pdf203 svg{display:none}.transport.transport{gap:0}.transport.transport button{padding-inline:2px}:is(.noteTop81,.clock82)>span{font-size:.86rem}.noteLine{gap:0 8px}.startStrip>button{min-height:56px}.studyDock81 button:nth-child(2){gap:8px;padding-inline:12px}.studyDock81 button:nth-child(2) svg{width:20px}}
 /* iPhone con las barras de Safari: el reloj cede unos puntos para que se vea también cómo cambiar de ejercicio. */
 @media(max-width:720px) and (max-height:720px) and (orientation:portrait){
  .study81 .player{margin-top:10px}.study81:not(.lean43) .chips43{margin-top:8px}
@@ -1393,7 +1398,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
  .study81 .player{margin-top:8px}.study81 .player .method82{display:none}.study81 .player h2{font-size:1.62rem}
  .meta43,.player>:is(.cue203,.aim746,.reference82){margin-top:4px;font-size:.95rem;line-height:1.3}.tempo43{margin-top:6px}.tempo43 b{font-size:1.25rem}
  .study81:not(.lean43) .stage{margin-top:8px;padding:12px 14px}.guide203{margin-bottom:8px;font-size:1.02rem}.study81:not(.lean43) .dial{--tall:17svh}.lean43 .dial{--tall:25svh}.clock205{margin-top:10px}
- .longNote81 .score81{margin-top:8px}.longNote81 .scoreScroll svg{height:52px}.ask203{margin-top:6px}.seriesline{margin-top:4px;font-size:.92rem}
+ .longNote81 .score81{margin-top:8px}.longNote81 .scoreScroll svg{height:52px}.ask203{margin-top:6px}
  .studyDock81,.startStrip{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.studyDock81 button{min-height:56px}
  main.studying81{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}.lean43{min-height:calc(100dvh - 84px)}.lean43 .player{margin-top:10px}.focusHead43{margin-bottom:6px}
  .restControlsB3{margin-top:8px}.restControlsB3 button{min-height:46px;font-size:.95rem}
@@ -1402,7 +1407,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 /* iPad: la sesión en una columna, para saltar a cualquier ejercicio. */
 .study81 .order{padding:0;border:0;border-radius:0;background:none}.study81 .order>.row{margin:0 0 4px;padding:0 10px}.study81 .order .trackHead{padding:0 10px}.study81 .order .trackHead span{padding:0 0 10px}.study81 .order h3{margin:0;font-size:1.08rem}.study81 .order>.row span{font-size:.95rem;font-variant-numeric:tabular-nums}
 .study81 .order .entry{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;width:100%;min-height:64px;margin:0;padding:10px;border:0;border-radius:20px;background:transparent;text-align:left}.study81 .order .entry.chosen{background:var(--sage)}
-.study81 .order .identity82{flex:1}.study81 .order .identity82 .sub{display:none}.study81 .order .identity82>b{font-size:1.02rem;line-height:1.2}.study81 .order .mins{font-size:.95rem;font-variant-numeric:tabular-nums}
+.study81 .order .identity82{flex:1}.study81 .order .entry:not(.twin205) .identity82 .sub{display:none}.study81 .order .identity82>b{font-size:1.02rem;line-height:1.2}.study81 .order .mins{font-size:.95rem;font-variant-numeric:tabular-nums}
 .study81 .order .tech203.tech203{width:38px;height:38px}
 .study81 .order>.wide{margin:12px 0 0;border:0;background:var(--fog)}
 
@@ -1507,7 +1512,7 @@ section{border-color:transparent;background:var(--fog)}.study section.solo{paddi
 .marks205 b,.marks205 span{display:block}.marks205 b{color:var(--ink);font-size:1.5rem;letter-spacing:-.04em;line-height:1.15}.marks205 span{font-size:.95rem;font-weight:450}
 .marks205 .good205{background:var(--ink)}.marks205 .good205 :is(b,span){color:white}
 .marks205 .again205{background:#f4e6c8}.marks205 .again205 span{color:#6b4710}
-.over205>.flat{margin:10px 0 0;padding-inline:0;color:var(--ink);font-size:1rem}
+
 /* Cuando ya no queda reloj que mover, la barra deja solo lo siguiente. */
 .studyDock81:has(>button:nth-child(2):disabled){grid-template-columns:minmax(91px,1fr) minmax(0,3fr)}
 .studyDock81>button:nth-child(2):disabled{display:none}
@@ -1556,7 +1561,7 @@ section{border-color:transparent;background:var(--fog)}.study section.solo{paddi
 .shell81 .narrow:has(>.libraryB5)>h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 .libraryB5>.libtabs.tabset{display:flex;gap:clamp(16px,5vw,30px);width:max-content;max-width:100%;margin:clamp(2px,1.2vw,14px) 0 6px;padding:0;border-radius:0;background:none}
-.libraryB5>.libtabs.tabset button{position:relative;flex:none;min-height:56px;padding:0 0 .34em;border-radius:8px;background:none;font-size:clamp(1.9rem,8.8vw,2.9rem);font-weight:640;line-height:1.05;letter-spacing:-.045em}
+.libraryB5>.libtabs.tabset button{position:relative;flex:none;min-height:56px;padding:0 0 .34em;border-radius:8px;background:none;font-size:clamp(min(1.9rem,9.6vw),8.8vw,2.9rem);font-weight:640;line-height:1.05;letter-spacing:-.045em}
 .libraryB5>.libtabs button::after{content:"";position:absolute;left:2px;bottom:2px;width:30px;height:4px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:0;transition:transform .3s cubic-bezier(.3,.8,.25,1)}.libraryB5>.libtabs .current::after{transform:none}.libraryB5>.libtabs.tabset .current{box-shadow:none}
 .libraryB5:has(.libDetailB5)>.libtabs.tabset{display:none}
 .libDetailB5>.plain202:has(*)+.libHistoryB5{margin-top:0;padding-top:16px;border-top:0}
@@ -1591,6 +1596,8 @@ main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 
 /* Semana y mes: el día elegido se abre en el campo. */
 .calendarB2:not(.weekB2) .calendarHeadB2.calendarHeadB2{flex-wrap:nowrap;margin:16px 0 8px;min-height:52px}
+/* Inicio en el teléfono: con «Hoy» y el mes en otro renglón, la cabecera mide lo mismo y la tira de días no se mueve. */
+@media(max-width:720px){.weekB2 .calendarHeadB2.calendarHeadB2{min-height:3rem;margin-bottom:2px}.weekB2 .calendarHeadB2 small{line-height:1.14}}.calendarHeadB2 small>i{font-style:normal}@media(max-width:340px){.guide203 .breath{display:none}.say206.say206>button{padding-inline:9px}.weekB2 .calendarHeadB2.calendarHeadB2 h2{font-size:1.25rem}.weekB2 .calendarHeadB2 small>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .calendarB2:not(.weekB2) .calendarHeadB2 h2{font-size:1.42rem;font-weight:640;letter-spacing:-.035em;line-height:1.1}.scheduleGridB2 .calendarHeadB2 small{display:block;margin-top:3px;font-size:.98rem}
 .calendarB2:not(.weekB2) .calendarActionsB2 button{min-width:44px;border:0;background:transparent;color:var(--ink)}.calendarB2:not(.weekB2) .calendarActionsB2 .flat{padding-inline:8px;color:var(--green)}
 .weekPlan192{overflow-anchor:none}
@@ -1654,7 +1661,6 @@ main.shell81 .planCover205 h1{margin:0;font-size:clamp(2.2rem,9.6vw,3.7rem);font
 .tanda204.tanda204 .blockTitle.blockTitle{border:0;background:transparent;font-size:1.34rem!important;font-weight:640;letter-spacing:-.03em}.tanda204 .blockTitle::placeholder{color:var(--ink);opacity:1}.tanda204>.row button{font-size:1rem;font-variant-numeric:tabular-nums}
 .tanda204 .track .entry{align-items:flex-start;min-height:72px;padding-block:14px}.tanda204 .track .entry>:is(.tech203,.grip204){margin-top:4px}.tanda204 .track .entry>.grip204{margin-top:15px}.tanda204 .min202{margin-top:13px;font-size:1.02rem;font-weight:550;line-height:22px;font-variant-numeric:tabular-nums}.tanda204 .arrangeDetails>summary{top:16px}
 .tanda204 .add204 button{min-height:50px;font-size:1.02rem}.tanda204 .add204{margin-top:12px}.tanda204>details{margin:4px 0 14px!important}.tanda204>details>summary{min-height:50px;font-size:1rem}
-
 
 /* Ciclos: el nombre es el selector y cada sesión, un tramo de la barra. */
 .cycleCover205{margin:8px 0 22px;padding:clamp(20px,5.5vw,30px)}
@@ -1898,7 +1904,7 @@ section.queueGroup.queueGroup{margin:26px 0 0;padding:0;border:0;border-radius:0
 /* Los campos con forma de tecla: el periodo y las técnicas. */
 :root .evoFilterTopB4 .evoPeriodB4>label:first-child select:not(#x){min-height:46px;margin:0;padding:0 34px 0 18px;border:0;border-radius:23px;background-color:var(--fog);background-position:right 14px center;box-shadow:none;font-size:1.02rem!important;font-weight:600;letter-spacing:-.01em}
 :root .tanda204 .blockTitle:not(#x)::placeholder{color:var(--ink);font-weight:640}:root .tanda204 .blockTitle:not(#x){border:0;font-size:1.34rem!important;font-weight:640;letter-spacing:-.03em}
-.libSearchB5.libSearchB5{position:relative;gap:0;padding:0;border:0;border-radius:27px;background:none;color:var(--muted)}.libSearchB5.libSearchB5>svg{position:absolute;left:20px;pointer-events:none}:root .libSearchB5>input[type=search]:not(#x){padding:4px 14px 4px 50px;text-overflow:ellipsis}:root .libSearchB5>input[type=search]:placeholder-shown:not(#x){font-size:1rem!important}
+.libSearchB5.libSearchB5{position:relative;gap:0;padding:0;border:0;border-radius:27px;background:none;color:var(--muted)}.libSearchB5.libSearchB5>svg{position:absolute;left:20px;pointer-events:none}:root .libSearchB5>input[type=search]:not(#x){padding:4px 14px 4px 50px;text-overflow:ellipsis}@media(max-width:340px){:root .libSearchB5>input[type=search]:not(#x){padding-right:8px;padding-left:46px}}:root .libSearchB5>input[type=search]:placeholder-shown:not(#x){font-size:1rem!important}
 main :is(details,.progress203,.compare205) :is(.grid,.trio){gap:0 20px;margin:0;align-items:end}main :is(details,.progress203,.compare205) .grid.grid:has(>button){gap:8px;margin:16px 0 0}main details .grid>button{margin:0}main details .grid:has(>button)+.wide{margin-top:8px}
 /* Filtros: los campos sobre el fondo. */
 .evolutionB4>.evoFilterB4.evoFilterB4>details[open]{margin:0 0 10px;padding:0 0 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}.evolutionB4>.evoFilterB4>details>summary{padding-inline:0}.evoFilterB4>details>.wide.flat{justify-content:flex-start;margin:8px 0 0;padding:0}

@@ -43,7 +43,7 @@ export function HomeAdapt({d,day,agenda,setDay,planDay,update,disabled}){
  return <>
  {error&&<div className="result730"><div><span role="alert">{error}</span><button className="flat" aria-label="Cerrar aviso" onClick={()=>fail('')}><X size={17}/></button></div></div>}
  {suggestion&&<button className="suggest730" onClick={open} disabled={disabled} aria-haspopup={suggestion.kind==='calendar'?undefined:'dialog'}>
- <CalendarDays size={20}/><span><b>{suggestion.title}</b><small>{suggestion.detail}</small>
+ <CalendarDays size={20}/><span><b>{suggestion.title}</b><small>{suggestion.detail.replace(/ (?=\d+$)/,'\u00a0')}</small>
  <span>{suggestion.kind==='calendar'?'Ver en calendario':'Revisar propuesta'}</span></span><ChevronRight size={17}/>
  </button>}
  </>

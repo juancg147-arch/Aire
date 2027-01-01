@@ -20,7 +20,7 @@ assert.match(destination('metodos').name,/Biblioteca/);for(const x of everywhere
 // Diario y Evolución comparten pantalla: se conserva la vista si ya es suya.
 assert.equal(viewFor(destination('diario'),0),1);assert.equal(viewFor(destination('diario'),2),null)
 assert.equal(viewFor(destination('evolucion'),1),0);assert.equal(viewFor(destination('evolucion'),3),null);assert.equal(viewFor(destination('plan'),1),null)
-assert.equal(sectionLabel(3,1),'Diario');assert.equal(sectionLabel(3),'Evolución');assert.equal(sectionLabel('estudio'),'Elegir estudio');assert.equal(sectionLabel('otra'),'Inicio')
+assert.equal(sectionLabel(3,1),'Diario');assert.equal(sectionLabel(3),'Evolución');assert.equal(sectionLabel('estudio'),'Estudio');assert.equal(sectionLabel('otra'),'Inicio')
 // Volver desde Estudio lleva a la entrada de la que se salió.
 const from={tab:'estudio',scroll:40},step=followRoute([],from,{tab:0,pid:'p'})
 assert.equal(routeKey(from),'estudio');assert.equal(previousRoute(step.trail).destination,from)

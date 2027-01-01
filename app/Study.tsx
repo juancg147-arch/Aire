@@ -41,6 +41,7 @@ import {TechIcon} from './TechIcon'
 import {TravelLine,SessionLine,ClockLine,Breath} from './Trazo'
 import {Title} from './Title'
 import {land} from './glide.mjs'
+import {clockWords} from './study-words.mjs'
 
 const ratingText=['Sin valorar','No realizable','Interrupciones frecuentes','Completo con fallos','Limpio y cómodo','Limpio, repetible tras pausa']
 export function ResultPanel({s,index,fields,close,save,check}){
@@ -254,7 +255,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
   s.done=true;s.partial=partial;s.coverage=1;s.ended=today();delete d.chosen;update();close();onFinished?onFinished(s):go(3)
  }
  if(!b||!ready(s))return <section><h2>Hay tandas vacías</h2><button onClick={editPlan}>Añadir ejercicios</button></section>
- const head=(x,i)=>i>0&&s.items[i-1].group===x.group?null:<GroupHeading body={s} index={x.group} spans={spans}/>
+ const head=(x,i)=>i>0&&s.items[i-1].group===x.group?null:<GroupHeading body={s} index={x.group} spans={spans} resting={active&&paused&&x.group*2===t.pos+1}/>
  const adjust=x=>{s.items=x.items;s.groups=x.groups;adjustClock();delete s.notice;commit();close()}
  const next=s.items[j+1],time=v.countdown|| (paused?Math.max(0,t.left):series?v.part:q.openClock?v.elapsed:v.over?v.over:v.remaining)
  const frac=v.countdown?0:series&&q.i>=q.count||!paused&&!series&&v.over?1:q.openClock&&!paused&&!series?v.elapsed/(+b.min*60||1):1-time/Math.max(1,paused?spans[t.pos]*60:series?v.duration:+b.min*60+(r.extra||0))
@@ -288,8 +289,10 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  const header=<div className="top205"><div className="sessionHead"><button className="flat contextBack76 studyBack76" aria-label={'Volver a '+returnLabel+(active?' y pausar estudio':'')} onClick={leave}><ChevronLeft size={21}/><span>{returnLabel}</span></button><div className={active?'srOnly203':'name205'}><div><h1>{s.title}</h1><small className="srOnly203">{c?'MC '+idx+' · Sesión '+sn+'/'+c.plans.length+' · ':''}{done}/{s.items.length} hechos</small></div>
  {!active&&<div className="cta"><button onClick={editPlan}><SlidersHorizontal size={17}/>Editar</button></div>}</div></div>
  <div className="studybar"><Tabs values={['Guiado','Lista','Foco']} index={mode} set={chooseView}/>{control}</div></div>
+ // Dos veces el mismo ejercicio en la sesión: su tempo y sus tiempos los distinguen.
+ const twin=x=>s.items.some(y=>y!==x&&y.method===x.method&&y.name===x.name&&y.ref===x.ref)
  const playlist=<div className="order"><div className="row"><h3>Ejercicios</h3><span>{done}/{s.items.length} · {minutes(s)} min</span></div>
- {s.items.map((x,i)=><div key={i}>{head(x,i)}<button className={'entry '+(j===i?'chosen':'')} onClick={()=>focus(i)}><TechIcon c={x.c} done={!!s.results[i].done}/><Identity b={x} r={s.results[i]}/><span className="mins">{x.min}′</span></button></div>)}
+ {s.items.map((x,i)=><div key={i}>{head(x,i)}<button className={'entry '+(j===i&&!paused?'chosen':'')+(twin(x)?' twin205':'')} onClick={()=>focus(i)}><TechIcon c={x.c} done={!!s.results[i].done}/><Identity b={x} r={s.results[i]}/><span className="mins">{x.min}′</span></button></div>)}
  <button className="wide" onClick={()=>open('queue')}><SlidersHorizontal size={17}/>Organizar sesión</button></div>
  const help=<div className="right accordion81"><Tasks d={d} update={update}/>
  {d.ensayos.filter(x=>x.future&&x.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,1).map(x=><section key={x.date}><small>Próxima cita</small>{dayText(x.date)} · {x.title||x.type}</section>)}
@@ -317,36 +320,30 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  <SourceLinks b={b}/>
  {weeklyLabel&&<small className="trace741">{weeklyLabel}</small>}
  <AlsoLine b={b}/></div>
- // Guiado: una sola frase con lo que toca hacer ahora. Cambia con el reloj y no repite los avisos.
+ // Encima del reloj, un renglón fijo: qué toca hacer ahora o por qué se ha parado (study-words.mjs).
  const verb=offInstrument(b)?'Practica':'Toca',ended=series&&q.i>=q.count,late=!paused&&(v.over>0||v.blockOver>0||v.remaining===0),rested=paused&&t.left<=0,toFinish=active&&(rested||!paused&&(ended||v.over>0||v.remaining===0))
  const even=route&&route.every(x=>x.on===route[0].on&&x.off===route[0].off)
- const plan=route?many(route.length,'nota')+(even?' de '+route[0].on+' s'+(route[0].off>0?', con '+route[0].off+' s de pausa':''):''):q.openClock?'A tu ritmo: el reloj solo cuenta':series?many(q.count,'repetición','repeticiones')+' de '+v.play+' s'+(v.rest>0?', con '+v.rest+' s de pausa':''):''
- const guide=paused||v.reason||s.notice?null
-  :v.countdown?'Prepárate'+(route&&note?': empiezas con '+note:'')+'.'
-  :!live?(v.elapsed?'En pausa. Pulsa Seguir para continuar.':active?(plan?plan+'. Pulsa ':'Cuando quieras, pulsa ')+'Seguir.':plan&&plan+'.')
-  :q.otherMode?'Este tiempo no cuenta como ejecución.'
-  :!series&&v.over?'Tiempo cumplido. Lo demás es extra.'
-  :series&&q.resting?'Descansa. '+(q.i+1<q.count?'Ahora viene '+(route?seq[q.i+1]:'la repetición '+(q.i+2))+'.':'Era la última.')
-  :route?verb+' '+note+(d.noDynamics?' hasta que acabe el reloj.':' hasta el final de la barra.')
-  :series?verb+' la repetición '+(q.i+1)+' de '+q.count+'.'
-  :q.openClock?verb+' a tu ritmo. El reloj solo cuenta.':'A tu ritmo. Si sale bien, termina.'
+ const plan=route?many(route.length,'nota')+(even?' de '+route[0].on+' s'+(route[0].off>0?', con '+route[0].off+' s de pausa':''):''):q.openClock?'A tu ritmo: el reloj solo cuenta':series?many(q.count,'repetición','repeticiones')+' de '+q.on+' s':''
+ const words=clockWords({active,live,pause:paused,rested,notice,plan,verb,series,route:!!route,note,next:seq?.[q.i+1],i:q.i,count:q.count,resting:q.resting,countdown:v.countdown,elapsed:v.elapsed,over:v.over,otherMode:q.otherMode,openClock:q.openClock,still:d.noDynamics})[lean?'focus':'guided']
+ const resting=series&&q.resting&&!ended,endRest=()=>{stop();finishRest(s);commit()},longer=n=>()=>{stop();if(extendRest(s,n)&&live)startClock(s);commit()}
+ const nowLine=words&&<div className="say206"><p className={lean?'state205':'guide203'}>{(paused?live:resting)&&<Breath on={live}/>}{words}</p>{resting&&live&&<button aria-label="Añadir 10 s de descanso" onClick={longer(10)}>+10 s</button>}</div>
  const transport=<div className={'transport transport81'+(alone?' alone200':'')}><button disabled={paused?!t.pos:series?!q.i:!j} onClick={()=>paused?jumpTo(t.pos-1):series?skip(-1):focus(j-1)}><ChevronLeft/><span>{piece} anterior</span></button>
- <button disabled={paused?t.pos===spans.length-1:series?q.i>=q.count-1:!next} onClick={()=>paused?jumpTo(t.pos+1):series?skip(1):focus(j+1)}><span>Siguiente {piece.toLowerCase()}</span><ChevronRight/></button></div>
+ {ended?<button onClick={()=>open(route?'notes':'config')}><span>Ajustar {route?'recorrido':'ciclos'}</span></button>:<button disabled={paused?t.pos===spans.length-1:resting?false:series?q.i>=q.count-1:!next} onClick={()=>paused?jumpTo(t.pos+1):resting?endRest():series?skip(1):focus(j+1)}><span>{resting&&q.i>=q.count-1?'Terminar descanso':'Siguiente '+piece.toLowerCase()}</span><ChevronRight/></button>}</div>
  const startStrip=!active&&<div className="startStrip"><button className="dark" onClick={toggle}><Play size={22} fill="currentColor"/>Iniciar estudio</button></div>
- const dialLabel=v.countdown?'Prepárate':paused?'':series?(q.i>=q.count?'Serie terminada':q.resting?'Descansa':verb):q.otherMode?'Otros tiempos':q.openClock?'Cronómetro':v.over&&(lean||!live)?'Tiempo extra':''
- const dialNote=series?Math.min(q.count,q.i+1)+' de '+q.count:rested?'Cuando quieras':!lean||live||notice&&!paused?'':'En pausa'
  const after=paused?s.items[atGroup(s,(t.pos+1)/2)]:null,nextTitle=next&&exerciseIdentity(displayExercise(d,next),s.results[j+1],next).title
+ // El reloj grande cuenta lo de ahora mismo; si no es el ejercicio entero, el botón dice lo que queda de él.
+ const whole=series||!paused&&q.openClock
  const goNext=next&&<button className="flat next43" onClick={()=>focus(j+1)}><span><small>Siguiente ejercicio</small>{' '}<b>{nextTitle}</b></span><ChevronRight size={20}/></button>
  const ways=!paused&&(alone?<div className="ways205">{transport}{goNext}</div>:transport)
  // Un toque cambia lo anotado de una nota: bien, por revisar, omitida, descartada o sin marcar.
  const nextMark=i=>{const a=route[i];stop();flagNote(b,r,i,a.mark==='Bien'?'Revisar':a.mark==='Revisar'?'Omitida':a.mark==='Omitida'?'Descartada':a.mark==='Descartada'?'':'Bien');commit()}
  // Al acabar el recorrido no queda nada que tocar: en lugar de la nota, todas para anotar cómo han salido.
  const over=!paused&&!!route&&q.i>=q.count
- const review=over&&<div className="over205" role="status"><h3>Recorrido terminado</h3><p>Toca una nota para anotar cómo ha salido.</p><div className="marks205">{route.map((a,i)=><button key={a.id} className={a.mark==='Bien'?'good205':a.mark?'again205':''} aria-label={'Nota '+(i+1)+', '+a.note+': '+(a.mark||'sin marcar')} onClick={()=>nextMark(i)}><b>{a.note}</b><span>{a.mark||'Marcar'}</span></button>)}</div><button className="flat" onClick={()=>open('notes')}>Ajustar recorrido</button></div>
+ const review=over&&<div className="over205" role="status"><h3>Recorrido terminado</h3><p>Toca una nota para anotar cómo ha salido.</p><div className="marks205">{route.map((a,i)=><button key={a.id} className={a.mark==='Bien'?'good205':a.mark?'again205':''} aria-label={'Nota '+(i+1)+', '+a.note+': '+(a.mark||'sin marcar')} onClick={()=>nextMark(i)}><b>{a.note}</b><span>{a.mark||'Marcar'}</span></button>)}</div></div>
  const marks=active&&!paused&&route&&!over&&<>{!lean&&q.i<q.count&&<p className="ask203">¿Cómo ha salido {note}?</p>}<div className="currentNoteActions"><button className={route[q.i]?.mark==='Bien'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Bien');if(live)startClock(s);commit()}}><Check size={17}/>Bien</button><button className={route[q.i]?.mark==='Revisar'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Revisar');if(live)startClock(s);commit()}}>Revisar</button><button disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Omitida');restartRound(r.q,Math.min(r.q.count,r.q.i+1));commit()}}>Omitir</button></div></>
  const core=<div className="core">{lastEdit&&<div className="noticeB1" role="status"><span>Plantillas actualizadas · {lastEdit.changes.length}</span><button onClick={reversePlans}>Deshacer en Plan</button></div>}<section className={'player step203-'+(j+(paused?1:0))%2+(paused||series&&q.resting?' resting':'')}>
  <div className="head43">{!paused&&!lean&&!tempoLine&&<SourcePdf b={b}/>}{!paused&&<small className="method82">{presentation.method}</small>}<h2>{rested?'Descanso terminado':paused?'Descanso completo':<Title text={title}/>}</h2></div>
- {rested&&<p className="srOnly203" role="status">Descanso terminado</p>}{!paused&&<><div className="meta43">{reference&&!title.includes(reference)&&<span className="reference82">{reference}</span>}{(lean||!route)&&!title.includes(route?presentation.variant:categories[b.c])&&<span className="tech82">{route?presentation.variant:categories[b.c]}</span>}
+ {!paused&&<><div className="meta43">{reference&&!title.includes(reference)&&<span className="reference82">{reference}</span>}{(lean||!route)&&!title.includes(route?presentation.variant:categories[b.c])&&<span className="tech82">{route?presentation.variant:categories[b.c]}</span>}
  {practiceLabel(b)&&<span className="off746 mode43">{practiceLabel(b)} · Sin instrumento</span>}
  {task&&<span className="task43">{task}</span>}</div></>}
  {!paused&&b.aim&&<p className="aim746"><b>Objetivo</b> · {b.aim}</p>}
@@ -354,18 +351,17 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  {!paused&&!lean&&b.cue&&<p className="cue203">{b.cue}</p>}
  {tempoLine&&(lean?<p className="tempo43">{tempoText}</p>:<div className="chips43"><button className="tempo43 tempo203" aria-label="Editar tempo" onClick={editTempo}>{tempoText}</button><SourcePdf b={b}/></div>)}
  <div className="stage">{!lean&&<i className="fieldBg" data-glide="field"/>}
- {!lean&&guide&&<p className="guide203">{guide}</p>}
+ {nowLine}
  {review}
  {series&&route&&!over&&<div className={'longNote81 note203-'+(q.i+(q.resting?1:0))%2}><div className="noteLine"><div className="noteTop81"><h3>{note}</h3><span className="pair206"><i>Nota {Math.min(q.count,q.i+1)} de {q.count} ·</i> <i>{currentNote.tempo} BPM</i></span></div>
- <div className={'noteClock81 clock82 '+(q.resting?'noteRest81':'')}>{(v.countdown||q.resting&&q.i<q.count)&&<small>{!v.countdown&&<Breath on/>}{v.countdown?'Prepárate':'Descansa'}</small>}<b data-glide="digits">{clock(time)}</b><span>{seq[q.i+1]?<>Después, <strong>{seq[q.i+1]}</strong></>:'Última nota'}</span></div></div>
+ <div className={'noteClock81 clock82 '+(q.resting?'noteRest81':'')}><b data-glide="digits">{clock(time)}</b><span>{seq[q.i+1]?<>Después, <strong>{seq[q.i+1]}</strong></>:'Última nota'}</span></div></div>
  <Score entry={route[Math.min(q.i,route.length-1)]} bpm={b.bpm}/>
  <Dynamics entry={route[Math.min(q.i,route.length-1)]} among={route} progress={v.countdown?0:q.resting||q.i>=q.count?1:q.sec/route[Math.min(q.i,route.length-1)].on} anchor={live&&!v.countdown&&!q.resting&&q.i<q.count?s.timer.at+Math.max(0,Math.floor((now-s.timer.at)/1000))*1000:0} animate={!d.noDynamics}/>
  </div>}
- {!(series&&route)&&<div className="dialArea"><div className="dial" style={{'--n':clock(series&&q.i>=q.count?0:time).length}}>{dialLabel&&<small>{series&&q.resting&&<Breath on/>}{dialLabel}</small>}<b data-glide="digits">{clock(series&&q.i>=q.count?0:time)}</b>{dialNote&&<span>{dialNote}</span>}</div><ClockLine c={paused||series&&q.resting?null:b.c} part={frac} live={live}/></div>}
- {series&&!route&&<div className="seriesline">{v.over?'+'+clock(v.over)+' sobre lo previsto':'quedan '+clock(v.remaining)}</div>}
- {late&&<p className={series||q.openClock?'overtime81':'srOnly203'} role="status">Tiempo previsto cumplido. {v.over>0&&!series&&q.openClock&&'+'+clock(v.over)+' del ejercicio. '}{v.blockOver>0&&'+'+clock(v.blockOver)+' de la tanda. '}Puedes continuar.</p>}
- {notice&&!over&&!paused&&(!d.noVisual||!live)&&<div className="notice" role="status"><b>{notice}</b>{series&&q.i>=q.count?<><p>Termina el ejercicio o ajusta los ciclos.</p><button onClick={()=>open('config')}>Ajustar ciclos</button></>:series&&(!q.auto||q.autoRest===false)?<p>Pulsa seguir cuando estés preparado.</p>:null}</div>}
- {(paused||series&&q.resting)&&<div className="restControlsB3"><button className="soft" onClick={()=>{stop();if(extendRest(s,paused?60:10)&&live)startClock(s);commit()}}>+ {paused?'1 min':'10 s'} descanso</button>{!paused&&<button onClick={()=>{stop();finishRest(s);commit()}}>Terminar descanso</button>}</div>}
+ {!(series&&route)&&<div className="dialArea"><div className="dial" style={{'--n':clock(series&&q.i>=q.count?0:time).length}}><b data-glide="digits">{clock(series&&q.i>=q.count?0:time)}</b>{lean&&series&&<span>{Math.min(q.count,q.i+1)} de {q.count}</span>}</div><ClockLine c={paused||series&&q.resting?null:b.c} part={frac} live={live}/></div>}
+  {late&&<p className="srOnly203" role="status">Tiempo previsto cumplido. {v.over>0&&!series&&q.openClock&&'+'+clock(v.over)+' del ejercicio. '}{v.blockOver>0&&'+'+clock(v.blockOver)+' de la tanda. '}Puedes continuar.</p>}
+ {(notice||rested)&&!over&&<p className="srOnly203" role="status">{notice||'Descanso terminado'}</p>}
+ {paused&&<div className="restControlsB3 between205"><button className="flat" onClick={()=>jumpTo(t.pos-1)}><ChevronLeft size={20}/>Tanda anterior</button><button className="soft" onClick={longer(60)}>+ 1 min descanso</button></div>}
  {!paused&&!series&&q.otherMode&&<button className="wide flat" onClick={()=>{stop();r.q.otherMode=!r.q.otherMode;commit()}}>Volver a contar ejecución</button>}
  {paused&&after&&<p className="after205"><small>Después · {sectionName(s,(t.pos+1)/2)}</small><b>{exerciseIdentity(displayExercise(d,after),{},after).title}</b></p>}
  {lean&&ways}
@@ -392,17 +388,17 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  {!done&&<details className="before717"><summary><NotebookPen size={18}/>Antes de tocar<small>Opcional</small></summary>{fields(s,'intention before',active?update:()=>T({...s}))}</details>}
  <details className="times43"><summary><Clock3 size={18}/>Toda la sesión<small>{done} de {s.items.length}</small></summary>{active&&!paused&&<p className="note">Este ejercicio · {clock(v.elapsed)}{series&&' · '+v.play+' s tocando y '+v.rest+' s de pausa'}</p>}<TimeSummary s={s} preview={v} compact/>
  <div className="grid"><button disabled={!j} onClick={()=>focus(j-1)}>Ejercicio anterior</button><button disabled={!next} onClick={()=>focus(j+1)}>Siguiente ejercicio</button></div><button className="wide" onClick={()=>chooseView(1)}>Ver todos los ejercicios</button><button className="wide" onClick={()=>open('queue')}>Organizar ejercicios de hoy</button></details></div>}</div>
- return <div className={'study81 '+(paused?'rest81 ':'')+(active?'live43 ':'')+(lean?'lean43 '+(paused||series&&q.resting?'calm200':''):'')}>{lean&&<i className={'fieldBg focusBg'+(calm?' calm205':'')} data-glide="field"/>}{lean?<div className="row focusHead43"><button className="flat" onClick={leave} aria-label={'Volver a '+returnLabel+(active?' y pausar estudio':'')}><ChevronLeft size={20}/></button><small>{paused?where:<>{spans.length>2&&sectionName(s,b.group)}<span className={spans.length>2?'count43':undefined}>{spans.length>2?' · ':''}{j+1} de {s.items.length}</span> · {t.left<0?'+ '+clock(-t.left):<><span className="left43">quedan </span>{clock(t.left)}</>}</>}</small><button onClick={()=>chooseView(0)}>Salir de Foco</button>{thread}</div>:header}
+ return <div className={'study81 '+(paused?'rest81 ':'')+(active?'live43 ':'')+(lean?'lean43 '+(paused||series&&q.resting?'calm200':''):'')}>{lean&&<i className={'fieldBg focusBg'+(calm?' calm205':'')} data-glide="field"/>}{lean?<div className="row focusHead43"><button className="flat" onClick={leave} aria-label={'Volver a '+returnLabel+(active?' y pausar estudio':'')}><ChevronLeft size={20}/></button><small>{paused?where:<><span><i className="left43">Ejercicio </i>{j+1} de {s.items.length}</span>{' '}<span>{spans.length>2&&sectionName(s,b.group)+' · '}{t.left<0?'+ '+clock(-t.left):<><i className="left43">quedan </i>{clock(t.left)}</>}</span></>}</small><button onClick={()=>chooseView(0)}>Salir de Foco</button>{thread}</div>:header}
  {startStrip}
  {s.previousClock&&<p className="hint">Hemos conservado los ejercicios y los resultados de la sesión iniciada en la versión anterior. Se han recalculado las tandas sin partir ejercicios. Revisa los tiempos antes de seguir.<button onClick={()=>{delete s.previousClock;commit()}}>Entendido</button></p>}
  
  {s.mode&&<p className="hint">{s.mode} · solo hoy</p>}
  {minutes(s)>50&&rehearsalOn(d,today())&&<p className="hint">Hoy tienes un ensayo en la agenda. Si te conviene, elige en Plan una sesión más corta.</p>}
  {mode===2?<div className="focusMode">{core}</div>:mode===0?<div className="study"><aside>{playlist}</aside><div className="exerciseColumn">{core}{help}</div></div>:<div className="narrow">
- <div className="list202">{s.items.map((x,i)=><div key={i}>{head(x,i)}<div className={'item202'+(active&&i===j?' now202':'')}><button className="open202" aria-label={"Guiado · "+x.method+" · "+(i+1)} onClick={()=>{chooseView(0);focus(i)}}><TechIcon c={x.c} done={!!s.results[i].done}/><Identity b={x} r={s.results[i]}/><span className="min202">{x.min} min</span></button>
- {active&&i===j?<div className="itemActions202"><button className="soft" onClick={()=>open('result')}>{r.done?'Editar resultado':'Registrar resultado'}</button>{long(x)&&<button onClick={()=>open('notes')}>Editar recorrido real</button>}</div>:<div className="itemActions202"><button className="flat" onClick={()=>{stop();if(t.pos!==x.group*2)jump(s,x.group*2);s.focus=i;commit()}}>{s.results[i].done?'Revisar':'Registrar'}</button></div>}</div></div>)}</div>
+ <div className="list202">{s.items.map((x,i)=><div key={i}>{head(x,i)}<div className={'item202'+(active&&!paused&&i===j?' now202':'')}><button className="open202" aria-label={"Guiado · "+x.method+" · "+(i+1)} onClick={()=>{chooseView(0);focus(i)}}><TechIcon c={x.c} done={!!s.results[i].done}/><Identity b={x} r={s.results[i]}/><span className="min202">{x.min} min</span></button>
+ {active&&!paused&&i===j?<div className="itemActions202"><button className="soft" onClick={()=>open('result')}>{r.done?'Editar resultado':'Registrar resultado'}</button>{long(x)&&<button onClick={()=>open('notes')}>Editar recorrido real</button>}</div>:<div className="itemActions202"><button className="flat" onClick={()=>{stop();if(t.pos!==x.group*2)jump(s,x.group*2);s.focus=i;commit()}}>{s.results[i].done?'Revisar':'Registrar'}</button></div>}</div></div>)}</div>
  <button className="wide" onClick={()=>open('queue')}>Organizar sesión</button></div>}
- {active&&<div className="studyDock81"><button onClick={()=>open('end')}>Finalizar sesión</button><button className={toFinish?'':'dark'} disabled={paused?t.left<=0:series&&q.i>=q.count} onClick={toggle}>{live?<Pause size={20}/>:<Play size={20}/>} <span>{live?'Pausar':paused?'Descansar':'Seguir'}<small>{clock(paused?time:series&&q.i>=q.count?0:time)}{!paused&&!series&&v.over?' extra':''}</small></span></button><button className={toFinish?'dark':''} onClick={()=>{if(paused&&t.left<=0)jumpTo(t.pos+1);else if(!paused)open('result');else jumpTo(t.pos+1)}}>{rested?'Empezar la tanda '+(t.pos+3)/2:paused?'Terminar descanso':r.done?'Ver resultado':'Terminar ejercicio'}</button></div>}
+ {active&&<div className="studyDock81"><button onClick={()=>open('end')}>Finalizar sesión</button><button className={toFinish?'':'dark'} disabled={paused?t.left<=0:series&&q.i>=q.count} onClick={toggle}>{live?<Pause size={20}/>:<Play size={20}/>} <span>{live?'Pausar':paused?'Descansar':'Seguir'}<small>{whole&&!v.over&&<i className="left43">quedan </i>}{clock(whole?v.over||v.remaining:time)}{!paused&&v.over?' extra':''}</small></span></button><button className={toFinish?'dark':''} onClick={()=>{if(paused&&t.left<=0)jumpTo(t.pos+1);else if(!paused)open('result');else jumpTo(t.pos+1)}}>{rested?'Empezar la tanda '+(t.pos+3)/2:paused?'Terminar descanso':r.done?'Ver resultado':'Terminar ejercicio'}</button></div>}
  {modal==='result'&&active&&!paused&&<ResultPanel key={s.sessionId+'-'+j} s={s} index={j} fields={fields} check={check} close={close} save={(advance,startNext)=>{close();if(advance){V(m=>m===2?2:0);mark(startNext)}else commit()}}/>}
  {modal==='blocks'&&<Sheet title="Reloj de sesión" close={close}>
  <p>{minutes(s)} min de estudio · {spans.reduce((a,b)=>a+b,0)} min con descansos completos</p>

@@ -6,10 +6,10 @@ import {Breath} from './Trazo'
 import {parts,sectionName} from './blocks.mjs'
 
 // Con una sola tanda sin nombre no hay nada que separar: el rótulo sobra.
-export function GroupHeading({body,index,spans}){
+export function GroupHeading({body,index,spans,resting=false}){
  if(body.groups.length<2&&!body.groups[0]?.title)return null
  const pause=index>0?spans[2*index-1]:0,work=spans[2*index]
- return <div className="trackHead">{pause>0&&<span><Breath/>Descanso · {pause} min</span>}<small>{sectionName(body,index)}{work!=null?' · '+work+' min':''}</small></div>
+ return <div className="trackHead">{pause>0&&<span className={resting?'now205':undefined} aria-current={resting?'step':undefined}><Breath on={resting}/>Descanso · {pause} min</span>}<small>{sectionName(body,index)}{work!=null?' · '+work+' min':''}</small></div>
 }
 // Portada: qué se va a tocar, en orden y sin abrir nada.
 export function SessionList({body}){

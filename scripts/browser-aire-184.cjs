@@ -39,7 +39,7 @@ async function journey(browser,[name,device]){
   await tab('Entrenador').click();await button('Planificar semana').click();await p.locator('dialog[open]').getByRole('heading',{name:'Planificar semana'}).waitFor();await p.locator('dialog[open]').getByRole('button',{name:'Cerrar'}).first().click();await title('Entrenador')
   // Empezar desde Estudio, salir, recorrer secciones y volver: misma sesión, en pausa y sin duplicar.
   await tab('Estudio').click();await title('Estudio');await button(/^Empezar ahora/).click();await p.locator('.player').waitFor();const exercise=await p.locator('.player h2').first().innerText();await look('Sesión')
-  await button(/^Volver a Elegir estudio/).click();await title('Estudio');await p.getByText('Estudio en pausa').waitFor();await look('En pausa')
+  await button(/^Volver a Estudio/).click();await title('Estudio');await p.getByText('Estudio en pausa').waitFor();await look('En pausa')
   for(const x of ['Diario','Métodos','Herramientas']){await tab(x).click();await p.getByText('Estudio en pausa').waitFor()}
   await tab('Estudio').click();await p.locator('.player').waitFor();assert.equal(await p.locator('.player h2').first().innerText(),exercise)
   await button(/^Volver a Herramientas/).click();await title('Herramientas');await p.getByText('Estudio en pausa').waitFor()

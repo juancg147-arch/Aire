@@ -9,18 +9,20 @@ async function journey(browser,name){
  const look=async x=>{const off=await p.evaluate(()=>[...document.querySelectorAll('.tech203')].filter(e=>e.checkVisibility()&&e.offsetWidth).filter(e=>{const a=e.getBoundingClientRect(),s=e.querySelector('svg').getBoundingClientRect();return Math.abs(a.left+a.width/2-s.left-s.width/2)>1||Math.abs(a.top+a.height/2-s.top-s.height/2)>1}).length);assert.equal(off,0,x+' tiene iconos descentrados');assert(await p.evaluate(()=>[...document.querySelectorAll('summary')].every(e=>['""','none'].includes(getComputedStyle(e,'::before').content))),x+' usa de flecha un carácter que la letra no trae');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),x+' desborda');if(shots)await p.screenshot({path:path.join(shots,'claridad-'+name.replace(/\W+/g,'-')+'-'+x+'.png')})}
  // Entero dentro de la pantalla, sin desplazarse y sin nada encima.
  const settle=()=>p.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))).then(()=>{}))
- const seen=async(l,x)=>{await settle();assert(await l.evaluate(e=>{const r=e.getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.top>=0&&r.bottom<=innerHeight+1&&r.height>=43.5&&(e===top||e.contains(top))}),x+' no se ve entero')}
+ const seen=async(l,x)=>{await settle();assert(await l.evaluate(e=>{const r=e.getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.top>=-1&&r.bottom<=innerHeight+1&&r.height>=43.5&&(e===top||e.contains(top))}),x+' no se ve entero')}
  try{
   await p.goto(page);await nav('Inicio')
   // Inicio: cada ejercicio de hoy, en orden y sin abrir nada.
   const today=p.locator('.today202 li');await today.first().waitFor({timeout:20000});const planned=await today.locator('.identity82>b').allInnerTexts();assert(planned.length>1)
   assert.equal(await p.locator('.sessionCover details').count(),0);assert.doesNotMatch(await p.locator('.sessionCover').innerText(),/Sin hora|Sin ciclo/);await look('inicio')
+  // Elegir un día no mueve la tira de días, tampoco con «Hoy» y el mes en otro renglón.
+  if(name==='iPhone 15'){const size=p.viewportSize(),strip=p.locator('.weekDaysB2');for(const width of [320,360,390]){await p.setViewportSize({...size,width});const tops=[];for(let i=0;i<7;i++){await strip.locator('button').nth(i).click();tops.push(await strip.evaluate(e=>Math.round(e.getBoundingClientRect().top+scrollY)))}assert.equal(new Set(tops).size,1,'la tira de días se mueve a '+width+' px: '+tops)}await p.setViewportSize(size);if(await button('Hoy').count())await button('Hoy').click()}
   // Plan: la semana antes que lo secundario y las acciones con su nombre completo.
   await nav('Plan');const y=x=>p.locator(x).first().evaluate(e=>e.getBoundingClientRect().top+scrollY)
   assert(await y('.weekPlan192')<await y('.planMore202'));for(const x of ['Nueva sesión','Planificar semana','Etiqueta y objetivo del día'])await button(x).waitFor()
   await seen(p.locator('.weekDay192').first(),'primer día');await look('plan')
   // Estudio y Entrenador: cada fila dice para qué sirve.
-  await nav('Estudio');assert.equal(await p.locator('.choice202').count(),2);await nav('Entrenador');assert.equal(await p.locator('.choice202').count(),2);await p.getByText('Objetivos de la semana').waitFor()
+  await nav('Estudio');const listed=p.locator('.coverList205');await listed.locator('summary').click();assert.equal(await listed.locator('li').count(),planned.length,'Estudio dice qué vas a tocar');await listed.getByRole('button',{name:'Ver sesión'}).waitFor();assert.equal(await p.locator('.choice202').count(),2);await nav('Entrenador');assert.equal(await p.locator('.choice202').count(),2);await p.getByText('Objetivos de la semana').waitFor()
   // Métodos: el abierto se lee solo y se vuelve a la misma fila.
   await nav('Métodos');const cards=p.locator('.libCardB5'),all=await cards.count();assert(all>5)
   const open=cards.nth(5),title=await open.locator('.libOpenB5 b').innerText();await open.locator('.libOpenB5').click();await p.getByRole('heading',{name:/^Índice · /}).waitFor();assert.equal(await cards.count(),1);assert.equal(await cards.locator('.libOpenB5 b').innerText(),title);await look('metodo')

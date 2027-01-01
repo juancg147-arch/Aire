@@ -9,10 +9,40 @@ async function diary(){
  addScheduledPlan(d,{title:'Estudio 43',groups:[{title:'',pause:2},{title:'',pause:0}],items:[pieces.long(),setPractice(item({exerciseId:'prueba-canto',name:'Canto ficticio'}),'sing'),item({exerciseId:'prueba-guia',name:'Con indicación ficticia',variant:'Picado simple',cue:'Indicación propia ficticia',group:1})]},null,'Estudio 43',ACCEPTANCE_DAY)
  return d
 }
+const clean=p=>p.addStyleTag({content:'#prueba{display:none!important}'})
+// Restaura el diario de ejemplo y entra en su sesión, que es la segunda del día.
+async function enter(p,file){
+ await p.goto(page);await clean(p);await p.locator('nav').getByRole('button',{name:'Ajustes'}).first().click({timeout:20000})
+ await p.getByLabel('Restaurar una copia de Aire').setInputFiles(file);await p.waitForTimeout(700)
+ await p.locator('nav').getByRole('button',{name:'Inicio'}).first().click();await p.waitForTimeout(150)
+ await p.getByRole('button',{name:'Empezar ahora'}).last().click()
+ await p.locator('.study81').waitFor();if(!await p.locator('.studyDock81').count())await p.getByRole('button',{name:/^Iniciar/}).first().click()
+}
+// Al acabar una nota se marca cómo ha salido: el reloj y los botones siguen donde estaban, también al pausar o al volver a la aplicación.
+async function quiet(browser,[name,device],file){
+ const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,deviceScaleFactor:1}),p=await context.newPage(),button=x=>p.getByRole('button',{name:x}).first()
+ p.setDefaultTimeout(6000);p.on('dialog',x=>x.accept())
+ try{
+  await p.clock.install();await enter(p,file)
+  const says=()=>p.locator('.say206 p').innerText(),at=async()=>{await p.waitForTimeout(300);return p.evaluate(()=>['.clock82 b','.currentNoteActions','.transport81'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().top+scrollY)).join())}
+  for(const [mode,seconds] of [['Guiado',13],['Foco',11]]){
+   if(mode==='Foco'){await button('Foco').click();await button(/^Seguir/).click()}
+   assert.match(await says(),/^Toca/);const first=await at(),same=async x=>assert.equal(await at(),first,mode+': se mueve '+x)
+   await p.clock.fastForward(seconds*1000);await p.waitForTimeout(300);assert.match(await says(),/^Descansa/);await same('al empezar el descanso')
+   await button('Añadir 10 s de descanso').click();await same('al alargar el descanso');await button(/^Pausar/).click();await same('al pausar');await button(/^Seguir/).click()
+   await p.evaluate(()=>{for(const hidden of [true,false]){Object.defineProperty(document,'hidden',{value:hidden,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}});assert.match(await says(),/^Pausa al ocultar/);await same('al volver a la aplicación')
+   await button('Siguiente nota').click();assert.match(await says(),/^En pausa/);await same('al pasar a la nota siguiente')
+  }
+  // En el descanso de la última nota, el mismo botón lo termina y quedan todas para anotar.
+  await button(/^Seguir/).click();await p.clock.fastForward(9000);await button('Terminar descanso').click();await p.getByText('Recorrido terminado').waitFor();await button('Ajustar recorrido').waitFor()
+  console.log('OK '+name+' · nada se mueve al descansar, al pausar ni al volver')
+ }catch(e){process.exitCode=1;console.log('FALLO '+name+' · '+e.message.split('\n').slice(0,20).join(' '));if(shots)await p.screenshot({path:path.join(shots,'estudio-'+name.replace(' ','-')+'-quieto-fallo.png')})}
+ await context.close()
+}
 async function journey(browser,[name,device],file){
  const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,deviceScaleFactor:1}),p=await context.newPage(),errors=[]
  p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',x=>x.accept())
- const button=x=>p.getByRole('button',{name:x}).first(),study=p.locator('.study81'),clean=()=>p.addStyleTag({content:'#prueba{display:none!important}'})
+ const button=x=>p.getByRole('button',{name:x}).first(),study=p.locator('.study81')
  let n=0
  // Cada parte debe verse entera entre el borde superior y la barra inferior, sin desplazarse.
  const visible=async(title,...parts)=>{
@@ -25,19 +55,17 @@ async function journey(browser,[name,device],file){
  }
  const seconds=async()=>{const [m,s]=(await p.locator('.studyDock81 .dark small').innerText()).match(/\d+/g);return +m*60+ +s}
  try{
-  await p.goto(page);await clean();await p.locator('nav').getByRole('button',{name:'Ajustes'}).first().click({timeout:20000})
-  await p.getByLabel('Restaurar una copia de Aire').setInputFiles(file);await p.waitForTimeout(700)
-  await p.locator('nav').getByRole('button',{name:'Inicio'}).first().click();await p.waitForTimeout(150)
-  // La sesión de ejemplo es la segunda del día.
-  await p.getByRole('button',{name:'Empezar ahora'}).last().click()
-  await study.waitFor();if(!await p.locator('.studyDock81').count())await button(/^Iniciar/).click()
+  await enter(p,file)
   // Notas largas: nota, tempo, regulador y reloj.
   const note=['.player h2','.noteTop81 h3','.noteTop81 span','.score81','.dyn81','.clock82 b']
   await visible('Notas largas en Guiado',...note);assert.match(await p.locator('.noteTop81 span').innerText(),/60 BPM/)
   assert.equal(await p.getByText('Toca la nota indicada siguiendo el regulador').count(),0)
   // Guiado: una frase dice qué hacer ahora y, después, cómo ha salido la nota.
   assert.match(await p.locator('.guide203').innerText(),/^(Prepárate|Toca|Descansa|En pausa|\d+ notas)/);assert.match(await p.locator('.ask203').innerText(),/^¿Cómo ha salido .+\?$/)
+  // El reloj grande es el de la nota; el botón dice lo que queda del ejercicio entero.
+  const [m,s]=(await p.locator('.clock82 b').innerText()).match(/\d+/g);assert(await seconds()>+m*60+ +s+20,'el botón repite el tiempo de la nota')
   await button('Foco').click();await visible('Notas largas en Foco',...note,'.transport81','.currentNoteActions')
+  assert(await p.evaluate(()=>{const x=document.createElement('span');x.className='off746 mode43';x.textContent='Canto';document.querySelector('.meta43').append(x);const seen=x.checkVisibility();x.remove();return seen}),'Foco esconde la modalidad en las notas largas')
   // Foco es un solo campo verde, de borde a borde, y ningún botón queda sin decir qué mueve.
   assert.deepEqual(await p.locator('.focusBg').evaluate(async e=>{await Promise.all(e.getAnimations().map(x=>x.finished));const x=getComputedStyle(e),r=e.getBoundingClientRect();return [x.position,x.backgroundColor,r.left<=0&&r.top<=0&&r.right>=innerWidth&&r.bottom>=innerHeight]}),['fixed','rgb(183, 205, 191)',true])
   assert.deepEqual((await p.locator('.transport81 button:visible').allInnerTexts()).map(x=>x.trim()),['Nota anterior','Siguiente nota'])
@@ -48,7 +76,7 @@ async function journey(browser,[name,device],file){
   await button(/^(Seguir|Iniciar)/).click();await visible('Canto en Foco','.player h2','.mode43','.tempo43','.dial');assert.equal(await p.locator('.mode43').innerText(),'Canto · Sin instrumento')
   // Pausar, recargar y continuar (que pone el reloj en marcha) conserva el ejercicio y el tiempo.
   await p.waitForTimeout(1300);await button(/^Pausar/).click();const left=await seconds();assert(left<480)
-  await p.reload();await clean();await button(/Volver al estudio|Reanudar|Continuar/).click();await study.waitFor()
+  await p.reload();await clean(p);await button(/Volver al estudio|Reanudar|Continuar/).click();await study.waitFor()
   assert.match(await p.locator('.player h2').innerText(),/Canto ficticio/);const now=await seconds();assert(now<=left&&now>=left-3,'el reloj se conserva: '+left+' → '+now)
   // F7.3: recargar mantiene la elección explícita. Para comprobar Guiado hay que salir de Foco.
   await button('Salir de Foco').waitFor()
@@ -59,8 +87,15 @@ async function journey(browser,[name,device],file){
   assert.equal(await p.getByText('Cómo hacerlo').count(),0,'sin indicaciones propias no hay frases genéricas')
   // Registrar desde Foco mantiene Foco; el descanso entre tandas también se ve entero.
   await button('Foco').click();await button('Terminar ejercicio').click();await button('Completar ejercicio').click();await button('Salir de Foco').waitFor()
-  await visible('Descanso en Foco','.player h2','.dial','.restControlsB3');await button('Terminar descanso').click()
-  await button('Salir de Foco').click();await button(/^(Seguir|Iniciar)/).click();await visible('Ejercicio con indicación','.player h2','.task43','.cue203','.tempo203','.guide203','.dial')
+  await visible('Descanso en Foco','.player h2','.dial','.restControlsB3')
+  // En el descanso el reloj dice por qué está parado y no se mueve al pausar; se puede volver a la tanda anterior.
+  const rest=async()=>{await p.waitForTimeout(500);return p.evaluate(()=>[document.querySelector('.say206 p').innerText.trim(),Math.round(document.querySelector('.dial b').getBoundingClientRect().top)])}
+  if(await button(/^Pausar/).count())await button(/^Pausar/).click();const [why,top]=await rest();assert.equal(why,'En pausa');await button(/^Descansar/).click();assert.deepEqual(await rest(),['Descansa',top],'el reloj del descanso se mueve al ponerlo en marcha')
+  await p.evaluate(()=>{for(const hidden of [true,false]){Object.defineProperty(document,'hidden',{value:hidden,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}});assert.deepEqual(await rest(),['Pausa al ocultar la aplicación',top],'el descanso no dice por qué se ha parado')
+  // En Lista lo que toca es el descanso: ningún ejercicio se marca como actual ni ofrece registrar lo que no está en marcha.
+  await button('Salir de Foco').click();await button('Lista').click();assert.equal(await p.locator('.now202').count(),0);assert.equal(await p.getByRole('button',{name:'Registrar resultado'}).count(),0);assert.match(await p.locator('.list202 .now205').innerText(),/Descanso/)
+  await button('Guiado').click();await button('Tanda anterior').click();assert.doesNotMatch(await p.locator('.player h2').innerText(),/Descanso/);await button(/^Reloj de sesión/).click();await p.getByRole('dialog').getByRole('button',{name:/^Descanso 1/}).click()
+  await button('Terminar descanso').click();await button(/^(Seguir|Iniciar)/).click();await visible('Ejercicio con indicación','.player h2','.task43','.cue203','.tempo203','.guide203','.dial')
   // F2.3: sin series, el tiempo orienta; no se pide agotarlo.
   assert.equal(await p.locator('.guide203').innerText(),'A tu ritmo. Si sale bien, termina.')
   assert.equal(await p.locator('.task43').innerText(),'Picado simple');assert.equal(await p.locator('.cue203').innerText(),'Indicación propia ficticia');assert.equal(await p.locator('.adjust203').getAttribute('open'),null,'los ajustes llegan plegados')
@@ -77,7 +112,8 @@ async function journey(browser,[name,device],file){
  try{
   fs.writeFileSync(file,JSON.stringify(await diary()));if(shots)fs.mkdirSync(shots,{recursive:true})
   const engine=process.env.AIRE_NAVEGADOR||'chromium',browser=await engines[engine].launch()
-  if(engine==='webkit')for(const x of sizes)await journey(browser,x,file);else await Promise.all(sizes.map(x=>journey(browser,x,file)))
+  const all=[...sizes.map(x=>()=>journey(browser,x,file)),...sizes.slice(0,2).map(x=>()=>quiet(browser,x,file))]
+  if(engine==='webkit')for(const x of all)await x();else await Promise.all(all.map(x=>x()))
   await browser.close()
  }finally{fs.rmSync(dir,{recursive:true,force:true})}
 })()
