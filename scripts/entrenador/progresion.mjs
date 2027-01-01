@@ -1,7 +1,7 @@
 // Prototipo del entrenador (#178): qué se puede hacer ahora con un ejercicio. La aplicación no lo importa.
 // Tabla explícita: diez situaciones, la primera que se cumple. Sin puntuación y sin cifras propias: cada valor dice de dónde sale.
 // Nada se aplica. «Mantener» está siempre y cada opción cambia, como mucho, una cosa.
-import {fold,unique,direction} from './estado.mjs'
+import {fold,unique,direction,record} from './estado.mjs'
 
 export const situations=Object.freeze(['sin-evidencia','exigente','se-repite','en-curso','dominado','conseguido','estable','una-vez','explorado','otra-condicion'])
 // Qué clase de cambio es cada opción: lo que necesita la planificación para componerla (`efectos.mjs`).
@@ -13,8 +13,9 @@ const widens=['consolidar-lo-explorado','explorar-un-eje','siguiente-contenido']
 
 // `want`: 'desarrollar' | 'mantener' | null, lo que Juan quiere ahora de este ejercicio. `next`: el siguiente documentado, si consta.
 // `asked`: 'no-sale' cuando pide ayuda. `teacher`: Juan ha dicho que una indicación abierta afecta a este ejercicio.
-function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
- const {keys,plan}=e,pref=axisOrder[e.exercise.technique]??{},goal=want??(pref.hold?'mantener':null),inside=date=>!e.window||date>=e.window.from&&date<=e.window.to
+// `context`: 'si' | 'no', lo que ha respondido a «¿fue por eso?».
+function leer(e,{want=null,next=null,asked=null,teacher=false,context=null}={}){
+ const {keys,plan}=e,pref=axisOrder[e.exercise.technique]??{},goal=want??(pref.hold?'mantener':null),inside=date=>!e.window||date>=e.window.from
  const focus=e.conditions.find(c=>c.id===e.focus)??null,known=(focus?.days??[]).filter(x=>x.value),since=known.filter(x=>inside(x.date)),last=since.at(-1)??null
  const signal=(code,when)=>e.signals.find(s=>s.code===code&&(!when||s.when===when)),same=signal('misma-dificultad'),hard=signal('esfuerzo-alto','ultimo')
  const ending=test=>{const xs=[];for(const x of known.toReversed()){if(!test(x.value))break;xs.unshift(x)}return xs},run=ending(notYet),wins=ending(v=>v==='si')
@@ -70,8 +71,14 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
  const improved=run.findLastIndex((x,i)=>i&&run.slice(0,i).every(y=>score(y)<score(x))),passed=(focus?.checks??[]).find(x=>x.value==='si'&&x.order!=='inmediata'&&x.date>=(known.filter(y=>notYet(y.value)).at(-1)?.date??''))?.date
  const began={'exigente':()=>hard.date,'dominado':()=>e.mastery.declared.date,'conseguido':()=>aim.dates[0],'una-vez':()=>last.date,'estable':()=>[wins[1]?.date,passed].filter(Boolean).sort()[0],
   'en-curso':()=>why==='objetivo'?aim.dates[0]:run[0].date,'se-repite':()=>why==='objetivo'?aim.dates[1]:why==='misma-dificultad'?[same.date,run[0].date].sort()[1]:why==='no-conseguido'?run.filter(x=>x.value==='no')[1].date:run[Math.max(improved,0)+1].date,
-  'explorado':()=>{const xs=focus.explored.filter(x=>x.value);return xs.length?xs[xs.findLastIndex(x=>x.value!==why)+1].date:explored[0].date},
+  'explorado':()=>{const xs=focus.explored.filter(x=>x.value);return why==='sin-resultado'?explored[0].date:xs[xs.findLastIndex(x=>x.value!==why)+1].date},
   'otra-condicion':()=>why==='ya-sale'?other.c.days.filter(x=>x.value).slice(-other.c.streak)[1].date:(why==='tramo'?pieces:later).at(-1).day.date}[code]?.()??null
+ // Los días en que no salió que tuvieron algo distinto (ensayo, aviso de fatiga, sesión a medias), salvo que otro día así sí saliera.
+ // No se descartan ni se dan por causa: si no hay dos días normales sin que salga, se pregunta antes de recomendar un cambio.
+ const byDate=xs=>[...new Map(xs.map(x=>[x.date,x])).values()].sort((a,b)=>a.date.localeCompare(b.date))
+ const tough=code!=='se-repite'?[]:why==='objetivo'?byDate(e.conditions.flatMap(c=>c.days).filter(x=>aim.dates.includes(x.date))):known.filter(x=>run.includes(x)||why==='misma-dificultad'&&x.refs.some(r=>same.refs.some(s=>record(s)===record(r))))
+ const fine=known.filter(x=>x.value==='si'&&!tough.some(y=>y.date===x.date)),odd=x=>x.around.some(a=>!fine.some(y=>y.around.includes(a)))
+ const unusual=tough.filter(odd),normal=tough.filter(x=>!odd(x))
  // Lo que ya se ha cambiado desde que empezó la dificultad, sin que saliera.
  const tried=!stuck||!run.length?[]:near.filter(x=>[...x.c.days,...x.c.explored].some(y=>y.date>=run[0].date&&notYet(y.value))).map(x=>({axis:x.axis,value:x.c.axes[x.axis]}))
  const barrier=!stuck?null:same?{text:same.text,source:'dificultad',refs:same.refs,tried}:aimMissed?{text:aim.text,source:'objetivo',refs:aim.refs,tried}:null
@@ -123,26 +130,28 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
  else if(code==='explorado'){if(why==='si'){option('consolidar',{because:refs});recommended='consolidar'}}
  else if(code==='otra-condicion'){if(why!=='tramo')played();if(why==='ya-sale')recommended='poner-lo-que-tocas'}
  else if(why==='contradictorio')option('corregir-registro')
+ const unsure=unusual.length&&!asked&&!['mantener','repetir-lo-que-ayudo'].includes(recommended),doubt=unsure&&normal.length<2&&context!=='no',from=unsure&&normal.length>1?[began,normal[1].date].sort()[1]:began
+ if(doubt){limits.push('dias-distintos');recommended=context==='si'?'mantener':null}
  // No se recomienda mover el tempo si el de partida no consta. Con cualquier límite, ir a más se ofrece sin recomendarse; aflojar, sí se recomienda.
  if(widens.includes(recommended)&&options.find(o=>o.code===recommended).change?.axis==='tempo'&&last?.unconfirmed.includes('tempo'))limits.push('tempo-sin-confirmar')
  const way={'a-la-rutina':usual?.way,'poner-lo-que-tocas':other?.way}
  if(limits.length&&(widens.includes(recommended)||recommended in way&&way[recommended]!=='menos'))recommended='mantener'
- return {version:0,asOf:e.asOf,exerciseId:e.exercise.id,situation:{code,why,since:began,days:(wins.length||run.length)||null,refs},barrier,options,recommended,limits,focus}
+ return {version:0,asOf:e.asOf,exerciseId:e.exercise.id,situation:{code,why,since:from,days:(wins.length||run.length)||null,around:doubt?unusual.map(x=>({date:x.date,codes:x.around})):[],refs},barrier,options,recommended,limits,focus}
 }
 
 // Una pregunta solo se hace si alguna respuesta cambia lo que se ofrece o se recomienda. Como mucho, una por ejercicio.
 const shape=p=>JSON.stringify([p.recommended,p.options.map(o=>[o.code,o.change?.axis,o.change?.to])]),replies=['si','a-medias','no']
 function suppose(e,code,reply){
- const z=structuredClone(e),focus=z.conditions.find(c=>c.id===z.focus),inside=date=>!z.window||date>=z.window.from&&date<=z.window.to
+ const z=structuredClone(e),focus=z.conditions.find(c=>c.id===z.focus),inside=date=>!z.window||date>=z.window.from
  if(code==='objetivo')z.objective={...z.objective,met:reply,date:z.exposure.each.at(-1)?.date??z.asOf,dates:[z.exposure.each.at(-1)?.date??z.asOf],refs:[]}
  if(code==='como-ha-salido'){const day=focus.days.filter(x=>inside(x.date)).at(-1);Object.assign(day,{value:reply,origin:'juan',disagree:[]});focus.last=focus.days.filter(x=>x.value).at(-1);z.conflicts=[]}
  if(code==='donde-se-atasca')z.signals.push({code:'misma-dificultad',scope:'ejercicio',refs:[],text:'…',days:null,date:z.asOf})
  return z
 }
 function preguntar(e,ctx,base){
- const day=base.focus?.days.filter(x=>!e.window||x.date>=e.window.from&&x.date<=e.window.to).at(-1),{code}=base.situation,partial=day?.origin==='recuento'&&day.value==='a-medias'
- const asks=[day&&(!day.value||partial)&&['como-ha-salido',replies],e.objective&&!e.objective.met&&!['sin-evidencia','exigente'].includes(code)&&['objetivo',replies],(code==='se-repite'||ctx.asked==='no-sale')&&!base.barrier&&['donde-se-atasca',['texto']]].filter(Boolean)
- const found=asks.map(([ask,xs])=>{const ps=xs.map(x=>leer(suppose(e,ask,x),ctx));return {code:ask,changes:ps.some(p=>p.recommended!==base.recommended)?'recomendacion':ps.some(p=>shape(p)!==shape(base)||p.barrier&&!base.barrier)?'opciones':null}}).filter(x=>x.changes)
+ const day=base.focus?.days.filter(x=>!e.window||x.date>=e.window.from).at(-1),{code}=base.situation,partial=day?.origin==='recuento'&&day.value==='a-medias'
+ const asks=[base.limits.includes('dias-distintos')&&!ctx.context&&['fue-por-eso',['si','no']],day&&(!day.value||partial)&&['como-ha-salido',replies],e.objective&&!e.objective.met&&!['sin-evidencia','exigente'].includes(code)&&['objetivo',replies],(code==='se-repite'||ctx.asked==='no-sale')&&!base.barrier&&['donde-se-atasca',['texto']]].filter(Boolean)
+ const found=asks.map(([ask,xs])=>{const ps=xs.map(x=>ask==='fue-por-eso'?leer(e,{...ctx,context:x}):leer(suppose(e,ask,x),ctx));return {code:ask,changes:ps.some(p=>p.recommended!==base.recommended)?'recomendacion':ps.some(p=>shape(p)!==shape(base)||p.barrier&&!base.barrier)?'opciones':null}}).filter(x=>x.changes)
  return found.sort((a,b)=>(a.changes==='recomendacion'?0:1)-(b.changes==='recomendacion'?0:1))[0]??null
 }
 export function progresion(e,ctx={}){const {focus,...p}=leer(e,ctx);return {...p,question:preguntar(e,ctx,{...p,focus})}}

@@ -21,6 +21,7 @@ const clarke={c:5,bpm:'88',sub:'Semicorcheas',reg:'Fa♯4–Do5',articulation:'L
 const played=(on,mark='Bien')=>notes(on).map(n=>({...n,mark,actualOn:on})),long={c:1,bpm:'',attempt:'1',noteRoute:notes(16)}
 const tenth=ok=>take('learn','partly',ok,{bpm:'96',rating:3},{bpm:'96',attempt:'10'})
 const on=(...xs)=>xs.map(([date,...x])=>['2026-'+date,...x]),twice=f=>on(['12-15',f()],['12-17',f()]),aim={aim:'Igualdad'}
+const miss=()=>at(104,'consolidate','no',0,{rating:2}),failed=on(['12-10',good()],['12-15',miss()],['12-17',miss()]),rehearsals=(...days)=>d=>{d.ensayos=days.map(x=>({type:'Ensayo',date:'2026-'+x}))}
 const weeks=['11-09','11-12','11-16','11-19','11-23','11-26','11-30','12-03','12-07','12-10','12-14','12-17']
 
 const today=(d,b)=>{
@@ -122,7 +123,24 @@ export const cases=[
  {t:'Clarke: dejó el ligado, que salía, por el picado, que ya sale, y quiere avanzar',b:{...clarke,articulation:'Simple'},days:on(['12-08',at(88,'consolidate','yes',3),{articulation:'Ligado'}],['12-10',at(88,'consolidate','yes',3),{articulation:'Ligado'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → explorar-un-eje',ofrece:['mantener','consolidar-lo-explorado','explorar-un-eje']},
  {t:'Clarke: el picado salió un día, la semana corta lo dejó fuera, y quiere avanzar',b:clarke,days:on(['12-10',at(88,'consolidate','yes',3),{articulation:'Simple'}],['12-15',at(88,'consolidate','yes',3)],['12-17',at(88,'consolidate','yes',3)]),ctx:{want:'desarrollar'},diseño:'estable · otro-dia → consolidar-lo-explorado'},
  // El esfuerzo cuenta donde pasó.
- {t:'A 96 sale tranquilo; a 104, trabajado, esfuerzo 8',days:on(['12-15',good()],['12-16',good()],['12-17',at(104,'consolidate','yes',3,{effort:'8'}),{bpm:'104'}]),ctx:{want:'desarrollar'},hoy:'nada',diseño:'estable · otro-dia → mantener',límite:'esfuerzo-alto',desde:'2026-12-16'}
+ {t:'A 96 sale tranquilo; a 104, trabajado, esfuerzo 8',days:on(['12-15',good()],['12-16',good()],['12-17',at(104,'consolidate','yes',3,{effort:'8'}),{bpm:'104'}]),ctx:{want:'desarrollar'},hoy:'nada',diseño:'estable · otro-dia → mantener',límite:'esfuerzo-alto',desde:'2026-12-16'},
+ // Dos días malos que no fueron normales: se pregunta antes de recomendar un cambio.
+ {t:'Dos «No» a 104, los dos con ensayo, y a 96 salía',b:{bpm:'104'},days:failed,tune:rehearsals('12-15','12-17'),hoy:'104→100 BPM + Reducir de 3 a 2 repeticiones',diseño:'se-repite · no-conseguido → elige Juan',ofrece:['mantener','volver-a-lo-que-salio','buscar-alternativa'],límite:'dias-distintos',pregunta:'fue-por-eso',desde:'2026-12-17'},
+ {t:'Lo mismo, y Juan dice que fue por los ensayos',b:{bpm:'104'},days:failed,tune:rehearsals('12-15','12-17'),ctx:{context:'si'},diseño:'se-repite · no-conseguido → mantener'},
+ {t:'Lo mismo, y Juan dice que no fue por eso',b:{bpm:'104'},days:failed,tune:rehearsals('12-15','12-17'),ctx:{context:'no'},diseño:'se-repite · no-conseguido → volver-a-lo-que-salio'},
+ {t:'Solo uno de los dos días hubo ensayo',b:{bpm:'104'},days:failed,tune:rehearsals('12-15'),diseño:'se-repite · no-conseguido → elige Juan',pregunta:'fue-por-eso'},
+ {t:'Dos días de ensayo sin salir, y después dos días normales que tampoco',b:{bpm:'104'},days:on(['12-02',good(),{bpm:'96'}],['12-08',miss()],['12-10',miss()],['12-15',miss()],['12-17',miss()]),tune:rehearsals('12-08','12-10'),diseño:'se-repite · no-conseguido → volver-a-lo-que-salio',desde:'2026-12-17'},
+ {t:'Ensayo los dos días, pero otro día de ensayo sí salió a 104',b:{bpm:'104'},days:on(['12-01',at(104,'consolidate','yes',3)],['12-02',good(),{bpm:'96'}],['12-15',miss()],['12-17',miss()]),tune:rehearsals('12-01','12-15','12-17'),diseño:'se-repite · no-conseguido → volver-a-lo-que-salio'},
+ {t:'Dos «No» a 104 y empezó los dos días en su aviso de fatiga',b:{bpm:'104'},days:on(['12-02',good(),{bpm:'96'}],['12-15',miss(),{},{before:8}],['12-17',miss(),{},{before:9}]),tune:d=>{d.fatigueLimit=8},diseño:'se-repite · no-conseguido → elige Juan',límite:'dias-distintos',pregunta:'fue-por-eso'},
+ {t:'Una sesión a medias y otra normal, sin salir a 104',b:{bpm:'104'},days:on(['12-02',good(),{bpm:'96'}],['12-15',miss(),{},{partial:true}],['12-17',miss()]),diseño:'se-repite · no-conseguido → elige Juan',pregunta:'fue-por-eso'},
+ {t:'En marcha, dos días a 104 con ensayo sin salir, y lo de siempre salía',b:{bpm:'104'},rutina:{bpm:'96'},days:failed,tune:rehearsals('12-15','12-17'),diseño:'se-repite · no-conseguido → elige Juan',ofrece:['mantener','volver-a-la-rutina','volver-a-lo-que-salio','buscar-alternativa'],pregunta:'fue-por-eso'},
+ {t:'Con ensayo los dos días, la misma dificultad y algo que ayudó',days:on(['12-10',half({difficulty:'Salto',strategy:'Cantar antes'})],['12-15',half({difficulty:'Salto'})],['12-17',half({difficulty:'salto'})]),tune:rehearsals('12-10','12-15','12-17'),diseño:'se-repite · misma-dificultad → repetir-lo-que-ayudo'},
+ // Lo que encontró el azar: la revisión se abre después de haber vuelto a tocar, y explorar tampoco cuenta para el objetivo.
+ {t:'Salió martes y jueves, y hoy, antes de abrir la revisión, no',days:on(['12-15',good()],['12-17',good()],['12-22',bad()]),diseño:'en-curso · no → mantener',desde:'2026-12-22'},
+ {t:'La semana pasada no lo tocó; hoy sí, y sale',days:on(['12-02',good()],['12-22',good()]),diseño:'estable · otro-dia → mantener',desde:'2026-12-22'},
+ {t:'Sale dos días; explorando 104 responde «No» al objetivo',b:aim,days:on(['12-15',good()],['12-16',good()],['12-17',at(104,'explore','no',0,{aimMet:'no'})],['12-18',at(104,'explore','no',0,{aimMet:'no'})]),diseño:'estable · otro-dia → mantener',pregunta:'objetivo'},
+ {t:'Exploró con resultado en noviembre; esta semana, sin anotarlo',days:on(['11-17',at(96,'explore','yes',3)],['12-16',at(96,'explore',null,null)]),diseño:'explorado · sin-resultado → mantener',desde:'2026-12-16'},
+ {t:'Pide ayuda en un día de ensayo: se le responde ya',b:{bpm:'104'},days:failed,tune:rehearsals('12-15','12-17'),ctx:{asked:'no-sale'},diseño:'se-repite · no-conseguido → volver-a-lo-que-salio'}
 ]
 
 export function evaluate(x){

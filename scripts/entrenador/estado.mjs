@@ -49,16 +49,23 @@ function byNotes(x){
  if(marks.some(m=>m==='Revisar'||m==='Descartada'))return 'a-medias'
  return marks.length===x.notes.length&&marks.every(m=>m==='Bien')?'si':null
 }
+// Qué tuvo de distinto un día: otra actividad con la trompeta, su aviso de fatiga (al empezar o al acabar) o la sesión a medias. No dice que sea la causa.
+function aroundOf(d){
+ const out=new Map(),add=(date,code)=>out.set(date,[...new Set([...(out.get(date)??[]),code])].sort())
+ for(const x of d.ensayos||[])if(!x.future)add(x.date,fold(x.type||'Ensayo'))
+ for(const s of d.sessions)if(s.done){if([s.before,s.after].some(v=>reachesLimit(fatigueValue(v),d.fatigueLimit)))add(s.date,'aviso-fatiga');if(s.partial)add(s.date,'sesion-a-medias')}
+ return out
+}
 // Un día vale por cómo acabó. Aire no guarda la hora: si dos registros del mismo día acaban distinto, queda «mixto».
-function dayOf(date,attempts,open){
+function dayOf(date,attempts,open,around){
  const heard=attempts.filter(x=>x.said),last=[...Map.groupBy(heard,x=>record(x.ref)).values()].map(xs=>xs.at(-1)),end=last.at(-1)
  const mixed=new Set(last.map(x=>x.said.value)).size>1
  return {date,value:!end?null:mixed?'mixto':end.said.value,origin:!end||mixed?null:end.said.origin,disagree:end?.said.disagree??[],
   ok:end?.said.ok??null,of:end?.said.of??null,effort:peak(attempts),asPlanned:attempts.every(x=>x.asPlanned),unconfirmed:[...new Set(attempts.flatMap(x=>x.unconfirmed))],
-  at:Object.fromEntries(open.map(k=>[k,[...new Set(attempts.map(x=>x.axes[k]).filter(v=>v!=null))]]).filter(([,v])=>v.length)),refs:unique(attempts.map(x=>x.ref))}
+  at:Object.fromEntries(open.map(k=>[k,[...new Set(attempts.map(x=>x.axes[k]).filter(v=>v!=null))]]).filter(([,v])=>v.length)),around:around.get(date)??[],refs:unique(attempts.map(x=>x.ref))}
 }
 // Los hechos ya vienen ordenados por fecha.
-const daily=(attempts,open)=>[...Map.groupBy(attempts,x=>x.date)].map(([date,xs])=>dayOf(date,xs,open))
+const daily=(attempts,open,around)=>[...Map.groupBy(attempts,x=>x.date)].map(([date,xs])=>dayOf(date,xs,open,around))
 
 // La condición prevista, leída con los mismos ejes que lo realizado.
 export const plannedAxes=b=>exerciseFacts({sessions:[{id:'previsto',done:true,date:'2000-01-01',items:[b],results:[{done:true,bpm:b.bpm||''}]}]},b,'2000-01-01').observations[0]?.axes??null
@@ -76,13 +83,14 @@ export function excerpt(keys,whole,part){
 
 // `planned`: el ejercicio tal como está en el plan. `siblings`: los otros huecos de la semana con el mismo ejercicio.
 // `routine`: lo que pone su rutina en ese hueco, solo si esta semana lleva otra cosa (un cambio en marcha).
-// `window`: el último periodo en que tocaba, que no siempre es la semana pasada. `live`: un resultado en curso, sin guardar.
+// `window`: desde cuándo es reciente, es decir, el último periodo en que tocaba, que no siempre es la semana pasada. Cuenta todo desde ahí hasta hoy:
+// si la revisión se abre el lunes y ese lunes ya se ha estudiado, también. `live`: un resultado en curso, sin guardar.
 export function estado(d,{planned,siblings=[],routine=null},{now,window=null,live=null}={}){
- if(live){d={...d,sessions:[...d.sessions,{id:'en-curso',live:true,done:true,date:now,items:[planned],results:[{...live,done:true}]}]};if(window)window={...window,to:now}}
- const facts=exerciseFacts(d,planned,now),progress=exerciseProgress(facts),family=familyOf(facts.technique),axes=decisive(family)
+ if(live){d={...d,sessions:[...d.sessions,{id:'en-curso',live:true,done:true,date:now,items:[planned],results:[{...live,done:true}]}]}}
+ const facts=exerciseFacts(d,planned,now),around=aroundOf(d),progress=exerciseProgress(facts),family=familyOf(facts.technique),axes=decisive(family)
  // Un eje que el plan deja en blanco no separa la tarea: sin BPM previsto, salir a 92 y a 96 es salir dos días. El material sí separa siempre.
  const plan=plannedAxes(planned),open=axes.filter(k=>plan[k]==null),keys=axesFor(facts.technique).filter(k=>!open.includes(k)),idOf=x=>JSON.stringify(keys.map(k=>fold(x[k])??null))
- const inside=date=>!window||date>=window.from&&date<=window.to
+ const inside=date=>!window||date>=window.from
  const whole=new Map(progress.conditions.flatMap(c=>c.wholeResult.map(x=>[record(x.ref),x]))),notes=new Map(noteFacts(d,planned,now).map(x=>[record(x.ref),byNotes(x)]))
  const sources=new Map(d.sessions.flatMap(s=>s.items.map((b,i)=>[historyKey(d,s)+'|'+i,{session:s,planned:b,result:s.results[i]}])))
  const raw=attemptsOf(facts),together=Map.groupBy(raw,a=>record(a.ref))
@@ -100,7 +108,7 @@ export function estado(d,{planned,siblings=[],routine=null},{now,window=null,liv
  const planId=idOf(plan),elsewhere=new Set(siblings.map(b=>idOf(plannedAxes(b)))),own=new Set(facts.observations.map(o=>record(o.ref)))
 
  const conditions=[...Map.groupBy(attempts,a=>a.id)].map(([id,xs])=>{
-  const work=xs.filter(x=>x.purpose!=='explore'),days=daily(work,open),known=days.filter(x=>x.value),last=known.at(-1)??null,first=known.find(x=>x.value==='si')
+  const work=xs.filter(x=>x.purpose!=='explore'),days=daily(work,open,around),known=days.filter(x=>x.value),last=known.at(-1)??null,first=known.find(x=>x.value==='si')
   let streak=0;for(const x of known.toReversed()){if((x.value==='si')!==(last.value==='si'))break;streak++}
   const since=date=>elapsed(known.filter(x=>x.date<date&&x.value==='si').at(-1).date,date)
   // Comprobar: volver otro día después de que saliera. Que ese día hubiera más trabajo no lo anula; se dice.
@@ -110,12 +118,12 @@ export function estado(d,{planned,siblings=[],routine=null},{now,window=null,liv
   }),...facts.observations.filter(o=>back.has(record(o.ref))&&o.date>first.date&&of(o)[0].id===id)
    .map(o=>({date:o.date,value:o.returned==='held'?'si':'a-medias',order:'respuesta',days:since(o.date),ref:{...o.ref,order:null}}))].sort((a,b)=>a.date.localeCompare(b.date))
   return {id,axes:Object.fromEntries(keys.map(k=>[k,xs[0].axes[k]])),planned:id===planId?'este':elsewhere.has(id)?'otro':null,part:excerpt(keys,plan,xs[0].axes),days,last,streak,
-   explored:daily(xs.filter(x=>x.purpose==='explore'),open),effort:tired(xs),checks,check:checks.filter(x=>x.order!=='inmediata').at(-1)??null}
+   explored:daily(xs.filter(x=>x.purpose==='explore'),open,around),effort:tired(xs),checks,check:checks.filter(x=>x.order!=='inmediata').at(-1)??null}
  })
  const focus=conditions.find(c=>c.planned==='este')??null
 
- // La respuesta al objetivo vale para ese mismo texto. Si Juan lo cambia, la anterior no dice nada del nuevo.
- const text=fold(planned.aim||'')||null,answers=!text?[]:facts.observations.filter(o=>fold(o.aim||'')===text&&o.aimMet&&(!focus||of(o).some(a=>a.id===focus.id))),answer=answers.at(-1)
+ // La respuesta al objetivo vale para ese mismo texto. Si Juan lo cambia, la anterior no dice nada del nuevo. Explorando, tampoco cuenta.
+ const text=fold(planned.aim||'')||null,answers=!text?[]:facts.observations.filter(o=>fold(o.aim||'')===text&&o.aimMet&&of(o).some(a=>a.purpose!=='explore'&&(!focus||a.id===focus.id))),answer=answers.at(-1)
  const run=[];for(const o of answers.toReversed()){if((o.aimMet==='yes')!==(answer.aimMet==='yes'))break;run.unshift(o)}
  const objective=text?{text:planned.aim,met:answer?byOutcome[answer.aimMet]:null,date:answer?.date??null,dates:[...new Set(run.map(o=>o.date))],refs:run.map(o=>({...o.ref,order:null})),changed:facts.observations.some(o=>o.aim&&fold(o.aim)!==text)}:null
 
