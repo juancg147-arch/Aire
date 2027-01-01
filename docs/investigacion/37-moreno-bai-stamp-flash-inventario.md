@@ -70,7 +70,7 @@ Copia privada autorizada de *Desarrollo del Centro Tonal* (recopilación de Benj
 
 39 entradas base + 11 variantes = 50 anclas. No contar las variantes como 11 originales nuevos; no presuponer equivalencia de un registro entre ambas versiones.
 
-**Ficha futura:** método de origen Bai Lin, versión/recopilación Moreno, número declarado, variante, localizador de cada edición, relación con número original y estado de verificación. Capacidad primaria orientativa flexibilidad; sonido y control del cambio de registro como dimensiones complementarias a contrastar por ejercicio. Resultado relevante: calidad/continuidad, registro alcanzado, condiciones voluntarias (tempo, articulación), dificultad percibida. El usuario prioriza registro y calidad por encima de velocidad. Prefiere inicialmente los primeros cinco ejercicios/sesiones habituales, pero sin inferir que «sesiones» equivale exactamente al número del libro ni migrar registros. Mantener el grupo existente de Moreno (131–132), las anclas existentes del Bai Lin autónomo y su selección agrupada hasta decidir una futura migración independiente. No introducir prescripciones.
+**Ficha futura:** método de origen Bai Lin, versión/recopilación Moreno, número declarado, variante, localizador de cada edición, relación con número original y estado de verificación. Capacidad primaria orientativa flexibilidad; sonido y control del cambio de registro como dimensiones complementarias a contrastar por ejercicio. Resultado relevante: calidad/continuidad, registro alcanzado, condiciones voluntarias (tempo, articulación), dificultad percibida. El usuario prioriza registro y calidad por encima de velocidad. Prefiere inicialmente los primeros cinco ejercicios/sesiones habituales, pero sin inferir que «sesiones» equivale exactamente al número del libro ni migrar registros. Reutilizar la identidad existente del grupo Moreno (131–132), las anclas existentes del Bai Lin autónomo y su selección agrupada hasta decidir una futura migración independiente. No introducir prescripciones.
 
 ## B. Variaciones de Stamp (147–157)
 
@@ -114,7 +114,7 @@ No asignar un número de ejercicio del libro de James Stamp que no consta. No tr
 
 ## C. Posición fija (flash), sección Thibaud/Moreno (158–180)
 
-158 es portada. 159–180: veinte ejercicios numerados en seis grupos por número de notas; cada uno tiene una presentación y un desarrollo. Los últimos dos ocupan dos páginas cada uno. No son 22 ejercicios ni se desdobla cada presentación en un estudio autónomo. Mantener aparte de la edición original de Thibaud inventariada en #220: filiación documental, no equivalencia de los números.
+158 es portada. 159–180: veinte ejercicios numerados en seis grupos por número de notas; cada uno tiene una presentación y un desarrollo. Los últimos dos ocupan dos páginas cada uno. No son 22 ejercicios ni se desdobla cada presentación en un estudio autónomo. Mantener aparte de las secciones precedentes de Thibaud en la misma recopilación, inventariadas en #220 (PDF 76–129): filiación documental, no equivalencia de los números ni cotejo con una edición original independiente de Thibaud.
 
 | Ancla | Nº impreso | PDF Moreno | Grupo rotulado (notas) | Estructura |
 |---|---:|---|---|---|
