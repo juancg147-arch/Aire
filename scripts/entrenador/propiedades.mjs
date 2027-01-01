@@ -1,0 +1,60 @@
+// Propiedades del entrenador (#178) con historiales ficticios al azar, siempre los mismos para una semilla.
+// node scripts/entrenador/propiedades.mjs [cuántos] [semilla]
+import {progressDiary,planned} from '../aire-037-fixture.mjs'
+import {estado,fold} from './estado.mjs'
+import {progresion} from './progresion.mjs'
+import {timed,flex} from './casos.mjs'
+
+const total=+process.argv[2]||200,start=+process.argv[3]||20270101,now='2026-12-22',window={from:'2026-12-14',to:'2026-12-20'}
+let seed=start;const random=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff,pick=xs=>xs[Math.floor(random()*xs.length)],some=(p,x)=>random()<p?x():{}
+const dates=Array.from({length:42},(_,i)=>new Date(Date.parse('2026-11-09')+i*864e5).toISOString().slice(0,10))
+const plans=[flex,flex,flex,{c:5,ref:'Estudio 2',variant:'Nº 27',sub:'Semicorcheas',reg:'Fa♯4–Do5',articulation:'Ligado',attempt:'3'},{c:6,sub:'Semicorcheas',reg:'Do5',articulation:'Simple',dynamic:'mf',attempt:'3'},{c:3,reg:'Do4–Sol5',articulation:'Ligado',dynamic:'mf'},
+ {c:8,bpm:'',reg:'Do5–Mi6',articulation:'Ligado',dynamic:'mf'},{c:2,bpm:'',ref:'B1',reg:'Sol4–Do4'},{c:9,bpm:'',reg:'Fa♯3–Do3',articulation:'Ligado',dynamic:'mf'}]
+const other=b=>b.variant?{variant:'Nº 28'}:b.c===4?{reg:'Do4–Mi5'}:{reg:'Mi4–La4'}
+function result(b){
+ const purpose=pick(['','explore','learn','correct','consolidate','check']),outcome=pick(['','yes','partly','no']),n=pick([null,0,1,2,3]),bpm=b.bpm===''||random()<.25?{}:{bpm:pick(['88','96','96','96','104'])}
+ const set={...(purpose?{purpose}:{}),...bpm,...(n==null?{}:{ok:String(n),attempt:'3'}),...(outcome?{outcome}:{}),...some(.08,()=>({effort:pick(['5','8'])}))}
+ return timed({...bpm,done:random()<.95,...some(.5,()=>({rating:pick([1,2,3,4,5])})),...some(.12,()=>({difficulty:pick(['Salto','salto','Lengua'])})),...some(.1,()=>({strategy:'Cantar'})),...some(.1,()=>({returned:pick(['held','hard'])})),...some(.2,()=>({aimMet:pick(['yes','partly','no'])})),...(random()<.8?{sets:[set]}:{})})
+}
+const widens=['consolidar-lo-explorado','explorar-un-eje','siguiente-contenido'],worked=code=>!['sin-evidencia','explorado','otra-condicion'].includes(code)
+const core=p=>JSON.stringify([p.situation.code,p.recommended,p.options.map(o=>[o.code,o.change?.axis,o.change?.from,o.change?.to]),p.question?.code])
+const seen={},broken=new Map();let asked=0,most=0
+for(let i=0;i<total;i++){
+ const b={...pick(plans),aim:pick(['','Igualdad']),rest:'20'},days=dates.filter(()=>random()<.22).map(x=>[x,result(b),random()<.15?other(b):{}])
+ const ctx={want:pick([null,null,'desarrollar','mantener']),next:random()<.3?{exerciseId:'x'}:null,asked:random()<.15?'no-sale':null,teacher:random()<.1},item={id:'a',title:'Ficticio',b,days}
+ const d=progressDiary([item]),plan=planned(item),read=(diary,x=plan)=>estado(diary,{planned:x},{now,window}),e=read(d),p=progresion(e,ctx),again=(diary,x)=>progresion(read(diary,x),ctx)
+ const must=(name,ok,...detail)=>{if(!ok)broken.set(name,[...(broken.get(name)||[]),[i,...detail]])},last=e.conditions.find(c=>c.id===e.focus)?.days.filter(x=>x.value&&x.date>=window.from).at(-1)
+ const edit=f=>{const z=structuredClone(d);f(z);return z},extra=(z,date,item,result)=>{const model=z.sessions.at(-1);if(model)z.sessions.push({...structuredClone(model),id:'mas-'+date,sessionId:'mas-'+date,date,done:true,partial:false,items:[item],results:[result]})}
+ seen[p.situation.code]=(seen[p.situation.code]||0)+1;asked+=!!p.question;most=Math.max(most,p.options.length)
+ must('«Mantener» está siempre, y primero',p.options[0].code==='mantener')
+ must('se recomienda algo que se ofrece',p.recommended===null||p.options.some(o=>o.code===p.recommended))
+ must('cada opción cambia una cosa como mucho',p.options.every(o=>!Array.isArray(o.change)))
+ must('ninguna opción repetida',new Set(p.options.map(o=>o.code+JSON.stringify(o.change))).size===p.options.length)
+ const own=new Set(e.conditions.flatMap(c=>Object.values(c.axes).map(v=>String(fold(v)))))
+ must('ningún valor que no haya tocado él',p.options.every(o=>o.change?.to==null||own.has(String(fold(o.change.to)))))
+ const refs=new Set(d.sessions.map(s=>s.sessionId||s.id));must('cita registros que existen',[...p.situation.refs,...p.options.flatMap(o=>o.because)].every(r=>refs.has(r.sessionId)))
+ must('no recomienda ampliar si lo último no salió',!widens.includes(p.recommended)||!last||last.value==='si')
+ must('no recomienda ampliar con un límite',!widens.includes(p.recommended)||!p.limits.length)
+ must('volver nunca es ir a más',p.options.every(o=>o.code!=='volver-a-lo-que-salio'||o.change.way!=='mas'))
+ must('atascado y sin saber por qué: pregunta antes de recomendar',p.situation.code!=='se-repite'||p.barrier||ctx.asked||p.recommended!=='simplificar-un-eje'&&(p.recommended||p.question))
+ must('«quiero mantener» se respeta',ctx.want!=='mantener'||!widens.includes(p.recommended))
+ must('recalcular no cambia nada',JSON.stringify(progresion(read(d),ctx))===JSON.stringify(p))
+ must('el orden de la lista no cuenta',core(again(edit(z=>z.sessions.reverse())))===core(p))
+ must('otro ejercicio de la técnica no lo cambia',core(again(edit(z=>{for(const date of ['2026-12-15','2026-12-18'])extra(z,date,{...plan,exerciseId:'otro'},timed({rating:1,sets:[{purpose:'consolidate',ok:'0',attempt:'3',outcome:'no'}]}))})))===core(p))
+ if(![1,2,8,9].includes(plan.c)){
+  must('la pausa y las repeticiones no separan la tarea',core(again(d,{...plan,rest:'35',attempt:'5'}))===core(p))
+  must('otra pausa un día no separa la tarea',core(again(edit(z=>{for(const x of z.sessions.at(-1)?.items||[])x.rest='25'})))===core(p))
+ }
+ if([3,4,5,6].includes(plan.c)){
+  const free={...plan,bpm:''},tempos=edit(z=>{for(const s of z.sessions)for(const r of s.results)for(const x of [r,...r.sets||[]])if(x.bpm)x.bpm=pick(['72','88','120'])})
+  must('sin tempo en el plan, el tempo no separa la tarea',core(again(tempos,free))===core(again(d,free)))
+ }
+ if(e.conditions.every(c=>c.days.every(x=>x.date<window.from||x.asPlanned)))must('no deshace un cambio que Juan ya ha hecho en el plan',again(d,{...plan,reg:'Do3–Do6'}).recommended!=='poner-lo-que-tocas')
+ if(worked(p.situation.code))must('explorar lo mismo y que no salga no cuenta como un día',again(edit(z=>extra(z,'2026-12-20',structuredClone(plan),timed({bpm:plan.bpm,sets:[{purpose:'explore',bpm:plan.bpm,ok:'0',attempt:'3',outcome:'no'}]})))).situation.code===p.situation.code,p.situation.code)
+ must('la falta de datos no es un «no»',read(edit(z=>{for(const s of z.sessions)for(const r of s.results)for(const k of ['rating','sets','aimMet','returned','difficulty','strategy','ok','attempt'])delete r[k]})).conditions.every(c=>c.days.every(x=>x.value===null)))
+}
+console.log(total+' historiales ficticios (semilla '+start+') · '+Object.entries(seen).sort((a,b)=>b[1]-a[1]).map(x=>x.join(' ')).join(' · '))
+console.log('Preguntas en '+asked+' · opciones por ejercicio, '+most+' como mucho')
+for(const [name,xs] of broken)console.error('No se cumple: '+name+' · '+xs.length+' veces · '+JSON.stringify(xs[0]).slice(0,300))
+if(broken.size)process.exit(1)
+console.log('Se cumplen todas las propiedades')
