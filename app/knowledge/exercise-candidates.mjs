@@ -58,20 +58,23 @@ function evidenceOf(d,b,now) {
   const valid = new Set(xs.filter(a => !a.conflict).map(a => refKey(a.ref)))
   const achievements = x.achievements.filter(a => ordinary(a) && valid.has(refKey(a.ref))), achieved = new Set(achievements.map(a => refKey(a.ref)))
   const usable = xs.filter(a => ordinary(a) && !a.conflict && (a.counts || a.outcome !== null))
-  const answers = x.retention.answers
   // Solo consta el orden entre fechas distintas o entre series del mismo registro; la posición de una sesión no lo demuestra.
   const before = (a,b) => a.date < b.date || a.ref.sessionId === b.ref.sessionId && a.ref.index === b.ref.index && a.ref.order < b.ref.order
   const wins = usable.filter(a => achieved.has(refKey(a.ref)))
   // Fallar antes de conseguirlo es aprender. Si no consta que fue antes, el resultado queda en duda.
   const doubt = usable.some(a => !achieved.has(refKey(a.ref)) && !wins.every(win => before(a,win)))
   // Una respuesta «al volver» o una comprobación valen si hay un logro de un día anterior que no sea explorando.
-  const since = date => wins.some(win => win.date < date), eligible = answers.filter(a => since(a.date))
+  const since = date => wins.some(win => win.date < date)
+  // Se leen de los registros: `progress.mjs` ya omite las anteriores al primer logro. Con varias condiciones van a `unattributed`.
+  const mine = o => {const all = attempts.filter(a => a.ref.sessionId === o.ref.sessionId && a.ref.index === o.ref.index);return all.length > 0 && all.every(a => own.has(refKey(a.ref)))}
+  const answers = facts.observations.filter(o => ['held','hard'].includes(o.returned) && mine(o)).map(o => ({returned:o.returned,date:o.date,ref:{...o.ref},counts:since(o.date)}))
+  const eligible = answers.filter(a => a.counts)
   const good = wins.length > 0, bad = good ? doubt || eligible.some(a => a.returned === 'hard') : usable.length > 0
   const checked = eligible.some(a => a.returned === 'held') || x.retention.state === 'comprobado' && x.retention.checks.some(a => achieved.has(refKey(a.ref)) && since(a.date))
   const state = good && bad ? 'mixta' : good ? checked ? 'comprobada' : 'lograda' : bad ? 'no-lograda' : xs.every(a => !ordinary(a)) ? 'explorada' : 'sin-resultado'
   return {
    axes:x.axes, state, days:x.exposure.days, refs:x.exposure.refs,
-   explored:xs.filter(a => !ordinary(a)).map(a => a.ref), achievements, checks:x.retention.checks, answers, unanchored:answers.length > eligible.length,
+   explored:xs.filter(a => !ordinary(a)).map(a => a.ref), achievements, checks:x.retention.checks, answers,
    // El esfuerzo acompaña al resultado; no lo corrige ni lo explica.
    effort:xs.filter(a => a.effort !== null).map(a => ({value:a.effort,ref:a.ref})), general:x.wholeResult
   }
@@ -80,7 +83,7 @@ function evidenceOf(d,b,now) {
  const codes = !conditions.length ? ['sin-registros'] : [
   ...(has('mixta') ? ['mixto'] : []),
   ...(firm || has('mixta') ? [] : has('no-lograda') ? ['no-logrado'] : conditions.every(x => x.state === 'explorada') ? ['solo-explorado'] : ['sin-resultado']),
-  ...(conditions.some(x => x.unanchored) ? ['respuesta-sin-referencia'] : []), ...(progress.conflicts.length ? ['contradictorio'] : []), ...(progress.unattributed.length ? ['sin-atribuir'] : [])
+  ...(conditions.some(x => x.answers.some(a => !a.counts)) ? ['respuesta-sin-referencia'] : []), ...(progress.conflicts.length ? ['contradictorio'] : []), ...(progress.unattributed.length ? ['sin-atribuir'] : [])
  ]
  return {codes,conditions,conflicts:progress.conflicts,unattributed:progress.unattributed}
 }

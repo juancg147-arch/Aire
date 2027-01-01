@@ -189,6 +189,12 @@ for (const [purpose,returned,state,extend] of [['explore','held','explorada',0],
  assert.deepEqual(keep.evidence.conditions[0].answers.map(x => x.returned),[returned],'la respuesta se conserva')
  assert.equal(has(keep,'respuesta-sin-referencia'),purpose === 'explore',label)
 }
+// También se ve la respuesta si nunca salió o si es del mismo día del primer logro.
+for (const [returned,sets,state] of [['hard',[set('explore',72,0,3,'no')],'explorada'],['held',[set('consolidate',72,3,3,'yes')],'lograda'],['hard',[set('consolidate',72,3,3,'yes')],'lograda']]) {
+ const d = diary(row(molina,[['2026-12-01',...sets]]));d.sessions.at(-1).results[0].returned = returned
+ const [keep] = ask(d,{scope:'ejercicio',objective:{technique:4},reference:molina}).candidates,[condition] = keep.evidence.conditions
+ assert.deepEqual([condition.state,condition.answers.map(x => [x.returned,x.counts])],[state,[[returned,false]]]);assert(has(keep,'respuesta-sin-referencia'))
+}
 // Entre sesiones del mismo día no consta el orden: cambiarlas de sitio no cambia la lectura.
 {
  const good = set('consolidate',72,3,3,'yes'),bad = set('consolidate',72,0,3,'no')
