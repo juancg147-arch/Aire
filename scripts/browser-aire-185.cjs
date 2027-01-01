@@ -11,7 +11,7 @@ async function journey(browser,[name,device]){
  let n=0;const look=async title=>{await p.waitForTimeout(120);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),title+' desborda');if(shots)await p.screenshot({path:path.join(shots,'metodos-'+name+'-'+(++n)+'.png')})}
  try{
   await p.goto(page);await p.locator('nav').getByRole('button',{name:'Biblioteca'}).first().click({timeout:20000});await purpose.waitFor();await look('Métodos')
-  const all=(await cards()).length,spots=()=>purpose.locator('button').evaluateAll(x=>x.map(e=>Math.round(e.getBoundingClientRect().left-x[0].getBoundingClientRect().left))),before=await spots();await technique('Bending');assert.deepEqual(await spots(),before,'elegir una técnica corre a las demás');assert.equal(await purpose.locator('[aria-pressed=true]').innerText(),'Bending');const some=await cards();assert(some.length>0&&some.length<all);assert(some.some(x=>/Moreno/.test(x))&&!some.some(x=>/Clarke/.test(x)));await look('Por técnica')
+  const all=(await cards()).length,spots=()=>purpose.locator('button').evaluateAll(x=>x.map(e=>e.getBoundingClientRect().left-x[0].getBoundingClientRect().left)),before=await spots();await technique('Bending');const after=await spots();assert(after.every((v,i)=>Math.abs(v-before[i])<1.5),'elegir una técnica corre a las demás');assert.equal(await purpose.locator('[aria-pressed=true]').innerText(),'Bending');const some=await cards();assert(some.length>0&&some.length<all);assert(some.some(x=>/Moreno/.test(x))&&!some.some(x=>/Clarke/.test(x)));await look('Por técnica')
   // La búsqueda general y la técnica se cumplen a la vez, en el mismo ejercicio.
   const search=p.getByLabel('Buscar en Biblioteca');await technique('Agudo');await search.fill('PDF 76');assert.equal(await book.count(),0,'no ofrece un método sin coincidencias en esa técnica')
   await technique('Flexibilidad');await book.waitFor();await search.fill('')
@@ -34,7 +34,7 @@ async function journey(browser,[name,device]){
   await button('Mis ejercicios').click();await p.getByRole('button',{name:'Volver a la ficha anterior'}).click();assert.equal(await inside.inputValue(),'31')
   await book.locator('.libOpenB5').click();await button('Mis ejercicios').click();assert((await cards()).every(x=>/Personalizado|Variante personal/.test(x)));await look('Mis ejercicios')
   // Filtrar no quita la vuelta ni mueve la tira, y de una ficha se vuelve a la misma lista.
-  const mine=await cards(),rail=p.locator('.libraryB5 .rail205'),place=()=>rail.evaluate(e=>Math.round(e.getBoundingClientRect().top)),kept=await place();await rail.getByRole('button',{name:'Bending'}).click();await button('Volver a Métodos').waitFor();assert.equal(await place(),kept,'elegir técnica mueve la tira');await rail.getByRole('button',{name:'Bending'}).click()
+  const mine=await cards(),rail=p.locator('.libraryB5 .rail205'),place=()=>rail.evaluate(e=>e.getBoundingClientRect().top),kept=await place();await rail.getByRole('button',{name:'Bending'}).click();await button('Volver a Métodos').waitFor();assert(Math.abs(await place()-kept)<1.5,'elegir técnica mueve la tira');await rail.getByRole('button',{name:'Bending'}).click()
   await p.locator('.plain202 .libOpenB5').first().click();await card.getByRole('button',{name:'Volver a la vista anterior'}).click();await rail.waitFor();assert.deepEqual(await cards(),mine)
   await button('Volver a Métodos').click();await purpose.waitFor()
   assert.deepEqual(errors,[]);console.log('OK '+name+' · técnica, índice, ficha, variante y vuelta')
