@@ -2,9 +2,9 @@
 // regla ni cálculo la usa. Solo lee el diario y los perfiles; no puntúa, no elige, no guarda y no cambia ningún plan.
 // El orden de la lista es el del catálogo dentro de cada tipo: no es una recomendación.
 import {occurrenceStatus,findPlan,validDay} from '../agenda.mjs'
-import {catalogueEntries,configurationDifference} from '../catalogue.mjs'
+import {catalogueEntries} from '../catalogue.mjs'
 import {parameterChanges} from '../demand.mjs'
-import {exerciseId} from '../identity.mjs'
+import {exerciseId,legacyKey} from '../identity.mjs'
 import {exerciseParameters} from '../parameters.mjs'
 import {attemptsOf,exerciseProgress} from '../progress.mjs'
 import {exerciseFacts,periodFacts} from '../trainer.mjs'
@@ -18,13 +18,15 @@ export const limits = Object.freeze({
  'solo-explorado':'Solo consta explorado. Explorar no demuestra que salga.',
  'no-logrado':'Lo anotado no incluye un resultado conseguido.',
  mixto:'Los resultados de una misma condición no coinciden: no se saca una conclusión.',
+ 'respuesta-sin-referencia':'Hay una respuesta «al volver» sin un logro anterior que no fuera explorando: se enseña, pero no demuestra nada.',
  contradictorio:'Algún recuento no cuadra con su total y no se usa.',
  'sin-atribuir':'Hay datos generales que no se pueden asignar a una sola condición.',
  'sin-perfil':'Biblioteca no describe este material. Eso no lo hace peor.',
  hipotesis:'Lo que trabaja es una hipótesis de Aire, no un resultado.',
  'sin-localizador':'No consta una página o un número comprobados, y no se deducen.',
  'copia-pendiente':'Falta confirmar la página en tu copia.',
- 'configuracion-distinta':'Lo previsto no coincide con la ficha: lo documentado puede no corresponder.',
+ 'configuracion-distinta':'Lo previsto no coincide con la ficha. Lo documentado en ella va aparte y no se le atribuye.',
+ 'referencia-distinta':'El vínculo es con la ficha de la referencia, que no coincide con lo previsto.',
  'no-traslada':'El tempo, el registro y la valoración de otro ejercicio no se trasladan a este.',
  'contenido-nuevo':'Lo conseguido no acredita un fragmento o una tonalidad distintos.',
  'no-sustituye':'La relación no lo hace equivalente ni sustituye a la referencia.',
@@ -57,15 +59,19 @@ function evidenceOf(d,b,now) {
   const achievements = x.achievements.filter(a => ordinary(a) && valid.has(refKey(a.ref))), achieved = new Set(achievements.map(a => refKey(a.ref)))
   const usable = xs.filter(a => ordinary(a) && !a.conflict && (a.counts || a.outcome !== null))
   const answers = x.retention.answers
-  // Fallar antes de conseguirlo es aprender. Solo un fallo posterior al primer logro deja el resultado en duda.
-  const first = usable.findIndex(a => achieved.has(refKey(a.ref)))
-  const good = first >= 0 || answers.some(a => a.returned === 'held')
-  const bad = usable.slice(first+1).some(a => !achieved.has(refKey(a.ref))) || answers.some(a => a.returned === 'hard')
-  const checked = answers.some(a => a.returned === 'held') || x.retention.state === 'comprobado' && x.retention.checks.some(a => achieved.has(refKey(a.ref)))
+  // Solo consta el orden entre fechas distintas o entre series del mismo registro; la posición de una sesión no lo demuestra.
+  const before = (a,b) => a.date < b.date || a.ref.sessionId === b.ref.sessionId && a.ref.index === b.ref.index && a.ref.order < b.ref.order
+  const wins = usable.filter(a => achieved.has(refKey(a.ref)))
+  // Fallar antes de conseguirlo es aprender. Si no consta que fue antes, el resultado queda en duda.
+  const doubt = usable.some(a => !achieved.has(refKey(a.ref)) && !wins.every(win => before(a,win)))
+  // Una respuesta «al volver» o una comprobación valen si hay un logro de un día anterior que no sea explorando.
+  const since = date => wins.some(win => win.date < date), eligible = answers.filter(a => since(a.date))
+  const good = wins.length > 0, bad = good ? doubt || eligible.some(a => a.returned === 'hard') : usable.length > 0
+  const checked = eligible.some(a => a.returned === 'held') || x.retention.state === 'comprobado' && x.retention.checks.some(a => achieved.has(refKey(a.ref)) && since(a.date))
   const state = good && bad ? 'mixta' : good ? checked ? 'comprobada' : 'lograda' : bad ? 'no-lograda' : xs.every(a => !ordinary(a)) ? 'explorada' : 'sin-resultado'
   return {
    axes:x.axes, state, days:x.exposure.days, refs:x.exposure.refs,
-   explored:xs.filter(a => !ordinary(a)).map(a => a.ref), achievements, checks:x.retention.checks, answers,
+   explored:xs.filter(a => !ordinary(a)).map(a => a.ref), achievements, checks:x.retention.checks, answers, unanchored:answers.length > eligible.length,
    // El esfuerzo acompaña al resultado; no lo corrige ni lo explica.
    effort:xs.filter(a => a.effort !== null).map(a => ({value:a.effort,ref:a.ref})), general:x.wholeResult
   }
@@ -74,7 +80,7 @@ function evidenceOf(d,b,now) {
  const codes = !conditions.length ? ['sin-registros'] : [
   ...(has('mixta') ? ['mixto'] : []),
   ...(firm || has('mixta') ? [] : has('no-lograda') ? ['no-logrado'] : conditions.every(x => x.state === 'explorada') ? ['solo-explorado'] : ['sin-resultado']),
-  ...(progress.conflicts.length ? ['contradictorio'] : []), ...(progress.unattributed.length ? ['sin-atribuir'] : [])
+  ...(conditions.some(x => x.unanchored) ? ['respuesta-sin-referencia'] : []), ...(progress.conflicts.length ? ['contradictorio'] : []), ...(progress.unattributed.length ? ['sin-atribuir'] : [])
  ]
  return {codes,conditions,conflicts:progress.conflicts,unattributed:progress.unattributed}
 }
@@ -130,26 +136,28 @@ export function exerciseCandidates(d,{now,scope,objective=null,reference=null,hi
  const planned = agenda ? plannedIn(d,agenda,now) : null
  const candidates = [], excluded = [], questions = []
  const describe = (action,b,profile,evidence,extra) => {
-  const {codes,source} = sourceOf(profile), {codes:own,...record} = evidence
+  // Con otra edición o variante, la ficha se enseña aparte (`card`) y lo previsto queda sin verificar.
+  const {codes,source} = extra.differs ? {codes:['configuracion-distinta','sin-localizador'],source:{reference:b.ref || null,origin:'configuration',exact:false,locatorStatus:null,scope:null,evidence:null,personalVerification:'pending'}} : sourceOf(profile), {codes:own,...record} = evidence
   const all = [...own,...codes,...extra.codes]
   return {
    action,exerciseId:exerciseId(b),name:b.name,variant:b.variant || null,method:b.method,technique:b.c,reason:extra.reason,
-   source,objective:profile?.primaryObjective ?? null,relations:extra.relations ?? [],
+   source,objective:extra.differs ? null : profile?.primaryObjective ?? null,card:extra.differs ? {source:sourceOf(profile).source,objective:profile?.primaryObjective ?? null} : null,relations:extra.relations ?? [],
    configured:{parameters:exerciseParameters(b).compact || null,minutes:exerciseParameters(b).minutes},
    keeps:extra.keeps ?? [],changes:extra.changes ?? [],evidence:record,fit:extra.fit ?? null,
    conflict:action === 'mantener' ? null : request.instruction,uncertainty:[...new Set(all)].map(limit)
   }
  }
 
- const referenceId = reference && exerciseId(reference), own = reference && evidenceOf(d,reference,now)
+ const referenceId = reference && exerciseId(reference), card = entries.find(e => e.id === referenceId)
+ const differs = !!card && legacyKey(reference) !== legacyKey(card.b)
+ const own = reference && evidenceOf(d,reference,now)
  if (reference) {
-  const profile = profileById.get(referenceId), entry = entries.find(e => e.id === referenceId)
-  const differs = entry && configurationDifference(reference,entry.b) ? ['configuracion-distinta'] : []
+  const profile = profileById.get(referenceId)
   const firm = own.conditions.filter(x => ['lograda','comprobada'].includes(x.state)).map(({axes,state,refs}) => ({axes,state,refs}))
-  candidates.push(describe('mantener',reference,profile,own,{codes:differs,keeps:firm,reason:'Es la referencia. Mantenerla es siempre una opción.'}))
+  candidates.push(describe('mantener',reference,profile,own,{codes:[],differs,keeps:firm,reason:'Es la referencia. Mantenerla es siempre una opción.'}))
   if (firm.length && (!objective || objective.technique === reference.c)) {
-   const parameters = profile?.adjustments?.parameters ?? []
-   candidates.push(describe('ampliar',reference,profile,own,{codes:[...differs,'contenido-nuevo'],keeps:firm,changes:[{what:'Fragmento, tonalidad o recorrido',from:null,to:null,options:parameters}],
+   const parameters = differs ? [] : profile?.adjustments?.parameters ?? []
+   candidates.push(describe('ampliar',reference,profile,own,{codes:['contenido-nuevo'],differs,keeps:firm,changes:[{what:'Fragmento, tonalidad o recorrido',from:null,to:null,options:parameters}],
     reason:'Hay un resultado conseguido: se puede llevar a otro contenido del mismo ejercicio. El contenido lo eliges tú.'}))
   }
   if (own.conditions.some(x => x.state === 'mixta')) questions.push({code:'resultado-mixto',text:'¿Qué ocurrió cuando no salió? Cambia lo que conviene comprobar.'})
@@ -178,7 +186,7 @@ export function exerciseCandidates(d,{now,scope,objective=null,reference=null,hi
    const card = exerciseParameters(e.b).minutes,least = minimumMinutes(e.b),minutes = card === null ? null : Math.max(card,least)
    if (margin && (minutes ?? least) > margin.minutes) {excluded.push({...label,reason:'no-cabe',minutes:minutes ?? least,margin:margin.minutes});continue}
    const fit = {state:margin && minutes !== null ? 'podria-caber' : 'no-consta',minutes,margin:margin?.minutes ?? null,estimate:true}
-   const codes = [...(reference ? ['no-traslada'] : []),...(reference && action !== 'complemento' ? ['no-sustituye'] : []),minutes === null ? 'sin-minutos' : 'minutos-de-ficha',...(margin ? [] : ['sin-margen'])]
+   const codes = [...(reference ? ['no-traslada'] : []),...(reference && action !== 'complemento' ? ['no-sustituye'] : []),...(relations && differs ? ['referencia-distinta'] : []),minutes === null ? 'sin-minutos' : 'minutos-de-ficha',...(margin ? [] : ['sin-margen'])]
    const reason = {
     variante:'Está vinculado directamente a la referencia como variante o adaptación.',
     relacionado:'Tiene un vínculo directo con la referencia, sin ser equivalente.',
@@ -189,6 +197,10 @@ export function exerciseCandidates(d,{now,scope,objective=null,reference=null,hi
    // Entre técnicas distintas, comparar parámetros no dice nada útil.
    const changes = reference && action !== 'complemento' ? parameterChanges(reference,e.b).map(x => ({what:x.label,from:x.left === '—' ? null : x.left,to:x.right === '—' ? null : x.right})) : []
    candidates.push(describe(action,e.b,profile,evidenceOf(d,e.b,now),{codes,reason,relations,changes,fit}))
+  }
+  if (['ejercicio','metodo'].includes(scope)) {
+   if (!reference) questions.push({code:'sin-referencia',text:'¿De qué ejercicio partes? Este alcance busca a partir de él.'})
+   else if (!sameTechnique) questions.push({code:'otra-tecnica',text:'El objetivo es otra técnica. ¿Quieres añadirla hoy o esta semana?'})
   }
  } else questions.push({code:'sin-objetivo',text:'¿Qué quieres trabajar? Sin un objetivo no se buscan otros ejercicios.'})
  const order = ['mantener','ampliar','variante','relacionado','mismo-metodo','complemento','otro-metodo']

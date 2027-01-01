@@ -177,6 +177,49 @@ for (const c of [...cases,...longCases]) {
  assert(refs.length && refs.every(r => known.has(r.sessionId+'|'+r.index)),c.id);n++
 }
 
+// Revisión de #207 · Explorar no da una referencia, ni siquiera con una respuesta «al volver».
+const back = (purpose,returned) => {
+ const d = diary(row(molina,[['2026-12-01',set(purpose,72,3,3,'yes')],['2026-12-08',set('explore',72,3,3,'yes')]]))
+ d.sessions.at(-1).results[0].returned = returned
+ return ask(d,{scope:'ejercicio',objective:{technique:4},reference:molina})
+}
+for (const [purpose,returned,state,extend] of [['explore','held','explorada',0],['explore','hard','explorada',0],['consolidate','held','comprobada',1],['consolidate','hard','mixta',0]]) {
+ const answer = back(purpose,returned),[keep] = answer.candidates,label = purpose+' · '+returned
+ assert.equal(keep.evidence.conditions[0].state,state,label);assert.equal(of(answer,'ampliar').length,extend,label)
+ assert.deepEqual(keep.evidence.conditions[0].answers.map(x => x.returned),[returned],'la respuesta se conserva')
+ assert.equal(has(keep,'respuesta-sin-referencia'),purpose === 'explore',label)
+}
+// Entre sesiones del mismo día no consta el orden: cambiarlas de sitio no cambia la lectura.
+{
+ const good = set('consolidate',72,3,3,'yes'),bad = set('consolidate',72,0,3,'no')
+ const read = d => {const answer = ask(d,{scope:'ejercicio',objective:{technique:4},reference:molina});return {state:answer.candidates[0].evidence.conditions[0].state,codes:answer.candidates[0].uncertainty.map(x => x.code),list:answer.candidates.map(x => x.action+x.exerciseId),questions:answer.questions}}
+ const state = (...days) => {
+  const d = diary(row(molina,days)),turned = structuredClone(d);turned.sessions.reverse()
+  const result = read(d);assert.deepEqual(read(turned),result,'el orden de la lista no decide');return result.state
+ }
+ assert.equal(state(['2026-12-01',good],['2026-12-01',bad]),'mixta')
+ assert.equal(state(['2026-12-01',bad],['2026-12-02',good]),'lograda','otra fecha sí da orden')
+ assert.equal(state(['2026-12-01',good],['2026-12-02',bad]),'mixta')
+ assert.equal(state(['2026-12-01',bad,good]),'lograda','las series de un registro tienen orden')
+ assert.equal(state(['2026-12-01',good,bad]),'mixta')
+}
+// Mismo identificador con otra edición en la sesión: lo documentado queda aparte y no se atribuye.
+{
+ const changed = {...clarke,ref:'Otra edición ficticia, página 91',variant:'Fragmento ficticio'}
+ const answer = ask(clarkeDiary,{scope:'ejercicio',objective:{technique:6},reference:changed}),[keep] = answer.candidates
+ assert.deepEqual([keep.exerciseId,keep.source.reference,keep.source.exact,keep.source.locatorStatus,keep.objective],[exerciseId(clarke),changed.ref,false,null,null])
+ assert.deepEqual([keep.card.source.reference,keep.card.source.exact],['PDF 10',true]);assert(keep.card.objective)
+ assert(has(keep,'configuracion-distinta') && has(keep,'sin-localizador') && !has(keep,'hipotesis'))
+ assert(has(find(answer,'Fluidez con Clarke II'),'referencia-distinta'),'el vínculo es con la ficha')
+ assert.equal(ask(clarkeDiary,{scope:'ejercicio',reference:clarke}).candidates[0].card,null)
+}
+// Un alcance que necesita referencia lo dice; «hoy» y «semana» responden sin ella.
+for (const scope of scopes) {
+ const answer = ask(empty,{scope,objective:{technique:4}}),needs = ['ejercicio','metodo'].includes(scope)
+ assert.equal(answer.questions.some(x => x.code === 'sin-referencia'),needs,scope);assert.equal(answer.candidates.length > 0,!needs,scope)
+ if (needs) assert(ask(empty,{scope,objective:{technique:6},reference:molina}).questions.some(x => x.code === 'otra-tecnica'),scope)
+}
+
 // 8 · Una indicación del profesor se ve en cada alternativa, y un cambio manual posterior deja vieja la respuesta.
 {
  const d = structuredClone(flexDiary),instruction = {by:'profesor',text:'Mantener las condiciones (indicación ficticia)'}
