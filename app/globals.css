@@ -950,7 +950,7 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 .itemActions202{display:flex;gap:8px;margin:0}
 .itemActions202>button{min-height:44px;margin:0;font-size:.88rem;padding:8px 0 8px 14px}
 .now202{grid-template-columns:minmax(0,1fr)!important;background:white;border:1px solid var(--line)!important;border-radius:16px;padding:2px 14px 14px;box-shadow:0 2px 14px #142f2a08}
-.now202 .itemActions202>button{flex:1;padding-inline:10px}
+.now202 .itemActions202>button{flex:1 1 auto;padding-inline:10px}
 .list202 div:has(>.now202)+div>.item202,.list202>div:first-child>.item202:first-child{border-top:0}.list202:has(>div:first-child>.item202:first-child){margin-top:14px}
 
 /* Registrar y finalizar: decidir sin desplazarse; el detalle queda debajo. */
@@ -1155,7 +1155,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 .cover .appointmentMetaB2{display:flex;flex-wrap:wrap;gap:2px 12px;margin:12px 0 0;color:var(--field-text);font-size:1.06rem;line-height:1.35}
 .cover .appointmentMetaB2 b{color:var(--ink);font-size:inherit}
 /* Lo que queda por tocar es una funda de disco: verde noche, letra crema y trazos de latón. Lo ya tocado, tinta sobre papel. */
-.sessionCover .cover,.emptyDayB2.cover{--field:#0d3931;--ink:#f6f1e2;--field-text:#c3d8cd;--track:#4b7768;--pen:#f0cf8b}
+.sessionCover .cover,.emptyDayB2.cover:not(.gone205){--field:#0d3931;--ink:#f6f1e2;--field-text:#c3d8cd;--track:#4b7768;--pen:#f0cf8b}
 .sessionCover .cover :is(.stateB2,.syncMark42){color:#10312a}
 .cover>.score205{width:min(100%,560px,var(--room,1000px)*var(--wide));margin:clamp(20px,5.6vw,34px) 0 clamp(18px,5vw,30px)}
 .sessionCover,.sessionRecord{container:portada/inline-size}
@@ -1163,7 +1163,7 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
  .cover:has(>.score205){display:grid;grid-template:repeat(4,auto) 1fr auto/minmax(0,1fr) minmax(0,1.08fr);gap:0 clamp(24px,5cqi,52px)}
  .cover:has(>.score205){--col:calc((100cqi - 72px - clamp(24px,5cqi,52px))/2.08)}.cover:has(>.score205)>:not(.fieldBg){grid-column:1}.cover:has(>.score205)>h2{font-size:min(clamp(2.6rem,6.8cqi,3.9rem),calc(var(--col)/var(--long,5)))}
  .cover:has(>.score205)>.score205{grid-column:2;grid-row:1/-1;align-self:center;width:100%;margin:0}
- .cover>.coverGo{grid-row:6;justify-content:flex-start;gap:12px 22px;margin-top:clamp(28px,6cqi,52px)}
+ .cover>.coverGo{grid-row:6;justify-content:flex-start;gap:12px;margin-top:clamp(28px,6cqi,52px)}
 }
 @container portada (min-width:960px){
  .heroAppointmentB2.heroAppointmentB2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(36px,4.4cqi,60px);align-items:start}
@@ -1182,9 +1182,10 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
 }
 .coverGo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;width:100%}
 .also205{min-height:48px;margin:0;padding:0 20px;border:0;border-radius:24px;background:#ffffff1a;color:var(--ink);font-size:1.04rem;font-weight:600}
-.sessionRecord .also205{background:var(--key)}
-.emptyDayB2.cover{gap:34px;overflow:hidden;text-align:left}.emptyDayB2.cover .go{justify-content:flex-start;width:auto;margin:0}
-.emptyDayB2.cover>.breath{position:absolute;right:9%;top:50%;width:auto;height:58%;margin:0;transform:translateY(-50%);fill:#1c5245}.emptyDayB2.cover>h3{max-width:9ch}
+:is(.sessionRecord,.gone205) .also205{background:var(--key)}
+/* La coma es fondo: nunca por encima del título. */
+.emptyDayB2.cover{container-type:inline-size;--col:100cqi;--long:6.1;gap:34px;overflow:hidden;text-align:left}.emptyDayB2.cover .go{justify-content:flex-start;width:auto;margin:0}
+.emptyDayB2.cover>.breath{position:absolute;z-index:-1;right:9%;top:50%;width:auto;height:58%;margin:0;transform:translateY(-50%);fill:#1c5245}.emptyDayB2.gone205>.breath{fill:var(--track);opacity:.55}.emptyDayB2.gone205>.also205{align-self:flex-start}.emptyDayB2.cover>h3{max-width:9ch}
 .heroAppointmentB2.heroAppointmentB2{overflow:visible;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .todayHead205{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 2px}.todayHead205>h3{margin:0;font-size:1.2rem}.todayHead205 .flat{min-height:44px;margin:0 -8px 0 0;padding:0 8px;font-size:1rem}
 
@@ -1426,7 +1427,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 .evolutionB4>.evoFilterB4{position:relative;align-items:start;margin:6px 0 8px}@media(min-width:721px){.evolutionB4>.evoFilterB4{margin-top:12px}}.historyHeading82:has(>.srOnly203:only-child){height:0;margin:0}.evoFilterB4 .evoPeriodB4 select{min-height:44px;text-overflow:ellipsis;border-color:transparent;border-radius:22px;background-color:var(--fog);font-weight:600}
 .evoRangeB4{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}.evolutionB4>.evoFilterB4>details>summary{font-size:1rem}
 .evolutionB4{display:flex;flex-wrap:wrap;align-items:center;column-gap:22px}.evolutionB4>*{flex:1 1 100%;min-width:0}.evolutionB4>h1{flex:none;margin-bottom:0}
-.evolutionB4>.tabset.tabset{flex:1 1 max-content;margin:4px 0 4px auto}.evolutionB4>.tabset.tabset button{padding-inline:4px;font-size:.98rem}@media(min-width:721px){.evolutionB4>.tabset.tabset{max-width:330px}}
+.evolutionB4>.tabset.tabset{flex:1 1 150px;margin:4px 0 4px auto}.evolutionB4>.tabset.tabset button{padding-inline:4px;font-size:.98rem}@media(min-width:721px){.evolutionB4>.tabset.tabset{max-width:330px}}
 
 /* Diario: el día en grande y la sesión en su trazo; lo que falta queda sin llenar. */
 .evolutionB4 .historyHeading82:has(>.flat){margin:4px 0 0}.historyHeading82 h2{margin-left:0;font-size:1rem!important;font-weight:450}.historyHeading82+.note{margin:0 0 6px;padding:0;background:none;color:var(--muted)}
@@ -1588,7 +1589,7 @@ main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 .planHead200+.tabset.tabset{gap:clamp(18px,6vw,30px);width:max-content;max-width:100%;margin:0 0 12px;padding:0;border-radius:0;background:none}.planHead200+.slide203::before{display:none}
 .planHead200+.tabset.tabset button{position:relative;flex:none;min-height:50px;padding:0 0 4px;border-radius:8px;font-size:min(1.24rem,5.4vw);font-weight:550;letter-spacing:-.025em}.planHead200+.tabset.tabset .current{font-weight:640}
 .planHead200+.tabset button::after{content:"";position:absolute;left:0;bottom:3px;width:34px;height:5px;border-radius:50%;background:var(--ink);transform:scaleX(0);transform-origin:0;transition:transform .3s cubic-bezier(.3,.8,.25,1)}.planHead200+.tabset .current::after{transform:none}
-.planBar202.planBar202{margin:0;gap:8px}.planBar202>.tabset.tabset{flex:1 1 150px}
+.planBar202.planBar202{margin:0;gap:8px}.planBar202>.tabset.tabset{flex:1 1 126px}
 .planBar202>button,.planBar202 .w71entry{border-radius:22px;padding-inline:14px;font-size:1rem}
 
 /* La funda de la portada, también en Plan: lo que queda por tocar. Lo ya tocado, tinta sobre papel. */
@@ -1597,9 +1598,13 @@ main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 /* Semana y mes: el día elegido se abre en el campo. */
 .calendarB2:not(.weekB2) .calendarHeadB2.calendarHeadB2{flex-wrap:nowrap;margin:16px 0 8px;min-height:52px}
 /* Inicio en el teléfono: con «Hoy» y el mes en otro renglón, la cabecera mide lo mismo y la tira de días no se mueve. */
-@media(max-width:720px){.weekB2 .calendarHeadB2.calendarHeadB2{min-height:3rem;margin-bottom:2px}.weekB2 .calendarHeadB2 small{line-height:1.14}}.calendarHeadB2 small>i{font-style:normal}@media(max-width:340px){.guide203 .breath{display:none}.say206.say206>button{padding-inline:9px}.weekB2 .calendarHeadB2.calendarHeadB2 h2{font-size:1.1rem;white-space:nowrap}.weekB2 .calendarHeadB2 small>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:720px){.weekB2 .calendarHeadB2.calendarHeadB2{min-height:3rem;margin-bottom:2px}.weekB2 .calendarHeadB2 small{line-height:1.14}}.calendarHeadB2 small>i{font-style:normal}@media(max-width:340px){.guide203 .breath{display:none}.say206.say206>button{padding-inline:9px}}
+/* «Miércoles 30» cabe siempre en un renglón, con margen: si no, la tira de días bajaría al tocarla. */
+@media(max-width:360px){.weekB2 .calendarHeadB2.calendarHeadB2 h2{font-size:min(1.64rem,calc((100vw - 211px)/5.75))}.weekB2 .calendarHeadB2 small>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .calendarB2:not(.weekB2) .calendarHeadB2 h2{font-size:1.42rem;font-weight:640;letter-spacing:-.035em;line-height:1.1}.scheduleGridB2 .calendarHeadB2 small{display:block;margin-top:3px;font-size:.98rem}
 .calendarB2:not(.weekB2) .calendarActionsB2 button{min-width:44px;border:0;background:transparent;color:var(--ink)}.calendarB2:not(.weekB2) .calendarActionsB2 .flat{padding-inline:8px;color:var(--green)}
+/* Holgura para los rótulos cortos: Safari los pinta algo más anchos. */
+@media(max-width:420px){.studyShortcuts>.flat.flat{gap:8px;padding-inline:12px;font-size:.96rem}.libLinks202>button:not(:first-child){padding-inline:6px}.libLinks202>button:last-child{margin-right:-6px}.now202 .itemActions202>button{padding-inline:6px}.evolutionB4>.tabset.tabset button{font-size:.94rem}}
 .weekPlan192{overflow-anchor:none}
 .weekDay192.weekDay192{gap:12px;min-height:60px;padding:9px 12px 9px 6px}
 .weekDate192{flex-basis:46px}.weekDate192 small.weekDate192 small{font-size:.94rem}.weekDate192 b{font-size:1.42rem;font-weight:640;letter-spacing:-.045em;line-height:1.05}
@@ -1608,7 +1613,8 @@ main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 .weekDay192.chosen:has(+.sleeve205){--field:#0d3931;--ink:#f6f1e2;--field-text:#c3d8cd}
 .dayPaneB2.dayPaneB2{margin:0;padding:18px;border-radius:28px;background:var(--field);color:var(--ink)}
 .dayPaneB2 .dayTitleB2{margin:0 0 10px}.dayPaneB2 .dayTitleB2 h2{font-size:1.06rem;font-weight:550;letter-spacing:-.01em;color:var(--field-text)}
-.dayPaneB2 .dayTagB2{color:var(--field-text)}
+/* La etiqueta del día, con la forma de los demás estados; dentro de una funda, en sus colores. */
+.dayTagB2.dayTagB2{margin:0;padding:4px 12px;border:0;border-radius:20px;background:var(--sage);color:var(--ink);font-size:.95rem;line-height:1.35}.dayPaneB2 .dayTagB2.dayTagB2{margin-top:8px;background:var(--key);font-size:.92rem}
 .daySession205{display:flex;flex-direction:column}.daySession205+.daySession205{margin-top:18px;padding-top:18px;border-top:1px solid var(--track)}
 .daySession205>.appointmentB2.appointmentB2{display:contents}
 .daySession205>.line205{order:-1;margin:16px 0 6px}
@@ -1624,17 +1630,27 @@ main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 .dayPaneB2 .appointmentB2 .dark:disabled{opacity:1;color:var(--field-text)}.dayPaneB2 .appointmentB2 .dark:disabled>svg{background:var(--track)}
 
 .dayPaneB2 button:is(.soft,:not([class])){border:0;background:var(--key)}.dayPaneB2 button.flat{color:var(--ink)}
-.dayPaneB2 .appointmentB2 .appointmentActionsB2:empty{display:none}.dayTag205{padding-inline:0}.dayPaneB2 .flat.flat{font-weight:550}
+.appointmentActionsB2:empty{display:none}.dayTag205{padding-inline:0}.dayPaneB2 .flat.flat{font-weight:550}
 .dayPaneB2 .appointmentB2 .outline744{margin:10px 0 0}.outline744>summary{display:flex;align-items:center;justify-content:space-between;gap:12px}.outline744>summary::before{order:9;margin:0}.dayPaneB2 .appointmentB2 .outline744>summary{min-height:50px;border-block:1px solid var(--track);font-size:1.02rem;color:var(--ink)}.dayPaneB2 .agendaExerciseB2{border-top-color:var(--track)}.dayPaneB2 .outline744>div:first-of-type .agendaExerciseB2{border-top:0}
 .dayPaneB2 .emptyDayB2 .dark svg{color:inherit}.dayPaneB2 .emptyDayB2.emptyDayB2{display:block;margin:0;padding:0;border:0;background:none;text-align:left}.dayPaneB2 .emptyDayB2 h3{margin:0;font-size:1.5rem;font-weight:640;letter-spacing:-.035em;line-height:1.1}.dayPaneB2 .emptyDayB2 button{width:100%;min-height:54px;margin:18px 0 0;font-size:1.06rem}
 .dayTag205{display:flex;gap:8px;min-height:44px;margin:8px 0 -8px}
+.brief205,.weekBody192 .many205{display:none}
 /* Con una sola sesión, sus acciones menores comparten fila con la etiqueta del día. */
 .one205{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px}p.appointmentMetaB2{display:block}.one205 .daySession205{display:contents}.one205>*,.one205 .appointmentB2>*,.one205 .line205{flex:1 0 100%;min-width:0}
-.one205 .dayTitleB2{order:-3}.one205 .dayActivitiesB2{order:2}.one205 :is(.dayTag205,.appointmentActionsB2:has(>.flat:only-child)){flex:0 1 auto;margin:8px 0 -8px}
+.one205 .dayTitleB2{order:-3}.one205 .dayActivitiesB2{order:2}.one205 :is(.dayTag205,.appointmentActionsB2:has(>.flat:only-child)){flex:0 1 auto;margin:8px 0 -8px}.dayPaneB2 :is(.dayTag205.dayTag205,.appointmentB2.appointmentB2 .appointmentActionsB2>.flat:only-child){font-size:1rem}
 @keyframes open205{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media(max-width:720px){
  .week205 .weekDay192.chosen{min-height:0;padding:18px 18px 0 12px;border-radius:28px 28px 0 0}.week205 .weekDay192.chosen .weekBody192{gap:4px}
  .week205 .weekDay192.chosen .weekBody192 b{font-size:1.62rem;font-weight:640;letter-spacing:-.04em;line-height:1.05}.week205 .weekDay192.chosen .weekBody192 small{margin-top:4px;font-size:1rem}
+ /* Lo pasado, en una línea y más callado: hoy se ve al entrar también a final de semana. */
+ .week205 .past205.weekDay192:not(.chosen){align-items:baseline;min-height:44px;padding-block:10px 9px;padding-right:0}
+ .week205 .past205:not(.chosen) .weekDate192{flex-direction:row;align-items:baseline;justify-content:center;gap:5px;white-space:nowrap}.week205 .past205:not(.chosen) .weekDate192.weekDate192 small{font-size:.9rem}.week205 .past205:not(.chosen) .weekDate192 b{font-size:1.06rem;letter-spacing:-.03em}
+ .week205 .past205:not(.chosen) .weekBody192{align-self:baseline}.week205 .past205:not(.chosen) .weekBody192>span{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px}.week205 .past205:not(.chosen) .weekBody192 b{font-size:1rem;font-weight:560}
+ .week205 .past205:not(.chosen) small:has(+.brief205){display:none}.week205 .past205:not(.chosen) .brief205{display:block;white-space:nowrap}.brief205>svg{margin:0 4px -2px 0;color:var(--green)}
+ /* Con varias, la fila dice cuántas y cada una se cuenta entera debajo. */
+ .week205 .chosen .many205.many205{display:block}.week205 .chosen .many205~span{display:none}.week205 .dayPaneB2:not(.one205,:has(>.emptyDayB2))>.dayTitleB2{margin-bottom:14px}
+ /* La etiqueta del día elegido ya sale en su panel. */
+ .week205 .dayTitleB2 .dayTagB2{margin:8px 0 0 52px}.week205 .chosen .tagged205{display:none}.week205 .chosen>.weekBody192>.brief205{display:block}
  .week205 .dayPaneB2{margin-top:-1px;padding-top:0;border-radius:0 0 28px 28px}.week205 .dayPaneB2+.weekDay192{border-top-color:transparent}
  .week205 .dayTitleB2{margin:0}.week205 .dayTitleB2 h2,.week205 .one205 :is(.appointmentB2>h2,div.appointmentMetaB2,.time205),.week205 .emptyDayB2 h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.week205 .one205 .stateB2{display:none}.week205 .one205 p.appointmentMetaB2{margin:-8px 0 2px;padding-left:52px;font-size:1rem}
  .scheduleGridB2:not(.week205) .dayPaneB2{margin-top:14px}.week205 .dayPaneB2{animation:open205 .36s cubic-bezier(.3,.8,.25,1)}.dayPaneB2{scroll-margin-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -1777,7 +1793,7 @@ dialog .sessionOrigins75{gap:8px;margin:4px 0 0}.sessionOrigins75.sessionOrigins
 .also205Week:empty{display:none}.also205Week:has(.body715),.pane716:not([hidden]):has(>.w73fit)~.also205Week{margin-top:0}.also205Week:has(.body715){margin-bottom:0;border:0}.also205Week .summary715:not(:has(.body715)){margin:0}:is(.also205Week .summary715,.w72choice)>.wide.soft{justify-content:space-between;min-height:58px;margin:0;padding:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font-size:1.08rem;font-weight:600}
 .w71 .tools744 .wide.soft{justify-content:space-between;padding-inline:20px}.w71 .tools744 summary{color:var(--ink)}
 .w71 .w75footer{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px;margin:20px 0 0;padding:12px 0 max(14px,env(safe-area-inset-bottom));border:0;background:var(--paper);box-shadow:0 -10px 10px -4px var(--paper),var(--edges)}.w71 .w75footer .wide.wide.wide{margin:0}
-.w71 .w75footer>:is(p,small){grid-column:1/-1;order:-2;margin:0;text-align:left}.w71 .w75footer .flat{order:-1;justify-content:flex-start;padding:0 6px 0 0;color:var(--muted);line-height:1.15;text-align:left;text-wrap:balance}
+.w71 .w75footer>:is(p,small){grid-column:1/-1;order:-2;margin:0;text-align:left}.w71 .w75footer .flat{order:-1;justify-content:flex-start;padding:0 6px 0 0;font-size:.94rem;color:var(--muted);line-height:1.15;text-align:left;text-wrap:balance}
 /* Reparto: cada sesión propuesta, con su línea. */
 .w71 .w75selection h3{font-size:1.3rem;font-weight:640;letter-spacing:-.03em}.w71 .w71slot{padding:14px 0 6px;border-bottom:1px solid var(--line)}.w71 .w71slot .check{min-height:44px;margin:0;padding:0;font-size:1.16rem}.w71 .w71slot .line205{width:auto;margin:10px 0 2px 42px}
 .w71 .w71slot details.w71slot details,.w71 .w71slot details{margin-left:42px!important;border:0!important}.w71 .w71slot summary{min-height:44px!important;color:var(--muted)!important;font-size:1rem!important;font-weight:450!important}.w71 .w71slot small{margin-top:4px;color:var(--muted)}

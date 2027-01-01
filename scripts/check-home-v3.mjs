@@ -42,6 +42,9 @@ try{
  const empty=home(other)
  for(const label of ['Planificar el día','Estudio libre','Rutinas rápidas'])assert(empty.includes(label),label)
  assert.doesNotMatch(empty,/Empezar ahora/)
+ // Un día pasado y vacío no se ofrece para planificar ni lleva la portada de lo que está por tocar.
+ const gone=home(addDays(day,-90))
+ assert.match(gone,/emptyDayB2 field cover gone205/);assert.match(gone,/Ver en Plan/);assert.doesNotMatch(gone,/Planificar el día/);assert.doesNotMatch(empty,/gone205/)
  assert.equal(JSON.stringify(d),before)
  const later=addScheduledPlan(d,p,null,'Segunda sesión',day,'22:00').p
  const multiple=home()

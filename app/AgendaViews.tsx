@@ -7,7 +7,7 @@ import {ReviewNextWeek,WeeklyPlanner,WeekProgress} from './WeekPlanner'
 import {syncMarker} from './entities/local-query.mjs'
 import {sessionTimes} from './clock.mjs'
 import {useState} from 'react'
-import {ChevronLeft,ChevronRight,CalendarDays,Clock3,Plus,Play,Tag,ListMusic} from 'lucide-react'
+import {ChevronLeft,ChevronRight,CalendarDays,Clock3,Plus,Play,Tag,ListMusic,Check} from 'lucide-react'
 import {Sheet,Tabs} from './Plan'
 import {planWeek} from './plan-week.mjs'
 import {SessionOutline,SessionList} from './SessionOutline'
@@ -31,7 +31,7 @@ export function WeekStrip({d,day,setDay,agenda=createAgendaProjection(d)}){
 }
 export function MonthGrid({day,setDay,flags,pick=setDay}){
  const days=monthDays(day),month=day.slice(0,7)
- return <section className="calendarB2"><div className="row calendarHeadB2"><h2>{dateText(day,{month:'long',year:'numeric'})}</h2><div className="calendarActionsB2"><button aria-label="Mes anterior" onClick={()=>setDay(stepMonth(day,-1))}><ChevronLeft size={18}/></button><button className="flat" onClick={()=>setDay(today())}>Hoy</button><button aria-label="Mes siguiente" onClick={()=>setDay(stepMonth(day,1))}><ChevronRight size={18}/></button></div></div>
+ return <section className="calendarB2"><div className="row calendarHeadB2"><h2>{dateText(day,{month:'long',year:'numeric'})}</h2><div className="calendarActionsB2"><button aria-label="Mes anterior" onClick={()=>setDay(stepMonth(day,-1))}><ChevronLeft size={18}/></button><button className="flat" onClick={()=>pick(today())}>Hoy</button><button aria-label="Mes siguiente" onClick={()=>setDay(stepMonth(day,1))}><ChevronRight size={18}/></button></div></div>
  <div className="monthGridB2">{['L','M','X','J','V','S','D'].map((x,i)=><small key={i}>{x}</small>)}{days.map(date=>{const f=flags(date);return <button key={date} className={(date===day?'chosen ':date===today()?'todayB2 ':'')+(date.slice(0,7)!==month?'outsideB2':'')} aria-label={dayAria(date,f)} aria-pressed={date===day} onClick={()=>pick(date)}><b>{Number(date.slice(8))}</b><DayDots f={f}/></button>})}</div>
  <div className="calendarLegendB2"><span><i/> Planificado / en curso</span><span><i className="doneDot"/> Registrado</span><span><i className="otherDot"/> Cita o etiqueta</span><span><i className="inactiveDot"/> Cancelada / no realizada</span></div></section>
 }
@@ -124,8 +124,8 @@ export function Appointment({resumeNow,update,planDay,startNow,d,entry,openPlan,
  <button onClick={()=>start(pid)}>Abrir en pausa</button></div>}
  {!closed&&!!body.items.length&&<SessionOutline body={body}/>}
  <div className="appointmentActionsB2">{((open&&!directStart&&(readyToPlay||!source))||(!resume&&state==='active'))&&<button className="dark" disabled={!readyToPlay} onClick={()=>start(pid)}><Play size={16}/>{state==='active'?'Continuar estudio':'Preparar estudio'}</button>}
- {closed&&session?<button className="soft" onClick={()=>history(session)}>Ver registro<ChevronRight size={16}/></button>:source&&!directStart&&<button className={readyToPlay?undefined:'dark'} onClick={()=>openPlan(pid)}>{readyToPlay?'Ver sesión':'Completar sesión'}<ChevronRight size={16}/></button>}
- {o&&!session&&scheduleEdit&&<button className="flat" onClick={()=>scheduleEdit(p)} aria-label={'Reprogramar '+p.title}><CalendarDays size={18}/>{directStart&&'Cambiar fecha'}</button>}</div>
+ {closed&&session?<button className="soft" onClick={()=>history(session)}>Ver registro<ChevronRight size={16}/></button>:source&&!directStart&&<button className={readyToPlay?undefined:'dark'} onClick={()=>openPlan(pid)}>{readyToPlay?'Ver sesión':'Completar sesión'}<ChevronRight size={16}/></button>}</div>
+ {o&&!session&&scheduleEdit&&<div className="appointmentActionsB2"><button className="flat" onClick={()=>scheduleEdit(p)} aria-label={'Reprogramar '+p.title}><CalendarDays size={18}/>Cambiar fecha</button></div>}
  </section>
 }
 export function ActivityList({d,day,manage,agenda=null,syncMarks=null}){
@@ -157,6 +157,12 @@ function sessionText(x){
  const minutes=x.moved?'realizada el '+dateText(x.moved,{day:'numeric',month:'short'}):x.recorded!==null?round(x.recorded)+' min registrados':['done','partial'].includes(x.state)?'sin tiempo registrado':x.planned?x.planned+' min previstos':''
  return [x.time,statusText[x.state]||x.state,minutes].filter(Boolean).join(' · ')
 }
+// En el iPhone, un día pasado cabe en una línea: hecha y cuánto, o lo que quedó por hacer. El día elegido lo dice entero.
+function briefText(x){
+ if(x.moved)return sessionText({...x,time:'',state:'done'}).replace(/^.* · /,'')
+ if(x.state==='done'&&x.recorded!==null)return <><Check size={15}/>{round(x.recorded)+' min'}</>
+ return x.state==='overdue'?'Por revisar':statusText[x.state]||x.state
+}
 function dayNotes(x){
  return [x.label,x.events?many(x.events,'cita o actividad','citas o actividades'):'',x.available>0?x.available+' min disponibles':x.available===0&&!x.rows.length?'Día libre':''].filter(Boolean).join(' · ')
 }
@@ -176,10 +182,10 @@ export function reveal(){
 }
 export function WeekPlan({d,day,setDay,agenda,children=null}){
  const w=planWeek(d,day,agenda)
- return <section className="calendarB2 weekPlan192"><div className="row calendarHeadB2"><div><h2>{weekTitle(w.start,w.end)}</h2>{w.end>=today()&&<small>{w.ahead?w.ahead+' min por estudiar':'Nada por estudiar'}</small>}</div><div className="calendarActionsB2"><button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button><button className="flat" onClick={()=>setDay(today())}>Hoy</button><button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>
- {w.days.map(x=>{const notes=dayNotes(x);return [<button key={x.date} className={'weekDay192'+(x.date===day?' chosen':x.date===today()?' todayB2':'')} aria-label={dateText(x.date)+(x.date===today()?', hoy':'')+': '+[...x.rows.map(r=>r.title+', '+sessionText(r)),x.rows.length?'':'sin sesiones',notes].filter(Boolean).join('; ')} aria-pressed={x.date===day} onClick={e=>stay(e?.currentTarget,()=>setDay(x.date))}>
+ return <section className="calendarB2 weekPlan192"><div className="row calendarHeadB2"><div><h2>{weekTitle(w.start,w.end)}</h2>{w.end>=today()&&<small>{w.ahead?w.ahead+' min por estudiar':'Nada por estudiar'}</small>}</div><div className="calendarActionsB2"><button aria-label="Semana anterior" onClick={()=>setDay(addDays(day,-7))}><ChevronLeft size={18}/></button><button className="flat" onClick={()=>{setDay(today());globalThis.requestAnimationFrame?.(reveal)}}>Hoy</button><button aria-label="Semana siguiente" onClick={()=>setDay(addDays(day,7))}><ChevronRight size={18}/></button></div></div>
+ {w.days.map(x=>{const notes=dayNotes(x),past=x.date<today(),rest=x.date===day&&x.label?dayNotes({...x,label:''}):'';return [<button key={x.date} className={'weekDay192'+(past?' past205':'')+(x.date===day?' chosen':x.date===today()?' todayB2':'')} aria-label={dateText(x.date)+(x.date===today()?', hoy':'')+': '+[...x.rows.map(r=>r.title+', '+sessionText(r)),x.rows.length?'':'sin sesiones',notes].filter(Boolean).join('; ')} aria-pressed={x.date===day} onClick={e=>stay(e?.currentTarget,()=>setDay(x.date))}>
  <span className="weekDate192"><small>{dateText(x.date,{weekday:'short'}).replace('.','')}</small><b>{Number(x.date.slice(8))}</b></span>
- <span className="weekBody192">{x.rows.map(r=><span key={r.key}><b>{r.title}</b><small>{sessionText(r)}</small></span>)}{!x.rows.length&&!notes&&<small>Sin sesiones</small>}{notes&&<small>{notes}</small>}</span></button>,x.date===day&&children]})}
+ <span className="weekBody192">{x.date===day&&x.rows.length>1&&<b className="many205">{sessionCount(x.rows.length)}</b>}{x.rows.map(r=><span key={r.key}><b>{r.title}</b><small>{sessionText(r)}</small>{past&&<small className="brief205">{briefText(r)}</small>}</span>)}{!x.rows.length&&!notes&&<small>Sin sesiones</small>}{notes&&<small className={x.label?'tagged205':undefined}>{notes}</small>}{rest&&<small className="brief205">{rest}</small>}</span></button>,x.date===day&&children]})}
  </section>
 }
 // Lo que queda por tocar lleva la funda oscura de la portada; lo ya tocado, papel.

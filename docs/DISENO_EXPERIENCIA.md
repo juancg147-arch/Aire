@@ -254,11 +254,13 @@ Une las dos propuestas de aspecto de #202, la de Coordinación y la de «Diseño
 10. **Un botón que aún no se puede usar dice qué falta** («Marca uno o varios ejercicios») y se lee como cualquier otro texto: tinta suave sobre fondo claro.
 11. **En pantalla ancha, Estudio conserva sus dos columnas** en Guiado y en Lista: a la izquierda, dónde estás; a la derecha, lo que se toca.
 12. **Lo que se toca no se mueve de debajo del dedo, y lo que pasa se ve.** Al abrir una fila se cierra la anterior y la tocada se queda en su sitio; «Filtros» no cambia de esquina, y una hoja conserva su borde de arriba y crece hacia abajo. Si el resultado queda fuera de la pantalla, sube lo justo para verlo. Safari no lo compensa solo.
-13. **Se prueba con el caso largo:** «miércoles, 30 de septiembre», una semana entre dos meses y el nombre de ejercicio más largo, a 320, 375, 390, 393, 744, 810 y 1080 px, no solo con los datos de ejemplo.
+13. **Se prueba con el caso largo:** «miércoles, 30 de septiembre», una semana entre dos meses y el nombre de ejercicio más largo, a 320, 375, 390, 393, 744, 810 y 1080 px, no solo con los datos de ejemplo. También en otro día de la semana y en los dos motores: Safari puede pintar el texto algo más ancho, así que un rótulo que debe caber en un renglón lleva holgura (de un 5 a un 7 %), nunca un píxel.
 14. **Encima del reloj, un renglón que siempre está.** Dice qué toca hacer o por qué se ha parado: una frase en Guiado, unas palabras en Foco (`app/study-words.mjs`, con todos los casos en `scripts/check-aire-202.mjs`). Al pasar de tocar a descansar, al pausar, al cumplirse el tiempo o al volver a la aplicación no se mueve nada: «Bien», «Revisar» y «Omitir» se tocan justo cuando acaba la nota.
 15. **Cada número sale una vez y dice de qué es.** El reloj grande cuenta lo de ahora mismo (la nota, la repetición, el descanso); si eso no es el ejercicio entero, el botón de abajo dice lo que queda de él. En el descanso lo actual es el descanso: ningún ejercicio se marca.
 16. **Simplificar no quita caminos.** Antes de dar por buena una pantalla más limpia se repasa qué se podía ver o hacer en la anterior: sigue a un toque, o se quita a propósito y se dice.
-17. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
+17. **Lo pasado pesa menos que lo de hoy.** En el teléfono, los días ya vividos ocupan un renglón con su resultado, para que hoy se vea al entrar en Plan también en fin de semana; «Hoy» lleva siempre a hoy, y un día pasado y vacío no se ofrece para planificar.
+18. **Cada acción dice su nombre.** Un icono solo vale para lo que todo el mundo reconoce (cerrar, flechas de fecha); «Cambiar fecha» y «Etiqueta del día» llevan rótulo en todos los días y en el mismo sitio.
+19. Siguen los mínimos del apartado 3: contraste 4,5:1 en todo el texto, 44 × 44 px táctiles, foco visible, lector de pantalla y texto ampliado.
 
 ### Colores
 

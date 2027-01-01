@@ -18,20 +18,19 @@ async function enter(p,file){
  await p.getByRole('button',{name:'Empezar ahora'}).last().click()
  await p.locator('.study81').waitFor();if(!await p.locator('.studyDock81').count())await p.getByRole('button',{name:/^Iniciar/}).first().click()
 }
-// Se mide con las animaciones acabadas: al pasar a Foco, la cifra del reloj llega deslizándose.
 // Al acabar una nota se marca cómo ha salido: el reloj y los botones siguen donde estaban, también al pausar o al volver a la aplicación.
 async function quiet(browser,[name,device],file){
  const {defaultBrowserType,...options}=device,context=await browser.newContext({...options,deviceScaleFactor:1}),p=await context.newPage(),button=x=>p.getByRole('button',{name:x}).first()
  p.setDefaultTimeout(6000);p.on('dialog',x=>x.accept())
  try{
   await p.clock.install();await enter(p,file)
-  const says=()=>p.locator('.say206 p').innerText(),at=async()=>{await p.waitForTimeout(300);await p.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))).then(()=>{}));return p.evaluate(()=>['.clock82 b','.currentNoteActions','.transport81'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().top+scrollY)).join())}
+  const says=()=>p.locator('.say206 p').innerText(),at=async()=>{await p.waitForTimeout(300);return p.evaluate(()=>['.clock82 b','.currentNoteActions','.transport81'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().top+scrollY)))}
   for(const [mode,seconds] of [['Guiado',13],['Foco',11]]){
    if(mode==='Foco'){await button('Foco').click();await button(/^Seguir/).click()}
-   assert.match(await says(),/^Toca/);const first=await at(),same=async x=>assert.equal(await at(),first,mode+': se mueve '+x)
+   assert.match(await says(),/^Toca/);const first=await at(),same=async x=>{const now=await at();assert(now.every((v,i)=>Math.abs(v-first[i])<=1),mode+': se mueve '+x+' · '+first+' → '+now)} // 1 px es redondeo de Safari
    await p.clock.fastForward(seconds*1000);await p.waitForTimeout(300);assert.match(await says(),/^Descansa/);await same('al empezar el descanso')
    await button('Añadir 10 s de descanso').click();await same('al alargar el descanso');await button(/^Pausar/).click();await same('al pausar');await button(/^Seguir/).click()
-   await p.evaluate(()=>{for(const hidden of [true,false]){Object.defineProperty(document,'hidden',{value:hidden,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}});await p.locator('.say206 p',{hasText:/^Pausa al ocultar/}).waitFor();await same('al volver a la aplicación')
+   await p.evaluate(()=>{for(const hidden of [true,false]){Object.defineProperty(document,'hidden',{value:hidden,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}});assert.match(await says(),/^Pausa al ocultar/);await same('al volver a la aplicación')
    await button('Siguiente nota').click();assert.match(await says(),/^En pausa/);await same('al pasar a la nota siguiente')
   }
   // En el descanso de la última nota, el mismo botón lo termina y quedan todas para anotar.
