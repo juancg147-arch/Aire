@@ -1178,10 +1178,19 @@ section,details,.order,.plain202,.choices202{border-color:var(--line);box-shadow
  .cover:last-child:has(>.score205)>:not(.fieldBg){grid-column:1}.cover:last-child:has(>.score205)>.score205{grid-column:2;grid-row:1/-1;align-self:center;width:100%;margin:0}
  .cover:last-child>.coverGo{grid-row:6;justify-content:flex-start;gap:12px 22px;margin-top:44px}
 }
+/* iPhone bajo con las barras de Safari: cabecera, tira de días y huecos ceden para que la portada, con su botón, se vea entera al abrir.
+   --tight se mide en svh: al esconderse las barras no cambia y nada salta. */
+:root{--tight:0px}
+@media(max-width:720px) and (orientation:portrait){
+ .shell81:not(.studying81){--tight:clamp(0px,650px - 100svh,40px)}
+ .shell81:not(.studying81) header{margin-bottom:calc(8px - .1*var(--tight));padding-block:calc(8px - .1*var(--tight))}
+ .homeB2 .weekB2.weekB2{margin-bottom:calc(14px - .1*var(--tight))}.homeB2 .weekB2 .calendarHeadB2.calendarHeadB2{margin-bottom:calc(6px - .15*var(--tight))}
+ .homeB2 .weekDaysB2.weekDaysB2 button{gap:calc(5px - .05*var(--tight));padding-block:calc(8px - .075*var(--tight))}
+}
 @media(max-width:720px) and (max-height:760px){
- .sessionCover .cover{padding-block:18px}.sessionCover .appointmentTopB2{margin-bottom:8px}.sessionCover .cover .appointmentMetaB2{margin-top:8px}
- .cover>.score205{--room:max(64px,100svh - 520px);margin:14px 0 12px}
- .sessionCover .go{min-height:64px;font-size:1.34rem}.sessionCover .go>.disc{width:64px;height:64px}
+ .sessionCover .cover{padding-block:calc(18px - .075*var(--tight))}.sessionCover .appointmentTopB2{margin-bottom:8px}.sessionCover .cover .appointmentMetaB2{margin-top:8px}
+ .cover>.score205{--room:max(64px,100svh - 531px + 1.25*var(--tight));margin:calc(14px - .1*var(--tight)) 0 calc(12px - .05*var(--tight))}
+ .sessionCover .go{min-height:calc(64px - .15*var(--tight));font-size:1.34rem}.sessionCover .go>.disc{width:calc(64px - .15*var(--tight));height:calc(64px - .15*var(--tight))}
 }
 .coverGo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;width:100%}
 .also205{min-height:48px;margin:0;padding:0 20px;border:0;border-radius:24px;background:#ffffff1a;color:var(--ink);font-size:1.04rem;font-weight:600}

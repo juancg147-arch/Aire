@@ -3,6 +3,7 @@ import {useLayoutEffect,useRef} from 'react'
 import {categories} from './model'
 import {Check} from 'lucide-react'
 import {StrokeIcon,StrokeRow} from './Trazo'
+import {hold} from './glide.mjs'
 // El trazo de cada técnica, en pequeño. El nombre del ejercicio va siempre al lado.
 export function TechIcon({c,done=false,glide}:{c:number|string;done?:boolean;glide?:string}){
  return <span data-glide={glide} className={'tech203'+(done?' done203':'')} aria-hidden="true">{done?<Check size={20}/>:<StrokeIcon c={c}/>}</span>
@@ -24,7 +25,7 @@ export function TechRail({label,names,value,choose}:{label:string;names:string[]
  useLayoutEffect(()=>{
   const rail=ref.current,on=rail?.querySelector<HTMLElement>('[aria-pressed=true]'),opening=!placed.current
   placed.current=true
-  if(rail&&held.current!=null)(rail.closest('dialog')||document.scrollingElement)?.scrollBy({top:rail.getBoundingClientRect().top-held.current,behavior:'instant'})
+  if(rail&&held.current!=null)hold(rail,held.current)
   held.current=null;if(!rail||!on)return
   const r=rail.getBoundingClientRect(),a=on.getBoundingClientRect(),pad=parseFloat(getComputedStyle(rail).paddingLeft),from=(x:Element)=>x.getBoundingClientRect().left-r.left-pad
   const over=a.right-r.right+pad,by=a.left<r.left-1?from(on):a.right>r.right+1?[...rail.children].map(from).find(x=>x>=over)??over:0

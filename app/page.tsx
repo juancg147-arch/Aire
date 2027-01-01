@@ -30,7 +30,7 @@ import {LearningFields,ReturnField} from './LearningFields'
 import {ResultSeries} from './ResultSeries'
 import {Sheet} from './Plan'
 import {useEffect,useRef,useState} from 'react'
-import {mark,land} from './glide.mjs'
+import {hold,mark,land} from './glide.mjs'
 import {Brand,Landed,Opening} from './Opening'
 import {Previous,Agenda} from './practice'
 import {EvolutionFilters,EvolutionSummary,EvolutionCompare} from './Evolution'
@@ -662,11 +662,10 @@ export function Diary({local=false,fixture=null,entityRepository=null,onEnlarged
   // Al abrir una sección se cierra su hermana, pero solo si la que se acaba de tocar puede quedarse bajo el dedo.
   const accordion=e=>{
    const el=e.target;if(el?.tagName!=='DETAILS'||!el.open||!el.parentElement)return
-   const box=el.closest('dialog')||document.scrollingElement,top=el.getBoundingClientRect().top,moved=()=>el.getBoundingClientRect().top-top
-   const stays=()=>{if(moved())box?.scrollBy({top:moved(),behavior:'instant'});return Math.abs(moved())<2}
+   const top=el.getBoundingClientRect().top
    for(const x of el.parentElement.children)if(x!==el&&x.tagName==='DETAILS'&&x.open){
-    x.classList.add('shut205');if(stays())x.open=false
-    x.classList.remove('shut205');stays()
+    x.classList.add('shut205');if(hold(el,top))x.open=false
+    x.classList.remove('shut205');hold(el,top)
    }
   }
   document.addEventListener('toggle',accordion,true)

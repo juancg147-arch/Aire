@@ -8,6 +8,12 @@ const place=e=>{const r=e.getBoundingClientRect(),css=getComputedStyle(e);return
 const visible=r=>r.width>0&&r.height>0&&r.top<innerHeight&&r.top+r.height>0
 // Lo que hay alrededor de las piezas que llegan, sin ninguna de ellas dentro. Los trazos que ya viajan (Paso.tsx) tampoco se apagan.
 const around=(e,moves)=>moves(e)?[]:[...e.querySelectorAll('[data-glide],[data-i]')].some(moves)?[...e.children].flatMap(x=>around(x,moves)):[e]
+// Devuelve e a la altura top de la pantalla y dice si ha podido. Safari trunca cada desplazamiento a píxeles enteros: lo que falta se da en un segundo paso, para que no se sume toque a toque.
+export function hold(e,top){
+ const box=e.closest('dialog')||document.scrollingElement,off=()=>e.getBoundingClientRect().top-top
+ for(const by of [off,()=>Math.round(off())])if(by())box?.scrollBy({top:by(),behavior:'instant'})
+ return Math.abs(off())<2
+}
 export function mark(){
  const spots=new Map(pieces().map(e=>[e.dataset.glide,place(e)]).filter(([,r])=>visible(r)))
  seen=spots.size?{at:Date.now(),spots}:null
