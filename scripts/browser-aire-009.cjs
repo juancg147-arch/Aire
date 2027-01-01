@@ -22,7 +22,7 @@ async function journey(browser,[name,device]){
    assert.deepEqual(small,[],x+' tiene zonas pequeñas')
   }
   // AIRE-042: letras sobre su columna, botones de una línea y barras comparables entre filas.
-  await tab('Plan');const drift=await p.evaluate(()=>{const mid=e=>{const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();return b.left+b.width/2},g=document.querySelector('.monthGridB2'),days=[...g.querySelectorAll('button b')];return Math.max(...[...g.querySelectorAll('small')].map((e,i)=>Math.abs(mid(e)-mid(days[i]))))});assert(drift<2,'letras del calendario desplazadas '+drift)
+  await tab('Plan');await p.getByRole('button',{name:'Mes',exact:true}).click();const drift=await p.evaluate(()=>{const mid=e=>{const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();return b.left+b.width/2},g=document.querySelector('.monthGridB2'),days=[...g.querySelectorAll('button b')];return Math.max(...[...g.querySelectorAll('small')].map((e,i)=>Math.abs(mid(e)-mid(days[i]))))});assert(drift<2,'letras del calendario desplazadas '+drift)
   await button('Ciclos').click();assert.deepEqual(await p.locator('.planCard .cta button').evaluateAll(a=>a.filter(e=>e.offsetHeight>50).map(e=>e.innerText)),[],'botones partidos')
   await tab('Evolución');for(const x of ['Tiempo por día','Distribución'])await p.locator('.fold53>details').filter({has:p.getByRole('heading',{name:x})}).locator(':scope>summary').click();await p.locator('.evoTrackB4:visible').first().waitFor();assert.equal(new Set(await p.locator('.evoTrackB4:visible').evaluateAll(a=>a.map(e=>Math.round(e.getBoundingClientRect().width)))).size,1,'barras de distinto ancho')
   // Adaptar, deshacer y volver a aplicar.
@@ -34,7 +34,7 @@ async function journey(browser,[name,device]){
   await button(/^Empezar ahora/).click();await p.locator('.player').getByText('Canto · Sin instrumento').waitFor();await button(/^Siguiente/).click();await p.getByText('También trabaja · Clarke · dedos').first().waitFor();await look('Estudio')
   await button('Registrar resultado').click();await button(/^4 de 5/).click();await button('Se conserva').click();await look('Resultado')
   await button('Completar ejercicio').click();await p.waitForTimeout(400)
-  await button('Opciones para cerrar la sesión').click();await button('Finalizar como incompleta').click();await p.waitForTimeout(600)
+  await button('Finalizar sesión').click();await button('Finalizar como incompleta').click();await p.waitForTimeout(600)
   // Evolución y Biblioteca.
   await p.getByText('1 de 3 ejercicios terminados').waitFor();await p.getByText(/^Contenido previsto ·/).first().waitFor();await look('Evolución')
   await tab('Biblioteca');await button(/^Ejemplo/).click();await p.getByText('Mi edición y documento').click();await p.getByLabel(/^Edición/).fill('Otra edición ficticia')
@@ -50,7 +50,7 @@ async function journey(browser,[name,device]){
   // Un historial largo se dibuja por tramos y conserva el acceso a todo.
   const long=structuredClone(saved.log),base=long.sessions.filter(s=>s.done);for(let i=0;long.sessions.filter(s=>s.done).length<75;i++){const s=structuredClone(base[i%base.length]);s.id='larga-ficticia-'+i;s.date=new Date(Date.UTC(2026,7,1)-i*864e5).toISOString().slice(0,10);for(const k of ['oid','pid','cid','sessionId','scheduledDate','scheduledTime'])delete s[k];long.sessions.unshift(s)}
   const at=path.join(require('node:os').tmpdir(),'aire-historial-'+process.pid+'-'+name+'.json');fs.writeFileSync(at,JSON.stringify(long));await tab('Ajustes');await p.getByLabel('Restaurar una copia de Aire').setInputFiles(at);await p.waitForTimeout(800);fs.rmSync(at)
-  await tab('Evolución');await p.getByRole('button',{name:'Historial',exact:true}).click();await p.locator('main select').first().selectOption('all');const cards=p.locator('details[id^="history-"]')
+  await tab('Diario');await p.getByRole('button',{name:'Historial',exact:true}).click();await p.locator('main select').first().selectOption('all');const cards=p.locator('details[id^="history-"]')
   assert.equal(await cards.count(),30);await button('Ver 30 sesiones anteriores · quedan 45').click();assert.equal(await cards.count(),60);await button('Ver 15 sesiones anteriores · quedan 15').click();assert.equal(await cards.count(),75);assert.equal(await p.getByText(/sesiones anteriores/).count(),0)
   assert.deepEqual(errors,[]);console.log('OK '+name+' · adaptar, deshacer, estudiar, Evolución, Biblioteca, copia, restauración y recarga · abre en '+opened+' s')
  }catch(e){process.exitCode=1;console.log(failure(name,e),errors);if(shots)await p.screenshot({path:path.join(shots,name+'-fallo.png')})}

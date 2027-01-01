@@ -14,7 +14,7 @@ const mine={'x-aire-ensayo':'1'},head=async()=>{const r=await fetch(origin+'/api
  await serverReady(server,origin+'/prueba/version',{log:()=>log})
  browser=await engines[engine].launch();const errors=[]
  const open=async(name,url='/')=>{const {defaultBrowserType,...options}=devices[name],context=await browser.newContext({...options,extraHTTPHeaders:mine}),p=await context.newPage();p.setDefaultTimeout(20000)
-  p.on('pageerror',e=>{if(!/due to access control checks\.$/.test(e.message))errors.push(e.message)});p.on('dialog',d=>{notes.push(d.message().slice(0,300));d.accept()});await p.goto(origin+url,{waitUntil:'domcontentloaded'});return {p,context,tab:n=>p.getByRole('navigation',{name:'Navegación principal'}).getByRole('button',{name:n}).click(),status:t=>p.locator('header .status').filter({hasText:t}).waitFor()}}
+  p.on('pageerror',e=>{if(!/due to access control checks\.$/.test(e.message))errors.push(e.message)});p.on('dialog',d=>{notes.push(d.message().slice(0,300));d.accept()});await p.goto(origin+url,{waitUntil:'domcontentloaded'});return {p,context,tab:n=>p.locator('header nav').getByRole('button',{name:n}).click(),status:t=>p.locator('header .status').filter({hasText:t}).waitFor()}}
  const notes=[];
  const offline=engine!=='webkit' // Playwright no simula la falta de red para los service workers de WebKit.
  const maker=await open('iPad Pro 11','/ensayo');await maker.p.getByRole('button',{name:'Crear diario de ejemplo'}).click();await maker.p.getByText('de 1,5 MB').waitFor();const before=await old()
@@ -39,7 +39,7 @@ const mine={'x-aire-ensayo':'1'},head=async()=>{const r=await fetch(origin+'/api
  const file=JSON.stringify(before.log),pad=await open('iPad Pro 11'),q=pad.p;await pad.status('Al día');await pad.tab('Ajustes')
  assert(await q.getByLabel('Restaurar una copia de Aire').isDisabled(),'con un estudio abierto no se restaura')
  await p.reload();await p.getByText('Estudio en curso').first().waitFor();await p.getByRole('button',{name:/^(Continuar|Reanudar|Seguir)/}).first().click();await p.getByRole('button',{name:/^Pausar/}).click()
- await p.getByRole('button',{name:'Opciones para cerrar la sesión'}).click();await p.getByRole('button',{name:'Finalizar como incompleta'}).click()
+ await p.getByRole('button',{name:'Finalizar sesión'}).click();await p.getByRole('button',{name:'Finalizar como incompleta'}).click()
  await pad.tab('Inicio');await wait(async()=>{await q.evaluate(()=>window.dispatchEvent(new Event('pageshow')));return !await q.getByText('Estudio en curso').count()},'el iPad recibe el final');await pad.tab('Ajustes');await wait(async()=>!await q.getByLabel('Restaurar una copia de Aire').isDisabled(),'se puede restaurar')
  await q.getByLabel('Restaurar una copia de Aire').setInputFiles({name:'copia.json',mimeType:'application/json',buffer:Buffer.from(file)});await wait(async()=>/^copia-/.test((await head()).generation)&&/Al día/.test(await q.locator('header .status').innerText()),'copia restaurada',60000)
  assert(notes.some(x=>x.startsWith('¿Restaurar 655')||x.startsWith('¿Restaurar '+before.log.sessions.length)));assert.equal((await fetch(origin+'/api/log')).status,200,'la prueba habitual sigue en su formato')

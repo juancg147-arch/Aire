@@ -35,7 +35,7 @@ export function exerciseParameters(b,r){
  }
  const timed=duration(c.play,0,1)>0,on=timed?duration(c.play,16,1):null,off=timed?duration(c.rest,on):null,count=timed?duration(c.attempt,3,1):positive(c.attempt)?+c.attempt:null
  const tempo=positive(c.bpm)?+c.bpm+' BPM':'Sin fijar',pulse=c.sub||''
- const series=timed?count+' rep. × '+on+' s / '+off+' s de pausa':count?count+' rep. sin reloj de series':''
+ const series=timed?count+' rep. × '+on+' s / '+off+' s de pausa':count?count+' rep.':''
  const clock=timed?'':c.openClock?'Cronómetro ascendente':''
  const technique=join([c.reg,c.articulation,c.dynamic,series,clock])
  return {kind:'standard',minutes,tempo,pulse,technique,series,timed,on,off,count,compact:join([practiceLabel(b),positive(c.bpm)?tempo:'',pulse,technique]),

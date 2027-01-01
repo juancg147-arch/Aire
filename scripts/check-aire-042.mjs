@@ -34,9 +34,9 @@ try{
  console.log('OK Evolución distingue la práctica sin instrumento de un hueco y el calendario no deja títulos vacíos.')
 }finally{rmSync(dir,{recursive:true,force:true})}
 
-const css=readFileSync('app/globals.css','utf8'),root=css.match(/:root\{--ink:#203735[^}]+/)[0],token=k=>root.match(new RegExp('--'+k+':(#[0-9a-f]{6})'))[1]
+const css=readFileSync('app/globals.css','utf8'),root=css.match(/:root\{--ink:#142f2a[^}]+/)[0],token=k=>root.match(new RegExp('--'+k+':(#[0-9a-f]{6})'))[1]
 const light=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)
 const contrast=(a,b)=>{const [x,y]=[light(a),light(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)}
-for(const [a,b] of [['green','sage'],['green','paper'],['muted','paper'],['muted','fog']])assert(contrast(token(a),token(b))>=4.5,a+' sobre '+b+' '+contrast(token(a),token(b)).toFixed(2))
+for(const [a,b] of [['green','sage'],['green','paper'],['muted','paper'],['muted','fog'],['muted','sage'],['ink','paper'],['amber','paper'],['brass','night'],['paper','night']])assert(contrast(token(a),token(b))>=4.5,a+' sobre '+b+' '+contrast(token(a),token(b)).toFixed(2))
 assert(contrast(token('green'),'#ffffff')>=4.5)
 console.log('OK El verde y los textos secundarios se leen sobre los fondos de Aire (4,5 o más).')

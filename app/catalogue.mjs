@@ -104,7 +104,7 @@ export function methodsFor(d,entries=catalogueEntries(d)){
 export function findExercises(entries,{query='',method='',category='',favorite=false,origin='',technicalDemand='',physicalDemand=''}={}){
  const tokens=normalize(query).split(/\s+/).filter(Boolean)
  return entries.filter(e=>{
-  if(method&&e.method!==method||category!==''&&String(e.b.c)!==String(category)||favorite&&!e.pref.favorite||origin&&e.origin!==origin)return false
+  if(method&&e.method!==method||category!==''&&String(e.b.c)!==String(category)||favorite&&!e.pref.favorite||origin&&(origin==='mine'?!['personal','variant'].includes(e.origin):e.origin!==origin))return false
   for(const [key,value] of Object.entries({technicalDemand,physicalDemand})){
    if(value!==''&&String(e.pref?.[key]??0)!==String(value))return false
   }

@@ -54,7 +54,7 @@ async function journey(browser,copy,[name,device]){
   assert(await p.locator('details[id^="history-"][open]').count(),'abre el registro en Historial')
   // Corregirlo allí cambia la lectura al volver.
   await p.locator('details[id^="record-"][open]').getByRole('button',{name:'Corregir resultado',exact:true}).click();const sheet=p.getByRole('dialog');await sheet.getByText(/^Series e intentos/).click();await sheet.locator('.hint').getByLabel(/limpi/i).first().fill('1');await sheet.getByRole('button',{name:'Guardar corrección'}).click()
-  await p.getByRole('button',{name:'Resumen',exact:true}).click();await block().locator('summary').first().click();await block().locator('summary small',{hasText:'Comprobado 22 días después: 1/3 limpios'}).waitFor();await look('Corregido')
+  await p.locator('nav').getByRole('button',{name:'Evolución'}).first().click();await p.getByRole('button',{name:'Resumen',exact:true}).click();await block().locator('summary').first().click();await block().locator('summary small',{hasText:'Comprobado 22 días después: 1/3 limpios'}).waitFor();await look('Corregido')
   // 2B: notas largas, nota a nota, con lo no anotado a la vista y sin botón que abra nada.
   await p.locator('summary',{hasText:'Filtros'}).click();await p.locator('label',{hasText:/^Ejercicio/}).locator('select').selectOption('')
   await exercise('Notas largas ficticias');await block().locator('summary').first().click();await block().locator('summary').nth(1).click()

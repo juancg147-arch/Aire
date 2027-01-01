@@ -14,9 +14,12 @@ import {prescriptionSnapshot,prescriptionText,recordedRouteText} from './paramet
 import {NextToday,PlanningCalendar,NewSessionSheet} from './AgendaViews'
 import {followRoute,previousRoute,afterFinish,sectionLabel} from './journey.mjs'
 import {ContextBack,ResumeStudy} from './JourneyActions'
+import {destinations,destination as navTarget,destinationAt,viewFor} from './navigation.mjs'
+import {MainNav,NavIcon,StudyEntry,Coach,Tools} from './Navigation'
 import {planEntries,findPlan,occurrenceFor,planLabel,startInfo,addPlan,routineFromSession,validDay,dateText,weekDays,addDays} from './agenda.mjs'
 import {prepare,correctResult,identify} from './identity.mjs'
 import {ExerciseEdit} from './Plan'
+import {FreeStudy} from './FreeStudy'
 import {Identity,ParameterSummary} from './ExerciseIdentity'
 import {exerciseIdentity} from './presentation.mjs'
 import {NoteEditor} from './NoteEditor'
@@ -895,6 +898,20 @@ function restoreFile(file){
   travel(0,{pid})
  }
  function choose(a,b){start(b.id)}
+ // Plan y Entrenador abren la misma bandeja: comparten cuándo no se puede.
+ const proposalsClosed=()=>busy||save.busy||save.entityBlocked||!!active
+ const here=destinationAt(tab,view),quickDay=tab===5?homeDay:tab==='estudio'?today():planDate
+ // Un solo camino para la barra, «Todas» y los accesos: abrir Estudio con una sesión en marcha vuelve a ella, en pausa.
+ function visit(id){
+  const x=navTarget(id),next=viewFor(x,view)
+  if(id==='estudio'&&active)return start(active.pid)
+  if(id==='plan'&&tab===1){TR([]);P({c:c?.id??null});requestAnimationFrame(()=>window.scrollTo(0,planScroll.current));return}
+  if(id==='metodos'&&tab!==2){LP({p:'new',g:0});LU(libraryLeave)}
+  // Diario y Evolución son vistas de la misma pantalla: al cambiar de una a otra se empieza arriba.
+  const list=id==='diario'&&here==='diario'&&!!historyFocus
+  if(next!=null||list){HF('');HI(null);if(next!=null)V(next)}
+  go(x.tab,next!=null||list)
+ }
  function quick(mode){
   if(active){if(confirm('Hay una sesión abierta. ¿Quieres continuarla?'))start(active.pid);return}
   if(mode&&typeof mode==='object'){const e=addPlan(d,mode,null);QM('');update();start(e.p.id);return}
@@ -902,7 +919,8 @@ function restoreFile(file){
  }
  function free(b){
   if(active){if(confirm('Hay una sesión abierta. ¿Quieres continuarla?'))start(active.pid);return}
-  const e=addPlan(d,{title:'Estudio libre',items:[{...b,group:0}],groups:[{title:'',pause:0}]},null)
+  // Llega un ejercicio desde Biblioteca o una sesión ya compuesta.
+  const e=addPlan(d,b.items?b:{title:'Estudio libre',items:[{...b,group:0}],groups:[{title:'',pause:0}]},null)
   QM('');update();start(e.p.id)
  }
  function backup(){download(d)}
@@ -978,7 +996,7 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  const warn=status.includes('exporta ahora')||save.entityBlocked||save.conflict||save.localConflict||status.includes('espacio')||status.includes('sin copia local')||status.includes('sin copia de estos cambios')||status.startsWith('Diario')||status.includes('Cuenta cambió')
  return <CatalogProvider value={{d,openExercise,browseLibrary}}><main className={tab===0?'shell81 studying81':'shell81'}><div inert={busy||undefined}><header>
  <div className="brand"><img src="/aire.svg" width="36" height="36" alt=""/><strong>Aire</strong></div>
- {tab!==0&&<nav aria-label="Navegación principal">{[[House,5,'Inicio'],[Layers,1,'Plan'],[BookOpen,2,'Biblioteca'],[History,3,'Evolución'],[SlidersHorizontal,4,'Ajustes']].map(([Icon,i,label])=><button key={i} aria-current={tab===i?'page':undefined} className={tab===i?'sel':''} onClick={()=>{if(i===1&&tab===1){TR([]);P({c:c?.id??null});requestAnimationFrame(()=>window.scrollTo(0,planScroll.current))}else{if(i===2&&tab!==2){LP({p:'new',g:0});LU(libraryLeave)}go(i)}}}><Icon size={21}/>{label}</button>)}</nav>}
+ {tab!==0&&<><MainNav current={here} visit={visit}>{destinations.map(x=><button key={x.id} aria-label={x.name} aria-current={here===x.id?'page':undefined} className={here===x.id?'sel':''} onClick={()=>visit(x.id)}><NavIcon id={x.id}/>{x.label}</button>)}</MainNav><nav className="navProfile184" aria-label="Cuenta y ajustes"><button aria-current={here==='ajustes'?'page':undefined} className={here==='ajustes'?'sel':''} onClick={()=>visit('ajustes')}><NavIcon id="ajustes"/>Ajustes</button></nav></>}
  <button className="status" onClick={()=>entityRepository&&!save.entityBlocked&&save.localDurable!==false?syncEntities():local||warn||offline?go(4):save.pending?flush():go(4)}>{local&&!entityRepository?.account?<HardDrive size={17}/>:save.pending||warn||offline?<CloudOff size={17}/>:<CloudCheck size={18}/>} {status}</button></header>
  {remote&&!save.conflict&&<section>Hay cambios de otro dispositivo.<button disabled={busy||save.busy||!!save.pending||!!active?.timer.at||!!entityRepository&&!!active} onClick={()=>entityRepository?refreshEntities():location.reload()}>Cargar cambios guardados</button></section>}
  {newer&&<section>Hay una actualización disponible.<button disabled={busy||save.busy||!!save.pending||!!active?.timer.at||save.localConflict||save.localDurable===false} onClick={()=>location.reload()}>Actualizar Aire</button></section>}
@@ -988,18 +1006,20 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  {entityRepository&&offline&&<section><b>Sin conexión</b><p>Los cambios se conservan en este dispositivo. {entityRepository.auto?'Se enviarán solos al volver la conexión.':'Sincronízalos cuando vuelva la conexión.'}</p></section>}
  {tab!==0&&tab!==5&&active&&<ResumeStudy s={active} resume={start}/>}
  {tab===5&&<Home adaptDisabled={!!(save.locked||save.entityBlocked||busy)} resumeNow={resumeNow} update={update} startNow={startNow} d={d} day={homeDay} setDay={HD} syncMarks={dayMarks?.serial===save.serial&&dayMarks.day===homeDay?dayMarks.marks:null} {...{openPlan,start,history,planDay,quick,manage}}/>}
- {tab===0&&(studyP?<Study studySound={studySound} key={studyP.id} d={d} c={studyC} p={studyP} occurrence={occurrenceFor(d,studyP.id)} onFinished={finishStudy} onLeave={()=>contextBack(5)} returnLabel={sectionLabel(returnRoute?.tab??5)} {...{update,fields,desc,go,copy,report,change,exerciseEvolution}} editPlan={()=>openPlan(studyP.id)}/>:<section><h2>Sin sesión seleccionada</h2><button onClick={()=>contextBack(5)}>Volver</button></section>)}
- {tab===1&&<>{!p&&entityRepository?.listProposals&&<button className="wide soft" disabled={busy||save.busy||save.entityBlocked||!!active} onClick={()=>PO(true)}>Propuestas de ChatGPT</button>}{!p&&<>{returnRoute&&<ContextBack route={returnRoute} onBack={()=>contextBack(5)}/>}<div className="row"><h1>Planificación</h1>{planView!==0&&<button className="soft" onClick={()=>create(null)}><Plus size={18}/>Sesión</button>}</div><Tabs values={['Calendario','Ciclos','Rutinas']} index={planView} set={i=>{TR([]);PV(i)}}/></>}
- {p||planView!==0?<Plan key={p?.id||'cycle-'+planView} d={d} c={p?c:c||d.cycles[0]} p={p} {...{select,go,update,fields,msg,choose,planDay,create,quick}} view={planView===2?1:0} back={backPlan} initialDay={planDate} history={history} backLabel={returnRoute?sectionLabel(returnRoute.tab):'Planificación'}/>:<PlanningCalendar startNow={startNow} resumeNow={resumeNow} d={d} day={planDate} setDay={PD} syncMarks={dayMarks?.serial===save.serial&&dayMarks.day===planDate?dayMarks.marks:null} {...{openPlan,start,history,update,create,manage}}/>}</>}
- {tab===2&&<div className="narrow"><h1>Biblioteca</h1>
+ {tab===0&&(studyP?<Study studySound={studySound} key={studyP.id} d={d} c={studyC} p={studyP} occurrence={occurrenceFor(d,studyP.id)} onFinished={finishStudy} onLeave={()=>contextBack(5)} returnLabel={sectionLabel(returnRoute?.tab??5,returnRoute?.view)} {...{update,fields,desc,go,copy,report,change,exerciseEvolution}} editPlan={()=>openPlan(studyP.id)}/>:<section><h2>Sin sesión seleccionada</h2><button onClick={()=>contextBack(5)}>Volver</button></section>)}
+ {tab==='estudio'&&<StudyEntry active={active} startNow={active?null:startNow} {...{d,start,openPlan,history,planDay,quick}}/>}
+ {tab==='entrenador'&&<Coach active={!!active} day={planDate} setDay={PD} proposals={entityRepository?.listProposals?()=>PO(true):null} proposalsDisabled={proposalsClosed()} {...{d,update,planDay,visit}}/>}
+ {tab==='herramientas'&&<Tools visit={visit}/>}
+ {tab===1&&<>{!p&&entityRepository?.listProposals&&<button className="wide soft" disabled={proposalsClosed()} onClick={()=>PO(true)}>Propuestas de ChatGPT</button>}{!p&&<>{returnRoute&&<ContextBack route={returnRoute} onBack={()=>contextBack(5)}/>}<div className="row planHead200"><h1>Planificación</h1>{planView!==0&&<button className="soft" onClick={()=>create(null)}><Plus size={18}/>Sesión</button>}</div><Tabs values={['Calendario','Ciclos','Rutinas']} index={planView} set={i=>{TR([]);PV(i)}}/></>}
+ {p||planView!==0?<Plan key={p?.id||'cycle-'+planView} d={d} c={p?c:c||d.cycles[0]} p={p} {...{select,go,update,fields,msg,choose,planDay,create,quick}} view={planView===2?1:0} back={backPlan} initialDay={planDate} history={history} backLabel={returnRoute?sectionLabel(returnRoute.tab,returnRoute.view):'Planificación'}/>:<PlanningCalendar startNow={startNow} resumeNow={resumeNow} d={d} day={planDate} setDay={PD} syncMarks={dayMarks?.serial===save.serial&&dayMarks.day===planDate?dayMarks.marks:null} {...{openPlan,start,history,update,create,manage}}/>}</>}
+ {tab===2&&<div className="narrow"><h1>Métodos</h1><p className="sub">Biblioteca de métodos y ejercicios</p>
  <Library {...{d,add,history,update}} study={libraryStudy} variant={libraryVariant} create={libraryNew} evolution={exerciseEvolution} state={libUI} setState={LU} returnTo={leaveLibrary}/>
  {draft&&<ExerciseEdit d={d} fields={fields} original={draft} close={()=>configure(null)} save={saveLibraryDraft} allowReplace={false} actionLabel={draftMode==='study'?'Preparar estudio libre':draftMode==='variant'?'Guardar variante':draftMode==='new'?'Guardar ejercicio propio':null} addingTo={draftMode==='plan'?(dest?dest.title+' · '+sectionName(dest,destGroup):'nueva sesión'):null} headerContent={draftMode==='plan'?<section className="libDestinationB5"><label>Sesión de destino<select aria-label="Sesión de destino" value={dest?.id||'new'} onChange={e=>LP({p:e.target.value,g:0})}><option value="new">Nueva sesión independiente</option>{libraryTargets.map(({p,c})=><option key={p.id} value={p.id}>{planLabel(d,p,c)} · {p.title}</option>)}</select></label>{dest&&<label>Tanda de destino<select value={destGroup} onChange={e=>LP({p:dest.id,g:+e.target.value})}>{dest.groups.map((g,i)=><option key={i} value={i}>{sectionName(dest,i)}</option>)}</select></label>}</section>:null}/>}
  {newLibrary&&<Sheet title="Crear ejercicio" close={()=>NL(false)}><label>Categoría<Category c={cat} set={C}/></label>{cat===1&&<label>Tipo<select value={custom.kind||'standard'} onChange={e=>F({...custom,kind:e.target.value})}><option value="standard">Sonido</option><option value="long">Notas largas</option></select></label>}<button className="wide dark" onClick={()=>{NL(false);DM('new');DP(null);configure(identify({c:cat,method:'Propio',name:'',ref:'',variant:'',bpm:'',sub:'',min:5,kind:cat===1?custom.kind||'standard':'standard'}))}}>Configurar ejercicio</button></Sheet>}
  </div>}
- {tab===3&&<div className="narrow evolutionB4">{returnRoute&&<ContextBack route={returnRoute} onBack={()=>contextBack(5)}/>}<h1>Evolución</h1><Tabs values={['Resumen','Historial','Calendario','Comparar']} index={view} set={i=>{HF('');HI(null);V(i)}}/>
- {!targetHistory&&evoFilter.period==='week'&&evoFilter.cycle===''&&evoFilter.category===''&&!evoFilter.method&&!evoFilter.exercise&&<WeekProgress d={d} day={today()} open={planDay}/>}
+ {tab===3&&<div className="narrow evolutionB4">{returnRoute&&<ContextBack route={returnRoute} onBack={()=>contextBack(5)}/>}<h1>{navTarget(here).label}</h1><Tabs values={navTarget(here).tabs} index={navTarget(here).views.indexOf(view)} set={i=>{HF('');HI(null);V(navTarget(here).views[i])}}/>
  {!targetHistory&&<EvolutionFilters d={d} f={evoFilter} set={f=>{HF('');HI(null);HN(HISTORY_STEP);EF(f)}} p={evo} calendar={view===2}/>}
- {view!==2&&!evo.range&&!(view===1&&targetHistory)?<section>Selecciona un periodo válido.</section>:view===2?<Agenda d={d} fields={fields} update={update} initialDay={historyDay} setDay={HY} openPlan={openPlan} history={history} filters={evoFilter}/>:view===0?<EvolutionSummary d={d} p={evo} f={evoFilter} set={EF} {...{history,openPlan,copy,update}} download={data=>{const a=document.createElement('a');a.download='Aire-Evolucion-'+today()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}}/>:view===3?<EvolutionCompare d={d} p={evo} f={evoFilter} second={evoSecond} setSecond={ES} {...{history,openPlan,copy}}/>:<>
+ {view!==2&&!evo.range&&!(view===1&&targetHistory)?<section>Selecciona un periodo válido.</section>:view===2?<Agenda d={d} fields={fields} update={update} initialDay={historyDay} setDay={HY} openPlan={openPlan} history={history} filters={evoFilter}/>:view===0?<EvolutionSummary d={d} p={evo} f={evoFilter} set={EF} week={evoFilter.period==='week'&&evoFilter.cycle===''&&evoFilter.category===''&&!evoFilter.method&&!evoFilter.exercise&&<WeekProgress d={d} day={today()} open={planDay}/>} {...{history,openPlan,copy,update}} download={data=>{const a=document.createElement('a');a.download='Aire-Evolucion-'+today()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}}/>:view===3?<EvolutionCompare d={d} p={evo} f={evoFilter} second={evoSecond} setSecond={ES} {...{history,openPlan,copy}}/>:<>
  <div className="row historyHeading82"><h2>{targetHistory?'Registro de sesión':'Sesiones registradas'}</h2>{targetHistory&&<button className="flat" onClick={()=>{HF('');HI(null)}}>Ver historial del periodo</button>}</div>
  {targetHistory&&!evo.sessions.includes(targetHistory)&&<p className="note">Este registro está fuera de los filtros actuales.</p>}
  {(targetHistory?[targetHistory]:filteredHistory.slice(0,historyShown)).map((a,i)=>{
@@ -1092,8 +1112,8 @@ async function copy(txt){X(txt);try{await navigator.clipboard.writeText(txt);ale
  }}/>}
  {entityRepository&&entityReview&&<EntityConflictPanel review={entityReview} choices={entityChoices} choose={(id,value)=>EC(prev=>({...prev,[id]:value}))} resolve={applyEntityReview} close={()=>{ER(null);EE('')}} busy={busy} error={entityError}/>}
  {newSession&&<NewSessionSheet d={d} fields={fields} initialDay={newSession.day} initialCycle={newSession.cycle} initialSource={newSession.source} close={()=>NS(null)} update={update} onCreated={(entry,day,existing)=>{if(day)PD(day);if(existing){planDay(day)}else openPlan(entry.p.id)}}/>}
- {quickMode==='free'&&<ExerciseEdit d={d} fields={fields} original={null} close={()=>QM('')} save={free} actionLabel="Preparar estudio libre"/>}
- {quickMode==='routine'&&<Sheet title="Rutinas rápidas" close={()=>QM('')}><RoutinePicker d={d} fields={fields} update={update} day={tab===5?homeDay:planDate} onStudy={quick} onPlan={key=>{QM('');create(tab===5?homeDay:planDate,null,key)}}/></Sheet>}
+ {quickMode==='free'&&<FreeStudy d={d} fields={fields} close={()=>QM('')} prepare={free}/>}
+ {quickMode==='routine'&&<Sheet title="Rutinas rápidas" close={()=>QM('')}><RoutinePicker d={d} fields={fields} update={update} day={quickDay} onStudy={quick} onPlan={key=>{QM('');create(quickDay,null,key)}}/></Sheet>}
  {routineSave&&<Sheet title="Guardar como rutina" close={()=>RS(null)}>{routineSave.prescription&&<button className="wide" onClick={()=>{d.templates.push(routineFromSession(routineSave,'original'));update();RS(null)}}>Plan original</button>}<button className="wide dark" onClick={()=>{d.templates.push(routineFromSession(routineSave,'final'));update();RS(null)}}>Configuración final de estudio</button></Sheet>}
  {historyEdit&&historyEdit.mode==='notes'&&<NoteEditor b={historyEdit.a.items[historyEdit.j]} r={historyEdit.r} history close={()=>HE(null)} save={xs=>{const {a,j,r}=historyEdit;setRoute(a.items[j],r,xs,{correction:true});correctResult(a,j,r);update();HE(null)}}/>}
  {historyEdit&&historyEdit.mode==='result'&&<Sheet title="Corregir resultado real" close={()=>HE(null)}><p>Los datos previstos y el resto de la sesión no cambian.</p>{fields(historyEdit.r,'bpm rating min play rest before after note',()=>HE({...historyEdit}))}<details><summary>Detalles opcionales</summary>{fields(historyEdit.r,'last sub reg keys quality control effort attempt ok',()=>HE({...historyEdit}))}</details><ResultSeries r={historyEdit.r} fields={fields} update={()=>HE({...historyEdit})}/><ReturnField r={historyEdit.r} update={()=>HE({...historyEdit})}/><LearningFields b={historyEdit.a.items[historyEdit.j]} r={historyEdit.r} update={()=>HE({...historyEdit})}/><button className="dark wide" onClick={()=>{const {a,j,r}=historyEdit;const error=resultError(a.items[j],r);if(error)return alert(error);correctResult(a,j,r);update();HE(null)}}>Guardar corrección</button></Sheet>}

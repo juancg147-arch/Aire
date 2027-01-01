@@ -101,7 +101,7 @@ try{
  assert(back);back.props.onClick()
  assert.equal(left,1);assert.equal(opened.timer.at,0);assert(!opened.done)
  assert.equal(isolated.sessions.length,baseline+1)
- clickStudy('Finalizar')
+ clickStudy('Finalizar sesión')
  clickStudy('Finalizar como incompleta')
  assert.equal(finished,opened);assert(opened.done&&opened.partial);assert(!opened.timer.at)
  assert.equal(isolated.sessions.length,baseline+1);assert(studyUpdates>=3)
