@@ -2,6 +2,7 @@
 // La semana es una función pura de la base, el tiempo, lo decidido y lo editado a mano: recalcular sin cambios no cambia nada.
 import {dayOptions,functionsOf} from './dia.mjs'
 import {effectOf} from './efectos.mjs'
+import {minimumMinutes} from '../../app/week.mjs'
 
 // Una sesión es versión corta de otra si no añade ninguna función ni dedica más a ninguna. Sin etiquetas ni umbral.
 const dose=s=>s.slots.reduce((m,x)=>m.set(x.fn,(m.get(x.fn)??0)+x.min),new Map())
@@ -35,9 +36,14 @@ const closed=(d,session,T,extra={})=>({...d,T,session:session?.title??null,how:n
 // Con `target`, la decisión es de ese ejercicio; sin él, ocupa el primer hueco de su función.
 // Cambiar cómo se toca un ejercicio vale para todos sus huecos del día; comprobarlo o probar otro en su lugar, para uno (`efectos.mjs`).
 export const aims=(t,x)=>t.target?x.ex===t.target:x.fn===t.fn
+// Dos cambios no van a la vez en el mismo hueco, y cada función lleva una sola novedad. Aliviar varias cosas de una función sí se puede.
+export const novel=t=>['avanzar','renovar'].includes(effectOf(t).moment)&&effectOf(t).days!==Infinity
+export const clash=(a,b)=>a.fn===b.fn&&(!a.target||!b.target||a.target===b.target||novel(a)&&novel(b))
+// Una nota de 18 s en vez de 16 pide más minutos: se cuentan. Lo que se está probando no se acorta: si no cabe entero, ese día espera.
+const longer=(x,t)=>{const need=x.b&&!t.min?minimumMinutes({...x.b,...t.patch}):0;return need?{min:Math.max(x.min,need),used:(x.used??[x.min]).map(u=>Math.max(u,need)),floor:Math.max(x.floor??1,need)}:{}}
 const withDecisions=(session,xs)=>{
  const s={...session,usual:session.slots,slots:session.slots.map(x=>({...x}))},work=xs=>xs.reduce((n,x)=>n+x.min,0)
- for(const t of xs){const mine=s.slots.filter(x=>!x.decided&&aims(t,x));for(const x of t.target&&effectOf(t).all?mine:mine.slice(0,1))Object.assign(x,{key:x.key+' ⇒ '+t.id,decided:t.id,...(t.min?{min:t.min,used:t.used??[t.min]}:{})})}
+ for(const t of xs){const mine=s.slots.filter(x=>!x.decided&&aims(t,x));for(const x of t.target&&effectOf(t).all?mine:mine.slice(0,1))Object.assign(x,{key:x.key+' ⇒ '+t.id,decided:t.id,...longer(x,t),...(t.min?{min:t.min,used:t.used??[t.min]}:{})})}
  s.total=session.total+work(s.slots)-work(session.slots) // con su tiempo, sus descansos no se tocan
  return s
 }
@@ -49,7 +55,7 @@ export function buildDay(session,d,decisions=[],own=[]){
  const pick=xs=>{const s=withDecisions(session,xs),r=dayOptions(s,T,own);return {...r,o:r.options.find(x=>x.id===r.recommended)}}
  let now=pick([])
  const swaps=[]
- for(const t of mine)if(t.mode==='en-lugar'&&!swaps.some(x=>x.fn===t.fn)){ // un cambio por función y día
+ for(const t of mine)if(t.mode==='en-lugar'&&!swaps.some(x=>clash(x,t))){
   const next=pick([...swaps,t])
   if([...swaps,t].every(x=>next.o?.slots.some(s=>s.decided===x.id))&&(next.complete||!now.complete)){swaps.push(t);now=next}
  }
@@ -72,15 +78,15 @@ export const span=t=>effectOf(t).days
 // Primero, no juntar dos novedades el mismo día; después, no en días seguidos; después, donde sobra más tiempo; a igualdad, antes.
 // Lo ya aceptado (`dates`) se queda en sus días.
 export function assign(base,decisions,pause){
- const days=base.filter(d=>d.slots.length).map((d,i)=>({date:d.date,i,free:d.free,fresh:0,taken:new Set(),d})),out=new Map()
+ const days=base.filter(d=>d.slots.length).map((d,i)=>({date:d.date,i,free:d.free,fresh:0,taken:[],d})),out=new Map()
  for(const t of canonical(decisions)){
   const all=!t.dates&&(t.times??span(t))===Infinity,want=t.dates?.length??Math.min(t.times??span(t),days.length),chosen=[]
-  const can=x=>(!t.dates||t.dates.includes(x.date))&&(t.mode==='en-lugar'?x.d.slots.some(s=>aims(t,s))&&!x.taken.has(t.fn):x.d.how==='mantener'&&x.free>=pause+t.min)
+  const can=x=>(!t.dates||t.dates.includes(x.date))&&(t.mode==='en-lugar'?x.d.slots.some(s=>aims(t,s))&&!x.taken.some(y=>clash(y,t)):x.d.how==='mantener'&&x.free>=pause+t.min)
   const near=x=>Number(chosen.some(y=>Math.abs(y.i-x.i)===1))
   while(chosen.length<want){
    const x=days.filter(x=>!chosen.includes(x)&&can(x)).sort((a,b)=>(all?0:a.fresh-b.fresh)||near(a)-near(b)||b.free-a.free||a.i-b.i)[0]
    if(!x)break
-   chosen.push(x);if(t.mode==='en-lugar')x.taken.add(t.fn);else x.free-=pause+t.min;if(!all)x.fresh++
+   chosen.push(x);if(t.mode==='en-lugar')x.taken.push(t);else x.free-=pause+t.min;if(!all)x.fresh++
   }
   out.set(t.id,chosen.sort((a,b)=>a.i-b.i).map(x=>x.date))
  }
@@ -114,10 +120,10 @@ export function rebuildRest({week},{sessions,last=[],decisions=[]},patch={}){
  const next=buildWeek({sessions,days,last,decisions:rest,edits:Object.fromEntries(fixed.map(d=>[d.date,d]))})
  return {...next,week:next.week.map((d,i)=>week[i].done?week[i]:d)}
 }
-// Semana corta: ningún día cabe la sesión entera y la semana anterior sí cabía. Lo nuevo espera, sin deuda, salvo que Juan diga otra cosa.
-// Si se repite, ya no es una excepción: se pregunta si es su nuevo ritmo.
-const tight=week=>week.some(d=>d.slots.length)&&week.every(d=>!d.slots.length||d.how!=='mantener')
-export const shortWeek=(week,before)=>!!before&&tight(week)&&!tight(before)
+// Con menos tiempo que la semana anterior, Aire no propone nada nuevo; lo que ya estaba en marcha sigue en su hueco. Sin umbral.
+// Si se repite, ya no es menos: es su ritmo, y las propuestas vuelven.
+const minutes=days=>days.reduce((n,d)=>n+(d.T??time(d)),0)
+export const lessTime=(days,before)=>!!before&&minutes(days)<minutes(before)
 
 // Varias semanas: por función, cuántos días aparece, en qué momento está y qué ejes cambian. La rotación normal de la rutina no es una novedad.
 export function matrix(weeks,decisions=[]){
