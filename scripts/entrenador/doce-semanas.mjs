@@ -11,7 +11,7 @@ import {fnOf,fresh} from './datos.mjs'
 import {baseOf,condition,sessionsIn,toRoutine,writeWeek} from './encaje.mjs'
 import {plannedAxes} from './estado.mjs'
 import {effects,routineChanges} from './efectos.mjs'
-import {MAX,accept,checksIn,history,lastOf,review} from './revision.mjs'
+import {MAX,accept,checksIn,history,inherit,review} from './revision.mjs'
 import {buildWeek} from './semana.mjs'
 
 const args=process.argv.slice(2),table=args.includes('--tabla'),[part,parts]=(args.find(a=>/^\d+\/\d+$/.test(a))??'1/1').split('/').map(Number),chance=+(args.find(a=>a.startsWith('--semilla='))??'=100').split('=')[1]
@@ -87,7 +87,7 @@ function run(person,seed){
   if(c.kind==='ya-salen'){if(policy==='recomendado'||random&&rnd()<.5)return [];const xs=random?[pick(c.items)]:c.items,x=xs.find(x=>ahead(x));return x?[[x.id,ahead(x)]]:[]}
   return c.items.flatMap(x=>{
    if(random&&rnd()<.25)return []
-   if(c.kind==='profesor'){const on=pick([...r.entries.values()].filter(y=>y.item&&!y.going));return on?[[x.id,{code:'a-un-ejercicio',on:on.id,text:x.text}]]:[]}
+   if(c.kind==='profesor'){const on=pick([...r.entries.values()].filter(y=>y.item));return on?[[x.id,{code:'a-un-ejercicio',on:on.id,text:x.text}]]:[]}
    if(c.kind==='tiempo-libre'){const two=['complemento',...(random?[]:['siguiente-contenido'])].map(code=>fill({...x,fn:null},{code})).filter((a,i,all)=>a&&all.findIndex(b=>exerciseId(b.item)===exerciseId(a.item))===i);return policy==='avanza'||random&&rnd()<.5?[[x.id,two]]:[]}
    const o=random?pick(x.options):x.options.find(o=>o.code===(x.recommended??(c.kind==='cierre'?'a-la-rutina':c.kind==='se-repite'?'simplificar-un-eje':'mantener'))),a=fill(x,o);return a?[[x.id,a]]:[]
   })
@@ -108,6 +108,13 @@ function run(person,seed){
    must(x.options.some(o=>['mantener','dejarlo'].includes(o.code)),'siempre se puede dejar como está',{...where,kind:c.kind,options:x.options.map(o=>o.code)})
   }
   must(!r.less||r.cards.every(c=>!['avanzar','ya-salen','tiempo-libre','conseguido','en-espera'].includes(c.kind)),'con menos tiempo no se propone nada nuevo',{...where,named})
+  // Lo que se prueba dos días no tapa lo de siempre: todo lo que tocaba la última semana tiene su lectura.
+  const prior=history(d,start)[0]
+  for(const b of prior?own().values():[]){const id=exerciseId(b);if(prior.days.some(x=>x.due.has(id)))must([...r.entries.values()].some(x=>x.exerciseId===id&&(x.going?.times===Infinity||condition(x.item)===condition(b))),'todo lo que tocaba tiene su lectura',{...where,id})}
+  // «Cómo ha ido» cuenta hechos de la última semana que no están ya en una tarjeta a la vista.
+  const visible=new Set(r.cards.flatMap(c=>c.items));must(r.facts.every(f=>f.date>=prior.start&&f.date<start&&!visible.has(f.x)),'los hechos son de la última semana y no repiten una tarjeta',{...where,facts:r.facts.map(f=>[f.code,f.date])})
+  // «Tienes más tiempo» solo sale si algún día tiene más que la última semana en que se propuso algo.
+  if(r.cards.some(c=>c.kind==='tiempo-libre'))must(r.cards.find(c=>c.kind==='tiempo-libre').items[0].days.every(x=>x.minutes>=5),'el tiempo de más es de días que tienen más',where)
   // Nada se calla: todo lo que no sale está en una tarjeta o en la cuenta de lo que todavía no sale.
   for(const x of r.entries.values())if(['se-repite','exigente','en-curso'].includes(x.situation?.code))must([r.counts.failing,r.counts.going].some(xs=>xs.includes(x)),'lo que no sale siempre consta',{...where,id:x.id})
   // La misma pregunta no sale dos revisiones seguidas, salvo lo que Juan ha empezado o lo que ha puesto como foco.
@@ -119,14 +126,14 @@ function run(person,seed){
   const {decisions:taken,routine,refused}=accept(r,answers),weeks=history(d,start)
   // Todo lo que se acepta hace algo: cambia la semana o la rutina, o consta por qué no.
   for(const [id,a] of answers)for(const y of [a].flat()){
-   const x=r.entries.get(id),want=y.on?'simplificar-un-eje '+r.entries.get(y.on).exerciseId:effects[y.code]?y.code+' '+(id==='tiempo-libre'?exerciseId(y.item):x.exerciseId):y.code==='retomar'?id:null
-   if(want)must([...taken,...refused].some(t=>t.id===want),'lo que se acepta tiene efecto',{...where,id,code:y.code})
+   const x=r.entries.get(id),want=y.on?'simplificar-un-eje '+r.entries.get(y.on).exerciseId:effects[y.code]?y.code+' '+(id==='tiempo-libre'?exerciseId(y.item):x.exerciseId):y.code==='retomar'?id:null,noted='simplificar-un-eje '+x.exerciseId // lo mismo, con lo que dijo el profesor
+   if(want)must([...taken,...refused].some(t=>t.id===want||y.code==='retomar'&&t.id===noted),'lo que se acepta tiene efecto',{...where,id,code:y.code})
    if(routineChanges.includes(y.code))must(routine.some(g=>g.id===id||g.target===x.exerciseId),'lo que se acepta tiene efecto',{...where,id,code:y.code})
   }
   for(const x of routine)toRoutine(d,x,weekSessions(weeks[0],x))
   const decisions=[...taken,...checksIn(d,start,taken)]
   const now=conditions();must(routine.length>0||now===tasks,'la rutina solo cambia si Juan lo dice',where);tasks=now
-  const sessions=sessionsIn(d),{week,plan}=buildWeek({sessions,days,last:lastOf(weeks[0]),decisions})
+  const sessions=sessionsIn(d),{week,plan}=buildWeek({sessions,days,...inherit(weeks,sessions,days),decisions})
   writeWeek(d,{week,sessions,decisions,start})
   must(validBackup(d),'el diario sigue siendo válido',where)
   must(week.every(x=>x.total<=x.T),'ningún día pasa de su tiempo',where)

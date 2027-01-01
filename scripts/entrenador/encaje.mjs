@@ -53,7 +53,8 @@ export function writeWeek(d,{week,sessions,decisions=[],start}){
  storeWeek(d,{...w,budgets:week.map(d=>d.T),targets:w.targets.map((_,c)=>items.filter(b=>b.c===c).reduce((n,b)=>n+ +b.min,0)),exercises:w.exercises.map((x,c)=>{const b=items.find(b=>b.c===c);return b?exerciseId(b):x}),...(w.tempi?{tempi:w.tempi.map(()=>null)}:{}),...(w.settings?{settings:w.settings.map(()=>null)}:{})})
 }
 
-// El momento no se guarda: se lee comparando lo aceptado con lo que pone tu rutina y con lo que había salido antes de esa semana (§4).
+// El momento no se guarda: se lee comparando lo aceptado con lo que pone tu rutina y con lo que había salido cuando Juan lo aceptó (`start`), no después:
+// un estudio nuevo que sale a la segunda semana sigue siendo nuevo hasta que pasa a la rutina.
 export function readMoment(d,{b,was,date,start}){
  const now=addDays(start,-1),moved=was&&exerciseId(was)===exerciseId(b)&&changes(was,b).length>0
  // Una fecha para comprobar no cambia nada del ejercicio. Si cambia algo, es otra cosa, aunque coincida el día.
@@ -82,7 +83,7 @@ export function readWeek(d,start){
   const slots=p.items.map((b,k)=>{
    const fn=fnOf(b),paired=pairs.get(k),free=session.slots.map((s,j)=>j).filter(j=>session.slots[j].fn===fn&&!taken.has(j)),j=paired??free[0]??-1,slot=session.slots[j],was=j>=0?t.items[j]:null,same=paired!==undefined
    if(j>=0)taken.add(j)
-   const moment=b.accepted?readMoment(d,{b,was,date,start}):null
+   const moment=b.accepted?readMoment(d,{b,was,date,start:b.accepted}):null
    // Marcado, pero ya igual que la rutina: se cerró solo. Una comprobación es una sola vez al día: la primera.
    if(!moment||same&&(moment==='sostener'||moment==='afianzar'&&[...mine.values()].some(x=>x.target===slot.ex))){hand||=!b.accepted&&(!same||changes(piece(was,+b.min),b).length>0);return {key:slot?slot.key:exerciseId(b),min:+b.min}}
    const id=J([b.accepted,same?slot.ex:exerciseId(b),moment==='afianzar'&&date]) // cada comprobación es de su día

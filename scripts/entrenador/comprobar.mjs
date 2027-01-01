@@ -75,7 +75,7 @@ for(let t=0;t<WEEKS;t++){
   for(const id of decisions.filter(x=>a.plan.get(x.id).includes(d.date)).map(x=>x.id))must(d.slots.some(s=>s.decided===id)||d.lost.includes(id),'lo decidido que no entra se dice',{t,id})
  }
  // El momento de cada función sale solo de lo aceptado, y nada ocupa más días de los que le tocan.
- for(const r of matrix([a.week],decisions)){const own=new Set(a.week.flatMap(d=>d.slots).filter(s=>s.fn===r.fn&&s.decided).map(s=>rule(decisions.find(x=>x.id===s.decided))[0]));must(J(r.cells[0].moments)===J(own.size?[...own]:r.cells[0].days?['sostener']:[]),'el momento sale de lo aceptado',{t,fn:r.fn})}
+ for(const r of matrix([a.week],[decisions])){const own=new Set(a.week.flatMap(d=>d.slots).filter(s=>s.fn===r.fn&&s.decided).map(s=>rule(decisions.find(x=>x.id===s.decided))[0]));must(J(r.cells[0].moments)===J(own.size?[...own]:r.cells[0].days?['sostener']:[]),'el momento sale de lo aceptado',{t,fn:r.fn})}
  for(const x of decisions)must(a.week.filter(d=>d.slots.some(s=>s.decided===x.id)).length<=rule(x)[1],'lo aceptado no ocupa más días de los que le tocan',{t,id:x.id})
  // Cambiar un día.
  const k=pick(weekdays),to=int(200),i=weekdays.indexOf(k),c=changeAvailability(a,all,{[k]:to})
@@ -103,7 +103,17 @@ for(let t=0;t<2000;t++){
  if(2*k>=n)must(seen.every((x,w)=>!w||main.every(s=>x.has(s.title)||seen[w-1].has(s.title))),'ninguna sesión falta dos semanas seguidas',{n,k})
  if(k>=n)must(J([...seen[1]])===J([...seen[7]]),'si caben todas, cada día conserva la suya',{n,k})
 }
-console.log('días',DAYS,'(la base no cabe en '+short+') · semanas',WEEKS,'· rotaciones 2000')
+// Turnos: con días de distinta duración, a cada sesión le llega un día en que cabe entera (o el más largo). Ninguna se queda cortada para siempre.
+for(let t=0;t<2000;t++){
+ const n=1+int(7),k=1+int(7),main=Array.from({length:n},(_,i)=>({title:'s'+i,total:60+10*int(7)})),ds=weekdays.slice(0,k).map(day=>({date:day,day,available:30+15*int(8)})),longest=Math.max(...ds.map(d=>d.available)),past=[],wait=new Map(main.map(s=>[s.title,0]));let last=[]
+ for(let w=0;w<4*n;w++){
+  const m=sessionsFor(ds,main,last,wait);last=ds.map(d=>({day:d.day,session:m.get(d.date).title}));past.push(last)
+  for(const s of main)wait.set(s.title,ds.some(d=>m.get(d.date)===s&&(s.total<=d.available||d.available===longest))?0:wait.get(s.title)+1)
+  must([...wait.values()].every(x=>x<(k>=n?n:n+3)),'ninguna sesión se queda cortada para siempre',{n,k,w,wait:[...wait]})
+ }
+ if(main.every(s=>ds.every(d=>s.total<=d.available))&&k>=n)must(J(past[1])===J(past.at(-1)),'si todas caben, los días no cambian',{n,k})
+}
+console.log('días',DAYS,'(la base no cabe en '+short+') · semanas',WEEKS,'· rotaciones 4000')
 console.log(fails.size?'FALLOS\n'+[...fails].map(([k,v])=>'  '+k+': '+v.n+' · '+J(v.detail).slice(0,400)).join('\n'):'Todas las propiedades se cumplen.')
 
 // El ajuste actual (`session-adjust.mjs`) ante la misma pregunta.

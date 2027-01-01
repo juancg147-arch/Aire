@@ -54,7 +54,9 @@ export function select(d,{kind,fn,facet=null,reference=null,room=null,agenda=nul
  const groupOf=r=>r.links.includes('variante')?'variante':r.m===next?'siguiente-impreso':r.links.includes('relacionado')?'relacionado':r.used?'en-uso':r.known?'conocido':
   kind==='hueco-libre'?(r.fav?'favorito':r.m.objective?'descrito':'sin-describir'):r.m.method===me.method?'mismo-metodo':'otro-metodo'
  const groups=new Map(order[kind].map(g=>[g,[]]));for(const r of wanted)groups.get(groupOf(r)).push(r)
- const line=(group,r,ties)=>({group,name:r.m.entries.find(e=>e.id===r.x.exerciseId).b.method+' · '+r.x.name,goal:r.m.objective?.goal??null,ties}),shown=[]
+ // Sin página comprobada se puede ofrecer, pero se dice y no se deduce qué viene después.
+ const place=x=>{const has=code=>x.uncertainty.some(u=>u.code===code);return has('sin-localizador')?'página sin comprobar':has('copia-pendiente')?'página por confirmar en tu copia':null}
+ const line=(group,r,ties)=>({group,name:r.m.entries.find(e=>e.id===r.x.exerciseId).b.method+' · '+r.x.name,goal:r.m.objective?.goal??null,place:place(r.x),ties}),shown=[]
  const clear=(g,xs)=>xs.length===1||['variante','siguiente-impreso','relacionado','en-uso','conocido','favorito'].includes(g)
  for(const [g,xs] of groups)if(xs.length&&shown.length<3&&clear(g,xs))shown.push(line(g,xs[0],xs.length-1))
  // Solo quedan empates: se enseñan tres como iguales, sin elegir por él.
@@ -76,7 +78,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
  const pick=(method,name)=>routine.find(b=>b.method.includes(method)&&name.test(b.name)),clarke=entries.find(e=>e.b.method.includes('Clarke')&&/Estudio II\b(?!I)/.test(e.b.name)).b,ctx={now:'2027-01-11',inUse:new Set(mine)}
  const print=(title,r)=>{
   console.log('\n'+title);if(r.ask)console.log('  pregunta «¿para qué?»: '+r.ask.join(' · '))
-  for(const x of r.shown)console.log('  -',x.group.padEnd(18),x.name,'·',x.goal??'sin describir',x.ties?'('+x.ties+' más sin diferencias conocidas)':'')
+  for(const x of r.shown)console.log('  -',x.group.padEnd(18),x.name,'·',x.goal??'sin describir',x.place?'· '+x.place:'',x.ties?'('+x.ties+' más sin diferencias conocidas)':'')
   console.log('  ver más:',r.more,'· no caben o ya previstos:',r.excluded,'· sin describir, aparte:',r.undescribed)
  }
  print('1 · Sobran 10 minutos para articulación',select(d,{kind:'hueco-libre',fn:'articulacion',room:10},ctx))
@@ -85,4 +87,5 @@ if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
  print('4 · Siguiente a Clarke II',select(d,{kind:'siguiente',fn:'dedos',reference:clarke},ctx))
  print('5 · Alternativa a Bai Lin IV nº 17: la cadena cansa; conservar «enlazar sin ataque»',select(d,{kind:'alternativa',fn:'flexibilidad',facet:'F1',reference:pick('Bai Lin',/17/)},ctx))
  print('6 · Alternativa al doble picado de Arban',select(d,{kind:'alternativa',fn:'articulacion',reference:pick('Arban',/Doble/)},ctx))
+ print('7 · Sobran 10 minutos para pedales: referencias por confirmar',select(d,{kind:'hueco-libre',fn:'pedales',room:10},{...ctx,inUse:new Set()}))
 }

@@ -1,9 +1,11 @@
 // Datos ficticios del diseño del entrenador. Ni un minuto, tempo o resultado es de Juan.
 import {migrate} from '../../app/engine.mjs'
+import {copyPlan} from '../../app/agenda.mjs'
 import {total} from '../../app/blocks.mjs'
+import {catalogueEntries} from '../../app/catalogue.mjs'
 import {exerciseId,isLong} from '../../app/identity.mjs'
+import {freshId} from '../../app/notes.mjs'
 import {minimumMinutes} from '../../app/week.mjs'
-import {pack} from './dia.mjs'
 
 export const weekdays=['L','M','X','J','V','S','D']
 export const fresh=()=>migrate(null)
@@ -24,23 +26,19 @@ export function sessionsOf(plans){
   slots:p.items.map((b,pos)=>({key:pos+'·'+b.name,ex:exerciseId(b),fn:fnOf(b),role:base.has(fnOf(b))?'base':'complemento',min:+b.min,used:[...used[id(b)]],floor:isLong(b)?1:Math.min(+b.min,minimumMinutes(b)),pos,group:b.group,b}))}))
 }
 
-// 2. El contenido que Juan confirmó en #178 (8254678028 y anteriores), con minutos inventados para la prueba.
-const daily=[['largas','Notas largas propias',15,[15,10],0],['bending','Moreno B1 cromático',5,[5],0],['bending','Moreno B2 diatónico',5,[5],0],['flujo','Friedrich corto',10,[10],1],
- ['flexibilidad','Molina · flexibilidad',15,[15,10],1],['dedos','Clarke II ligado',10,[10,5],2],['picado simple','Picado simple',5,[5],2]]
-const last=[['escalas','Arban · escalas'],['doble y triple','Arban · doble picado'],['arpegios','Arban · arpegios'],['intervalos','Arban · intervalos'],['doble y triple','Arban · triple picado'],['escalas','Arban · escalas menores']]
-export const sessions=last.map(([fn,name],n)=>{
- const slots=[...daily.map(([fn,name,min,used,group])=>({fn,role:'base',name,min,used,group})),{fn,role:'complemento',name,min:15,used:[15,10],group:3}].map((s,pos)=>({...s,pos,ex:s.name,key:pos+'·'+s.name}))
- const s={title:String(n+1),cap:25,pause:5,slots};s.total=pack(slots,s).total;return s
-})
+// 2. El contenido que Juan confirmó en #178 (8254678028 y anteriores): ejercicios de la biblioteca de Aire, con minutos, pulsaciones y registro inventados.
+export function confirmed(){
+ const all=catalogueEntries(fresh()).map(e=>e.b)
+ const take=(method,name,min,more={})=>{const b=all.filter(b=>b.method===method&&b.name===name).at(-1);if(!b)throw Error('No está en la biblioteca: '+name);return {...structuredClone(b),min,slotId:freshId(),revision:1,...more}}
+ const long=min=>take('Propio','Largas · Sol3 a Do5 cromático',min),b1=()=>take('Benjamín Moreno','Bending · B1 cromático',5),b2=()=>take('Benjamín Moreno','Bending · B2 diatónico',5),friedrich=()=>take('Cichowicz / Friedrich','Long Tone Studies · versión corta',10)
+ const molina=min=>take('Tony Molina','Flexibilidad · ejercicios 1–2 (PDF 31)',min,{reg:'Do4–Sol5'}),simple=()=>take('J.-B. Arban','Picado simple y respuesta',5)
+ const clarke=min=>take('Clarke','Estudio II · misma línea ligada y picada',min,{bpm:'96',sub:'Semicorcheas',articulation:'Ligado',aim:'Continuidad y limpieza'})
+ const plan=(title,...groups)=>copyPlan({title,groups:groups.map(()=>({title:'',pause:5})),items:groups.flatMap((xs,group)=>xs.map(b=>({...b,group})))})
+ const last=['Escalas mayores','Doble picado · 77','Arpegios mayores','Intervalos · estudio 1','Triple picado · 1','Escalas menores']
+ return [...last.map((name,n)=>plan((n+1)+' · '+name,[long(15),b1(),b2()],[friedrich(),molina(15)],[clarke(10),simple()],[take('Arban',name,15)])),
+  plan('Antes del ensayo',[long(10),b1(),friedrich()],[molina(10),clarke(5),simple()])].map((t,n)=>({...t,turn:n+1}))
+}
 
-// 3. Las cuatro semanas de #178 (8265945165): tiempo de cada día y lo que el sujeto ficticio acepta en cada revisión.
-const days=(minutes,inside={})=>minutes.map((available,i)=>({date:weekdays[i],day:weekdays[i],available,inside:inside[weekdays[i]]??0}))
+// 3. Las cuatro semanas de #178 (8265945165): cuánto tiempo hay cada día y, en `ensayo`, lo que ya va dentro.
+const days=(minutes,inside={})=>minutes.map((available,i)=>({day:weekdays[i],available,inside:inside[weekdays[i]]??0}))
 export const time={1:days([120,120,90,120,90,150,0]),2:days([180,120,120,180,90,150,0]),3:days([60,0,90,45,120,60,0],{V:60}),4:days([120,120,90,120,90,150,0])}
-const gekker='Gekker · Clarke II picado a 82'
-export const decisions={1:[],
- 2:[{id:gekker,fn:'picado simple',mode:'añadir',min:10,action:'complemento'},
-  {id:'Clarke II en otra tonalidad',fn:'dedos',target:'Clarke II ligado',mode:'en-lugar',action:'explorar-un-eje',axis:'tonalidad'},
-  {id:'Registro · subir y volver',fn:'registro',mode:'añadir',min:5,action:'complemento',axis:'registro'}],
- 3:[],
- 4:[{id:gekker+', con claridad',fn:'picado simple',target:'Picado simple',mode:'en-lugar',action:'simplificar-un-eje',by:'profesor'},
-  {id:'Clarke II, fragmento conocido: comprobar',fn:'dedos',target:'Clarke II ligado',mode:'en-lugar',action:'comprobar'}]}

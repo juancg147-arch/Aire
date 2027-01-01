@@ -14,16 +14,24 @@ export function shortOf(a,b){
 export const rotation=sessions=>sessions.filter(a=>!sessions.some(b=>shortOf(a,b)))
 export const shorts=sessions=>sessions.filter(a=>sessions.some(b=>shortOf(a,b)))
 // El tiempo declarado ya incluye los descansos. Un ensayo o una clase dentro de ese tramo se resta una sola vez.
-const time=d=>Math.max(0,d.available-(d.inside??0))
+export const time=d=>Math.max(0,d.available-(d.inside??0))
 
 // Cada día lleva la sesión que llevó ese día la semana pasada (F1.2). Un día nuevo toma la que falta; si no falta ninguna, la siguiente.
 // Si así una sesión de la rutina iba a faltar dos semanas seguidas, la rueda sigue por donde iba.
-export function sessionsFor(days,main,last=[]){
+// `waits`: cuántas semanas lleva cada sesión sin caber entera.
+export function sessionsFor(days,main,last=[],waits=new Map()){
  const open=days.filter(d=>time(d)>0),n=main.length,at=t=>main.findIndex(s=>s.title===t),was=last.map(x=>at(x.session)).filter(i=>i>=0),out=new Map()
  for(const d of open){const i=at(last.find(x=>x.day===d.day)?.session);if(i>=0)out.set(d.date,i)}
  const missing=()=>main.map((_,i)=>i).filter(i=>![...out.values()].includes(i))
  open.forEach((d,k)=>{if(!out.has(d.date))out.set(d.date,missing()[0]??((k?out.get(open[k-1].date):-1)+1)%n)})
  if(was.length&&missing().some(i=>!was.includes(i)))open.forEach((d,k)=>out.set(d.date,(was.at(-1)+1+k)%n))
+ // A la que más lleva sin caber entera le toca un día en que quepa (o el más largo, si no cabe en ninguno), cambiándose con una que lleva menos. No se estudia más: se turnan.
+ const longest=Math.max(...open.map(time)),late=i=>waits.get(main[i].title)??0,fits=(i,d)=>time(d)>=Math.min(main[i].total,longest),where=i=>open.findIndex(d=>out.get(d.date)===i)
+ for(const i of main.map((_,i)=>i).filter(i=>late(i)&&where(i)>=0).sort((a,b)=>late(b)-late(a)||where(a)-where(b))){
+  const here=open[where(i)];if(fits(i,here))continue
+  const there=open.filter(d=>fits(i,d)&&late(out.get(d.date))<late(i)).sort((a,b)=>late(out.get(a.date))-late(out.get(b.date))||Math.abs(open.indexOf(a)-open.indexOf(here))-Math.abs(open.indexOf(b)-open.indexOf(here)))[0]
+  if(there){out.set(here.date,out.get(there.date));out.set(there.date,i)}
+ }
  return new Map([...out].map(([date,i])=>[date,main[i]]))
 }
 
@@ -36,9 +44,11 @@ const closed=(d,session,T,extra={})=>({...d,T,session:session?.title??null,how:n
 // Con `target`, la decisión es de ese ejercicio; sin él, ocupa el primer hueco de su función.
 // Cambiar cómo se toca un ejercicio vale para todos sus huecos del día; comprobarlo o probar otro en su lugar, para uno (`efectos.mjs`).
 export const aims=(t,x)=>t.target?x.ex===t.target:x.fn===t.fn
-// Dos cambios no van a la vez en el mismo hueco, y cada función lleva una sola novedad. Aliviar varias cosas de una función sí se puede.
+// Un día: dos cambios no van a la vez en el mismo hueco, y cada función lleva una sola novedad. Aliviar varias cosas de una función sí se puede.
 export const novel=t=>['avanzar','renovar'].includes(effectOf(t).moment)&&effectOf(t).days!==Infinity
 export const clash=(a,b)=>a.fn===b.fn&&(!a.target||!b.target||a.target===b.target||novel(a)&&novel(b))
+// Una semana: solo chocan dos novedades de la misma función, o dos cambios del mismo ejercicio para todos los días. Lo que va en días sueltos coge los suyos y lo demás, el resto.
+export const rival=(a,b)=>clash(a,b)&&(novel(a)&&novel(b)||everyDay(a)&&everyDay(b))
 // Una nota de 18 s en vez de 16 pide más minutos: se cuentan. Lo que se está probando no se acorta: si no cabe entero, ese día espera.
 const longer=(x,t)=>{const need=x.b&&!t.min?minimumMinutes({...x.b,...t.patch}):0;return need?{min:Math.max(x.min,need),used:(x.used??[x.min]).map(u=>Math.max(u,need)),floor:Math.max(x.floor??1,need)}:{}}
 const withDecisions=(session,xs)=>{
@@ -75,12 +85,15 @@ export function buildDay(session,d,decisions=[],own=[]){
 // El momento de una función no se elige ni se guarda: sale de lo que Juan ha aceptado. Sin nada aceptado, se sostiene.
 export const momentOf=t=>effectOf(t).moment
 export const span=t=>effectOf(t).days
+// Todos los días en que toca, o solo algunos.
+export const everyDay=t=>(t.times??span(t))===Infinity
 // Primero, no juntar dos novedades el mismo día; después, no en días seguidos; después, donde sobra más tiempo; a igualdad, antes.
-// Lo ya aceptado (`dates`) se queda en sus días.
+// Lo que ya tiene fecha (`dates`) va primero y en su día; después, lo de días sueltos; al final, lo de todos los días, que se queda con los que quedan.
 export function assign(base,decisions,pause){
  const days=base.filter(d=>d.slots.length).map((d,i)=>({date:d.date,i,free:d.free,fresh:0,taken:[],d})),out=new Map()
- for(const t of canonical(decisions)){
-  const all=!t.dates&&(t.times??span(t))===Infinity,want=t.dates?.length??Math.min(t.times??span(t),days.length),chosen=[]
+ const turn=t=>t.dates?0:everyDay(t)?2:1
+ for(const t of canonical(decisions).sort((a,b)=>turn(a)-turn(b))){
+  const all=!t.dates&&everyDay(t),want=t.dates?.length??Math.min(t.times??span(t),days.length),chosen=[]
   const can=x=>(!t.dates||t.dates.includes(x.date))&&(t.mode==='en-lugar'?x.d.slots.some(s=>aims(t,s))&&!x.taken.some(y=>clash(y,t)):x.d.how==='mantener'&&x.free>=pause+t.min)
   const near=x=>Number(chosen.some(y=>Math.abs(y.i-x.i)===1))
   while(chosen.length<want){
@@ -95,8 +108,8 @@ export function assign(base,decisions,pause){
 const on=(decisions,plan,date)=>decisions.filter(t=>plan.get(t.id)?.includes(date))
 
 // `last`: la semana anterior. `edits`: días que Juan ha rehecho a mano; no se tocan.
-export function buildWeek({sessions,days,last=[],decisions=[],edits={}}){
- const main=rotation(sessions),own=shorts(sessions),session=sessionsFor(days,main,last)
+export function buildWeek({sessions,days,last=[],waits,decisions=[],edits={}}){
+ const main=rotation(sessions),own=shorts(sessions),session=sessionsFor(days,main,last,waits)
  const plain=days.map(d=>buildDay(session.get(d.date),d,[],own)),plan=assign(plain.filter(d=>!edits[d.date]),decisions,main[0].pause)
  return {plan,week:days.map((d,i)=>edits[d.date]?{...plain[i],...edits[d.date],free:time(d)-edits[d.date].total,edited:true}:buildDay(session.get(d.date),d,on(decisions,plan,d.date),own))}
 }
@@ -126,15 +139,16 @@ const minutes=days=>days.reduce((n,d)=>n+(d.T??time(d)),0)
 export const lessTime=(days,before)=>!!before&&minutes(days)<minutes(before)
 
 // Varias semanas: por función, cuántos días aparece, en qué momento está y qué ejes cambian. La rotación normal de la rutina no es una novedad.
+// `decisions`: las de cada semana, porque lo mismo puede cambiar de momento de una a otra.
 export function matrix(weeks,decisions=[]){
- const by=new Map(decisions.map(t=>[t.id,t]))
+ const at=weeks.map((_,i)=>new Map((decisions[i]??[]).map(t=>[t.id,t])))
  return [...new Set(weeks.flatMap(w=>w.flatMap(d=>d.functions)))].map(fn=>{
   let present=true,ever=false
   return {fn,cells:weeks.map((w,i)=>{
    const days=w.filter(d=>d.functions.includes(fn)),now=[...new Set(days.flatMap(d=>d.slots.filter(s=>s.fn===fn&&s.decided).map(s=>s.decided)))]
    const back=!present&&i>0?(ever?'vuelve':'nueva'):null
    present=days.length>0;ever||=present
-   return {days:days.length,back:present?back:null,moments:present?now.length?[...new Set(now.map(x=>momentOf(by.get(x)??{})))]:['sostener']:[],what:now,axes:[...new Set(now.map(x=>by.get(x)?.axis).filter(Boolean))]}
+   return {days:days.length,back:present?back:null,moments:present?now.length?[...new Set(now.map(x=>momentOf(at[i].get(x)??{})))]:['sostener']:[],what:now,axes:[...new Set(now.map(x=>at[i].get(x)?.axis).filter(Boolean))]}
   })}
  })
 }

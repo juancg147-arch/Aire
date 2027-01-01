@@ -13,7 +13,8 @@ const widens=['consolidar-lo-explorado','explorar-un-eje','siguiente-contenido']
 
 // `want`: 'desarrollar' | 'mantener' | null, lo que Juan quiere ahora de este ejercicio. `next`: el siguiente documentado, si consta.
 // `asked`: 'no-sale' cuando pide ayuda. `teacher`: Juan ha dicho que una indicación abierta afecta a este ejercicio.
-function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
+// `added`: va añadido, sin sustituir a nada de su rutina. También es un cambio en marcha: entra en la rutina, sigue o se quita.
+function leer(e,{want=null,next=null,asked=null,teacher=false,added=false}={}){
  const {keys,plan}=e,pref=axisOrder[e.exercise.technique]??{},goal=want??(pref.hold?'mantener':null),inside=date=>!e.window||date>=e.window.from&&date<=e.window.to
  const focus=e.conditions.find(c=>c.id===e.focus)??null,known=(focus?.days??[]).filter(x=>x.value),since=known.filter(x=>inside(x.date)),last=since.at(-1)??null
  const signal=(code,when)=>e.signals.find(s=>s.code===code&&(!when||s.when===when)),same=signal('misma-dificultad'),hard=signal('esfuerzo-alto','ultimo')
@@ -36,11 +37,12 @@ function leer(e,{want=null,next=null,asked=null,teacher=false}={}){
  // Lo que ya probó yendo a más, o a otra cosa, y todavía no le ha salido: se dice al explorar.
  const before=near.filter(x=>x.way!=='menos').map(x=>({axis:x.axis,to:x.c.axes[x.axis],day:x.c.last??x.c.explored.filter(y=>y.value).at(-1)})).filter(x=>x.day&&x.day.value!=='si').map(({day,...x})=>({...x,value:day.value,date:day.date,refs:day.refs}))
  // Se ofrece, pero no se recomienda volver a lo que le costó 7 o más, ni a lo que ya tenía y solo es distinto: eso no es avanzar.
- const best=ready.find(x=>!(x.c.effort?.value>=7)&&!(x.left&&x.way!=='mas'&&x.c.streak>1)&&!pref.last?.includes(x.axis)&&(goal==='desarrollar'||x.way==='mas'&&!x.left))??null
+ // Tampoco lo explorado que solo lleva una valoración general: no dice si salió esa condición (#178 · 8265945165).
+ const best=ready.find(x=>!(x.c.effort?.value>=7)&&!(x.day.origin==='valoracion'&&!x.left)&&!(x.left&&x.way!=='mas'&&x.c.streak>1)&&!pref.last?.includes(x.axis)&&(goal==='desarrollar'||x.way==='mas'&&!x.left))??null
  // Solo un tramo del mismo estudio o recorrido, como en un día corto.
  const pieces=later.filter(x=>x.c.part)
  // Con un cambio en marcha: cómo salió lo de siempre la última vez.
- const usual=e.routine,kept=usual?.last?.value??null
+ const usual=e.routine??(added?{kind:'añadido',way:null,last:null}:null),kept=usual?.last?.value??null
  const explored=(focus?.explored??[]).filter(x=>inside(x.date)),conflict=e.conflicts.some(c=>focus?.days.some(x=>inside(x.date)&&x.refs.some(r=>r.sessionId===c.ref.sessionId&&r.index===c.ref.index)))
 
  // — Situación: la primera que se cumple —
@@ -140,7 +142,8 @@ function suppose(e,code,reply){
  return z
 }
 function preguntar(e,ctx,base){
- const day=base.focus?.days.filter(x=>!e.window||x.date>=e.window.from&&x.date<=e.window.to).at(-1),{code}=base.situation,partial=day?.origin==='recuento'&&day.value==='a-medias'
+ // Si ese periodo ya dice cómo sale, un día sin anotar no se pregunta.
+ const mine=base.focus?.days.filter(x=>!e.window||x.date>=e.window.from&&x.date<=e.window.to)??[],day=mine.findLast(x=>x.value)??mine.at(-1),{code}=base.situation,partial=day?.origin==='recuento'&&day.value==='a-medias'
  const asks=[day&&(!day.value||partial)&&['como-ha-salido',replies],e.objective&&!e.objective.met&&!['sin-evidencia','exigente'].includes(code)&&['objetivo',replies],(code==='se-repite'||ctx.asked==='no-sale')&&!base.barrier&&['donde-se-atasca',['texto']]].filter(Boolean)
  const found=asks.map(([ask,xs])=>{const ps=xs.map(x=>leer(suppose(e,ask,x),ctx));return {code:ask,changes:ps.some(p=>p.recommended!==base.recommended)?'recomendacion':ps.some(p=>shape(p)!==shape(base)||p.barrier&&!base.barrier)?'opciones':null}}).filter(x=>x.changes)
  return found.sort((a,b)=>(a.changes==='recomendacion'?0:1)-(b.changes==='recomendacion'?0:1))[0]??null
