@@ -20,8 +20,8 @@ Tony Molina, *12 rutinas para trompeta*. Copia de 120 páginas PDF aportada por 
 | V | 47 | 55, antes de VI | 15 anclas |
 | VI | 55 | 65, antes de VII | Pendiente perfil individual |
 | VII | 65 | 75, antes de VIII | Pendiente perfil individual |
-| VIII | 75 | antes de IX en 85 | Solo cabecera y 1 de flexibilidad confirmados para el linaje |
-| IX | 85 | 94, antes de X | Pendiente perfil individual |
+| VIII | 75 | 84, antes de IX | Solo cabecera y 1 de flexibilidad confirmados para el linaje |
+| IX | 84–85 | 94, antes de X | Pendiente perfil individual |
 | X | 94 | 104, antes de XI | Pendiente perfil individual |
 | XI | 104 | 114, antes de XII | Pendiente perfil individual |
 | XII | 114 | 120, digitación, fin de copia | Pendiente perfil individual; final no certificado |
@@ -89,7 +89,7 @@ La numeración se repite por apartado. Las **91 anclas de I–V** son 91 unidade
 | F | 2 | 31, inferior | Cambio de dirección/contorno frente a 1, recorrido ligado. | Comparar transición complementaria y retorno; conservar parentesco con selección existente. |
 | F | 3 | 32, superior | Grupos regulares ligados más largos, con cambios de altura. | Mantener continuidad a lo largo de la frase; observar fallos en transición/grupo. |
 | F | 4 | 32, inferior | Grupos ligados contrastantes, distinta distribución de alternancias. | Comparar dirección y dificultad localizada frente a 3; no aumentar todas las variables. |
-| F | 5 | 33 | Grupos ligados con tresillos y arco de amplitud variable. | Observar unidad de pulso y precisión en agrupación ternaria; independiente del grupo histórico 3–4. |
+| F | 5 | 33 | Grupos ligados con tresillos y arco de amplitud variable. | Observar unidad de pulso y precisión en agrupación ternaria; reutilizar como detalle la ficha histórica 3–4 (PDF 32–33), que ya incluye esta página; no dar de alta una identidad independiente ni atribuirle registros antiguos. |
 | R | 1 | 34–35, superior | Unidades con dinámica intensa, llegada mantenida y silencios impresos; Ken Saul citado. | Aislar zona y respuesta, distinguir dinámica/registro/descanso; no automatizar llevar la extensión al límite. |
 | D | s/n | 35, inferior (cabecera)–37, centro inferior | Grupos con acentos y ligaduras; crédito John McNeil. | Coordinar cambio digital y articulación en la tonalidad escogida. |
 | P | s/n | 37, inferior–38, superior | Cadena de picado rotulada, acentos y desplazamiento. | Nitidez y regularidad durante cambio de altura; no suponer que el título prescribe solo una sílaba. |
@@ -168,7 +168,7 @@ La numeración se repite por apartado. Las **91 anclas de I–V** son 91 unidade
 - «Flexibilidad · rutina I» PDF 12–15: contenedor/reference existente, enlazar F1–10 de I como selección y preservar identidad histórica. F1 localizado, no duplicarlo mediante etiqueta alternativa.
 - «Extensión · rutina I» PDF 15–16: corresponde al bloque R s/n, reutilizar. «Digitación y picado · rutina I» PDF 17–20: identifica la selección histórica; D empieza en p. 16, pero actualización del localizador no reatribuye registros. Mantener el contenedor e introducir relaciones al detalle 1A–C y picado, no dividir retroactivamente.
 - «Calentamiento y pedales» PDF 11–12, 21: grupo histórico con más de una rutina; separar localizadores I y II sin inferir qué fragmento tocó Juan.
-- «Flexibilidad · ejercicios 1–2 (PDF 31)» pertenece inequívocamente a la rutina III, y «3–4 (PDF 32–33)» también. Los rótulos 3 y 4 están ambos en PDF 32; PDF 33 empieza el 5. Conservar selección y datos previos, añadir precisión documental; no reasignar por fuerza registros a III/3 o III/4.
+- «Flexibilidad · ejercicios 1–2 (PDF 31)» pertenece inequívocamente a la rutina III, y «3–4 (PDF 32–33)» también. Los rótulos 3 y 4 están ambos en PDF 32; PDF 33 empieza el 5. La ficha activa 3–4 ya cubre la página 33, incluido el 5: reutilizar su identidad como contenedor histórico y vincular F3, F4 y F5 como detalles, sin crear una ficha paralela por esa página. Conservar selección y datos previos; no repartir retrospectivamente registros entre III/F3, F4 y F5, ni inferir qué fragmento se tocó.
 - «Flexibilidad · ejercicio 1 (PDF 76)»: el cotejo adicional de PDF 75–76 muestra que pertenece a **rutina VIII**, no a I ni a V. Reutilizar la identidad activa cuando se documente la VIII. No cambiar la ficha PDF 12. Este dato de localización no sustituye el perfil de VIII pendiente.
 - Las coincidentes con otro método son relaciones de procedencia declarada, no identidad. Antes de programar, cotejar catálogo, perfiles, variantes y anclas de la rama integrada vigente; coordinación con #213 para el índice por apartado/rutina y con lotes de biblioteca, sin cruces de zona.
 
