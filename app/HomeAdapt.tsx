@@ -7,6 +7,7 @@ import {dateText} from './agenda.mjs'
 import {Sheet} from './Plan'
 import {WeekAdapt} from './WeekAdapt'
 import {adaptWeek,undoAdaptation,undoQuestion} from './week-adapt.mjs'
+import {bring} from './AgendaViews'
 import {homeSuggestion,changeLabel} from './home-adapt.mjs'
 
 export function HomeAdapt({d,day,agenda,setDay,planDay,update,disabled}){
@@ -21,6 +22,7 @@ export function HomeAdapt({d,day,agenda,setDay,planDay,update,disabled}){
  }
  function save(_,result){
   update();record(result);close()
+  globalThis.requestAnimationFrame?.(()=>bring(document.querySelector('.result730')))
  }
  function undo(){
   if(disabled||!receipt||!confirm(undoQuestion(receipt)))return
@@ -29,7 +31,7 @@ export function HomeAdapt({d,day,agenda,setDay,planDay,update,disabled}){
    update();record(null);fail('');setDay(today())
   }catch(e){record(null);fail(e.message)}
  }
- if(view)return <Sheet title="Esta semana" page close={close}><WeekAdapt d={d} view={view} disabled={disabled} onSave={save} close={close}/></Sheet>
+ if(view)return <Sheet title="Adaptar lo que queda de semana" page close={close}><WeekAdapt titled d={d} view={view} disabled={disabled} onSave={save} close={close}/></Sheet>
  if(receipt){
   if(day!==now&&day!==receipt.first)return null
   return <div className="result730">

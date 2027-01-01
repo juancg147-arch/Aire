@@ -172,13 +172,16 @@ function stay(row,change){
  change()
  if(top!=null)requestAnimationFrame(()=>{scrollBy(0,row.getBoundingClientRect().top-top);reveal()})
 }
-// Si lo del día elegido queda por debajo de la pantalla, sube lo justo para verlo, sin perder de vista el día tocado.
+// Si lo que acaba de salir queda por debajo de la pantalla, sube lo justo para verlo, sin perder de vista su principio.
+export function bring(e,from=e?.getBoundingClientRect().top){
+ if(!e)return
+ const low=innerHeight-(parseFloat(getComputedStyle(e).scrollMarginBottom)||0),by=Math.min(e.getBoundingClientRect().bottom-low,from-12)
+ if(by>1)scrollBy({top:by,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+}
+// En Plan, lo primero que no se puede perder de vista es el día tocado.
 export function reveal(){
  const row=document.querySelector('.weekDay192.chosen,.monthGridB2 .chosen'),pane=document.querySelector('.dayPaneB2')
- if(!row||!pane)return
- const from=row.getBoundingClientRect().top,box=pane.getBoundingClientRect(),low=innerHeight-(parseFloat(getComputedStyle(pane).scrollMarginBottom)||0)
- const by=Math.min(box.bottom-low,from-12)
- if(box.top>from&&by>1)scrollBy({top:by,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+ if(row&&pane&&pane.getBoundingClientRect().top>row.getBoundingClientRect().top)bring(pane,row.getBoundingClientRect().top)
 }
 export function WeekPlan({d,day,setDay,agenda,children=null}){
  const w=planWeek(d,day,agenda)

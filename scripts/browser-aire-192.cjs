@@ -43,6 +43,11 @@ async function journey(browser,[name,device]){
   if(phone)assert.equal(await p.locator('.weekDay192.chosen,.dayPaneB2').getByText('Descanso',{exact:true}).locator('visible=true').count(),1,'la etiqueta del día elegido se repite')
   const clear=await p.locator('.dayPaneB2.sleeve205 .dayTagB2').evaluate(e=>{const rgb=c=>c.match(/[\d.]+/g).map(Number),over=(a,b)=>b.map((v,i)=>a[i]*(a[3]??1)+v*(1-(a[3]??1))),light=c=>c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0),css=getComputedStyle(e),pane=rgb(getComputedStyle(e.closest('.dayPaneB2')).backgroundColor).slice(0,3),back=over(rgb(css.backgroundColor),pane),two=[light(over(rgb(css.color),back)),light(back)].sort((a,b)=>b-a);return (two[0]+.05)/(two[1]+.05)})
   assert(clear>=4.5,'la etiqueta no se lee sobre la funda: '+clear.toFixed(2));await look('Hoy con etiqueta')
+  // Al guardar una semana, el aviso ocupa su renglón: las acciones siguen juntas y se puede deshacer allí mismo.
+  await exact('Semana siguiente').click();await p.getByRole('button',{name:/^Planificar semana/}).click();await sheet.getByRole('button',{name:'Ver reparto semanal'}).click();await sheet.getByRole('button',{name:/^Añadir \d+ sesiones al calendario/}).click()
+  const told=p.locator('.planBar202 .w71notice');await told.getByText(/sesiones añadidas/).waitFor();const [bar,note]=await p.evaluate(()=>{const box=e=>e.getBoundingClientRect(),b=document.querySelector('.planBar202');return [[...b.querySelectorAll('.tabset,[aria-label="Nueva sesión"],.w71entry')].map(e=>box(e).top+box(e).height/2),[box(b.querySelector('.w71entry')).bottom,box(b.querySelector('.w71notice')).top,b.clientWidth-box(b.querySelector('.w71notice')).width]]})
+  assert(Math.max(...bar)-Math.min(...bar)<2,'las acciones de Plan se descolocan con el aviso: '+bar);assert(note[1]-note[0]>=4&&note[2]<1,'el aviso queda pegado o a medias: '+note);await look('Semana guardada')
+  p.once('dialog',x=>x.accept());await told.getByRole('button',{name:'Deshacer'}).click();await told.getByText(/quitado/).waitFor();await exact('Hoy').click()
   // Con teclado.
   await days.nth(1).focus();await p.keyboard.press('Enter');assert.equal(await days.nth(1).getAttribute('aria-pressed'),'true')
   assert.deepEqual(errors,[]);console.log('OK '+name+' · semana, día elegido, mes a un toque y vuelta')

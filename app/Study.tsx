@@ -27,7 +27,7 @@ import {editQueue,hasWork,preservePlan} from './session-edit.mjs'
 import {reschedule,atGroup,ready,total,label,sectionName} from './blocks.mjs'
 import {MiniStaff,Score,Dynamics} from './Notation'
 import {useMemo,useEffect,useRef,useState} from 'react'
-import {Play,Pause,RotateCcw,Check,ChevronLeft,ChevronRight,Clock3,ListMusic,ChevronDown,SlidersHorizontal,Volume2,VolumeX,ArrowLeftRight,BookOpen,CalendarDays,History,Plus,Repeat2,NotebookPen,Music2,CheckCircle2,Ellipsis,Layers} from 'lucide-react'
+import {Play,Pause,RotateCcw,Check,ChevronLeft,ChevronRight,Clock3,ListMusic,ChevronDown,SlidersHorizontal,Volume2,VolumeX,ArrowLeftRight,BookOpen,CalendarDays,History,Plus,Repeat2,NotebookPen,Music2,CheckCircle2,Ellipsis,Layers,Undo2} from 'lucide-react'
 import {enableStudySound} from './quick-study.mjs'
 import {categories,today} from './model'
 import {rehearsalOn} from './agenda.mjs'
@@ -341,7 +341,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  const over=!paused&&!!route&&q.i>=q.count
  const review=over&&<div className="over205" role="status"><h3>Recorrido terminado</h3><p>Toca una nota para anotar cómo ha salido.</p><div className="marks205">{route.map((a,i)=><button key={a.id} className={a.mark==='Bien'?'good205':a.mark?'again205':''} aria-label={'Nota '+(i+1)+', '+a.note+': '+(a.mark||'sin marcar')} onClick={()=>nextMark(i)}><b>{a.note}</b><span>{a.mark||'Marcar'}</span></button>)}</div></div>
  const marks=active&&!paused&&route&&!over&&<>{!lean&&q.i<q.count&&<p className="ask203">¿Cómo ha salido {note}?</p>}<div className="currentNoteActions"><button className={route[q.i]?.mark==='Bien'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Bien');if(live)startClock(s);commit()}}><Check size={17}/>Bien</button><button className={route[q.i]?.mark==='Revisar'?'soft':''} disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Revisar');if(live)startClock(s);commit()}}>Revisar</button><button disabled={q.i>=q.count} onClick={()=>{stop();flagNote(b,r,q.i,'Omitida');restartRound(r.q,Math.min(r.q.count,r.q.i+1));commit()}}>Omitir</button></div></>
- const core=<div className="core">{lastEdit&&<div className="noticeB1" role="status"><span>Plantillas actualizadas · {lastEdit.changes.length}</span><button onClick={reversePlans}>Deshacer en Plan</button></div>}<section className={'player step203-'+(j+(paused?1:0))%2+(paused||series&&q.resting?' resting':'')}>
+ const core=<div className="core">{lastEdit&&<div className="noticeB1" role="status"><span>{lastEdit.changes.length===1?'Plantilla actualizada':lastEdit.changes.length+' plantillas actualizadas'}</span><button className="flat" onClick={reversePlans}><Undo2 size={16}/>Deshacer en Plan</button></div>}<section className={'player step203-'+(j+(paused?1:0))%2+(paused||series&&q.resting?' resting':'')}>
  <div className="head43">{!paused&&!lean&&!tempoLine&&<SourcePdf b={b}/>}{!paused&&<small className="method82">{presentation.method}</small>}<h2>{rested?'Descanso terminado':paused?'Descanso completo':<Title text={title}/>}</h2></div>
  {!paused&&<><div className="meta43">{reference&&!title.includes(reference)&&<span className="reference82">{reference}</span>}{(lean||!route)&&!title.includes(route?presentation.variant:categories[b.c])&&<span className="tech82">{route?presentation.variant:categories[b.c]}</span>}
  {practiceLabel(b)&&<span className="off746 mode43">{practiceLabel(b)} · Sin instrumento</span>}

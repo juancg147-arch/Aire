@@ -110,7 +110,7 @@ export function ExerciseEdit({original,d,fields,save,close,session=false,locked=
 }
 function Blocks({d,p,c,update,select,go,fields,choose,closed,active}){
  const catalogueContext=useCatalog()
- const [edit,E]=useState(null),[group,G]=useState(0),[pop,P]=useState(null),[amount,A]=useState(''),[durationKind,Dk]=useState('study'),[hist,H]=useState([])
+ const [edit,E]=useState(null),[group,G]=useState(0),[pop,P]=useState(null),[amount,A]=useState(''),[durationKind,Dk]=useState('study'),[hist,H]=useState([]),[kept,keep]=useState('')
  const drag=useRef(null),work=sum(p.items),all=total(p)
  const xs=pop===-1?p.items:rows(p,pop),sample=clone(xs),wanted=pop===-1&&durationKind==='total'?+amount-(all-work):+amount,valid=resize(sample,wanted)
  function mutate(fn,others=[]){
@@ -141,7 +141,7 @@ function Blocks({d,p,c,update,select,go,fields,choose,closed,active}){
  {hist.length>0&&<button className="wide soft" onClick={undo}><Undo2 size={17}/>Deshacer</button>}
  </section>
  {p.groups.map((a,g)=>{
- const list=rows(p,g),name=sectionName(p,g),last=g===p.groups.length-1,template={title:name,pause:a.pause,items:list}
+ const list=rows(p,g),name=sectionName(p,g),last=g===p.groups.length-1,template={title:name,pause:a.pause,items:list},mark=JSON.stringify(template)
  return <div key={g} onDragOver={e=>e.preventDefault()} onDrop={e=>drop(e,g)}>
  <section className="blockPanel tanda204">
  <div className="row"><small className="srOnly203">Tanda {g+1} de {p.groups.length}</small><input aria-label={'Nombre de la tanda '+(g+1)} className="blockTitle" value={a.title} placeholder={'Tanda '+(g+1)} onChange={e=>{a.title=e.target.value;update()}}/><button className="flat" onClick={()=>dialog(g)}>{sum(list)} min <Pencil size={14}/></button></div>
@@ -162,7 +162,7 @@ function Blocks({d,p,c,update,select,go,fields,choose,closed,active}){
  <details><summary>Opciones de tanda</summary><div className="cta">
  <button disabled={!g} onClick={()=>mutate(()=>moveGroup(p,g,g-1))}>Subir</button><button disabled={last} onClick={()=>mutate(()=>moveGroup(p,g,g+1))}>Bajar</button>
  <button onClick={()=>append(template)}>Duplicar al final</button>
- <button disabled={!list.length} onClick={()=>{d.savedGroups.push(clone(template));update();alert('Plantilla de tanda guardada.')}}>Guardar plantilla</button>
+ <button disabled={!list.length} className={kept===mark?'kept205':undefined} aria-disabled={kept===mark} onClick={()=>{if(kept===mark)return;d.savedGroups.push(clone(template));keep(mark);update()}}>{kept===mark?<><Check size={16}/>Plantilla guardada</>:'Guardar plantilla'}</button><span className="srOnly203" role="status">{kept===mark&&'Plantilla de tanda guardada.'}</span>
  <button disabled={p.groups.length===1} onClick={()=>{if(!list.length||confirm('¿Eliminar la tanda y sus ejercicios?'))mutate(()=>{p.items=p.items.filter(b=>b.group!==g);p.items.forEach(b=>{if(b.group>g)b.group--});p.groups.splice(g,1)})}}>Eliminar</button></div></details></section>
  {!last&&<div className="intermission"><Breath/>Descanso <button disabled={!a.pause} onClick={()=>mutate(()=>a.pause--)}>−</button><input aria-label={'Descanso tras tanda '+(g+1)} type="number" inputMode="numeric" min="0" max="240" value={a.pause||''} placeholder="0" onChange={e=>{let n=+e.target.value;if(Number.isInteger(n)&&n>=0&&n<=240)mutate(()=>a.pause=n)}}/>min<button disabled={a.pause===240} onClick={()=>mutate(()=>a.pause++)}>+</button></div>}</div>})}
  <button className="wide" onClick={()=>append({title:'',pause:5,items:[]})}><Plus size={16}/>Añadir tanda</button>
@@ -195,7 +195,7 @@ export function Plan({d,c,p,select,go,update,fields,msg,choose,view=0,back,planD
  const registered=p?planSessions(d,p.id).filter(s=>s.done).slice().reverse().sort((a,b)=>(validDay(b.date)?b.date:'').localeCompare(validDay(a.date)?a.date:'')):[]
  const m=c&&d.mesos.find(x=>x.id===c.meso),num=c?d.cycles.indexOf(c)+1:0,j=c?.plans.indexOf(p)??-1,active=running(d),o=p&&occurrenceFor(d,p.id),state=o&&occurrenceStatus(d,o),closed=p&&(completed(d,p)||['done','partial','cancelled','missed'].includes(state)),rows=modal==='proposal'&&c?suggestions(d,c):[]
  const close=()=>{M('');E(null)}
- const [existing,H]=useState('')
+ const [existing,H]=useState(''),[kept,keep]=useState(''),mark=p&&JSON.stringify([p.id,p.title,p.task,p.goal,p.items,p.groups])
  const future=c?d.cycles.slice(num).filter(a=>a.plans.some(plan=>!d.sessions.some(s=>s.pid===plan.id))):[]
  const to=future.find(a=>a.id===existing)
  const hits=to?proposeForExisting(d,c,to,rows,picked):0
@@ -231,7 +231,7 @@ export function Plan({d,c,p,select,go,update,fields,msg,choose,view=0,back,planD
  {!planSessions(d,p.id).length&&<label>Microciclo (opcional)<select value={c?.id||''} onChange={e=>{try{const next=movePlan(d,p.id,e.target.value||null);update();focus(next.c,next.p)}catch(e){alert(e.message)}}}><option value="">Sin ciclo</option>{d.cycles.map((a,i)=><option key={a.id} value={a.id}>MC {i+1} · {a.title}</option>)}</select></label>}
  <div className="cta">{c&&arrows(c.plans,j)}<button onClick={()=>add({...p,title:p.title+' · copia'})}>Duplicar</button>
  <button disabled={!!o||c&&c.plans.length<2||d.sessions.some(x=>x.pid===p.id)} onClick={()=>{if(confirm('¿Eliminar esta sesión sin registros ni fecha?')&&removePlan(d,p.id)){update();back?.()}}}>Eliminar</button></div></details></div>
- <button className="wide" onClick={()=>{d.templates.push(copyPlan(p));update();alert('Rutina guardada. Puedes reutilizarla desde Inicio o Plan.')}}><Copy size={16}/>Guardar rutina</button></div>
+ <button className={'wide'+(kept===mark?' kept205':'')} aria-disabled={kept===mark} onClick={()=>{if(kept===mark)return;d.templates.push(copyPlan(p));keep(mark);update()}}>{kept===mark?<><Check size={16}/>Rutina guardada</>:<><Copy size={16}/>Guardar rutina</>}</button><span className="srOnly203" role="status">{kept===mark&&'Rutina guardada. Puedes reutilizarla desde Inicio o Plan.'}</span></div>
  return <>
  {view===1?<div className="narrow"><RoutinePicker d={d} fields={fields} update={update} onStudy={quick} onPlan={key=>create(null,null,key)}/></div>:<div className={"planLayout "+(view===2?'cycleView81':'')}><aside><div className="row"><small>Ciclos</small><button aria-label="Crear ciclo" onClick={()=>M('newCycle')}><Plus size={16}/></button></div>
  {d.mesos.map((ms,i)=><section className="cyclelist" key={ms.id}><b>M{i+1} · {ms.title}</b>{ms.macroId&&<small>{d.macros.find(x=>x.id===ms.macroId)?.title}</small>}{ms.durationWeeks&&<small>{ms.durationWeeks} sem.</small>}{d.cycles.map((a,k)=>a.meso===ms.id&&<button key={a.id} className={c===a?'chosen':''} onClick={()=>focus(a,null)}><span>MC {k+1} · {a.title}</span><span>{a.plans.filter(b=>completed(d,b)).length}/{a.plans.length}</span></button>)}</section>)}

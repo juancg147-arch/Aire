@@ -29,7 +29,10 @@ async function journey(browser,[name,device]){
   await tab('Evolución');await p.locator('.data203>summary').click();for(const x of ['Tiempo por día','Distribución'])await p.locator('.fold53>details').filter({has:p.getByRole('heading',{name:x})}).locator(':scope>summary').click();await p.locator('.evoTrackB4:visible').first().waitFor();assert.equal(new Set(await p.locator('.evoTrackB4:visible').evaluateAll(a=>a.map(e=>Math.round(e.getBoundingClientRect().width)))).size,1,'barras de distinto ancho')
   // Adaptar, deshacer y volver a aplicar.
   await tab('Inicio');await button(/^Completar la semana/).click();await p.getByText('Adaptar lo que queda de semana').waitFor();await look('Adaptar')
-  await button(/^Añadir 5 min/).click();await button('Deshacer').click();await button(/^Completar la semana/).waitFor()
+  await button(/^Añadir 5 min/).click()
+  // Al cerrarse la hoja, el resultado y «Deshacer» quedan enteros en pantalla, por encima de la barra.
+  const shown=()=>button('Deshacer').evaluate(e=>{const r=e.getBoundingClientRect(),x=document.elementFromPoint(r.left+r.width/2,r.bottom-2);return r.top>=0&&r.bottom<=innerHeight&&(e===x||e.contains(x))});await button('Deshacer').waitFor();let seen=false;for(let i=0;i<30&&!(seen=await shown());i++)await p.waitForTimeout(50);assert(seen,'«Deshacer» no queda a la vista')
+  await button('Deshacer').click();await button(/^Completar la semana/).waitFor()
   assert.deepEqual((await copy()).log.agenda.map(x=>x.id),first.log.agenda.map(x=>x.id),'deshacer retira solo lo añadido')
   await tab('Inicio');await button(/^Completar la semana/).click();await button(/^Añadir 5 min/).click();await p.getByLabel(/^sábado, 26 de diciembre, estudio planificado/).first().waitFor()
   // Estudiar la sesión prevista y registrar el ejercicio con comprobación pendiente.

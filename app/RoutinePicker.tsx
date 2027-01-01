@@ -38,6 +38,8 @@ export function RoutinePicker({d,fields,selected,onSelect,onStudy,onPlan,update,
   const key='template:'+p.id
   update();open(null);Q('');notice(key)
   if(onSelect)onSelect(key,p)
+  // La página conserva su altura: el aviso y la rutina guardada, debajo, quedan a la vista.
+  globalThis.requestAnimationFrame?.(()=>document.querySelector('.told205')?.scrollIntoView({block:'center'}))
  }
  if(manager)return <SavedRoutineEditor d={d} fields={fields} {...manager} back={()=>manage(null)} finish={p=>{manage(null);finish(p)}}/>
  if(draft)return <RoutineDraft d={d} fields={fields} initial={draft} day={day||undefined} back={()=>open(null)} finish={finish}/>
@@ -48,7 +50,7 @@ export function RoutinePicker({d,fields,selected,onSelect,onStudy,onPlan,update,
  <div className="routineTop205"><label className="routineSearch75"><Search size={18}/><input type="search" aria-label="Buscar rutina o tanda" placeholder="Buscar rutina o tanda" value={query} onChange={e=>Q(e.target.value)}/></label>
  {update&&!query&&<button className="wide soft" onClick={begin}><Plus size={17}/>Crear rutina personalizada</button>}</div>
  {error&&<p role="alert">{error}</p>}
- {saved&&!query&&<p role="status">Rutina guardada en «Mis rutinas».</p>}
+ {saved&&!query&&<p className="told205" role="status"><Check size={18}/>Rutina guardada en «Mis rutinas».</p>}
  {onSelect&&chosen&&<div className="routineSelected75"><Check size={18}/><div><b>{chosen.p.title}</b><span>{routineSummary(chosen.p)}</span></div></div>}
  {!visible.length&&<p>No hay resultados.</p>}
  {Object.entries(routineKinds).map(([kind,label])=>{
