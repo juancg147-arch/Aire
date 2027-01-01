@@ -168,15 +168,16 @@ export function setDayLabel(d,date,label,target=''){
  const item={date,label,target:target===''?'':+target}
  if(prior)Object.assign(prior,item);else d.dayLabels.push(item)
 }
+// Ejercicio tal como quedó configurado al estudiarlo, sin medidas ni marcas.
+export function finalExercise(b,r){
+ const configured=configuredExercise(b,r)
+ return r?.noteRoute?{...configured,noteRoute:r.noteRoute.map(cleanNote)}:configured
+}
 // Build a reusable template from what was prescribed or finally configured;
 // measured seconds, ratings and other results are never used as instructions.
 export function routineFromSession(s,which='original'){
  const original=which==='original'&&Array.isArray(s.prescription)
- const items=original?s.prescription:s.items.map((b,i)=>{
-  const r=s.results[i]
-  const configured=configuredExercise(b,r)
-  return r?.noteRoute?{...configured,noteRoute:r.noteRoute.map(cleanNote)}:configured
- })
+ const items=original?s.prescription:s.items.map((b,i)=>finalExercise(b,s.results[i]))
  return copyPlan({title:s.title+' · rutina',items,groups:original?s.originalGroups:s.groups,task:s.task,goal:s.goal})
 }
 // Un ensayo anotado ese día, previsto o ya hecho. Las actividades antiguas sin tipo eran ensayos.
