@@ -819,7 +819,9 @@ section,details,.order{box-shadow:0 2px 14px #142f2a08}section details,details d
 .entry184>h2{margin-bottom:10px}
 
 /* Navegación: el borde se difumina para que se note que hay más destinos, sin rótulos cortados a medias. */
-@media(max-width:720px){.shell81 .navRail184{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);padding-inline:12px 22px}}
+@media(max-width:720px){.shell81 .navRail184{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 16px),transparent);padding-inline:12px 22px}}
+/* Los cuatro primeros destinos caben enteros desde 360 px: entre ellos la barra no se mueve. */
+@media(min-width:346px) and (max-width:720px){.shell81 .navRail184 button{min-width:min(74px,(100vw - 100px)/4)}}
 
 /* Inicio: sin nada que poner al lado, la sesión usa todo el ancho. */
 @media(min-width:721px){.homeDayGridB2:has(>.homeSecondaryB2:empty){grid-template-columns:minmax(0,1fr)}}
@@ -1055,8 +1057,6 @@ details[open]>:not(summary){animation:fade203 .25s ease}
 .rows204>details>summary{min-height:74px;gap:14px;align-items:center}
 .rows204 .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}.rows204 .cta button{margin:0}.rows204 .cta button:only-child{grid-column:1/-1}
 .cycleSummary{background:none;padding:0;margin:14px 0 18px}.cycleSummary>span{color:var(--muted)}.cyclelist>.row{flex-wrap:nowrap}.cyclelist>.row button{flex:none;width:auto}
-.cycleSummary progress{flex:1 0 100%;width:100%;height:7px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:var(--fog)}
-.cycleSummary progress::-webkit-progress-bar{background:var(--sage)}.cycleSummary progress::-webkit-progress-value{background:var(--green)}.cycleSummary progress::-moz-progress-bar{background:var(--green)}
 
 /* Rutinas: tocar la flecha estudia; tocar el nombre enseña lo demás. */
 .routine204{align-items:flex-start;flex-direction:row;gap:0;margin:0;padding:0;border:0;border-radius:0;background:transparent}
@@ -1368,7 +1368,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
 /* iPad tumbado: el campo se queda con todo el ancho y lo demás baja. */
 @media(min-width:1000px) and (orientation:landscape){
  .study81{--cols:minmax(220px,270px) minmax(0,1fr);--gut:44px}.study81 .exerciseColumn{display:block}.study81 .right{margin-top:0}
- .study81:not(.lean43) .longNote81{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;align-items:center}.study81:not(.lean43) .noteLine{grid-row:1/span 2}.study81:not(.lean43) .longNote81 .score81{margin:0}
+ .study81:not(.lean43) .longNote81{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 28px;align-items:center}.study81:not(.lean43) .noteLine{grid-row:1/span 2}.study81:not(.lean43) .longNote81 .score81{margin:0}
  .study81:not(.lean43) .noteTop81 h3{font-size:9cqi}.study81:not(.lean43) .clock82 b{font-size:10cqi}.study81:not(.lean43) .longNote81 .scoreScroll svg{height:11cqi}
 }
 /* iPhone tumbado: solo lo que se mira al tocar. */
@@ -1380,7 +1380,7 @@ main.shell81 .name205 h1{margin:0;font-size:1.5rem;letter-spacing:-.035em;line-h
  .study81 .player>*{grid-column:1}.study81 .player>.stage{grid-column:2;grid-row:1/span 12;align-self:start;margin:0}.study81:not(.lean43) .stage{padding:12px 16px}
  .study81 .player.player h2{font-size:1.7rem}.study81 .player .method82{display:none}.dial{--tall:30svh}.lean43 .dial{--tall:30svh}.lean43 .clock205{margin-top:6px}.guide203{margin-bottom:6px;font-size:1.02rem}
  .study81 .longNote81{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:center}.study81 .noteLine{grid-row:1/span 2}.study81 .longNote81 .score81{margin:0}.study81 .longNote81 .scoreScroll svg{height:52px}
- .study81 .noteLine{grid-template-columns:auto auto;justify-content:space-between}.study81 .noteTop81 h3{font-size:2.3rem}.study81 .clock82 b{font-size:3rem}.transport{margin-top:0}.transport button{min-height:44px}.currentNoteActions{margin-top:0}.currentNoteActions button{min-height:44px}
+ .study81 .noteLine{grid-template-columns:auto auto;justify-content:space-between}.study81 :is(.noteTop81,.clock82)>span{font-size:.86rem}.study81 .noteTop81>.pair206.pair206{margin-right:7.4em}.study81 .noteTop81 h3{font-size:2.3rem}.study81 .clock82 b{font-size:3rem}.transport{margin-top:0}.transport button{min-height:44px}.currentNoteActions{margin-top:0}.currentNoteActions button{min-height:44px}
  .lean43 .stage:has(.currentNoteActions){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;align-items:center}.lean43 .stage:has(.currentNoteActions)>:not(.transport,.currentNoteActions){grid-column:1/-1}
 }
 @keyframes come202{from{opacity:0}}
@@ -1526,6 +1526,8 @@ section{border-color:transparent;background:var(--fog)}.study section.solo{paddi
 .shell81 nav[aria-label="Navegación principal"] .navRail184 button::before{content:"";position:absolute;left:50%;bottom:3px;width:34px;height:5px;margin-left:-17px;border-radius:50%;background:var(--ink);transform:scaleX(0);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
 .shell81 nav[aria-label="Navegación principal"] .navRail184 button.sel{background:none;color:var(--ink);font-weight:640}
 .shell81 nav[aria-label="Navegación principal"] .navRail184 button.sel::before{transform:none}
+.shell81 nav.navProfile184 button{position:relative}.shell81 nav.navProfile184 button::before{content:"";position:absolute;left:50%;bottom:-2px;width:30px;height:5px;margin-left:-15px;border-radius:50%;background:var(--ink);transform:scaleX(0);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.shell81 nav.navProfile184 button.sel{background:none;color:var(--ink);font-weight:640}.shell81 nav.navProfile184 button.sel::before{transform:none}
 /* Todas las secciones: una lista, como las demás. */
 .navList184.navList184.navList184{display:block}
 .navList184.navList184.navList184 button{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:16px;width:100%;min-height:52px;margin:0;padding:5px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
@@ -1643,6 +1645,10 @@ main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 /* Con una sola sesión, sus acciones menores comparten fila con la etiqueta del día. */
 .one205{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px}p.appointmentMetaB2{display:block}.one205 .daySession205{display:contents}.one205>*,.one205 .appointmentB2>*,.one205 .line205{flex:1 0 100%;min-width:0}
 .one205 .dayTitleB2{order:-3}.one205 .dayActivitiesB2{order:2}.one205 :is(.dayTag205,.appointmentActionsB2:has(>.flat:only-child)){flex:0 1 auto;margin:8px 0 -8px}.dayPaneB2 :is(.dayTag205.dayTag205,.appointmentB2.appointmentB2 .appointmentActionsB2>.flat:only-child){font-size:1rem}
+/* De Semana a Mes y al revés: aparece el calendario; en iPad, el día elegido ni parpadea. */
+.swap205>:first-child{animation:come202 .3s ease}
+@media(max-width:720px){.swap205>.dayPaneB2{animation:come202 .3s ease}.swap205 .weekPlan192>.dayPaneB2{animation:none}}
+@media(min-width:721px){.swap205>.weekPlan192{animation:none}.swap205 .weekPlan192>:not(.dayPaneB2){animation:come202 .3s ease}}
 @keyframes open205{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media(max-width:720px){
  .week205 .weekDay192.chosen{min-height:0;padding:18px 18px 0 12px;border-radius:28px 28px 0 0}.week205 .weekDay192.chosen .weekBody192{gap:4px}
@@ -1662,11 +1668,13 @@ main.shell81 :is(.entry184,.settings205)>h1{margin-bottom:18px}
 }
 @media(min-width:721px){
  .planHead200+.tabset.tabset{margin-bottom:16px}.planBar202>.tabset.tabset{flex:0 1 250px}
- .scheduleGridB2.scheduleGridB2{gap:32px;margin-top:4px}.scheduleGridB2.week205{display:block}
+ /* Semana y Mes reparten igual la pantalla: al cambiar, el día de la derecha no se mueve. */
+ .scheduleGridB2.scheduleGridB2{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 0;margin-top:4px}.scheduleGridB2.week205{display:block}
+ .scheduleGridB2:not(.week205)>:first-child{margin-right:24px}.scheduleGridB2:not(.week205)>.dayPaneB2{margin-top:12px}.monthGridB2{column-gap:0}
  .week205 .weekPlan192{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:repeat(8,max-content) minmax(32px,1fr);margin:0}
- .week205 .weekPlan192>*{grid-column:1;margin-right:28px}.week205 .weekPlan192>.weekDay192{width:auto}
- .week205 .weekPlan192>.weekDay192.chosen{margin-right:-1px;padding-right:28px;border-radius:22px 0 0 22px}
- .week205 .weekPlan192>.dayPaneB2{grid-column:2;grid-row:1/-1;align-content:flex-start;margin:12px 0 0}.dayPaneB2>*{animation:come202 .3s ease}
+ .week205 .weekPlan192>*{grid-column:1;margin-right:24px}.week205 .weekPlan192>.weekDay192{width:auto}
+ .week205 .weekPlan192>.weekDay192.chosen{margin-right:-1px;padding-right:24px;border-radius:22px 0 0 22px}
+ .week205 .weekPlan192>.dayPaneB2{grid-column:2;grid-row:1/-1;align-content:flex-start;margin:12px 0 0}.dayPaneB2>*{animation:come202 .3s ease}.swap205 .dayPaneB2>*{animation:none}
  .dayPaneB2.dayPaneB2{padding:26px 28px;border-radius:32px}
 }
 
@@ -1690,8 +1698,8 @@ main.shell81 .planCover205 h1{margin:0;font-size:clamp(2.2rem,9.6vw,3.7rem);font
 .cyclePick205 select{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;opacity:0;cursor:pointer}.cyclePick205:has(select:focus-visible){outline:3px solid #4c8f7f;outline-offset:4px}
 .cycleCover205>p{margin:12px 0 0;max-width:56ch;font-size:1.04rem;line-height:1.4}.cycleCover205>small{display:block;margin-top:8px;color:var(--field-text);font-size:1rem}
 .cycleCover205 .cycleSummary{align-items:baseline;margin:20px 0 0;font-size:1rem}.cycleCover205 .cycleSummary>*{color:var(--field-text);font-weight:450}.cycleCover205 .cycleSummary strong{margin-right:4px;color:var(--ink);font:600 2.6rem/.9 var(--digits);letter-spacing:-.02em}
-.cycleCover205 .cycleSummary progress{height:10px;border-radius:0;background:var(--track);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 4px),#0000 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 4px),#0000 0 calc(100%/var(--n)))}
-.cycleCover205 .cycleSummary progress::-webkit-progress-bar{background:var(--track)}.cycleCover205 .cycleSummary progress::-webkit-progress-value{background:var(--ink)}.cycleCover205 .cycleSummary progress::-moz-progress-bar{background:var(--ink)}
+/* Una nota por sesión del ciclo; la hecha, en tinta. */
+.cycleCover205 .beads205{display:flex;gap:2px;flex:1 0 100%;height:10px}.beads205 i{flex:1;min-width:0;border-radius:50%;background:var(--track)}.beads205 .done205{background:var(--ink)}
 .plain202>.series737{max-width:none}.planLayout.planLayout h3{font-size:1.2rem;letter-spacing:-.025em}.planLayout .row>.flat{padding-inline:0}
 .rows204.rows204>details[open]{padding-bottom:20px!important}
 .prioritybar{height:8px;border-radius:4px}.pr-0{background:var(--ink)}.pr-1{background:var(--track)}.pr-2{background:var(--sage)}
@@ -2003,7 +2011,8 @@ input[type=radio]:not(#x){-webkit-appearance:none;appearance:none;flex:none;box-
 /* Con el texto grande del sistema, lo que no cabe baja de línea en vez de cortarse. */
 @media(max-width:600px){.evolutionB4>.evoFilterB4 .evoFilterTopB4:not(:has(.evoDatesB4)){display:flex;flex-wrap:wrap;justify-content:space-between}.evoFilterTopB4>.evoPeriodB4{flex:1 1 9.5rem}.evoFilterTopB4>:not(.evoPeriodB4){flex:none}}
 /* Dos datos en una línea: si no caben, baja el segundo entero. */
-.pair206>i{font-style:normal;white-space:nowrap}
+/* «Nota 1 de 3 · 60 BPM» aprovecha también lo que le sobra a «Después, Do5»: una línea siempre que quepa. */
+.noteTop81>.pair206.pair206{grid-area:3/1/4/3;margin-right:7.9em}.pair206>i{font-style:normal;white-space:nowrap}
 /* Una acción que todavía no se puede hacer dice por qué, y se tiene que poder leer. */
 .dark.dark:disabled{opacity:1;background:var(--fog);color:var(--muted)}
 /* La fecha y «Filtros» respiran cuando hay sitio. */
@@ -2029,6 +2038,6 @@ textarea{vertical-align:bottom}
 @media(min-width:600px){.w71 .w75footer:has(>.flat){grid-template-columns:auto minmax(0,1fr);gap:8px 20px}.w71 .w75footer>.flat{white-space:nowrap}}
 @media(min-width:721px) and (max-width:833px){.kinds205{gap:6px}.kinds205>button{padding-inline:0;font-size:.95rem;letter-spacing:-.02em}}
 /* «Septiembre de 2026» cabe en una línea también en iPad vertical y en el mini. */
-@media(min-width:721px) and (max-width:833px){.scheduleGridB2 .calendarB2:not(.weekB2) .calendarHeadB2 h2{font-size:calc(5.28vw - 21px)}}
+@media(min-width:721px) and (max-width:860px){.scheduleGridB2 .calendarB2:not(.weekB2) .calendarHeadB2 h2{font-size:min(1.42rem,calc(5.18vw - 21.4px))}}
 /* El mes del Diario mide lo mismo que el de Plan, y «Filtros» está en la misma esquina que en Historial. */
 .agenda205.agenda205{margin-top:0}.agenda205 .calendarB2{margin:0;padding:0}@media(max-width:720px){.agenda205.agenda205{margin-top:-8px}}.evolutionB4>.evoFilterB4>details:first-child>summary{width:max-content;margin-left:auto}

@@ -11,15 +11,18 @@ async function journey(browser,[name,device]){
  const mobile=options.viewport.width<=720,rail=p.locator('nav').first(),tab=x=>rail.getByRole('button',{name:x}).first(),button=x=>p.getByRole('button',{name:x}).first(),title=x=>p.getByRole('heading',{name:x,level:1,exact:true}).waitFor()
  let n=0;const look=async x=>{await p.waitForTimeout(120);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),x+' desborda');if(shots)await p.screenshot({path:path.join(shots,'navegacion-'+name.replace(' ','-')+'-'+(++n)+'.png')})}
  // Comprueba que el destino activo se ve entero dentro de la barra.
- const centred=async()=>assert(await p.evaluate(()=>{const b=document.querySelector('.navRail184'),r=b.getBoundingClientRect(),a=b.querySelector('[aria-current]').getBoundingClientRect();return a.left>=r.left-1&&a.right<=r.right+1}),'destino activo fuera de la barra')
+ const centred=async()=>{let whole=false;for(let i=0;i<30&&!whole;i++){whole=await p.evaluate(()=>{const b=document.querySelector('.navRail184'),r=b.getBoundingClientRect(),a=b.querySelector('[aria-current]').getBoundingClientRect();return a.left>=r.left-1&&a.right<=r.right+1});if(!whole)await p.waitForTimeout(50)}assert(whole,'destino activo fuera de la barra')}
+ // Si ya se veía entero, la barra no se mueve: lo tocado se queda bajo el dedo.
+ const held=async(l,x)=>{const at=()=>l.evaluate(e=>{const b=e.closest('.navRail184').getBoundingClientRect(),r=e.getBoundingClientRect();return [r.left,r.left>=b.left&&r.right<=b.right]}),[left,whole]=await at();await l.click();if(whole){await p.waitForTimeout(350);assert(Math.abs((await at())[0]-left)<1,'la barra se mueve al tocar '+x)}return whole}
  try{
   await p.goto(page);await tab('Inicio').waitFor({timeout:20000})
   if(!mobile)assert(await p.evaluate(()=>{const b=document.querySelector('.navRail184');return b.scrollWidth<=b.clientWidth}),'los ocho destinos no caben')
-  for(const x of names){
-   await tab(x).click();await title(heading[x]||x);await look(x);await centred()
+  let still=0;for(const x of names){
+   if(await held(tab(x),x))still++;await title(heading[x]||x);await look(x);await centred()
    assert.equal(await rail.locator('[aria-current]').count(),1);assert.equal((await rail.locator('[aria-current]').innerText()).trim(),x)
    if(options.hasTouch){const small=await p.evaluate(()=>[...document.querySelectorAll('header button,.entry184 button')].filter(e=>e.checkVisibility()&&e.getBoundingClientRect().height<43.5).map(e=>e.innerText));assert.deepEqual(small,[],x+' tiene zonas pequeñas')}
   }
+  assert(still>=(mobile?options.viewport.width<346?3:4:8),'solo '+still+' destinos se tocan sin mover la barra')
   // «Biblioteca» sigue sirviendo como nombre.
   await tab('Biblioteca').click();await title('Métodos')
   if(mobile){

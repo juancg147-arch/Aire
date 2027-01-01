@@ -17,7 +17,14 @@ export function MainNav({current,visit,children}:{current:string;visit:Visit;chi
  const rail=useRef<HTMLDivElement>(null),all=useRef<HTMLButtonElement>(null),opened=useRef(false),[open,O]=useState(false)
  // Al cerrar la lista, el teclado y el lector siguen donde estaban.
  useEffect(()=>{if(opened.current&&!open)all.current?.focus();opened.current=open},[open])
- useEffect(()=>{const box=rail.current,at=box?.querySelector<HTMLElement>('[aria-current]');if(box)box.scrollLeft=at?at.offsetLeft-(box.clientWidth-at.offsetWidth)/2:0},[current])
+ // La barra solo se mueve si el destino no se ve entero, y lo justo: lo que se ha tocado se queda bajo el dedo.
+ const moved=useRef(false)
+ useEffect(()=>{
+  const box=rail.current,at=box?.querySelector<HTMLElement>('[aria-current]'),smooth=moved.current&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+  moved.current=true;if(!box||!at)return
+  const css=getComputedStyle(box),r=box.getBoundingClientRect(),a=at.getBoundingClientRect(),by=a.left<r.left?a.left-r.left-parseFloat(css.paddingLeft):a.right>r.right?a.right-r.right+parseFloat(css.paddingRight):0
+  if(by)box.scrollBy({left:by,behavior:smooth?'smooth':'auto'})
+ },[current])
  return <><nav aria-label="Navegación principal"><div className="navRail184" ref={rail}>{children}</div><button ref={all} className="navAll184" aria-haspopup="dialog" aria-label="Todas las secciones" onClick={()=>O(true)}><LayoutGrid size={21} aria-hidden="true"/>Todas</button></nav>
  {open&&<Sheet title="Todas las secciones" close={()=>O(false)}><div className="navList184">{everywhere.map(x=><button key={x.id} aria-current={current===x.id?'page':undefined} className={current===x.id?'sel':''} onClick={()=>{O(false);visit(x.id)}}><NavIcon id={x.id}/><span><b>{x.label}</b><small>{x.about}</small></span></button>)}</div></Sheet>}</>
 }
