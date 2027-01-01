@@ -1,5 +1,6 @@
 // @ts-nocheck
 'use client'
+import {readStudyView,rememberStudyView} from './study-view.mjs'
 import {keepAwake} from './app-shell.mjs'
 import {dayText,many} from './words.mjs'
 import {studyTrace} from './week-trace.mjs'
@@ -107,7 +108,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  const active=running(d),[tmp,T]=useState(()=>begin(c,p,undefined,occurrence)),s=active||tmp
  s.flexClock=true
  const [lastEdit,remember]=useState(null)
- const [noteView,NV]=useState(0),[mode,V]=useState(0),[addGroup,AG]=useState(null),[modal,M]=useState(()=>active&&!active.timer.at&&active.results.every(x=>x.done)?'end':''),[now,N]=useState(Date.now())
+ const [noteView,NV]=useState(0),[mode,V]=useState(()=>readStudyView()),[addGroup,AG]=useState(null),[modal,M]=useState(()=>active&&!active.timer.at&&active.results.every(x=>x.done)?'end':''),[now,N]=useState(Date.now())
  const ownSound=useRef(null),audio=studySound||ownSound,last=useRef(''),j=s.focus,b=s.items[j],r=s.results[j],list=useMemo(()=>logs(d.sessions),[d]),check=useMemo(()=>b?openCheck(d,today(),b,r):null,[d,b])
  const spans=periods(s),v=b?frame(s,Math.max(now,s.timer.at)):null,t=v?.t,q=v?.q,paused=v?.pause
  const series=!paused&&q?.enabled,route=b&&long(b)?v.route||noteRoute(b,r):null,seq=route?.map(x=>x.note),note=seq?.[Math.min(q.i,q.count-1)],done=s.results.filter(x=>x.done).length
@@ -137,6 +138,8 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  },[v?.reason,q?.i,q?.resting,s.timer.at])
  function commit(){if(!active){s.date=today();d.sessions.push(s)};delete d.chosen;N(Date.now());update()}
  function stop(){freeze(s);delete s.notice}
+ // Only an explicit change of view updates the device preference. Internal navigation can still reveal the clock.
+ function chooseView(index){rememberStudyView(index);V(index)}
  function leave(){if(active){stop();commit()}close();onLeave?onLeave():go(5)}
  function open(name){if(active){stop();update()}M(name)}
  function jumpTo(i,reset=false){if(i%2&&!spans[i])i++;jump(s,i,reset);delete s.notice;commit()}
@@ -338,9 +341,9 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  {mode!==2&&<div className="mobileNext82">{nextPreview}</div>}
  {mode!==2&&!paused&&route&&<section className="routeCard"><div className="row"><b>Recorrido de la sesión</b><button onClick={()=>open('notes')}><SlidersHorizontal size={16}/>Editar</button></div><p>{route.filter(x=>x.mark==='Bien').length} bien · {route.filter(x=>x.mark==='Revisar').length} revisar · {route.filter(x=>x.mark==='Omitida').length} omitidas · {route.filter(x=>x.mark==='Descartada').length} descartadas</p><details><summary>Ver las {route.length} notas</summary><div className="markgrid">{route.map((a,i)=><button key={a.id} className={i===q.i?'soft':''} onClick={()=>{stop();flagNote(b,r,i,a.mark==='Bien'?'Revisar':a.mark==='Revisar'?'Omitida':a.mark==='Omitida'?'Descartada':a.mark==='Descartada'?'':'Bien');commit()}}><small>{i+1}</small><MiniStaff note={a.note}/>{a.note}<span>{a.mark||'—'}</span><span>{a.actualOn!=null||a.actualOff!=null?secondsText(a.actualOn)+' / '+secondsText(a.actualOff):a.on+'s previstos'}</span></button>)}</div>{!!r.noteRoute&&<button className="wide" onClick={()=>{if(confirm('¿Usar el recorrido de hoy como nueva plantilla, sin resultados ni tiempos reales?'))saveRoute(noteRoute(b,r),true)}}>Guardar recorrido como plantilla</button>}</details></section>}
  {!paused&&!lean&&<section id="result" className="target">{active?<><p className="note">Reloj · {clock(v.elapsed)}{series&&' · '+v.play+' s tocando y '+v.rest+' s de pausa'}</p><button className="soft wide" onClick={()=>open('result')}>{r.done?'Editar resultado':'Registrar resultado'}</button></>:<button className="wide" onClick={commit}>Registrar sin iniciar el reloj</button>}</section>}
- {!lean&&<details className="navExercises"><summary>Navegar por la sesión</summary><div className="grid"><button disabled={!j} onClick={()=>focus(j-1)}>Anterior</button><button disabled={!next} onClick={()=>focus(j+1)}>Siguiente</button></div><button className="wide" onClick={()=>V(1)}>Ver todos los ejercicios</button></details>}</div>
- return <div className={'study81 '+(paused?'rest81 ':'')+(active?'live43 ':'')+(lean?'lean43':'')}>{lean?<div className="row focusHead43"><small>{sectionName(s,b.group)} · {j+1}/{s.items.length}{!paused&&' · quedan '+clock(Math.max(0,t.left))}</small><button onClick={()=>V(0)}>Salir de Foco</button></div>:header}
- {!lean&&<div className="studybar"><Tabs values={['Guiado','Lista','Foco']} index={mode} set={V}/>{control}</div>}
+ {!lean&&<details className="navExercises"><summary>Navegar por la sesión</summary><div className="grid"><button disabled={!j} onClick={()=>focus(j-1)}>Anterior</button><button disabled={!next} onClick={()=>focus(j+1)}>Siguiente</button></div><button className="wide" onClick={()=>chooseView(1)}>Ver todos los ejercicios</button></details>}</div>
+ return <div className={'study81 '+(paused?'rest81 ':'')+(active?'live43 ':'')+(lean?'lean43':'')}>{lean?<div className="row focusHead43"><button className="flat" onClick={leave} aria-label={'Volver a '+returnLabel+(active?' y pausar estudio':'')}><ChevronLeft size={20}/></button><small>{sectionName(s,b.group)} · {j+1}/{s.items.length}{!paused&&' · quedan '+clock(Math.max(0,t.left))}</small><button onClick={()=>chooseView(0)}>Salir de Foco</button></div>:header}
+ {!lean&&<div className="studybar"><Tabs values={['Guiado','Lista','Foco']} index={mode} set={chooseView}/>{control}</div>}
 
  {!active&&mode===0&&<div className="startStrip"><div><b>{many(s.items.length,'ejercicio')} · {total(s)} min</b><span>{minutes(s)} min de estudio + {total(s)-minutes(s)} min de descanso</span></div><button className="dark" onClick={toggle}><Play size={18} fill="currentColor"/>Iniciar estudio</button></div>}
  {!done&&!live&&mode===0&&<details className="before717"><summary>Antes de tocar · opcional</summary>{fields(s,'intention before',active?update:()=>T({...s}))}</details>}
@@ -350,7 +353,7 @@ export function Study({studySound,d,c,p,update,fields,desc,go,editPlan,copy,repo
  {minutes(s)>50&&rehearsalOn(d,today())&&<p className="hint">Hoy tienes un ensayo en la agenda. Si te conviene, elige en Plan una sesión más corta.</p>}
  {mode===2?<div className="focusMode">{core}</div>:mode===0?<div className="study"><aside>{playlist}</aside><div className="exerciseColumn">{core}{help}</div></div>:<div className="narrow">
  {live&&<button className="wide dark" onClick={()=>V(0)}>{title} · {clock(time)} · Ver reloj</button>}
- {s.items.map((x,i)=><section key={i}>{head(x,i)}<div className="row"><small>{i+1} · {categories[x.c]} · {x.min} min</small><button aria-label={"Guiado · "+x.method+" · "+(i+1)} onClick={()=>focus(i)}><Clock3 size={16}/>Guiado</button></div><Identity b={x} r={s.results[i]}/>
+ {s.items.map((x,i)=><section key={i}>{head(x,i)}<div className="row"><small>{i+1} · {categories[x.c]} · {x.min} min</small><button aria-label={"Guiado · "+x.method+" · "+(i+1)} onClick={()=>{chooseView(0);focus(i)}}><Clock3 size={16}/>Guiado</button></div><Identity b={x} r={s.results[i]}/>
  {active&&i===j?<>{long(x)&&<button className="wide" onClick={()=>open('notes')}>Editar recorrido real</button>}<button className="soft wide" onClick={()=>open('result')}>{r.done?'Editar resultado':'Registrar resultado'}</button></>:<button className="wide" onClick={()=>{stop();if(t.pos!==x.group*2)jump(s,x.group*2);s.focus=i;commit()}}>{s.results[i].done?'✓ Revisar resultado':'Registrar'}</button>}</section>)}
  <button className="wide" onClick={()=>open('queue')}>Organizar sesión</button></div>}
  {active&&<div className="studyDock81"><button aria-label="Opciones para cerrar la sesión" onClick={()=>open('end')}><ChevronLeft size={20}/>Finalizar</button><button className="dark" disabled={paused?t.left<=0:series&&q.i>=q.count} onClick={toggle}>{live?<Pause size={20}/>:<Play size={20}/>} <span>{live?'Pausar':paused?'Descansar':'Seguir'}<small>{clock(paused?time:series&&q.i>=q.count?0:time)}{!paused&&!series&&v.over?' extra':''}</small></span></button><button onClick={()=>{if(paused&&t.left<=0)jumpTo(t.pos+1);else if(!paused)open('result');else jumpTo(t.pos+1)}}>{paused?'Siguiente':'Resultado'}<ChevronRight size={19}/></button></div>}
