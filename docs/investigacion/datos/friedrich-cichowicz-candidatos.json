@@ -1,0 +1,2222 @@
+{
+ "format": "research-candidates-1",
+ "status": "preparatory-only; not application input",
+ "base": "90f334cc46e827ea3122ad6fb7f1a11c2a948106",
+ "method": {
+  "RF": "Vincent Cichowicz – Long Tone Studies, corta asociada a Reinhold Friedrich, 3 PDF; edición no certificada",
+  "VC": "Copia VC I–II 20 PDF, 19 contenidos, PDF6 vacía, copyright indicado 1965"
+ },
+ "sources": [
+  {
+   "report": 39,
+   "pr": 224,
+   "sha": "d2e1c72ab24214587ee4c2e8012f1631ca0ca4a3",
+   "path": "docs/investigacion/39-cichowicz-friedrich-inventario.md"
+  }
+ ],
+ "limits": [
+  "RF y VC mantienen identidades independientes; no se ha demostrado coincidencia literal ni equivalencia de condiciones, ni se reconstruye material.",
+  "18 frases RF y 124 VC: los grupos y frases no son altas independientes. RF sin métrica fija no equiparar con pulso aproximado VC; este valor documental no se prescribe.",
+  "Preferencia personal: Friedrich breve base, VC opción de complemento; no asignar final de frase o registro personal automáticamente.",
+  "V documentado anteriormente, H hipótesis no activada. No fijar dosis ni ordenar por supuesta dificultad."
+ ],
+ "profiles": [
+  {
+   "id": "RF",
+   "status": "H",
+   "goal": "Continuidad del flujo y homogeneidad al recorrer la frase.",
+   "compare": "Frase/tramo, registro efectivamente tocado, entrada, llegada y retorno; no imponer métrica fija ni alargar la respiración.",
+   "ifSuccess": "Otra frase o zona cómoda, o mantener material que funciona.",
+   "ifDifficult": "Acotar el tramo y observar dónde cae continuidad/sonido.",
+   "physical": "Duración de frase, zonas trabajadas, esfuerzo y recuperación."
+  },
+  {
+   "id": "VC",
+   "status": "H",
+   "goal": "Continuidad de flujo y control de contorno/dinámica en grupo elegido.",
+   "compare": "Grupo, frase, unidad de pulso y dinámica si relevantes, zona real, calidad antes y después.",
+   "ifSuccess": "Otra frase/grupo por finalidad específica, no por calendario.",
+   "ifDifficult": "Acotar extensión o conservar grupo de referencia; no extrapolar equivalencia con RF.",
+   "physical": "Longitud, exposición por zona y dinámica."
+  }
+ ],
+ "rf": [
+  {
+   "recordKey": "RF-01",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "systems": "1",
+    "observation": "Frase inicial, breve y de extensión contenida"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Referencia de centro, inicio y final"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-02",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "systems": "2",
+    "observation": "Recorrido algo más prolongado"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Conservar continuidad al ampliar"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-03",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "systems": "3",
+    "observation": "Arco más amplio y diferente zona"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Comparar homogeneidad entre alturas"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-04",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "systems": "4",
+    "observation": "Continúa ampliación del recorrido"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Mantener sonido de vuelta tras el arco"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-05",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "systems": "5",
+    "observation": "Frase más larga; cambio de zona"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Observar continuidad al llegar y descender"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-06",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "systems": "6",
+    "observation": "Mayor exposición por longitud y amplitud"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Escuchar calidad al final, no solo al inicio"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-07",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "systems": "7",
+    "observation": "Última frase de página, recorrido aún más amplio"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Valorar respuesta de regreso y elegir si continuar"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-08",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "systems": "1",
+    "observation": "Continúa el desarrollo de los arcos"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Comparar con fragmento conocido, sin imponer completar"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-09",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "systems": "2",
+    "observation": "Arco mayor, otro contexto tonal"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Conservar uniformidad y centro"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-10",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "systems": "3",
+    "observation": "Desarrollo más extenso de la frase"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Evaluar calidad al entrar en registro superior"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-11",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "systems": "4",
+    "observation": "Mayor longitud y zona superior"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Separar respuesta alta de continuidad al bajar"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-12",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "systems": "5",
+    "observation": "Amplía la trayectoria de registro"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Comprobar retorno sin aumentar velocidad"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-13",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "systems": "6",
+    "observation": "Exposición amplia en ambas direcciones"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Observar facilidad, sonido y retorno"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-14",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "systems": "7",
+    "observation": "Última frase de página, arco largo"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Decidir si hay motivo para ampliar en vez de insistir"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-15",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "systems": "1",
+    "observation": "Frase extensa en un solo sistema; zona alta visible"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Referencia opcional de calidad y amplitud"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-16",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "systems": "2–3",
+    "observation": "Frase que continúa en segundo sistema, descenso extendido; anotaciones"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Separar exploración de grave/retorno frente a respuesta alta"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-17",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "systems": "4–5",
+    "observation": "Frase en dos sistemas con extremo grave más extendido"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Seleccionar tramo conforme a intención y respuesta"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "RF-18",
+   "parent": "RF",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "systems": "6–7",
+    "observation": "Última frase de dos sistemas; mayor extensión visible"
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "No convertir en meta obligatoria; distinguir tramo real y vuelta"
+   },
+   "reconciliation": {
+    "guideKey": [
+     "fr",
+     "Frases de flujo",
+     "1–3"
+    ],
+    "action": "detail-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  }
+ ],
+ "vc": [
+  {
+   "recordKey": "VC-I-A",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "1 / 11",
+    "phraseCount": 7,
+    "sourcePulseApprox": "50",
+    "observation": "Frases breves de centro y vuelta, arco dinámico."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Comprobar continuidad, estabilidad de entrada y final sin ampliar zona."
+   },
+   "reconciliation": {
+    "guideKey": [
+     "vc",
+     "VC 1 · grupo A",
+     "1"
+    ],
+    "action": "reuse-existing-guide",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-I-B",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "2 / 12",
+    "phraseCount": 7,
+    "sourcePulseApprox": "50",
+    "observation": "Arco de mayor recorrido que A; misma organización de matiz."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Mantener homogeneidad al añadir recorrido, observando la llegada."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-I-C",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "3 / 13",
+    "phraseCount": 7,
+    "sourcePulseApprox": "56",
+    "observation": "El recorrido y la longitud crecen; mismo tipo de ligadura."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Observar continuidad en parte central y vuelta."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-I-D",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "4 / 14",
+    "phraseCount": 7,
+    "sourcePulseApprox": "56",
+    "observation": "Extensión del arco frente a C sin cambio de pulso impreso."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Comparar exigencia de la frase sin confundir con velocidad."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-I-E",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "5 / 15",
+    "phraseCount": 7,
+    "sourcePulseApprox": "60",
+    "observation": "Arco más amplio y extenso."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Registrar cómo cambia la calidad en la llegada y retorno."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-I-F",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "7 / 16",
+    "phraseCount": 7,
+    "sourcePulseApprox": "60",
+    "observation": "Amplía el recorrido de E, manteniendo el pulso indicado."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Evaluar calidad mantenida con mayor longitud de frase."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-I-G",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "8 / 17",
+    "phraseCount": 7,
+    "sourcePulseApprox": "72",
+    "observation": "Extensión y pulso distinto respecto a F."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Separar observación de longitud, registro y pulso."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-I-H",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "9 / 18",
+    "phraseCount": 7,
+    "sourcePulseApprox": "72",
+    "observation": "Amplía la zona superior del arco; algunas marcas manuscritas."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Comprobar transición hacia registro superior y regreso; no convertir anotaciones privadas en indicación editorial."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-I-I",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "10 / 19",
+    "phraseCount": 7,
+    "sourcePulseApprox": "72",
+    "observation": "Arco de mayor extensión; marcas manuscritas aisladas."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Contrastar calidad del punto alto y del retorno."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-I-J",
+   "parent": "VC-I",
+   "source": {
+    "status": "V",
+    "locator": "11 / 20",
+    "phraseCount": 7,
+    "sourcePulseApprox": "80",
+    "observation": "Último grupo de VC I en la copia, frase amplia."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Elegir tramo conocido y no equiparar llegar al extremo con dominar la frase."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-II-A",
+   "parent": "VC-II",
+   "source": {
+    "status": "V",
+    "locator": "12 / 21",
+    "phraseCount": 6,
+    "sourcePulseApprox": "60",
+    "observation": "Nuevo bloque, patrón con reiteración y retorno; no es I/A."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Establecer referencia propia de continuidad en otro recorrido."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-II-B",
+   "parent": "VC-II",
+   "source": {
+    "status": "V",
+    "locator": "13 / 22",
+    "phraseCount": 6,
+    "sourcePulseApprox": "60",
+    "observation": "Más recorrido que II/A, con ligadura extensa."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Comparar control de la llegada manteniendo pulso y zona comparable."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-II-C",
+   "parent": "VC-II",
+   "source": {
+    "status": "V",
+    "locator": "14 / 23",
+    "phraseCount": 6,
+    "sourcePulseApprox": "80",
+    "observation": "Recorrido más extendido de la primera familia de II."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Separar longitud y pulso del esfuerzo; comprobar estabilidad en toda la frase."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-II-D",
+   "parent": "VC-II",
+   "source": {
+    "status": "V",
+    "locator": "15 / 24",
+    "phraseCount": 6,
+    "sourcePulseApprox": "60",
+    "observation": "Cambia a un contorno de retornos recurrentes."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Observar igualdad de los enlaces reiterados, no tratar D como mera expansión de C."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-II-E",
+   "parent": "VC-II",
+   "source": {
+    "status": "V",
+    "locator": "16 / 25",
+    "phraseCount": 6,
+    "sourcePulseApprox": "72",
+    "observation": "Amplía el tipo de recorrido de D."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Mantener continuidad en transiciones repetidas y regreso."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-II-F",
+   "parent": "VC-II",
+   "source": {
+    "status": "V",
+    "locator": "17 / 26",
+    "phraseCount": 6,
+    "sourcePulseApprox": "56",
+    "observation": "Otra configuración de arco, retorno y final, con pulso más lento."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Comprobar respuesta con un nuevo recorrido; menor pulso no presume menor carga."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-II-G",
+   "parent": "VC-II",
+   "source": {
+    "status": "V",
+    "locator": "18 / 27",
+    "phraseCount": 6,
+    "sourcePulseApprox": "60",
+    "observation": "Amplía la trayectoria de F."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Evaluar homogeneidad en transición y final."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-II-H",
+   "parent": "VC-II",
+   "source": {
+    "status": "V",
+    "locator": "19 / 28",
+    "phraseCount": 6,
+    "sourcePulseApprox": "60",
+    "observation": "Recorrido más amplio; misma cifra impresa de referencia que G."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Contrastar el cambio de zona con la velocidad constante."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "VC-II-I",
+   "parent": "VC-II",
+   "source": {
+    "status": "V",
+    "locator": "20 / 29",
+    "phraseCount": 6,
+    "sourcePulseApprox": "80",
+    "observation": "Último grupo de VC II en la copia; frase extensa."
+   },
+   "hypothesis": {
+    "status": "H",
+    "goal": "Separar amplitud, retorno y pulso; no inferir que agota el método completo."
+   },
+   "reconciliation": {
+    "guideKey": null,
+    "action": "catalogue-check-candidate",
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  }
+ ],
+ "children": [
+  {
+   "recordKey": "VC-I-A-01",
+   "parent": "VC-I-A",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-A-02",
+   "parent": "VC-I-A",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-A-03",
+   "parent": "VC-I-A",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-A-04",
+   "parent": "VC-I-A",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-A-05",
+   "parent": "VC-I-A",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-A-06",
+   "parent": "VC-I-A",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-A-07",
+   "parent": "VC-I-A",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-B-01",
+   "parent": "VC-I-B",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-B-02",
+   "parent": "VC-I-B",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-B-03",
+   "parent": "VC-I-B",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-B-04",
+   "parent": "VC-I-B",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-B-05",
+   "parent": "VC-I-B",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-B-06",
+   "parent": "VC-I-B",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-B-07",
+   "parent": "VC-I-B",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-C-01",
+   "parent": "VC-I-C",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-C-02",
+   "parent": "VC-I-C",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-C-03",
+   "parent": "VC-I-C",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-C-04",
+   "parent": "VC-I-C",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-C-05",
+   "parent": "VC-I-C",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-C-06",
+   "parent": "VC-I-C",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-C-07",
+   "parent": "VC-I-C",
+   "source": {
+    "status": "V",
+    "pdf": 3,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-D-01",
+   "parent": "VC-I-D",
+   "source": {
+    "status": "V",
+    "pdf": 4,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-D-02",
+   "parent": "VC-I-D",
+   "source": {
+    "status": "V",
+    "pdf": 4,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-D-03",
+   "parent": "VC-I-D",
+   "source": {
+    "status": "V",
+    "pdf": 4,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-D-04",
+   "parent": "VC-I-D",
+   "source": {
+    "status": "V",
+    "pdf": 4,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-D-05",
+   "parent": "VC-I-D",
+   "source": {
+    "status": "V",
+    "pdf": 4,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-D-06",
+   "parent": "VC-I-D",
+   "source": {
+    "status": "V",
+    "pdf": 4,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-D-07",
+   "parent": "VC-I-D",
+   "source": {
+    "status": "V",
+    "pdf": 4,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-E-01",
+   "parent": "VC-I-E",
+   "source": {
+    "status": "V",
+    "pdf": 5,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-E-02",
+   "parent": "VC-I-E",
+   "source": {
+    "status": "V",
+    "pdf": 5,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-E-03",
+   "parent": "VC-I-E",
+   "source": {
+    "status": "V",
+    "pdf": 5,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-E-04",
+   "parent": "VC-I-E",
+   "source": {
+    "status": "V",
+    "pdf": 5,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-E-05",
+   "parent": "VC-I-E",
+   "source": {
+    "status": "V",
+    "pdf": 5,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-E-06",
+   "parent": "VC-I-E",
+   "source": {
+    "status": "V",
+    "pdf": 5,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-E-07",
+   "parent": "VC-I-E",
+   "source": {
+    "status": "V",
+    "pdf": 5,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-F-01",
+   "parent": "VC-I-F",
+   "source": {
+    "status": "V",
+    "pdf": 7,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-F-02",
+   "parent": "VC-I-F",
+   "source": {
+    "status": "V",
+    "pdf": 7,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-F-03",
+   "parent": "VC-I-F",
+   "source": {
+    "status": "V",
+    "pdf": 7,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-F-04",
+   "parent": "VC-I-F",
+   "source": {
+    "status": "V",
+    "pdf": 7,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-F-05",
+   "parent": "VC-I-F",
+   "source": {
+    "status": "V",
+    "pdf": 7,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-F-06",
+   "parent": "VC-I-F",
+   "source": {
+    "status": "V",
+    "pdf": 7,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-F-07",
+   "parent": "VC-I-F",
+   "source": {
+    "status": "V",
+    "pdf": 7,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-G-01",
+   "parent": "VC-I-G",
+   "source": {
+    "status": "V",
+    "pdf": 8,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-G-02",
+   "parent": "VC-I-G",
+   "source": {
+    "status": "V",
+    "pdf": 8,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-G-03",
+   "parent": "VC-I-G",
+   "source": {
+    "status": "V",
+    "pdf": 8,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-G-04",
+   "parent": "VC-I-G",
+   "source": {
+    "status": "V",
+    "pdf": 8,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-G-05",
+   "parent": "VC-I-G",
+   "source": {
+    "status": "V",
+    "pdf": 8,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-G-06",
+   "parent": "VC-I-G",
+   "source": {
+    "status": "V",
+    "pdf": 8,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-G-07",
+   "parent": "VC-I-G",
+   "source": {
+    "status": "V",
+    "pdf": 8,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-H-01",
+   "parent": "VC-I-H",
+   "source": {
+    "status": "V",
+    "pdf": 9,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-H-02",
+   "parent": "VC-I-H",
+   "source": {
+    "status": "V",
+    "pdf": 9,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-H-03",
+   "parent": "VC-I-H",
+   "source": {
+    "status": "V",
+    "pdf": 9,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-H-04",
+   "parent": "VC-I-H",
+   "source": {
+    "status": "V",
+    "pdf": 9,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-H-05",
+   "parent": "VC-I-H",
+   "source": {
+    "status": "V",
+    "pdf": 9,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-H-06",
+   "parent": "VC-I-H",
+   "source": {
+    "status": "V",
+    "pdf": 9,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-H-07",
+   "parent": "VC-I-H",
+   "source": {
+    "status": "V",
+    "pdf": 9,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-I-01",
+   "parent": "VC-I-I",
+   "source": {
+    "status": "V",
+    "pdf": 10,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-I-02",
+   "parent": "VC-I-I",
+   "source": {
+    "status": "V",
+    "pdf": 10,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-I-03",
+   "parent": "VC-I-I",
+   "source": {
+    "status": "V",
+    "pdf": 10,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-I-04",
+   "parent": "VC-I-I",
+   "source": {
+    "status": "V",
+    "pdf": 10,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-I-05",
+   "parent": "VC-I-I",
+   "source": {
+    "status": "V",
+    "pdf": 10,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-I-06",
+   "parent": "VC-I-I",
+   "source": {
+    "status": "V",
+    "pdf": 10,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-I-07",
+   "parent": "VC-I-I",
+   "source": {
+    "status": "V",
+    "pdf": 10,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-J-01",
+   "parent": "VC-I-J",
+   "source": {
+    "status": "V",
+    "pdf": 11,
+    "system": "1 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-J-02",
+   "parent": "VC-I-J",
+   "source": {
+    "status": "V",
+    "pdf": 11,
+    "system": "2 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-J-03",
+   "parent": "VC-I-J",
+   "source": {
+    "status": "V",
+    "pdf": 11,
+    "system": "3 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-J-04",
+   "parent": "VC-I-J",
+   "source": {
+    "status": "V",
+    "pdf": 11,
+    "system": "4 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-J-05",
+   "parent": "VC-I-J",
+   "source": {
+    "status": "V",
+    "pdf": 11,
+    "system": "5 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-J-06",
+   "parent": "VC-I-J",
+   "source": {
+    "status": "V",
+    "pdf": 11,
+    "system": "6 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-I-J-07",
+   "parent": "VC-I-J",
+   "source": {
+    "status": "V",
+    "pdf": 11,
+    "system": "7 de 7"
+   }
+  },
+  {
+   "recordKey": "VC-II-A-01",
+   "parent": "VC-II-A",
+   "source": {
+    "status": "V",
+    "pdf": 12,
+    "system": "1 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-A-02",
+   "parent": "VC-II-A",
+   "source": {
+    "status": "V",
+    "pdf": 12,
+    "system": "2 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-A-03",
+   "parent": "VC-II-A",
+   "source": {
+    "status": "V",
+    "pdf": 12,
+    "system": "3 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-A-04",
+   "parent": "VC-II-A",
+   "source": {
+    "status": "V",
+    "pdf": 12,
+    "system": "4 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-A-05",
+   "parent": "VC-II-A",
+   "source": {
+    "status": "V",
+    "pdf": 12,
+    "system": "5 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-A-06",
+   "parent": "VC-II-A",
+   "source": {
+    "status": "V",
+    "pdf": 12,
+    "system": "6 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-B-01",
+   "parent": "VC-II-B",
+   "source": {
+    "status": "V",
+    "pdf": 13,
+    "system": "1 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-B-02",
+   "parent": "VC-II-B",
+   "source": {
+    "status": "V",
+    "pdf": 13,
+    "system": "2 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-B-03",
+   "parent": "VC-II-B",
+   "source": {
+    "status": "V",
+    "pdf": 13,
+    "system": "3 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-B-04",
+   "parent": "VC-II-B",
+   "source": {
+    "status": "V",
+    "pdf": 13,
+    "system": "4 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-B-05",
+   "parent": "VC-II-B",
+   "source": {
+    "status": "V",
+    "pdf": 13,
+    "system": "5 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-B-06",
+   "parent": "VC-II-B",
+   "source": {
+    "status": "V",
+    "pdf": 13,
+    "system": "6 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-C-01",
+   "parent": "VC-II-C",
+   "source": {
+    "status": "V",
+    "pdf": 14,
+    "system": "1 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-C-02",
+   "parent": "VC-II-C",
+   "source": {
+    "status": "V",
+    "pdf": 14,
+    "system": "2 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-C-03",
+   "parent": "VC-II-C",
+   "source": {
+    "status": "V",
+    "pdf": 14,
+    "system": "3 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-C-04",
+   "parent": "VC-II-C",
+   "source": {
+    "status": "V",
+    "pdf": 14,
+    "system": "4 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-C-05",
+   "parent": "VC-II-C",
+   "source": {
+    "status": "V",
+    "pdf": 14,
+    "system": "5 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-C-06",
+   "parent": "VC-II-C",
+   "source": {
+    "status": "V",
+    "pdf": 14,
+    "system": "6 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-D-01",
+   "parent": "VC-II-D",
+   "source": {
+    "status": "V",
+    "pdf": 15,
+    "system": "1 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-D-02",
+   "parent": "VC-II-D",
+   "source": {
+    "status": "V",
+    "pdf": 15,
+    "system": "2 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-D-03",
+   "parent": "VC-II-D",
+   "source": {
+    "status": "V",
+    "pdf": 15,
+    "system": "3 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-D-04",
+   "parent": "VC-II-D",
+   "source": {
+    "status": "V",
+    "pdf": 15,
+    "system": "4 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-D-05",
+   "parent": "VC-II-D",
+   "source": {
+    "status": "V",
+    "pdf": 15,
+    "system": "5 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-D-06",
+   "parent": "VC-II-D",
+   "source": {
+    "status": "V",
+    "pdf": 15,
+    "system": "6 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-E-01",
+   "parent": "VC-II-E",
+   "source": {
+    "status": "V",
+    "pdf": 16,
+    "system": "1 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-E-02",
+   "parent": "VC-II-E",
+   "source": {
+    "status": "V",
+    "pdf": 16,
+    "system": "2 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-E-03",
+   "parent": "VC-II-E",
+   "source": {
+    "status": "V",
+    "pdf": 16,
+    "system": "3 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-E-04",
+   "parent": "VC-II-E",
+   "source": {
+    "status": "V",
+    "pdf": 16,
+    "system": "4 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-E-05",
+   "parent": "VC-II-E",
+   "source": {
+    "status": "V",
+    "pdf": 16,
+    "system": "5 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-E-06",
+   "parent": "VC-II-E",
+   "source": {
+    "status": "V",
+    "pdf": 16,
+    "system": "6 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-F-01",
+   "parent": "VC-II-F",
+   "source": {
+    "status": "V",
+    "pdf": 17,
+    "system": "1 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-F-02",
+   "parent": "VC-II-F",
+   "source": {
+    "status": "V",
+    "pdf": 17,
+    "system": "2 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-F-03",
+   "parent": "VC-II-F",
+   "source": {
+    "status": "V",
+    "pdf": 17,
+    "system": "3 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-F-04",
+   "parent": "VC-II-F",
+   "source": {
+    "status": "V",
+    "pdf": 17,
+    "system": "4 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-F-05",
+   "parent": "VC-II-F",
+   "source": {
+    "status": "V",
+    "pdf": 17,
+    "system": "5 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-F-06",
+   "parent": "VC-II-F",
+   "source": {
+    "status": "V",
+    "pdf": 17,
+    "system": "6 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-G-01",
+   "parent": "VC-II-G",
+   "source": {
+    "status": "V",
+    "pdf": 18,
+    "system": "1 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-G-02",
+   "parent": "VC-II-G",
+   "source": {
+    "status": "V",
+    "pdf": 18,
+    "system": "2 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-G-03",
+   "parent": "VC-II-G",
+   "source": {
+    "status": "V",
+    "pdf": 18,
+    "system": "3 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-G-04",
+   "parent": "VC-II-G",
+   "source": {
+    "status": "V",
+    "pdf": 18,
+    "system": "4 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-G-05",
+   "parent": "VC-II-G",
+   "source": {
+    "status": "V",
+    "pdf": 18,
+    "system": "5 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-G-06",
+   "parent": "VC-II-G",
+   "source": {
+    "status": "V",
+    "pdf": 18,
+    "system": "6 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-H-01",
+   "parent": "VC-II-H",
+   "source": {
+    "status": "V",
+    "pdf": 19,
+    "system": "1 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-H-02",
+   "parent": "VC-II-H",
+   "source": {
+    "status": "V",
+    "pdf": 19,
+    "system": "2 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-H-03",
+   "parent": "VC-II-H",
+   "source": {
+    "status": "V",
+    "pdf": 19,
+    "system": "3 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-H-04",
+   "parent": "VC-II-H",
+   "source": {
+    "status": "V",
+    "pdf": 19,
+    "system": "4 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-H-05",
+   "parent": "VC-II-H",
+   "source": {
+    "status": "V",
+    "pdf": 19,
+    "system": "5 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-H-06",
+   "parent": "VC-II-H",
+   "source": {
+    "status": "V",
+    "pdf": 19,
+    "system": "6 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-I-01",
+   "parent": "VC-II-I",
+   "source": {
+    "status": "V",
+    "pdf": 20,
+    "system": "1 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-I-02",
+   "parent": "VC-II-I",
+   "source": {
+    "status": "V",
+    "pdf": 20,
+    "system": "2 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-I-03",
+   "parent": "VC-II-I",
+   "source": {
+    "status": "V",
+    "pdf": 20,
+    "system": "3 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-I-04",
+   "parent": "VC-II-I",
+   "source": {
+    "status": "V",
+    "pdf": 20,
+    "system": "4 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-I-05",
+   "parent": "VC-II-I",
+   "source": {
+    "status": "V",
+    "pdf": 20,
+    "system": "5 de 6"
+   }
+  },
+  {
+   "recordKey": "VC-II-I-06",
+   "parent": "VC-II-I",
+   "source": {
+    "status": "V",
+    "pdf": 20,
+    "system": "6 de 6"
+   }
+  }
+ ]
+}
