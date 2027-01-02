@@ -1,0 +1,1588 @@
+{
+  "method": "Michael Sachs",
+  "edition": "Daily Fundamentals for the Trumpet, IMC 3507, 2002; 74 PDF",
+  "sourceReports": [
+    {
+      "report": 48,
+      "pr": 242,
+      "sha": "eb2d77bef41c3c3be166580b33b312eb91ad0228",
+      "path": "docs/investigacion/48-sachs-fundamentos-inventario.md"
+    },
+    {
+      "report": 58,
+      "pr": 262,
+      "sha": "87dbca59c20bbd435ce1f94a0f99d20d5b48e541",
+      "path": "docs/investigacion/58-sachs-variantes-localizadores.md"
+    }
+  ],
+  "status": "documental_no_activo",
+  "verification": {
+    "source": "V = localizador/identidad según cotejo de informes previos; no nueva lectura visual en este lote",
+    "interpretation": "H = hipótesis pedagógica de Aire, no prescripción ni resultado empírico",
+    "details": "E/P = detalle o fuente incompletos; no inferir",
+    "independentReview": "pendiente"
+  },
+  "coverage": {
+    "copyPages": 74,
+    "technicalPages": 54,
+    "chapter1Families": 16,
+    "chapter2AdaptationGroups": 12,
+    "timingParents": 15,
+    "timingMaterialVariants": 32,
+    "timingReturns": 8,
+    "multipleArticulationLabels": 17
+  },
+  "limits": [
+    "Capítulo III repertorio fuera del alcance. Impresas 27 y 29 ausentes; PDF26 y 34 giradas; 56–57 dos mitades de impresa 50.",
+    "Informe 58 precisa rótulos del 48; conservar ambos como procedencia. No identificar adaptaciones con originales ni elevar retornos/ejemplos a ejercicios nuevos.",
+    "No incorporar automáticamente buzzing, octavas, bending o vuelta a calma; no atribuir recuperación física."
+  ],
+  "activation": {
+    "catalogId": null,
+    "dose": null,
+    "tempoDefault": null,
+    "masteryThreshold": null,
+    "periodizationRule": null,
+    "requiredPrerequisites": "#213 + conciliación y lote autorizado + revisión independiente"
+  },
+  "comparisonPolicy": "Separar explorar de comprobar; comparar la misma identidad y condiciones, no transferir un éxito entre variantes o métodos. Registro mínimo, parámetros solo pertinentes. Priorizar ejercicios/variantes útiles antes de ampliar duración por defecto.",
+  "families": [
+    {
+      "key": "S1-1",
+      "number": 1,
+      "label": "Buzzing I, II, III; I muestra distintas modalidades del mismo trabajo; II y III presentan variantes",
+      "location": "10–11 / 2–3",
+      "observation": "Emisión previa, centro y transferencia al instrumento",
+      "statusNotes": "Modalidad, zona, facilidad de transferencia. V familia, E variantes",
+      "inventory": "I–III PDF 11. Modalidades de I y grupos de variantes de II/III",
+      "identityNotes": "Mantener unidad principal y modalidades como parámetros; letras finas pendientes.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 1
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 1
+        }
+      ]
+    },
+    {
+      "key": "S1-2",
+      "number": 2,
+      "label": "Long Tones, una unidad sin número propio y variantes dinámicas a–d",
+      "location": "12 / 4",
+      "observation": "Sostén, estabilidad de afinación y continuidad del sonido",
+      "statusNotes": "Duración conseguida sin forzar, descanso real y estabilidad; no confundir con notas largas propias. V",
+      "inventory": "Unidad y a–d en PDF 12",
+      "identityNotes": "Coincide con el ancla ya documentada en 14, 17 y PERFILES_BIBLIOTECA. No crear otra identidad.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 2
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 2
+        }
+      ]
+    },
+    {
+      "key": "S1-3",
+      "number": 3,
+      "label": "Low–Mid Range Intervals: I(1–4), II; familias de variantes",
+      "location": "13–14 / 5–6",
+      "observation": "Conexión entre alturas, precisión de llegada y sonido",
+      "statusNotes": "Recorrido elegido, precisión, continuidad y regreso. V",
+      "inventory": "I(1–4) PDF 13; variantes a–d para I(1,3) y a–d para I(2,4), en dos grupos; II y a,b PDF 14",
+      "identityNotes": "Seis tipos de localizador (cuatro numerados, II y sus grupos), no atribuir un bending opcional a todas las versiones.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 3
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 3
+        }
+      ]
+    },
+    {
+      "key": "S1-4",
+      "number": 4,
+      "label": "Articulation (dos bloques sin número editorial propio)",
+      "location": "14 / 6",
+      "observation": "Inicio y presentación de nota, coordinación de aire y lengua",
+      "statusNotes": "Claridad, uniformidad, tempo y longitud seleccionada. V familia",
+      "inventory": "Dos patrones de referencia PDF 14",
+      "identityNotes": "Localizar por posición, sin asignar numeración editorial ficticia.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 4
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 4
+        }
+      ]
+    },
+    {
+      "key": "S1-5",
+      "number": 5,
+      "label": "Lip Slurs I, II, III; variantes por grupos",
+      "location": "14–19 / 6–11",
+      "observation": "Flexibilidad entre armónicos y registros, continuidad",
+      "statusNotes": "Recorrido, calidad de unión, facilidad y vuelta a zona inicial. V",
+      "inventory": "I PDF 14, variantes a–f PDF 15; II PDF 15, IIa PDF 16, IIb PDF 17; III y IIIa PDF 18, IIIb y IIIc PDF 19",
+      "identityNotes": "I/II/III son familias madre. Las páginas de variantes amplían recorridos y condiciones; no confundir variante con otro método.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 5
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 5
+        }
+      ]
+    },
+    {
+      "key": "S1-6",
+      "number": 6,
+      "label": "Clarke: Second, Third, Fourth Study (I–III) con adaptaciones",
+      "location": "20–22 / 12–14",
+      "observation": "Digitación, flujo, articulación y coordinación",
+      "statusNotes": "Identidad Clarke + variante Sachs; tempo, zona, articulación, precisión. V",
+      "inventory": "I (Clarke II) PDF 20: original y a–g; II (Clarke III) PDF 21: original y a–e; III (Clarke IV) PDF 21–22: original y a–e",
+      "identityNotes": "No duplicar estudios originales. Etiquetar relación Sachs→Clarke, con variante y localizador de Sachs.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 6
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 6
+        }
+      ]
+    },
+    {
+      "key": "S1-7",
+      "number": 7,
+      "label": "Scales I(1–14), Ia, Ib, II",
+      "location": "22–24 / 14–16",
+      "observation": "Escalas y coordinación digital/articulatoria",
+      "statusNotes": "Selección tonal, extensión, articulación, regularidad. V",
+      "inventory": "I(1–8) PDF 22, I(9–14) PDF 23; Ia(1–3) PDF 23; Ib(1–3) PDF 24; II(1–3) PDF 24",
+      "identityNotes": "14 entradas base más 9 rótulos complementarios; las dos presentaciones del mismo número no son dos ejercicios independientes.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 7
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 7
+        }
+      ]
+    },
+    {
+      "key": "S1-8",
+      "number": 8,
+      "label": "Arpeggios I–IX, con numeraciones internas y variantes",
+      "location": "25–29 / 17–21",
+      "observation": "Conexión de intervalos, extensión y agilidad",
+      "statusNotes": "Precisión de llegada, recorrido y articulación; distinguir reto de registro. V",
+      "inventory": "I(1–10) PDF 25, I(11–14) e II(1–7) PDF 26; III(1–3), IV(1–3), variantes de articulación y V–VII PDF 27; VIII(1–7) PDF 28, ejemplo de variantes a–d PDF 28 y e–h PDF 29; IX PDF 29, cuatro números visibles, cada uno con continuación",
+      "identityNotes": "V–VII se distinguen por sección, no se infiere su número de variantes a partir del OCR. h es vuelta al original, no ejercicio nuevo; mismo criterio para enlaces relacionados.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 8
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 8
+        }
+      ]
+    },
+    {
+      "key": "S1-9",
+      "number": 9,
+      "label": "Chromatics I, Ia, Ib, II; variantes de articulación y continuación",
+      "location": "30–34 / 22–26; falta 27",
+      "observation": "Fluidez cromática, uniformidad rítmica y digital",
+      "statusNotes": "Tempo, claridad, extensión y control. V parcial/P final",
+      "inventory": "I(1–11) PDF 30; I(12–14), Ia/Ib (dos rótulos de cada uno) PDF 31; variantes de articulación e II(1–4) PDF 32; continuación de II y variantes de II(1) PDF 33 (incluye retorno al original); continuación PDF 34",
+      "identityNotes": "No completar las unidades de PDF 34 por OCR ni inferir la impresa 27. Pendiente cotejo fino del tramo final.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 9
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 9
+        }
+      ]
+    },
+    {
+      "key": "S1-10",
+      "number": 10,
+      "label": "Broken Thirds I(1–13)",
+      "location": "35 / 28",
+      "observation": "Coordinación digital e intervalos",
+      "statusNotes": "Estabilidad, regularidad y recorrido. V",
+      "inventory": "I(1–13), PDF 35",
+      "identityNotes": "13 localizadores numerados, no trece niveles.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 10
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 10
+        }
+      ]
+    },
+    {
+      "key": "S1-11",
+      "number": 11,
+      "label": "Octaves I–V; I comienza en página ausente; II–V visibles",
+      "location": "36–37 / 30–31; falta 29",
+      "observation": "Saltos, llegada y continuidad de sonido",
+      "statusNotes": "Registro empleado, centro de llegada, regreso, tensión; no asumir que todos los saltos equivalen. V parcial/P inicio",
+      "inventory": "PDF 36 final de variantes de I (f–h), II y a–h; PDF 37 III y variantes a,b; IV y variantes; V y variantes a,b",
+      "identityNotes": "I original y comienzo de sus variantes no visibles; marcar hueco. Los retornos al original no son material nuevo.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 11
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 11
+        }
+      ]
+    },
+    {
+      "key": "S1-12",
+      "number": 12,
+      "label": "Low Articulation I, II y variantes",
+      "location": "38 / 32",
+      "observation": "Claridad y centro en registro grave",
+      "statusNotes": "Inicio, longitud, estabilidad, tempo sin perder calidad. V",
+      "inventory": "I y II con grupos de variantes en PDF 38",
+      "identityNotes": "Separar cambio de articulación de condición de registro.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 12
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 12
+        }
+      ]
+    },
+    {
+      "key": "S1-13",
+      "number": 13,
+      "label": "Descending Half Steps Ia–Ie y variantes de articulación",
+      "location": "39 / 33",
+      "observation": "Continuidad descendente y coordinación",
+      "statusNotes": "Recorrido y articulación; no equiparar con bending sin válvulas. V",
+      "inventory": "Ia, Ib, Ic, Id, Ie; variantes de articulación PDF 39",
+      "identityNotes": "Una familia y cinco presentaciones con diferentes condiciones; no se deriva una rutina diaria.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 13
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 13
+        }
+      ]
+    },
+    {
+      "key": "S1-14",
+      "number": 14,
+      "label": "Timing Drills I–XV, variantes y extensiones",
+      "location": "40–42 / 34–36",
+      "observation": "Sincronía entre ataque, aire, ritmo y centro",
+      "statusNotes": "Ritmo, precisión del inicio, uniformidad y sensación, no solo velocidad. V",
+      "inventory": "I–III PDF 40; IV–X PDF 41; XI–XV PDF 42; variantes junto a sus unidades",
+      "identityNotes": "15 rótulos base, algunos con letras y extensiones; las extensiones no se convierten automáticamente en otro ejercicio.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 14
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 14
+        }
+      ]
+    },
+    {
+      "key": "S1-15",
+      "number": 15,
+      "label": "Note Bending I–III; ampliaciones y variantes de II",
+      "location": "43 / 37",
+      "observation": "Modificación de altura y regreso al centro",
+      "statusNotes": "Excursión, duración, zona, retorno y sonido; no equivalencia automática con Moreno. V",
+      "inventory": "I, II, II a–d, III PDF 43",
+      "identityNotes": "Ancla ya identificada en informes previos; comparar con Moreno y Stamp por objetivo, no identidad.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 15
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 15
+        }
+      ]
+    },
+    {
+      "key": "S1-16",
+      "number": 16,
+      "label": "Warm-Down Exercises I–VI",
+      "location": "44 / 38",
+      "observation": "Vuelta a condiciones cómodas de emisión y sonido",
+      "statusNotes": "Sencillez, facilidad, sensación al terminar. V; no prometer recuperación física por medir cumplimiento",
+      "inventory": "I–VI PDF 44",
+      "identityNotes": "Seis alternativas de vuelta a emisión; no inventar que deben completarse juntas.",
+      "source": [
+        {
+          "report": 48,
+          "table": 0,
+          "row": 16
+        },
+        {
+          "report": 48,
+          "table": 1,
+          "row": 16
+        }
+      ]
+    }
+  ],
+  "localizerRefinements": [
+    {
+      "key": "S1-fino-1",
+      "parentKey": "S1-1",
+      "label": "1 Buzzing I",
+      "location": "11 (3), superior",
+      "subunitLabels": "I: tres modalidades visibles de una misma unidad (labios, boquilla, instrumento)",
+      "identityNotes": "V. Modalidad como condición, no tres ejercicios independientes.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 1
+      }
+    },
+    {
+      "key": "S1-fino-2",
+      "parentKey": "S1-1",
+      "label": "1 Buzzing II",
+      "location": "11 (3), centro",
+      "subunitLabels": "II + a,b",
+      "identityNotes": "V. Preparaciones/variaciones de emisión; modalidades indicadas por el autor, no ampliación obligatoria del plan de Juan.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 2
+      }
+    },
+    {
+      "key": "S1-fino-3",
+      "parentKey": "S1-1",
+      "label": "1 Buzzing III",
+      "location": "11 (3), inferior",
+      "subunitLabels": "III + a,b; prolongación opcional indicada en ambas",
+      "identityNotes": "V. Separar variante de condición opcional.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 3
+      }
+    },
+    {
+      "key": "S1-fino-4",
+      "parentKey": "S1-8",
+      "label": "8 Arpegios III–IV",
+      "location": "27 (19), superior",
+      "subunitLabels": "III 1–3 y IV 1–3; bloque de articulación sin rótulos individuales debajo",
+      "identityNotes": "V bases, E bloque genérico.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 4
+      }
+    },
+    {
+      "key": "S1-fino-5",
+      "parentKey": "S1-8",
+      "label": "8 Arpegios V–VII",
+      "location": "27 (19), inferior",
+      "subunitLabels": "Va,Vb,Vc; VIa,VIb,VIc; VIIa,VIIb",
+      "identityNotes": "V, ocho presentaciones rotuladas. V y VI se distinguen por padre; el autor admite combinaciones, no crear automáticamente nuevas identidades por cruzarlas.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 5
+      }
+    },
+    {
+      "key": "S1-fino-6",
+      "parentKey": "S1-8",
+      "label": "8 Arpegios VIII",
+      "location": "28–29 (20–21)",
+      "subunitLabels": "1–7 PDF 28, a–d PDF 28, e–g PDF 29, h retorno en PDF 29",
+      "identityNotes": "V. Siete letras de variación más retorno h; no ocho variantes nuevas. Mantener el grupo de ejemplos y la posibilidad de aplicación, no generar 49 copias.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 6
+      }
+    },
+    {
+      "key": "S1-fino-7",
+      "parentKey": "S1-8",
+      "label": "8 Arpegios IX",
+      "location": "29 (21), inferior",
+      "subunitLabels": "1–4, cada número y su continuación",
+      "identityNotes": "V. Cuatro unidades, no ocho por contar líneas.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 7
+      }
+    },
+    {
+      "key": "S1-fino-8",
+      "parentKey": "S1-9",
+      "label": "9 Cromáticas I",
+      "location": "30–31 (22–23)",
+      "subunitLabels": "I1–11 PDF 30, I12–14 PDF 31. Ia1–2 e Ib1–2 en PDF 31, cada unidad puede ocupar más de un sistema",
+      "identityNotes": "V. Bloque de articulación genérico sin letras propias en PDF 32.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 8
+      }
+    },
+    {
+      "key": "S1-fino-9",
+      "parentKey": "S1-9",
+      "label": "9 Cromáticas II",
+      "location": "32–33 (24–25)",
+      "subunitLabels": "II1–4 PDF 32; II5–6 PDF 33, cada uno con continuación",
+      "identityNotes": "V. Seis bases visibles.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 9
+      }
+    },
+    {
+      "key": "S1-fino-10",
+      "parentKey": "S1-9",
+      "label": "9 Cromáticas II(1), variantes",
+      "location": "33 (25), centro/inferior",
+      "subunitLabels": "a–f (a estructura de preparación; b–d variaciones; e–f con opción de bending en el grupo); g retorno al original; otro bloque de articulación sin letras",
+      "identityNotes": "V letras. El bending es opción de este grupo, no propiedad universal de las cromáticas.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 10
+      }
+    },
+    {
+      "key": "S1-fino-11",
+      "parentKey": "S1-9",
+      "label": "9 Cromáticas IIa",
+      "location": "34 (26), girar 180°",
+      "subunitLabels": "IIa1–3 con sus continuaciones en la página",
+      "identityNotes": "V. Es rótulo propio de subgrupo, no II7–9. No declarar final de familia: falta impresa 27 (P).",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 11
+      }
+    },
+    {
+      "key": "S1-fino-12",
+      "parentKey": "S1-11",
+      "label": "11 Octavas I",
+      "location": "36 (30), superior",
+      "subunitLabels": "f,g y h retorno",
+      "identityNotes": "V final visible, P original e inicio; no inferir a–e ni su contenido.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 12
+      }
+    },
+    {
+      "key": "S1-fino-13",
+      "parentKey": "S1-11",
+      "label": "11 Octavas II",
+      "location": "36 (30), centro/inferior",
+      "subunitLabels": "II + a–g, h retorno",
+      "identityNotes": "V. a = preparación, b–g variantes.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 13
+      }
+    },
+    {
+      "key": "S1-fino-14",
+      "parentKey": "S1-11",
+      "label": "11 Octavas III",
+      "location": "37 (31), superior",
+      "subunitLabels": "IIIa, IIIb; Autor indica adaptar variantes de I/II",
+      "identityNotes": "V. No añadir III sin letra como otra pieza.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 14
+      }
+    },
+    {
+      "key": "S1-fino-15",
+      "parentKey": "S1-11",
+      "label": "11 Octavas IV",
+      "location": "37 (31), centro",
+      "subunitLabels": "IVa, IVb; reutilización de variantes I/II según proceda",
+      "identityNotes": "V.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 15
+      }
+    },
+    {
+      "key": "S1-fino-16",
+      "parentKey": "S1-11",
+      "label": "11 Octavas V",
+      "location": "37 (31), inferior",
+      "subunitLabels": "Va,Vb, condición de prolongación opcional",
+      "identityNotes": "V. No imponer condición.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 16
+      }
+    },
+    {
+      "key": "S1-fino-17",
+      "parentKey": "S1-12",
+      "label": "12 Ataque grave I",
+      "location": "38 (32), superior",
+      "subunitLabels": "I + a,b,c; d retorno a I",
+      "identityNotes": "V.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 17
+      }
+    },
+    {
+      "key": "S1-fino-18",
+      "parentKey": "S1-12",
+      "label": "12 Ataque grave II",
+      "location": "38 (32), inferior",
+      "subunitLabels": "II + a,b,c; d retorno a II",
+      "identityNotes": "V. Tres variantes por padre, no seis ejercicios independientes del mismo origen.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 18
+      }
+    },
+    {
+      "key": "S1-fino-19",
+      "parentKey": "S1-13",
+      "label": "13 Descending Half Steps",
+      "location": "39 (33)",
+      "subunitLabels": "Ia,Ib,Ic,Id,Ie; bloque de articulación sin letras",
+      "identityNotes": "V cinco localizadores, E bloque sin numeración; no equiparar con bending ni generar una variante por línea.",
+      "source": {
+        "report": 58,
+        "table": 0,
+        "row": 19
+      }
+    }
+  ],
+  "timing": [
+    {
+      "key": "S1-14-I",
+      "parentKey": "S1-14",
+      "printedLabel": "I",
+      "location": "40 (34)",
+      "variants": [
+        {
+          "key": "S1-14-I-a",
+          "label": "a",
+          "kind": "material_propio",
+          "location": "40 (34)"
+        },
+        {
+          "key": "S1-14-I-b",
+          "label": "b",
+          "kind": "material_propio",
+          "location": "40 (34)"
+        },
+        {
+          "key": "S1-14-I-c",
+          "label": "c",
+          "kind": "material_propio",
+          "location": "40 (34)"
+        },
+        {
+          "key": "S1-14-I-d",
+          "label": "d",
+          "kind": "material_propio",
+          "location": "40 (34)"
+        },
+        {
+          "key": "S1-14-I-e",
+          "label": "e",
+          "kind": "material_propio",
+          "location": "40 (34)"
+        }
+      ],
+      "returnReference": null,
+      "notes": "d/e ocupan varias líneas; no retorno rotulado.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 1
+      }
+    },
+    {
+      "key": "S1-14-II",
+      "parentKey": "S1-14",
+      "printedLabel": "II",
+      "location": "40 (34)",
+      "variants": [],
+      "returnReference": null,
+      "notes": "Continuación del mismo padre.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 2
+      }
+    },
+    {
+      "key": "S1-14-III",
+      "parentKey": "S1-14",
+      "printedLabel": "III",
+      "location": "40 (34)",
+      "variants": [],
+      "returnReference": null,
+      "notes": "Continuación del mismo padre.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 3
+      }
+    },
+    {
+      "key": "S1-14-IV",
+      "parentKey": "S1-14",
+      "printedLabel": "IV",
+      "location": "41 (35)",
+      "variants": [],
+      "returnReference": null,
+      "notes": "Continuación del mismo padre.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 4
+      }
+    },
+    {
+      "key": "S1-14-V",
+      "parentKey": "S1-14",
+      "printedLabel": "V",
+      "location": "41 (35)",
+      "variants": [],
+      "returnReference": null,
+      "notes": "Continuación del mismo padre.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 5
+      }
+    },
+    {
+      "key": "S1-14-VI",
+      "parentKey": "S1-14",
+      "printedLabel": "VI",
+      "location": "41 (35)",
+      "variants": [],
+      "returnReference": null,
+      "notes": "Sin letras específicas.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 6
+      }
+    },
+    {
+      "key": "S1-14-VII",
+      "parentKey": "S1-14",
+      "printedLabel": "VII",
+      "location": "41 (35)",
+      "variants": [],
+      "returnReference": null,
+      "notes": "Sin letras específicas.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 7
+      }
+    },
+    {
+      "key": "S1-14-VIII",
+      "parentKey": "S1-14",
+      "printedLabel": "VIII",
+      "location": "41 (35)",
+      "variants": [
+        {
+          "key": "S1-14-VIII-a",
+          "label": "a",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        },
+        {
+          "key": "S1-14-VIII-b",
+          "label": "b",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        },
+        {
+          "key": "S1-14-VIII-c",
+          "label": "c",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        },
+        {
+          "key": "S1-14-VIII-d",
+          "label": "d",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        }
+      ],
+      "returnReference": {
+        "label": "e",
+        "kind": "retorno_no_nueva_identidad",
+        "location": "41 (35)"
+      },
+      "notes": "e: repetir original.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 8
+      }
+    },
+    {
+      "key": "S1-14-IX",
+      "parentKey": "S1-14",
+      "printedLabel": "IX",
+      "location": "41 (35)",
+      "variants": [
+        {
+          "key": "S1-14-IX-a",
+          "label": "a",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        },
+        {
+          "key": "S1-14-IX-b",
+          "label": "b",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        },
+        {
+          "key": "S1-14-IX-c",
+          "label": "c",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        },
+        {
+          "key": "S1-14-IX-d",
+          "label": "d",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        }
+      ],
+      "returnReference": {
+        "label": "e",
+        "kind": "retorno_no_nueva_identidad",
+        "location": "41 (35)"
+      },
+      "notes": "e: repetir original.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 9
+      }
+    },
+    {
+      "key": "S1-14-X",
+      "parentKey": "S1-14",
+      "printedLabel": "X",
+      "location": "41 (35)",
+      "variants": [
+        {
+          "key": "S1-14-X-a",
+          "label": "a",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        },
+        {
+          "key": "S1-14-X-b",
+          "label": "b",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        },
+        {
+          "key": "S1-14-X-c",
+          "label": "c",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        },
+        {
+          "key": "S1-14-X-d",
+          "label": "d",
+          "kind": "material_propio",
+          "location": "41 (35)"
+        }
+      ],
+      "returnReference": {
+        "label": "e",
+        "kind": "retorno_no_nueva_identidad",
+        "location": "41 (35)"
+      },
+      "notes": "e: repetir original.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 10
+      }
+    },
+    {
+      "key": "S1-14-XI",
+      "parentKey": "S1-14",
+      "printedLabel": "XI",
+      "location": "42 (36)",
+      "variants": [
+        {
+          "key": "S1-14-XI-a",
+          "label": "a",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XI-b",
+          "label": "b",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XI-c",
+          "label": "c",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XI-d",
+          "label": "d",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        }
+      ],
+      "returnReference": {
+        "label": "e",
+        "kind": "retorno_no_nueva_identidad",
+        "location": "42 (36)"
+      },
+      "notes": "e: repetir original.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 11
+      }
+    },
+    {
+      "key": "S1-14-XII",
+      "parentKey": "S1-14",
+      "printedLabel": "XII",
+      "location": "42 (36)",
+      "variants": [
+        {
+          "key": "S1-14-XII-a",
+          "label": "a",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XII-b",
+          "label": "b",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XII-c",
+          "label": "c",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        }
+      ],
+      "returnReference": {
+        "label": "d",
+        "kind": "retorno_no_nueva_identidad",
+        "location": "42 (36)"
+      },
+      "notes": "d: repetir original.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 12
+      }
+    },
+    {
+      "key": "S1-14-XIII",
+      "parentKey": "S1-14",
+      "printedLabel": "XIII",
+      "location": "42 (36)",
+      "variants": [
+        {
+          "key": "S1-14-XIII-a",
+          "label": "a",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XIII-b",
+          "label": "b",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XIII-c",
+          "label": "c",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XIII-d",
+          "label": "d",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        }
+      ],
+      "returnReference": {
+        "label": "e",
+        "kind": "retorno_no_nueva_identidad",
+        "location": "42 (36)"
+      },
+      "notes": "e: repetir original.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 13
+      }
+    },
+    {
+      "key": "S1-14-XIV",
+      "parentKey": "S1-14",
+      "printedLabel": "XIV",
+      "location": "42 (36)",
+      "variants": [
+        {
+          "key": "S1-14-XIV-a",
+          "label": "a",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XIV-b",
+          "label": "b",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        }
+      ],
+      "returnReference": {
+        "label": "c",
+        "kind": "retorno_no_nueva_identidad",
+        "location": "42 (36)"
+      },
+      "notes": "c: repetir original.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 14
+      }
+    },
+    {
+      "key": "S1-14-XV",
+      "parentKey": "S1-14",
+      "printedLabel": "XV",
+      "location": "42 (36)",
+      "variants": [
+        {
+          "key": "S1-14-XV-a",
+          "label": "a",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        },
+        {
+          "key": "S1-14-XV-b",
+          "label": "b",
+          "kind": "material_propio",
+          "location": "42 (36)"
+        }
+      ],
+      "returnReference": {
+        "label": "c",
+        "kind": "retorno_no_nueva_identidad",
+        "location": "42 (36)"
+      },
+      "notes": "c: repetir original; extensión de armónicos no rotulada.",
+      "source": {
+        "report": 58,
+        "table": 1,
+        "row": 15
+      }
+    }
+  ],
+  "adaptationGroups": [
+    {
+      "key": "S2-1",
+      "number": 1,
+      "citedOrigin": "Arban n.º 47, p. 21",
+      "location": "47–49 / 41–43",
+      "observation": "Original y variantes a–e; coordinación de flujo y articulación, incluidas variantes múltiples.",
+      "refinedLocation": "47 (41), 48 (42), 49 (43)",
+      "variantLocalizers": "Original y a en 47; b,c,d en 48 (d bajo el bloque de articulación); e en 49, superior.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 1
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 1
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-2",
+      "number": 2,
+      "citedOrigin": "Arban n.º 20, p. 28",
+      "location": "49 / 43",
+      "observation": "Original y preparaciones a,b; claridad en grave, traslado entre registros.",
+      "refinedLocation": "49 (43), centro/inferior",
+      "variantLocalizers": "Original, a,b.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 2
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 2
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-3",
+      "number": 3,
+      "citedOrigin": "Arban n.º 21, p. 29",
+      "location": "50 / 44",
+      "observation": "Original y a–c; presentación de nota, progresión de coordinación.",
+      "refinedLocation": "50 (44)",
+      "variantLocalizers": "Original, a,b,c.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 3
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 3
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-4",
+      "number": 4,
+      "citedOrigin": "Arban n.º 22, p. 29",
+      "location": "51 / 45",
+      "observation": "Original, a,b y retorno c; claridad y continuidad.",
+      "refinedLocation": "51 (45)",
+      "variantLocalizers": "Original, a,b; c retorno.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 4
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 4
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-5",
+      "number": 5,
+      "citedOrigin": "Arban n.º 25, p. 30",
+      "location": "52 / 46",
+      "observation": "Original, a,b y retorno c; regularidad de articulación.",
+      "refinedLocation": "52 (46)",
+      "variantLocalizers": "Original, a,b; c retorno.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 5
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 5
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-6",
+      "number": 6,
+      "citedOrigin": "Arban n.º 28, p. 32",
+      "location": "53–55 / 47–49",
+      "observation": "Original y a–e (c es retorno al original); coordinación y longitud de frases.",
+      "refinedLocation": "53 (47), 54 (48), 55 (49)",
+      "variantLocalizers": "Original y a en 53; b, c retorno, d en 54; e en 55, superior.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 6
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 6
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-7",
+      "number": 7,
+      "citedOrigin": "Arban n.º 32, p. 34",
+      "location": "55–58 / 49–51",
+      "observation": "Original y variantes a–e; c retorno al original; PDF 56–57 dos fragmentos de impresa 50, no dos unidades.",
+      "refinedLocation": "55 (49), 56–57 (50), 58 (51)",
+      "variantLocalizers": "Original 55, sección inferior; a e inicio b en 56 girada; continuidad b en 57 girada; c retorno, d,e en 58.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 7
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 7
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-8",
+      "number": 8,
+      "citedOrigin": "Arban ligaduras n.º 22, p. 44",
+      "location": "59 / 52",
+      "observation": "Preparación del flujo previo y enlace entre notas; localizador superior.",
+      "refinedLocation": "59 (52), superior",
+      "variantLocalizers": "Preparación de flujo sin letras; E en subdivisión; no inventar números para sistemas.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 8
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 8
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-9",
+      "number": 9,
+      "citedOrigin": "Arban ligaduras n.º 27, p. 46",
+      "location": "59 / 52",
+      "observation": "Original, a–d y retorno e; continuidad entre armónicos y registros; localizador inferior.",
+      "refinedLocation": "59 (52), centro/inferior",
+      "variantLocalizers": "Original, a,b,c,d; e retorno.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 9
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 9
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-10",
+      "number": 10,
+      "citedOrigin": "Arban, gruppetto, p. 91",
+      "location": "60 / 53",
+      "observation": "Original y a–c, retorno d; ornamento y continuidad.",
+      "refinedLocation": "60 (53), superior",
+      "variantLocalizers": "Original, a,b,c; d retorno. En c bending opcional, no confundirlo con ejercicio de bending de Moreno.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 10
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 10
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-11",
+      "number": 11,
+      "citedOrigin": "Arban, intervalos, p. 129",
+      "location": "60–61 / 53–54",
+      "observation": "I con variantes y retorno, II; precisión en saltos y articulación. No asignar un número de Arban que Sachs no indica.",
+      "refinedLocation": "60 (53), inferior, 61 (54)",
+      "variantLocalizers": "I base derivada de la referencia en 60; a,b,c en 61 superior, d retorno. e,f,g = grupo articulación múltiple; h,i,j = grupo articulación. II base en 61 inferior con referencia a variantes I (a–j), no diez copias como identidades independientes.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 11
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 11
+        }
+      ],
+      "originalCatalogId": null
+    },
+    {
+      "key": "S2-12",
+      "number": 12,
+      "citedOrigin": "Arban, picado múltiple, pp. 155 y 175",
+      "location": "62 / 55",
+      "observation": "I–IV con variantes; regularidad de sílabas, ritmo, centro de sonido y solapamiento entre modalidades.",
+      "refinedLocation": "62 (55)",
+      "variantLocalizers": "I a–e; II a–d; III a–f; IV a,b. **17 rótulos** (5+4+6+2); I y II alternan preparaciones y ejecuciones, III y IV combinaciones; no asignar números inexistentes de Arban ni transcribir sílabas organizadas o patrones.",
+      "source": [
+        {
+          "report": 48,
+          "table": 2,
+          "row": 12
+        },
+        {
+          "report": 58,
+          "table": 2,
+          "row": 12
+        }
+      ],
+      "originalCatalogId": null
+    }
+  ],
+  "multipleArticulationSubgroups": [
+    {
+      "parentKey": "S2-12",
+      "group": "I",
+      "location": "PDF62 / impresa55",
+      "labels": [
+        {
+          "key": "S2-12-I-a",
+          "printedLabel": "a"
+        },
+        {
+          "key": "S2-12-I-b",
+          "printedLabel": "b"
+        },
+        {
+          "key": "S2-12-I-c",
+          "printedLabel": "c"
+        },
+        {
+          "key": "S2-12-I-d",
+          "printedLabel": "d"
+        },
+        {
+          "key": "S2-12-I-e",
+          "printedLabel": "e"
+        }
+      ]
+    },
+    {
+      "parentKey": "S2-12",
+      "group": "II",
+      "location": "PDF62 / impresa55",
+      "labels": [
+        {
+          "key": "S2-12-II-a",
+          "printedLabel": "a"
+        },
+        {
+          "key": "S2-12-II-b",
+          "printedLabel": "b"
+        },
+        {
+          "key": "S2-12-II-c",
+          "printedLabel": "c"
+        },
+        {
+          "key": "S2-12-II-d",
+          "printedLabel": "d"
+        }
+      ]
+    },
+    {
+      "parentKey": "S2-12",
+      "group": "III",
+      "location": "PDF62 / impresa55",
+      "labels": [
+        {
+          "key": "S2-12-III-a",
+          "printedLabel": "a"
+        },
+        {
+          "key": "S2-12-III-b",
+          "printedLabel": "b"
+        },
+        {
+          "key": "S2-12-III-c",
+          "printedLabel": "c"
+        },
+        {
+          "key": "S2-12-III-d",
+          "printedLabel": "d"
+        },
+        {
+          "key": "S2-12-III-e",
+          "printedLabel": "e"
+        },
+        {
+          "key": "S2-12-III-f",
+          "printedLabel": "f"
+        }
+      ]
+    },
+    {
+      "parentKey": "S2-12",
+      "group": "IV",
+      "location": "PDF62 / impresa55",
+      "labels": [
+        {
+          "key": "S2-12-IV-a",
+          "printedLabel": "a"
+        },
+        {
+          "key": "S2-12-IV-b",
+          "printedLabel": "b"
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "family": "S1-1",
+      "observe": "Modalidad y respuesta, centro y transferencia al instrumento",
+      "exposure": "Modalidad, tramo, facilidad; separar tiempo de instrumento de descanso",
+      "adjustment": "Elegir si sirve a la emisión; no duplicar por cada modalidad.",
+      "status": "H"
+    },
+    {
+      "family": "S1-2",
+      "observe": "Centro, estabilidad, inicio y cierre, cambio de intensidad",
+      "exposure": "Sostén real, dinámica, zona, descanso",
+      "adjustment": "Cambiar matiz o recorrido sin aumentar simultáneamente duración.",
+      "status": "H"
+    },
+    {
+      "family": "S1-3",
+      "observe": "Precisión de llegada, transición, regreso y facilidad",
+      "exposure": "Intervalo real, zona, dinámica, extensión",
+      "adjustment": "Variar modalidad o intervalo; no inferir bending obligatorio.",
+      "status": "H"
+    },
+    {
+      "family": "S1-4",
+      "observe": "Ataque limpio y regular, sonido con pulso",
+      "exposure": "Densidad de ataques, tempo/unidad, zona, duración",
+      "adjustment": "Comparar el mismo tipo de articulación; adaptar fragmento.",
+      "status": "H"
+    },
+    {
+      "family": "S1-5",
+      "observe": "Igualdad de enlaces y precisión de cambio",
+      "exposure": "Amplitud entre alturas, densidad, recuperación",
+      "adjustment": "Explorar variante o fragmento apropiado; controlar calidad.",
+      "status": "H"
+    },
+    {
+      "family": "S1-6",
+      "observe": "Regularidad digital y continuidad en la adaptación",
+      "exposure": "Selección, modalidad, tempo/unidad, exposición",
+      "adjustment": "Vincular al original sin acreditar progreso del Clarke original.",
+      "status": "H"
+    },
+    {
+      "family": "S1-7",
+      "observe": "Regularidad de digitación, claridad, estabilidad de pulso",
+      "exposure": "Tonalidad/selección real, articulación, zona, tempo",
+      "adjustment": "Cambiar escala o variante y retener comprobación equivalente.",
+      "status": "H"
+    },
+    {
+      "family": "S1-8",
+      "observe": "Precisión y continuidad de intervalos y cambios armónicos",
+      "exposure": "Amplitud, selección, articulación y zona",
+      "adjustment": "Elegir familia o tramo diferente; comparar en iguales condiciones.",
+      "status": "H"
+    },
+    {
+      "family": "S1-9",
+      "observe": "Limpieza, sincronía de dedos y lengua",
+      "exposure": "Tempo y unidad, recorrido, modalidad, registro",
+      "adjustment": "Conservar huecos de edición; no completar por analogía.",
+      "status": "H"
+    },
+    {
+      "family": "S1-10",
+      "observe": "Regularidad de enlaces y precisión intervenida",
+      "exposure": "Intervalo, registro, tempo/unidad y densidad",
+      "adjustment": "Cambiar selección antes de prescribir velocidad.",
+      "status": "H"
+    },
+    {
+      "family": "S1-11",
+      "observe": "Llegada y retorno centrados, facilidad",
+      "exposure": "Altura y amplitud, intensidad, duración efectiva",
+      "adjustment": "Elegir variante cómoda y no inferir el inicio ausente.",
+      "status": "H"
+    },
+    {
+      "family": "S1-12",
+      "observe": "Respuesta grave y claridad, continuidad",
+      "exposure": "Registro real, densidad de ataques, descanso",
+      "adjustment": "Variar modalidad o tramo; no transferir resultado a otro registro.",
+      "status": "H"
+    },
+    {
+      "family": "S1-13",
+      "observe": "Uniformidad de las transiciones cromáticas y centro",
+      "exposure": "Zona y modalidad, exposición y pausas",
+      "adjustment": "Comparar variantes; no convertir la familia en bending.",
+      "status": "H"
+    },
+    {
+      "family": "S1-14",
+      "observe": "Sincronía, pulso, calidad de ataque y centro",
+      "exposure": "Tempo/unidad, densidad de ataques y exposición",
+      "adjustment": "Cambiar padre o variante; un retorno al original no crea identidad.",
+      "status": "H"
+    },
+    {
+      "family": "S1-15",
+      "observe": "Control de excursión y regreso, centro y facilidad",
+      "exposure": "Condición, duración de emisión y registro seleccionado",
+      "adjustment": "Comparar objetivo con Moreno/Stamp sin confundir identidad.",
+      "status": "H"
+    },
+    {
+      "family": "S1-16",
+      "observe": "Facilidad de emisión y sensación al terminar",
+      "exposure": "Exposición real, intensidad, zona y descanso",
+      "adjustment": "Elegir alternativa si aporta valor; no inferir recuperación física.",
+      "status": "H"
+    },
+    {
+      "family": "S2 adaptaciones",
+      "observe": "Comparar el objetivo de la adaptación con original o variante bajo condiciones definidas",
+      "exposure": "Modalidad, densidad, zona, dinámica",
+      "adjustment": "Reutilizar relaciones de procedencia, no mezclar historiales ni asumir dominio del original.",
+      "status": "H"
+    }
+  ],
+  "existingGuideRefs": [
+    "sa: PDF43 bending",
+    "sa: PDF20/25 Clarke/arpegios",
+    "sa: PDF46/49/59/62 Arban",
+    "sa: PDF9/38/44–45 preparación/vuelta"
+  ]
+}
