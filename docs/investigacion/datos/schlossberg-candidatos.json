@@ -1,0 +1,2365 @@
+{
+  "method": "Max Schlossberg",
+  "edition": "Daily Drills and Technical Studies, copia 67 PDF, catálogo PDF6–63",
+  "sourceReports": [
+    {
+      "report": 49,
+      "pr": 244,
+      "sha": "470d1c37b34a30de12c3a7cd11ccf70392aa5253",
+      "path": "docs/investigacion/49-schlossberg-inventario.md"
+    }
+  ],
+  "status": "documental_no_activo",
+  "verification": {
+    "source": "V = localizador/identidad según cotejo de informes previos; no nueva lectura visual en este lote",
+    "interpretation": "H = hipótesis pedagógica de Aire, no prescripción ni resultado empírico",
+    "details": "E/P = detalle o fuente incompletos; no inferir",
+    "independentReview": "pendiente"
+  },
+  "coverage": {
+    "copyPages": 67,
+    "technicalPages": 58,
+    "nominalNumbers": 156,
+    "rootNumbers": 154,
+    "operationalEntries": 157,
+    "missingNumbers": [
+      150,
+      156
+    ],
+    "duplicatePrintedLabel": 151
+  },
+  "limits": [
+    "PDF64–67 no pertenecen al catálogo. 151@61 y 151@62 distintos; no corregir a 150.",
+    "Conservar sufijos 11a, 102a, 102b. No deducir dosis de selección de la indicación histórica.",
+    "No inventar sección bending; anclas previas sc y #210 se preservan."
+  ],
+  "activation": {
+    "catalogId": null,
+    "dose": null,
+    "tempoDefault": null,
+    "masteryThreshold": null,
+    "periodizationRule": null,
+    "requiredPrerequisites": "#213 + conciliación y lote autorizado + revisión independiente"
+  },
+  "comparisonPolicy": "Separar explorar de comprobar; comparar la misma identidad y condiciones, no transferir un éxito entre variantes o métodos. Registro mínimo, parámetros solo pertinentes. Priorizar ejercicios/variantes útiles antes de ampliar duración por defecto.",
+  "sections": [
+    {
+      "name": "I Long Note Drills",
+      "nominalRange": "1–37",
+      "location": "6–16 (1–11)",
+      "entries": 38,
+      "observation": "Centro, sostén, intensidad, continuidad; incluye transiciones y articulaciones, no solo notas aisladas."
+    },
+    {
+      "name": "II Intervals",
+      "nominalRange": "38–48",
+      "location": "16–18 (11–13)",
+      "entries": 11,
+      "observation": "Precisión de llegada, estabilidad y conexión entre alturas."
+    },
+    {
+      "name": "III Octave Drills",
+      "nominalRange": "49–58",
+      "location": "19–23 (14–18)",
+      "entries": 10,
+      "observation": "Saltos, registro funcional, regreso y homogeneidad."
+    },
+    {
+      "name": "IV Lip Drills",
+      "nominalRange": "59–69",
+      "location": "23–27 (18–22)",
+      "entries": 11,
+      "observation": "Flexibilidad y coordinación entre armónicos."
+    },
+    {
+      "name": "V Chord Drills",
+      "nominalRange": "70–88",
+      "location": "28–32 (23–27)",
+      "entries": 19,
+      "observation": "Arpegios/acordes, digitación, amplitud y conexión."
+    },
+    {
+      "name": "VI Scale Drills",
+      "nominalRange": "89–115",
+      "location": "33–48 (28–43)",
+      "entries": 28,
+      "observation": "Coordinación digital, escala, articulación y regularidad."
+    },
+    {
+      "name": "VII Chromatic Scale Drills",
+      "nominalRange": "116–128",
+      "location": "49–54 (44–49)",
+      "entries": 13,
+      "observation": "Coordinación cromática y limpieza."
+    },
+    {
+      "name": "VIII Etudes",
+      "nominalRange": "129–156",
+      "location": "54–63 (49–58)",
+      "entries": 27,
+      "observation": "Estudios técnicos compuestos; 150 y 156 pendientes, 151 dos veces."
+    }
+  ],
+  "entries": [
+    {
+      "key": "SC-I-1",
+      "section": "I",
+      "locatorLabel": "1",
+      "printedLabel": "1",
+      "root": 1,
+      "location": "6 / 1",
+      "observation": "Sostén, cambios dinámicos y continuidad. Indicación de ejecución muy lenta; observar centro, sostén y cambio dinámico.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 1
+      }
+    },
+    {
+      "key": "SC-I-2",
+      "section": "I",
+      "locatorLabel": "2",
+      "printedLabel": "2",
+      "root": 2,
+      "location": "6 / 1",
+      "observation": "Sostén, cambios dinámicos y continuidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 2
+      }
+    },
+    {
+      "key": "SC-I-3",
+      "section": "I",
+      "locatorLabel": "3",
+      "printedLabel": "3",
+      "root": 3,
+      "location": "6 / 1",
+      "observation": "Sostén, cambios dinámicos y continuidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 3
+      }
+    },
+    {
+      "key": "SC-I-4",
+      "section": "I",
+      "locatorLabel": "4",
+      "printedLabel": "4",
+      "root": 4,
+      "location": "6 / 1",
+      "observation": "Sostén, cambios dinámicos y continuidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 4
+      }
+    },
+    {
+      "key": "SC-I-5",
+      "section": "I",
+      "locatorLabel": "5",
+      "printedLabel": "5",
+      "root": 5,
+      "location": "7 / 2",
+      "observation": "Sonido, continuidad y respiración entre fragmentos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 5
+      }
+    },
+    {
+      "key": "SC-I-6",
+      "section": "I",
+      "locatorLabel": "6",
+      "printedLabel": "6",
+      "root": 6,
+      "location": "7 / 2",
+      "observation": "Sonido, continuidad y respiración entre fragmentos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 6
+      }
+    },
+    {
+      "key": "SC-I-7",
+      "section": "I",
+      "locatorLabel": "7",
+      "printedLabel": "7",
+      "root": 7,
+      "location": "7 / 2",
+      "observation": "Sonido, continuidad y respiración entre fragmentos. Marcado lento; observar estabilidad en condiciones dinámicas variables.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 7
+      }
+    },
+    {
+      "key": "SC-I-8",
+      "section": "I",
+      "locatorLabel": "8",
+      "printedLabel": "8",
+      "root": 8,
+      "location": "7 / 2",
+      "observation": "Sonido, continuidad y respiración entre fragmentos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 8
+      }
+    },
+    {
+      "key": "SC-I-9",
+      "section": "I",
+      "locatorLabel": "9",
+      "printedLabel": "9",
+      "root": 9,
+      "location": "8 / 3",
+      "observation": "Sostén y transición, intensidad variable.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 9
+      }
+    },
+    {
+      "key": "SC-I-10",
+      "section": "I",
+      "locatorLabel": "10",
+      "printedLabel": "10",
+      "root": 10,
+      "location": "8 / 3",
+      "observation": "Sostén y transición, intensidad variable.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 10
+      }
+    },
+    {
+      "key": "SC-I-11",
+      "section": "I",
+      "locatorLabel": "11",
+      "printedLabel": "11",
+      "root": 11,
+      "location": "8 / 3",
+      "observation": "Sostén y transición, intensidad variable.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 11
+      }
+    },
+    {
+      "key": "SC-I-11a",
+      "section": "I",
+      "locatorLabel": "11a",
+      "printedLabel": "11a",
+      "root": 11,
+      "location": "8 / 3",
+      "observation": "Sostén y transición, intensidad variable. Rótulo propio con sufijo a; vincular a 11 sin sustituir el original.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 12
+      }
+    },
+    {
+      "key": "SC-I-12",
+      "section": "I",
+      "locatorLabel": "12",
+      "printedLabel": "12",
+      "root": 12,
+      "location": "8 / 3",
+      "observation": "Sostén y transición, intensidad variable.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 13
+      }
+    },
+    {
+      "key": "SC-I-13",
+      "section": "I",
+      "locatorLabel": "13",
+      "printedLabel": "13",
+      "root": 13,
+      "location": "9 / 4",
+      "observation": "Conexión de sonido, contraste de intensidad y llegada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 14
+      }
+    },
+    {
+      "key": "SC-I-14",
+      "section": "I",
+      "locatorLabel": "14",
+      "printedLabel": "14",
+      "root": 14,
+      "location": "9 / 4",
+      "observation": "Conexión de sonido, contraste de intensidad y llegada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 15
+      }
+    },
+    {
+      "key": "SC-I-15",
+      "section": "I",
+      "locatorLabel": "15",
+      "printedLabel": "15",
+      "root": 15,
+      "location": "9 / 4",
+      "observation": "Conexión de sonido, contraste de intensidad y llegada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 16
+      }
+    },
+    {
+      "key": "SC-I-16",
+      "section": "I",
+      "locatorLabel": "16",
+      "printedLabel": "16",
+      "root": 16,
+      "location": "9 / 4",
+      "observation": "Conexión de sonido, contraste de intensidad y llegada. Marcado muy lento; observar continuidad sin forzar duración.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 17
+      }
+    },
+    {
+      "key": "SC-I-17",
+      "section": "I",
+      "locatorLabel": "17",
+      "printedLabel": "17",
+      "root": 17,
+      "location": "9 / 4",
+      "observation": "Conexión de sonido, contraste de intensidad y llegada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 18
+      }
+    },
+    {
+      "key": "SC-I-18",
+      "section": "I",
+      "locatorLabel": "18",
+      "printedLabel": "18",
+      "root": 18,
+      "location": "10 / 5",
+      "observation": "Contraste entre conexión, proyección y presentación. Subrótulos con letras en el mismo ejercicio; no multiplicar por recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 19
+      }
+    },
+    {
+      "key": "SC-I-19",
+      "section": "I",
+      "locatorLabel": "19",
+      "printedLabel": "19",
+      "root": 19,
+      "location": "10 / 5",
+      "observation": "Contraste entre conexión, proyección y presentación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 20
+      }
+    },
+    {
+      "key": "SC-I-20",
+      "section": "I",
+      "locatorLabel": "20",
+      "printedLabel": "20",
+      "root": 20,
+      "location": "10 / 5",
+      "observation": "Contraste entre conexión, proyección y presentación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 21
+      }
+    },
+    {
+      "key": "SC-I-21",
+      "section": "I",
+      "locatorLabel": "21",
+      "printedLabel": "21",
+      "root": 21,
+      "location": "11 / 6",
+      "observation": "Fluidez y transiciones, homogeneidad. Marcado lento; observar conexión en el recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 22
+      }
+    },
+    {
+      "key": "SC-I-22",
+      "section": "I",
+      "locatorLabel": "22",
+      "printedLabel": "22",
+      "root": 22,
+      "location": "11 / 6",
+      "observation": "Fluidez y transiciones, homogeneidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 23
+      }
+    },
+    {
+      "key": "SC-I-23",
+      "section": "I",
+      "locatorLabel": "23",
+      "printedLabel": "23",
+      "root": 23,
+      "location": "11 / 6",
+      "observation": "Fluidez y transiciones, homogeneidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 24
+      }
+    },
+    {
+      "key": "SC-I-24",
+      "section": "I",
+      "locatorLabel": "24",
+      "printedLabel": "24",
+      "root": 24,
+      "location": "11 / 6",
+      "observation": "Fluidez y transiciones, homogeneidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 25
+      }
+    },
+    {
+      "key": "SC-I-25",
+      "section": "I",
+      "locatorLabel": "25",
+      "printedLabel": "25",
+      "root": 25,
+      "location": "11 / 6",
+      "observation": "Fluidez y transiciones, homogeneidad. Marcado lento, nota editorial adicional al pie.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 26
+      }
+    },
+    {
+      "key": "SC-I-26",
+      "section": "I",
+      "locatorLabel": "26",
+      "printedLabel": "26",
+      "root": 26,
+      "location": "12 / 7",
+      "observation": "Conexión y recorrido de registro.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 27
+      }
+    },
+    {
+      "key": "SC-I-27",
+      "section": "I",
+      "locatorLabel": "27",
+      "printedLabel": "27",
+      "root": 27,
+      "location": "12 / 7",
+      "observation": "Conexión y recorrido de registro.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 28
+      }
+    },
+    {
+      "key": "SC-I-28",
+      "section": "I",
+      "locatorLabel": "28",
+      "printedLabel": "28",
+      "root": 28,
+      "location": "12 / 7",
+      "observation": "Conexión y recorrido de registro. Marcado lento.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 29
+      }
+    },
+    {
+      "key": "SC-I-29",
+      "section": "I",
+      "locatorLabel": "29",
+      "printedLabel": "29",
+      "root": 29,
+      "location": "12 / 7",
+      "observation": "Conexión y recorrido de registro.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 30
+      }
+    },
+    {
+      "key": "SC-I-30",
+      "section": "I",
+      "locatorLabel": "30",
+      "printedLabel": "30",
+      "root": 30,
+      "location": "13 / 8",
+      "observation": "Contraste de carácter, articulación y continuidad. Carácter de bravura: no confundir intensidad con calidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 31
+      }
+    },
+    {
+      "key": "SC-I-31",
+      "section": "I",
+      "locatorLabel": "31",
+      "printedLabel": "31",
+      "root": 31,
+      "location": "13 / 8",
+      "observation": "Contraste de carácter, articulación y continuidad. Marcado muy lento.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 32
+      }
+    },
+    {
+      "key": "SC-I-32",
+      "section": "I",
+      "locatorLabel": "32",
+      "printedLabel": "32",
+      "root": 32,
+      "location": "13 / 8",
+      "observation": "Contraste de carácter, articulación y continuidad. Presentaciones A/B visibles; conservar ambas.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 33
+      }
+    },
+    {
+      "key": "SC-I-33",
+      "section": "I",
+      "locatorLabel": "33",
+      "printedLabel": "33",
+      "root": 33,
+      "location": "14 / 9",
+      "observation": "Fraseo, conexión y estabilidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 34
+      }
+    },
+    {
+      "key": "SC-I-34",
+      "section": "I",
+      "locatorLabel": "34",
+      "printedLabel": "34",
+      "root": 34,
+      "location": "14 / 9",
+      "observation": "Fraseo, conexión y estabilidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 35
+      }
+    },
+    {
+      "key": "SC-I-35",
+      "section": "I",
+      "locatorLabel": "35",
+      "printedLabel": "35",
+      "root": 35,
+      "location": "14 / 9",
+      "observation": "Fraseo, conexión y estabilidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 36
+      }
+    },
+    {
+      "key": "SC-I-36",
+      "section": "I",
+      "locatorLabel": "36",
+      "printedLabel": "36",
+      "root": 36,
+      "location": "15 / 10",
+      "observation": "Articulaciones alternativas y continuidad. A/B y variaciones rotuladas en la página, parent 36.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 37
+      }
+    },
+    {
+      "key": "SC-I-37",
+      "section": "I",
+      "locatorLabel": "37",
+      "printedLabel": "37",
+      "root": 37,
+      "location": "16 / 11",
+      "observation": "Sonido y estabilidad; pertenece a notas largas. Último de notas largas aunque comparta PDF con intervalos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 38
+      }
+    },
+    {
+      "key": "SC-II-38",
+      "section": "II",
+      "locatorLabel": "38",
+      "printedLabel": "38",
+      "root": 38,
+      "location": "16 / 11",
+      "observation": "Llegada, continuidad y precisión de intervalos. Primero de intervalos; ancla de investigación 14/17 y de #210; no duplicar.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 39
+      }
+    },
+    {
+      "key": "SC-II-39",
+      "section": "II",
+      "locatorLabel": "39",
+      "printedLabel": "39",
+      "root": 39,
+      "location": "16 / 11",
+      "observation": "Llegada, continuidad y precisión de intervalos. Intervalos; parte de la muestra 38–43 del informe 14.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 40
+      }
+    },
+    {
+      "key": "SC-II-40",
+      "section": "II",
+      "locatorLabel": "40",
+      "printedLabel": "40",
+      "root": 40,
+      "location": "16 / 11",
+      "observation": "Llegada, continuidad y precisión de intervalos. Marcado de carácter animado.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 41
+      }
+    },
+    {
+      "key": "SC-II-41",
+      "section": "II",
+      "locatorLabel": "41",
+      "printedLabel": "41",
+      "root": 41,
+      "location": "16 / 11",
+      "observation": "Llegada, continuidad y precisión de intervalos. Marcado lento.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 42
+      }
+    },
+    {
+      "key": "SC-II-42",
+      "section": "II",
+      "locatorLabel": "42",
+      "printedLabel": "42",
+      "root": 42,
+      "location": "16 / 11",
+      "observation": "Llegada, continuidad y precisión de intervalos. Marcado con carácter de marcha.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 43
+      }
+    },
+    {
+      "key": "SC-II-43",
+      "section": "II",
+      "locatorLabel": "43",
+      "printedLabel": "43",
+      "root": 43,
+      "location": "16 / 11",
+      "observation": "Llegada, continuidad y precisión de intervalos. Último número que empieza en PDF 16; intervalo.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 44
+      }
+    },
+    {
+      "key": "SC-II-44",
+      "section": "II",
+      "locatorLabel": "44",
+      "printedLabel": "44",
+      "root": 44,
+      "location": "17 / 12",
+      "observation": "Conexión y estabilidad de intervalos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 45
+      }
+    },
+    {
+      "key": "SC-II-45",
+      "section": "II",
+      "locatorLabel": "45",
+      "printedLabel": "45",
+      "root": 45,
+      "location": "17 / 12",
+      "observation": "Conexión y estabilidad de intervalos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 46
+      }
+    },
+    {
+      "key": "SC-II-46",
+      "section": "II",
+      "locatorLabel": "46",
+      "printedLabel": "46",
+      "root": 46,
+      "location": "17 / 12",
+      "observation": "Conexión y estabilidad de intervalos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 47
+      }
+    },
+    {
+      "key": "SC-II-47",
+      "section": "II",
+      "locatorLabel": "47",
+      "printedLabel": "47",
+      "root": 47,
+      "location": "18 / 13",
+      "observation": "Intervalos, homogeneidad y sonido. Marcado andante; conexión y llegada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 48
+      }
+    },
+    {
+      "key": "SC-II-48",
+      "section": "II",
+      "locatorLabel": "48",
+      "printedLabel": "48",
+      "root": 48,
+      "location": "18 / 13",
+      "observation": "Intervalos, homogeneidad y sonido. Último de intervalos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 49
+      }
+    },
+    {
+      "key": "SC-III-49",
+      "section": "III",
+      "locatorLabel": "49",
+      "printedLabel": "49",
+      "root": 49,
+      "location": "19 / 14",
+      "observation": "Saltos de octava y centro de llegada. Primero de octavas.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 50
+      }
+    },
+    {
+      "key": "SC-III-50",
+      "section": "III",
+      "locatorLabel": "50",
+      "printedLabel": "50",
+      "root": 50,
+      "location": "19 / 14",
+      "observation": "Saltos de octava y centro de llegada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 51
+      }
+    },
+    {
+      "key": "SC-III-51",
+      "section": "III",
+      "locatorLabel": "51",
+      "printedLabel": "51",
+      "root": 51,
+      "location": "19 / 14",
+      "observation": "Saltos de octava y centro de llegada. Presentación A visible; comprobar variante completa.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 52
+      }
+    },
+    {
+      "key": "SC-III-52",
+      "section": "III",
+      "locatorLabel": "52",
+      "printedLabel": "52",
+      "root": 52,
+      "location": "20 / 15",
+      "observation": "Octavas con carácter, articulación y tempo variables. Cambios de carácter y tempo dentro del mismo número.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 53
+      }
+    },
+    {
+      "key": "SC-III-53",
+      "section": "III",
+      "locatorLabel": "53",
+      "printedLabel": "53",
+      "root": 53,
+      "location": "20 / 15",
+      "observation": "Octavas con carácter, articulación y tempo variables.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 54
+      }
+    },
+    {
+      "key": "SC-III-54",
+      "section": "III",
+      "locatorLabel": "54",
+      "printedLabel": "54",
+      "root": 54,
+      "location": "21 / 16",
+      "observation": "Saltos y coordinación de ataque/ligadura.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 55
+      }
+    },
+    {
+      "key": "SC-III-55",
+      "section": "III",
+      "locatorLabel": "55",
+      "printedLabel": "55",
+      "root": 55,
+      "location": "21 / 16",
+      "observation": "Saltos y coordinación de ataque/ligadura. Siete rótulos internos circundados, no siete ejercicios principales.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 56
+      }
+    },
+    {
+      "key": "SC-III-56",
+      "section": "III",
+      "locatorLabel": "56",
+      "printedLabel": "56",
+      "root": 56,
+      "location": "21–22 / 16–17",
+      "observation": "Saltos y coordinación de ataque/ligadura. Continúa en PDF 22; no duplicar.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 57
+      }
+    },
+    {
+      "key": "SC-III-57",
+      "section": "III",
+      "locatorLabel": "57",
+      "printedLabel": "57",
+      "root": 57,
+      "location": "22 / 17",
+      "observation": "Octavas, precisión y conexión.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 58
+      }
+    },
+    {
+      "key": "SC-III-58",
+      "section": "III",
+      "locatorLabel": "58",
+      "printedLabel": "58",
+      "root": 58,
+      "location": "23 / 18",
+      "observation": "Octavas, precisión de llegada. Último de octavas, variantes indicadas.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 59
+      }
+    },
+    {
+      "key": "SC-IV-59",
+      "section": "IV",
+      "locatorLabel": "59",
+      "printedLabel": "59",
+      "root": 59,
+      "location": "23 / 18",
+      "observation": "Flexibilidad y continuidad. Primero de flexibilidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 60
+      }
+    },
+    {
+      "key": "SC-IV-60",
+      "section": "IV",
+      "locatorLabel": "60",
+      "printedLabel": "60",
+      "root": 60,
+      "location": "23 / 18",
+      "observation": "Flexibilidad y continuidad. Atención a calidad de emisión a intensidad baja.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 61
+      }
+    },
+    {
+      "key": "SC-IV-61",
+      "section": "IV",
+      "locatorLabel": "61",
+      "printedLabel": "61",
+      "root": 61,
+      "location": "24 / 19",
+      "observation": "Flexibilidad, regularidad y cambios de recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 62
+      }
+    },
+    {
+      "key": "SC-IV-62",
+      "section": "IV",
+      "locatorLabel": "62",
+      "printedLabel": "62",
+      "root": 62,
+      "location": "24 / 19",
+      "observation": "Flexibilidad, regularidad y cambios de recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 63
+      }
+    },
+    {
+      "key": "SC-IV-63",
+      "section": "IV",
+      "locatorLabel": "63",
+      "printedLabel": "63",
+      "root": 63,
+      "location": "24–25 / 19–20",
+      "observation": "Flexibilidad, regularidad y cambios de recorrido. Continúa PDF 25.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 64
+      }
+    },
+    {
+      "key": "SC-IV-64",
+      "section": "IV",
+      "locatorLabel": "64",
+      "printedLabel": "64",
+      "root": 64,
+      "location": "25 / 20",
+      "observation": "Fluidez y estabilidad en el recorrido. Comienza tras continuación de 63.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 65
+      }
+    },
+    {
+      "key": "SC-IV-65",
+      "section": "IV",
+      "locatorLabel": "65",
+      "printedLabel": "65",
+      "root": 65,
+      "location": "26 / 21",
+      "observation": "Flexibilidad en distintas condiciones de tempo y emisión.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 66
+      }
+    },
+    {
+      "key": "SC-IV-66",
+      "section": "IV",
+      "locatorLabel": "66",
+      "printedLabel": "66",
+      "root": 66,
+      "location": "26 / 21",
+      "observation": "Flexibilidad en distintas condiciones de tempo y emisión. Marcado lento.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 67
+      }
+    },
+    {
+      "key": "SC-IV-67",
+      "section": "IV",
+      "locatorLabel": "67",
+      "printedLabel": "67",
+      "root": 67,
+      "location": "26–27 / 21–22",
+      "observation": "Flexibilidad en distintas condiciones de tempo y emisión. Marcado rápido; continúa en PDF 27.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 68
+      }
+    },
+    {
+      "key": "SC-IV-68",
+      "section": "IV",
+      "locatorLabel": "68",
+      "printedLabel": "68",
+      "root": 68,
+      "location": "27 / 22",
+      "observation": "Flexibilidad y control de transiciones.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 69
+      }
+    },
+    {
+      "key": "SC-IV-69",
+      "section": "IV",
+      "locatorLabel": "69",
+      "printedLabel": "69",
+      "root": 69,
+      "location": "27 / 22",
+      "observation": "Flexibilidad y control de transiciones. Último de flexibilidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 70
+      }
+    },
+    {
+      "key": "SC-V-70",
+      "section": "V",
+      "locatorLabel": "70",
+      "printedLabel": "70",
+      "root": 70,
+      "location": "28 / 23",
+      "observation": "Arpegios/acordes, precisión y articulación. A/B/C visibles; condiciones de articulación diferenciadas.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 71
+      }
+    },
+    {
+      "key": "SC-V-71",
+      "section": "V",
+      "locatorLabel": "71",
+      "printedLabel": "71",
+      "root": 71,
+      "location": "28 / 23",
+      "observation": "Arpegios/acordes, precisión y articulación. A/B visibles.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 72
+      }
+    },
+    {
+      "key": "SC-V-72",
+      "section": "V",
+      "locatorLabel": "72",
+      "printedLabel": "72",
+      "root": 72,
+      "location": "28 / 23",
+      "observation": "Arpegios/acordes, precisión y articulación. A/B visibles.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 73
+      }
+    },
+    {
+      "key": "SC-V-73",
+      "section": "V",
+      "locatorLabel": "73",
+      "printedLabel": "73",
+      "root": 73,
+      "location": "28 / 23",
+      "observation": "Arpegios/acordes, precisión y articulación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 74
+      }
+    },
+    {
+      "key": "SC-V-74",
+      "section": "V",
+      "locatorLabel": "74",
+      "printedLabel": "74",
+      "root": 74,
+      "location": "29 / 24",
+      "observation": "Coordinación de intervalos, contraste de articulación. Indicación ad lib.; observar recorrido realmente elegido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 75
+      }
+    },
+    {
+      "key": "SC-V-75",
+      "section": "V",
+      "locatorLabel": "75",
+      "printedLabel": "75",
+      "root": 75,
+      "location": "29 / 24",
+      "observation": "Coordinación de intervalos, contraste de articulación. Articulación marcada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 76
+      }
+    },
+    {
+      "key": "SC-V-76",
+      "section": "V",
+      "locatorLabel": "76",
+      "printedLabel": "76",
+      "root": 76,
+      "location": "29 / 24",
+      "observation": "Coordinación de intervalos, contraste de articulación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 77
+      }
+    },
+    {
+      "key": "SC-V-77",
+      "section": "V",
+      "locatorLabel": "77",
+      "printedLabel": "77",
+      "root": 77,
+      "location": "30 / 25",
+      "observation": "Arpegios/acordes, coordinación y regularidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 78
+      }
+    },
+    {
+      "key": "SC-V-78",
+      "section": "V",
+      "locatorLabel": "78",
+      "printedLabel": "78",
+      "root": 78,
+      "location": "30 / 25",
+      "observation": "Arpegios/acordes, coordinación y regularidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 79
+      }
+    },
+    {
+      "key": "SC-V-79",
+      "section": "V",
+      "locatorLabel": "79",
+      "printedLabel": "79",
+      "root": 79,
+      "location": "30 / 25",
+      "observation": "Arpegios/acordes, coordinación y regularidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 80
+      }
+    },
+    {
+      "key": "SC-V-80",
+      "section": "V",
+      "locatorLabel": "80",
+      "printedLabel": "80",
+      "root": 80,
+      "location": "30 / 25",
+      "observation": "Arpegios/acordes, coordinación y regularidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 81
+      }
+    },
+    {
+      "key": "SC-V-81",
+      "section": "V",
+      "locatorLabel": "81",
+      "printedLabel": "81",
+      "root": 81,
+      "location": "31 / 26",
+      "observation": "Arpegios/acordes, llegada y fluidez.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 82
+      }
+    },
+    {
+      "key": "SC-V-82",
+      "section": "V",
+      "locatorLabel": "82",
+      "printedLabel": "82",
+      "root": 82,
+      "location": "31 / 26",
+      "observation": "Arpegios/acordes, llegada y fluidez.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 83
+      }
+    },
+    {
+      "key": "SC-V-83",
+      "section": "V",
+      "locatorLabel": "83",
+      "printedLabel": "83",
+      "root": 83,
+      "location": "31 / 26",
+      "observation": "Arpegios/acordes, llegada y fluidez.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 84
+      }
+    },
+    {
+      "key": "SC-V-84",
+      "section": "V",
+      "locatorLabel": "84",
+      "printedLabel": "84",
+      "root": 84,
+      "location": "31 / 26",
+      "observation": "Arpegios/acordes, llegada y fluidez.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 85
+      }
+    },
+    {
+      "key": "SC-V-85",
+      "section": "V",
+      "locatorLabel": "85",
+      "printedLabel": "85",
+      "root": 85,
+      "location": "32 / 27",
+      "observation": "Acordes, agilidad, precisión del recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 86
+      }
+    },
+    {
+      "key": "SC-V-86",
+      "section": "V",
+      "locatorLabel": "86",
+      "printedLabel": "86",
+      "root": 86,
+      "location": "32 / 27",
+      "observation": "Acordes, agilidad, precisión del recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 87
+      }
+    },
+    {
+      "key": "SC-V-87",
+      "section": "V",
+      "locatorLabel": "87",
+      "printedLabel": "87",
+      "root": 87,
+      "location": "32 / 27",
+      "observation": "Acordes, agilidad, precisión del recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 88
+      }
+    },
+    {
+      "key": "SC-V-88",
+      "section": "V",
+      "locatorLabel": "88",
+      "printedLabel": "88",
+      "root": 88,
+      "location": "32 / 27",
+      "observation": "Acordes, agilidad, precisión del recorrido. Último de acordes.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 89
+      }
+    },
+    {
+      "key": "SC-VI-89",
+      "section": "VI",
+      "locatorLabel": "89",
+      "printedLabel": "89",
+      "root": 89,
+      "location": "33 / 28",
+      "observation": "Escalas, coordinación, variantes de articulación. Primero de escalas, A/B visibles.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 90
+      }
+    },
+    {
+      "key": "SC-VI-90",
+      "section": "VI",
+      "locatorLabel": "90",
+      "printedLabel": "90",
+      "root": 90,
+      "location": "33 / 28",
+      "observation": "Escalas, coordinación, variantes de articulación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 91
+      }
+    },
+    {
+      "key": "SC-VI-91",
+      "section": "VI",
+      "locatorLabel": "91",
+      "printedLabel": "91",
+      "root": 91,
+      "location": "33–35 / 28–30",
+      "observation": "Escalas, coordinación, variantes de articulación. Continúa PDF 34–35; identidad única.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 92
+      }
+    },
+    {
+      "key": "SC-VI-92",
+      "section": "VI",
+      "locatorLabel": "92",
+      "printedLabel": "92",
+      "root": 92,
+      "location": "35 / 30",
+      "observation": "Escalas, regularidad y ataque. Articulación marcada; no confundir velocidad de los dedos con claridad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 93
+      }
+    },
+    {
+      "key": "SC-VI-93",
+      "section": "VI",
+      "locatorLabel": "93",
+      "printedLabel": "93",
+      "root": 93,
+      "location": "36 / 31",
+      "observation": "Escalas, precisión de transiciones.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 94
+      }
+    },
+    {
+      "key": "SC-VI-94",
+      "section": "VI",
+      "locatorLabel": "94",
+      "printedLabel": "94",
+      "root": 94,
+      "location": "36 / 31",
+      "observation": "Escalas, precisión de transiciones. Nota editorial al pie sobre recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 95
+      }
+    },
+    {
+      "key": "SC-VI-95",
+      "section": "VI",
+      "locatorLabel": "95",
+      "printedLabel": "95",
+      "root": 95,
+      "location": "37–38 / 32–33",
+      "observation": "Recorrido escalar y continuidad. Continúa PDF 38, rótulo 95 repetido como continuación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 96
+      }
+    },
+    {
+      "key": "SC-VI-96",
+      "section": "VI",
+      "locatorLabel": "96",
+      "printedLabel": "96",
+      "root": 96,
+      "location": "38 / 33",
+      "observation": "Recorrido escalar, agilidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 97
+      }
+    },
+    {
+      "key": "SC-VI-97",
+      "section": "VI",
+      "locatorLabel": "97",
+      "printedLabel": "97",
+      "root": 97,
+      "location": "39 / 34",
+      "observation": "Escalas, pulso, uniformidad y picado.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 98
+      }
+    },
+    {
+      "key": "SC-VI-98",
+      "section": "VI",
+      "locatorLabel": "98",
+      "printedLabel": "98",
+      "root": 98,
+      "location": "39–40 / 34–35",
+      "observation": "Escalas, pulso, uniformidad y picado. Continúa PDF 40.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 99
+      }
+    },
+    {
+      "key": "SC-VI-99",
+      "section": "VI",
+      "locatorLabel": "99",
+      "printedLabel": "99",
+      "root": 99,
+      "location": "40 / 35",
+      "observation": "Coordinación y regularidad escalar.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 100
+      }
+    },
+    {
+      "key": "SC-VI-100",
+      "section": "VI",
+      "locatorLabel": "100",
+      "printedLabel": "100",
+      "root": 100,
+      "location": "41 / 36",
+      "observation": "Escalas, precisión digital y tonal.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 101
+      }
+    },
+    {
+      "key": "SC-VI-101",
+      "section": "VI",
+      "locatorLabel": "101",
+      "printedLabel": "101",
+      "root": 101,
+      "location": "41 / 36",
+      "observation": "Escalas, precisión digital y tonal.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 102
+      }
+    },
+    {
+      "key": "SC-VI-102a",
+      "section": "VI",
+      "locatorLabel": "102a",
+      "printedLabel": "102a",
+      "root": 102,
+      "location": "42–43 / 37–38",
+      "observation": "Escalas, continuidad y alternativas de articulación. Sufijo a impreso, continúa en PDF 43 antes de 102b.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 103
+      }
+    },
+    {
+      "key": "SC-VI-102b",
+      "section": "VI",
+      "locatorLabel": "102b",
+      "printedLabel": "102b",
+      "root": 102,
+      "location": "43 / 38",
+      "observation": "Escalas, coordinación y contraste con 102a. Sufijo b impreso, empieza en PDF 43; no colapsar con 102a.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 104
+      }
+    },
+    {
+      "key": "SC-VI-103",
+      "section": "VI",
+      "locatorLabel": "103",
+      "printedLabel": "103",
+      "root": 103,
+      "location": "44 / 39",
+      "observation": "Escalas, conexión y control del final/ataque.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 105
+      }
+    },
+    {
+      "key": "SC-VI-104",
+      "section": "VI",
+      "locatorLabel": "104",
+      "printedLabel": "104",
+      "root": 104,
+      "location": "44 / 39",
+      "observation": "Escalas, conexión y control del final/ataque.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 106
+      }
+    },
+    {
+      "key": "SC-VI-105",
+      "section": "VI",
+      "locatorLabel": "105",
+      "printedLabel": "105",
+      "root": 105,
+      "location": "44 / 39",
+      "observation": "Escalas, conexión y control del final/ataque.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 107
+      }
+    },
+    {
+      "key": "SC-VI-106",
+      "section": "VI",
+      "locatorLabel": "106",
+      "printedLabel": "106",
+      "root": 106,
+      "location": "45 / 40",
+      "observation": "Escalas, regularidad, contraste de carácter. Inicio de sonido y articulación en contexto escalar; observar calidad.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 108
+      }
+    },
+    {
+      "key": "SC-VI-107",
+      "section": "VI",
+      "locatorLabel": "107",
+      "printedLabel": "107",
+      "root": 107,
+      "location": "45 / 40",
+      "observation": "Escalas, regularidad, contraste de carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 109
+      }
+    },
+    {
+      "key": "SC-VI-108",
+      "section": "VI",
+      "locatorLabel": "108",
+      "printedLabel": "108",
+      "root": 108,
+      "location": "45 / 40",
+      "observation": "Escalas, regularidad, contraste de carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 110
+      }
+    },
+    {
+      "key": "SC-VI-109",
+      "section": "VI",
+      "locatorLabel": "109",
+      "printedLabel": "109",
+      "root": 109,
+      "location": "46 / 41",
+      "observation": "Escalas, transiciones y control en recorridos distintos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 111
+      }
+    },
+    {
+      "key": "SC-VI-110",
+      "section": "VI",
+      "locatorLabel": "110",
+      "printedLabel": "110",
+      "root": 110,
+      "location": "46 / 41",
+      "observation": "Escalas, transiciones y control en recorridos distintos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 112
+      }
+    },
+    {
+      "key": "SC-VI-111",
+      "section": "VI",
+      "locatorLabel": "111",
+      "printedLabel": "111",
+      "root": 111,
+      "location": "46 / 41",
+      "observation": "Escalas, transiciones y control en recorridos distintos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 113
+      }
+    },
+    {
+      "key": "SC-VI-112",
+      "section": "VI",
+      "locatorLabel": "112",
+      "printedLabel": "112",
+      "root": 112,
+      "location": "47 / 42",
+      "observation": "Escalas y variantes de ejecución. Variante señalada expresamente.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 114
+      }
+    },
+    {
+      "key": "SC-VI-113",
+      "section": "VI",
+      "locatorLabel": "113",
+      "printedLabel": "113",
+      "root": 113,
+      "location": "47–48 / 42–43",
+      "observation": "Escalas y variantes de ejecución. Continúa PDF 48 y tiene variante señalada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 115
+      }
+    },
+    {
+      "key": "SC-VI-114",
+      "section": "VI",
+      "locatorLabel": "114",
+      "printedLabel": "114",
+      "root": 114,
+      "location": "48 / 43",
+      "observation": "Escalas y regularidad de sonido y articulación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 116
+      }
+    },
+    {
+      "key": "SC-VI-115",
+      "section": "VI",
+      "locatorLabel": "115",
+      "printedLabel": "115",
+      "root": 115,
+      "location": "48 / 43",
+      "observation": "Escalas y regularidad de sonido y articulación. Último de escalas.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 117
+      }
+    },
+    {
+      "key": "SC-VII-116",
+      "section": "VII",
+      "locatorLabel": "116",
+      "printedLabel": "116",
+      "root": 116,
+      "location": "49 / 44",
+      "observation": "Cromáticas y variantes de articulación. Inicio de cromáticas, variante señalada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 118
+      }
+    },
+    {
+      "key": "SC-VII-117",
+      "section": "VII",
+      "locatorLabel": "117",
+      "printedLabel": "117",
+      "root": 117,
+      "location": "49 / 44",
+      "observation": "Cromáticas y variantes de articulación. Variante señalada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 119
+      }
+    },
+    {
+      "key": "SC-VII-118",
+      "section": "VII",
+      "locatorLabel": "118",
+      "printedLabel": "118",
+      "root": 118,
+      "location": "49 / 44",
+      "observation": "Cromáticas y variantes de articulación. Variante señalada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 120
+      }
+    },
+    {
+      "key": "SC-VII-119",
+      "section": "VII",
+      "locatorLabel": "119",
+      "printedLabel": "119",
+      "root": 119,
+      "location": "50 / 45",
+      "observation": "Cromáticas, fluidez, contrastes de ejecución.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 121
+      }
+    },
+    {
+      "key": "SC-VII-120",
+      "section": "VII",
+      "locatorLabel": "120",
+      "printedLabel": "120",
+      "root": 120,
+      "location": "50 / 45",
+      "observation": "Cromáticas, fluidez, contrastes de ejecución. A/B/C visibles.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 122
+      }
+    },
+    {
+      "key": "SC-VII-121",
+      "section": "VII",
+      "locatorLabel": "121",
+      "printedLabel": "121",
+      "root": 121,
+      "location": "50 / 45",
+      "observation": "Cromáticas, fluidez, contrastes de ejecución.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 123
+      }
+    },
+    {
+      "key": "SC-VII-122",
+      "section": "VII",
+      "locatorLabel": "122",
+      "printedLabel": "122",
+      "root": 122,
+      "location": "51 / 46",
+      "observation": "Cromáticas, precisión, control de recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 124
+      }
+    },
+    {
+      "key": "SC-VII-123",
+      "section": "VII",
+      "locatorLabel": "123",
+      "printedLabel": "123",
+      "root": 123,
+      "location": "51 / 46",
+      "observation": "Cromáticas, precisión, control de recorrido. A/B/C visibles.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 125
+      }
+    },
+    {
+      "key": "SC-VII-124",
+      "section": "VII",
+      "locatorLabel": "124",
+      "printedLabel": "124",
+      "root": 124,
+      "location": "51 / 46",
+      "observation": "Cromáticas, precisión, control de recorrido.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 126
+      }
+    },
+    {
+      "key": "SC-VII-125",
+      "section": "VII",
+      "locatorLabel": "125",
+      "printedLabel": "125",
+      "root": 125,
+      "location": "52 / 47",
+      "observation": "Cromáticas, coordinación y articulación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 127
+      }
+    },
+    {
+      "key": "SC-VII-126",
+      "section": "VII",
+      "locatorLabel": "126",
+      "printedLabel": "126",
+      "root": 126,
+      "location": "52 / 47",
+      "observation": "Cromáticas, coordinación y articulación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 128
+      }
+    },
+    {
+      "key": "SC-VII-127",
+      "section": "VII",
+      "locatorLabel": "127",
+      "printedLabel": "127",
+      "root": 127,
+      "location": "52 / 47",
+      "observation": "Cromáticas, coordinación y articulación.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 129
+      }
+    },
+    {
+      "key": "SC-VII-128",
+      "section": "VII",
+      "locatorLabel": "128",
+      "printedLabel": "128",
+      "root": 128,
+      "location": "53–54 / 48–49",
+      "observation": "Cromáticas, presentación alternativa e inversión. A/B y presentación invertida; continúa en PDF 54.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 130
+      }
+    },
+    {
+      "key": "SC-VIII-129",
+      "section": "VIII",
+      "locatorLabel": "129",
+      "printedLabel": "129",
+      "root": 129,
+      "location": "54 / 49",
+      "observation": "Estudios compuestos: claridad, coordinación y fraseo. Primero de estudios compuestos.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 131
+      }
+    },
+    {
+      "key": "SC-VIII-130",
+      "section": "VIII",
+      "locatorLabel": "130",
+      "printedLabel": "130",
+      "root": 130,
+      "location": "54 / 49",
+      "observation": "Estudios compuestos: claridad, coordinación y fraseo.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 132
+      }
+    },
+    {
+      "key": "SC-VIII-131",
+      "section": "VIII",
+      "locatorLabel": "131",
+      "printedLabel": "131",
+      "root": 131,
+      "location": "55 / 50",
+      "observation": "Estudios compuestos: precisión y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 133
+      }
+    },
+    {
+      "key": "SC-VIII-132",
+      "section": "VIII",
+      "locatorLabel": "132",
+      "printedLabel": "132",
+      "root": 132,
+      "location": "55 / 50",
+      "observation": "Estudios compuestos: precisión y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 134
+      }
+    },
+    {
+      "key": "SC-VIII-133",
+      "section": "VIII",
+      "locatorLabel": "133",
+      "printedLabel": "133",
+      "root": 133,
+      "location": "55 / 50",
+      "observation": "Estudios compuestos: precisión y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 135
+      }
+    },
+    {
+      "key": "SC-VIII-134",
+      "section": "VIII",
+      "locatorLabel": "134",
+      "printedLabel": "134",
+      "root": 134,
+      "location": "55 / 50",
+      "observation": "Estudios compuestos: precisión y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 136
+      }
+    },
+    {
+      "key": "SC-VIII-135",
+      "section": "VIII",
+      "locatorLabel": "135",
+      "printedLabel": "135",
+      "root": 135,
+      "location": "55 / 50",
+      "observation": "Estudios compuestos: precisión y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 137
+      }
+    },
+    {
+      "key": "SC-VIII-136",
+      "section": "VIII",
+      "locatorLabel": "136",
+      "printedLabel": "136",
+      "root": 136,
+      "location": "56 / 51",
+      "observation": "Estudios compuestos: continuidad y variantes.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 138
+      }
+    },
+    {
+      "key": "SC-VIII-137",
+      "section": "VIII",
+      "locatorLabel": "137",
+      "printedLabel": "137",
+      "root": 137,
+      "location": "56 / 51",
+      "observation": "Estudios compuestos: continuidad y variantes. A/B/C y variante rotulada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 139
+      }
+    },
+    {
+      "key": "SC-VIII-138",
+      "section": "VIII",
+      "locatorLabel": "138",
+      "printedLabel": "138",
+      "root": 138,
+      "location": "57 / 52",
+      "observation": "Estudios compuestos: fraseo, contraste y variantes. A/B/C y variante rotulada.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 140
+      }
+    },
+    {
+      "key": "SC-VIII-139",
+      "section": "VIII",
+      "locatorLabel": "139",
+      "printedLabel": "139",
+      "root": 139,
+      "location": "57 / 52",
+      "observation": "Estudios compuestos: fraseo, contraste y variantes.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 141
+      }
+    },
+    {
+      "key": "SC-VIII-140",
+      "section": "VIII",
+      "locatorLabel": "140",
+      "printedLabel": "140",
+      "root": 140,
+      "location": "58 / 53",
+      "observation": "Estudios compuestos: continuidad y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 142
+      }
+    },
+    {
+      "key": "SC-VIII-141",
+      "section": "VIII",
+      "locatorLabel": "141",
+      "printedLabel": "141",
+      "root": 141,
+      "location": "58 / 53",
+      "observation": "Estudios compuestos: continuidad y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 143
+      }
+    },
+    {
+      "key": "SC-VIII-142",
+      "section": "VIII",
+      "locatorLabel": "142",
+      "printedLabel": "142",
+      "root": 142,
+      "location": "58 / 53",
+      "observation": "Estudios compuestos: continuidad y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 144
+      }
+    },
+    {
+      "key": "SC-VIII-143",
+      "section": "VIII",
+      "locatorLabel": "143",
+      "printedLabel": "143",
+      "root": 143,
+      "location": "59 / 54",
+      "observation": "Estudios compuestos: control de articulación y ritmo.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 145
+      }
+    },
+    {
+      "key": "SC-VIII-144",
+      "section": "VIII",
+      "locatorLabel": "144",
+      "printedLabel": "144",
+      "root": 144,
+      "location": "59 / 54",
+      "observation": "Estudios compuestos: control de articulación y ritmo.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 146
+      }
+    },
+    {
+      "key": "SC-VIII-145",
+      "section": "VIII",
+      "locatorLabel": "145",
+      "printedLabel": "145",
+      "root": 145,
+      "location": "60 / 55",
+      "observation": "Estudios compuestos: fluidez, coordinación y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 147
+      }
+    },
+    {
+      "key": "SC-VIII-146",
+      "section": "VIII",
+      "locatorLabel": "146",
+      "printedLabel": "146",
+      "root": 146,
+      "location": "60 / 55",
+      "observation": "Estudios compuestos: fluidez, coordinación y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 148
+      }
+    },
+    {
+      "key": "SC-VIII-147",
+      "section": "VIII",
+      "locatorLabel": "147",
+      "printedLabel": "147",
+      "root": 147,
+      "location": "60–61 / 55–56",
+      "observation": "Estudios compuestos: fluidez, coordinación y carácter. Continúa en PDF 61.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 149
+      }
+    },
+    {
+      "key": "SC-VIII-148",
+      "section": "VIII",
+      "locatorLabel": "148",
+      "printedLabel": "148",
+      "root": 148,
+      "location": "61 / 56",
+      "observation": "Estudios compuestos: contraste de carácter y claridad. Carácter andante.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 150
+      }
+    },
+    {
+      "key": "SC-VIII-149",
+      "section": "VIII",
+      "locatorLabel": "149",
+      "printedLabel": "149",
+      "root": 149,
+      "location": "61 / 56",
+      "observation": "Estudios compuestos: contraste de carácter y claridad. Articulación marcada; nota del editor al pie de página.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 151
+      }
+    },
+    {
+      "key": "SC-VIII-151@61",
+      "section": "VIII",
+      "locatorLabel": "151@61",
+      "printedLabel": "151",
+      "root": 151,
+      "location": "61 / 56",
+      "observation": "Estudios compuestos: contraste de carácter y claridad. Rótulo 151 impreso, posición inferior de p.56. No se corrige a 150 sin corroboración.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 152
+      }
+    },
+    {
+      "key": "SC-VIII-151@62",
+      "section": "VIII",
+      "locatorLabel": "151@62",
+      "printedLabel": "151",
+      "root": 151,
+      "location": "62 / 57",
+      "observation": "Estudios compuestos: claridad y carácter. Otro rótulo 151 impreso, inicio de p.57. Unidad diferente de 151@61.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 153
+      }
+    },
+    {
+      "key": "SC-VIII-152",
+      "section": "VIII",
+      "locatorLabel": "152",
+      "printedLabel": "152",
+      "root": 152,
+      "location": "62 / 57",
+      "observation": "Estudios compuestos: claridad y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 154
+      }
+    },
+    {
+      "key": "SC-VIII-153",
+      "section": "VIII",
+      "locatorLabel": "153",
+      "printedLabel": "153",
+      "root": 153,
+      "location": "62 / 57",
+      "observation": "Estudios compuestos: claridad y carácter.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 155
+      }
+    },
+    {
+      "key": "SC-VIII-154",
+      "section": "VIII",
+      "locatorLabel": "154",
+      "printedLabel": "154",
+      "root": 154,
+      "location": "63 / 58",
+      "observation": "Estudios compuestos: regularidad y fraseo.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 156
+      }
+    },
+    {
+      "key": "SC-VIII-155",
+      "section": "VIII",
+      "locatorLabel": "155",
+      "printedLabel": "155",
+      "root": 155,
+      "location": "63 / 58",
+      "observation": "Estudios compuestos: regularidad y fraseo. Último rótulo observado en la copia, no inferir 156.",
+      "source": {
+        "report": 49,
+        "table": 1,
+        "row": 157
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "family": "I",
+      "observe": "Sonido estable, comienzo y final limpios, control de matiz, continuidad",
+      "exposure": "Duración efectiva, dinámica, recorrido, descanso y sensaciones",
+      "adjustment": "Elegir otro ejercicio o un matiz/recorrido distinto sin aumentar varios ejes juntos.",
+      "status": "H"
+    },
+    {
+      "family": "II",
+      "observe": "Llegada centrada, continuidad y regreso",
+      "exposure": "Amplitud y extremos de registro, repetición y sostén",
+      "adjustment": "Ajustar recorrido; seleccionar otro intervalo o modalidad si aporta.",
+      "status": "H"
+    },
+    {
+      "family": "III",
+      "observe": "Precisión en saltos y vuelta a zona inicial",
+      "exposure": "Altura de llegada, dinámica, exposición repetida",
+      "adjustment": "Ajustar zona o elegir otro número; no equiparar octava superada con registro dominado.",
+      "status": "H"
+    },
+    {
+      "family": "IV",
+      "observe": "Homogeneidad, sincronía, facilidad del cambio",
+      "exposure": "Recorrido de armónicos, densidad y tendencia a tensión",
+      "adjustment": "Ampliar ejercicio o registro solo cuando se justifique; no imponer subir BPM si pierde calidad.",
+      "status": "H"
+    },
+    {
+      "family": "V",
+      "observe": "Fluidez, llegada y coordinación",
+      "exposure": "Amplitud y repetición, dinámica y velocidad de cambios",
+      "adjustment": "Cambiar selección o articulación, no necesariamente tocar más tiempo.",
+      "status": "H"
+    },
+    {
+      "family": "VI",
+      "observe": "Regularidad, precisión y coordinación",
+      "exposure": "Densidad, extensión, duración y dinámica",
+      "adjustment": "Elegir otra escala, recorrido o articulación; medir BPM si es pertinente.",
+      "status": "H"
+    },
+    {
+      "family": "VII",
+      "observe": "Uniformidad y limpieza, articulación coordinada",
+      "exposure": "Densidad y duración efectiva",
+      "adjustment": "Priorizar regularidad antes que velocidad.",
+      "status": "H"
+    },
+    {
+      "family": "VIII",
+      "observe": "Características concretas de cada estudio y estabilidad en contexto",
+      "exposure": "Combina varios ejes; no asignar una carga por número",
+      "adjustment": "Descomponer el problema, escoger fragmento o estudio alternativo, no suponer dificultad creciente.",
+      "status": "H"
+    }
+  ],
+  "existingGuideRefs": [
+    "sc: PDF4–6",
+    "anclas PDF38–43 y específicas #210"
+  ]
+}
