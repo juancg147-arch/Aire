@@ -1,0 +1,1324 @@
+{
+  "format": "research-candidates-1",
+  "status": "preparatory-only; not application input",
+  "method": {
+    "author": "Bai Lin",
+    "title": "Lip Flexibilities for All Brass Instruments",
+    "publisher": "Balquhidder Music",
+    "year": 1996,
+    "edition": "BQ-038",
+    "isbn": "0-9630856-6-2",
+    "pdfPageCount": 40
+  },
+  "sources": [
+    {
+      "pr": 212,
+      "sha": "7c50c0d9a82ba314ac1b61caca3e8ce4c08e9d98",
+      "path": "docs/investigacion/31-bai-lin-inventario-integral.md",
+      "status": "Informe con dictamen independiente conforme en ese SHA; revisor sin acceso visual a la copia. No implica constatación independiente del original."
+    },
+    {
+      "pr": 266,
+      "sha": "1735d7d5b70920ce3a821a86500bdedc9c67607d",
+      "path": "docs/investigacion/60-biblioteca-conciliacion-base-habitual.md",
+      "status": "Conciliación pendiente de revisión."
+    }
+  ],
+  "limits": [
+    "Referencias y análisis propios; sin material musical ni archivos fuente.",
+    "V: localización documentada previamente mediante examen visual; H: hipótesis pedagógica de Aire pendiente de validación individual.",
+    "No activa ejercicios, criterios de dominio, tiempos, dosis, ritmos de progresión ni cambios de planificación.",
+    "Los índices de configuración son referencias de reconciliación de la base observada, no identidad persistente.",
+    "I–V son prioridad documental por la experiencia declarada; no representan ejercicios dominados ni una prescripción diaria. VI–VII no se excluyen."
+  ],
+  "base": "90f334cc46e827ea3122ad6fb7f1a11c2a948106",
+  "dependencies": [
+    212,
+    266,
+    213
+  ],
+  "candidates": [
+    {
+      "number": 1,
+      "section": "I",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "6",
+        "pdfStart": 6,
+        "pdfEnd": 6,
+        "editorialLabels": "Series sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Frases ligadas breves, finales mantenidos",
+        "objectiveAndReview": "Respuesta y enlace homogéneo; observar inicio, enlace y llegada estable. Mantener zona habitual antes de cambiar amplitud."
+      },
+      "reconciliation": {
+        "action": "reuse-guide",
+        "guideKey": [
+          "bai",
+          "I · nº 1",
+          "6"
+        ],
+        "existingConfiguration": {
+          "categoryIndex": 4,
+          "itemIndex": 0
+        },
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 2,
+      "section": "I",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "7, superior",
+        "pdfStart": 7,
+        "pdfEnd": 7,
+        "editorialLabels": "Series sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupos de contorno más amplio y cierre conectado",
+        "objectiveAndReview": "Control de llegadas y retornos; comparar calidad del enlace amplio con el 1, sin exigir más tempo."
+      },
+      "reconciliation": {
+        "action": "reconcile-configuration",
+        "guideKey": null,
+        "existingConfiguration": {
+          "categoryIndex": 4,
+          "itemIndex": 8
+        },
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 3,
+      "section": "I",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "7 inferior–8 superior",
+        "pdfStart": 7,
+        "pdfEnd": 8,
+        "editorialLabels": "Series sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Dirección contrastante y continuación más ligada",
+        "objectiveAndReview": "Controlar retorno al registro previo sin alterar sonoridad; alternar con 2 según la transición que se quiera observar."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 4,
+      "section": "I",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "8, inferior",
+        "pdfStart": 8,
+        "pdfEnd": 8,
+        "editorialLabels": "Series sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Unidades breves emparejadas, pulso regular y final mantenido",
+        "objectiveAndReview": "Continuidad del pulso durante el enlace; comparar regularidad y final. Probar movimiento más continuo con calidad conservada."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 5,
+      "section": "II",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "9–10 superior",
+        "pdfStart": 9,
+        "pdfEnd": 10,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Arcos amplios, llegadas y secuencia más larga",
+        "objectiveAndReview": "Ampliación del enlace; comparar llegada, retorno y final. Separar amplitud de duración de frase."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 6,
+      "section": "II",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "10, centro",
+        "pdfStart": 10,
+        "pdfEnd": 10,
+        "editorialLabels": "a–g"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupo ligado corto y final sostenido",
+        "objectiveAndReview": "Aislar una transición y su llegada; elegir una variante de zona tolerable y observar ajuste sin ataques adicionales."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 7,
+      "section": "II",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "10, inferior",
+        "pdfStart": 10,
+        "pdfEnd": 10,
+        "editorialLabels": "a–g"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupo breve de dirección contrastante y retorno",
+        "objectiveAndReview": "Comprobar la otra dirección de enlace y el retorno; comparar con 6 sin mezclar registros o variantes."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 8,
+      "section": "II",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "11",
+        "pdfStart": 11,
+        "pdfEnd": 11,
+        "editorialLabels": "a–g"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Dos grupos de movimiento continuo y final más largo",
+        "objectiveAndReview": "Mantener regularidad en una cadena algo más extensa; observar transición entre grupos y final, no solo BPM."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 9,
+      "section": "II",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "12",
+        "pdfStart": 12,
+        "pdfEnd": 12,
+        "editorialLabels": "a–g"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Tres grupos conectados, desplazamiento y llegada mantenida",
+        "objectiveAndReview": "Encadenar transiciones sin pérdida de calidad en la parte final. Acotar tramo si cambia la respuesta."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 10,
+      "section": "II",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "13",
+        "pdfStart": 13,
+        "pdfEnd": 13,
+        "editorialLabels": "a–g"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Cadena extensa de dirección y llegada contrastantes",
+        "objectiveAndReview": "Controlar cambio de dirección tras varias transiciones; comparar con 9 por condición y por zona, no número."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 11,
+      "section": "III",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "14",
+        "pdfStart": 14,
+        "pdfEnd": 14,
+        "editorialLabels": "a–g"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Métrica compuesta, grupos ligados y algunas indicaciones de posición",
+        "objectiveAndReview": "Coordinar pulso y subdivisión con transiciones; distinguir enlace de coordinación digital cuando proceda."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 12,
+      "section": "III",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "15",
+        "pdfStart": 15,
+        "pdfEnd": 15,
+        "editorialLabels": "a–g"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Métrica binaria, secuencia ligada continua",
+        "objectiveAndReview": "Conservar regularidad de agrupación; anotar unidad de pulso y no equiparar BPM al de los ejercicios compuestos."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 13,
+      "section": "III",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "16 superior",
+        "pdfStart": 16,
+        "pdfEnd": 16,
+        "editorialLabels": "a–g"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Métrica compuesta, frases más delimitadas con posiciones indicadas",
+        "objectiveAndReview": "Aislar enlace y coordinación en unidades cortas. Ampliar la selección solo si sigue siendo representativa."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 14,
+      "section": "III",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "16 inferior–17 superior",
+        "pdfStart": 16,
+        "pdfEnd": 17,
+        "editorialLabels": "a–d en 16; e–g en 17"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Frase compuesta más continua, final prolongado",
+        "objectiveAndReview": "Transferir la transición a una cadena más larga manteniendo pulso y llegada; controlar duración y esfuerzo por separado."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 15,
+      "section": "III",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "17 inferior–18 superior",
+        "pdfStart": 17,
+        "pdfEnd": 18,
+        "editorialLabels": "Series sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Movimiento regular oscilante dentro de ligadura extensa",
+        "objectiveAndReview": "Mantener igualdad de alternancias durante la frase y calidad final; comparar tramo y densidad equivalentes."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 16,
+      "section": "III",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "18 inferior",
+        "pdfStart": 18,
+        "pdfEnd": 18,
+        "editorialLabels": "Continuación sin a–g visible"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupos ligados con cambios de registro y posición",
+        "objectiveAndReview": "Integrar movilidad y coordinación a través de cambios; observar dónde aparece el problema antes de extender o variar el pulso."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 17,
+      "section": "IV",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "19",
+        "pdfStart": 19,
+        "pdfEnd": 19,
+        "editorialLabels": "a–g"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Cadenas largas con amplitud significativa y final mantenido",
+        "objectiveAndReview": "Conservar enlace durante varias transiciones; observar calidad al final frente a longitud/registro elegidos."
+      },
+      "reconciliation": {
+        "action": "reuse-guide",
+        "guideKey": [
+          "bai",
+          "IV · nº 17",
+          "5 y 19"
+        ],
+        "existingConfiguration": {
+          "categoryIndex": 4,
+          "itemIndex": 9
+        },
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 18,
+      "section": "IV",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "20",
+        "pdfStart": 20,
+        "pdfEnd": 20,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Frases conectadas a través de varios sistemas, arco amplio",
+        "objectiveAndReview": "Comparar continuidad y retorno después de variar amplitud; no asumir que es más difícil que 17 para todo intérprete."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 19,
+      "section": "IV",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "21 superior",
+        "pdfStart": 21,
+        "pdfEnd": 21,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupos ligados en 6/8 y cambios de posición indicados",
+        "objectiveAndReview": "Mantener pulso compuesto en coordinación; contrastar errores de enlace frente a sincronización digital."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 20,
+      "section": "IV",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "21 inferior–22 superior",
+        "pdfStart": 21,
+        "pdfEnd": 22,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupos ligados más extensos y llegada prolongada",
+        "objectiveAndReview": "Control de la continuidad en zona de llegada contrastante; elegir tramo y mantener calidad del final."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 21,
+      "section": "IV",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "22 inferior–23 superior",
+        "pdfStart": 22,
+        "pdfEnd": 23,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Alternancias de amplitud variable a lo largo de la frase",
+        "objectiveAndReview": "Enlazar transiciones de distinta amplitud sin perder el centro; observar cambio de respuesta entre zonas."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 22,
+      "section": "IV",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "23 inferior",
+        "pdfStart": 23,
+        "pdfEnd": 23,
+        "editorialLabels": "Continuación sin a–g visible"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Secuencia ligada con intervalos amplios y cambio de dirección",
+        "objectiveAndReview": "Precisar enlace y cambio de dirección; comparar transición objetivo y retorno, no acumular repeticiones por defecto."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 23,
+      "section": "V",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "24 superior",
+        "pdfStart": 24,
+        "pdfEnd": 24,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Pares breves de dirección contrastante, llegada sostenida",
+        "objectiveAndReview": "Observar exactitud de llegada y retorno. Útil como comprobación localizada en condición conocida;."
+      },
+      "reconciliation": {
+        "action": "reuse-guide",
+        "guideKey": [
+          "bai",
+          "V · nº 23",
+          "5 y 24"
+        ],
+        "existingConfiguration": {
+          "categoryIndex": 4,
+          "itemIndex": 10
+        },
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 24,
+      "section": "V",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "24 inferior",
+        "pdfStart": 24,
+        "pdfEnd": 24,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Pares breves con dirección de partida/llegada contrastante",
+        "objectiveAndReview": "Comparar la transición complementaria al 23; mantener la misma referencia si se mide precisión de retorno."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 25,
+      "section": "V",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "25 superior",
+        "pdfStart": 25,
+        "pdfEnd": 25,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Alternancia más amplia agrupada y final mantenido",
+        "objectiveAndReview": "Extender amplitud de enlace sin deterioro del final; separar amplitud del número de intentos."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 26,
+      "section": "V",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "25 inferior–26 superior",
+        "pdfStart": 25,
+        "pdfEnd": 26,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Alternancias de amplitud creciente y llegadas altas",
+        "objectiveAndReview": "Seleccionar franja de registro y comprobar la llegada; distinguir coordinación en las formas con posición indicada."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 27,
+      "section": "V",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "26 inferior",
+        "pdfStart": 26,
+        "pdfEnd": 26,
+        "editorialLabels": "Series internas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Alternancias amplias entre registros contrastantes",
+        "objectiveAndReview": "Control de transiciones amplias y recuperación. No interpretar selección alta como objetivo universal."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 28,
+      "section": "V",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "27",
+        "pdfStart": 27,
+        "pdfEnd": 27,
+        "editorialLabels": "7 formas sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Referencia grave recurrente, excursiones crecientes y decrecientes, final sostenido",
+        "objectiveAndReview": "Estabilidad del retorno a una referencia baja; vigilar precisión de cada cambio y no aumentar amplitud y densidad simultáneamente."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 29,
+      "section": "V",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "28",
+        "pdfStart": 28,
+        "pdfEnd": 28,
+        "editorialLabels": "7 formas sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Referencia superior recurrente y excursiones amplias hacia abajo",
+        "objectiveAndReview": "Estabilidad del retorno superior; comparar calidad de ambas direcciones con 28, separando exposición alta de duración."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 30,
+      "section": "V",
+      "priority": "habitual-first",
+      "source": {
+        "status": "V",
+        "locator": "29",
+        "pdfStart": 29,
+        "pdfEnd": 29,
+        "editorialLabels": "Series"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupos regulares ligados, cambios de amplitud y posición dentro del encadenamiento",
+        "objectiveAndReview": "Transferir el retorno al contexto rítmico; identificar si la dificultad es digital, de amplitud o de pulso antes de ajustar."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 31,
+      "section": "VI",
+      "priority": "extension",
+      "source": {
+        "status": "V",
+        "locator": "30–31",
+        "pdfStart": 30,
+        "pdfEnd": 31,
+        "editorialLabels": "7 frases en dos sistemas cada una"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupos regulares ligados de contorno variable y final prolongado",
+        "objectiveAndReview": "Estabilidad de pulso y enlace durante una frase extensa; observar partes inicial, media y final en condición comparable."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 32,
+      "section": "VI",
+      "priority": "extension",
+      "source": {
+        "status": "V",
+        "locator": "32",
+        "pdfStart": 32,
+        "pdfEnd": 32,
+        "editorialLabels": "Series sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Frases continuas extensas con ascenso/descenso y llegada mantenida",
+        "objectiveAndReview": "Movilidad en la tesitura elegida; comparar continuidad en zona ascendente y descendente, registrar su duración por separado."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 33,
+      "section": "VI",
+      "priority": "extension",
+      "source": {
+        "status": "V",
+        "locator": "33–34 superior",
+        "pdfStart": 33,
+        "pdfEnd": 34,
+        "editorialLabels": "7 formas en dos sistemas cada una"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Métrica compuesta, cadenas prolongadas de distinta amplitud",
+        "objectiveAndReview": "Mantener agrupación y sonido en cadena extensa; contrastar unidad de pulso y zona con 32, no su BPM sin conversión."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 34,
+      "section": "VI",
+      "priority": "extension",
+      "source": {
+        "status": "V",
+        "locator": "34 inferior–35 superior",
+        "pdfStart": 34,
+        "pdfEnd": 35,
+        "editorialLabels": "Series sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupos compuestos más delimitados y cambios de dirección",
+        "objectiveAndReview": "Aislar precisión de llegadas y retornos antes de encadenar más contenido; alternativa concentrada frente a 33."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 35,
+      "section": "VI",
+      "priority": "extension",
+      "source": {
+        "status": "V",
+        "locator": "35 inferior–36 superior",
+        "pdfStart": 35,
+        "pdfEnd": 36,
+        "editorialLabels": "7 formas sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Grupos compuestos con alternancias de amplitud variable y final mantenido",
+        "objectiveAndReview": "Homogeneidad entre enlaces sucesivos; comparar errores por tipo de transición."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 36,
+      "section": "VI",
+      "priority": "extension",
+      "source": {
+        "status": "V",
+        "locator": "36 inferior",
+        "pdfStart": 36,
+        "pdfEnd": 36,
+        "editorialLabels": "7 formas sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Agrupaciones binarias contrastantes, intervalos amplios y cierre grave",
+        "objectiveAndReview": "Regularidad de llegada y retorno a través de amplias alternancias; observar el final y distinguir exigencia de registro de densidad."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 37,
+      "section": "VI",
+      "priority": "extension",
+      "source": {
+        "status": "V",
+        "locator": "37",
+        "pdfStart": 37,
+        "pdfEnd": 37,
+        "editorialLabels": "7 formas sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Referencia inferior y excursiones de mayor amplitud",
+        "objectiveAndReview": "Extender el trabajo de 28 únicamente como alternativa justificada; comparar calidad en tramo común, no evaluar registro nuevo como dominado."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 38,
+      "section": "VI",
+      "priority": "extension",
+      "source": {
+        "status": "V",
+        "locator": "38",
+        "pdfStart": 38,
+        "pdfEnd": 38,
+        "editorialLabels": "7 formas sin letra"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Referencia superior recurrente, amplio descenso/retorno",
+        "objectiveAndReview": "Contraste con 37 y continuidad con 29; controlar respuesta de reentrada arriba y exposición efectiva en zona alta."
+      },
+      "reconciliation": {
+        "action": "detail-candidate",
+        "guideKey": [
+          "bai",
+          "I–III y VI · selección",
+          "6, 9, 14 y 30"
+        ],
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    },
+    {
+      "number": 39,
+      "section": "VII",
+      "priority": "extension",
+      "source": {
+        "status": "V",
+        "locator": "39–40",
+        "pdfStart": 39,
+        "pdfEnd": 40,
+        "editorialLabels": "7 formas"
+      },
+      "hypothesis": {
+        "status": "H",
+        "observation": "Encadenamiento largo, subdivisiones densas y contorno extenso",
+        "objectiveAndReview": "Agilidad y continuidad a través de distinta amplitud sin perder calidad de enlace. Separar tempo, subdivisión, duración, zona y fluidez. Puede seleccionarse un tramo si corresponde al objetivo; no es un examen final obligatorio."
+      },
+      "reconciliation": {
+        "action": "new-reference-candidate",
+        "guideKey": null,
+        "existingConfiguration": null,
+        "exerciseId": null
+      },
+      "prescription": {
+        "tempo": null,
+        "minutes": null,
+        "repetitions": null,
+        "range": null,
+        "mastery": null
+      }
+    }
+  ]
+}
