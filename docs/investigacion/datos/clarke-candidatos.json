@@ -1,0 +1,678 @@
+{
+  "format": "research-candidates-1",
+  "status": "preparatory-only; not application input",
+  "method": {
+    "author": "Herbert L. Clarke",
+    "title": "Technical Studies for the Cornet",
+    "publisher": "Carl Fischer",
+    "copyright": 1984,
+    "isbn": "0-8258-0158-3",
+    "pdfPageCount": 56
+  },
+  "base": "90f334cc46e827ea3122ad6fb7f1a11c2a948106",
+  "sources": [
+    {
+      "pr": 228,
+      "sha": "696d8da4ce710a9cd1077fbfeabceb953eb7067e",
+      "path": "docs/investigacion/41-clarke-estudios-i-x-inventario.md",
+      "status": "Inventario de cotejo visual anterior; revisión independiente solicitada, no consta dictamen."
+    },
+    {
+      "pr": 266,
+      "sha": "1735d7d5b70920ce3a821a86500bdedc9c67607d",
+      "path": "docs/investigacion/60-biblioteca-conciliacion-base-habitual.md",
+      "status": "Conciliación pendiente de revisión."
+    }
+  ],
+  "limits": [
+    "25 códigos (24 filas de perfil en el informe; III-A/III-B comparten descripción de fuente, no condiciones alcanzadas).",
+    "V: observación documentada en el informe previo, sin nueva lectura visual; P: indicaciones del autor; H: hipótesis comprobables, no regla activada ni beneficio causal demostrado.",
+    "Los 190 números incluyen ocho Études; no duplicarlos. Una modalidad ligada/picada es una condición, no otra fuente. No asignar una secuencia por número ni dominio de otro ejercicio.",
+    "Los localizadores son de esta edición; la clave de guía histórica es exacta aunque su alcance sea incompleto. El rótulo estático de catálogo solo orienta conciliación, no identifica un número efectivamente realizado.",
+    "La prioridad personal es ligada para digitación/fluidez; Juan no tiene selección estable. No adjudicarle número preferido, tempo o rango. Puede mantener material si sigue aportando valor.",
+    "No aplicar las repeticiones por respiración, aspiraciones de una respiración ni prueba diaria 184 como dosis automática. Dificultad técnica y exposición física separadas.",
+    "No transcribir música, digitaciones, ni prescribir tempo, descanso, frecuencia, rango o dominio; no cambiar el esquema ni importar este archivo."
+  ],
+  "evidenceContext": [
+    {
+      "citation": "Carter CE, Grahn JA (2016). Optimizing Music Learning: Exploring How Blocked and Interleaved Practice Schedules Affect Advanced Performance.",
+      "doi": "10.3389/fpsyg.2016.01251",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27588014/",
+      "finding": "En diez clarinetistas, la alternancia de tareas mostró resultados favorables cuando hubo diferencias entre condiciones, con variación entre evaluadores; se comprobó retención al día siguiente.",
+      "limit": "Muestra pequeña, clarinete y repertorio específico; no demuestra un intervalo de alternancia, duración o dosis óptimos para la trompeta.",
+      "application": "Considerar como opción contrastar números o alternar material tras una comprobación; no forzar rotación ni eliminar la práctica concentrada."
+    },
+    {
+      "citation": "Duke RA, Simmons AL, Cash CD (2009). It's Not How Much; It's How: Characteristics of Practice Behavior and Retention of Performance Skills.",
+      "doi": "10.1177/0022429408328851",
+      "url": "https://journals.sagepub.com/doi/10.1177/0022429408328851",
+      "finding": "Observación de 17 pianistas avanzados: la clasificación de las ejecuciones retenidas no se relacionó significativamente con el tiempo o el número de intentos.",
+      "limit": "Estudio observacional de piano y un pasaje; no define una dosis ni prueba que el tiempo carezca de importancia.",
+      "application": "Conservar tiempo como contexto y dar prioridad a resultados comparables, sin equiparar más minutos con progreso."
+    }
+  ],
+  "hypothesisPrinciples": [
+    "Una comprobación compara número, edición, tramo y modalidad, unidad de pulso y otras condiciones pertinentes. Registrar solo lo necesario si se está explorando.",
+    "Si cambia una condición relevante no transferir un BPM ni una comprobación previa; registrar la nueva condición. La próxima revisión puede plantear mantener, ampliar contenido o cambiar estrategia.",
+    "Conservar como evento distinto una comprobación posterior: el resultado inmediatamente tras practicar no certifica por sí solo retención; no imponer un intervalo ni una prueba diaria.",
+    "Los criterios se evalúan mediante escucha/valoración humana y herramientas opcionales cuando sean pertinentes, no mediante puntuación automática ni datos ausentes."
+  ],
+  "externalRelations": [
+    {
+      "guideKey": [
+        "ge",
+        "Fluidez con Clarke II",
+        "4–5"
+      ],
+      "target": "II",
+      "type": "documented-adaptation",
+      "limit": "Material y modalidad de Gekker; K aislada no es instrucción original de Clarke; no equivalencia de BPM o dominio ni correspondencia a nº concreto."
+    },
+    {
+      "guideKey": [
+        "sa",
+        "Variantes de Clarke y arpegios",
+        "20 y 25"
+      ],
+      "target": "Clarke (selección)",
+      "type": "documented-adaptation",
+      "limit": "Fuente distinta; no adjudicar nº específico a partir de guía agrupada."
+    },
+    {
+      "guideKey": [
+        "mo",
+        "Digitación y picado · rutina I",
+        "17–20"
+      ],
+      "target": "I–II",
+      "type": "declared-provenance",
+      "limit": "El crédito de Molina reconoce combinación de materiales de I y II; no identidad ni equivalencia de carga."
+    }
+  ],
+  "dependencies": [
+    228,
+    266,
+    213
+  ],
+  "profiles": [
+    {
+      "id": "I-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Transposiciones cortas cromáticas. Indicaciones de tocar suave, de sostener flexibilidad y de repetir varias veces por respiración.",
+        "report": 41
+      },
+      "goal": "Regularidad cromática y continuidad suave",
+      "check": "Que los cambios de dirección no produzcan golpes, vacíos ni aceleraciones involuntarias.",
+      "comparisonConditions": "Número, tramo, pulso, modalidad, dinámica.",
+      "ifSuccess": "Otro número que plantee un enlace distinto; mantener condición o cambiar una sola variable.",
+      "ifDifficult": "Aislar el cambio donde se pierde claridad, conservar el resto del recorrido.",
+      "physicalFactors": "Longitud de pasada, dinámica efectiva y recuperación."
+    },
+    {
+      "id": "I-E",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Étude I reúne un trabajo más extenso de cromatismo.",
+        "report": 41
+      },
+      "goal": "Transferir la regularidad cromática a un fragmento musical",
+      "check": "Mantener sonido y pulso entre secciones, no solo al principio.",
+      "comparisonConditions": "Número 26, límites del fragmento, modalidad, pulso.",
+      "ifSuccess": "Ampliar el fragmento si conserva calidad; mantener tempo.",
+      "ifDifficult": "Volver al tramo corto o a un número I-A relacionado por objetivo.",
+      "physicalFactors": "Longitud de frase, esfuerzo y pausas efectivas."
+    },
+    {
+      "id": "II-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Ligado primero; luego simple ligero y doble opcional para desarrollar articulación. Acentos como referencia rítmica y atención a números difíciles.",
+        "report": 41
+      },
+      "goal": "Digitación y continuidad del ligado",
+      "check": "Igualdad de los enlaces con válvulas sincronizadas; distinguir interrupción de aire de imprecisión digital.",
+      "comparisonConditions": "Número, tramo, modalidad, unidad de pulso y BPM si medido.",
+      "ifSuccess": "Otro número o comparación deliberada ligado/simple en el mismo tramo; mantener si funciona.",
+      "ifDifficult": "Localizar transición limitante; contraste de modalidad solo si aclara la causa.",
+      "physicalFactors": "Densidad, número de ataques en modalidad picada, duración."
+    },
+    {
+      "id": "II-E",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Étude II, pieza final del estudio.",
+        "report": 41
+      },
+      "goal": "Transferencia de precisión y pulso a una pieza más extensa",
+      "check": "Detectar si claridad y regularidad se conservan al enlazar fragmentos.",
+      "comparisonConditions": "Número 45, fragmento, modalidad y pulso.",
+      "ifSuccess": "Añadir una sección contigua sin cambiar simultáneamente la modalidad.",
+      "ifDifficult": "Aislar el pasaje; evitar considerar dominado todo el estudio por un fragmento limpio.",
+      "physicalFactors": "Duración de frase y recuperación."
+    },
+    {
+      "id": "III-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Dos diseños; aprender digitación omitiendo repeticiones al principio, consolidar ligado antes de articular.",
+        "report": 41
+      },
+      "goal": "Coordinación de dedos y sonido en el primer diseño",
+      "check": "Pulso estable y enlaces limpios en el cambio digital elegido.",
+      "comparisonConditions": "Número, tramo, dinámica, modalidad, unidad de pulso.",
+      "ifSuccess": "Ampliar el fragmento o seleccionar otro número conservando las condiciones pertinentes.",
+      "ifDifficult": "Localizar cambio digital problemático antes de agregar repeticiones.",
+      "physicalFactors": "Longitud de pasada, amplitud del recorrido y exposición."
+    },
+    {
+      "id": "III-B",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Dos diseños; aprender digitación omitiendo repeticiones al principio, consolidar ligado antes de articular.",
+        "report": 41
+      },
+      "goal": "Coordinación con el segundo diseño de digitación",
+      "check": "Conservar claridad y acentos previstos pese a la organización diferente.",
+      "comparisonConditions": "Número, tramo, dinámica, modalidad, pulso.",
+      "ifSuccess": "Explorar otro número de este diseño; no transferir un logro de III-A.",
+      "ifDifficult": "Identificar si falla la coordinación o la organización del pulso y aislar ese aspecto.",
+      "physicalFactors": "Duración de pasada, amplitud y densidad."
+    },
+    {
+      "id": "III-E",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Étude III. El objetivo impreso de tocarlo de una respiración corresponde a la pieza final.",
+        "report": 41
+      },
+      "goal": "Integración de coordinación y regularidad en una pieza",
+      "check": "Conservar claridad y estabilidad en el fragmento seleccionado.",
+      "comparisonConditions": "Número 65, fragmento, unidad de pulso, modalidad.",
+      "ifSuccess": "Ampliar sección cuando tenga sentido; conservar calidad.",
+      "ifDifficult": "Dividir el pasaje y regresar al material de coordinación correspondiente.",
+      "physicalFactors": "Duración, esfuerzo y recuperación; no exigir respiración única."
+    },
+    {
+      "id": "IV-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Trino de tono; práctica lenta y cuidadosa; 71 y 72 destacados como cambios exigentes. Posteriormente simple y doble según el método.",
+        "report": 41
+      },
+      "goal": "Igualdad del trino de tono y coordinación digital",
+      "check": "Simetría de ambos sentidos, claridad del cambio y timbre estable; no clasificar como trino de labios.",
+      "comparisonConditions": "Número, tramo, modalidad y pulso.",
+      "ifSuccess": "Probar otro número o ampliar el tramo sin elevar simultáneamente densidad/registro.",
+      "ifDifficult": "Aislar cambio de válvulas y contrastar ambas direcciones; 71/72 son referencias destacadas por la fuente.",
+      "physicalFactors": "Densidad, duración y recuperación, no solo BPM."
+    },
+    {
+      "id": "IV-E",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Étude IV con aspiración histórica de una respiración.",
+        "report": 41
+      },
+      "goal": "Transferencia de coordinación digital a contexto musical",
+      "check": "Igualdad de cambios dentro de una frase y continuidad del sonido.",
+      "comparisonConditions": "Número 86, fragmento, dinámica y pulso.",
+      "ifSuccess": "Ampliar el contexto manteniendo control.",
+      "ifDifficult": "Regresar al cambio localizado de IV-A si es pertinente.",
+      "physicalFactors": "Longitud de frase, esfuerzo y pausas; no objetivo respiratorio obligatorio."
+    },
+    {
+      "id": "V-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Patrones extensos de escalas y dinámicas. El autor pide dominar la forma escrita antes de avanzar y antes de articular.",
+        "report": 41
+      },
+      "goal": "Control dinámico durante el recorrido técnico",
+      "check": "Mantener contrastes dinámicos previstos sin deteriorar claridad al llegar o retornar.",
+      "comparisonConditions": "Número, tramo, dinámica pretendida, modalidad y pulso.",
+      "ifSuccess": "Cambiar número o extensión manteniendo el objetivo dinámico.",
+      "ifDifficult": "Separar problema de balance dinámico de coordinación; elegir fragmento manejable.",
+      "physicalFactors": "Exposición dinámica, duración y amplitud."
+    },
+    {
+      "id": "V-B",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Serie diferenciada de escalas breves en PDF 28–29, encaminadas a técnica digital, empezando lento. Cada nº independiente.",
+        "report": 41
+      },
+      "goal": "Precisión digital de escalas breves",
+      "check": "Homogeneidad de cambios y comienzo/final claros.",
+      "comparisonConditions": "Número, tramo, modalidad y unidad de pulso.",
+      "ifSuccess": "Otro número con dificultad pertinente o variación de pulso justificada.",
+      "ifDifficult": "Acotar transición y comprobar que el pulso coincide con la unidad anotada.",
+      "physicalFactors": "Densidad y duración real, no equiparar con V-A."
+    },
+    {
+      "id": "V-E",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Étude V; la página indica una aspiración respiratoria para la pieza completa.",
+        "report": 41
+      },
+      "goal": "Control dinámico y continuidad en contexto musical",
+      "check": "Que la precisión no se pierda en el contraste dinámico o final de la sección.",
+      "comparisonConditions": "Número 117, fragmento, dinámica y pulso.",
+      "ifSuccess": "Ampliar sección manteniendo la intención sonora.",
+      "ifDifficult": "Acotar el contraste; elegir material V-A pertinente.",
+      "physicalFactors": "Duración, intensidad sonora y recuperación."
+    },
+    {
+      "id": "VI-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Escalas más extensas; variedad de registros; el autor combina versión escrita y variantes simple/doble.",
+        "report": 41
+      },
+      "goal": "Claridad de escalas extensas en la zona elegida",
+      "check": "Igualdad al subir y bajar, llegada/retorno con buen sonido.",
+      "comparisonConditions": "Número, fragmento, zona realmente trabajada, modalidad y pulso.",
+      "ifSuccess": "Otra zona o número, o ampliar tramo si aporta valor, sin imponer agudo superior.",
+      "ifDifficult": "Recortar ámbito y observar en qué zona se pierde claridad.",
+      "physicalFactors": "Amplitud, exposición por zona, duración y recuperación."
+    },
+    {
+      "id": "VI-E",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Étude VI.",
+        "report": 41
+      },
+      "goal": "Continuidad de sonido y registro en contexto musical",
+      "check": "Conservar calidad cuando cambia la zona y al terminar el tramo.",
+      "comparisonConditions": "Número 132, fragmento y registro realmente trabajado.",
+      "ifSuccess": "Ampliar contexto o variar una condición sin dar por dominado el registro no explorado.",
+      "ifDifficult": "Aislar transición de zona, no compensar con esfuerzo.",
+      "physicalFactors": "Exposición por registro, longitud y recuperación."
+    },
+    {
+      "id": "VII-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Cromatismos, compás compuesto, fluidez buscada por comparación con clarinete.",
+        "report": 41
+      },
+      "goal": "Fluidez y pulso compuesto en el cromatismo",
+      "check": "Regularidad de agrupación sin sacrificar claridad del enlace.",
+      "comparisonConditions": "Número, tramo, unidad de pulso, subdivisión, modalidad.",
+      "ifSuccess": "Otro número o cambio deliberado de condición de pulso.",
+      "ifDifficult": "Aclarar agrupación y aislar transición antes de medir velocidad.",
+      "physicalFactors": "Densidad, duración y modalidad."
+    },
+    {
+      "id": "VII-B",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Arpegios; el texto distingue la variante triple después de practicar la escritura original.",
+        "report": 41
+      },
+      "goal": "Precisión de salto y agrupación en arpegios",
+      "check": "Llegada nítida y agrupación estable; si se elige triple comprobarla por separado.",
+      "comparisonConditions": "Número, tramo, modalidad, unidad de pulso, zona.",
+      "ifSuccess": "Otro número o ensayo deliberado de variante triple con condición propia.",
+      "ifDifficult": "Separar problema de salto del de ataques; mantener escritura/modalidad elegida al comparar.",
+      "physicalFactors": "Amplitud, ataques y densidad."
+    },
+    {
+      "id": "VII-C",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Cambio de organización rítmica señalado expresamente; variante doble tras el original.",
+        "report": 41
+      },
+      "goal": "Regularidad de subdivisión en el cambio de organización",
+      "check": "Mantener claridad y agrupación del diseño propio, sin llevar BPM de VII-B como equivalente.",
+      "comparisonConditions": "Número, tramo, modalidad, unidad de pulso y subdivisión.",
+      "ifSuccess": "Otro número o contraste de modalidad doble como condición nueva.",
+      "ifDifficult": "Aislar pulso y salto por separado, sin subir tempo para resolver subdivisión.",
+      "physicalFactors": "Amplitud, densidad y cantidad real de ataques."
+    },
+    {
+      "id": "VII-D",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Grupo específico de arpegios de séptima disminuida; texto propone repeticiones por respiración.",
+        "report": 41
+      },
+      "goal": "Precisión de los enlaces de arpegios disminuidos",
+      "check": "Calidad de llegada y vuelta, pulso estable en el tramo elegido.",
+      "comparisonConditions": "Número, tramo, modalidad, zona y pulso.",
+      "ifSuccess": "Explorar otro número o ampliar tramo, sin escoger por número ascendente obligatorio.",
+      "ifDifficult": "Acotar salto y conservar condición conocida.",
+      "physicalFactors": "Amplitud y duración efectiva; no imponer vueltas por respiración."
+    },
+    {
+      "id": "VII-E",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Étude VII, combina varios tipos de material.",
+        "report": 41
+      },
+      "goal": "Integración rítmica, dinámica y técnica",
+      "check": "Conservar criterio musical al pasar entre materiales contrastantes.",
+      "comparisonConditions": "Número 170, fragmento, pulso de la sección, modalidad/dinámica.",
+      "ifSuccess": "Ampliar contexto o estudiar contraste distinto.",
+      "ifDifficult": "Aislar sección que cambia de agrupación o demanda.",
+      "physicalFactors": "Duración total, amplitud y densidad."
+    },
+    {
+      "id": "VIII-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Cromatismos extendidos; el autor condiciona el trabajo a haber consolidado material anterior y cualquier articulación a un buen ligado.",
+        "report": 41
+      },
+      "goal": "Continuidad del cromatismo extendido",
+      "check": "Igualdad de enlaces y cambios de dirección durante el tramo, sin perder sonoridad.",
+      "comparisonConditions": "Número, tramo, zona, modalidad y pulso.",
+      "ifSuccess": "Ampliar contenido o cambiar número tras comprobar condición accesible.",
+      "ifDifficult": "Volver a fragmento corto, comparar con I por objetivo sin transferir dominio.",
+      "physicalFactors": "Exposición por zona, longitud y recuperación."
+    },
+    {
+      "id": "VIII-E",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Étude VIII.",
+        "report": 41
+      },
+      "goal": "Transferencia a tramo musical largo",
+      "check": "Mantener claridad y dinámica cuando cambia la dirección.",
+      "comparisonConditions": "Número 177, fragmento, dinámica y pulso.",
+      "ifSuccess": "Extender el pasaje si hay motivo técnico o musical.",
+      "ifDifficult": "Aislar contraste limitante sin declarar fallido el resto.",
+      "physicalFactors": "Longitud efectiva, exposición de registro y descanso."
+    },
+    {
+      "id": "IX-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Resistencia y registro, con indicaciones de suavidad y flexibilidad; hay posiciones de pistones anotadas en el material impreso.",
+        "report": 41
+      },
+      "goal": "Facilidad y calidad del retorno en registro/resistencia",
+      "check": "Observar calidad de sonido, facilidad y recuperación, no agudo máximo ni tiempo total como logro.",
+      "comparisonConditions": "Número, fragmento, zona realmente trabajada, dinámica y sensaciones.",
+      "ifSuccess": "Mantener, seleccionar otro número o ampliar zona/tramo solo si respuesta y contexto lo justifican.",
+      "ifDifficult": "Reducir tramo o zona; si hay mala respuesta no perseguir el extremo.",
+      "physicalFactors": "Exposición por zona, duración y recuperación; no fijar dosis ni llegar al fallo."
+    },
+    {
+      "id": "IX-B",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Prueba diaria de resistencia del autor, explícitamente señalada en PDF 50.",
+        "report": 41
+      },
+      "goal": "Comprobación voluntaria específica, no ejercicio diario obligatorio",
+      "check": "Comparar únicamente el mismo tramo y condición elegida, anotando calidad y recuperación.",
+      "comparisonConditions": "Número 184, fragmento, zona, modalidad, dinámica, esfuerzo si se desea.",
+      "ifSuccess": "Mantener referencia para otra comprobación solicitada; no convertir resultado en autorización de carga.",
+      "ifDifficult": "Suspender prueba o acortar y anotarlo como condición distinta; no forzar.",
+      "physicalFactors": "Duración, exposición y recuperación; no adoptar aspiración diaria de la fuente."
+    },
+    {
+      "id": "IX-C",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Los dos finales requieren técnica digital rápida; se menciona además buen funcionamiento de pistones.",
+        "report": 41
+      },
+      "goal": "Regularidad de la coordinación digital rápida",
+      "check": "Precisión del pasaje breve y ausencia de desajustes; distinguir problema mecánico del instrumento.",
+      "comparisonConditions": "Número, fragmento, pulso, modalidad y eventual problema de válvulas.",
+      "ifSuccess": "Comparar otro fragmento o condición sin atribuir el resultado al otro número.",
+      "ifDifficult": "Aislar el error; si hay sospecha de mecanismo consultar o comprobarlo antes de inferir dificultad personal.",
+      "physicalFactors": "Densidad y duración real."
+    },
+    {
+      "id": "X-A",
+      "status": "H",
+      "sourceFamily": {
+        "status": "V/P",
+        "summary": "Cuatro piezas en que se distingue melodía y acompañamiento ornamental.",
+        "report": 41
+      },
+      "goal": "Equilibrio de melodía y acompañamiento ornamental",
+      "check": "Que la línea musical destaque y el adorno no desplace acentos ni continuidad.",
+      "comparisonConditions": "Número, fragmento, intención musical, dinámica y pulso.",
+      "ifSuccess": "Extender el contexto o elegir pieza distinta por objetivo musical.",
+      "ifDifficult": "Aislar plano musical u ornamento sin usar BPM como único criterio.",
+      "physicalFactors": "Longitud de frase, dinámica y recuperación."
+    }
+  ],
+  "counts": {
+    "I": 26,
+    "II": 19,
+    "III": 20,
+    "IV": 21,
+    "V": 31,
+    "VI": 15,
+    "VII": 38,
+    "VIII": 7,
+    "IX": 9,
+    "X": 4
+  },
+  "records": [
+    {"number":1,"study":"I","profile":"I-A","source":{"status":"V","pdf":7,"printed":5,"ordinal":1,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":2,"study":"I","profile":"I-A","source":{"status":"V","pdf":7,"printed":5,"ordinal":2,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":3,"study":"I","profile":"I-A","source":{"status":"V","pdf":7,"printed":5,"ordinal":3,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":4,"study":"I","profile":"I-A","source":{"status":"V","pdf":7,"printed":5,"ordinal":4,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":5,"study":"I","profile":"I-A","source":{"status":"V","pdf":7,"printed":5,"ordinal":5,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":6,"study":"I","profile":"I-A","source":{"status":"V","pdf":7,"printed":5,"ordinal":6,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":7,"study":"I","profile":"I-A","source":{"status":"V","pdf":7,"printed":5,"ordinal":7,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":8,"study":"I","profile":"I-A","source":{"status":"V","pdf":7,"printed":5,"ordinal":8,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":9,"study":"I","profile":"I-A","source":{"status":"V","pdf":7,"printed":5,"ordinal":9,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":10,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":1,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":11,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":2,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":12,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":3,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":13,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":4,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":14,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":5,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":15,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":6,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":16,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":7,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":17,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":8,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":18,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":9,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":19,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":10,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":20,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":11,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":21,"study":"I","profile":"I-A","source":{"status":"V","pdf":8,"printed":6,"ordinal":12,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":22,"study":"I","profile":"I-A","source":{"status":"V","pdf":9,"printed":7,"ordinal":1,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":23,"study":"I","profile":"I-A","source":{"status":"V","pdf":9,"printed":7,"ordinal":2,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":24,"study":"I","profile":"I-A","source":{"status":"V","pdf":9,"printed":7,"ordinal":3,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":25,"study":"I","profile":"I-A","source":{"status":"V","pdf":9,"printed":7,"ordinal":4,"particularity":"cromatismo breve individual; posición de inicio cambia entre números","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":26,"study":"I","profile":"I-E","source":{"status":"V","pdf":9,"printed":7,"ordinal":5,"particularity":"Étude I","kind":"etude"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","I · cromatismos","7"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio I · cromatismos","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":27,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":1,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":28,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":2,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":29,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":3,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":30,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":4,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":31,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":5,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":32,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":6,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":33,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":7,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":34,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":8,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":35,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":9,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":36,"study":"II","profile":"II-A","source":{"status":"V","pdf":10,"printed":8,"ordinal":10,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":37,"study":"II","profile":"II-A","source":{"status":"V","pdf":11,"printed":9,"ordinal":1,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":38,"study":"II","profile":"II-A","source":{"status":"V","pdf":11,"printed":9,"ordinal":2,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":39,"study":"II","profile":"II-A","source":{"status":"V","pdf":11,"printed":9,"ordinal":3,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":40,"study":"II","profile":"II-A","source":{"status":"V","pdf":11,"printed":9,"ordinal":4,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":41,"study":"II","profile":"II-A","source":{"status":"V","pdf":11,"printed":9,"ordinal":5,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":42,"study":"II","profile":"II-A","source":{"status":"V","pdf":11,"printed":9,"ordinal":6,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":43,"study":"II","profile":"II-A","source":{"status":"V","pdf":11,"printed":9,"ordinal":7,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":44,"study":"II","profile":"II-A","source":{"status":"V","pdf":11,"printed":9,"ordinal":8,"particularity":"patrón ligado en distintas tonalidades, acentos rítmicos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":45,"study":"II","profile":"II-E","source":{"status":"V","pdf":11,"printed":9,"ordinal":9,"particularity":"Étude II","kind":"etude"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","II · ligado y articulación","10"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio II · misma línea ligada y picada","note":"Guía existente ancla la página inicial; no convertir rango completo en alcance histórico sin conciliación.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":46,"study":"III","profile":"III-A","source":{"status":"V","pdf":12,"printed":10,"ordinal":1,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":47,"study":"III","profile":"III-A","source":{"status":"V","pdf":12,"printed":10,"ordinal":2,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":48,"study":"III","profile":"III-A","source":{"status":"V","pdf":12,"printed":10,"ordinal":3,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":49,"study":"III","profile":"III-A","source":{"status":"V","pdf":12,"printed":10,"ordinal":4,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":50,"study":"III","profile":"III-A","source":{"status":"V","pdf":12,"printed":10,"ordinal":5,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":51,"study":"III","profile":"III-A","source":{"status":"V","pdf":13,"printed":11,"ordinal":1,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":52,"study":"III","profile":"III-A","source":{"status":"V","pdf":13,"printed":11,"ordinal":2,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":53,"study":"III","profile":"III-A","source":{"status":"V","pdf":13,"printed":11,"ordinal":3,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":54,"study":"III","profile":"III-A","source":{"status":"V","pdf":13,"printed":11,"ordinal":4,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":55,"study":"III","profile":"III-A","source":{"status":"V","pdf":13,"printed":11,"ordinal":5,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":56,"study":"III","profile":"III-A","source":{"status":"V","pdf":13,"printed":11,"ordinal":6,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":57,"study":"III","profile":"III-A","source":{"status":"V","pdf":14,"printed":12,"ordinal":1,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":58,"study":"III","profile":"III-A","source":{"status":"V","pdf":14,"printed":12,"ordinal":2,"particularity":"primer diseño de digitación ligada y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":59,"study":"III","profile":"III-B","source":{"status":"V","pdf":14,"printed":12,"ordinal":3,"particularity":"segundo diseño, distinto contorno y distribución de acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":60,"study":"III","profile":"III-B","source":{"status":"V","pdf":14,"printed":12,"ordinal":4,"particularity":"segundo diseño, distinto contorno y distribución de acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":61,"study":"III","profile":"III-B","source":{"status":"V","pdf":14,"printed":12,"ordinal":5,"particularity":"segundo diseño, distinto contorno y distribución de acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":62,"study":"III","profile":"III-B","source":{"status":"V","pdf":14,"printed":12,"ordinal":6,"particularity":"segundo diseño, distinto contorno y distribución de acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":63,"study":"III","profile":"III-B","source":{"status":"V","pdf":15,"printed":13,"ordinal":1,"particularity":"segundo diseño, distinto contorno y distribución de acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":64,"study":"III","profile":"III-B","source":{"status":"V","pdf":15,"printed":13,"ordinal":2,"particularity":"segundo diseño, distinto contorno y distribución de acentos","kind":"numbered-exercise"},"reconciliation":{"action":"scope-extension-review","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":"Número fuera del intervalo explícito de la guía vigente; considerar ampliación documental sin reatribuir historial.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":65,"study":"III","profile":"III-E","source":{"status":"V","pdf":15,"printed":13,"ordinal":3,"particularity":"Étude III","kind":"etude"},"reconciliation":{"action":"scope-extension-review","guideKey":["cl","III · ligado y digitación","12–15 · nº 46–63"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio III","note":"Número fuera del intervalo explícito de la guía vigente; considerar ampliación documental sin reatribuir historial.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":66,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":16,"printed":14,"ordinal":1,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":67,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":16,"printed":14,"ordinal":2,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":68,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":17,"printed":15,"ordinal":1,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":69,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":17,"printed":15,"ordinal":2,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":70,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":17,"printed":15,"ordinal":3,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":71,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":18,"printed":16,"ordinal":1,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas; señalado explícitamente en introducción IV","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-selection","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Número citado en la clave existente de PDF 16 (introducción); su inicio verificado en informe es PDF 18, impresa 16. Preservar clave histórica.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":72,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":18,"printed":16,"ordinal":2,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas; señalado explícitamente en introducción IV","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-selection","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Número citado en la clave existente de PDF 16 (introducción); su inicio verificado en informe es PDF 18, impresa 16. Preservar clave histórica.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":73,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":18,"printed":16,"ordinal":3,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":74,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":19,"printed":17,"ordinal":1,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":75,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":19,"printed":17,"ordinal":2,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":76,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":19,"printed":17,"ordinal":3,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":77,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":20,"printed":18,"ordinal":1,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":78,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":20,"printed":18,"ordinal":2,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":79,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":20,"printed":18,"ordinal":3,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":80,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":21,"printed":19,"ordinal":1,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":81,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":21,"printed":19,"ordinal":2,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":82,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":21,"printed":19,"ordinal":3,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":83,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":22,"printed":20,"ordinal":1,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":84,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":22,"printed":20,"ordinal":2,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":85,"study":"IV","profile":"IV-A","source":{"status":"V","pdf":22,"printed":20,"ordinal":3,"particularity":"trino de tono y coordinación, cada número de cuatro sistemas","kind":"numbered-exercise"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":86,"study":"IV","profile":"IV-E","source":{"status":"V","pdf":23,"printed":21,"ordinal":1,"particularity":"Étude IV","kind":"etude"},"reconciliation":{"action":"possible-overlap-review","guideKey":["cl","IV · trino de tono","16 · nº 71 y 72"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Pertenece a la familia IV pero no a los dos números que explicita la guía; no inferir que estaba incluido ni crear duplicado sin cotejo.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":87,"study":"V","profile":"V-A","source":{"status":"V","pdf":24,"printed":22,"ordinal":1,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":88,"study":"V","profile":"V-A","source":{"status":"V","pdf":24,"printed":22,"ordinal":2,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":89,"study":"V","profile":"V-A","source":{"status":"V","pdf":25,"printed":23,"ordinal":1,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":90,"study":"V","profile":"V-A","source":{"status":"V","pdf":25,"printed":23,"ordinal":2,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":91,"study":"V","profile":"V-A","source":{"status":"V","pdf":25,"printed":23,"ordinal":3,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":92,"study":"V","profile":"V-A","source":{"status":"V","pdf":26,"printed":24,"ordinal":1,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":93,"study":"V","profile":"V-A","source":{"status":"V","pdf":26,"printed":24,"ordinal":2,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":94,"study":"V","profile":"V-A","source":{"status":"V","pdf":26,"printed":24,"ordinal":3,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":95,"study":"V","profile":"V-A","source":{"status":"V","pdf":27,"printed":25,"ordinal":1,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":96,"study":"V","profile":"V-A","source":{"status":"V","pdf":27,"printed":25,"ordinal":2,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":97,"study":"V","profile":"V-A","source":{"status":"V","pdf":27,"printed":25,"ordinal":3,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":98,"study":"V","profile":"V-A","source":{"status":"V","pdf":28,"printed":26,"ordinal":1,"particularity":"patrones escalares largos, reguladores y acentos","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":99,"study":"V","profile":"V-B","source":{"status":"V","pdf":28,"printed":26,"ordinal":2,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":100,"study":"V","profile":"V-B","source":{"status":"V","pdf":28,"printed":26,"ordinal":3,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":101,"study":"V","profile":"V-B","source":{"status":"V","pdf":28,"printed":26,"ordinal":4,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":102,"study":"V","profile":"V-B","source":{"status":"V","pdf":28,"printed":26,"ordinal":5,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":103,"study":"V","profile":"V-B","source":{"status":"V","pdf":28,"printed":26,"ordinal":6,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":104,"study":"V","profile":"V-B","source":{"status":"V","pdf":28,"printed":26,"ordinal":7,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":105,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":1,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":106,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":2,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":107,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":3,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":108,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":4,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":109,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":5,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":110,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":6,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":111,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":7,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":112,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":8,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":113,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":9,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":114,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":10,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":115,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":11,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":116,"study":"V","profile":"V-B","source":{"status":"V","pdf":29,"printed":27,"ordinal":12,"particularity":"escalas de una línea, para agilidad digital","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":117,"study":"V","profile":"V-E","source":{"status":"V","pdf":30,"printed":28,"ordinal":1,"particularity":"Étude V","kind":"etude"},"reconciliation":{"action":"scope-extension-review","guideKey":["cl","V · dinámica y resistencia","24–29 · desde nº 87"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio V","note":"Número fuera del intervalo explícito de la guía vigente; considerar ampliación documental sin reatribuir historial.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":118,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":31,"printed":29,"ordinal":1,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":119,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":31,"printed":29,"ordinal":2,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":120,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":32,"printed":30,"ordinal":1,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":121,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":32,"printed":30,"ordinal":2,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":122,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":32,"printed":30,"ordinal":3,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":123,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":33,"printed":31,"ordinal":1,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":124,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":33,"printed":31,"ordinal":2,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":125,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":33,"printed":31,"ordinal":3,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":126,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":34,"printed":32,"ordinal":1,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":127,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":34,"printed":32,"ordinal":2,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":128,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":34,"printed":32,"ordinal":3,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":129,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":35,"printed":33,"ordinal":1,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":130,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":35,"printed":33,"ordinal":2,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":131,"study":"VI","profile":"VI-A","source":{"status":"V","pdf":35,"printed":33,"ordinal":3,"particularity":"escalas extensas, distintas tonalidades y registros","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":132,"study":"VI","profile":"VI-E","source":{"status":"V","pdf":36,"printed":34,"ordinal":1,"particularity":"Étude VI","kind":"etude"},"reconciliation":{"action":"scope-extension-review","guideKey":["cl","VI · escalas extensas","31–35 · desde nº 118"],"alternateGuideKey":null,"staticCatalogueLabel":"Clarke|Estudio VI","note":"Número fuera del intervalo explícito de la guía vigente; considerar ampliación documental sin reatribuir historial.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":133,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":37,"printed":35,"ordinal":1,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":134,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":37,"printed":35,"ordinal":2,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":135,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":37,"printed":35,"ordinal":3,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":136,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":38,"printed":36,"ordinal":1,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":137,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":38,"printed":36,"ordinal":2,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":138,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":38,"printed":36,"ordinal":3,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":139,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":38,"printed":36,"ordinal":4,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":140,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":39,"printed":37,"ordinal":1,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":141,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":39,"printed":37,"ordinal":2,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":142,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":39,"printed":37,"ordinal":3,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":143,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":39,"printed":37,"ordinal":4,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":144,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":40,"printed":38,"ordinal":1,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":145,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":40,"printed":38,"ordinal":2,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":146,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":40,"printed":38,"ordinal":3,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":147,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":40,"printed":38,"ordinal":4,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":148,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":41,"printed":39,"ordinal":1,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":149,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":41,"printed":39,"ordinal":2,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":150,"study":"VII","profile":"VII-A","source":{"status":"V","pdf":41,"printed":39,"ordinal":3,"particularity":"diseños fluidos en compás compuesto, cromatismo y enlaces","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":151,"study":"VII","profile":"VII-B","source":{"status":"V","pdf":41,"printed":39,"ordinal":4,"particularity":"arpegios; variante triplemente articulada explícita después del original","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":152,"study":"VII","profile":"VII-B","source":{"status":"V","pdf":42,"printed":40,"ordinal":1,"particularity":"arpegios; variante triplemente articulada explícita después del original","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":153,"study":"VII","profile":"VII-B","source":{"status":"V","pdf":42,"printed":40,"ordinal":2,"particularity":"arpegios; variante triplemente articulada explícita después del original","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":154,"study":"VII","profile":"VII-B","source":{"status":"V","pdf":42,"printed":40,"ordinal":3,"particularity":"arpegios; variante triplemente articulada explícita después del original","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":155,"study":"VII","profile":"VII-C","source":{"status":"V","pdf":42,"printed":40,"ordinal":4,"particularity":"arpegios con cambio rítmico; variante doble explícita después del original","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":156,"study":"VII","profile":"VII-C","source":{"status":"V","pdf":42,"printed":40,"ordinal":5,"particularity":"arpegios con cambio rítmico; variante doble explícita después del original","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":157,"study":"VII","profile":"VII-C","source":{"status":"V","pdf":42,"printed":40,"ordinal":6,"particularity":"arpegios con cambio rítmico; variante doble explícita después del original","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":158,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":1,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":159,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":2,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":160,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":3,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":161,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":4,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":162,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":5,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":163,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":6,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":164,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":7,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":165,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":8,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":166,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":9,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":167,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":10,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":168,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":11,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":169,"study":"VII","profile":"VII-D","source":{"status":"V","pdf":43,"printed":41,"ordinal":12,"particularity":"arpegios de séptima disminuida","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-overlap","guideKey":["cl","Séptimas disminuidas","43"],"alternateGuideKey":["cl","VII · tresillos y arpegios","37"],"staticCatalogueLabel":null,"note":"Guías general y de séptimas solapadas; una sola unidad de fuente, no dos fichas nuevas por categorías.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":170,"study":"VII","profile":"VII-E","source":{"status":"V","pdf":44,"printed":42,"ordinal":1,"particularity":"Étude VII","kind":"etude"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","VII · tresillos y arpegios","37"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":171,"study":"VIII","profile":"VIII-A","source":{"status":"V","pdf":45,"printed":43,"ordinal":1,"particularity":"cromatismos extendidos","kind":"numbered-exercise"},"reconciliation":{"action":"catalogue-check-candidate","guideKey":null,"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"No hay guía de la familia VIII en la base; comprobar catálogo vigente antes de alta.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":172,"study":"VIII","profile":"VIII-A","source":{"status":"V","pdf":45,"printed":43,"ordinal":2,"particularity":"cromatismos extendidos","kind":"numbered-exercise"},"reconciliation":{"action":"catalogue-check-candidate","guideKey":null,"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"No hay guía de la familia VIII en la base; comprobar catálogo vigente antes de alta.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":173,"study":"VIII","profile":"VIII-A","source":{"status":"V","pdf":46,"printed":44,"ordinal":1,"particularity":"cromatismos extendidos","kind":"numbered-exercise"},"reconciliation":{"action":"catalogue-check-candidate","guideKey":null,"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"No hay guía de la familia VIII en la base; comprobar catálogo vigente antes de alta.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":174,"study":"VIII","profile":"VIII-A","source":{"status":"V","pdf":46,"printed":44,"ordinal":2,"particularity":"cromatismos extendidos","kind":"numbered-exercise"},"reconciliation":{"action":"catalogue-check-candidate","guideKey":null,"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"No hay guía de la familia VIII en la base; comprobar catálogo vigente antes de alta.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":175,"study":"VIII","profile":"VIII-A","source":{"status":"V","pdf":47,"printed":45,"ordinal":1,"particularity":"cromatismos extendidos","kind":"numbered-exercise"},"reconciliation":{"action":"catalogue-check-candidate","guideKey":null,"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"No hay guía de la familia VIII en la base; comprobar catálogo vigente antes de alta.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":176,"study":"VIII","profile":"VIII-A","source":{"status":"V","pdf":47,"printed":45,"ordinal":2,"particularity":"cromatismos extendidos","kind":"numbered-exercise"},"reconciliation":{"action":"catalogue-check-candidate","guideKey":null,"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"No hay guía de la familia VIII en la base; comprobar catálogo vigente antes de alta.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":177,"study":"VIII","profile":"VIII-E","source":{"status":"V","pdf":48,"printed":46,"ordinal":1,"particularity":"Étude VIII","kind":"etude"},"reconciliation":{"action":"catalogue-check-candidate","guideKey":null,"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"No hay guía de la familia VIII en la base; comprobar catálogo vigente antes de alta.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":178,"study":"IX","profile":"IX-A","source":{"status":"V","pdf":49,"printed":47,"ordinal":1,"particularity":"ejercicios de resistencia y registro; comodidad dinámica","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","IX · resistencia","49"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":179,"study":"IX","profile":"IX-A","source":{"status":"V","pdf":49,"printed":47,"ordinal":2,"particularity":"ejercicios de resistencia y registro; comodidad dinámica","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","IX · resistencia","49"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":180,"study":"IX","profile":"IX-A","source":{"status":"V","pdf":49,"printed":47,"ordinal":3,"particularity":"ejercicios de resistencia y registro; comodidad dinámica","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","IX · resistencia","49"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":181,"study":"IX","profile":"IX-A","source":{"status":"V","pdf":49,"printed":47,"ordinal":4,"particularity":"ejercicios de resistencia y registro; comodidad dinámica","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","IX · resistencia","49"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":182,"study":"IX","profile":"IX-A","source":{"status":"V","pdf":50,"printed":48,"ordinal":1,"particularity":"ejercicios de resistencia y registro; comodidad dinámica","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","IX · resistencia","49"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":183,"study":"IX","profile":"IX-A","source":{"status":"V","pdf":50,"printed":48,"ordinal":2,"particularity":"ejercicios de resistencia y registro; comodidad dinámica","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","IX · resistencia","49"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":184,"study":"IX","profile":"IX-B","source":{"status":"V","pdf":50,"printed":48,"ordinal":3,"particularity":"prueba de resistencia diaria descrita por el autor","kind":"historical-check"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","IX · resistencia","49"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":"Identificar la prueba específica dentro de IX; no equiparar toda la guía IX a 184 ni convertirla en prueba diaria.","exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":185,"study":"IX","profile":"IX-C","source":{"status":"V","pdf":51,"printed":49,"ordinal":1,"particularity":"técnica digital rápida en dos ejercicios finales","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","IX · resistencia","49"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":186,"study":"IX","profile":"IX-C","source":{"status":"V","pdf":52,"printed":50,"ordinal":1,"particularity":"técnica digital rápida en dos ejercicios finales","kind":"numbered-exercise"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","IX · resistencia","49"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":187,"study":"X","profile":"X-A","source":{"status":"V","pdf":53,"printed":51,"ordinal":1,"particularity":"estudio musical: melodía destacada y adorno subordinado","kind":"musical-study"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","X · melodía y adorno","53"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":188,"study":"X","profile":"X-A","source":{"status":"V","pdf":54,"printed":52,"ordinal":1,"particularity":"estudio musical: melodía destacada y adorno subordinado","kind":"musical-study"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","X · melodía y adorno","53"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":189,"study":"X","profile":"X-A","source":{"status":"V","pdf":54,"printed":52,"ordinal":2,"particularity":"estudio musical: melodía destacada y adorno subordinado","kind":"musical-study"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","X · melodía y adorno","53"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}},
+    {"number":190,"study":"X","profile":"X-A","source":{"status":"V","pdf":55,"printed":53,"ordinal":1,"particularity":"estudio musical: melodía destacada y adorno subordinado","kind":"musical-study"},"reconciliation":{"action":"detail-existing-family","guideKey":["cl","X · melodía y adorno","53"],"alternateGuideKey":null,"staticCatalogueLabel":null,"note":null,"exerciseId":null},"prescription":{"tempo":null,"minutes":null,"repetitions":null,"range":null,"mastery":null}}
+  ]
+}
