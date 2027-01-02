@@ -1,0 +1,515 @@
+{
+ "format": "research-candidates-1",
+ "status": "preparatory-only; not application input",
+ "base": "90f334cc46e827ea3122ad6fb7f1a11c2a948106",
+ "method": {
+  "title": "Exercicis rutinaris",
+  "attribution": null,
+  "pdfPageCount": 2
+ },
+ "sources": [
+  {
+   "report": 40,
+   "pr": 226,
+   "sha": "a35984356b3241c3a5361e78f7f38c1d126d558a",
+   "path": "docs/investigacion/40-pedales-hoja-rutinaria-inventario.md"
+  }
+ ],
+ "limits": [
+  "No identificado como Anthony Plog. Su referencia L1 I.5a quedó identificada después de informe 40; conservar ambas, ninguna equivalencia ni reasignación de historial.",
+  "13 padres locales, 26 segmentos A/B; no número impreso original. No copiar música ni digitaciones, ni prescribir cambio de mecánica, repetición o modo.",
+  "Boquilla y trompeta son modalidades distintas; la valoración de facilidad o relajación percibida no demuestra recuperación fisiológica."
+ ],
+ "profile": {
+  "status": "H",
+  "goal": "Calidad de sonido grave/pedal y estabilidad del retorno.",
+  "conditions": "Padre, segmento, instrumento/modalidad realmente usado, zona, dinámica y sensaciones si procede.",
+  "check": "Respuesta, comodidad percibida y calidad al volver.",
+  "advance": "Otro segmento o mantenimiento, no sustituir automáticamente Plog.",
+  "adjust": "Elegir menor alcance, no perseguir extensión ni perseverar con mala respuesta.",
+  "physical": "Duración, exposición grave y recuperación."
+ },
+ "records": [
+  {
+   "recordKey": "PE-01",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": 1,
+    "observation": "Primera página, patrón recurrente con posición indicada"
+   },
+   "children": [
+    {
+     "recordKey": "PE-01/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-01/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-02",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": 2,
+    "observation": "Primera página, patrón recurrente con posición indicada"
+   },
+   "children": [
+    {
+     "recordKey": "PE-02/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-02/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-03",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": 3,
+    "observation": "Primera página, patrón recurrente con posición indicada"
+   },
+   "children": [
+    {
+     "recordKey": "PE-03/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-03/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-04",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": 4,
+    "observation": "Primera página, patrón recurrente con posición indicada"
+   },
+   "children": [
+    {
+     "recordKey": "PE-04/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-04/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-05",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": 5,
+    "observation": "Primera página, patrón recurrente con posición indicada"
+   },
+   "children": [
+    {
+     "recordKey": "PE-05/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-05/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-06",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": 6,
+    "observation": "Primera página, patrón recurrente con posición indicada"
+   },
+   "children": [
+    {
+     "recordKey": "PE-06/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-06/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-07",
+   "source": {
+    "status": "V",
+    "pdf": 1,
+    "system": 7,
+    "observation": "Primera página, patrón recurrente con posición indicada"
+   },
+   "children": [
+    {
+     "recordKey": "PE-07/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-07/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-08",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": 1,
+    "observation": "Segunda página, descenso más extendido y combinación de posiciones; unidad intermedia"
+   },
+   "children": [
+    {
+     "recordKey": "PE-08/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-08/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-09",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": 2,
+    "observation": "Segunda página, descenso más extendido y combinación de posiciones; unidad intermedia"
+   },
+   "children": [
+    {
+     "recordKey": "PE-09/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-09/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-10",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": 3,
+    "observation": "Segunda página, descenso más extendido y combinación de posiciones; unidad intermedia"
+   },
+   "children": [
+    {
+     "recordKey": "PE-10/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-10/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-11",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": 4,
+    "observation": "Segunda página, descenso más extendido y combinación de posiciones; unidad intermedia"
+   },
+   "children": [
+    {
+     "recordKey": "PE-11/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-11/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-12",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": 5,
+    "observation": "Segunda página, descenso más extendido y combinación de posiciones; unidad intermedia"
+   },
+   "children": [
+    {
+     "recordKey": "PE-12/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-12/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  },
+  {
+   "recordKey": "PE-13",
+   "source": {
+    "status": "V",
+    "pdf": 2,
+    "system": 6,
+    "observation": "Segunda página, descenso más extendido y combinación de posiciones; última unidad"
+   },
+   "children": [
+    {
+     "recordKey": "PE-13/A",
+     "letter": "A",
+     "status": "V"
+    },
+    {
+     "recordKey": "PE-13/B",
+     "letter": "B",
+     "status": "V"
+    }
+   ],
+   "reconciliation": {
+    "action": "detail-existing-guide",
+    "guideKey": [
+     "pe",
+     "Do pedal con trompeta",
+     "1–2"
+    ],
+    "exerciseId": null
+   },
+   "prescription": {
+    "tempo": null,
+    "minutes": null,
+    "repetitions": null,
+    "range": null,
+    "mastery": null
+   }
+  }
+ ]
+}
