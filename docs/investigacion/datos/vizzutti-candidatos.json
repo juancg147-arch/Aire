@@ -1,0 +1,3288 @@
+{
+  "method": "Allen Vizzutti",
+  "edition": "The Allen Vizzutti Trumpet Method, I Technical Studies (copyright visible 1990), II Harmonic Studies; Alfred",
+  "sourceReports": [
+    {
+      "report": 51,
+      "pr": 248,
+      "sha": "1f4da88b80204984629028518829e25cbebf819f",
+      "path": "docs/investigacion/51-vizzutti-i-inventario.md"
+    },
+    {
+      "report": 56,
+      "pr": 258,
+      "sha": "3d1414787c6d6c7ec03117d504939be724bac8c0",
+      "path": "docs/investigacion/56-vizzutti-ii-inventario.md"
+    }
+  ],
+  "status": "documental_no_activo",
+  "verification": {
+    "source": "V = localizador/identidad según cotejo de informes previos; no nueva lectura visual en este lote",
+    "interpretation": "H = hipótesis pedagógica de Aire, no prescripción ni resultado empírico",
+    "details": "E/P = detalle o fuente incompletos; no inferir",
+    "independentReview": "pendiente"
+  },
+  "coverage": {
+    "copyPages": 234,
+    "numberedTotal": 242,
+    "books": {
+      "I": {
+        "pages": 130,
+        "technicalPages": 122,
+        "numbered": 153,
+        "preparationSteps": 4
+      },
+      "II": {
+        "pages": 104,
+        "technicalPages": 98,
+        "numbered": 89,
+        "technical": 77,
+        "applicationStudies": 12
+      }
+    }
+  },
+  "limits": [
+    "III no aportado. I PDF47/89/96 giradas, cubiertas PDF129–130; impresa PDF+1. II impresa=PDF en bloque técnico.",
+    "I articulación 1–76 continua, no reiniciar por modalidad; distintos nº1 en otras secciones. II tres series independientes.",
+    "Variantes internas no numeradas quedan E; no inferir títulos, dosis, tesitura o dificultad a partir de número. Mantener guías existentes."
+  ],
+  "activation": {
+    "catalogId": null,
+    "dose": null,
+    "tempoDefault": null,
+    "masteryThreshold": null,
+    "periodizationRule": null,
+    "requiredPrerequisites": "#213 + conciliación y lote autorizado + revisión independiente"
+  },
+  "comparisonPolicy": "Separar explorar de comprobar; comparar la misma identidad y condiciones, no transferir un éxito entre variantes o métodos. Registro mínimo, parámetros solo pertinentes. Priorizar ejercicios/variantes útiles antes de ampliar duración por defecto.",
+  "bookI": {
+    "sections": [
+      {
+        "id": "L",
+        "title": "Long Tones",
+        "location": "6–13 / 7–14",
+        "range": "1–8",
+        "count": 8
+      },
+      {
+        "id": "F",
+        "title": "Lip Flexibilities",
+        "location": "14–30 / 15–31",
+        "range": "1–24",
+        "count": 24
+      },
+      {
+        "id": "T",
+        "title": "Technical Studies",
+        "location": "31–64 / 32–65",
+        "range": "1–19",
+        "count": 19
+      },
+      {
+        "id": "D",
+        "title": "Finger Flexibilities",
+        "location": "65–76 / 66–77",
+        "range": "1–12",
+        "count": 12
+      },
+      {
+        "id": "A simple/K",
+        "title": "Tonguing — Single and K",
+        "location": "77–80 / 78–81",
+        "range": "1–7",
+        "count": 7
+      },
+      {
+        "id": "A doble",
+        "title": "Tonguing — Double Tonguing",
+        "location": "81–94 / 82–95",
+        "range": "8–34",
+        "count": 27
+      },
+      {
+        "id": "A triple",
+        "title": "Tonguing — Triple Tonguing",
+        "location": "95–108 / 96–109",
+        "range": "35–62",
+        "count": 28
+      },
+      {
+        "id": "A grupos",
+        "title": "Tonguing — Odd Groupings",
+        "location": "109–118 / 110–119",
+        "range": "63–76",
+        "count": 14
+      },
+      {
+        "id": "R",
+        "title": "Upper Register and Endurance",
+        "location": "119–127 / 120–128",
+        "range": "1–14",
+        "count": 14
+      }
+    ],
+    "preparation": [
+      {
+        "key": "VI-P-1",
+        "step": "1",
+        "location": "3",
+        "nature": "Preparación con boquilla y ejemplos de buzzing. Distinguir modalidad, transferencia a instrumento y sensación; no imponer su incorporación.",
+        "source": {
+          "report": 51,
+          "table": 1,
+          "row": 1
+        }
+      },
+      {
+        "key": "VI-P-2",
+        "step": "2",
+        "location": "4",
+        "nature": "Ejercicio(s) de preparación de articulación y sonido; el autor también los menciona para terminar una sesión. No asegurar recuperación física a partir de su ejecución.",
+        "source": {
+          "report": 51,
+          "table": 1,
+          "row": 2
+        }
+      },
+      {
+        "key": "VI-P-3",
+        "step": "3",
+        "location": "4",
+        "nature": "Selección explícita de Long Tones 1, 3 o 4 (los originales están en PDF 6–9). Referencia a existentes; no tres nuevos ejercicios.",
+        "source": {
+          "report": 51,
+          "table": 1,
+          "row": 3
+        }
+      },
+      {
+        "key": "VI-P-4",
+        "step": "4",
+        "location": "4",
+        "nature": "Selección semanal de Technical Studies 1, 2, 3, 4, 6, 7, 8 (PDF 31–45); estudio técnico, no fijar esa rotación en Aire.",
+        "source": {
+          "report": 51,
+          "table": 1,
+          "row": 4
+        }
+      }
+    ],
+    "entries": [
+      {
+        "key": "VI-L-1",
+        "section": "L",
+        "printedNumber": "1",
+        "location": "6–7 / 7–8",
+        "observation": "Sostén, estabilidad, contraste dinámico y continuidad en contexto armónico. Dominante de séptima; referenciada desde calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 1
+        }
+      },
+      {
+        "key": "VI-L-2",
+        "section": "L",
+        "printedNumber": "2",
+        "location": "7 / 8",
+        "observation": "Sostén, estabilidad, contraste dinámico y continuidad en contexto armónico. Acorde mayor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 2
+        }
+      },
+      {
+        "key": "VI-L-3",
+        "section": "L",
+        "printedNumber": "3",
+        "location": "7–8 / 8–9",
+        "observation": "Sostén, estabilidad, contraste dinámico y continuidad en contexto armónico. Menor de séptima; referenciada desde calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 3
+        }
+      },
+      {
+        "key": "VI-L-4",
+        "section": "L",
+        "printedNumber": "4",
+        "location": "9 / 10",
+        "observation": "Sostén, estabilidad, contraste dinámico y continuidad en contexto armónico. Semidisminuido; referenciada desde calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 4
+        }
+      },
+      {
+        "key": "VI-L-5",
+        "section": "L",
+        "printedNumber": "5",
+        "location": "10 / 11",
+        "observation": "Sostén, estabilidad, contraste dinámico y continuidad en contexto armónico. Dominante de séptima con quinta disminuida, según encabezado.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 5
+        }
+      },
+      {
+        "key": "VI-L-6",
+        "section": "L",
+        "printedNumber": "6",
+        "location": "11 / 12",
+        "observation": "Sostén, estabilidad, contraste dinámico y continuidad en contexto armónico. Disminuido de séptima.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 6
+        }
+      },
+      {
+        "key": "VI-L-7",
+        "section": "L",
+        "printedNumber": "7",
+        "location": "12 / 13",
+        "observation": "Sostén, estabilidad, contraste dinámico y continuidad en contexto armónico. Mayor de séptima con quinta aumentada, según encabezado.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 7
+        }
+      },
+      {
+        "key": "VI-L-8",
+        "section": "L",
+        "printedNumber": "8",
+        "location": "13 / 14",
+        "observation": "Sostén, estabilidad, contraste dinámico y continuidad en contexto armónico. Dominante de séptima con quinta disminuida en ascenso y mayor de séptima con quinta aumentada en descenso, según encabezado.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 8
+        }
+      },
+      {
+        "key": "VI-F-1",
+        "section": "F",
+        "printedNumber": "1",
+        "location": "14 / 15",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Primera unidad, observar calidad de conexión.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 9
+        }
+      },
+      {
+        "key": "VI-F-2",
+        "section": "F",
+        "printedNumber": "2",
+        "location": "15 / 16",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Otra configuración inicial, no nivel universal.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 10
+        }
+      },
+      {
+        "key": "VI-F-3",
+        "section": "F",
+        "printedNumber": "3",
+        "location": "16–17 / 17–18",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Continúa en página siguiente.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 11
+        }
+      },
+      {
+        "key": "VI-F-4",
+        "section": "F",
+        "printedNumber": "4",
+        "location": "17–19 / 18–20",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Tres páginas con condiciones de recorrido; una identidad.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 12
+        }
+      },
+      {
+        "key": "VI-F-5",
+        "section": "F",
+        "printedNumber": "5",
+        "location": "19 / 20",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Patrón con agrupaciones más densas.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 13
+        }
+      },
+      {
+        "key": "VI-F-6",
+        "section": "F",
+        "printedNumber": "6",
+        "location": "20 / 21",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Indicación de ejecución con y sin digitación alternativa en página; conservar como condición opcional.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 14
+        }
+      },
+      {
+        "key": "VI-F-7",
+        "section": "F",
+        "printedNumber": "7",
+        "location": "20 / 21",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Agrupaciones y cambios de recorrido.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 15
+        }
+      },
+      {
+        "key": "VI-F-8",
+        "section": "F",
+        "printedNumber": "8",
+        "location": "21 / 22",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Indicación de variantes de digitación, expresamente en 8–10.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 16
+        }
+      },
+      {
+        "key": "VI-F-9",
+        "section": "F",
+        "printedNumber": "9",
+        "location": "21 / 22",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Indicación de variantes de digitación.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 17
+        }
+      },
+      {
+        "key": "VI-F-10",
+        "section": "F",
+        "printedNumber": "10",
+        "location": "21–22 / 22–23",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Recorrido con continuidad a PDF 22, indicación de variantes de digitación.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 18
+        }
+      },
+      {
+        "key": "VI-F-11",
+        "section": "F",
+        "printedNumber": "11",
+        "location": "22–23 / 23–24",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Recorrido y contrastes, continúa PDF 23.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 19
+        }
+      },
+      {
+        "key": "VI-F-12",
+        "section": "F",
+        "printedNumber": "12",
+        "location": "23 / 24",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Indicación de variantes de digitación en 12–13.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 20
+        }
+      },
+      {
+        "key": "VI-F-13",
+        "section": "F",
+        "printedNumber": "13",
+        "location": "23 / 24",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Indicación de variantes de digitación en 12–13.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 21
+        }
+      },
+      {
+        "key": "VI-F-14",
+        "section": "F",
+        "printedNumber": "14",
+        "location": "24 / 25",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Recorridos con agrupaciones.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 22
+        }
+      },
+      {
+        "key": "VI-F-15",
+        "section": "F",
+        "printedNumber": "15",
+        "location": "24 / 25",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Agrupaciones y conexión.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 23
+        }
+      },
+      {
+        "key": "VI-F-16",
+        "section": "F",
+        "printedNumber": "16",
+        "location": "24 / 25",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Precisión en recorrido y cambios de carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 24
+        }
+      },
+      {
+        "key": "VI-F-17",
+        "section": "F",
+        "printedNumber": "17",
+        "location": "25 / 26",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Conexión y control de transiciones.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 25
+        }
+      },
+      {
+        "key": "VI-F-18",
+        "section": "F",
+        "printedNumber": "18",
+        "location": "25 / 26",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Conexión y cambios de recorrido.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 26
+        }
+      },
+      {
+        "key": "VI-F-19",
+        "section": "F",
+        "printedNumber": "19",
+        "location": "25–26 / 26–27",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Recorrido repetido en distintos contextos, continúa p.26.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 27
+        }
+      },
+      {
+        "key": "VI-F-20",
+        "section": "F",
+        "printedNumber": "20",
+        "location": "26 / 27",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Conexión y estabilidad de la llegada.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 28
+        }
+      },
+      {
+        "key": "VI-F-21",
+        "section": "F",
+        "printedNumber": "21",
+        "location": "26 / 27",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Recorrido con cambios de dirección.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 29
+        }
+      },
+      {
+        "key": "VI-F-22",
+        "section": "F",
+        "printedNumber": "22",
+        "location": "27–28 / 28–29",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Secuencia amplia de presentaciones.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 30
+        }
+      },
+      {
+        "key": "VI-F-23",
+        "section": "F",
+        "printedNumber": "23",
+        "location": "28–30 / 29–31",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Continúa durante tres páginas; elegir fragmento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 31
+        }
+      },
+      {
+        "key": "VI-F-24",
+        "section": "F",
+        "printedNumber": "24",
+        "location": "30 / 31",
+        "observation": "Flexibilidad entre armónicos, continuidad y precisión en el recorrido elegido. Rotulado Etude; transferencia de flexibilidad a estudio compuesto.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 32
+        }
+      },
+      {
+        "key": "VI-T-1",
+        "section": "T",
+        "printedNumber": "1",
+        "location": "31–32 / 32–33",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Mayor; selección del calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 33
+        }
+      },
+      {
+        "key": "VI-T-2",
+        "section": "T",
+        "printedNumber": "2",
+        "location": "33–34 / 34–35",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Menor; selección del calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 34
+        }
+      },
+      {
+        "key": "VI-T-3",
+        "section": "T",
+        "printedNumber": "3",
+        "location": "35–36 / 36–37",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Tonos enteros; selección del calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 35
+        }
+      },
+      {
+        "key": "VI-T-4",
+        "section": "T",
+        "printedNumber": "4",
+        "location": "37–38 / 38–39",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Disminuido; selección del calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 36
+        }
+      },
+      {
+        "key": "VI-T-5",
+        "section": "T",
+        "printedNumber": "5",
+        "location": "39 / 40",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Technical Etude.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 37
+        }
+      },
+      {
+        "key": "VI-T-6",
+        "section": "T",
+        "printedNumber": "6",
+        "location": "40–41 / 41–42",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Mayor; selección del calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 38
+        }
+      },
+      {
+        "key": "VI-T-7",
+        "section": "T",
+        "printedNumber": "7",
+        "location": "42–43 / 43–44",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Menor; selección del calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 39
+        }
+      },
+      {
+        "key": "VI-T-8",
+        "section": "T",
+        "printedNumber": "8",
+        "location": "44–45 / 45–46",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Tonos enteros; selección del calentamiento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 40
+        }
+      },
+      {
+        "key": "VI-T-9",
+        "section": "T",
+        "printedNumber": "9",
+        "location": "46 / 47",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Technical Etude.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 41
+        }
+      },
+      {
+        "key": "VI-T-10",
+        "section": "T",
+        "printedNumber": "10",
+        "location": "47–48 / 48–49",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Mayor; inicio en PDF 47 invertido.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 42
+        }
+      },
+      {
+        "key": "VI-T-11",
+        "section": "T",
+        "printedNumber": "11",
+        "location": "49–50 / 50–51",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Menor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 43
+        }
+      },
+      {
+        "key": "VI-T-12",
+        "section": "T",
+        "printedNumber": "12",
+        "location": "51–52 / 52–53",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Tonos enteros.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 44
+        }
+      },
+      {
+        "key": "VI-T-13",
+        "section": "T",
+        "printedNumber": "13",
+        "location": "53 / 54",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Technical Etude.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 45
+        }
+      },
+      {
+        "key": "VI-T-14",
+        "section": "T",
+        "printedNumber": "14",
+        "location": "54 / 55",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Cromático.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 46
+        }
+      },
+      {
+        "key": "VI-T-15",
+        "section": "T",
+        "printedNumber": "15",
+        "location": "55 / 56",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Mayor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 47
+        }
+      },
+      {
+        "key": "VI-T-16",
+        "section": "T",
+        "printedNumber": "16",
+        "location": "56 / 57",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Menor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 48
+        }
+      },
+      {
+        "key": "VI-T-17",
+        "section": "T",
+        "printedNumber": "17",
+        "location": "57–60 / 58–61",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Mayor, recorrido amplio de cuatro páginas.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 49
+        }
+      },
+      {
+        "key": "VI-T-18",
+        "section": "T",
+        "printedNumber": "18",
+        "location": "60–63 / 61–64",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Menor, recorrido amplio de cuatro páginas.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 50
+        }
+      },
+      {
+        "key": "VI-T-19",
+        "section": "T",
+        "printedNumber": "19",
+        "location": "64 / 65",
+        "observation": "Coordinación digital y articulatoria, regularidad, exactitud y control. Technical Etude de cierre.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 51
+        }
+      },
+      {
+        "key": "VI-D-1",
+        "section": "D",
+        "printedNumber": "1",
+        "location": "65 / 66",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Ancla previa del informe 15 y del lote #209; conciliar identidad.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 52
+        }
+      },
+      {
+        "key": "VI-D-2",
+        "section": "D",
+        "printedNumber": "2",
+        "location": "66 / 67",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Otro patrón, no progresión automática de dificultad.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 53
+        }
+      },
+      {
+        "key": "VI-D-3",
+        "section": "D",
+        "printedNumber": "3",
+        "location": "67 / 68",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Indicación de repeticiones del autor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 54
+        }
+      },
+      {
+        "key": "VI-D-4",
+        "section": "D",
+        "printedNumber": "4",
+        "location": "67–68 / 68–69",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Comienza en PDF 67, una sola identidad.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 55
+        }
+      },
+      {
+        "key": "VI-D-5",
+        "section": "D",
+        "printedNumber": "5",
+        "location": "68 / 69",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Indicación de repeticiones del autor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 56
+        }
+      },
+      {
+        "key": "VI-D-6",
+        "section": "D",
+        "printedNumber": "6",
+        "location": "68–70 / 69–71",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Contiene secciones de continuación de varias páginas y sostenidos.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 57
+        }
+      },
+      {
+        "key": "VI-D-7",
+        "section": "D",
+        "printedNumber": "7",
+        "location": "71 / 72",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Cambio de patrón.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 58
+        }
+      },
+      {
+        "key": "VI-D-8",
+        "section": "D",
+        "printedNumber": "8",
+        "location": "71–72 / 72–73",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Continúa en PDF 72.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 59
+        }
+      },
+      {
+        "key": "VI-D-9",
+        "section": "D",
+        "printedNumber": "9",
+        "location": "72–73 / 73–74",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Continúa en PDF 73.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 60
+        }
+      },
+      {
+        "key": "VI-D-10",
+        "section": "D",
+        "printedNumber": "10",
+        "location": "73–74 / 74–75",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Continúa en PDF 74.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 61
+        }
+      },
+      {
+        "key": "VI-D-11",
+        "section": "D",
+        "printedNumber": "11",
+        "location": "74–75 / 75–76",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Agrupación distinta, continúa PDF 75.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 62
+        }
+      },
+      {
+        "key": "VI-D-12",
+        "section": "D",
+        "printedNumber": "12",
+        "location": "75–76 / 76–77",
+        "observation": "Precisión de digitación y regularidad de transiciones; no confundir dedos y emisión. Cierra la sección, recorre PDF 75–76.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 63
+        }
+      },
+      {
+        "key": "VI-A-1",
+        "section": "A simple/K",
+        "printedNumber": "1",
+        "location": "77 / 78",
+        "observation": "Picado simple/K: claridad, igualdad y control del inicio. Ataque repetido inicial.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 64
+        }
+      },
+      {
+        "key": "VI-A-2",
+        "section": "A simple/K",
+        "printedNumber": "2",
+        "location": "78 / 79",
+        "observation": "Picado simple/K: claridad, igualdad y control del inicio. Regularidad en agrupaciones.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 65
+        }
+      },
+      {
+        "key": "VI-A-3",
+        "section": "A simple/K",
+        "printedNumber": "3",
+        "location": "78–79 / 79–80",
+        "observation": "Picado simple/K: claridad, igualdad y control del inicio. Contrastes rítmicos, continuación.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 66
+        }
+      },
+      {
+        "key": "VI-A-4",
+        "section": "A simple/K",
+        "printedNumber": "4",
+        "location": "79–80 / 80–81",
+        "observation": "Picado simple/K: claridad, igualdad y control del inicio. Single Tongue Etude.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 67
+        }
+      },
+      {
+        "key": "VI-A-5",
+        "section": "A simple/K",
+        "printedNumber": "5",
+        "location": "80 / 81",
+        "observation": "Picado simple/K: claridad, igualdad y control del inicio. K aislada; consigna pedagógica de claridad.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 68
+        }
+      },
+      {
+        "key": "VI-A-6",
+        "section": "A simple/K",
+        "printedNumber": "6",
+        "location": "80 / 81",
+        "observation": "Picado simple/K: claridad, igualdad y control del inicio. K aislada.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 69
+        }
+      },
+      {
+        "key": "VI-A-7",
+        "section": "A simple/K",
+        "printedNumber": "7",
+        "location": "80 / 81",
+        "observation": "Picado simple/K: claridad, igualdad y control del inicio. K aislada.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 70
+        }
+      },
+      {
+        "key": "VI-A-8",
+        "section": "A doble",
+        "printedNumber": "8",
+        "location": "81 / 82",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Inicio de double tonguing, marcado lento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 71
+        }
+      },
+      {
+        "key": "VI-A-9",
+        "section": "A doble",
+        "printedNumber": "9",
+        "location": "81 / 82",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Coordinación de modalidades en doble.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 72
+        }
+      },
+      {
+        "key": "VI-A-10",
+        "section": "A doble",
+        "printedNumber": "10",
+        "location": "82 / 83",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Doble, repetición y estabilidad.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 73
+        }
+      },
+      {
+        "key": "VI-A-11",
+        "section": "A doble",
+        "printedNumber": "11",
+        "location": "82 / 83",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Doble con cambio de contexto.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 74
+        }
+      },
+      {
+        "key": "VI-A-12",
+        "section": "A doble",
+        "printedNumber": "12",
+        "location": "82–83 / 83–84",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Continúa PDF 83.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 75
+        }
+      },
+      {
+        "key": "VI-A-13",
+        "section": "A doble",
+        "printedNumber": "13",
+        "location": "83 / 84",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 76
+        }
+      },
+      {
+        "key": "VI-A-14",
+        "section": "A doble",
+        "printedNumber": "14",
+        "location": "83 / 84",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 77
+        }
+      },
+      {
+        "key": "VI-A-15",
+        "section": "A doble",
+        "printedNumber": "15",
+        "location": "83 / 84",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 78
+        }
+      },
+      {
+        "key": "VI-A-16",
+        "section": "A doble",
+        "printedNumber": "16",
+        "location": "84 / 85",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Presentaciones de articulación antes del estudio compuesto.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 79
+        }
+      },
+      {
+        "key": "VI-A-17",
+        "section": "A doble",
+        "printedNumber": "17",
+        "location": "84 / 85",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Double Tongue Etude.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 80
+        }
+      },
+      {
+        "key": "VI-A-18",
+        "section": "A doble",
+        "printedNumber": "18",
+        "location": "85 / 86",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 81
+        }
+      },
+      {
+        "key": "VI-A-19",
+        "section": "A doble",
+        "printedNumber": "19",
+        "location": "85–86 / 86–87",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Recorrido de dos páginas.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 82
+        }
+      },
+      {
+        "key": "VI-A-20",
+        "section": "A doble",
+        "printedNumber": "20",
+        "location": "87 / 88",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 83
+        }
+      },
+      {
+        "key": "VI-A-21",
+        "section": "A doble",
+        "printedNumber": "21",
+        "location": "87 / 88",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 84
+        }
+      },
+      {
+        "key": "VI-A-22",
+        "section": "A doble",
+        "printedNumber": "22",
+        "location": "87 / 88",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 85
+        }
+      },
+      {
+        "key": "VI-A-23",
+        "section": "A doble",
+        "printedNumber": "23",
+        "location": "88 / 89",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 86
+        }
+      },
+      {
+        "key": "VI-A-24",
+        "section": "A doble",
+        "printedNumber": "24",
+        "location": "88–89 / 89–90",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Recorrido de dos páginas, PDF 89 invertida.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 87
+        }
+      },
+      {
+        "key": "VI-A-25",
+        "section": "A doble",
+        "printedNumber": "25",
+        "location": "90 / 91",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Double Tongue Etude.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 88
+        }
+      },
+      {
+        "key": "VI-A-26",
+        "section": "A doble",
+        "printedNumber": "26",
+        "location": "91 / 92",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 89
+        }
+      },
+      {
+        "key": "VI-A-27",
+        "section": "A doble",
+        "printedNumber": "27",
+        "location": "92 / 93",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 90
+        }
+      },
+      {
+        "key": "VI-A-28",
+        "section": "A doble",
+        "printedNumber": "28",
+        "location": "93 / 94",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Indicación de repeticiones del autor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 91
+        }
+      },
+      {
+        "key": "VI-A-29",
+        "section": "A doble",
+        "printedNumber": "29",
+        "location": "93 / 94",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Indicación de repeticiones del autor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 92
+        }
+      },
+      {
+        "key": "VI-A-30",
+        "section": "A doble",
+        "printedNumber": "30",
+        "location": "93 / 94",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Indicación de repeticiones del autor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 93
+        }
+      },
+      {
+        "key": "VI-A-31",
+        "section": "A doble",
+        "printedNumber": "31",
+        "location": "93 / 94",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Indicación de repeticiones del autor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 94
+        }
+      },
+      {
+        "key": "VI-A-32",
+        "section": "A doble",
+        "printedNumber": "32",
+        "location": "93 / 94",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Indicación de repeticiones del autor.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 95
+        }
+      },
+      {
+        "key": "VI-A-33",
+        "section": "A doble",
+        "printedNumber": "33",
+        "location": "94 / 95",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Contraste de articulación y carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 96
+        }
+      },
+      {
+        "key": "VI-A-34",
+        "section": "A doble",
+        "printedNumber": "34",
+        "location": "94 / 95",
+        "observation": "Picado doble: regularidad y coordinación de ataques y alturas, carácter. Double Tongue Etude; final del doble.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 97
+        }
+      },
+      {
+        "key": "VI-A-35",
+        "section": "A triple",
+        "printedNumber": "35",
+        "location": "95 / 96",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo. Inicio del triple.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 98
+        }
+      },
+      {
+        "key": "VI-A-36",
+        "section": "A triple",
+        "printedNumber": "36",
+        "location": "95 / 96",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo. Triple, regularidad y grupos.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 99
+        }
+      },
+      {
+        "key": "VI-A-37",
+        "section": "A triple",
+        "printedNumber": "37",
+        "location": "96 / 97",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo. Inicio visible tras girar PDF 96.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 100
+        }
+      },
+      {
+        "key": "VI-A-38",
+        "section": "A triple",
+        "printedNumber": "38",
+        "location": "96 / 97",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo. Segundo rótulo visible al girar PDF 96.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 101
+        }
+      },
+      {
+        "key": "VI-A-39",
+        "section": "A triple",
+        "printedNumber": "39",
+        "location": "97 / 98",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 102
+        }
+      },
+      {
+        "key": "VI-A-40",
+        "section": "A triple",
+        "printedNumber": "40",
+        "location": "97 / 98",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 103
+        }
+      },
+      {
+        "key": "VI-A-41",
+        "section": "A triple",
+        "printedNumber": "41",
+        "location": "97 / 98",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 104
+        }
+      },
+      {
+        "key": "VI-A-42",
+        "section": "A triple",
+        "printedNumber": "42",
+        "location": "97 / 98",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 105
+        }
+      },
+      {
+        "key": "VI-A-43",
+        "section": "A triple",
+        "printedNumber": "43",
+        "location": "97 / 98",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 106
+        }
+      },
+      {
+        "key": "VI-A-44",
+        "section": "A triple",
+        "printedNumber": "44",
+        "location": "98 / 99",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 107
+        }
+      },
+      {
+        "key": "VI-A-45",
+        "section": "A triple",
+        "printedNumber": "45",
+        "location": "98–99 / 99–100",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 108
+        }
+      },
+      {
+        "key": "VI-A-46",
+        "section": "A triple",
+        "printedNumber": "46",
+        "location": "99 / 100",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo. Encabezado Whole Step: coordinación dentro de ese contexto.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 109
+        }
+      },
+      {
+        "key": "VI-A-47",
+        "section": "A triple",
+        "printedNumber": "47",
+        "location": "99 / 100",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 110
+        }
+      },
+      {
+        "key": "VI-A-48",
+        "section": "A triple",
+        "printedNumber": "48",
+        "location": "100 / 101",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 111
+        }
+      },
+      {
+        "key": "VI-A-49",
+        "section": "A triple",
+        "printedNumber": "49",
+        "location": "100 / 101",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 112
+        }
+      },
+      {
+        "key": "VI-A-50",
+        "section": "A triple",
+        "printedNumber": "50",
+        "location": "100–101 / 101–102",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 113
+        }
+      },
+      {
+        "key": "VI-A-51",
+        "section": "A triple",
+        "printedNumber": "51",
+        "location": "101–102 / 102–103",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 114
+        }
+      },
+      {
+        "key": "VI-A-52",
+        "section": "A triple",
+        "printedNumber": "52",
+        "location": "102–103 / 103–104",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 115
+        }
+      },
+      {
+        "key": "VI-A-53",
+        "section": "A triple",
+        "printedNumber": "53",
+        "location": "103–104 / 104–105",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 116
+        }
+      },
+      {
+        "key": "VI-A-54",
+        "section": "A triple",
+        "printedNumber": "54",
+        "location": "104–105 / 105–106",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 117
+        }
+      },
+      {
+        "key": "VI-A-55",
+        "section": "A triple",
+        "printedNumber": "55",
+        "location": "105 / 106",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 118
+        }
+      },
+      {
+        "key": "VI-A-56",
+        "section": "A triple",
+        "printedNumber": "56",
+        "location": "105 / 106",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 119
+        }
+      },
+      {
+        "key": "VI-A-57",
+        "section": "A triple",
+        "printedNumber": "57",
+        "location": "105–106 / 106–107",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 120
+        }
+      },
+      {
+        "key": "VI-A-58",
+        "section": "A triple",
+        "printedNumber": "58",
+        "location": "106 / 107",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 121
+        }
+      },
+      {
+        "key": "VI-A-59",
+        "section": "A triple",
+        "printedNumber": "59",
+        "location": "106 / 107",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo. Encabezado Whole Step.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 122
+        }
+      },
+      {
+        "key": "VI-A-60",
+        "section": "A triple",
+        "printedNumber": "60",
+        "location": "107 / 108",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo. Grupos y pulso, retorno a la referencia.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 123
+        }
+      },
+      {
+        "key": "VI-A-61",
+        "section": "A triple",
+        "printedNumber": "61",
+        "location": "108 / 109",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 124
+        }
+      },
+      {
+        "key": "VI-A-62",
+        "section": "A triple",
+        "printedNumber": "62",
+        "location": "108 / 109",
+        "observation": "Picado triple: igualdad, pulso y coordinación en el grupo. Triple Tongue Etude; cierre del triple.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 125
+        }
+      },
+      {
+        "key": "VI-A-63",
+        "section": "A grupos",
+        "printedNumber": "63",
+        "location": "109–110 / 110–111",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Inicio de Odd Groupings; alternancia de agrupaciones.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 126
+        }
+      },
+      {
+        "key": "VI-A-64",
+        "section": "A grupos",
+        "printedNumber": "64",
+        "location": "111 / 112",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Quintillos y control de acento.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 127
+        }
+      },
+      {
+        "key": "VI-A-65",
+        "section": "A grupos",
+        "printedNumber": "65",
+        "location": "111 / 112",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Quintillos; indicación editorial de regularidad.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 128
+        }
+      },
+      {
+        "key": "VI-A-66",
+        "section": "A grupos",
+        "printedNumber": "66",
+        "location": "112 / 113",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Agrupaciones mixtas y cambio de contexto.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 129
+        }
+      },
+      {
+        "key": "VI-A-67",
+        "section": "A grupos",
+        "printedNumber": "67",
+        "location": "112–113 / 113–114",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Continúa PDF 113.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 130
+        }
+      },
+      {
+        "key": "VI-A-68",
+        "section": "A grupos",
+        "printedNumber": "68",
+        "location": "113 / 114",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 131
+        }
+      },
+      {
+        "key": "VI-A-69",
+        "section": "A grupos",
+        "printedNumber": "69",
+        "location": "113 / 114",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Agrupaciones variables y contraste de carácter.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 132
+        }
+      },
+      {
+        "key": "VI-A-70",
+        "section": "A grupos",
+        "printedNumber": "70",
+        "location": "114 / 115",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Agrupaciones mixtas; pulso y continuidad.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 133
+        }
+      },
+      {
+        "key": "VI-A-71",
+        "section": "A grupos",
+        "printedNumber": "71",
+        "location": "115 / 116",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Agrupaciones mixtas.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 134
+        }
+      },
+      {
+        "key": "VI-A-72",
+        "section": "A grupos",
+        "printedNumber": "72",
+        "location": "116 / 117",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Agrupaciones mixtas.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 135
+        }
+      },
+      {
+        "key": "VI-A-73",
+        "section": "A grupos",
+        "printedNumber": "73",
+        "location": "116–117 / 117–118",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Continúa PDF 117.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 136
+        }
+      },
+      {
+        "key": "VI-A-74",
+        "section": "A grupos",
+        "printedNumber": "74",
+        "location": "117 / 118",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Agrupaciones mixtas.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 137
+        }
+      },
+      {
+        "key": "VI-A-75",
+        "section": "A grupos",
+        "printedNumber": "75",
+        "location": "117–118 / 118–119",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Continúa PDF 118.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 138
+        }
+      },
+      {
+        "key": "VI-A-76",
+        "section": "A grupos",
+        "printedNumber": "76",
+        "location": "118 / 119",
+        "observation": "Agrupaciones irregulares: subdivisión, pulso, continuidad y precisión. Etude in Quintuplets; cierre de Odd Groupings.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 139
+        }
+      },
+      {
+        "key": "VI-R-1",
+        "section": "R",
+        "printedNumber": "1",
+        "location": "119 / 120",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Consigna de bending sin cambiar válvulas, visible en la apertura; observar excursión y regreso.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 140
+        }
+      },
+      {
+        "key": "VI-R-2",
+        "section": "R",
+        "printedNumber": "2",
+        "location": "120 / 121",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Marcado lento, advertencias de descanso y no forzar.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 141
+        }
+      },
+      {
+        "key": "VI-R-3",
+        "section": "R",
+        "printedNumber": "3",
+        "location": "120–121 / 121–122",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Conexión y registro; continúa PDF 121.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 142
+        }
+      },
+      {
+        "key": "VI-R-4",
+        "section": "R",
+        "printedNumber": "4",
+        "location": "121 / 122",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Glissando/rip, instrucciones de no permanecer arriba y detenerse cuando sea necesario.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 143
+        }
+      },
+      {
+        "key": "VI-R-5",
+        "section": "R",
+        "printedNumber": "5",
+        "location": "121 / 122",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Recorrido con glissando/contrastes; observar llegada y regreso.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 144
+        }
+      },
+      {
+        "key": "VI-R-6",
+        "section": "R",
+        "printedNumber": "6",
+        "location": "122 / 123",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Indicación de repeticiones del autor; observar condiciones, no imponer dosis.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 145
+        }
+      },
+      {
+        "key": "VI-R-7",
+        "section": "R",
+        "printedNumber": "7",
+        "location": "122 / 123",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Presentado como ejercicio de relajación del labio por el autor, no garantía fisiológica.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 146
+        }
+      },
+      {
+        "key": "VI-R-8",
+        "section": "R",
+        "printedNumber": "8",
+        "location": "123–124 / 124–125",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Marcado rápido, requisito editorial de facilidad antes de seguir; continúa.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 147
+        }
+      },
+      {
+        "key": "VI-R-9",
+        "section": "R",
+        "printedNumber": "9",
+        "location": "124 / 125",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Transiciones y ataques controlados.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 148
+        }
+      },
+      {
+        "key": "VI-R-10",
+        "section": "R",
+        "printedNumber": "10",
+        "location": "125 / 126",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Ligaduras en registro superior, consigna de evitar presión del anillo.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 149
+        }
+      },
+      {
+        "key": "VI-R-11",
+        "section": "R",
+        "printedNumber": "11",
+        "location": "125 / 126",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Ejercicio presentado para relajar el labio, no promesa de recuperación.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 150
+        }
+      },
+      {
+        "key": "VI-R-12",
+        "section": "R",
+        "printedNumber": "12",
+        "location": "126 / 127",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Recorridos de registro.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 151
+        }
+      },
+      {
+        "key": "VI-R-13",
+        "section": "R",
+        "printedNumber": "13",
+        "location": "126 / 127",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Consigna explícita de notas pedales; no atribuir a Plog ni sustituir su referencia.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 152
+        }
+      },
+      {
+        "key": "VI-R-14",
+        "section": "R",
+        "printedNumber": "14",
+        "location": "126–127 / 127–128",
+        "observation": "Registro funcional, centro, transición y facilidad; preservar condiciones cómodas y no inferir resistencia de altura aislada. Marcado de tempo medio a rápido; continúa hasta el cierre.",
+        "source": {
+          "report": 51,
+          "table": 2,
+          "row": 153
+        }
+      }
+    ],
+    "profiles": [
+      {
+        "family": "L",
+        "observe": "Sonido estable, claridad de comienzo, cambio de intensidad y continuidad del recorrido",
+        "exposure": "Duración real de emisión, intervalos y registro, intensidad, descanso",
+        "adjustment": "Variar selección armónica o recorrido y comparar estabilidad. No confundir con notas largas cromáticas propias.",
+        "status": "H"
+      },
+      {
+        "family": "F",
+        "observe": "Cambios entre armónicos y llegada centrada, facilidad, retorno",
+        "exposure": "Amplitud del registro, densidad de cambios, exposición y cansancio",
+        "adjustment": "Ampliar ejercicio o recorrido si la calidad se mantiene. No aumentar el tempo automáticamente.",
+        "status": "H"
+      },
+      {
+        "family": "T",
+        "observe": "Regularidad digital y articulatoria en la familia armónica elegida; precisión y calidad del sonido",
+        "exposure": "Densidad, longitud de frases, dinámica y zona real",
+        "adjustment": "Elegir siguiente estudio o modalidad, conservar un original de comparación. No imponer tocar todas las tonalidades de una vez.",
+        "status": "H"
+      },
+      {
+        "family": "D",
+        "observe": "Precisión de transiciones de digitación, uniformidad y pulso",
+        "exposure": "Densidad, esfuerzo percibido y exposición en cambios de registro",
+        "adjustment": "Comparación ligada/articulada cuando el objetivo lo justifique. La fuerza de pulsación no es un objetivo de Aire.",
+        "status": "H"
+      },
+      {
+        "family": "A simple/K",
+        "observe": "Inicio controlado, limpieza y regularidad de cada modalidad",
+        "exposure": "Densidad de ataques, volumen y duración real",
+        "adjustment": "Trabajar modalidad concreta y comparar condiciones equivalentes; no prescribir posición de lengua.",
+        "status": "H"
+      },
+      {
+        "family": "A doble/triple",
+        "observe": "Igualdad, agrupación, carácter y coordinación con cambios de altura",
+        "exposure": "Densidad/continuidad, dificultad en esa modalidad, descanso",
+        "adjustment": "Cambiar ejercicio o trabajar contexto específico. Un tempo logrado en doble no acredita el triple.",
+        "status": "H"
+      },
+      {
+        "family": "A grupos",
+        "observe": "Pulso, subdivisión, ausencia de acentos no deseados, carácter",
+        "exposure": "Condiciones de ejecución y exposición efectiva",
+        "adjustment": "Cambiar agrupación o estudiar fragmento; comparar con unidad de pulso correspondiente.",
+        "status": "H"
+      },
+      {
+        "family": "R",
+        "observe": "Acceso al registro, calidad y precisión de llegada y vuelta, facilidad",
+        "exposure": "Altura de llegada, duración, intensidad, repetición y recuperación",
+        "adjustment": "Elegir preparación o intervalo manejable, acortar recorrido si procede; no traducir una altura conseguida en resistencia.",
+        "status": "H"
+      }
+    ]
+  },
+  "bookII": {
+    "sections": [
+      {
+        "title": "I · Interval Studies",
+        "location": "7–18",
+        "range": "1–14",
+        "technical": 13,
+        "studies": 1,
+        "count": 14
+      },
+      {
+        "title": "C · Chordal Studies",
+        "location": "19–50",
+        "range": "1–29",
+        "technical": 24,
+        "studies": 5,
+        "count": 29
+      },
+      {
+        "title": "S · Scales",
+        "location": "51–104",
+        "range": "1–46",
+        "technical": 40,
+        "studies": 6,
+        "count": 46
+      }
+    ],
+    "entries": [
+      {
+        "key": "VII-I-01",
+        "section": "I",
+        "printedNumber": 1,
+        "location": "7–8",
+        "observation": "Serie inicial sin subtítulo propio; exactitud auditiva y continuidad.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 1
+        }
+      },
+      {
+        "key": "VII-I-02",
+        "section": "I",
+        "printedNumber": 2,
+        "location": "8–9",
+        "observation": "Serie sin subtítulo propio; control de los enlaces.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 2
+        }
+      },
+      {
+        "key": "VII-I-03",
+        "section": "I",
+        "printedNumber": 3,
+        "location": "9–10",
+        "observation": "Serie sin subtítulo propio; control de los cambios de intervalo y emisión.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 3
+        }
+      },
+      {
+        "key": "VII-I-04",
+        "section": "I",
+        "printedNumber": 4,
+        "location": "11",
+        "observation": "Cuarta justa.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 4
+        }
+      },
+      {
+        "key": "VII-I-05",
+        "section": "I",
+        "printedNumber": 5,
+        "location": "12",
+        "observation": "Quinta justa.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 5
+        }
+      },
+      {
+        "key": "VII-I-06",
+        "section": "I",
+        "printedNumber": 6,
+        "location": "12",
+        "observation": "Tritono.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 6
+        }
+      },
+      {
+        "key": "VII-I-07",
+        "section": "I",
+        "printedNumber": 7,
+        "location": "13–14",
+        "observation": "Cuartas y quintas justas.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 7
+        }
+      },
+      {
+        "key": "VII-I-08",
+        "section": "I",
+        "printedNumber": 8,
+        "location": "14",
+        "observation": "Séptimas mayores y menores.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 8
+        }
+      },
+      {
+        "key": "VII-I-09",
+        "section": "I",
+        "printedNumber": 9,
+        "location": "15",
+        "observation": "Séptima mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 9
+        }
+      },
+      {
+        "key": "VII-I-10",
+        "section": "I",
+        "printedNumber": 10,
+        "location": "15",
+        "observation": "Séptima menor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 10
+        }
+      },
+      {
+        "key": "VII-I-11",
+        "section": "I",
+        "printedNumber": 11,
+        "location": "16",
+        "observation": "Octava.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 11
+        }
+      },
+      {
+        "key": "VII-I-12",
+        "section": "I",
+        "printedNumber": 12,
+        "location": "16–17",
+        "observation": "Serie interválica sin nuevo subtítulo.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 12
+        }
+      },
+      {
+        "key": "VII-I-13",
+        "section": "I",
+        "printedNumber": 13,
+        "location": "17–18",
+        "observation": "Serie interválica sin nuevo subtítulo.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 13
+        }
+      },
+      {
+        "key": "VII-I-14",
+        "section": "I",
+        "printedNumber": 14,
+        "location": "18",
+        "observation": "Intervallic Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 1,
+          "row": 14
+        }
+      },
+      {
+        "key": "VII-C-01",
+        "section": "C",
+        "printedNumber": 1,
+        "location": "19",
+        "observation": "Tríadas mayores.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 1
+        }
+      },
+      {
+        "key": "VII-C-02",
+        "section": "C",
+        "printedNumber": 2,
+        "location": "20",
+        "observation": "Tríadas menores.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 2
+        }
+      },
+      {
+        "key": "VII-C-03",
+        "section": "C",
+        "printedNumber": 3,
+        "location": "20–22",
+        "observation": "Tríadas combinadas: etiquetas mayor, menor, aumentada y quinta disminuida visibles al comienzo; pausas según necesidad.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 3
+        }
+      },
+      {
+        "key": "VII-C-04",
+        "section": "C",
+        "printedNumber": 4,
+        "location": "23",
+        "observation": "Chordal Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 4
+        }
+      },
+      {
+        "key": "VII-C-05",
+        "section": "C",
+        "printedNumber": 5,
+        "location": "24",
+        "observation": "Tríadas mayores; serie con atención a la facilidad del registro superior.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 5
+        }
+      },
+      {
+        "key": "VII-C-06",
+        "section": "C",
+        "printedNumber": 6,
+        "location": "25",
+        "observation": "Tríadas menores; misma serie y precaución.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 6
+        }
+      },
+      {
+        "key": "VII-C-07",
+        "section": "C",
+        "printedNumber": 7,
+        "location": "26",
+        "observation": "Tríadas aumentadas; misma serie y precaución.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 7
+        }
+      },
+      {
+        "key": "VII-C-08",
+        "section": "C",
+        "printedNumber": 8,
+        "location": "27",
+        "observation": "Chordal Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 8
+        }
+      },
+      {
+        "key": "VII-C-09",
+        "section": "C",
+        "printedNumber": 9,
+        "location": "28–29",
+        "observation": "Séptima dominante; considerar la variante articulada señalada para la serie.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 9
+        }
+      },
+      {
+        "key": "VII-C-10",
+        "section": "C",
+        "printedNumber": 10,
+        "location": "29–30",
+        "observation": "Séptima mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 10
+        }
+      },
+      {
+        "key": "VII-C-11",
+        "section": "C",
+        "printedNumber": 11,
+        "location": "30–31",
+        "observation": "Séptima mayor con quinta aumentada.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 11
+        }
+      },
+      {
+        "key": "VII-C-12",
+        "section": "C",
+        "printedNumber": 12,
+        "location": "31–32",
+        "observation": "Séptima semidisminuida.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 12
+        }
+      },
+      {
+        "key": "VII-C-13",
+        "section": "C",
+        "printedNumber": 13,
+        "location": "32",
+        "observation": "Cuatro variantes rotuladas: mayor, menor, quinta aumentada y quinta disminuida; opción explícita a la octava superior.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 13
+        }
+      },
+      {
+        "key": "VII-C-14",
+        "section": "C",
+        "printedNumber": 14,
+        "location": "33",
+        "observation": "Chordal Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 14
+        }
+      },
+      {
+        "key": "VII-C-15",
+        "section": "C",
+        "printedNumber": 15,
+        "location": "34–35",
+        "observation": "Tríadas mayor y menor; otras alteraciones en el patrón; no se multiplican identidades por tonalidad.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 15
+        }
+      },
+      {
+        "key": "VII-C-16",
+        "section": "C",
+        "printedNumber": 16,
+        "location": "35–36",
+        "observation": "Patrón armónico sin subtítulo independiente; no asignar tipo exacto sin cotejo fino.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 16
+        }
+      },
+      {
+        "key": "VII-C-17",
+        "section": "C",
+        "printedNumber": 17,
+        "location": "36–37",
+        "observation": "Patrón armónico sin subtítulo independiente.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 17
+        }
+      },
+      {
+        "key": "VII-C-18",
+        "section": "C",
+        "printedNumber": 18,
+        "location": "37–40",
+        "observation": "Patrón combinado con rótulos mayor, menor, quinta aumentada y séptima semidisminuida al comienzo.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 18
+        }
+      },
+      {
+        "key": "VII-C-19",
+        "section": "C",
+        "printedNumber": 19,
+        "location": "40–41",
+        "observation": "Séptimas: dominante, menor, mayor, mayor con quinta aumentada.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 19
+        }
+      },
+      {
+        "key": "VII-C-20",
+        "section": "C",
+        "printedNumber": 20,
+        "location": "42",
+        "observation": "Séptima mayor con quinta aumentada / dominante con quinta disminuida.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 20
+        }
+      },
+      {
+        "key": "VII-C-21",
+        "section": "C",
+        "printedNumber": 21,
+        "location": "43–44",
+        "observation": "Seis rótulos al comienzo: séptima mayor, dominante, menor, mayor con quinta aumentada, semidisminuida, disminuida.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 21
+        }
+      },
+      {
+        "key": "VII-C-22",
+        "section": "C",
+        "printedNumber": 22,
+        "location": "45",
+        "observation": "Chordal Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 22
+        }
+      },
+      {
+        "key": "VII-C-23",
+        "section": "C",
+        "printedNumber": 23,
+        "location": "46",
+        "observation": "Acorde mayor de 13.ª con 11.ª aumentada.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 23
+        }
+      },
+      {
+        "key": "VII-C-24",
+        "section": "C",
+        "printedNumber": 24,
+        "location": "46–47",
+        "observation": "Acorde menor de 11.ª (13.ª).",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 24
+        }
+      },
+      {
+        "key": "VII-C-25",
+        "section": "C",
+        "printedNumber": 25,
+        "location": "47",
+        "observation": "Serie armónica sin subtítulo independiente.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 25
+        }
+      },
+      {
+        "key": "VII-C-26",
+        "section": "C",
+        "printedNumber": 26,
+        "location": "47–48",
+        "observation": "Séptima disminuida.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 26
+        }
+      },
+      {
+        "key": "VII-C-27",
+        "section": "C",
+        "printedNumber": 27,
+        "location": "48",
+        "observation": "Serie armónica sin subtítulo independiente.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 27
+        }
+      },
+      {
+        "key": "VII-C-28",
+        "section": "C",
+        "printedNumber": 28,
+        "location": "48–49",
+        "observation": "Serie armónica sin subtítulo independiente.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 28
+        }
+      },
+      {
+        "key": "VII-C-29",
+        "section": "C",
+        "printedNumber": 29,
+        "location": "50",
+        "observation": "Chordal Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 2,
+          "row": 29
+        }
+      },
+      {
+        "key": "VII-S-01",
+        "section": "S",
+        "printedNumber": 1,
+        "location": "51–52",
+        "observation": "Escalas mayores.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 1
+        }
+      },
+      {
+        "key": "VII-S-02",
+        "section": "S",
+        "printedNumber": 2,
+        "location": "52–53",
+        "observation": "Menor natural.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 2
+        }
+      },
+      {
+        "key": "VII-S-03",
+        "section": "S",
+        "printedNumber": 3,
+        "location": "53–54",
+        "observation": "Menor armónica.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 3
+        }
+      },
+      {
+        "key": "VII-S-04",
+        "section": "S",
+        "printedNumber": 4,
+        "location": "54–55",
+        "observation": "Menor melódica.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 4
+        }
+      },
+      {
+        "key": "VII-S-05",
+        "section": "S",
+        "printedNumber": 5,
+        "location": "55–56",
+        "observation": "Patrones de escala mayor (Major Scale Exercises).",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 5
+        }
+      },
+      {
+        "key": "VII-S-06",
+        "section": "S",
+        "printedNumber": 6,
+        "location": "56–57",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 6
+        }
+      },
+      {
+        "key": "VII-S-07",
+        "section": "S",
+        "printedNumber": 7,
+        "location": "58–59",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 7
+        }
+      },
+      {
+        "key": "VII-S-08",
+        "section": "S",
+        "printedNumber": 8,
+        "location": "59–60",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 8
+        }
+      },
+      {
+        "key": "VII-S-09",
+        "section": "S",
+        "printedNumber": 9,
+        "location": "60–61",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 9
+        }
+      },
+      {
+        "key": "VII-S-10",
+        "section": "S",
+        "printedNumber": 10,
+        "location": "61–62",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 10
+        }
+      },
+      {
+        "key": "VII-S-11",
+        "section": "S",
+        "printedNumber": 11,
+        "location": "62–63",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 11
+        }
+      },
+      {
+        "key": "VII-S-12",
+        "section": "S",
+        "printedNumber": 12,
+        "location": "63",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 12
+        }
+      },
+      {
+        "key": "VII-S-13",
+        "section": "S",
+        "printedNumber": 13,
+        "location": "63–64",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 13
+        }
+      },
+      {
+        "key": "VII-S-14",
+        "section": "S",
+        "printedNumber": 14,
+        "location": "64–66",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 14
+        }
+      },
+      {
+        "key": "VII-S-15",
+        "section": "S",
+        "printedNumber": 15,
+        "location": "67–68",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 15
+        }
+      },
+      {
+        "key": "VII-S-16",
+        "section": "S",
+        "printedNumber": 16,
+        "location": "68–69",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 16
+        }
+      },
+      {
+        "key": "VII-S-17",
+        "section": "S",
+        "printedNumber": 17,
+        "location": "70",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 17
+        }
+      },
+      {
+        "key": "VII-S-18",
+        "section": "S",
+        "printedNumber": 18,
+        "location": "71–72",
+        "observation": "Patrón mayor.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 18
+        }
+      },
+      {
+        "key": "VII-S-19",
+        "section": "S",
+        "printedNumber": 19,
+        "location": "73–74",
+        "observation": "Major Scale Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 19
+        }
+      },
+      {
+        "key": "VII-S-20",
+        "section": "S",
+        "printedNumber": 20,
+        "location": "75–76",
+        "observation": "Menor natural.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 20
+        }
+      },
+      {
+        "key": "VII-S-21",
+        "section": "S",
+        "printedNumber": 21,
+        "location": "77",
+        "observation": "Menor natural, segundo número del bloque.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 21
+        }
+      },
+      {
+        "key": "VII-S-22",
+        "section": "S",
+        "printedNumber": 22,
+        "location": "78–79",
+        "observation": "Menor melódica.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 22
+        }
+      },
+      {
+        "key": "VII-S-23",
+        "section": "S",
+        "printedNumber": 23,
+        "location": "79–80",
+        "observation": "Menor armónica.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 23
+        }
+      },
+      {
+        "key": "VII-S-24",
+        "section": "S",
+        "printedNumber": 24,
+        "location": "81",
+        "observation": "Patrón de la sección menor armónica.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 24
+        }
+      },
+      {
+        "key": "VII-S-25",
+        "section": "S",
+        "printedNumber": 25,
+        "location": "82",
+        "observation": "Patrón de la sección menor armónica.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 25
+        }
+      },
+      {
+        "key": "VII-S-26",
+        "section": "S",
+        "printedNumber": 26,
+        "location": "83",
+        "observation": "Minor Scale Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 26
+        }
+      },
+      {
+        "key": "VII-S-27",
+        "section": "S",
+        "printedNumber": 27,
+        "location": "84",
+        "observation": "Cromática.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 27
+        }
+      },
+      {
+        "key": "VII-S-28",
+        "section": "S",
+        "printedNumber": 28,
+        "location": "84–85",
+        "observation": "Patrón cromático.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 28
+        }
+      },
+      {
+        "key": "VII-S-29",
+        "section": "S",
+        "printedNumber": 29,
+        "location": "85–86",
+        "observation": "Patrón cromático.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 29
+        }
+      },
+      {
+        "key": "VII-S-30",
+        "section": "S",
+        "printedNumber": 30,
+        "location": "86–88",
+        "observation": "Patrón cromático.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 30
+        }
+      },
+      {
+        "key": "VII-S-31",
+        "section": "S",
+        "printedNumber": 31,
+        "location": "88",
+        "observation": "Chromatic Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 31
+        }
+      },
+      {
+        "key": "VII-S-32",
+        "section": "S",
+        "printedNumber": 32,
+        "location": "89",
+        "observation": "Tonos enteros.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 32
+        }
+      },
+      {
+        "key": "VII-S-33",
+        "section": "S",
+        "printedNumber": 33,
+        "location": "90–91",
+        "observation": "Patrón de tonos enteros.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 33
+        }
+      },
+      {
+        "key": "VII-S-34",
+        "section": "S",
+        "printedNumber": 34,
+        "location": "91",
+        "observation": "Patrón de tonos enteros.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 34
+        }
+      },
+      {
+        "key": "VII-S-35",
+        "section": "S",
+        "printedNumber": 35,
+        "location": "92–93",
+        "observation": "Patrón de tonos enteros.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 35
+        }
+      },
+      {
+        "key": "VII-S-36",
+        "section": "S",
+        "printedNumber": 36,
+        "location": "93–94",
+        "observation": "Patrón de tonos enteros.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 36
+        }
+      },
+      {
+        "key": "VII-S-37",
+        "section": "S",
+        "printedNumber": 37,
+        "location": "94–95",
+        "observation": "Whole Tone Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 37
+        }
+      },
+      {
+        "key": "VII-S-38",
+        "section": "S",
+        "printedNumber": 38,
+        "location": "96",
+        "observation": "Disminuida: dos modalidades de alternancia de paso entero y medio paso.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 38
+        }
+      },
+      {
+        "key": "VII-S-39",
+        "section": "S",
+        "printedNumber": 39,
+        "location": "97",
+        "observation": "Patrón de escala disminuida.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 39
+        }
+      },
+      {
+        "key": "VII-S-40",
+        "section": "S",
+        "printedNumber": 40,
+        "location": "98",
+        "observation": "Patrón de escala disminuida.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 40
+        }
+      },
+      {
+        "key": "VII-S-41",
+        "section": "S",
+        "printedNumber": 41,
+        "location": "99",
+        "observation": "Patrón de escala disminuida.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 41
+        }
+      },
+      {
+        "key": "VII-S-42",
+        "section": "S",
+        "printedNumber": 42,
+        "location": "100",
+        "observation": "Patrón de escala disminuida.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 42
+        }
+      },
+      {
+        "key": "VII-S-43",
+        "section": "S",
+        "printedNumber": 43,
+        "location": "101",
+        "observation": "Patrón de escala disminuida.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 43
+        }
+      },
+      {
+        "key": "VII-S-44",
+        "section": "S",
+        "printedNumber": 44,
+        "location": "102",
+        "observation": "Diminished Scale Etude — aplicación musical.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 44
+        }
+      },
+      {
+        "key": "VII-S-45",
+        "section": "S",
+        "printedNumber": 45,
+        "location": "103",
+        "observation": "Patrón de la sección disminuida tras el estudio 44.",
+        "type": "Técnico",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 45
+        }
+      },
+      {
+        "key": "VII-S-46",
+        "section": "S",
+        "printedNumber": 46,
+        "location": "103–104",
+        "observation": "Scale Etude — aplicación musical; título genérico, no imponer familia armónica sin cotejo fino.",
+        "type": "Estudio",
+        "source": {
+          "report": 56,
+          "table": 3,
+          "row": 46
+        }
+      }
+    ],
+    "profiles": [
+      {
+        "family": "Intervalos",
+        "observe": "precisión de llegada, estabilidad, continuidad del aire percibida, limpieza de cambio, ligados/ataques cuando corresponda",
+        "exposure": "ejercicio, fragmento, registro, modalidad, tempo si relevante; separar exploración y comprobación",
+        "adjustment": "Seleccionar por necesidad, mantener condición de referencia y distinguir aplicación musical de comprobación técnica.",
+        "status": "H"
+      },
+      {
+        "family": "Tríadas y acordes",
+        "observe": "reconocimiento armónico, precisión y coordinación de transiciones, homogeneidad tímbrica, facilidad de registro",
+        "exposure": "tipo de acorde en el material, fragmento o tonalidad elegida, articulación y registro; no deducir mejora global de velocidad",
+        "adjustment": "Seleccionar por necesidad, mantener condición de referencia y distinguir aplicación musical de comprobación técnica.",
+        "status": "H"
+      },
+      {
+        "family": "Escalas",
+        "observe": "regularidad, fluidez digital, claridad, precisión y homogeneidad; BPM con unidad de pulso cuando proceda",
+        "exposure": "modalidad, tonalidad, ámbito, patrón y tempo comparables; una escala mayor y un estudio cromático no comparten automáticamente marca",
+        "adjustment": "Seleccionar por necesidad, mantener condición de referencia y distinguir aplicación musical de comprobación técnica.",
+        "status": "H"
+      },
+      {
+        "family": "Estudios de aplicación",
+        "observe": "continuidad musical, fraseo, ritmo y transferencia técnica",
+        "exposure": "sección y objetivo concreto; completar una lectura no confirma dominio técnico ni progreso de otro ejercicio",
+        "adjustment": "Seleccionar por necesidad, mantener condición de referencia y distinguir aplicación musical de comprobación técnica.",
+        "status": "H"
+      }
+    ]
+  },
+  "existingGuideRefs": [
+    "vi: PDF14/31/65 técnica y dedos",
+    "vi: PDF77/80–81/95 articulación"
+  ]
+}
