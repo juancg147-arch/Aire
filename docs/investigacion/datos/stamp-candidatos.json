@@ -1,0 +1,753 @@
+{
+  "method": "James Stamp",
+  "edition": "Warm-Ups + Studies, 7.ª edición (1998), BIM TP 2, 32 PDF",
+  "sourceReports": [
+    {
+      "report": 46,
+      "pr": 238,
+      "sha": "cd898a026dc8adf06ba59daba82ea4fa5d3ae753",
+      "path": "docs/investigacion/46-stamp-inventario-warm-ups-studies.md"
+    }
+  ],
+  "status": "documental_no_activo",
+  "verification": {
+    "source": "V = localizador/identidad según cotejo de informes previos; no nueva lectura visual en este lote",
+    "interpretation": "H = hipótesis pedagógica de Aire, no prescripción ni resultado empírico",
+    "details": "E/P = detalle o fuente incompletos; no inferir",
+    "independentReview": "pendiente"
+  },
+  "coverage": {
+    "copyPages": 32,
+    "documentaryEntries": 41
+  },
+  "limits": [
+    "Referencias de respiración sin programación; no dosis ni consignas anatómicas.",
+    "PDF14 fotografía; W3B discontinuo. PDF24 crédito Ed. Hoffman, no atribuir a Stamp. PDF30–32 Thomas Stevens.",
+    "El índice no fija equivalencias; no duplicar guías #208/#210."
+  ],
+  "activation": {
+    "catalogId": null,
+    "dose": null,
+    "tempoDefault": null,
+    "masteryThreshold": null,
+    "periodizationRule": null,
+    "requiredPrerequisites": "#213 + conciliación y lote autorizado + revisión independiente"
+  },
+  "comparisonPolicy": "Separar explorar de comprobar; comparar la misma identidad y condiciones, no transferir un éxito entre variantes o métodos. Registro mínimo, parámetros solo pertinentes. Priorizar ejercicios/variantes útiles antes de ampliar duración por defecto.",
+  "entries": [
+    {
+      "key": "R-I",
+      "label": "I (resp.)",
+      "location": "2, I",
+      "family": "Respiración",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "procedimiento textual",
+      "observation": "Preparación sin instrumento; no prescribir tiempos ni retenciones.",
+      "identityNotes": "Variantes locales I-a–c, no equivalen a dosis recomendada.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 1
+      }
+    },
+    {
+      "key": "R-II",
+      "label": "II (resp.)",
+      "location": "2, II",
+      "family": "Respiración",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "procedimiento textual",
+      "observation": "Identificar intención; sin convertir límites respiratorios en prueba.",
+      "identityNotes": "Procedimiento textual, no pauta activa.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 2
+      }
+    },
+    {
+      "key": "R-III",
+      "label": "III (resp.)",
+      "location": "2, III",
+      "family": "Respiración",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "procedimiento textual",
+      "observation": "Distinguir movilización y estudio de trompeta.",
+      "identityNotes": "No inferir corrección anatómica ni instrucciones de esfuerzo.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 3
+      }
+    },
+    {
+      "key": "R-IV",
+      "label": "IV (resp.)",
+      "location": "2, IV",
+      "family": "Respiración",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "procedimiento textual",
+      "observation": "Distinguir actividad de producción sonora.",
+      "identityNotes": "La fuente contiene advertencia sobre mareo; no se programa.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 4
+      }
+    },
+    {
+      "key": "P-L",
+      "label": "Labios solos",
+      "location": "3, sistemas 1–2",
+      "family": "Preparación",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Inicio centrado, coordinación y sensación.",
+      "identityNotes": "Dos sistemas; no transcribir. Actividad distinta del instrumento.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 5
+      }
+    },
+    {
+      "key": "P-M",
+      "label": "Boquilla sola",
+      "location": "3, sistemas 3–5; 4 (texto)",
+      "family": "Preparación",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Continuidad y referencia auditiva.",
+      "identityNotes": "Tres sistemas; p.4 enlaza con nº3 y alternativa breve, no identidad nueva.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 6
+      }
+    },
+    {
+      "key": "W3",
+      "label": "3",
+      "location": "5, sistemas 1–10",
+      "family": "Básico/alternativas",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Calidad del inicio, centro y regreso; extensión elegida.",
+      "identityNotes": "Primeros cuatro sistemas contienen varios ejemplos delimitados (3 por sistema); otros seis recorridos. 3a/3b son alternativas explícitas.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 7
+      }
+    },
+    {
+      "key": "W4A",
+      "label": "4a",
+      "location": "6, sistemas 1–4",
+      "family": "Básico/alternativas",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Ataque y facilidad de transición/retorno.",
+      "identityNotes": "Once ejemplos visibles (3+3+3+2).",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 8
+      }
+    },
+    {
+      "key": "W4B",
+      "label": "4b",
+      "location": "6, sistemas 5–8",
+      "family": "Básico/alternativas",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Excursión, calidad de unión, retorno, registro elegido.",
+      "identityNotes": "Siete ejemplos visibles (2+2+2+1).",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 9
+      }
+    },
+    {
+      "key": "WQ",
+      "label": "Alternativa rápida (sin nº)",
+      "location": "6, sistemas 9–10",
+      "family": "Básico/alternativas",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Continuidad de aire y resultado auditivo.",
+      "identityNotes": "Variante cuando los anteriores están afianzados según el texto; no requisito adicional.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 10
+      }
+    },
+    {
+      "key": "W5",
+      "label": "5",
+      "location": "7, sistemas 1–3",
+      "family": "Básico/alternativas",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Llegadas y retornos controlados.",
+      "identityNotes": "Cinco ejemplos delimitados (2+2+1); final del básico señalado.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 11
+      }
+    },
+    {
+      "key": "W5X",
+      "label": "Extensión de 5",
+      "location": "7, sistemas 4–11",
+      "family": "Básico/alternativas",
+      "relatedKey": "W5",
+      "relationship": "extensión subordinada, no segundo ejercicio obligatorio",
+      "origin": "Stamp / edición cotejada",
+      "observation": "Explorar mayor amplitud manteniendo calidad.",
+      "identityNotes": "Ocho sistemas; variante de W5, no segundo requisito diario.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 12
+      }
+    },
+    {
+      "key": "W6",
+      "label": "6",
+      "location": "8–9",
+      "family": "Básico/alternativas",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Precisión, continuidad y coordinación de dedos.",
+      "identityNotes": "Localizador por página/sistema y, si conviene, parte; p.4 contexto.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 13
+      }
+    },
+    {
+      "key": "W3A",
+      "label": "3a",
+      "location": "10–11",
+      "family": "Básico/alternativas",
+      "relatedKey": "W3",
+      "relationship": "alternativa explícita de W3",
+      "origin": "Stamp / edición cotejada",
+      "observation": "Mantener continuidad, alcance apropiado, regreso.",
+      "identityNotes": "Alternativa expresa, no un escalón obligatorio tras 3.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 14
+      }
+    },
+    {
+      "key": "W3B",
+      "label": "3b",
+      "location": "12–13, 15",
+      "family": "Básico/alternativas",
+      "relatedKey": "W3",
+      "relationship": "alternativa explícita de W3",
+      "origin": "Stamp / edición cotejada",
+      "observation": "Continuidad y calidad en el tramo seleccionado; no exigir toda una frase sin pausa.",
+      "identityNotes": "P.14 fotografía sin música; p.15 continúa 3b. Opciones bajo la misma identidad.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 15
+      }
+    },
+    {
+      "key": "W3C",
+      "label": "3c",
+      "location": "16–17",
+      "family": "Básico/alternativas",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Transición, coordinación, regularidad y registro controlado.",
+      "identityNotes": "Identificador impreso propio; cercanía editorial al 3, pero no se afirma alternativa expresa como 3a/3b.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 16
+      }
+    },
+    {
+      "key": "POW",
+      "label": "Warm-up III (potencia)",
+      "location": "18, sistemas 1–6",
+      "family": "Potencia",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Llegada, retorno, contraste y continuidad.",
+      "identityNotes": "Seis líneas, última extensible; separada de calentamiento básico y de pedales suaves.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 17
+      }
+    },
+    {
+      "key": "SL",
+      "label": "Ligaduras, sin nº",
+      "location": "19, sistemas 1–10",
+      "family": "Ligaduras/trinos/bending",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Uniformidad de enlace y distinción del mecanismo.",
+      "identityNotes": "Diez líneas; no equiparar con bending ni atribuir todas a parciales.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 18
+      }
+    },
+    {
+      "key": "SL-A",
+      "label": "A",
+      "location": "20, sistemas 1–2",
+      "family": "Ligaduras/trinos/bending",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Continuidad, estabilidad y precisión de los puntos de apoyo.",
+      "identityNotes": "A impresa; manuscrito contiguo no es instrucción editorial.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 19
+      }
+    },
+    {
+      "key": "SL-A1",
+      "label": "A1",
+      "location": "20, sistema 3",
+      "family": "Ligaduras/trinos/bending",
+      "relatedKey": "SL-A",
+      "relationship": "relación por rotulación, no equivalencia de condiciones",
+      "origin": "Stamp / edición cotejada",
+      "observation": "Control de transición y de retorno.",
+      "identityNotes": "Vincular a A por la rotulación; no declarar misma condición/resultado.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 20
+      }
+    },
+    {
+      "key": "TR-1",
+      "label": "Trinos (ejemplo superior)",
+      "location": "20, sistema 4",
+      "family": "Ligaduras/trinos/bending",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Claridad, igualdad y control del recurso elegido.",
+      "identityNotes": "Ordinal local; no número impreso.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 21
+      }
+    },
+    {
+      "key": "TR-2",
+      "label": "Trinos (ejemplo inferior)",
+      "location": "20, sistema 5",
+      "family": "Ligaduras/trinos/bending",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Regularidad en movimiento y recuperación de centro.",
+      "identityNotes": "Ordinal local; la fuente distingue trino con válvulas y labios; registrar mecanismo.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 22
+      }
+    },
+    {
+      "key": "BE-1",
+      "label": "Bending (bloque superior)",
+      "location": "21, sistemas 1–3",
+      "family": "Ligaduras/trinos/bending",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Centro inicial, excursión controlada y retorno.",
+      "identityNotes": "La referencia digitada es contraste; no es otro ejercicio. Subtramos distinguibles por sistema.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 23
+      }
+    },
+    {
+      "key": "BE-2",
+      "label": "Bending (bloque medio)",
+      "location": "21, sistema 4",
+      "family": "Ligaduras/trinos/bending",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Comparar calidad de retorno y zona; no maximizar alcance.",
+      "identityNotes": "Ordinal local; texto de ampliación tonal.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 24
+      }
+    },
+    {
+      "key": "BE-3",
+      "label": "Bending (bloque inferior)",
+      "location": "21, sistemas 5–6",
+      "family": "Ligaduras/trinos/bending",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Control de excursión, pulso, zona y estabilidad.",
+      "identityNotes": "No atribuir anotaciones personales ni inferir progresión obligatoria.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 25
+      }
+    },
+    {
+      "key": "SUP",
+      "label": "Estudio suplementario",
+      "location": "22, sistemas 1–10",
+      "family": "Suplementario/crédito separado",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Fluidez, precisión y sonido estable.",
+      "identityNotes": "Diez líneas; una familia, localizable por sistema.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 26
+      }
+    },
+    {
+      "key": "OC-P",
+      "label": "Octavas: preparatorios",
+      "location": "23, sistemas 1–3",
+      "family": "Octavas",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Calidad antes/después del salto; distinguir preparación y recorrido.",
+      "identityNotes": "Subejemplos delimitados dentro de los tres sistemas.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 27
+      }
+    },
+    {
+      "key": "OC-M",
+      "label": "Octavas: estudio principal",
+      "location": "23, sistemas 4–12",
+      "family": "Octavas",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Estabilidad y llegada/retorno sin imponer máximo.",
+      "identityNotes": "Nueve sistemas; relacionar con OC-P sin duplicar ficha de p.23.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 28
+      }
+    },
+    {
+      "key": "HO",
+      "label": "Ed. Hoffman (crédito impreso)",
+      "location": "24",
+      "family": "Suplementario/crédito separado",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Ed. Hoffman",
+      "observation": "Posible movilidad y continuidad de frase.",
+      "identityNotes": "No atribuirlo a Stamp ni confundirlo con encabezado de velocidad. No se asigna título no impreso.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 29
+      }
+    },
+    {
+      "key": "SV-1",
+      "label": "Velocidad de escalas (grupo superior)",
+      "location": "25, sistemas 1–4",
+      "family": "Escalas/concentración/staccato",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Calidad de coordinación y articulación antes de velocidad.",
+      "identityNotes": "Dos líneas de desarrollo y dos de ejemplos abreviados. A/B no son dos números principales.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 30
+      }
+    },
+    {
+      "key": "SV-2",
+      "label": "Velocidad de escalas (grupo inferior)",
+      "location": "25, sistemas 5–7",
+      "family": "Escalas/concentración/staccato",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Pulso, claridad en cambios de dirección y registro elegido.",
+      "identityNotes": "Tres líneas, una familia.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 31
+      }
+    },
+    {
+      "key": "SV-D",
+      "label": "Diatónico",
+      "location": "26, sistemas 1–4",
+      "family": "Escalas/concentración/staccato",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Regularidad del ataque y continuidad de aire.",
+      "identityNotes": "Dos líneas de material principal, dos de referencias abreviadas; foto bajo ellas.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 32
+      }
+    },
+    {
+      "key": "CON",
+      "label": "Concentración",
+      "location": "27, sistemas 1–10",
+      "family": "Escalas/concentración/staccato",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Atención auditiva, continuidad y precisión en cambio de versión.",
+      "identityNotes": "Parejas C1–C5, sistemas 1/2, 3/4, 5/6, 7/8, 9/10. No diez ejercicios principales.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 33
+      }
+    },
+    {
+      "key": "QB-P",
+      "label": "Respiración rápida, preliminar",
+      "location": "28, sistema 1",
+      "family": "Respiración rápida",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Coordinación temporal y conservación de altura tras pausa.",
+      "identityNotes": "Dos modalidades, no imposición de tiempos ni número de repeticiones.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 34
+      }
+    },
+    {
+      "key": "QB-M",
+      "label": "Respiración rápida, desarrollo",
+      "location": "28, sistemas 2–5",
+      "family": "Respiración rápida",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Reentrada estable y pulso; no confundir con resistencia respiratoria máxima.",
+      "identityNotes": "Tres líneas principales; última referencia de tonalidad, no un ejercicio adicional.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 35
+      }
+    },
+    {
+      "key": "ST-1",
+      "label": "Staccato control, grupo superior",
+      "location": "29, sistemas 1–3",
+      "family": "Escalas/concentración/staccato",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Igualdad y claridad de ataque, regularidad.",
+      "identityNotes": "Ordinal local 1; la última línea incluye guía abreviada.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 36
+      }
+    },
+    {
+      "key": "ST-2",
+      "label": "Staccato control, grupo medio",
+      "location": "29, sistemas 4–5",
+      "family": "Escalas/concentración/staccato",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Regularidad, coordinación y final claro.",
+      "identityNotes": "Ordinal local 2.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 37
+      }
+    },
+    {
+      "key": "ST-3",
+      "label": "Staccato control, grupo inferior",
+      "location": "29, sistemas 6–7",
+      "family": "Escalas/concentración/staccato",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Stamp / edición cotejada",
+      "observation": "Control de ataque y precisión en transiciones.",
+      "identityNotes": "Ordinal local 3.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 38
+      }
+    },
+    {
+      "key": "TS-1",
+      "label": "Three for Stamp, 1 (Thomas Stevens)",
+      "location": "30",
+      "family": "Estudios Stevens",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Thomas Stevens",
+      "observation": "Continuidad y precisión al cambiar modalidad; intención de dinámica.",
+      "identityNotes": "Crédito Stevens; variante articulada subordinada.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 39
+      }
+    },
+    {
+      "key": "TS-2",
+      "label": "Three for Stamp, 2 (Thomas Stevens)",
+      "location": "31",
+      "family": "Estudios Stevens",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Thomas Stevens",
+      "observation": "Fluidez, continuidad y precisión en fragmentos.",
+      "identityNotes": "Crédito Stevens.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 40
+      }
+    },
+    {
+      "key": "TS-3",
+      "label": "Three for Stamp, 3 (Thomas Stevens)",
+      "location": "32",
+      "family": "Estudios Stevens",
+      "relatedKey": null,
+      "relationship": null,
+      "origin": "Thomas Stevens",
+      "observation": "Igualdad y claridad de transiciones.",
+      "identityNotes": "Crédito Stevens.",
+      "source": {
+        "report": 46,
+        "table": 0,
+        "row": 41
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "family": "Preparación labios/boquilla/instrumento",
+      "observe": "Centro de emisión, respuesta y continuidad auditiva.",
+      "exposure": "Modalidad, tramo, pausas, respuesta percibida; no confundir boquilla con descanso.",
+      "adjustment": "Elegir selección o variante pertinente si aporta valor; no imponer incremento, duración ni orden de la edición.",
+      "status": "H"
+    },
+    {
+      "family": "Básico y alternativas, pedales",
+      "observe": "Facilidad de respuesta, calidad de llegada y retorno, zona controlada.",
+      "exposure": "Amplitud seleccionada y extensión de frase, sin exigir extremos ni recitar varios recorridos por defecto.",
+      "adjustment": "Elegir selección o variante pertinente si aporta valor; no imponer incremento, duración ni orden de la edición.",
+      "status": "H"
+    },
+    {
+      "family": "Potencia",
+      "observe": "Llegadas, retorno y contraste dinámico.",
+      "exposure": "Amplitud, dinámica, duración y recuperación; puede ser más demandante que preparación suave.",
+      "adjustment": "Elegir selección o variante pertinente si aporta valor; no imponer incremento, duración ni orden de la edición.",
+      "status": "H"
+    },
+    {
+      "family": "Ligaduras, trinos y bending",
+      "observe": "Igualdad y mecanismo empleado; en bending distinguir excursión y regreso frente a altura digitada.",
+      "exposure": "Registro, modalidad, duración de sostén, número de fragmentos; no equiparar mecanismos.",
+      "adjustment": "Elegir selección o variante pertinente si aporta valor; no imponer incremento, duración ni orden de la edición.",
+      "status": "H"
+    },
+    {
+      "family": "Octavas y movilidad",
+      "observe": "Precisión de intervalo, regularidad, continuidad del sonido.",
+      "exposure": "Registro de llegada, longitud de tramo, densidad y articulación.",
+      "adjustment": "Elegir selección o variante pertinente si aporta valor; no imponer incremento, duración ni orden de la edición.",
+      "status": "H"
+    },
+    {
+      "family": "Escalas, concentración, staccato",
+      "observe": "Coordinación, claridad de agrupación/ataque, precisión, atención a transición de variante.",
+      "exposure": "Tempo y unidad, modalidad, tramo, repetición y atención; no valorar solo BPM.",
+      "adjustment": "Elegir selección o variante pertinente si aporta valor; no imponer incremento, duración ni orden de la edición.",
+      "status": "H"
+    },
+    {
+      "family": "Respiración rápida",
+      "observe": "Mantener el pulso, altura y respuesta tras una respiración prevista.",
+      "exposure": "Modalidad y tramo, pausas y sensación; no prueba de retención ni capacidad pulmonar.",
+      "adjustment": "Elegir selección o variante pertinente si aporta valor; no imponer incremento, duración ni orden de la edición.",
+      "status": "H"
+    }
+  ],
+  "existingGuideRefs": [
+    "st: PDF21 bending",
+    "st: PDF2/5 preparación y pedales",
+    "st: PDF3–5/10/12 preparación y 3",
+    "st: PDF18–19/23/25/28–29",
+    "st: PDF19 ligaduras"
+  ]
+}
