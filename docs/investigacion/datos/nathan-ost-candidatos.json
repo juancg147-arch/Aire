@@ -1,0 +1,1285 @@
+{
+  "method": "Nathan Ost",
+  "edition": "21 Lip Flexibilities, I (2022), II (2023), Dallas Bayless; 43 PDF",
+  "sourceReports": [
+    {
+      "report": 47,
+      "pr": 240,
+      "sha": "0b22582f6d16a313443cf6b8b9f953044f11d42f",
+      "path": "docs/investigacion/47-nathan-ost-inventario-volumenes-i-ii.md"
+    }
+  ],
+  "status": "documental_no_activo",
+  "verification": {
+    "source": "V = localizador/identidad según cotejo de informes previos; no nueva lectura visual en este lote",
+    "interpretation": "H = hipótesis pedagógica de Aire, no prescripción ni resultado empírico",
+    "details": "E/P = detalle o fuente incompletos; no inferir",
+    "independentReview": "pendiente"
+  },
+  "coverage": {
+    "copyPages": 43,
+    "numberedStudies": 42,
+    "subordinateRoutes": 96,
+    "volumes": {
+      "I": {
+        "pages": 22,
+        "studies": 21,
+        "routes": 44
+      },
+      "II": {
+        "pages": 21,
+        "studies": 21,
+        "routes": 52
+      }
+    }
+  },
+  "limits": [
+    "Volumen III no aportado. Recorridos ordinales locales, no estudios ni transposiciones exactas garantizadas.",
+    "Reinicios visibles separados de cambios internos; II-21 tiene un recorrido.",
+    "No duplicar anclas os/ot. Complemento musical, no reemplazo obligatorio de flexibilidad."
+  ],
+  "activation": {
+    "catalogId": null,
+    "dose": null,
+    "tempoDefault": null,
+    "masteryThreshold": null,
+    "periodizationRule": null,
+    "requiredPrerequisites": "#213 + conciliación y lote autorizado + revisión independiente"
+  },
+  "comparisonPolicy": "Separar explorar de comprobar; comparar la misma identidad y condiciones, no transferir un éxito entre variantes o métodos. Registro mínimo, parámetros solo pertinentes. Priorizar ejercicios/variantes útiles antes de ampliar duración por defecto.",
+  "entries": [
+    {
+      "key": "OI-01",
+      "volume": "I",
+      "printedNumber": 1,
+      "location": "3 (página propia)",
+      "routes": [
+        {
+          "key": "OI-01-R1",
+          "ordinal": 1,
+          "location": "3 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-01-R2",
+          "ordinal": 2,
+          "location": "3 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-01-R3",
+          "ordinal": 3,
+          "location": "3 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Ligado de grupos regulares y recorridos de amplitud variable.",
+      "observation": "Uniformidad de enlace y retorno, zona controlada.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 1
+      }
+    },
+    {
+      "key": "OI-02",
+      "volume": "I",
+      "printedNumber": 2,
+      "location": "4 (página propia)",
+      "routes": [
+        {
+          "key": "OI-02-R1",
+          "ordinal": 1,
+          "location": "4 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-02-R2",
+          "ordinal": 2,
+          "location": "4 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-02-R3",
+          "ordinal": 3,
+          "location": "4 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Frase ligada de ritmo variado, final con relajación del pulso indicada.",
+      "observation": "Calidad del enlace dentro de frase y cierre musical.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 2
+      }
+    },
+    {
+      "key": "OI-03",
+      "volume": "I",
+      "printedNumber": 3,
+      "location": "5 (página propia)",
+      "routes": [
+        {
+          "key": "OI-03-R1",
+          "ordinal": 1,
+          "location": "5 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-03-R2",
+          "ordinal": 2,
+          "location": "5 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-03-R3",
+          "ordinal": 3,
+          "location": "5 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Diseño de movilidad continua, subdivisión regular, cambios sucesivos de altura.",
+      "observation": "Regularidad y coordinación sin perder continuidad.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 3
+      }
+    },
+    {
+      "key": "OI-04",
+      "volume": "I",
+      "printedNumber": 4,
+      "location": "6 (página propia)",
+      "routes": [
+        {
+          "key": "OI-04-R1",
+          "ordinal": 1,
+          "location": "6 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-04-R2",
+          "ordinal": 2,
+          "location": "6 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-04-R3",
+          "ordinal": 3,
+          "location": "6 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Agrupaciones contrastadas por duración, frase corta.",
+      "observation": "Precisión en el cambio de duración y calidad de llegada.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 4
+      }
+    },
+    {
+      "key": "OI-05",
+      "volume": "I",
+      "printedNumber": 5,
+      "location": "7 (página propia)",
+      "routes": [
+        {
+          "key": "OI-05-R1",
+          "ordinal": 1,
+          "location": "7 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-05-R2",
+          "ordinal": 2,
+          "location": "7 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Frase de grupos regulares en recorrido cambiante, resolución sostenida.",
+      "observation": "Igualdad en agrupaciones y estabilidad al resolver.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 5
+      }
+    },
+    {
+      "key": "OI-06",
+      "volume": "I",
+      "printedNumber": 6,
+      "location": "8 (página propia)",
+      "routes": [
+        {
+          "key": "OI-06-R1",
+          "ordinal": 1,
+          "location": "8 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-06-R2",
+          "ordinal": 2,
+          "location": "8 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Diseños ligados de subdivisión más densa, cierre con cambio de ritmo.",
+      "observation": "Regularidad al cambiar densidad y sostener sonido.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 6
+      }
+    },
+    {
+      "key": "OI-07",
+      "volume": "I",
+      "printedNumber": 7,
+      "location": "9 (página propia)",
+      "routes": [
+        {
+          "key": "OI-07-R1",
+          "ordinal": 1,
+          "location": "9 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-07-R2",
+          "ordinal": 2,
+          "location": "9 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, continuidad de agrupaciones y retorno.",
+      "observation": "Pulso compuesto, precisión y enlace limpio.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 7
+      }
+    },
+    {
+      "key": "OI-08",
+      "volume": "I",
+      "printedNumber": 8,
+      "location": "10 (página propia)",
+      "routes": [
+        {
+          "key": "OI-08-R1",
+          "ordinal": 1,
+          "location": "10 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-08-R2",
+          "ordinal": 2,
+          "location": "10 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, oscilaciones y alta densidad sostenida.",
+      "observation": "Igualdad de transiciones por unidad de pulso; calidad antes de velocidad.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 8
+      }
+    },
+    {
+      "key": "OI-09",
+      "volume": "I",
+      "printedNumber": 9,
+      "location": "11 (página propia)",
+      "routes": [
+        {
+          "key": "OI-09-R1",
+          "ordinal": 1,
+          "location": "11 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-09-R2",
+          "ordinal": 2,
+          "location": "11 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Línea ligada de carácter fraseado, contrastes de duración.",
+      "observation": "Sonido y control al pasar entre alturas y cerrar frase.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 9
+      }
+    },
+    {
+      "key": "OI-10",
+      "volume": "I",
+      "printedNumber": 10,
+      "location": "12 (página propia)",
+      "routes": [
+        {
+          "key": "OI-10-R1",
+          "ordinal": 1,
+          "location": "12 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-10-R2",
+          "ordinal": 2,
+          "location": "12 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Agrupaciones regulares, alternancia de amplitudes de enlace.",
+      "observation": "Precisión de intervalos y continuidad; separar amplitud/tempo.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 10
+      }
+    },
+    {
+      "key": "OI-11",
+      "volume": "I",
+      "printedNumber": 11,
+      "location": "13 (página propia)",
+      "routes": [
+        {
+          "key": "OI-11-R1",
+          "ordinal": 1,
+          "location": "13 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-11-R2",
+          "ordinal": 2,
+          "location": "13 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Subdivisiones densas y regulares en compás compuesto.",
+      "observation": "Igualdad y continuidad durante una secuencia intensa de enlaces.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 11
+      }
+    },
+    {
+      "key": "OI-12",
+      "volume": "I",
+      "printedNumber": 12,
+      "location": "14 (página propia)",
+      "routes": [
+        {
+          "key": "OI-12-R1",
+          "ordinal": 1,
+          "location": "14 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-12-R2",
+          "ordinal": 2,
+          "location": "14 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Recorrido más largo en compás compuesto, divisiones y longitud variables.",
+      "observation": "Mantener calidad al ampliar fragmento; comparar inicios y finales.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 12
+      }
+    },
+    {
+      "key": "OI-13",
+      "volume": "I",
+      "printedNumber": 13,
+      "location": "15 (página propia)",
+      "routes": [
+        {
+          "key": "OI-13-R1",
+          "ordinal": 1,
+          "location": "15 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-13-R2",
+          "ordinal": 2,
+          "location": "15 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Agrupaciones de distinta forma y cierre más sostenido.",
+      "observation": "Regularidad en cambios de patrón y resolución.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 13
+      }
+    },
+    {
+      "key": "OI-14",
+      "volume": "I",
+      "printedNumber": 14,
+      "location": "16 (página propia)",
+      "routes": [
+        {
+          "key": "OI-14-R1",
+          "ordinal": 1,
+          "location": "16 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-14-R2",
+          "ordinal": 2,
+          "location": "16 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Figuras ligadas con contrastes rítmicos, frase concentrada.",
+      "observation": "Precisión rítmica sin sacrificar la estabilidad.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 14
+      }
+    },
+    {
+      "key": "OI-15",
+      "volume": "I",
+      "printedNumber": 15,
+      "location": "17 (página propia)",
+      "routes": [
+        {
+          "key": "OI-15-R1",
+          "ordinal": 1,
+          "location": "17 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-15-R2",
+          "ordinal": 2,
+          "location": "17 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Estudio expresamente lírico; frases largas y cambios de tiempo al cierre.",
+      "observation": "Continuidad de aire y dirección de frase, sin reducirlo a un récord BPM.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 15
+      }
+    },
+    {
+      "key": "OI-16",
+      "volume": "I",
+      "printedNumber": 16,
+      "location": "18 (página propia)",
+      "routes": [
+        {
+          "key": "OI-16-R1",
+          "ordinal": 1,
+          "location": "18 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-16-R2",
+          "ordinal": 2,
+          "location": "18 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Frase ligada con agrupaciones que cambian, subdivisiones ternarias al final.",
+      "observation": "Coordinar cambios de subdivisión y preservar claridad.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 16
+      }
+    },
+    {
+      "key": "OI-17",
+      "volume": "I",
+      "printedNumber": 17,
+      "location": "19 (página propia)",
+      "routes": [
+        {
+          "key": "OI-17-R1",
+          "ordinal": 1,
+          "location": "19 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-17-R2",
+          "ordinal": 2,
+          "location": "19 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Diseños continuos de enlace, cambios de dirección y cierre sostenido.",
+      "observation": "Igualdad en giro de dirección y respuesta al final.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 17
+      }
+    },
+    {
+      "key": "OI-18",
+      "volume": "I",
+      "printedNumber": 18,
+      "location": "20 (página propia)",
+      "routes": [
+        {
+          "key": "OI-18-R1",
+          "ordinal": 1,
+          "location": "20 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-18-R2",
+          "ordinal": 2,
+          "location": "20 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Cambios de agrupación y dirección, desplazamientos por altura.",
+      "observation": "Regularidad y control del rango elegido.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 18
+      }
+    },
+    {
+      "key": "OI-19",
+      "volume": "I",
+      "printedNumber": 19,
+      "location": "21 (página propia)",
+      "routes": [
+        {
+          "key": "OI-19-R1",
+          "ordinal": 1,
+          "location": "21 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OI-19-R2",
+          "ordinal": 2,
+          "location": "21 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Agrupaciones densas, alteraciones y cambio tonal dentro del recorrido.",
+      "observation": "Coordinar cambios tonales y mantener claridad rítmica.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 19
+      }
+    },
+    {
+      "key": "OI-20",
+      "volume": "I",
+      "printedNumber": 20,
+      "location": "22 (superior, 4 sistemas)",
+      "routes": [
+        {
+          "key": "OI-20-R1",
+          "ordinal": 1,
+          "location": "22 (superior, 4 sistemas)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, alternancia de densidades y articulación en varios tramos.",
+      "observation": "Transferencia entre diseños, pulso, claridad en las transiciones.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 20
+      }
+    },
+    {
+      "key": "OI-21",
+      "volume": "I",
+      "printedNumber": 21,
+      "location": "22 (inferior, 3 sistemas)",
+      "routes": [
+        {
+          "key": "OI-21-R1",
+          "ordinal": 1,
+          "location": "22 (inferior, 3 sistemas)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, enlaces y desplazamientos de amplitud variable en frase breve.",
+      "observation": "Precisión de intervalo y continuidad con subdivisión definida.",
+      "source": {
+        "report": 47,
+        "table": 1,
+        "row": 21
+      }
+    },
+    {
+      "key": "OII-01",
+      "volume": "II",
+      "printedNumber": 1,
+      "location": "2 (página propia)",
+      "routes": [
+        {
+          "key": "OII-01-R1",
+          "ordinal": 1,
+          "location": "2 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-01-R2",
+          "ordinal": 2,
+          "location": "2 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, material ligado denso, final con cambio de tempo.",
+      "observation": "Continuidad a lo largo del arco de frase y estabilidad en el cierre.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 1
+      }
+    },
+    {
+      "key": "OII-02",
+      "volume": "II",
+      "printedNumber": 2,
+      "location": "3 (página propia)",
+      "routes": [
+        {
+          "key": "OII-02-R1",
+          "ordinal": 1,
+          "location": "3 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-02-R2",
+          "ordinal": 2,
+          "location": "3 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-02-R3",
+          "ordinal": 3,
+          "location": "3 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Grupos de diferentes amplitudes, recorrido de dos sistemas por versión.",
+      "observation": "Llegada limpia y enlace igualado; precisión de dirección.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 2
+      }
+    },
+    {
+      "key": "OII-03",
+      "volume": "II",
+      "printedNumber": 3,
+      "location": "4 (página propia)",
+      "routes": [
+        {
+          "key": "OII-03-R1",
+          "ordinal": 1,
+          "location": "4 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-03-R2",
+          "ordinal": 2,
+          "location": "4 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-03-R3",
+          "ordinal": 3,
+          "location": "4 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Agrupaciones repetidas de intervalos y resolución sostenida.",
+      "observation": "Igualdad de enlaces y control de cambio de altura.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 3
+      }
+    },
+    {
+      "key": "OII-04",
+      "volume": "II",
+      "printedNumber": 4,
+      "location": "5 (página propia)",
+      "routes": [
+        {
+          "key": "OII-04-R1",
+          "ordinal": 1,
+          "location": "5 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-04-R2",
+          "ordinal": 2,
+          "location": "5 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-04-R3",
+          "ordinal": 3,
+          "location": "5 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Frase más larga con dirección y amplitud cambiantes.",
+      "observation": "Regularidad, precisión y retorno claro.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 4
+      }
+    },
+    {
+      "key": "OII-05",
+      "volume": "II",
+      "printedNumber": 5,
+      "location": "6 (página propia)",
+      "routes": [
+        {
+          "key": "OII-05-R1",
+          "ordinal": 1,
+          "location": "6 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-05-R2",
+          "ordinal": 2,
+          "location": "6 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, subdivisiones densas y cambios de grupo, final sostenido.",
+      "observation": "Coordinar cambios de densidad sin perder pulso.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 5
+      }
+    },
+    {
+      "key": "OII-06",
+      "volume": "II",
+      "printedNumber": 6,
+      "location": "7 (página propia)",
+      "routes": [
+        {
+          "key": "OII-06-R1",
+          "ordinal": 1,
+          "location": "7 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-06-R2",
+          "ordinal": 2,
+          "location": "7 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-06-R3",
+          "ordinal": 3,
+          "location": "7 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Grupos de duración variable, línea con desplazamientos y resolución.",
+      "observation": "Estabilidad y precisión rítmica en enlace.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 6
+      }
+    },
+    {
+      "key": "OII-07",
+      "volume": "II",
+      "printedNumber": 7,
+      "location": "8 (página propia)",
+      "routes": [
+        {
+          "key": "OII-07-R1",
+          "ordinal": 1,
+          "location": "8 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-07-R2",
+          "ordinal": 2,
+          "location": "8 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Frase ligada extensa y diseños rápidos variados.",
+      "observation": "Conservar continuidad y claridad al variar diseño.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 7
+      }
+    },
+    {
+      "key": "OII-08",
+      "volume": "II",
+      "printedNumber": 8,
+      "location": "9 (página propia)",
+      "routes": [
+        {
+          "key": "OII-08-R1",
+          "ordinal": 1,
+          "location": "9 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-08-R2",
+          "ordinal": 2,
+          "location": "9 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-08-R3",
+          "ordinal": 3,
+          "location": "9 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Agrupaciones regulares, amplitud cambiante y cierre.",
+      "observation": "Igualdad y precisión de cambio de dirección.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 8
+      }
+    },
+    {
+      "key": "OII-09",
+      "volume": "II",
+      "printedNumber": 9,
+      "location": "10 (página propia)",
+      "routes": [
+        {
+          "key": "OII-09-R1",
+          "ordinal": 1,
+          "location": "10 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-09-R2",
+          "ordinal": 2,
+          "location": "10 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, combinaciones de subdivisión y arcos ligados separados.",
+      "observation": "Transición entre grupos y continuidad de sonido.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 9
+      }
+    },
+    {
+      "key": "OII-10",
+      "volume": "II",
+      "printedNumber": 10,
+      "location": "11 (página propia)",
+      "routes": [
+        {
+          "key": "OII-10-R1",
+          "ordinal": 1,
+          "location": "11 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-10-R2",
+          "ordinal": 2,
+          "location": "11 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-10-R3",
+          "ordinal": 3,
+          "location": "11 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Grupos ternarios visualmente regulares en frase de dos sistemas, cambios de zona.",
+      "observation": "Igualdad de agrupación, llegada y cierre.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 10
+      }
+    },
+    {
+      "key": "OII-11",
+      "volume": "II",
+      "printedNumber": 11,
+      "location": "12 (página propia)",
+      "routes": [
+        {
+          "key": "OII-11-R1",
+          "ordinal": 1,
+          "location": "12 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-11-R2",
+          "ordinal": 2,
+          "location": "12 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, alterna patrones ligados rápidos y pequeños grupos de transición con silencios.",
+      "observation": "Transferencia entre agrupaciones, coordinación y reentrada.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 11
+      }
+    },
+    {
+      "key": "OII-12",
+      "volume": "II",
+      "printedNumber": 12,
+      "location": "13 (página propia)",
+      "routes": [
+        {
+          "key": "OII-12-R1",
+          "ordinal": 1,
+          "location": "13 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-12-R2",
+          "ordinal": 2,
+          "location": "13 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-12-R3",
+          "ordinal": 3,
+          "location": "13 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, movilidad densa sostenida y cierre.",
+      "observation": "Calidad uniforme de enlaces a igual unidad de pulso.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 12
+      }
+    },
+    {
+      "key": "OII-13",
+      "volume": "II",
+      "printedNumber": 13,
+      "location": "14 (página propia)",
+      "routes": [
+        {
+          "key": "OII-13-R1",
+          "ordinal": 1,
+          "location": "14 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-13-R2",
+          "ordinal": 2,
+          "location": "14 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-13-R3",
+          "ordinal": 3,
+          "location": "14 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, ritmo menos denso, línea cantable con cambios de dirección.",
+      "observation": "Continuidad, sonoridad y precisión del ritmo.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 13
+      }
+    },
+    {
+      "key": "OII-14",
+      "volume": "II",
+      "printedNumber": 14,
+      "location": "15 (página propia)",
+      "routes": [
+        {
+          "key": "OII-14-R1",
+          "ordinal": 1,
+          "location": "15 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-14-R2",
+          "ordinal": 2,
+          "location": "15 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-14-R3",
+          "ordinal": 3,
+          "location": "15 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Agrupaciones regulares con amplitud de enlace variable; cierre sostenido.",
+      "observation": "Precisión de intervalo y coordinación al cambiar registro.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 14
+      }
+    },
+    {
+      "key": "OII-15",
+      "volume": "II",
+      "printedNumber": 15,
+      "location": "16 (página propia)",
+      "routes": [
+        {
+          "key": "OII-15-R1",
+          "ordinal": 1,
+          "location": "16 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-15-R2",
+          "ordinal": 2,
+          "location": "16 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-15-R3",
+          "ordinal": 3,
+          "location": "16 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Grupos densos variados en frase ligada, cambios sucesivos de dirección.",
+      "observation": "Igualdad y claridad de transiciones; no medir solo BPM.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 15
+      }
+    },
+    {
+      "key": "OII-16",
+      "volume": "II",
+      "printedNumber": 16,
+      "location": "17 (página propia)",
+      "routes": [
+        {
+          "key": "OII-16-R1",
+          "ordinal": 1,
+          "location": "17 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-16-R2",
+          "ordinal": 2,
+          "location": "17 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Recorrido más largo, cambios de agrupación y términos de frase.",
+      "observation": "Mantener calidad a lo largo de fragmento, coordinar cambios.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 16
+      }
+    },
+    {
+      "key": "OII-17",
+      "volume": "II",
+      "printedNumber": 17,
+      "location": "18 (página propia)",
+      "routes": [
+        {
+          "key": "OII-17-R1",
+          "ordinal": 1,
+          "location": "18 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-17-R2",
+          "ordinal": 2,
+          "location": "18 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, diseños de movilidad y densidad variable.",
+      "observation": "Pulso estable y regularidad de enlace.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 17
+      }
+    },
+    {
+      "key": "OII-18",
+      "volume": "II",
+      "printedNumber": 18,
+      "location": "19 (página propia)",
+      "routes": [
+        {
+          "key": "OII-18-R1",
+          "ordinal": 1,
+          "location": "19 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-18-R2",
+          "ordinal": 2,
+          "location": "19 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-18-R3",
+          "ordinal": 3,
+          "location": "19 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Cambios de compás explícitos y agrupaciones sucesivas en un arco ligado.",
+      "observation": "Transferencia métrica y coordinación sin ocultar fallos de pulso.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 18
+      }
+    },
+    {
+      "key": "OII-19",
+      "volume": "II",
+      "printedNumber": 19,
+      "location": "20 (página propia)",
+      "routes": [
+        {
+          "key": "OII-19-R1",
+          "ordinal": 1,
+          "location": "20 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-19-R2",
+          "ordinal": 2,
+          "location": "20 (página propia)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Alternancia de fragmentos ligados separados por silencios y cambio rítmico.",
+      "observation": "Calidad de reentrada, recuperación del pulso y continuidad.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 19
+      }
+    },
+    {
+      "key": "OII-20",
+      "volume": "II",
+      "printedNumber": 20,
+      "location": "21 (superior, 2 versiones de 2 sistemas)",
+      "routes": [
+        {
+          "key": "OII-20-R1",
+          "ordinal": 1,
+          "location": "21 (superior, 2 versiones de 2 sistemas)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        },
+        {
+          "key": "OII-20-R2",
+          "ordinal": 2,
+          "location": "21 (superior, 2 versiones de 2 sistemas)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Compás compuesto, combinaciones de ritmo y articulación dentro de frase breve.",
+      "observation": "Precisión rítmica, contraste de grupos; evaluar versión concreta.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 20
+      }
+    },
+    {
+      "key": "OII-21",
+      "volume": "II",
+      "printedNumber": 21,
+      "location": "21 (inferior, 4 sistemas; cambios internos)",
+      "routes": [
+        {
+          "key": "OII-21-R1",
+          "ordinal": 1,
+          "location": "21 (inferior, 4 sistemas; cambios internos)",
+          "precision": "dentro del localizador padre; ordinal según reinicio, no página individual verificada"
+        }
+      ],
+      "nature": "Estudio final con contrastes explícitos de tempo y agrupación dentro del mismo número.",
+      "observation": "Transición entre condiciones, mantener identidad de la sección y no imponer único BPM.",
+      "source": {
+        "report": 47,
+        "table": 2,
+        "row": 21
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "family": "Flexibilidad musical I",
+      "observe": "Llegada, retorno, continuidad de frase y precisión de enlace",
+      "exposure": "Zona, intervalo, duración efectiva, dinámica, descansos",
+      "adjustment": "Mantener recorrido o elegir otra frase; contrastar transferencia sin declarar dominio de otro ejercicio.",
+      "status": "H"
+    },
+    {
+      "family": "Flexibilidad musical II",
+      "observe": "Continuidad bajo cambios de subdivisión, frase y condiciones internas",
+      "exposure": "Densidad, extensión, zona, duración efectiva y esfuerzo percibido",
+      "adjustment": "Separar tramos o condiciones, no reducir una interpretación a un BPM único.",
+      "status": "H"
+    },
+    {
+      "family": "Transferencia",
+      "observe": "Calidad de enlace y musicalidad en contexto, frente al ejercicio mecánico",
+      "exposure": "Misma zona y condiciones cuando se comparan, registro de esfuerzo aparte",
+      "adjustment": "Complementar Bai Lin/Colin/Molina si aporta valor; no sustituir automáticamente.",
+      "status": "H"
+    }
+  ],
+  "existingGuideRefs": [
+    "os: volumen I PDF2–3",
+    "ot: volumen II PDF2"
+  ]
+}

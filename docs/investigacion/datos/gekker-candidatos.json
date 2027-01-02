@@ -1,0 +1,242 @@
+{
+  "method": "Chris Gekker",
+  "edition": "tonebase, Refine Your Articulation in 3 Weeks (selección del curso), 18 PDF",
+  "sourceReports": [
+    {
+      "report": 50,
+      "pr": 246,
+      "sha": "72a7df3143efc876089d0b160e968079a274a0b3",
+      "path": "docs/investigacion/50-gekker-articulacion-inventario.md"
+    }
+  ],
+  "status": "documental_no_activo",
+  "verification": {
+    "source": "V = localizador/identidad según cotejo de informes previos; no nueva lectura visual en este lote",
+    "interpretation": "H = hipótesis pedagógica de Aire, no prescripción ni resultado empírico",
+    "details": "E/P = detalle o fuente incompletos; no inferir",
+    "independentReview": "pendiente"
+  },
+  "coverage": {
+    "copyPages": 18,
+    "courseUnits": 12
+  },
+  "limits": [
+    "No es el libro Articulation Studies completo ni Charlier completo. PDF9–10 bloque sin número confirmado.",
+    "Las fases, incremento y duración de curso son orientación histórica, no reglas. No prescribir dosis o posición anatómica de lengua.",
+    "Clarke II, Arban, Schlossberg y Charlier son referencias, no altas duplicadas."
+  ],
+  "activation": {
+    "catalogId": null,
+    "dose": null,
+    "tempoDefault": null,
+    "masteryThreshold": null,
+    "periodizationRule": null,
+    "requiredPrerequisites": "#213 + conciliación y lote autorizado + revisión independiente"
+  },
+  "comparisonPolicy": "Separar explorar de comprobar; comparar la misma identidad y condiciones, no transferir un éxito entre variantes o métodos. Registro mínimo, parámetros solo pertinentes. Priorizar ejercicios/variantes útiles antes de ampliar duración por defecto.",
+  "entries": [
+    {
+      "key": "GE-F-CL2",
+      "phase": "Fluidez",
+      "location": "4–5",
+      "reference": "Clarke II, interpretación de Gekker; una unidad, varias tonalidades/modalidades",
+      "observation": "Continuidad del sonido articulado, regularidad, claridad y control. Comparar misma selección y modalidad, no solo BPM.",
+      "sourceStatus": "V/R relación explícita Clarke II PDF 10 (impresa 8); el patrón de selección es del curso.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 1
+      }
+    },
+    {
+      "key": "GE-V-MIN",
+      "phase": "Velocidad",
+      "location": "7–8",
+      "reference": "Gekker, ejercicio de un minuto, con esquema de reencuentro progresivo",
+      "observation": "Regularidad y facilidad de articulación repetida; duración realmente completada, facilidad, interrupciones, condiciones comparables.",
+      "sourceStatus": "V; crédito Articulation Studies/Ethan Chilton, edición completa no disponible.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 2
+      }
+    },
+    {
+      "key": "GE-V-P9",
+      "phase": "Velocidad",
+      "location": "9–10",
+      "reference": "Primer grupo bajo Exercises, sin número visible, y bloque Variations en PDF 10",
+      "observation": "Coordinación de ataques, dedos y patrón; observar pulso, claridad y continuidad con las variantes pertinentes.",
+      "sourceStatus": "V grupo; E número original y correspondencia con Clarke no verificados.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 3
+      }
+    },
+    {
+      "key": "GE-V-14",
+      "phase": "Velocidad",
+      "location": "11",
+      "reference": "Gekker, n.º 14 y bloque Variations",
+      "observation": "Agilidad articulatoria en recorrido variable; precisión al cambiar de altura y control del final.",
+      "sourceStatus": "V; E identidad en libro independiente no comprobada.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 4
+      }
+    },
+    {
+      "key": "GE-R-AR10",
+      "phase": "Respuesta",
+      "location": "13",
+      "reference": "Arban n.º 10, primeros estudios",
+      "observation": "Respuesta discreta y controlada, sonido inmediatamente centrado y precisión del intervalo.",
+      "sourceStatus": "V/R Arban PDF/impresa 13, sección First Studies.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 5
+      }
+    },
+    {
+      "key": "GE-R-AR19",
+      "phase": "Respuesta",
+      "location": "14, superior",
+      "reference": "Arban n.º 19, bloque rítmico posterior a síncopas/puntillos",
+      "observation": "Precisión rítmica y claridad del inicio dentro del patrón.",
+      "sourceStatus": "V/R Arban PDF/impresa 28. No confundir con primeros estudios 19.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 6
+      }
+    },
+    {
+      "key": "GE-R-AR29",
+      "phase": "Respuesta",
+      "location": "14, inferior",
+      "reference": "Arban n.º 29, mismo bloque rítmico",
+      "observation": "Regularidad y carácter del ataque en agrupación diferente al 19; atención a unidad de pulso.",
+      "sourceStatus": "V/R Arban PDF/impresa 32. No confundir con primeros estudios 29.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 7
+      }
+    },
+    {
+      "key": "GE-R-S25",
+      "phase": "Respuesta",
+      "location": "15, primer fragmento",
+      "reference": "Schlossberg I, n.º 25",
+      "observation": "Respuesta, continuidad y contraste de articulación manteniendo centro.",
+      "sourceStatus": "V/R Schlossberg PDF 11, impresa 6.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 8
+      }
+    },
+    {
+      "key": "GE-R-S30",
+      "phase": "Respuesta",
+      "location": "15, segundo fragmento",
+      "reference": "Schlossberg I, n.º 30 Bravura",
+      "observation": "Proyección y claridad del carácter; no medir resultados por fuerza o volumen exclusivamente.",
+      "sourceStatus": "V/R Schlossberg PDF 13, impresa 8.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 9
+      }
+    },
+    {
+      "key": "GE-R-S31",
+      "phase": "Respuesta",
+      "location": "15, tercer fragmento",
+      "reference": "Schlossberg I, comienzo de n.º 31",
+      "observation": "Entrada controlada y sonido sostenido; la selección no equivale al estudio completo.",
+      "sourceStatus": "V/R mismo PDF 13, impresa 8.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 10
+      }
+    },
+    {
+      "key": "GE-R-CH18",
+      "phase": "Respuesta",
+      "location": "15–16",
+      "reference": "Charlier, estudio n.º 18, encabezado en PDF 16, impresa 34",
+      "observation": "Estudio técnico compuesto para articulación múltiple, carácter y coordinación; seleccionar condición y fragmento.",
+      "sourceStatus": "V denominación del curso, E edición independiente no disponible.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 11
+      }
+    },
+    {
+      "key": "GE-R-G3",
+      "phase": "Respuesta",
+      "location": "15,17–18",
+      "reference": "Gekker, Articulation Etude n.º 3, encabezado 3 en impresa 5, continuación PDF 18",
+      "observation": "Articulación múltiple, fraseo, cambios de contexto; observar calidad y regularidad mantenida.",
+      "sourceStatus": "V; E cotejo con libro completo pendiente.",
+      "originCatalogId": null,
+      "source": {
+        "report": 50,
+        "table": 0,
+        "row": 12
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "family": "Fluidez",
+      "observe": "Calidad de línea y uniformidad a igual recorrido/articulación",
+      "exposure": "Intensidad, extensión, tiempo efectivo y facilidad",
+      "adjustment": "Elegir otro recorrido, condición o modo si se mantiene sonido.",
+      "status": "H"
+    },
+    {
+      "family": "Velocidad/eficiencia",
+      "observe": "Soltura a igual tempo y duración, bandas breves vs sostenidas",
+      "exposure": "Densidad de ataques, recuperación, cansancio percibido",
+      "adjustment": "Mantener tempo y buscar calidad; ampliar únicamente el parámetro que se pretende observar.",
+      "status": "H"
+    },
+    {
+      "family": "Respuesta",
+      "observe": "Inicio, claridad, ausencia de acentos involuntarios, altura y carácter",
+      "exposure": "Registro, intensidad, duración de frase y repetición",
+      "adjustment": "Alternar ataque aislado, intervalo, patrón rítmico o contexto compuesto según el problema.",
+      "status": "H"
+    },
+    {
+      "family": "Múltiple",
+      "observe": "Regularidad, igualdad auditiva y coordinación al cambiar altura",
+      "exposure": "Densidad de ataques, fatiga, exposición efectiva",
+      "adjustment": "Comparar modalidad y subdivisión equivalentes; ejercicio repetido no prueba transferencia al resto.",
+      "status": "H"
+    }
+  ],
+  "existingGuideRefs": [
+    "ge: PDF4–5 Clarke II",
+    "ge: PDF7–8 minuto",
+    "ge: PDF13–14 Arban"
+  ]
+}
